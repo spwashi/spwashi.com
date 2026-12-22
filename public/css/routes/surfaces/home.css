@@ -631,16 +631,74 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
 }
 
 /* Uniform gap flattened the hierarchy: kicker/headline/thesis read as three
-   equally-weighted siblings. Tightening the top of the stack binds them into
-   one masthead unit, then a wider gap before the lede opens the reading
-   register — the same "one breath, then the body" rhythm region-seats.css
-   already applies to ledes at region scale. */
-:where([data-spw-feature="home-kernel-entry"] .home-masthead hgroup > h1) {
-  margin-block-start: calc(var(--home-gap-lg) * -0.42);
+   equally-weighted siblings. The masthead identity pairs the calligraphic
+   Spwashi mark directly beside the name so the logo anchors first paint on
+   every viewport width. */
+:where([data-spw-feature="home-kernel-entry"] .home-masthead__identity) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.65rem, 1.8vw, 1.05rem);
+  margin-block-start: calc(var(--home-gap-lg) * -0.45);
+  min-width: 0;
 }
 
-:where([data-spw-feature="home-kernel-entry"] .home-masthead hgroup > .home-tagline) {
-  margin-block-start: calc(var(--home-gap-lg) * -0.2);
+:where([data-spw-feature="home-kernel-entry"] .home-masthead__mark) {
+  display: grid;
+  place-items: center;
+  inline-size: clamp(3.15rem, 2.7rem + 1.4vw, 4.3rem);
+  aspect-ratio: 48 / 52;
+  padding: 0.42rem;
+  border: 1px solid color-mix(in srgb, var(--home-accent-line-strong) 82%, transparent);
+  border-radius: var(--home-radius-md);
+  color: var(--home-accent-primary);
+  background:
+      radial-gradient(circle at 30% 24%, color-mix(in oklab, var(--home-accent-ember) 14%, transparent), transparent 65%),
+      color-mix(in srgb, var(--home-surface-bg-strong) 92%, var(--home-accent-primary) 8%);
+  box-shadow:
+      0 1px 2px color-mix(in oklab, var(--ink, #14181a) 6%, transparent),
+      0 8px 18px color-mix(in oklab, var(--home-accent-primary) 10%, transparent);
+  transition:
+      transform var(--home-transition-fast),
+      border-color var(--home-transition-fast),
+      box-shadow var(--home-transition-fast);
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-masthead__mark:is(:hover, :focus-visible)) {
+  border-color: var(--home-accent-primary);
+  box-shadow:
+      0 2px 6px color-mix(in oklab, var(--ink, #14181a) 8%, transparent),
+      0 12px 24px color-mix(in oklab, var(--home-accent-primary) 18%, transparent);
+  transform: translateY(-1px);
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-masthead__mark:focus-visible) {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-masthead__mark svg) {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-masthead__mark .mark-layer--w) {
+  fill: color-mix(in oklab, var(--home-accent-primary) 72%, var(--home-accent-ember) 28%);
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-masthead__titles) {
+  display: grid;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-masthead hgroup h1) {
+  margin: 0;
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-masthead hgroup .home-tagline) {
+  margin: 0;
 }
 
 :where([data-spw-feature="home-kernel-entry"] .home-masthead > [data-spw-textual-role="lede"] a) {
@@ -831,27 +889,38 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
   align-self: start;
   display: grid;
   place-items: center;
-  inline-size: min(100%, 16.5rem);
+  inline-size: min(100%, 24rem);
   margin: 0;
-  padding: 0.68rem;
-  border: 1px solid color-mix(in srgb, var(--home-accent-line) 78%, transparent);
+  padding: 0.82rem;
+  border: 1px solid color-mix(in srgb, var(--home-accent-line-strong) 84%, transparent);
   border-radius: var(--home-radius-md);
   background:
       radial-gradient(
           circle at 80% 12%,
-          color-mix(in oklab, var(--home-accent-ember) 10%, transparent),
-          transparent 48%
+          color-mix(in oklab, var(--home-accent-ember) 14%, transparent),
+          transparent 52%
       ),
       linear-gradient(
           180deg,
-          color-mix(in srgb, #fff 14%, transparent),
+          color-mix(in srgb, #fff 18%, transparent),
           transparent 62%
       ),
-      color-mix(in srgb, var(--home-surface-bg-muted) 94%, transparent);
+      color-mix(in srgb, var(--home-surface-bg-strong) 94%, var(--home-accent-primary) 6%);
   box-shadow:
-      0 1px 2px color-mix(in oklab, var(--ink, #14181a) 5%, transparent),
-      0 8px 20px color-mix(in oklab, var(--ink, #14181a) 8%, transparent);
+      0 2px 4px color-mix(in oklab, var(--ink, #14181a) 6%, transparent),
+      0 14px 30px color-mix(in oklab, var(--home-accent-primary) 12%, transparent);
   z-index: 1;
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-brand-plate__link) {
+  display: block;
+  inline-size: 100%;
+  border-radius: calc(var(--home-radius-md) - 4px);
+}
+
+:where([data-spw-feature="home-kernel-entry"] .home-brand-plate__link:focus-visible) {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
 }
 
 :where([data-spw-feature="home-kernel-entry"] .home-brand-plate img) {
@@ -939,10 +1008,10 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
     display: contents;
   }
 
-  /* The plate and the picture share the rail's row; the rail spans the hook's
-     width, past the 72ch a region aside keeps elsewhere. */
+  /* The brand plate leads the hero rail beside the featured studio scan; the
+     rail spans the hook's width, past the 72ch a region aside keeps elsewhere. */
   :where([data-spw-feature="home-kernel-entry"] .home-hero-rail) {
-    grid-template-columns: minmax(11rem, 13.25rem) minmax(0, 1fr);
+    grid-template-columns: minmax(15.5rem, 1.18fr) minmax(0, 1fr);
     align-items: start;
     max-inline-size: none;
   }
@@ -2196,9 +2265,9 @@ body[data-spw-surface="home"] .frame-topline .spw-component-tag {
   }
 
   :where([data-spw-feature="home-kernel-entry"] .home-brand-plate) {
-    inline-size: min(100%, 13.5rem);
+    inline-size: min(100%, 20rem);
     margin-inline: auto;
-    padding: 0.52rem;
+    padding: 0.68rem;
   }
 
   :where([data-spw-feature="home-kernel-entry"] .image-study.topic-photo-card) {

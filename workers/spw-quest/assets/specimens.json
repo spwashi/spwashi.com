@@ -656,11 +656,6 @@
       "line": "notice[circulate]{handle}"
     },
     {
-      "id": "r-b2d897dc",
-      "source": "routes",
-      "line": "occasion[threshold]{celebrate{return}}"
-    },
-    {
       "id": "r-77f9a404",
       "source": "routes",
       "line": "operator[handle]{address; probe; commit}"
@@ -794,6 +789,11 @@
       "id": "r-b769ca35",
       "source": "routes",
       "line": "website[practice]{semantic}"
+    },
+    {
+      "id": "r-392d7a52",
+      "source": "routes",
+      "line": "workshop[scene]{logo; moon; cut}<studio>"
     },
     {
       "id": "r-8651490e",

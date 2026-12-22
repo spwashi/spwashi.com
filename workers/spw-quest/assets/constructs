@@ -172,7 +172,7 @@
   <div class="qc-grid">
     <article class="qc" id="c-concept">
       <div class="qc-head"><code class="qc-glyph"><span data-t="b-concept">&lt;</span> <span data-t="b-concept">&gt;</span></code><h3 class="qc-name">concept</h3><ul class="qc-badges"><li>brace</li><li>slot: projection</li><li>Domain / channel</li></ul></div>
-      <dl class="qc-facts"><div><dt>asks</dt><dd>What kind, or where toward?</dd></div><div><dt>reads</dt><dd>Names the kind of thing, outward channel, or conceptual coupling — can wrap a concept on its own or project outward beside other containers.</dd></div><div><dt>on the shelf</dt><dd>460 lines of 1244</dd></div><div><dt>pressed</dt><dd><code>surfaces<span data-t="b-mode">[</span>route<span data-t="b-mode">]</span><span data-t="b-direction">{</span>path.role<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>publish<span data-t="b-concept">&gt;</span></code></dd></div><div><dt>held by</dt><dd><span class="qc-chips"><a href="#c-expression">an expression</a></span></dd></div></dl>
+      <dl class="qc-facts"><div><dt>asks</dt><dd>What kind, or where toward?</dd></div><div><dt>reads</dt><dd>Names the kind of thing, outward channel, or conceptual coupling — can wrap a concept on its own or project outward beside other containers.</dd></div><div><dt>on the shelf</dt><dd>461 lines of 1244</dd></div><div><dt>pressed</dt><dd><code>surfaces<span data-t="b-mode">[</span>route<span data-t="b-mode">]</span><span data-t="b-direction">{</span>path.role<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>publish<span data-t="b-concept">&gt;</span></code></dd></div><div><dt>held by</dt><dd><span class="qc-chips"><a href="#c-expression">an expression</a></span></dd></div></dl>
       <p class="qc-links"><a href="/pivot?s=h-projected">Pivot it</a><span aria-hidden="true"> · </span><a href="/physics?line=surfaces%5Broute%5D%7Bpath.role%7D%3Cpublish%3E">Feel it at rest</a><span aria-hidden="true"> · </span><a href="/canvas?s=h-projected">Open it on the canvas</a></p>
     </article>
     <article class="qc" id="c-scene">
@@ -284,7 +284,7 @@
     </article>
     <article class="qc" id="c-sequence">
       <div class="qc-head"><code class="qc-glyph"><span data-t="b-direction">{</span>sow; tend; harvest<span data-t="b-direction">}</span></code><h3 class="qc-name">a sequence</h3><ul class="qc-badges"><li>line</li></ul></div>
-      <dl class="qc-facts"><div><dt>reads</dt><dd>Parts in order, each a step after the last.</dd></div><div><dt>on the shelf</dt><dd>242 lines of 1244</dd></div><div><dt>held by</dt><dd><span class="qc-chips"><a href="#c-definition">{ } definition</a></span></dd></div></dl>
+      <dl class="qc-facts"><div><dt>reads</dt><dd>Parts in order, each a step after the last.</dd></div><div><dt>on the shelf</dt><dd>243 lines of 1244</dd></div><div><dt>held by</dt><dd><span class="qc-chips"><a href="#c-definition">{ } definition</a></span></dd></div></dl>
     </article>
     <article class="qc" id="c-list">
       <div class="qc-head"><code class="qc-glyph"><span data-t="b-direction">{</span>voice, scene, turn<span data-t="b-direction">}</span></code><h3 class="qc-name">a list</h3><ul class="qc-badges"><li>line</li></ul></div>
@@ -296,7 +296,7 @@
     </article>
     <article class="qc" id="c-nesting">
       <div class="qc-head"><code class="qc-glyph">outer<span data-t="b-mode">[</span>mode<span data-t="b-mode">]</span><span data-t="b-direction">{</span>inner<span data-t="b-mode">[</span>deep<span data-t="b-mode">]</span><span data-t="b-direction">{</span>leaf<span data-t="b-direction">}</span><span data-t="b-direction">}</span></code><h3 class="qc-name">a body inside a body</h3><ul class="qc-badges"><li>line</li></ul></div>
-      <dl class="qc-facts"><div><dt>reads</dt><dd>An expression held inside another's definition. What holds what is the shape itself.</dd></div><div><dt>on the shelf</dt><dd>165 lines of 1244</dd></div><div><dt>pressed</dt><dd><code>outer<span data-t="b-mode">[</span>mode<span data-t="b-mode">]</span><span data-t="b-direction">{</span>inner<span data-t="b-mode">[</span>deep<span data-t="b-mode">]</span><span data-t="b-direction">{</span>leaf<span data-t="b-direction">}</span><span data-t="b-direction">}</span></code></dd></div><div><dt>held by</dt><dd><span class="qc-chips"><a href="#c-definition">{ } definition</a></span></dd></div><div><dt>holds</dt><dd><span class="qc-chips"><a href="#c-expression">an expression</a></span></dd></div></dl>
+      <dl class="qc-facts"><div><dt>reads</dt><dd>An expression held inside another's definition. What holds what is the shape itself.</dd></div><div><dt>on the shelf</dt><dd>164 lines of 1244</dd></div><div><dt>pressed</dt><dd><code>outer<span data-t="b-mode">[</span>mode<span data-t="b-mode">]</span><span data-t="b-direction">{</span>inner<span data-t="b-mode">[</span>deep<span data-t="b-mode">]</span><span data-t="b-direction">{</span>leaf<span data-t="b-direction">}</span><span data-t="b-direction">}</span></code></dd></div><div><dt>held by</dt><dd><span class="qc-chips"><a href="#c-definition">{ } definition</a></span></dd></div><div><dt>holds</dt><dd><span class="qc-chips"><a href="#c-expression">an expression</a></span></dd></div></dl>
       <p class="qc-links"><a href="/pivot?s=h-one_deep">Pivot it</a><span aria-hidden="true"> · </span><a href="/physics?line=outer%5Bmode%5D%7Binner%5Bdeep%5D%7Bleaf%7D%7D">Feel it at rest</a><span aria-hidden="true"> · </span><a href="/canvas?s=h-one_deep">Open it on the canvas</a></p>
     </article>
     <article class="qc" id="c-compound">
@@ -317,7 +317,7 @@
       <tr><td><code>a <span data-t="subject">&amp;</span> b</code><span class="where">between two lines</span></td><td>subject</td><td>subject</td><td class="n">4</td></tr>
       <tr><td><code>a <span data-t="perspective">@</span> b</code><span class="where">between two lines</span></td><td>perspective</td><td>perspective</td><td class="n">0</td></tr>
       <tr><td><code><span data-t="b-direction">{</span>a ~&gt; b<span data-t="b-direction">}</span></code><span class="where">inside a body</span></td><td>project</td><td>potential</td><td class="n">49</td></tr>
-      <tr><td><code><span data-t="b-direction">{</span>a; b<span data-t="b-direction">}</span></code><span class="where">inside a body</span></td><td>ordinal</td><td></td><td class="n">242</td></tr>
+      <tr><td><code><span data-t="b-direction">{</span>a; b<span data-t="b-direction">}</span></code><span class="where">inside a body</span></td><td>ordinal</td><td></td><td class="n">243</td></tr>
       <tr><td><code><span data-t="b-direction">{</span>a, b<span data-t="b-direction">}</span></code><span class="where">inside a body</span></td><td>common</td><td></td><td class="n">342</td></tr>
       <tr><td><code><span data-t="b-direction">{</span>a.b<span data-t="b-direction">}</span></code><span class="where">inside a body</span></td><td>ident</td><td>ground</td><td class="n">77</td></tr>
     </tbody>

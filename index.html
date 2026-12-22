@@ -121,12 +121,22 @@
                 <div class="home-masthead">
                 <hgroup>
                     <p data-spw-textual-role="kicker" data-spw-semantic-expression="kernel[entry]{orient}">spwashi · software · art · spw</p>
-                    <h1 id="home-title">
-                        I'm Spwashi.
-                    </h1>
-                    <p class="home-tagline" data-spw-textual-role="tagline">
-                        I <span class="spw-living-term" data-spw-living-term data-spw-concept="software" title="Tools and systems I make for people to use.">build software</span> and <span class="spw-living-term" data-spw-living-term data-spw-concept="art" title="Images and objects I make to look at, hold, and revisit.">make art</span>.
-                    </p>
+                    <div class="home-masthead__identity">
+                        <a class="home-masthead__mark" href="/design/logos/" aria-label="Spwashi mark and logo studies">
+                            <svg class="home-masthead__svg" viewBox="0 0 48 52" width="48" height="52" fill="none" aria-hidden="true">
+                                <path class="mark-layer mark-layer--arc" d="M 4.05 9.05 C 3.87 9.52 3.13 11.01 2.97 11.87 C 2.81 12.73 2.75 13.61 3.1 14.21 C 3.45 14.81 3.75 15.48 5.08 15.47 C 6.42 15.45 8.81 15.1 11.13 14.12 C 13.45 13.14 16.21 11.23 18.98 9.59 C 21.76 7.94 25.09 5.61 27.77 4.25 C 30.45 2.9 32.72 1.98 35.05 1.46 C 37.38 0.94 39.83 0.68 41.76 1.14 C 43.69 1.59 45.82 2.68 46.62 4.21 C 47.42 5.74 47.21 8.3 46.55 10.31 C 45.89 12.32 44.45 14.39 42.65 16.26 C 40.86 18.14 37.88 20.2 35.78 21.59 C 33.68 22.98 31.95 23.74 30.07 24.62 C 28.2 25.51 26.25 26.44 24.55 26.92 C 22.84 27.39 20.99 27.67 19.84 27.49 C 18.7 27.31 18.04 26.54 17.69 25.83 C 17.34 25.13 17.46 24.04 17.73 23.26 C 18 22.48 18.87 21.64 19.31 21.16 C 19.75 20.67 20.02 20.61 20.35 20.36 C 20.69 20.1 20.88 19.89 21.33 19.61 C 21.78 19.33 22.79 18.81 23.08 18.65 L 23.08 24.35 L 21.82 24.35 L 21.82 20.85 C 21.69 20.92 21.36 21.07 21.05 21.28 C 20.74 21.49 20.3 21.73 19.95 22.12 C 19.6 22.52 19.1 23.11 18.94 23.64 C 18.78 24.17 18.82 24.9 19.01 25.29 C 19.19 25.69 19.2 26.01 20.04 26.01 C 20.88 26.02 22.5 25.81 24.04 25.32 C 25.58 24.82 27.49 23.95 29.28 23.04 C 31.06 22.13 32.79 21.24 34.74 19.85 C 36.69 18.46 39.41 16.44 40.97 14.72 C 42.53 12.99 43.6 11 44.11 9.49 C 44.62 7.98 44.52 6.58 44.04 5.65 C 43.56 4.73 42.64 4.19 41.23 3.93 C 39.83 3.67 37.67 3.72 35.6 4.11 C 33.54 4.49 31.42 5.02 28.83 6.23 C 26.24 7.43 22.89 9.76 20.06 11.34 C 17.23 12.92 14.39 14.79 11.84 15.73 C 9.3 16.68 6.44 17.16 4.78 16.99 C 3.11 16.83 2.36 15.68 1.87 14.77 C 1.39 13.86 1.5 12.48 1.86 11.53 C 2.23 10.58 3.69 9.46 4.05 9.05 Z" fill="currentColor"/>
+                                <path class="mark-layer mark-layer--w" d="M 8.05 24.10 L 8.75 24.55 L 10.16 35.72 L 14.48 31.10 L 18.92 45.75 L 21.48 29.42 L 22.68 29.58 L 19.20 50.75 L 13.98 34.18 L 9.08 39.12 L 7.56 24.75 Z" fill="currentColor"/>
+                            </svg>
+                        </a>
+                        <div class="home-masthead__titles">
+                            <h1 id="home-title">
+                                I'm Spwashi.
+                            </h1>
+                            <p class="home-tagline" data-spw-textual-role="tagline">
+                                I <span class="spw-living-term" data-spw-living-term data-spw-concept="software" title="Tools and systems I make for people to use.">build software</span> and <span class="spw-living-term" data-spw-living-term data-spw-concept="art" title="Images and objects I make to look at, hold, and revisit.">make art</span>.
+                            </p>
+                        </div>
+                    </div>
                 </hgroup>
 
                 <p data-spw-textual-role="lede">
@@ -136,16 +146,21 @@
                 <nav class="frame-operators" aria-label="Studio paths">
                     <a class="spw-chip" href="/topics/" data-home-wonder data-spw-operator="wonder" data-spw-action="inspect" aria-label="Come wonder with me: the topics">Come wonder with me &rarr; <span data-home-wonder-topic>the topics</span></a>
                     <template data-home-wonder-doors>
-                        <a href="/topics/math/">Math</a>
+                        <a href="/topics/math/number-theory/">Number theory</a>
+                        <a href="/topics/math/symmetry/">Symmetry</a>
                         <a href="/topics/biochemistry/">Biochemistry</a>
+                        <a href="/topics/fields/geology/">Geology</a>
                         <a href="/topics/materials/">Materials</a>
-                        <a href="/topics/film/">Film</a>
-                        <a href="/topics/craft/">Author craft</a>
-                        <a href="/topics/hypermedia/">Hypermedia</a>
                         <a href="/topics/architecture/">Architecture</a>
-                        <a href="/topics/knowledge-bases/">Knowledge bases</a>
-                        <a href="/design/folios/">The folios</a>
+                        <a href="/topics/film/">Film</a>
+                        <a href="/topics/craft/#visual-dj">Visual DJ</a>
+                        <a href="/topics/hypermedia/">Hypermedia</a>
+                        <a href="/design/logos/">The logo studies</a>
+                        <a href="/design/materials/#living-edges">Living material edges</a>
+                        <a href="/design/ornaments/">Ornament map</a>
+                        <a href="/play/pie/">Pie</a>
                         <a href="/play/rpg-wednesday/">RPG Wednesday</a>
+                        <a href="/tools/midjourney/#reference-pool-jazz">Midjourney jazz pool</a>
                         <a href="/tools/spw-parser/">The Spw parser</a>
                     </template>
                     <a class="spw-chip" href="/tiktok/" data-spw-operator="value" aria-label="Watch live">Watch live</a>
@@ -153,28 +168,31 @@
                     <a class="spw-chip" href="/services/" data-spw-operator="action" aria-label="Work with me">Work with me</a>
                 </nav>
 
-                <div class="home-opening-studies" role="group" aria-label="A folio and a material study">
-                <a class="home-folio-preview" href="/design/folios/october-2026/#folio-1020-12">
+                <div class="home-opening-studies" role="group" aria-label="A painted panel and a living material study">
+                <a class="home-folio-preview" href="/design/folios/october-2026/#panel-1022-01">
                     <figure>
                         <picture>
-                            <source type="image/avif" srcset="/public/images/assets/folios/folio-character-seed-lore-land-thumb.avif 256w, /public/images/assets/folios/folio-character-seed-lore-land-display.avif 512w" sizes="(min-width: 42rem) 11rem, 7.25rem">
-                            <img src="/public/images/assets/folios/folio-character-seed-lore-land-display.webp" srcset="/public/images/assets/folios/folio-character-seed-lore-land-thumb.webp 256w, /public/images/assets/folios/folio-character-seed-lore-land-display.webp 512w" sizes="(min-width: 42rem) 11rem, 7.25rem" width="256" height="201" alt="Laminated folio, plum wash framing white: Boon BANE bone.com, Character seed and Episode Card feed a striped arrow into LorE LAND with a candle for the L, beside a Character seed stack of # and * rows and a drawn cloud" loading="eager" decoding="async" fetchpriority="high">
+                            <source type="image/avif" srcset="/public/images/assets/panels/panel-maroon-glyph-pale-plume-thumb.avif 256w, /public/images/assets/panels/panel-maroon-glyph-pale-plume-display.avif 512w" sizes="(min-width: 42rem) 11rem, 7.25rem">
+                            <img src="/public/images/assets/panels/panel-maroon-glyph-pale-plume-display.webp" srcset="/public/images/assets/panels/panel-maroon-glyph-pale-plume-thumb.webp 256w, /public/images/assets/panels/panel-maroon-glyph-pale-plume-display.webp 512w" sizes="(min-width: 42rem) 11rem, 7.25rem" width="256" height="203" alt="Paint on canvas: a maroon block outlined in white holds white hook glyphs and a zigzag, beside a pale teal-and-green plume on dark ground" loading="eager" decoding="async" fetchpriority="high">
                         </picture>
                     </figure>
                     <span class="home-folio-preview__copy">
-                        <span class="home-folio-preview__kicker">Studio folio</span>
-                        <strong>Character seed to Lore Land</strong>
+                        <span class="home-folio-preview__kicker">Painted panel</span>
+                        <strong>Maroon glyph, pale plume</strong>
                         <span>See the scan&nbsp;&rarr;</span>
                     </span>
                 </a>
-                <a class="home-folio-preview home-opening-studies__material" href="https://texture.website/ink-tide?palette=plum-diffusion&amp;sref=plum-diffusion">
+                <a class="home-folio-preview home-opening-studies__material" href="https://texture.website/kintsugi/~pine-bark?sref=pine-resin&amp;infuse=0.58&amp;pattern=seam&amp;slice=filmstrip">
                     <figure>
-                        <img src="/public/images/assets/illustrations/material-plum-diffusion-study-thumb.webp" srcset="/public/images/assets/illustrations/material-plum-diffusion-study-thumb.webp 256w, /public/images/assets/illustrations/material-plum-diffusion-study-display.webp 512w" sizes="(max-width: 42rem) 40vw, 11rem" width="256" height="256" alt="Plum and moss ink layers drifting across warm peach paper." decoding="async">
+                        <picture>
+                            <source type="image/avif" srcset="/public/images/assets/motifs/texture-pine-resin-display.avif 640w" sizes="(max-width: 42rem) 40vw, 11rem">
+                            <img src="/public/images/assets/motifs/texture-pine-resin-display.webp" width="640" height="640" alt="Warm amber pine resin rivets running in vertical seams across weathered sage-green bark." decoding="async">
+                        </picture>
                     </figure>
                     <span class="home-folio-preview__copy">
-                        <span class="home-folio-preview__kicker">Material study</span>
-                        <strong>Plum diffusion</strong>
-                        <span>Try the ink&nbsp;&rarr;</span>
+                        <span class="home-folio-preview__kicker">Living material</span>
+                        <strong>Pine resin seam</strong>
+                        <span>Riff the surface&nbsp;&rarr;</span>
                     </span>
                 </a>
                 </div>
@@ -183,13 +201,13 @@
                 <nav class="home-quick-start" aria-labelledby="home-compositions-title" data-spw-semantic-expression="studio[entry]{visual, story, web, language, practice}&lt;explore&gt;">
                     <p>
                         <strong>Give a world its look</strong>
-                        <span>Build an identity from texture, light, and color for print, profiles, or a live room.</span>
-                        <span class="home-quick-start__links"><a href="https://texture.website/">Texture ↗</a><a href="https://attention.productions/">Light ↗</a><a href="https://tealstripesvibes.com/">Color ↗</a><a href="/services/ecosystem/#event-themes">Explore theme kits</a></span>
+                        <span>Build an identity from texture, light, color, and temporal image seeds for print, profiles, or a live room.</span>
+                        <span class="home-quick-start__links"><a href="https://texture.website/">Texture ↗</a><a href="https://mutex.buzz/#image-seed">Seeds ↗</a><a href="https://attention.productions/">Light ↗</a><a href="https://tealstripesvibes.com/">Color ↗</a><a href="/design/materials/#living-edges">Living edges</a></span>
                     </p>
                     <p>
                         <strong>Give a story its home</strong>
-                        <span>Give a serial a cover, chapter pages, and a place readers can return to.</span>
-                        <span class="home-quick-start__links"><a href="https://lore.land/">Read Lore Land ↗</a><a href="/services/creator/#series-home">Plan a series home</a></span>
+                        <span>Give a serial or campaign a cover, living rooms, and a place readers can return to.</span>
+                        <span class="home-quick-start__links"><a href="/play/rpg-wednesday/">RPG Wednesday</a><a href="/play/rpg-wednesday/library/">Town Library</a><a href="/services/creator/#series-home">Plan a series home</a></span>
                     </p>
                     <p>
                         <strong>Make a system readable</strong>
@@ -217,7 +235,7 @@
                     <label class="spw-paste__title" id="home-paste-label" for="home-paste-source"><strong>Live seed · edit any line:</strong> Read its syntax in the parser or open its structure on the canvas.</label>
                     <textarea class="spw-paste__field" id="home-paste-source" name="spw_source" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off">#&gt;home_frame
 spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
-(production)season{ oct; nov; dec_21 }&lt;now&gt;
+(production)season{ oct; nov; dec_22 }&lt;now&gt;
 {d_omega} ~ &lt;boundary&gt;{omega}
 .about @now &lt;topics&gt; ~play @services</textarea>
                     <input type="hidden" name="spw_source_name" value="pasted.spw">
@@ -237,8 +255,8 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     <span id="home-note-atlas" data-spw-copy-unit="home.hook.note.atlas"><a href="#living-concepts">Jump to the atlas</a>.</span>
                 </p>
                 <p class="home-live-note home-production-note" id="home-live-note" data-spw-textual-role="note" data-spw-copy-unit="home.hook.live" data-spw-semantic-expression="(studio)now{ canvas, folios, story }&lt;practice&gt;" data-spw-operator="scene">
-                    <span id="home-live-season" data-spw-copy-unit="home.hook.live.season">In the studio · <time datetime="2026-12-21">December 21</time></span>
-                    <span id="home-live-close" data-spw-copy-unit="home.hook.live.close">I’m exploring how expressions can be read, changed, and handled like molecules. <a href="https://spw.quest/#try">Spw Quest</a> has worked edits to try, and <a href="https://factshift.center/">Factshift</a> lets you enter nested bodies, revisit them, and see how their parts move. Here, a long jump now folds up the sections it skips.</span>
+                    <span id="home-live-season" data-spw-copy-unit="home.hook.live.season">In the studio · <time datetime="2026-12-22">December 22</time></span>
+                    <span id="home-live-close" data-spw-copy-unit="home.hook.live.close">Four living materials now cut across <a href="/design/materials/#living-edges">Materials</a>, <a href="/topics/craft/#visual-dj">Visual DJ</a>, and <a href="https://texture.website/">texture.website</a> with social framing presets and a UI jazz pool. <a href="https://mutex.buzz/#image-seed">mutex.buzz</a> now steps a prime lock register into Midjourney V8.2 seeds, and <a href="/play/pie/">Pie</a> is playable in the browser.</span>
                     <span id="home-live-now" data-spw-copy-unit="home.hook.live.now"><a href="/now/#since-the-close">Read the latest studio notes →</a></span>
                 </p>
                 <details class="home-season-archive spw-inline-disclosure">
@@ -303,7 +321,7 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                                 <span class="spw-living-term" data-spw-living-term data-spw-concept="play">~play</span>: RPG Wednesday campaigns, <a href="/tools/character-sheet/#builder-form">character sheets</a>, and shared world lore — spotlighting <a href="#card-entry-rpgw">the table</a>, <a href="#town-library-gateway">the Town Library</a>, and <a href="#wonder-rewards">skill thanks</a>.
                             </p>
                             <p class="hook-sub">
-                                Follow <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/" data-spw-operator="value" data-spw-token="*rpg_wednesday">RPG Wednesday</a>, check rulings in the <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/library/" data-spw-operator="frame" data-spw-token="#&gt;town_library">Town Library</a>, or see how live chat shapes <a class="spw-chip" data-spw-handle="true" href="/about/domains/lore.land/" data-spw-operator="concept-edge" data-spw-token="&gt;lore.land">lore.land</a>.
+                                Follow <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/" data-spw-operator="value" data-spw-token="*rpg_wednesday">RPG Wednesday</a>, check rulings in the <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/library/" data-spw-operator="frame" data-spw-token="#&gt;town_library">Town Library</a>, or carry a level plate in <a class="spw-chip" data-spw-handle="true" href="/play/pie/" data-spw-operator="value" data-spw-token="*pie">Pie</a>.
                             </p>
                             <p class="home-seat-line" data-spw-operator="potential" aria-label="This seat as one Spw line: the seat, what it holds, where it leads"><code><span class="home-seat-line__subject">home</span><span class="home-seat-line__mode" title="the seat you chose">[play]</span><span class="home-seat-line__body" title="what this seat holds; words you hold on other pages join it here">{<span class="home-seat-line__held">table</span>}</span><a class="home-seat-line__next" href="/play/rpg-wednesday/" title="where this seat leads">&lt;session&gt;</a></code></p>
                         </section>
@@ -434,44 +452,47 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                 </aside>
             </div>
 
-            <aside class="home-hero-rail" aria-label="Logo concepts and a landing image">
+            <aside class="home-hero-rail" aria-label="Spwashi logo plate and featured studio scan">
             <figure class="home-brand-plate" data-spw-slot="figure">
-                <img
-                    src="/public/images/logo/spw-brand-plate.svg" width="960" height="640"
-                    alt="Spwashi logo plate showing the Spwashi mark and wordmark in teal and gold on a warm paper field." decoding="async" />
+                <a class="home-brand-plate__link" href="/design/logos/" aria-label="Open the Spwashi logo and mark archive">
+                    <img
+                        src="/public/images/logo/spw-brand-plate.svg" width="960" height="640"
+                        alt="Spwashi logo plate showing the Spwashi mark and wordmark in teal and gold on a warm paper field." decoding="async" fetchpriority="high" />
+                </a>
                 <figcaption class="home-brand-plate-links">
-                    <span class="home-brand-plate-links__label">Logo concepts</span>
-                    <a class="spw-chip" data-spw-handle="true" href="/public/images/logo/spwashi.logo-concept.common.png" data-spw-operator="potential" data-spw-action="explore">~common</a>
-                    <a class="spw-chip" data-spw-handle="true" href="/public/images/logo/spwashi.logo-concept.premium.png" data-spw-operator="potential" data-spw-action="explore">~premium</a>
+                    <span class="home-brand-plate-links__label">Logo &amp; marks</span>
+                    <a class="spw-chip" data-spw-handle="true" href="/design/logos/" data-spw-operator="frame" data-spw-action="address">#&gt;logo_system</a>
                     <a class="spw-chip" data-spw-handle="true" href="/design/logos/#logo-signature" data-spw-operator="value" data-spw-action="browse-folios" title="The mark, doodled in the scanned art">*in_the_scans</a>
                     <a class="spw-chip" data-spw-handle="true" href="/design/logos/#pwa-material-studies" data-spw-operator="frame" data-spw-action="address" aria-label="Explore the app icon studies">#&gt;app_studies</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/public/images/logo/spwashi.logo-concept.common.png" data-spw-operator="potential" data-spw-action="explore">~common</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/public/images/logo/spwashi.logo-concept.premium.png" data-spw-operator="potential" data-spw-action="explore">~premium</a>
                 </figcaption>
             </figure>
 
             <figure class="image-study topic-photo-card" data-spw-slot="figure" data-spw-image-prominence="supporting"
-                    data-spw-image-shape="landscape" data-spw-accent="resonance" data-spw-accent-palette="warm"
-                    data-spw-accent-anchor="occasion threshold celebration route" data-spw-accent-operator="surface"
-                    data-spw-semantic-expression="occasion[threshold]{celebrate{return}}">
+                    data-spw-image-shape="portrait" data-spw-accent="resonance" data-spw-accent-palette="cool"
+                    data-spw-accent-anchor="late night scene workshop spwashi logo moon green hill" data-spw-accent-operator="surface"
+                    data-spw-semantic-expression="workshop[scene]{logo; moon; cut}&lt;studio&gt;">
                 <picture>
                     <source
-                        srcset="/public/images/assets/folios/folio-octvember-novel-under-test-thumb.avif 256w,
-                                /public/images/assets/folios/folio-octvember-novel-under-test-display.avif 512w,
-                                /public/images/assets/folios/folio-octvember-novel-under-test-hero.avif 1024w"
-                        sizes="(max-width: 48rem) 92vw, 32rem"
+                        srcset="/public/images/assets/folios/folio-late-night-scene-workshop-thumb.avif 202w,
+                                /public/images/assets/folios/folio-late-night-scene-workshop-display.avif 405w,
+                                /public/images/assets/folios/folio-late-night-scene-workshop-hero.avif 809w"
+                        sizes="(max-width: 48rem) 92vw, 24rem"
                         type="image/avif">
                     <source
-                        srcset="/public/images/assets/folios/folio-octvember-novel-under-test-thumb.webp 256w,
-                                /public/images/assets/folios/folio-octvember-novel-under-test-display.webp 512w,
-                                /public/images/assets/folios/folio-octvember-novel-under-test-hero.webp 1024w"
-                        sizes="(max-width: 48rem) 92vw, 32rem"
+                        srcset="/public/images/assets/folios/folio-late-night-scene-workshop-thumb.webp 202w,
+                                /public/images/assets/folios/folio-late-night-scene-workshop-display.webp 405w,
+                                /public/images/assets/folios/folio-late-night-scene-workshop-hero.webp 809w"
+                        sizes="(max-width: 48rem) 92vw, 24rem"
                         type="image/webp">
-                    <img src="/public/images/assets/folios/folio-octvember-novel-under-test-display.webp"
-                         alt="White cut-paper cards on black lay out a Halloween season: Octvember, promo, launch, teasers, and a Novel Under Test flowing into an ePub"
-                         loading="lazy" decoding="async" width="512" height="405">
+                    <img src="/public/images/assets/folios/folio-late-night-scene-workshop-display.webp"
+                         alt="Laminated folio, moon over a green hill: black paper cutouts lettered in white read Late Night Scene Workshop with Spwashi and hand-drawn Spwashi logos"
+                         loading="lazy" decoding="async" width="405" height="512">
                 </picture>
                 <figcaption>
-                    <strong><a href="/design/folios/#folio-09">Occasion threshold<small> · on the shelf</small></a></strong>
-                    <span>A laminated folio lays a season out on cut paper: Octvember, the promo, the launch, the teasers, and a novel under test. A page can invite return, preparation, and shared practice before the next occasion arrives. <a href="/holidays/">The holidays page</a> keeps this season's practices.</span>
+                    <strong><a href="/design/folios/october-2026/#folio-1020-08">Late Night Scene Workshop<small> · October drop</small></a></strong>
+                    <span>Cut black paper over painted lilac sky and a dark green hill, testing the hand-drawn Spwashi mark alongside scene notes. Compare how the same stroke lives in the <a href="/design/logos/#logo-signature">logo signature archive</a> and <a href="/topics/craft/#visual-dj">Visual DJ</a>.</span>
                 </figcaption>
             </figure>
             </aside>
@@ -570,30 +591,33 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
             </li>
             <li tabindex="0" data-spw-lens-pass="studio">
                 <strong>Illustrators &amp; visual makers</strong>
-                <p>Browse laminated scan studies, character sheets, palette tests, and studio recipes.</p>
+                <p>Browse laminated scan studies, logo marks, living material cuts, Midjourney seed pools, and studio recipes.</p>
                 <p class="spw-role-hooks__routes">
-                    <a class="spw-chip" data-spw-handle="true" href="/design/folios/" data-spw-operator="concept-edge">&gt;folios</a>
-                    <a class="spw-chip" data-spw-handle="true" href="/tools/character-sheet/" data-spw-operator="perspective" data-spw-action="enter">@character</a>
-                    <a class="spw-chip" data-spw-handle="true" href="/recipes/" data-spw-operator="ground">.recipes</a>
-                    <a class="spw-chip" data-spw-handle="true" href="/topics/craft/" data-spw-operator="concept">&lt;craft</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/design/logos/" data-spw-operator="frame" data-spw-action="address">#&gt;logos</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/design/materials/#living-edges" data-spw-operator="substrate" data-spw-action="inspect">$living_edges</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/tools/midjourney/#reference-pool-jazz" data-spw-operator="potential" data-spw-action="explore">~jazz_pool</a>
+                    <a class="spw-chip" data-spw-handle="true" href="https://mutex.buzz/#image-seed" data-spw-operator="value" data-spw-action="materialize">*seed_forge</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/topics/craft/#visual-dj" data-spw-operator="concept">&lt;visual_dj</a>
                 </p>
             </li>
             <li tabindex="0" data-spw-lens-pass="reading play">
                 <strong>Writers &amp; worldbuilders</strong>
-                <p>Turn notebook fragments into serialized worlds, structured lore, and sharp editorial passes.</p>
+                <p>Turn notebook fragments into serialized worlds, structured lore, film beats, and sharp editorial passes.</p>
                 <p class="spw-role-hooks__routes">
                     <a class="spw-chip" data-spw-handle="true" href="/services/creator/#series-home" data-spw-operator="integration" data-spw-action="publish">^series_home</a>
-                    <a class="spw-chip" data-spw-handle="true" href="/about/domains/lore.land/" data-spw-operator="frame" data-spw-action="address">#&gt;lore_surface</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/topics/craft/" data-spw-operator="concept" data-spw-action="enter">&lt;author_craft</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/topics/film/" data-spw-operator="perspective" data-spw-action="enter">@film_pacing</a>
                     <a class="spw-chip" data-spw-handle="true" href="/services/ecosystem/#taste" data-spw-operator="value">*taste_pass</a>
                 </p>
             </li>
             <li tabindex="0" data-spw-lens-pass="play">
                 <strong>Players &amp; tabletop crews</strong>
-                <p>Follow live RPG Wednesday sessions whose rulings, characters, and library cards carry forward.</p>
+                <p>Follow live RPG Wednesday sessions whose rulings, characters, and library cards carry forward, or play Pie.</p>
                 <p class="spw-role-hooks__routes">
                     <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/" data-spw-operator="value" data-spw-action="materialize">*rpg_wednesday</a>
                     <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/library/" data-spw-operator="frame" data-spw-action="address">#&gt;town_library</a>
-                    <a class="spw-chip" data-spw-handle="true" href="/play/#media-cauldron" data-spw-operator="action">!media_cauldron</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/play/pie/" data-spw-operator="action">!pie_game</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/play/#media-cauldron" data-spw-operator="potential">~media_cauldron</a>
                 </p>
             </li>
         </ul>
@@ -626,59 +650,59 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                data-spw-semantic-expression="image[field]{hydrate{microcosm}}">
             <figure class="image-study home-microcosm-figure"
                     data-spw-image-prominence="supporting"
-                    data-spw-image-shape="square"
+                    data-spw-image-shape="portrait"
                     data-spw-accent="resonance"
                     data-spw-accent-palette="warm"
                     data-spw-semantic-expression="component[hydration]{canopy ~ system[local]}">
                 <picture>
                     <source
-                        srcset="/public/images/assets/folios/folio-components-domains-landing-features-thumb.avif 201w,
-                                /public/images/assets/folios/folio-components-domains-landing-features-display.avif 402w,
-                                /public/images/assets/folios/folio-components-domains-landing-features-hero.avif 803w"
+                        srcset="/public/images/assets/folios/folio-design-development-architecture-thumb.avif 201w,
+                                /public/images/assets/folios/folio-design-development-architecture-display.avif 401w,
+                                /public/images/assets/folios/folio-design-development-architecture-hero.avif 803w"
                         sizes="(max-width: 48rem) 92vw, 24rem"
                         type="image/avif">
                     <source
-                        srcset="/public/images/assets/folios/folio-components-domains-landing-features-thumb.webp 201w,
-                                /public/images/assets/folios/folio-components-domains-landing-features-display.webp 402w,
-                                /public/images/assets/folios/folio-components-domains-landing-features-hero.webp 803w"
+                        srcset="/public/images/assets/folios/folio-design-development-architecture-thumb.webp 201w,
+                                /public/images/assets/folios/folio-design-development-architecture-display.webp 401w,
+                                /public/images/assets/folios/folio-design-development-architecture-hero.webp 803w"
                         sizes="(max-width: 48rem) 92vw, 24rem"
                         type="image/webp">
-                    <img src="/public/images/assets/folios/folio-components-domains-landing-features-display.webp"
-                         alt="Laminated folio, white page with purple smears and tape: four kraft-backed lists name # widget Components, a # Domain arrow to SPWASHI.COM and its kin, @ overview to opportunities, and &amp; Landing Page to Application Portal"
-                         loading="lazy" decoding="async" width="402" height="512">
+                    <img src="/public/images/assets/folios/folio-design-development-architecture-display.webp"
+                         alt="Laminated folio with lavender and rust smears: lettered columns DESIGN, DEVELOPMENT, and ARCHITECTURE above an ink accessibility onboarding ramp"
+                         loading="lazy" decoding="async" width="401" height="512">
                 </picture>
                 <figcaption>
-                    <strong><a href="/design/folios/october-2026/#folio-1020-00">Components, domains, landing page features<small> · on the shelf</small></a></strong>
-                    <span>Components should feel like small local systems coming online: named in the hand that drew them, linked by arrows, and inspectable without losing their living shape.</span>
+                    <strong><a href="/design/folios/october-2026/#folio-1017-02">Design, development, architecture<small> · October drop</small></a></strong>
+                    <span>Three columns joined by an accessibility onboarding ramp: cover design, logo work, type systems, and beat sheets held on one studio sheet. Explore <a href="/topics/architecture/">Architecture</a> and <a href="/design/accessibility/">Accessibility</a>.</span>
                 </figcaption>
             </figure>
 
             <figure class="image-study home-microcosm-figure"
                     data-spw-image-prominence="supporting"
-                    data-spw-image-shape="square"
+                    data-spw-image-shape="portrait"
                     data-spw-accent="resonance"
                     data-spw-accent-palette="cool"
                     data-spw-semantic-expression="navigation[resonance]{paths[parallel]}">
                 <picture>
                     <source
-                        srcset="/public/images/assets/folios/folio-header-rod-menu-frame-thumb.avif 202w,
-                                /public/images/assets/folios/folio-header-rod-menu-frame-display.avif 404w,
-                                /public/images/assets/folios/folio-header-rod-menu-frame-hero.avif 807w"
+                        srcset="/public/images/assets/folios/folio-concept-topic-structure-quality-thumb.avif 200w,
+                                /public/images/assets/folios/folio-concept-topic-structure-quality-display.avif 399w,
+                                /public/images/assets/folios/folio-concept-topic-structure-quality-hero.avif 798w"
                         sizes="(max-width: 48rem) 92vw, 24rem"
                         type="image/avif">
                     <source
-                        srcset="/public/images/assets/folios/folio-header-rod-menu-frame-thumb.webp 202w,
-                                /public/images/assets/folios/folio-header-rod-menu-frame-display.webp 404w,
-                                /public/images/assets/folios/folio-header-rod-menu-frame-hero.webp 807w"
+                        srcset="/public/images/assets/folios/folio-concept-topic-structure-quality-thumb.webp 200w,
+                                /public/images/assets/folios/folio-concept-topic-structure-quality-display.webp 399w,
+                                /public/images/assets/folios/folio-concept-topic-structure-quality-hero.webp 798w"
                         sizes="(max-width: 48rem) 92vw, 24rem"
                         type="image/webp">
-                    <img src="/public/images/assets/folios/folio-header-rod-menu-frame-display.webp"
-                         alt="Laminated folio, purple and teal paint: @ HEADER, ROD, MENU, FRAME and FOCAL SQUARE point by arrows to &amp; . # @ * boxes, each tagged with three # words such as FONT TONE EMPHASIS, over a gridded plane and a maroon lozenge"
-                         loading="lazy" decoding="async" width="404" height="512">
+                    <img src="/public/images/assets/folios/folio-concept-topic-structure-quality-display.webp"
+                         alt="Laminated folio, deep teal and rose wash around a taped white card listing boxed < CONCEPT, ( TOPIC, { STRUCTURE, and [ QUALITY over # PRECISE, THOROUGH"
+                         loading="lazy" decoding="async" width="399" height="512">
                 </picture>
                 <figcaption>
-                    <strong><a href="/design/folios/october-2026/#folio-1018-03">Header, rod, menu, frame<small> · on the shelf</small></a></strong>
-                    <span>Navigation should keep neighboring paths legible: header, rod, menu and frame each point to a box of their own, and several routes can gather without collapsing into one label.</span>
+                    <strong><a href="/design/folios/october-2026/#folio-1020-14">Concept, topic, structure, quality<small> · October drop</small></a></strong>
+                    <span>Braces and angles map directly onto site rooms: <code>&lt;</code> for concept, <code>(</code> for topic, <code>{</code> for structure, and <code>[</code> for quality. See the live <a href="/topics/software/spw/">Spw operator atlas</a> and <a href="/design/ornaments/">Ornament map</a>.</span>
                 </figcaption>
             </figure>
         </aside>
@@ -691,62 +715,64 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                data-spw-semantic-expression="components[discover]{image, route, region}">
             <header class="home-component-discovery__header">
                 <p class="spec-kicker">Component discovery</p>
-                <h3 id="home-component-discovery-title">Find the page region by the component you want to touch.</h3>
+                <h3 id="home-component-discovery-title">Find the page region by the scan you want to touch.</h3>
             </header>
             <div class="home-component-discovery__grid">
-                <a class="home-discovery-card" href="/topics/software/algorithms/" data-spw-kind="card" data-spw-role="routing" data-spw-operator="probe" data-spw-lens-pass="systems"
-                   data-spw-accent-palette="cool" data-spw-accent-anchor="teal lattice amber nodes proof diagram constraint"
-                   data-spw-visual-cues="pink spatter four stacked ink boxes hash marks inspectable stack">
-                    <figure class="frame-card-media" data-spw-slot="figure" data-spw-image-discovery data-spw-discovery-label="Algorithm component" data-spw-discovery-title="Algorithm lattice" data-spw-discovery-why="Algorithm images route readers toward inspectable labs, proofs, and diagram components.">
-                        <img src="/public/images/assets/folios/folio-pink-hash-stack-display.webp"
-                             alt="A pink-spattered page framing a vertical stack of four ink boxes, each tagged with a hash mark"
+                <a class="home-discovery-card" href="/topics/software/spw/" data-spw-kind="card" data-spw-role="routing" data-spw-operator="probe" data-spw-lens-pass="systems"
+                   data-spw-accent-palette="cool" data-spw-accent-anchor="sage wash graph paper custom instructions unified augmentation language"
+                   data-spw-visual-cues="sage wash graph paper ink panels custom instructions braces operators">
+                    <figure class="frame-card-media" data-spw-slot="figure" data-spw-image-discovery data-spw-discovery-label="Augmentation language" data-spw-discovery-title="Custom instructions and augmentation language" data-spw-discovery-why="Operator diagrams route readers toward parser labs, brackets, and notation routes.">
+                        <img src="/public/images/assets/folios/folio-custom-instructions-augmentation-language-display.webp"
+                             srcset="/public/images/assets/folios/folio-custom-instructions-augmentation-language-display.webp 402w, /public/images/assets/folios/folio-custom-instructions-augmentation-language-hero.webp 804w"
+                             sizes="(max-width: 48rem) 46vw, 18rem"
+                             alt="Laminated folio, sage wash over graph paper: ink diagrams for Custom Instructions and Unified Augmentation Language with angle, round, curly, and square brackets"
                              loading="lazy" decoding="async" width="402" height="512">
                     </figure>
-                    <span class="frame-card-sigil" data-spw-slot="meta">?algorithm_labs</span>
-                    <strong data-spw-slot="header">Algorithm labs</strong>
-                    <span data-spw-slot="body">Four boxes stacked and hashed on a pink-spattered folio. Use when diagrams, proof cards, and software routes need to expose the moving parts.</span>
-                    <span class="home-discovery-card__cue">visual cue: stack / hash / proof pressure</span>
+                    <span class="frame-card-sigil" data-spw-slot="meta">?augmentation_language</span>
+                    <strong data-spw-slot="header">Notation &amp; syntax labs</strong>
+                    <span data-spw-slot="body">Brackets drawn over sage-washed graph paper. Use when custom instructions, parsers, and operator lattices need one visible grammar.</span>
+                    <span class="home-discovery-card__cue">visual cue: graph paper / four brace pairs / flow lines</span>
                 </a>
-                <a class="home-discovery-card" href="/topics/search/" data-spw-kind="card" data-spw-role="routing" data-spw-operator="ref" data-spw-lens-pass="reading systems"
-                   data-spw-accent-palette="cool" data-spw-accent-anchor="blue wash question marks wonder forms return"
-                   data-spw-visual-cues="blue violet wash faint pencil lore cloud question marks wonder forms">
-                    <figure class="frame-card-media" data-spw-slot="figure" data-spw-image-discovery data-spw-discovery-label="Lore cloud" data-spw-discovery-title="Lore cloud, wonder forms" data-spw-discovery-why="Questions surfacing through a wash make search, rediscovery, and route-neighbor flows easier to remember.">
-                        <img src="/public/images/assets/folios/folio-lore-cloud-wonder-forms-display.webp"
-                             srcset="/public/images/assets/folios/folio-lore-cloud-wonder-forms-display.webp 512w, /public/images/assets/folios/folio-lore-cloud-wonder-forms-hero.webp 1024w"
+                <a class="home-discovery-card" href="/tools/midjourney/#reference-pool-jazz" data-spw-kind="card" data-spw-role="routing" data-spw-operator="ref" data-spw-lens-pass="studio systems"
+                   data-spw-accent-palette="warm" data-spw-accent-anchor="cutouts yellow note mindful prompting music typewriter midjourney"
+                   data-spw-visual-cues="cutouts clear sheet yellow card mindful prompting typewriter music midjourney">
+                    <figure class="frame-card-media" data-spw-slot="figure" data-spw-image-discovery data-spw-discovery-label="Mindful prompting" data-spw-discovery-title="Mindful prompting, sequencing honk" data-spw-discovery-why="Cutout prompts route readers straight to the Midjourney bench and reference pool.">
+                        <img src="/public/images/assets/primes/prime-mindful-prompting-sequencing-honk-display.webp"
+                             srcset="/public/images/assets/primes/prime-mindful-prompting-sequencing-honk-display.webp 512w, /public/images/assets/primes/prime-mindful-prompting-sequencing-honk-hero.webp 1024w"
                              sizes="(max-width: 48rem) 46vw, 18rem"
-                             alt="Blue and violet wash over faint pencil: a lore cloud, question marks, and wonder forms showing through"
+                             alt="Cutouts on a clear sheet: music notes over a typewriter, a yellow card reading Credit limits encourage MINDFUL PROMPTING, and Midjourney notes"
                              loading="lazy"
                              decoding="async"
                              width="512"
-                             height="404">
+                             height="338">
                     </figure>
-                    <span class="frame-card-sigil" data-spw-slot="meta">~search_threads</span>
-                    <strong data-spw-slot="header">Search and return</strong>
-                    <span data-spw-slot="body">Blue wash, faint pencil, question marks still surfacing. Use when vocabulary, route memory, or later rediscovery should stay traceable.</span>
-                    <span class="home-discovery-card__cue">visual cue: wash / question mark / what surfaces</span>
+                    <span class="frame-card-sigil" data-spw-slot="meta">~mindful_prompting</span>
+                    <strong data-spw-slot="header">Midjourney &amp; seed pools</strong>
+                    <span data-spw-slot="body">Cutouts on a clear sheet naming why limits sharpen craft. Open the reference pool, living-material cuts, and temporal seed forge.</span>
+                    <span class="home-discovery-card__cue">visual cue: cutout cards / prompt limits / sequencing</span>
                 </a>
-                <a class="home-discovery-card" href="/care/" data-spw-kind="card" data-spw-role="routing" data-spw-operator="perspective" data-spw-lens-pass="reading studio"
-                   data-spw-accent-palette="warm" data-spw-accent-anchor="ink cabinet drawers slots pink sea-green wash"
-                   data-spw-visual-cues="ink drawn cabinet drawers and slots pink sea green wash small lettering">
-                    <figure class="frame-card-media" data-spw-slot="figure" data-spw-image-discovery data-spw-discovery-label="Care protocol" data-spw-discovery-title="factshift cabinet" data-spw-discovery-why="Care images route readers toward protocols, translation cards, and low-friction next moves.">
-                        <img src="/public/images/assets/folios/folio-factshift-cabinet-display.webp"
-                             srcset="/public/images/assets/folios/folio-factshift-cabinet-display.webp 398w, /public/images/assets/folios/folio-factshift-cabinet-hero.webp 795w"
+                <a class="home-discovery-card" href="/design/materials/#living-edges" data-spw-kind="card" data-spw-role="routing" data-spw-operator="substrate" data-spw-lens-pass="studio reading"
+                   data-spw-accent-palette="cool" data-spw-accent-anchor="teal swirl white arcs hatched mark living edges"
+                   data-spw-visual-cues="teal grey green swirl white arcs hatched mark painted folio">
+                    <figure class="frame-card-media" data-spw-slot="figure" data-spw-image-discovery data-spw-discovery-label="Living surfaces" data-spw-discovery-title="Teal swirl with white arcs" data-spw-discovery-why="Surface movement routes readers to living material cuts, masks, and palette studies.">
+                        <img src="/public/images/assets/folios/folio-teal-swirl-white-arcs-display.webp"
+                             srcset="/public/images/assets/folios/folio-teal-swirl-white-arcs-display.webp 404w, /public/images/assets/folios/folio-teal-swirl-white-arcs-hero.webp 808w"
                              sizes="(max-width: 48rem) 46vw, 18rem"
-                             alt="The factshift.com interface drawn as a folio: its name and a wide panel over a grid of keys, washed in sea green and pink"
+                             alt="Laminated folio, teal and grey-green paint swirled in a wide circle with two crisp white arcs and a white hatched mark at lower left"
                              loading="lazy"
                              decoding="async"
-                             width="398"
+                             width="404"
                              height="512">
                     </figure>
-                    <span class="frame-card-sigil" data-spw-slot="meta">@care_protocols</span>
-                    <strong data-spw-slot="header">Care protocols</strong>
-                    <span data-spw-slot="body">Ink drawers under a pink and sea-green wash, one slot at a time. Use when the interface should reduce pressure before it asks for a bigger decision.</span>
-                    <span class="home-discovery-card__cue">visual cue: cabinet / drawer / one slot at a time</span>
+                    <span class="frame-card-sigil" data-spw-slot="meta">$living_materials</span>
+                    <strong data-spw-slot="header">Living material edges</strong>
+                    <span data-spw-slot="body">Swirled teal paint and crisp white arcs. Compare pine resin, cicada wing, mycelium paper, and honeycomb wax across light and dark rooms.</span>
+                    <span class="home-discovery-card__cue">visual cue: teal swirl / white arcs / edge geometry</span>
                 </a>
-                <a class="home-discovery-card" href="/about/#boonhonk-register" data-spw-kind="card" data-spw-role="routing" data-spw-operator="stream" data-spw-lens-pass="play"
-                   data-spw-accent-palette="bright" data-spw-accent-anchor="marker sliders operator sigils honk tower"
+                <a class="home-discovery-card" href="/topics/craft/#visual-dj" data-spw-kind="card" data-spw-role="routing" data-spw-operator="stream" data-spw-lens-pass="play studio"
+                   data-spw-accent-palette="bright" data-spw-accent-anchor="marker sliders operator sigils honk tower visual dj"
                    data-spw-visual-cues="marker drawn mixing board sliders operator sigils arrows tower honk label">
-                    <figure class="frame-card-media" data-spw-slot="figure" data-spw-image-discovery data-spw-discovery-label="Register component" data-spw-discovery-title="Honk mixing board" data-spw-discovery-why="Register images help playful system behavior stay concrete enough to inspect.">
+                    <figure class="frame-card-media" data-spw-slot="figure" data-spw-image-discovery data-spw-discovery-label="Visual DJ" data-spw-discovery-title="Honk mixing board" data-spw-discovery-why="Mixing board studies connect directly to the live Visual DJ folio mixer.">
                         <img src="/public/images/assets/folios/folio-honk-mixing-board-display.webp"
                              srcset="/public/images/assets/folios/folio-honk-mixing-board-display.webp 512w, /public/images/assets/folios/folio-honk-mixing-board-hero.webp 1024w"
                              sizes="(max-width: 48rem) 46vw, 18rem"
@@ -756,10 +782,10 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                              width="512"
                              height="401">
                     </figure>
-                    <span class="frame-card-sigil" data-spw-slot="meta">*boonhonk_register</span>
-                    <strong data-spw-slot="header">Playful registers</strong>
-                    <span data-spw-slot="body">Marker sliders, each wearing a sigil, feeding a tower marked HONK. Use when a mix should travel from a named handle to a replayable beat.</span>
-                    <span class="home-discovery-card__cue">visual cue: sliders / sigils / honk tower</span>
+                    <span class="frame-card-sigil" data-spw-slot="meta">*visual_dj_desk</span>
+                    <strong data-spw-slot="header">Visual DJ &amp; folio mixing</strong>
+                    <span data-spw-slot="body">Marker sliders wearing sigils feeding a tower. Layer two archive scans, pick a living cut, sweep a directional lamp, and save a cue.</span>
+                    <span class="home-discovery-card__cue">visual cue: sliders / crossfader / lamp angle</span>
                 </a>
             </div>
         </aside>
@@ -779,11 +805,14 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                 <p>The name is the room. Pictures that already have a room sit in the <a href="/tools/midjourney/#specimen-gallery">specimen gallery</a>.</p>
             </header>
             <ul class="spw-route-bridge__links" data-spw-box-model="route-choice-field" data-spw-composition-flow="grid" data-spw-pack="compact dense">
+                <li><a href="/design/logos/" data-spw-operator="frame"><strong>Logos &amp; marks</strong><span>The Spwashi stroke in vector, scans, and app icons.</span></a></li>
+                <li><a href="/design/materials/#living-edges" data-spw-operator="substrate"><strong>Materials</strong><span>Four living edges, contact sheets, and surface physics.</span></a></li>
+                <li><a href="/topics/math/number-theory/" data-spw-operator="wonder"><strong>Number theory</strong><span>Modular clocks, coprime strides, and prime residues.</span></a></li>
+                <li><a href="/topics/architecture/" data-spw-operator="route"><strong>Architecture</strong><span>Thresholds, rooms, and load-bearing hierarchy.</span></a></li>
+                <li><a href="/topics/fields/geology/" data-spw-operator="route"><strong>Geology</strong><span>Strata, seams, and slow physical memory.</span></a></li>
+                <li><a href="/topics/biochemistry/" data-spw-operator="route"><strong>Biochemistry</strong><span>Metabolic pathways, thresholds, and cellular craft.</span></a></li>
                 <li><a href="/topics/software/" data-spw-operator="route"><strong>Software</strong><span>Runtimes, the parser, and component grammar.</span></a></li>
-                <li><a href="/topics/software/algorithms/" data-spw-operator="route"><strong>Algorithms</strong><span>The lattice, when a concept needs a visible structure.</span></a></li>
-                <li><a href="/topics/nutrition/" data-spw-operator="route"><strong>Nutrition</strong><span>The sunflower spiral, where a meal starts.</span></a></li>
-                <li><a href="/topics/fields/culture/" data-spw-operator="route"><strong>Culture</strong><span>Traditions I have met, and what is not mine to claim.</span></a></li>
-                <li><a href="/topics/pedagogy/" data-spw-operator="route"><strong>Learning science</strong><span>A scaffold, a retrieval, and a public artifact.</span></a></li>
+                <li><a href="/topics/craft/#visual-dj" data-spw-operator="route"><strong>Craft &amp; Visual DJ</strong><span>Author craft beside the interactive folio mixer.</span></a></li>
                 <li><a href="/recipes/" data-spw-operator="route"><strong>Recipes</strong><span>A dish as a system you can cook.</span></a></li>
                 <li><a href="/play/rpg-wednesday/" data-spw-operator="route"><strong>RPG Wednesday</strong><span>The table: a session, a cast, and what the week tested.</span></a></li>
             </ul>
@@ -1014,17 +1043,19 @@ spwashi@home{ software, art ~&gt; print }&lt;tradition&gt;
                     <a href="https://texture.website" id="card-entry-texture" data-spw-operator="surface">
                         <figure class="spw-card__media frame-card-media" data-spw-slot="figure">
                             <img
-                                src="/public/images/assets/folios/folio-rust-yellow-blocks-weathered-display.webp"
-                                alt="Pale yellow and white blocks on violet, weathered with rust, orange, and pink"
+                                src="/public/images/assets/folios/folio-teal-swirl-white-arcs-display.webp"
+                                srcset="/public/images/assets/folios/folio-teal-swirl-white-arcs-display.webp 404w, /public/images/assets/folios/folio-teal-swirl-white-arcs-hero.webp 808w"
+                                sizes="(max-width: 48rem) 46vw, 18rem"
+                                alt="Laminated folio, teal and grey-green paint swirled in a wide circle with two white arcs and a white hatched mark"
                                 loading="lazy"
                                 decoding="async"
-                                width="512"
-                                height="399"
+                                width="404"
+                                height="512"
                             />
                         </figure>
                         <span class="frame-card-sigil" data-spw-slot="meta">&gt;texture_surface</span>
                         <strong data-spw-slot="header">Texture surface</strong>
-                        <span data-spw-slot="body">Name a material, light it, wear it: a prompt and a tile to hand an image model.</span>
+                        <span data-spw-slot="body">Living materials, social framing presets, and UI jazz tiles to hand an image model.</span>
                     </a>
                 </article>
             </div>
