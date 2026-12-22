@@ -24,7 +24,7 @@
 operation = "contract"
 fixity = "tending"
 
-expression = material[optics]{transmission.specular.shadow}<surface>
+expression = %canopy(arrival) ^ %material{ transmission, specular, blur } ~> .surface[rest ~ lift] <tactile>
 
 ^"pairing"{
   ~#note: "Two halves of one model, authored separately and only now named together."
@@ -69,6 +69,12 @@ expression = material[optics]{transmission.specular.shadow}<surface>
     seed = `data-spw-image-key || data-spw-seed || id`
     ~#note: "crop, opacity, and saturate on one axis. charge and hold-to-visit raise the coefficient; they are not a third rest-state. Runtime must not overwrite the authored family."
     consumers = #[`hover fine-pointer`, `focus-within`, `data-spw-gesture charging|armed`, `data-spw-hold-state arming`, `data-spw-image-state primed|engaged`][reg=set]
+  }[reg=facet]
+  pleat: .{
+    owner = `public/css/effects/crossing.css`
+    role = `transient folded-paper overlay (.spw-crossing-pleat) painting skipped sections after a >1.5-screen jump (816fe0e09)`
+    optics = `alternating lit (--spw-crossing-paper) and turned (9% oklab ink mix --spw-crossing-shade) gradients; contain: strict; pointer-events: none`
+    ~#note: "Not a third component rest-state: pleats paint over an already-landed page and vanish on rest or first input."
   }[reg=facet]
 }
 

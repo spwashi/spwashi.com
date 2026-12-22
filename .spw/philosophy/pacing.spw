@@ -37,11 +37,14 @@
 @component_biome_css: ~"../../public/css/systems/component-biome.css"
 @module_loader: ~"../../public/js/runtime/orchestration/loader.js"
 @page_state: ~"../../public/js/runtime/page/page-state.js"
+@landing_js: ~"../../public/js/kernel/landing.js"
+@crossing_js: ~"../../public/js/kernel/crossing.js"
+@crossing_css: ~"../../public/css/effects/crossing.css"
 
 operation = "prime"
 fixity = "experimental"
 
-expression = pacing[visit]{distribute.withhold.settle}<falsify>
+expression = ~potential[visit]{ duration; latency; cadence; arc } ~> @reader(dwell ~ crossing) <falsify>
 
 ^"thesis"{
   claim: "Pacing is the distribution of potential across a visit. Duration is only how long a single crossing takes. The corpus has had a duration vocabulary since the beginning and has never had a pacing one, which is why every timing question has been answered with a number of milliseconds."
@@ -132,6 +135,13 @@ expression = pacing[visit]{distribute.withhold.settle}<falsify>
   cadence_says_no_to_itself = `While the toggle route menu is open, idle mounting waits and the beat rests (kernel/navigation-chrome.js whenRouteMenuCloses, isRouteMenuOpen): cadence refusing the page's own atmosphere so a destination stays one step away.`
   engagement_is_authored_latency = `A module that answers a reader may wait for engagement instead of arriving (catalog engages, kernel/engagement.js). Its latency becomes the reader's approach: primed when a touch lands, discharged when intent resolves. A touch that becomes a scroll is not an engagement.`
   still_open = `3.6–6.6s remained after the fences, behind other modules' pointer handlers and the boot tail. The reader's latency is the measure the runtime work is judged by.`
+}
+
+^"epistemic_inertia_and_crossing_2026_12"{
+  ~#note: "Promoted from shipped runtime physics in @landing_js (5746d94dc) and @crossing_js + @crossing_css (816fe0e09)."
+  destination_first = `In-page jumps past LONG_JUMP_SCREENS (1.5 viewports) seat at the target immediately rather than gliding across offscreen content-visibility placeholders (16rem frames whose hydration pushed smooth-scroll landings up to 39,855px short and spent up to 9s rendering unrequested frames). @landing_js holds the target seat across post-arrival ResizeObserver growth for up to LANDING_HOLD_MS (10s), releasing immediately on wheel, touchstart, keydown, or pointerdown.`
+  epistemic_inertia = `Immediate arrival alone hides how much page was crossed. @crossing_js measures the skipped sections (main section[id], main .spw-frame) and folds them shut over the landed destination as paper pleats (@crossing_css, deferred so core.css adds 0 bytes). Each section's word weight is discounted by readShareOf — the fraction of its height held still on screen for at least READ_MS (1200ms), down to READ_SHARE (0.12). Ground already dwelled on barely creases; unread ground resists on a logarithmic 200-780ms curve (crunchOf, with pleat height and duration proportional to sqrt(weight)).`
+  reduced_motion_confirmation = `Under prefers-reduced-motion (or on the first wheel, touch, key, or pointer press), pleats never paint or vanish at once while @landing_js preserves immediate arrival and growth-compensated seating. Duration drops to zero while latency, order, and destination fidelity hold — confirming ^"reduced_motion_is_a_register" in production code.`
 }
 
 # ── Wonders ────────────────────────────────────────────────────

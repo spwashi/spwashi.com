@@ -16,6 +16,12 @@
 @site_semantics: ~"../conventions/site-semantics.spw"
 @cognitive_surface: ~"../philosophy/cognitive-surface.spw"
 @spatial_grammar: ~"../philosophy/spatial-grammar.spw"
+@landing_js: ~"../../public/js/kernel/landing.js"
+@crossing_js: ~"../../public/js/kernel/crossing.js"
+@crossing_css: ~"../../public/css/effects/crossing.css"
+
+operation = "prime"
+fixity = "tending"
 
 expression = ~approach(distance){ ground; threshold; arrival } ~> @reader <felt>
 
@@ -67,6 +73,15 @@ approach_phases: .{
    `a breadcrumb that is truly a trail, not just a URL path`
   ][reg=set]
   attention_mode = `integrating, carrying something away, settling`
+ }[reg=facet]
+ intra_page_crossing = .{
+  role = `Compressed traverse across skipped territory (>1.5 screens) inside a long route (@landing_js + @crossing_js + @crossing_css).`
+  visual_forms = #[
+   `destination seats on the first painted frame and holds through content-visibility frame hydration`,
+   `passed-over sections stand briefly as alternating lit/shaded paper pleats below the header (contain: strict, pointer-events: none) and fold toward the departure edge`,
+   `fold duration and pleat thickness scale by unread word mass (dwelled ground discounts to 0.12 weight; reduced motion skips pleats altogether)`
+  ][reg=set]
+  attention_mode = `arrived at target while registering the weight of skipped ground`
  }[reg=facet]
 }[reg=facet]
 

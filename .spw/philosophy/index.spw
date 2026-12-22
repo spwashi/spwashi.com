@@ -21,9 +21,15 @@
 @style_development: ~"../conventions/style-development.spw"
 @operator_typography: ~"../language/operator-typography.spw"
 @alignment_audit: ~"../audits/aesthetic-alignment-2026-08.spw"
+@low_sight: ~"../caches/low-sight-wonder-2026-11.spw"
 @valence_kb: ~"../_workbench/.agents/kb/valence.spw"
 @brace_physics: ~"../_workbench/.spw/registries/brace-physics.spw"
 @precipitates: ~"../_workbench/.spw/runtime/precipitates.spw"
+
+operation = "align"
+fixity = "tending"
+
+expression = ?philosophy[canon]{ @spatial_grammar ~> @one_physics ~> @wonder_doctrine ~> @pacing } <falsifiable>
 
 dispatch: .{
  spirit_cycle = @spirit_cycle
@@ -65,7 +71,7 @@ reading_order: .{
 open_across_documents: #[
  .{ ask = `How does the valence pentad (boon, bane, bone, bonk, honk) map onto the spirit-cycle phases?`, answered = @one_physics, answer = `It does not, and should not. The pentad is a sign on charge — what kind of difference this is. The arc is a position along distance — how far through the visit. Different terms of the one rule, so a mapping between them is a category error; any valence can occur at any arc position.` },
  .{ ask = `Is wonder a property of the surface, the visitor, or the relationship between them?`, see = @wonder_doctrine, note = `The doctrine carries the probe at #>wonder_doctrine_1. Its five tests all measure the reader derivation rather than the designer intent, which is itself an argument for the third option. Four English uses — page questions, runtime field, probe operator, doctrine test — stay distinct: @wonder_architecture#coordinates.` },
- .{ ask = `What is the relationship between spatial grammar and accessibility — does the spatial model make the site more or less accessible?` },
+ .{ ask = `What is the relationship between spatial grammar and accessibility — does the spatial model make the site more or less accessible?`, see = @low_sight, note = `December 2026 runtime/CSS commits establish the boundary: spatial cues must ride orthogonal channels (reduced-motion preserves order and landing hold via @pacing#epistemic_inertia_and_crossing_2026_12; crossing pleats are unannounced paint-only overlays; nested native controls claim press/keys/focus inside figures; stepped charge states ramp ink contrast >= 7.39:1). Spatial grammar helps accessibility when consequence tracks semantic HTML and never relies on colour or motion alone.` },
  .{ ask = `How does the cognitive-surface model change when the visitor is the author rather than the reader?` },
  .{ ask = `When the site hosts another language through Spw, is the resulting surface more or less cognitively demanding?` },
  .{ ask = `How much timed variation is enough to create return value without making the site feel unstable?`, see = @timing_data_localization },

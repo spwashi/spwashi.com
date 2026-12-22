@@ -19,6 +19,8 @@
 operation = "prime"
 fixity = "experimental"
 
+expression = terminal[operator] & channel[region] ~> ^field(charge ~ contrast) <progressive>
+
 ^"thesis"{
   claim: "Spw already names electrostatics. The error is restating the physics on every node. An operator is a terminal. An interaction is how the terminal arms. A region is the material the current runs through. Discharge kind is inferred from the operator; phase is written by runtime; channeling is the region's hold."
   refuse: "Do not author data-spw-charge, data-spw-discharge-kind, and a hardcoded sigil implication on the same chip. That is three stickers for one terminal."
@@ -83,4 +85,10 @@ fixity = "experimental"
 ^"hardcoded_sigil"{
   error: "A visible `#>` that does not address, or an `@` that hides three other seats, taught leftover alias. The sigil is the terminal; the implication is the operator table, not a parallel attribute."
   fix: "If the mark is on the page, CSS and runtime should be able to infer discharge from it. Motif chips may keep data-spw-motif as a literary register. They should not also restick the discharge kind unless the operator is missing."
+}
+
+^"nested_dipoles_and_contrast_2026_12"{
+  inner_shielding: "An inner native control (`NATIVE_CONTROL_SELECTOR`) inside a holdable figure or charged container shields the outer dielectric: pressing or keying the inner control must not arm the outer host, and `focusout` must ignore focus moving to another node still inside the host (`!host.contains(relatedTarget)`, a4f28202d)."
+  chord_immunity: "Discrete charge steppers (`[data-charge-step]`, unmodified `+`, `=`, `-` keys) must yield to modified browser chords (`metaKey`, `ctrlKey`, `altKey` such as Cmd/Ctrl+= zoom) and editable inputs (dcc4f14f9)."
+  contrast_ramp: "Raising container charge toward `manifest` must mix title and indicator ink toward `--ink-strong` so contrast never drops below 4.5:1 across light or dark themes (dcc4f14f9 lifted `/design/materials/` from 2.69:1 to >= 7.39:1)."
 }

@@ -42,11 +42,13 @@
 @play_css: ~"../../public/css/routes/surfaces/play.css"
 @blog_frames_css: ~"../../public/css/routes/surfaces/blog-frames.css"
 @prepaint_state: ~"../../public/js/runtime/arrival/prepaint-state.js"
+@crossing_js: ~"../../public/js/kernel/crossing.js"
+@crossing_css: ~"../../public/css/effects/crossing.css"
 
 operation = "align"
 fixity = "experimental"
 
-expression = physics[one]{rule.register.decline}<falsify>
+expression = ~difference(@boundary) ~> ^registers{ electrostatics, optics, ecology, chemistry, field } <falsify>
 
 ^"thesis"{
   claim: "Nothing on this site happens without a potential difference across a boundary. That is the whole physics. Charge, liminality, saturation and phase are its measurable terms; electrostatics, optics, ecology, solution chemistry and field are five registers that describe it, each specialised to a different term. They have coexisted without contradiction for the reason that has never been written down: they were never rival accounts of the same thing."
@@ -184,6 +186,7 @@ expression = physics[one]{rule.register.decline}<falsify>
   ~#note: "Open questions in @philosophy_index and elsewhere that follow from the above. Recorded so the index can retire them rather than carry them indefinitely."
   valence_pentad = `"How does the valence pentad (boon, bane, bone, bonk, honk) map onto the spirit-cycle phases?" — It does not, and should not. The pentad is a sign on charge (what kind of difference this is); the arc is a position along distance (how far through the visit). They are different terms of the rule, so a mapping between them would be a category error. Any of the five valences can occur at any of the five arc positions.`
   fragments = `@cognitive_surface hypothesises that a session gets fragments of the cycle and that arrival chooses the fragment. Consistent with this document: arrival is a difference event and the arc is a distance axis, so an arrival can place a reader anywhere on the arc without traversing it. The fragment is not a failure of the cycle; it is what the physics predicts.`
+  optics_and_crossing_2026_12 = `In @crossing_js + @crossing_css (816fe0e09), optics and pacing compose across a long in-page jump without optics acquiring a rival time rule: optics gives alternating pleat faces their lit and turned paper contrast (9% oklab ink mix), while @pacing owns the logarithmic 200-780ms fold weighted by unread words. Specialised silence holds in production.`
 }
 
 # ── Wonders ────────────────────────────────────────────────────

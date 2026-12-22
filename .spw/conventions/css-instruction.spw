@@ -8,6 +8,11 @@
 #:operation #!contract
 #:fixity #!stable
 
+operation = "contract"
+fixity = "stable"
+
+expression = .sheet[owner]{ identity ~> layout; state ~> paint } ~> @layer(cascade ~ delivery) <diagnosable>
+
 ^"purpose"{
   statement: "Every CSS file should teach its ownership boundary before it styles a surface."
   useful_for_instruction: "A reader should be able to open the file, identify the semantic source of truth, and know where a related change belongs."
@@ -107,6 +112,8 @@
 
 ^"spread_columns"{
   claim: "In a spread, columns are opt-in. A region spans the full measure until it asks for a column, so a new region never lands in a column its copy was not written for."
+  multi_track_default: "In an asymmetric multi-track cluster grid (e.g., 12 tracks), default children to full measure (`grid-column: 1 / -1`) and opt specific paired items into narrow track spans (`7` / `5`), rather than maintaining an opt-in full-width ID list."
+  receipt_9115f9a17: "2026-12-21: `#compose-a-bundle` joined `/services/`'s 12-track offerings cluster without being added to its full-width selector list, silently auto-placing into track 1 alone (78px wide, 50,101px tall, 85,000px page) while `check:local` stayed green."
 }
 
 ^"spacing_contract"{
@@ -130,6 +137,8 @@
   pressed_rule: "Pressed and selected states should read as semantic commitment, not generic glow. Use aria-pressed, aria-current, aria-expanded, data-spw-grounded, data-spw-pinned, or data-spw-chrome-state when those contracts fit."
   dismissal_rule: "Dismissal is a state transition with restoration semantics. If a popup, island, notice, or card can disappear, the CSS should leave a clear return path or a compact state marker."
   timing_rule: "Microinteractions should settle quickly enough to support reading. Richer transitions may be used for inspection or arrangement, but reduced-motion users must receive immediate, legible state changes."
+  nested_carrier_rule: "When an interactive carrier (such as a holdable figure or steppable card) contains a native control (`NATIVE_CONTROL_SELECTOR`), pointer press, `Enter`/`Space`, and intra-host focus moves (`host.contains(relatedTarget)` on `focusout`) belong to the inner control without arming or disarming the outer carrier (a4f28202d). Unmodified key steppers (`+`, `=`, `-`) must ignore browser/OS chords (`metaKey`, `ctrlKey`, `altKey`) and editable targets (dcc4f14f9)."
+  charge_contrast_rule: "Stepping charge states (`latent -> armed -> manifest`) must keep text and state-word contrast >= 4.5:1 in both light and dark modes by ramping ink toward `--ink-strong` as background charge rises (dcc4f14f9 raised `/design/materials/` titles from 2.69:1 to >= 7.39:1)."
 }
 
 ^"accessible_route_sweep"{
