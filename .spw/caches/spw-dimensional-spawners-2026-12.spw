@@ -11,7 +11,7 @@
 #:fixity #!experimental
 #:layer #!pragmatics
 
-expression = scripts[spawn]{seed.compile.probe.wonder}<dimensionality>
+expression = .seed[spw] ~> !compile{ html & @cascade } ~> ?probe <dimensionality>
 
 summary = #[
   `This repo already has rich sensing and projection scripts (spw-routes, spw-dimensional-index, spw-precipitate, wonder, audit:spw-tree, compile-spw-cms), yet only three CMS seeds compile .spw straight into scripts-off interactive HTML.`,
@@ -73,10 +73,10 @@ fixity = "experimental"
 }[reg=facet]
 
 ^"agent_extension_playbook"{
-  orientation = `1. Run npm run audit:spw-tree -- --check, npm run spw:integrity, and npm run wonder:measures. 2. Check git status --short (concurrent tree; never git stash). 3. Open @owner_registry to confirm single ownership.`
-  pick_one_scene = `Each commit is one scene: symbol[scope] short claim, body explaining why, and one #[episode]{ ~[scene]{} ![change]{} *[verify]{} }. Separate .spw hygiene, wonder model, runtime/CSS patches, and route HTML into distinct commits.`
+  orientation = `1. Run npm run sense -- find <words> to locate the right instrument or Open-first doc, plus npm run audit:spw-tree -- --check and npm run wonder:measures. 2. Check git status --short (concurrent tree; never git stash). 3. Open @owner_registry to confirm single ownership.`
+  pick_one_scene = `Each commit is one operation and one scene: symbol[scope] short claim, body explaining why, and one #[episode]{ ~[scene]{} ![change]{} *[verify]{} }. Separate .spw hygiene, wonder model, runtime/CSS patches, and route HTML into distinct commits.`
   write_quality_wonders = `Every new wonder declares #:depth (6+2 core), ~#lens (8 core, optional colon qualifier), ~#with @ref, ~#hypothesis, ~#expect, ~#probe(run|read) + !probe{}, ~#unblocks, and $%[...].`
-  parse_before_commit = `Verify touched .spw files with public/js/semantic/spw-workbench-reader.js parse() expecting success: true, completeness.complete: true, proseFallback: false, errors: 0, warnings: 0.`
+  parse_before_commit = `Run npm run sense -- spw <files> and npm run sense -- diff --run <files> (plus strict public/js/semantic/spw-workbench-reader.js parse() expecting success: true, completeness.complete: true, proseFallback: false, errors: 0, warnings: 0).`
   creative_lanes = #[
     `Grok / rapid experiments: prototype one S1 expression dial or S2 motif seed behind a query flag or on a clean /design/ specimen.`,
     `Claude / coherence & review: consolidate route tables (P1), trim duplicated prose frames into slot cards (P4), and reconcile wonder lifecycle verdicts.`,
@@ -87,7 +87,7 @@ fixity = "experimental"
 
 ^"open_maintenance_items"{
   durable_files_over_400 = `audit:spw-tree flags 9 durable files over 400 lines (site-semantics 1484, workbench-report 616, cognitive-navigation 567, operator-semantics 512, graph 476, product-lines 455, spw-architecture-ecology 454, component-region-personality 425, site 415). Split only by semantic sub-owner when a task already touches that file.`
-  unindexed_creative_trees = `ecosystem-in-spw-2026-11/ (7 files lacking # title and #:layer), production/lore-land/ (15 files without index.spw), and production/post-nut-clarity/e01-no-thank-you.spw remain intentionally untouched until an owner pass reads their chapters.`
+  tree_hygiene_status = `Resolved 2026-12-21: ecosystem-in-spw-2026-11/ (7 files) and production/ (lore-land/index.spw + post-nut-clarity/e01) are now titled, layered, and indexed; audit:spw-tree is down to 0 hard and 9 warn (0 unindexed files across 569 surfaces), and 579/579 wonders carry probes.`
   workbench_pin_drift = `spw:doctor reports declared pin bcf0da18b840 vs clean HEAD f0fb96953a91. Align mount.spw only after reviewing upstream _workbench changes.`
 }[reg=facet]
 

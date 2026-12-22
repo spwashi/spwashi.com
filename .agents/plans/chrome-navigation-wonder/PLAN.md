@@ -24,9 +24,9 @@
 
 ## Unified on-site routing model — 2026-12-21
 
-Primed in [component-routing-motif-pe-2026-12](../../../.spw/caches/component-routing-motif-pe-2026-12.spw#track_2_onsite_routing_model). Live `npm run audit:route-links` shows 219 routes, 1 missing (`/topics/software/memory/` ← `/curriculum/`), and 165 non-canonical `nav_items` hrefs normalized at render. Route metadata is currently duplicated across four tables (`route-flow.js`, `navigation-spells.js` `TOP_ROUTE_TOKENS`, `breadcrumb-spell.js` `BREADCRUMB_ROUTE_REGISTRY` — which lists non-existent `/software/` and `/wonder/` — and `rail-crumb.js` `readRouteChoices()`).
+Primed in [component-routing-motif-pe-2026-12](../../../.spw/caches/component-routing-motif-pe-2026-12.spw#track_2_onsite_routing_model). Live `npm run sense -- links` reports 219 routes and **0 missing route links** after `48dd83f7f` wired `/curriculum/`'s memory lesson to `/topics/software/parsers/#parser-memory`; 165 non-canonical `nav_items` hrefs still normalize at render. Route metadata remains duplicated across four tables (`route-flow.js`, `navigation-spells.js` `TOP_ROUTE_TOKENS`, `breadcrumb-spell.js` `BREADCRUMB_ROUTE_REGISTRY` — which lists non-existent `/software/` and `/wonder/` — and `rail-crumb.js` `readRouteChoices()`).
 
-- **P0 · Clear missing route link.** Fix `/curriculum/` → `/topics/software/memory/`. Gate: none. Check: `npm run audit:route-links && npm run check:local`.
+- **P0 · Clear missing route link (landed 2026-12-21, `48dd83f7f`).** `/curriculum/` now links to `/topics/software/parsers/#parser-memory`; `npm run sense -- links` reports 0 missing across 219 routes.
 - **P1 · Single `ROUTE_REGISTRY`.** Export canonical `ROUTE_REGISTRY` (trailing-slash path → `{ label, token, parent, responsibility, group }`) from `public/js/kernel/route-flow.js`. Switch `navigation-spells.js`, `breadcrumb-spell.js` (removing dead `/software/` and `/wonder/` entries), and `rail-crumb.js` `readRouteChoices()` to consume it; keep `<spw-expression>` site-agnostic. Normalize `nav_items` sources in batches as dirty routes clear. Gate: none. Check: `node --check`, `npm run test:modules`, `npm run check:runtime`.
 
 ## Landed

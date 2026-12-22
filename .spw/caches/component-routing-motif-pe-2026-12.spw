@@ -12,7 +12,7 @@
 #:fixity #!experimental
 #:layer #!pragmatics
 
-expression = surface[prime]{prose_to_component.route_model.motif_pe}<layers>
+expression = { apparatus ~> .component[slot]; @route_flow; .motif[core ~ deferred] } ~> @cascade <pe>
 
 summary = #[
   `Three tracks share one seam: authored semantics replace restated prose, one route table feeds templates and navigation dials, and motif components separate first-paint physics from deferred flourish across cascade layers.`,
@@ -35,13 +35,13 @@ fixity = "experimental"
 ^"verified_baseline"{
   measured = "2026-12-21"
   copy = `npm run audit:copy:inventory: 215 pages, 10,831 blocks, 1,190,734 chars. Heaviest routes: /play/rpg-wednesday/ (219 <p>, 50,906c), /recipes/ (172 <p>, 46,566c), /topics/software/spw/ (45,060c, max 1,279c), /about/ (147 <p>, 43,482c, max 1,384c), / (202 <p>, 28,719c), /design/components/ (174 <p>, 24,195c), /services/ (127 <p>, 26,342c). audit:copy:accessor: 579 blocks, 74 unclustered across 18 seed routes.`
-  routing = `npm run audit:route-links: 219 routes, 1 missing (/topics/software/memory/ <- /curriculum/), 0 missing anchors, 165 non-canonical nav_items hrefs normalized at render. Route knowledge splits across four tables: route-flow.js (KNOWN_ROUTE_LABELS, ROUTE_EXITS), navigation-spells.js (TOP_ROUTE_TOKENS, 14 hardcoded routes), breadcrumb-spell.js (BREADCRUMB_ROUTE_REGISTRY, 14 routes including missing /software/ and /wonder/), and rail-crumb.js (readRouteChoices scraping header nav).`
+  routing = `npm run sense -- links (2026-12-21): 219 routes, 0 missing routes (after /curriculum/ linked to /topics/software/parsers/#parser-memory, closing the former /topics/software/memory/ gap), 0 missing anchors, 165 non-canonical nav_items hrefs normalized at render. Route knowledge splits across four tables: route-flow.js (KNOWN_ROUTE_LABELS, ROUTE_EXITS), navigation-spells.js (TOP_ROUTE_TOKENS, 14 hardcoded routes), breadcrumb-spell.js (BREADCRUMB_ROUTE_REGISTRY, 14 routes including missing /software/ and /wonder/), and rail-crumb.js (readRouteChoices scraping header nav).`
   motifs = `Three disconnected implementations: (1) ul.spw-copy-motif-strip in index.html:341 (complete) and index.html:1450 (omits data-spw-discharge-kind), styled only in idle-loaded ornament/holiday-tropes.css; (2) .motif-card--operator|land|constellation|archive in about/website/index.html:1043–1077, with disagreeing operator colors between effects/enhancements.css:93–96 (land=ref, constellation=stream, archive=binding) and routes/surfaces/website.css:476–491 (land=surface, constellation=ref, archive=meta), neither bound to the authored sigils (?, ~, *, =, >, @); (3) systems/paper-motif.css + effects/paper-motif-plate.css (working PE split).`
   pe_layers = `npm run css:payload: core.css 1,309 KiB delivered / 1,360 KiB soft budget (1,740 KiB committed, 103 sheets); 9 sheets (97.4 KiB) share IDs with visible/idle catalog modules. @container: 151 rules across 45 files vs @supports: 96 rules across 46 files. enhancements.css carries 7 pseudo-in-logical sites (scripts/css-pseudo-in-logical-baseline.json:12). metaphysical-paper.css:17 carries a stale header saying 34KB ships in core.css (already in flourish-pack.css). spw-expression.js:105–143 and rail-crumb.js:70–165 inject unlayered <style> tags into <head>, outranking all 11 cascade layers.`
 }[reg=facet]
 
 ^"track_1_prose_to_components"{
-  principle = `Replace restated narrative paragraphs with typed slot primitives already in component-taxonomy.spw (.spw-frame, .spw-card, .spw-panel, .spw-chip, .spw-prose) and expression slots (subject[mode]{body}<projection>). Keep creator-first editorial voice for invitation, lede, and story; move parallel lists, route summaries, specs, and cross-references into scannable cards/strips.`
+  principle = `Honor AGENTS.md Words (voice vs apparatus): keep voice (copy that is the work — Spwashi speaking, stories, lived examples, single-sentence ledes) intact, and convert apparatus (copy that runs the page — parallel lists, route summaries, specs, cross-references) into typed slot primitives already in component-taxonomy.spw (.spw-frame, .spw-card, .spw-panel, .spw-chip, .spw-prose) and expression slots (subject[mode]{body}<projection>).`
   tiers = #[
     `Keep prose: creator voice, narrative transitions, lived examples, and single-sentence ledes (data-spw-textual-role="lede").`,
     `Convert to strip: 3–6 parallel nouns/concepts -> .spw-copy-motif-strip or .spw-reason-strip with compact single-line summaries (not multi-sentence <p> inside reason cards).`,
@@ -63,7 +63,7 @@ fixity = "experimental"
       `rail-crumb.js readRouteChoices() enriches header nav links with ROUTE_REGISTRY tokens/parents and keeps ?spw-rail=crumb continuity.`,
       `spw-expression.js stays site-agnostic: host passes normalized choices from ROUTE_REGISTRY.`,
     ][reg=set]
-    hygiene = `Fix /curriculum/ -> /topics/software/memory/ so npm run audit:route-links drops from 1 missing route to 0.`
+    hygiene = `Landed 2026-12-21: /curriculum/ now links to /topics/software/parsers/#parser-memory so npm run sense -- links reports 0 missing routes.`
   }[reg=facet]
   owner = @plan_chrome_nav
 }[reg=facet]
@@ -85,7 +85,7 @@ fixity = "experimental"
 }[reg=facet]
 
 ^"patch_sequence"{
-  P0 = .{ owner = @plan_chrome_nav ; op = "align" ; slice = `Fix missing route /topics/software/memory/ link in /curriculum/ and verify audit:route-links reaches 0 missing.` ; gate = `none` ; verify = `npm run audit:route-links && npm run check:local` }[reg=facet]
+  P0 = .{ owner = @plan_chrome_nav ; op = "align" ; status = "landed_2026_12_21" ; slice = `Landed: /curriculum/ now links to /topics/software/parsers/#parser-memory; npm run sense -- links reports 0 missing across 219 routes.` ; gate = `none` ; verify = `npm run sense -- links` }[reg=facet]
   P1 = .{ owner = @plan_chrome_nav ; op = "align" ; slice = `Extract canonical ROUTE_REGISTRY in public/js/kernel/route-flow.js; switch navigation-spells.js (TOP_ROUTE_TOKENS), breadcrumb-spell.js (removing dead /software/ and /wonder/), and rail-crumb.js readRouteChoices() to read it.` ; gate = `none` ; verify = `node --check && npm run test:modules && npm run check:runtime` }[reg=facet]
   P2 = .{ owner = @plan_component_region ; op = "align" ; slice = `Unify motif card contract on about/website/index.html:1043–1077 using data-spw-motif + data-spw-discharge-kind + data-spw-operator; align enhancements.css and website.css to read --spw-operator-color instead of conflicting modifier colors. Clean 7 pseudo-in-logical sites in enhancements.css in the same or follow-up CSS patch.` ; gate = `pocket + desktop look on /about/website/` ; verify = `npm run check:css && npm run audit:operator-css && npm run visual:checks` }[reg=facet]
   P3 = .{ owner = @plan_core_css ; op = "align" ; slice = `Move spw-expression.js and rail-crumb.js inline <style> blocks into canonical @layer stylesheets (or deferred sheets restating @layer order); update metaphysical-paper.css:17 stale core comment.` ; gate = `390px crumb look (?spw-rail=crumb)` ; verify = `npm run check:css && npm run test:modules` }[reg=facet]

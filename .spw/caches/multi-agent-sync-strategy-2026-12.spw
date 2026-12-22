@@ -28,10 +28,11 @@ fixity = "experimental"
   sensors = #[
     `npm run ecology:language: 551 HTML files, 1,245 expression hosts, 567 authored .spw (+273 .spw/gen), 0 unknown operators (after excluding .tmp/.claude and aligning constants.mjs:26 state -> ground)`,
     `npm run audit:operator-controls: 278 routes, 5,268 controls read, 0 disagreements, 0 missing, 0 unknown`,
-    `npm run audit:spw-tree -- --check: 567 files, 0 hard, 25 warn (.spw/caches: 0 hard, 0 warn)`,
-    `npm run spw:integrity: 549 surfaces, 8,506/8,506 refs resolved, 1,121/1,121 expressions parse`,
+    `npm run sense -- links: 219 routes, 0 missing links (after /curriculum/ linked to /topics/software/parsers/#parser-memory)`,
+    `npm run audit:spw-tree -- --check: 569 files, 0 hard, 9 warn (0 unindexed files across the entire .spw tree; all 579 wonders carry probes)`,
+    `npm run spw:integrity: 551+ surfaces, all path references resolve, all semantic expressions parse`,
   ][reg=set]
-  open_lead_spotted = `scripts/lib/template/constants.mjs:29 carries { href: '/services/', token: '@services', operator: 'action' } — verify in a separate patch whether @services should align with 'perspective' or intentionally remain 'action'. (Not changed in the state -> ground fix.)`
+  services_nav_resolved = `scripts/lib/template/constants.mjs:30 aligned { href: '/services/', token: '@services', operator: 'perspective' } (was 'action'), matching spw-expression-geometry.test.mjs:91 and operator-detection.js:147.`
   concurrent_tree_reality = `25 uncommitted entries belonged to sibling sessions on 2026-12-21 (incl. index.html, about/index.html, services/index.html, workers/spw-quest/*, crossing.css/js). Coordination rules must survive live overlap.`
 }[reg=facet]
 
@@ -60,11 +61,11 @@ fixity = "experimental"
   ~#expression: { sense; claim; isolate; verify; precipitate } ~> @next_agent <reproducible>
 
   steps = #[
-    `1. Sense first: run the matching instrument (ecology:language, audit:copy:accessor, audit:module-selectors, wonder, visual:checks -- --ids=<still>) before proposing edits.`,
+    `1. Sense first: use npm run sense -- find <words> to pick the instrument or Open-first doc, and run quick read-only checks (sense -- spw, sense -- copy, sense -- nouns, sense -- links, ecology:language, wonder, sense -- ink <still>) before proposing edits.`,
     `2. Claim by git status: read git status --short before touching any file. Treat every existing modified/untracked path outside your slice as owned by another session. Never git stash; never git add . or git commit -a.`,
     `3. Isolate manifests & bundles: whenever HTML routes or scripts/lib/template/* move, build stamps with npm run manifest:staged so sibling unstaged pages stay out of the commit index. Use a separate worktree only when two writers must touch the same file or rebuild public/css/bundles/* concurrently.`,
-    `4. Declare one operation + stop fence: cache | audit | align | prime | contract | archive. Two operations = two commits. Name the exact stop check so high-momentum sessions finish cleanly.`,
-    `5. Evidence discipline: every number names its command and date; every construct absent from .spw/conventions/ says proposed; parse every touched .spw file strictly with spw-workbench-reader.js (complete: true, errors: 0, warnings: 0).`,
+    `4. Declare one operation + stop fence: cache | audit | align | prime | contract | archive. Honor AGENTS.md Words (voice vs apparatus, owner, instrument, gate, receipt, still, slow; check:agents blocks retired phrases). Name the exact stop check so high-momentum sessions finish cleanly.`,
+    `5. Evidence discipline: every number names its command and date; every construct absent from .spw/conventions/ says proposed; verify touched files via npm run sense -- diff --run <paths> and strict spw-workbench-reader.js parse (complete: true, errors: 0, warnings: 0).`,
     `6. Precipitate & hand off: close the commit with one #[episode]{ ~[scene]{} ![change]{} *[verify]{} }, flip resolved wonders via ~#answer(YYYY-MM-DD) + >>[YYYY-MM-DD HH:MM] stream line, and emit the handoff envelope below when work passes to another agent.`,
   ][reg=set]
 }[reg=facet]
@@ -87,8 +88,8 @@ fixity = "experimental"
   ~#note: `Matches open verified slices across @crmp_prime, @spawner_prime, @copy_queue, and @career_academic to the leanest effective agent/model combination.`
 
   slices = #[
-    .{ id = `P0` ; task = `Fix /curriculum/ -> /topics/software/memory/ (audit:route-links -> 0 missing)` ; best = `Hydrogen (low/med) or Grok` ; check = `npm run audit:route-links` }[reg=facet],
-    .{ id = `constants-services` ; task = `Verify @services operator ('action' vs 'perspective') in scripts/lib/template/constants.mjs:29` ; best = `Hydrogen (med) or Claude` ; check = `npm run audit:operator-controls && npm run manifest:staged` }[reg=facet],
+    .{ id = `P0` ; status = `landed_2026_12_21` ; task = `Landed: /curriculum/ -> /topics/software/parsers/#parser-memory (0 missing links)` ; best = `completed` ; check = `npm run sense -- links` }[reg=facet],
+    .{ id = `constants-services` ; status = `landed_2026_12_21` ; task = `Landed: aligned @services operator from 'action' to 'perspective' in scripts/lib/template/constants.mjs:30` ; best = `completed` ; check = `npm run sense -- operators && npm run manifest:staged` }[reg=facet],
     .{ id = `P1` ; task = `Extract ROUTE_REGISTRY in public/js/kernel/route-flow.js; drop dead /software/ and /wonder/ entries` ; best = `Orchestrator (Neon) or GPT` ; check = `npm run test:modules && npm run check:runtime` }[reg=facet],
     .{ id = `P2` ; task = `Unify motif card contract on about/website/index.html + enhancements.css/website.css colors` ; best = `Neon (high) + Claude review` ; check = `npm run check:css && npm run audit:operator-css && npm run visual:checks` }[reg=facet],
     .{ id = `P3` ; task = `Move unlayered JS <style> out of spw-expression.js and rail-crumb.js into cascade-layer sheets (flagship Staff Frontend case study)` ; best = `Neon (high) or GPT` ; check = `npm run check:css && npm run test:modules` }[reg=facet],
@@ -159,12 +160,14 @@ fixity = "experimental"
   ~#expect: "Reading the '@' entry in public/js/kernel/operator-detection.js and grep hits for '@services' clarifies whether constants.mjs:29 should change in one isolated align commit."
   ~#probe(run)
   !probe{ "rg -n \"@services|pattern: /\\^@/\" scripts/lib/template/constants.mjs public/js/kernel/operator-detection.js" }
+  ~#answer(2026-12-21): "nav.services_perspective — scripts/tests/spw-expression-geometry.test.mjs:91 and public/js/kernel/operator-detection.js:147 bind '@services' ('@') to 'perspective'; aligned constants.mjs:30 from 'action' to 'perspective', verified site-shell.test.mjs and audit:operator-controls (5,268/5,268), and rebuilt staged manifests."
   ~#unblocks: "one clean follow-up align commit matching the state -> ground fix"
   $%[nav.services_perspective, nav.services_keep_action_documented]
 }
 
 ^"stream"{
   >>[2026-12-21 19:33] prime — synthesized cross-lab adapters (Claude, Grok, GPT, Gemini) and verified Antigravity Gemini tiers (Helium, Hydrogen, Neon, Carbon, Orchestrator, external Argon) into one sync protocol, handoff envelope, and strategic routing board grounded in live 2026-12-21 sensors.
+  >>[2026-12-21 19:45] answer — wonder_sync_services_operator_check resolved (nav.services_perspective); synced protocol and routing board with landed P0, npm run sense instruments, AGENTS.md voice/apparatus vocabulary, and 9-warn / 0-unindexed .spw tree status.
 }
 
 # Handles, by role.

@@ -23,8 +23,8 @@ fixity = "experimental"
 
 ^"negative_scope"{
   no_dirty_routes = `Skip uncommitted routes belonging to concurrent work (index.html, about/index.html, services/index.html, tiktok/index.html, topics/index.html, topics/software/index.html, workers/spw-quest/assets/shelf/index.html) until clean.`
-  keep_copy_unit_ids = `Preserve data-spw-copy-unit keys when revising route copy; run npm run audit:copy:accessor and npm run manifest:staged on HTML commits.`
-  no_sterile_voice = `Do not strip creator warmth, concrete lived examples, or intentional rhetorical rhythm while cutting strawman contrasts and lobby openers.`
+  keep_copy_unit_ids = `Preserve data-spw-copy-unit keys when revising route copy; run npm run sense -- diff --run <paths> and npm run manifest:staged on HTML commits.`
+  voice_vs_apparatus = `Follow AGENTS.md Words: voice is copy that is the work (Spwashi speaking, a story, a line meant to be kept — ask before rewriting); apparatus is copy that runs the page (labels, hints, counts, boilerplate openers, strawman contrasts — cut freely).`
   one_section_per_slice = `Edit 1-3 sections per deep route commit so diffs stay reviewable and return-visit quality improves without churning whole pages.`
 }[reg=facet]
 
@@ -174,7 +174,7 @@ fixity = "experimental"
 
 ^"coupled_design_backlog"{
   ~#expression: ^tracks{ P0-P5 & S1-S4 } ~> !verify(check_css & audit_copy) <shippable>
-  routing_and_pe = `See @crmp_prime for P0 (/curriculum/ -> /topics/software/memory/), P1 (ROUTE_REGISTRY), P2 (motif contract on /about/website/), P3 (remove unlayered JS styles in spw-expression.js and rail-crumb.js), P4 (scripts-off <spw-expression> + prose-to-card pilot), and P5 (core CSS ablation).`
+  routing_and_pe = `See @crmp_prime for P0 (landed 2026-12-21: /curriculum/ -> /topics/software/parsers/#parser-memory, 0 missing links), P1 (ROUTE_REGISTRY), P2 (motif contract on /about/website/), P3 (remove unlayered JS styles in spw-expression.js and rail-crumb.js), P4 (scripts-off <spw-expression> + apparatus-to-card pilot), and P5 (core CSS ablation).`
   script_spawners = `See @spawner_prime for S1 (expression dial), S2 (compile-spw-cms motif compiler), S3 (route/surface wonder sensors), and S4 (slice scaffold).`
   pairing_rule = `Run P2 or P3 before refreshing design/components/ screenshots so portfolio stills in @career_academic capture the unified cascade-layer physics.`
 }[reg=facet]
