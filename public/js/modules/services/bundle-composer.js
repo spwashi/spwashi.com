@@ -362,11 +362,26 @@ const instances = new Map();
 
 export function initBundleComposers(ctx, root = document) {
   const scope = root instanceof Element || root instanceof Document ? root : document;
-  scope.querySelectorAll(HOST_SELECTOR).forEach((host) => {
-    if (instances.has(host)) return;
-    instances.set(host, new BundleComposer(host));
-  });
-  return () => unmountBundleComposers();
+  // Visible feature mounts supply the matched host itself. Document-level
+  // callers can still initialize descendants, with independent cleanup.
+  const hosts = [
+    ...(scope instanceof Element && scope.matches(HOST_SELECTOR) ? [scope] : []),
+    ...scope.querySelectorAll(HOST_SELECTOR),
+  ];
+  const mounted = new Map();
+  for (const host of hosts) {
+    if (instances.has(host)) continue;
+    const instance = new BundleComposer(host);
+    instances.set(host, instance);
+    mounted.set(host, instance);
+  }
+  return () => {
+    for (const [host, instance] of mounted) {
+      if (instances.get(host) !== instance) continue;
+      instance.destroy();
+      instances.delete(host);
+    }
+  };
 }
 
 export function unmountBundleComposers() {
