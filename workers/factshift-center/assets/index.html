@@ -12,9 +12,9 @@
     <meta itemprop="name" content="Factshift">
     <meta itemprop="description" content="Lay out an idea as nodes to move, link, and rewrite.">
     <link rel="manifest" href="/manifest.json">
-  <script type="module" crossorigin src="/assets/main-19g_9gfM.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/index-850P1akU.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-5oBEPK4Z.css">
+  <script type="module" crossorigin src="/assets/main-XClnu39l.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/index-8JSowTB-.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-8L3f0D0K.css">
   <link rel="stylesheet" crossorigin href="/assets/main-_qtzgt2L.css">
     <meta name="factshift-site-head" content="14" data-factshift-site-head>
     <meta name="theme-color" content="#4c1d1d">
@@ -47,8 +47,12 @@
 <header role="banner" data-region="header">
     <button id="main-wonder-button"
             aria-label="Open wonder prompt"
+            data-metaphysics="?aperture · The Inquiry Aperture"
+            data-spw-expression="?aperture[open]{ question ~ silence ~> !prompt(threshold) }<inquiry>"
             data-action="wonder">?</button>
-    <h1 itemprop="name">&lt;concept&gt;</h1>
+    <h1 itemprop="name"
+        data-metaphysics="#>seal · The Naming Seal"
+        data-spw-expression="#>seal[sovereign]{ identity &amp; { obsidian, brass } ~> ^title(corner) }<anchor>">&lt;concept&gt;</h1>
     <a id="title-md5" tabindex="-1" aria-hidden="true"></a>
 </header>
 
@@ -57,9 +61,15 @@
     <div id="content" data-role="simulation-viewport">
         <svg id="simulation"
              role="group"
+             data-metaphysics=".field · The Drafting Field"
+             data-spw-expression=".field[gravitational]{ { limestone, grid, tokens } &amp; (cohesion ~ separation) ~> %settle }<plane>"
              aria-label="Force simulation canvas">
             <g class="simulation-content" data-layer="scene">
-                <g class="simulation-rects" data-layer="rects" aria-hidden="true"></g>
+                <g class="simulation-rects"
+                   data-layer="rects"
+                   data-metaphysics="^vessel · The Folded Vessels"
+                   data-spw-expression="^vessel[nested]{ { rim, lip, tab } &amp; (well ~ card) ~> =depth(chamber) }<containment>"
+                   aria-hidden="true"></g>
                 <g class="simulation-edges" data-layer="edges" aria-hidden="true"></g>
                 <g class="simulation-nodes" data-layer="nodes"></g>
             </g>
@@ -93,6 +103,8 @@
     <button id="focal-square"
             type="button"
             data-focal-status="active"
+            data-metaphysics="@reticle · The Focusing Reticle"
+            data-spw-expression="@reticle[compass]{ { cross, oxblood_nub } &amp; (origin ~> window) ~> !aim(center) }<perspective>"
             data-spw-feature="mode-navigation"
             aria-label="Open menu. Drag to move the mark."
             title="Open menu. Drag moves the mark.">
@@ -118,7 +130,10 @@
        aria-label="Mode panels"
        data-region="modes"
        data-spw-feature="mode-navigation">
-    <section id="spw-mode-container" data-mode-panel="spw">
+    <section id="spw-mode-container"
+             data-mode-panel="spw"
+             data-metaphysics="~loom · The Syntax Loom"
+             data-spw-expression="~loom[weave]{ { sigil; slot; brace } ~> !parse(field) &amp; (coral ~ sage ~ amber) }<notation>">
         <div id="spw-container" data-role="spw-input">
             <div class="spw-field">
                 <label class="spw-head" for="spw-parse-field">
@@ -306,7 +321,7 @@
                      make, select and arrange start open, and this browser
                      keeps what you open or fold (card-folds.ts). -->
                 <details class="card" data-group="make" open>
-                    <summary class="card-header">make</summary>
+                    <summary class="card-header">.make</summary>
                     <div class="card-body" id="node-input-container" data-role="node-input">
                         <input id="nodes-input"
                                aria-label="Names for new nodes, or nodes as JSON"
@@ -322,7 +337,7 @@
                 <!-- What is selected, in words, and ways to grow it: region
                      goes one region wider each press. -->
                 <details class="card" data-group="select" open>
-                    <summary class="card-header">select <span class="node-panel-state" data-role="select-state"></span></summary>
+                    <summary class="card-header">@select <span class="node-panel-state" data-role="select-state"></span></summary>
                     <div class="card-body">
                         <p class="node-selection" data-role="node-selection">none yet: tap a node, or all</p>
                         <div class="action-group" role="group" aria-label="select">
@@ -335,13 +350,20 @@
                     </div>
                 </details>
                 <details class="card" data-group="inspect" id="node-card-inspect">
-                    <summary class="card-header">inspect <span class="node-panel-state" data-role="inspect-state"></span></summary>
+                    <summary class="card-header">?inspect <span class="node-panel-state" data-role="inspect-state"></span></summary>
+                    <div class="card-body"></div>
+                </details>
+                <!-- Prompt synthesis & metaphysical component anatomy: turn the
+                     live canvas into a Midjourney still seed, GPT component
+                     concept-art brief, or portable .spw prompt (prompt-card.ts). -->
+                <details class="card" data-group="prompt" id="node-card-prompt">
+                    <summary class="card-header">&gt;prompt <span class="node-panel-state" data-role="prompt-state"></span></summary>
                     <div class="card-body"></div>
                 </details>
                 <!-- On the selection, else every node: where they stand, then a
                      figure in the order the held line names them, pinned. -->
                 <details class="card" data-group="arrange" open>
-                    <summary class="card-header">arrange <span class="node-panel-state" data-role="arrange-state"></span></summary>
+                    <summary class="card-header">^arrange <span class="node-panel-state" data-role="arrange-state"></span></summary>
                     <div class="card-body">
                         <p class="node-next" data-role="arrange-next"></p>
                         <div class="action-group" role="group" aria-label="where they stand">
@@ -369,7 +391,7 @@
                      remember tool lists it with everything else kept. Empty
                      asks on its second press (press-twice.ts). -->
                 <details class="card" data-group="data">
-                    <summary class="card-header">store <span class="node-panel-state" data-role="save-state"></span></summary>
+                    <summary class="card-header">$store <span class="node-panel-state" data-role="save-state"></span></summary>
                     <div class="card-body">
                         <p class="node-card-line">save or restore this page's canvas in your browser</p>
                         <div class="action-group" data-group="data-actions">
@@ -390,7 +412,7 @@
                     </div>
                 </details>
                 <details class="card" data-group="feel">
-                    <summary class="card-header">feel <span class="node-panel-state" data-role="feel-state"></span></summary>
+                    <summary class="card-header">~feel <span class="node-panel-state" data-role="feel-state"></span></summary>
                     <!-- Each row a choice of feels; the physics behind them is
                          in physics-params.ts. -->
                     <div class="card-body node-feels">
@@ -439,7 +461,7 @@
                     </div>
                 </details>
                 <details class="card" data-group="simulation">
-                    <summary class="card-header">move <span class="node-panel-state" data-role="motion-state"></span></summary>
+                    <summary class="card-header">!move <span class="node-panel-state" data-role="motion-state"></span></summary>
                     <div class="card-body action-group" data-group="simulation-actions">
                         <button class="play" data-action="sim-play" aria-pressed="true">pause</button>
                         <button class="tick" data-action="sim-tick">step</button>
@@ -499,6 +521,8 @@
      role="navigation"
      aria-label="Mode menu"
      data-region="shortcuts"
+     data-metaphysics="*rack · The Instrument Rack"
+     data-spw-expression="*rack[clustered]{ { &amp;spw, ^story, $debug, #>query }.{ .node, ?filter, ~map }.{ @color, !reflex } }<lenses>"
      data-spw-feature="mode-navigation">
     <button id="menu-toggle"
             type="button"
@@ -507,11 +531,17 @@
             data-action="toggle-menu">Menu</button>
     <ol id="mode-menu" role="list"></ol>
 </nav>
-<aside id="held-expressions" aria-label="Expressions on the canvas" hidden><ol></ol></aside>
+<aside id="held-expressions"
+       data-metaphysics="^tray · The Register Tray"
+       data-spw-expression="^tray[ledger]{ { line; thread; scale } &amp; (compact ~ drawer) ~> >carry(corner) }<specimen>"
+       aria-label="Expressions on the canvas"
+       hidden><ol></ol></aside>
 <button id="hotkey-menu-toggle"
         type="button"
         aria-label="Open action menu"
         aria-expanded="false"
+        data-metaphysics="!cabinet · The Verb Cabinet"
+        data-spw-expression="!cabinet[indexed]{ { cluster; row; verb } &amp; (lateral ~ expanded) ~> *receipt(foot) }<dispatch>"
         data-action="toggle-hotkeys"
         data-spw-feature="mode-navigation">[...]</button>
 <nav id="hotkey-container"
