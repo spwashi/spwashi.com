@@ -2553,3 +2553,9 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
 .spw-brace-action:active {
   transform: scale(var(--spw-micro-press-scale, 0.997));
 }
+
+/* Each of the pair repeats a control already on the page. A phone's frame has no
+   margin to float them in, and over the tag and the question they hid both. */
+@media (pointer: coarse), (max-width: 48rem) {
+  .spw-brace-actions { display: none; }
+}
