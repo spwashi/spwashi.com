@@ -144,7 +144,7 @@
   /* Debug / inspection */
   --spw-debug-layer-owner: "components";
   --spw-debug-layer-color: #9933cc;
-  --component-card-detail-opacity: 0.86;
+  --component-card-detail-opacity: 0.96;
   --component-card-detail-shift: 0;
   --component-card-detail-weight: 0;
 
@@ -291,7 +291,7 @@
   .settings-map-card,
   .pwa-status-card
 ) {
-  --component-card-detail-opacity: 0.86;
+  --component-card-detail-opacity: 0.96;
   --component-card-detail-shift: 0;
   --component-card-detail-weight: 0;
   transition:
@@ -395,7 +395,7 @@
     .settings-map-card,
     .pwa-status-card
   ) {
-    --component-card-detail-opacity: 0.9;
+    --component-card-detail-opacity: 0.96;
   }
 }
 
@@ -444,7 +444,7 @@
   .settings-map-card,
   .pwa-status-card
 ) {
-  --component-card-detail-opacity: 0.9;
+  --component-card-detail-opacity: 0.96;
 }
 
 :where([data-spw-region-flow="stack"], .spw-region-stack) {
@@ -509,8 +509,7 @@
   padding: 0.55rem 0.8rem;
   border: 1px solid var(--line-dim, color-mix(in srgb, var(--ink, #111) 12%, transparent));
   border-radius: var(--component-radius-loose, 0.75rem);
-  background: color-mix(in srgb, var(--component-surface-soft, #fff) 85%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--place-sheet, var(--component-surface-strong));
   box-shadow: var(--component-shadow-quiet, 0 2px 8px color-mix(in srgb, var(--shadow-color, #000) 6%, transparent));
 }
 
@@ -703,6 +702,7 @@
 :where(.frame-topline, .spw-frame > [data-spw-slot="header"], [data-spw-kind="frame"] > [data-spw-slot="header"]) {
   align-items: center;
   min-height: var(--component-header-min-height);
+  flex-shrink: 0; /* a header row never gives its height away to the words below it */
   margin-bottom: 0;
   padding-bottom: 0.32rem;
   gap: 0.38rem clamp(0.42rem, 1.2vw, 0.62rem);
@@ -1362,20 +1362,15 @@ html[data-spw-cauldron-candidate-visibility="subtle"] {
    6. Stance utilities
    ========================================================================== */
 
-:where([data-spw-stance="entry"]) {
+/* A stance is written by hand on a label. The runtime also guesses one for whole
+   sections; on those it said nothing and paled every word a second after they were read. */
+:where(span[data-spw-stance="entry"]) {
   letter-spacing: 0.04em;
   color: color-mix(in srgb, var(--ink, currentColor) 78%, transparent);
   transition: color var(--component-transition-deliberate);
 }
 
-:where([data-spw-stance="ground"]) {
+:where(span[data-spw-stance="ground"]) {
   letter-spacing: 0.01em;
   transition: color var(--component-transition-deliberate);
-}
-
-:where([data-spw-stance="exit"]) {
-  opacity: 0.76;
-  letter-spacing: 0.01em;
-  transition: opacity var(--component-transition-deliberate),
-  color var(--component-transition-deliberate);
 }

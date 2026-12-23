@@ -36,7 +36,6 @@
   border: 1px solid color-mix(in srgb, var(--line, rgba(14,18,20,0.14)) 90%, transparent);
   border-radius: var(--radius-pill, 999px);
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.22), transparent 62%),
     color-mix(in srgb, var(--surface-strong, rgba(255,255,255,0.92)) 96%, transparent);
   color: var(--ink, rgba(14, 18, 20, 0.92));
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
@@ -440,7 +439,6 @@
   border: 1px solid color-mix(in oklab, var(--spw-shell-chrome-accent-local) 14%, var(--line, rgba(14,18,20,0.14)) 86%);
   border-radius: var(--shape-control, 0.78rem);
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.22), transparent 62%),
     color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.78)) 96%, var(--spw-shell-chrome-accent-local) 4%);
   color: color-mix(in oklab, var(--ink, rgba(14, 18, 20, 0.92)) 84%, var(--spw-shell-chrome-accent-local) 16%);
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
@@ -449,7 +447,6 @@
   white-space: nowrap;
   cursor: pointer;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.34),
     0 1px 4px rgba(14, 18, 20, 0.026);
   transition:
     border-color 140ms var(--shell-ease),
@@ -465,7 +462,6 @@
   background: color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.78)) 90%, var(--spw-shell-chrome-accent-local) 10%);
   color: var(--ink, rgba(14, 18, 20, 0.92));
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.42),
     0 0 0 1px color-mix(in oklab, var(--spw-shell-chrome-accent-local) 10%, transparent),
     0 2px 7px rgba(14, 18, 20, 0.034);
   outline: none;
@@ -698,7 +694,6 @@
   overflow: hidden;
   cursor: pointer;
   touch-action: manipulation;
-  opacity: 0.74;
   transition:
     background-color 140ms var(--shell-ease),
     border-color 140ms var(--shell-ease),
@@ -719,7 +714,6 @@
 .header-annotation[data-spw-annotation-state="pinned"] {
   transform: translateY(-1px);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.32),
     0 0 0 1px color-mix(in srgb, var(--spw-shell-chrome-accent-local) 10%, transparent);
 }
 
@@ -775,7 +769,6 @@
   border-radius: var(--shell-panel-radius);
   background: color-mix(in srgb, var(--surface-strong, rgba(255,255,255,0.78)) 94%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.28),
     0 4px 10px rgba(0,0,0,0.028);
   overflow: clip;
 }
@@ -861,9 +854,8 @@
   border: 1px solid color-mix(in srgb, var(--line, rgba(14,18,20,0.14)) 84%, transparent);
   border-radius: calc(var(--shell-panel-radius, 0.9rem) - 0.1rem);
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.18), transparent 68%),
     color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.78)) 94%, var(--semantic-accent, var(--spw-shell-chrome-accent-local)) 6%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
+  box-shadow: none;
 }
 
 .spw-sample-preview__header {

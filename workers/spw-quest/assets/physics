@@ -94,7 +94,7 @@
     var __defProp = (target, prop, desc) => Object.defineProperty(target, prop, desc);
     var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
   </script>
-  <link rel="stylesheet" href="/styles/quest.1b50e3f8.css">
+  <link rel="stylesheet" href="/styles/quest.42136b5e.css">
   <style>.physics-page > header, .physics-page > section > h2, .physics-page .axis { max-width: 40rem; margin-inline: auto; text-align: center; }
     .physics-page > header { margin-bottom: 1.2rem; }
     .physics-page > header p { margin: .5rem 0 0; color: var(--muted); }

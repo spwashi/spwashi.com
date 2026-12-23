@@ -40,7 +40,6 @@
   border: 1px solid color-mix(in srgb, var(--teal, #008080) 10%, var(--line, rgba(14, 18, 20, 0.14)) 90%);
   border-radius: var(--shape-control, 0.78rem);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 52%),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.9)) 96%, var(--teal, #008080) 4%);
 }
 
@@ -173,7 +172,6 @@
   border: 1px solid color-mix(in srgb, var(--op-action-color, #0d7a72) 28%, var(--line, rgba(14, 18, 20, 0.14)) 72%);
   border-radius: var(--radius-pill, 999px);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent 58%),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.94)) 92%, var(--op-action-color, #0d7a72) 8%);
   color: var(--ink, rgba(14, 18, 20, 0.92));
   font: inherit;

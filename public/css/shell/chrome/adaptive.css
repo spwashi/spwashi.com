@@ -36,7 +36,6 @@
     padding: 0.66rem 0.72rem;
     border-radius: clamp(0.72rem, 3vw, 0.92rem);
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 56%),
       rgba(18, 23, 26, 0.98);
     color: rgba(244, 248, 246, 0.98);
     border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 22%, rgba(255, 255, 255, 0.18));

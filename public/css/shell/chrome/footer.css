@@ -16,8 +16,9 @@
 
 :where(.site-footer, body > footer) {
   --footer-accent: var(--active-op-color, var(--teal, #008080));
-  --footer-bg: color-mix(in srgb, var(--surface, rgba(255,255,255,0.62)) 88%, transparent);
-  --footer-bg-strong: color-mix(in srgb, var(--surface-strong, rgba(255,255,255,0.78)) 94%, transparent);
+  /* A sheet like any other: the room's material shows around it, not through the words. */
+  --footer-bg: var(--surface);
+  --footer-bg-strong: var(--surface-strong);
   --footer-panel-bg: color-mix(in srgb, var(--surface-strong, rgba(255,255,255,0.92)) 82%, transparent);
   --footer-panel-bg-soft: color-mix(in srgb, var(--surface, rgba(255,255,255,0.72)) 72%, transparent);
   --footer-panel-line: color-mix(in srgb, var(--line, rgba(14, 18, 20, 0.14)) 76%, transparent);
@@ -33,12 +34,7 @@
     calc(clamp(1rem, 2.1vw, 1.55rem) + env(safe-area-inset-bottom) + var(--spw-bottom-chrome-clearance, 0px))
     var(--page-gutter-inline, 1rem);
   box-sizing: border-box;
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--footer-bg) 86%, transparent),
-      var(--footer-bg-strong)
-    );
+  background: var(--footer-bg);
   color: var(--ink-soft, rgba(14, 18, 20, 0.68));
   font-size: var(--shell-footer-font-size);
   letter-spacing: 0.02em;
@@ -680,7 +676,6 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
   border: 1px solid color-mix(in srgb, var(--line, rgba(14, 18, 20, 0.14)) 84%, transparent);
   border-radius: var(--shape-component, 6px);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 64%),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.92)) 96%, transparent);
   color: var(--ink, rgba(14, 18, 20, 0.92));
   overflow-wrap: anywhere;
@@ -701,7 +696,6 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
      Still glass by default for atmosphere, but opaque enough for its focal role. When global matte or high-contrast
      is active the data-spw-metamaterial rule below wins for clear-contrast "credits-like" readability. */
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.48), transparent 48%),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.985)) 99%, transparent);
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.16);
 }
@@ -974,7 +968,6 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
    notices become opaque matte surfaces with --ink-on-matte-strong for legibility. */
 html[data-spw-color-mode="dark"] .spw-discovery-notice {
   background:
-    linear-gradient(180deg, var(--surface-sheen, rgba(255, 255, 255, 0.05)), transparent 62%),
     color-mix(in srgb, var(--surface-strong) 97%, transparent);
   color: var(--ink);
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
@@ -982,7 +975,6 @@ html[data-spw-color-mode="dark"] .spw-discovery-notice {
 html[data-spw-color-mode="dark"] .spw-discovery-notice--modal {
   /* Stronger for dark glass too — the image showed translucency letting dense text bleed through the promo. */
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.11), transparent 46%),
     color-mix(in srgb, var(--surface-strong, rgba(25, 32, 37, 0.97)) 99%, transparent);
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
   border-color: color-mix(in srgb, var(--op-action-color, var(--teal-deep, #006b6b)) 32%, var(--line, rgba(246, 248, 248, 0.18)) 68%);
@@ -1001,7 +993,6 @@ html[data-spw-color-mode="dark"] .spw-discovery-notice__meta-value {
 @media (prefers-color-scheme: dark) {
   html[data-spw-color-mode="auto"] .spw-discovery-notice--modal {
     background:
-      linear-gradient(180deg, var(--surface-sheen, rgba(255, 255, 255, 0.07)), transparent 48%),
       color-mix(in srgb, var(--surface-strong) 98%, transparent);
     color: var(--ink);
     border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 26%, var(--line) 74%);

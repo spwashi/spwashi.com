@@ -69,8 +69,9 @@
   --spw-debug-layer-owner: "effects";
   --spw-debug-layer-color: #d23669;
 
-  /* Local tokens */
-  --material-depth-opacity: calc(0.72 + (0.26 * var(--spw-tangibility, 0.5)));
+  /* Local tokens. Even the airiest phase keeps nine tenths of its paper: the ground
+     is loud now, and words never share a surface with it. */
+  --material-depth-opacity: calc(0.9 + (0.1 * var(--spw-tangibility, 0.5)));
   --material-local-surface:
     color-mix(
       in oklab,

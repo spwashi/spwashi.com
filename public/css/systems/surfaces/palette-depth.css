@@ -179,7 +179,6 @@ html[data-spw-theme-pack="glass-console"] {
 :where(.spw-shell-resonance-utility .palette-probe-chip--shell:is(:hover, :focus-visible)) {
   transform: scale(1.12);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
     0 0 0 1px color-mix(in srgb, var(--spw-palette-treat-accent, var(--spw-palette-probe-1)) 24%, transparent),
     0 2px 6px color-mix(in srgb, var(--spw-palette-depth-shadow) 18%, transparent);
 }
@@ -200,7 +199,6 @@ html[data-spw-theme-pack="glass-console"] {
   block-size: 1.22rem;
   border-radius: var(--radius-pill, 999px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
     0 2px 5px color-mix(in srgb, var(--spw-palette-depth-shadow) 18%, transparent);
 }
 
@@ -226,7 +224,6 @@ html[data-spw-theme-pack="glass-console"] {
   block-size: 0.68rem;
   border-radius: var(--radius-pill, 999px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 1px 3px color-mix(in srgb, var(--spw-palette-depth-shadow) 14%, transparent);
 }
 

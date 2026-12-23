@@ -480,6 +480,7 @@
    reads as a paragraph. Cards that are living terms keep their own edge.
    How it answers a press is in handles/operators/adaptive.css. */
 :where(span, a, strong, em, dfn, button):where(.spw-living-term, [data-spw-living-term]) {
+  inline-size: fit-content; /* in a grid or a column the box still hugs its word */
   padding: 0.02em 0.26em 0.08em;
   border: max(1px, 0.06em) solid color-mix(in oklab, var(--emphasis-ink, var(--teal, currentColor)) 66%, transparent);
   border-radius: 0.2em 0.1em 0.24em 0.12em / 0.12em 0.24em 0.1em 0.2em;

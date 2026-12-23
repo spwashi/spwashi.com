@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    Reads as: operator/substrate/role bias, inline delimiters, brace phrases, swappable hints
    Was: handles/operators.css §10–12 (split 2026-07-03, rule order preserved verbatim)
-   Genome — states sensed: data-spw-features, data-spw-gesture, data-spw-handle, data-spw-hint-density, data-spw-hint-surface, data-spw-inline-form, data-spw-operator, data-spw-role-cluster, data-spw-stance, data-spw-substrate, data-spw-swappable
+   Genome — states sensed: data-spw-features, data-spw-gesture, data-spw-handle, data-spw-hint-density, data-spw-hint-surface, data-spw-inline-form, data-spw-operator, data-spw-stance, data-spw-swappable
    Genome — custom properties defined: 4; intent hooks consumed: none
    Probe: toggle me wholesale in DevTools > Sources, or set
    html[data-spw-debug-layers="on"] to see layer owners breathe.
@@ -13,74 +13,25 @@
    10. Operator, substrate, role, and stance bias
    --------------------------------------------------------------------------
    This is where the file becomes more semantically integrated with the site.
+   data-spw-role-cluster and a guessed data-spw-substrate carry no color here: while
+   they did, the header and any region with a role changed ink a second after it was
+   drawn. An operator inks its own handle; the room inks the rest.
    ========================================================================== */
 
-:where([data-spw-features~="operators"] :where(main, footer) [data-spw-operator],
+/* An operator inks what you can take hold of: a link, a button, a mark. A paragraph
+   or a room that names one keeps the room's ink (material-physics.spw#place). */
+:where([data-spw-features~="operators"] :where(main, footer) [data-spw-operator]:not(:is(p, li, section, article, aside, figure, blockquote, div)),
        [data-spw-features~="console"] .spw-console [data-spw-operator]) {
   color: var(--spw-operator-color, currentColor);
   border-color: var(--spw-operator-border, currentColor);
 }
 
-:where([data-spw-features~="operators"] :where(main, footer) [data-spw-operator]) {
+:where([data-spw-features~="operators"] :where(main, footer) [data-spw-operator]:not(:is(p, li, section, article, aside, figure, blockquote, div))) {
   background: var(--spw-operator-bg-soft, transparent);
 }
 
 :where([data-spw-features~="operators"] :where(main, footer) [data-spw-operator]:is(:hover, :focus-visible)) {
   filter: brightness(1.04);
-}
-
-:where([data-spw-substrate]) {
-  --handle-line:
-    color-mix(in srgb, var(--spw-substrate-border, var(--handle-line)) 92%, transparent);
-  --handle-bg:
-    color-mix(in srgb, var(--spw-substrate-bg-soft, var(--surface-strong)) 72%, transparent);
-  --handle-ink:
-    var(--spw-substrate-color, var(--active-op-color, var(--teal)));
-}
-
-:where([data-spw-role-cluster="reference"]) {
-  --handle-line:
-    color-mix(in srgb, var(--op-ref-border, var(--handle-line)) 92%, transparent);
-  --handle-bg:
-    color-mix(in srgb, var(--op-ref-bg-soft, var(--surface-soft)) 72%, transparent);
-  --handle-ink:
-    var(--op-ref-color, var(--handle-ink));
-}
-
-:where([data-spw-role-cluster="schema"]) {
-  --handle-line:
-    color-mix(in srgb, var(--op-object-border, var(--handle-line)) 92%, transparent);
-  --handle-bg:
-    color-mix(in srgb, var(--op-object-bg-soft, var(--surface-soft)) 72%, transparent);
-  --handle-ink:
-    var(--op-object-color, var(--handle-ink));
-}
-
-:where([data-spw-role-cluster="probe"]) {
-  --handle-line:
-    color-mix(in srgb, var(--op-probe-border, var(--handle-line)) 92%, transparent);
-  --handle-bg:
-    color-mix(in srgb, var(--op-probe-bg-soft, var(--surface-soft)) 72%, transparent);
-  --handle-ink:
-    var(--op-probe-color, var(--handle-ink));
-}
-
-:where([data-spw-role-cluster="surface"]) {
-  --handle-line:
-    color-mix(in srgb, var(--op-surface-border, var(--handle-line)) 92%, transparent);
-  --handle-bg:
-    color-mix(in srgb, var(--op-surface-bg-soft, var(--surface-soft)) 72%, transparent);
-  --handle-ink:
-    var(--op-surface-color, var(--handle-ink));
-}
-
-:where([data-spw-role-cluster="pragma"]) {
-  --handle-line:
-    color-mix(in srgb, var(--op-pragma-border, var(--handle-line)) 92%, transparent);
-  --handle-bg:
-    color-mix(in srgb, var(--op-pragma-bg-soft, var(--surface-soft)) 72%, transparent);
-  --handle-ink:
-    var(--op-pragma-color, var(--handle-ink));
 }
 
 :where([data-spw-stance="entry"]) {
@@ -89,10 +40,6 @@
 
 :where([data-spw-stance="ground"]) {
   --handle-underline-offset: 0.14em;
-}
-
-:where([data-spw-stance="exit"]) {
-  opacity: 0.86;
 }
 
 /* ==========================================================================

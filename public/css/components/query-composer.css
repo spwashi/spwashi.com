@@ -13,7 +13,6 @@
   border: 1px solid color-mix(in srgb, var(--line-strong, rgba(0, 128, 128, 0.28)) 55%, transparent);
   border-radius: var(--shape-component, 6px);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 58%),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.94)) 94%, transparent);
 }
 

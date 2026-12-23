@@ -237,7 +237,6 @@
 :where(.tuning-strip)
   :is(.spw-chip, .spec-pill)[data-site-setting-active="true"] {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.22), transparent 70%),
     color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 18%, var(--surface-strong, rgba(255,255,255,0.96)));
   border-color: color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 52%, transparent);
   box-shadow:

@@ -935,7 +935,6 @@ figure.generic-figure,
   padding: 0.3rem 0.55rem;
   border-radius: var(--shell-panel-radius-tight);
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.18), transparent 64%),
     color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 8%, transparent);
   color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 84%, var(--ink));
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
@@ -1117,7 +1116,6 @@ figure.generic-figure,
   border: 1px solid color-mix(in srgb, var(--line, rgba(14, 18, 20, 0.14)) 90%, transparent);
   border-radius: var(--radius-pill, 999px);
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.22), transparent 62%),
     color-mix(in srgb, var(--surface-strong, rgba(255,255,255,0.78)) 92%, transparent);
   color: var(--ink-soft, rgba(14, 18, 20, 0.68));
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);

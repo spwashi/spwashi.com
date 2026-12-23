@@ -711,7 +711,6 @@ html[data-spw-high-contrast="on"] [data-spw-features~="svg-surfaces"] .spw-svg-f
 .spw-metaphysics-host[data-spw-contrast-state="raised"] .spw-svg-surface {
     border-color: color-mix(in srgb, var(--spw-image-accent, var(--active-op-color, #008080)) 18%, var(--spw-shell-line, rgba(14, 18, 20, 0.14)));
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.24),
         0 8px 18px color-mix(in srgb, var(--spw-image-accent, var(--active-op-color, #008080)) 8%, transparent);
     color: color-mix(in srgb, var(--ink, #161c1d) 88%, var(--spw-image-accent, var(--active-op-color, #008080)));
 }
@@ -722,7 +721,6 @@ html[data-spw-high-contrast="on"] [data-spw-features~="svg-surfaces"] .spw-svg-f
         linear-gradient(180deg, color-mix(in srgb, var(--spw-image-accent, var(--active-op-color, #008080)) 5%, transparent), transparent 48%),
         var(--surface, #ffffff);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.28),
         0 10px 24px color-mix(in srgb, var(--spw-image-accent, var(--active-op-color, #008080)) 12%, transparent);
     color: color-mix(in srgb, var(--ink, #161c1d) 82%, var(--spw-image-accent, var(--active-op-color, #008080)));
 }

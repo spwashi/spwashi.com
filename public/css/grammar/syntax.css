@@ -230,27 +230,8 @@
 }
 
 /* ==========================================================================
-   5. Spatial stance
+   5. Spatial stance: dressed with the labels that carry it, components/foundation.css
    ========================================================================== */
-
-:where([data-spw-stance="entry"]) {
-  letter-spacing: 0.04em;
-  color: color-mix(in oklab, var(--grammar-ink) 78%, transparent);
-  transition: color var(--grammar-duration-deliberate) var(--grammar-ease-mechanical);
-}
-
-:where([data-spw-stance="ground"]) {
-  letter-spacing: 0.01em;
-  transition: color var(--grammar-duration-deliberate) var(--grammar-ease-mechanical);
-}
-
-:where([data-spw-stance="exit"]) {
-  opacity: 0.76;
-  letter-spacing: 0.01em;
-  transition:
-    opacity var(--grammar-duration-deliberate) var(--grammar-ease-mechanical),
-    color var(--grammar-duration-deliberate) var(--grammar-ease-mechanical);
-}
 
 /* ==========================================================================
    6. Frame primitives
@@ -2504,13 +2485,14 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
   border-inline-start: 1.5px dotted var(--spw-fixity-border);
 }
 
-/* Phase-Field Continuum (Ground, Fluid, Plastic, Lattice, Radiant, Membrane) */
-:where([data-spw-phase="ground"], [data-spw-element="earth"])    { --active-op-color: var(--op-frame-color, var(--teal, #008080)); --spw-tangibility: 0.95; }
-:where([data-spw-phase="fluid"], [data-spw-element="water"])     { --active-op-color: var(--op-ref-color, var(--blue, #2d68c4)); --spw-tangibility: 0.35; }
-:where([data-spw-phase="radiant"], [data-spw-element="air"])     { --active-op-color: var(--op-probe-color, #7a4fb5); --spw-tangibility: 0.15; }
-:where([data-spw-phase="plastic"], [data-spw-element="fire"])    { --active-op-color: var(--op-action-color, var(--teal-deep, #0d5f5f)); --spw-tangibility: 0.55; }
-:where([data-spw-phase="lattice"], [data-spw-element="metal"])   { --active-op-color: var(--op-object-color, var(--amber, #c07a1e)); --spw-tangibility: 0.75; }
-:where([data-spw-phase="membrane"], [data-spw-element="wood"])   { --active-op-color: var(--op-topic-color, #227c67); --spw-tangibility: 0.50; }
+/* Phase-Field Continuum (Ground, Fluid, Plastic, Lattice, Radiant, Membrane).
+   A phase says how solid a thing feels. Its hue is the room's (tokens/surfaces.css). */
+:where([data-spw-phase="ground"], [data-spw-element="earth"])    { --spw-tangibility: 0.95; }
+:where([data-spw-phase="fluid"], [data-spw-element="water"])     { --spw-tangibility: 0.35; }
+:where([data-spw-phase="radiant"], [data-spw-element="air"])     { --spw-tangibility: 0.15; }
+:where([data-spw-phase="plastic"], [data-spw-element="fire"])    { --spw-tangibility: 0.55; }
+:where([data-spw-phase="lattice"], [data-spw-element="metal"])   { --spw-tangibility: 0.75; }
+:where([data-spw-phase="membrane"], [data-spw-element="wood"])   { --spw-tangibility: 0.50; }
 
 /* Prairie Succession */
 :where([data-spw-succession="canopy"]) { font-weight: 600; }

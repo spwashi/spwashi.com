@@ -338,7 +338,6 @@
   border: 1px solid color-mix(in srgb, var(--spw-shell-line) 88%, transparent);
   border-radius: var(--shape-surface, 12px);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 46%),
     var(--surface-soft);
   box-shadow: var(--shadow-sm);
 }
@@ -420,7 +419,6 @@
   border: 1px dashed color-mix(in srgb, var(--active-op-color, #008080) 34%, transparent);
   border-radius: var(--shape-surface, 12px);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 46%),
     color-mix(in srgb, var(--surface-strong) 94%, var(--active-op-color, #008080) 6%);
   overflow: clip;
 }
@@ -457,7 +455,6 @@
   border: 1px solid var(--spw-shell-line);
   border-radius: var(--shape-surface, 12px);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 42%),
     var(--surface, rgba(255, 255, 255, 0.72));
   box-shadow: var(--shadow-sm);
   transition: border-color var(--duration-fast) var(--ease-mechanical),
@@ -495,7 +492,6 @@
   border: 1px solid color-mix(in srgb, var(--active-op-color, #008080) 22%, var(--spw-shell-line));
   border-radius: var(--radius-pill, 999px);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent),
     color-mix(in srgb, var(--surface-strong) 88%, var(--active-op-color, #008080) 8%);
   color: var(--ink);
   font-size: var(--text-size-xs, 0.78rem);
@@ -523,7 +519,6 @@
   border: 1px dashed color-mix(in srgb, var(--spw-shell-line) 90%, transparent);
   border-radius: var(--shape-surface, 12px);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 46%),
     color-mix(in srgb, var(--surface-strong) 92%, transparent);
 }
 

@@ -112,7 +112,6 @@
 .care-chip[aria-pressed="true"] {
   border-color: color-mix(in srgb, var(--care-accent) 64%, transparent);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 62%),
     var(--care-accent-soft);
   color: color-mix(in srgb, var(--care-accent) 82%, var(--ink, rgba(14, 18, 20, 0.92)));
   box-shadow: 0 1px 4px color-mix(in srgb, var(--care-accent) 14%, transparent);
@@ -191,7 +190,6 @@
   border-inline-start: 3px solid color-mix(in srgb, var(--profile-accent) 64%, transparent);
   background: var(--component-surface-matte, rgba(247, 244, 238, 0.96));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
     0 6px 18px rgba(0, 0, 0, 0.05);
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
   font-size: 0.82rem;

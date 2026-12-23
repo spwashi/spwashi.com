@@ -84,14 +84,14 @@ html[data-spw-high-contrast="on"] [data-spw-surface="craft"] {
   color: var(--ink-soft);
 }
 
-[data-spw-surface="craft"] a:not(.spw-chip):not(.frame-sigil):not(.frame-card):not(.craft-file-card) {
+[data-spw-surface="craft"] main a:not(.spw-chip):not(.frame-sigil):not(.frame-card):not(.craft-file-card) {
   color: var(--craft-accent);
   text-decoration-color: color-mix(in srgb, var(--craft-accent) 30%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.16em;
 }
 
-[data-spw-surface="craft"] a:not(.spw-chip):not(.frame-sigil):not(.frame-card):not(.craft-file-card):hover {
+[data-spw-surface="craft"] main a:not(.spw-chip):not(.frame-sigil):not(.frame-card):not(.craft-file-card):hover {
   color: color-mix(in srgb, var(--craft-accent) 82%, var(--craft-ink-blue));
   text-decoration-color: currentColor;
 }
@@ -487,11 +487,9 @@ html[data-spw-high-contrast="on"] [data-spw-surface="craft"] {
   padding: 1.2rem;
   overflow-x: auto;
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.04), transparent 24%),
     rgba(16, 18, 22, 0.96);
   color: hsl(42 30% 90%);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.06),
     0 10px 24px rgba(0,0,0,0.16);
 }
 

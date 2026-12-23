@@ -108,7 +108,6 @@ body[data-spw-surface="plans"] {
   border-color: color-mix(in srgb, var(--plans-line) 96%, transparent);
   border-radius: var(--plans-panel-radius);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
     var(--plans-frame-shadow);
   color: var(--plans-ink);
 }
@@ -116,7 +115,6 @@ body[data-spw-surface="plans"] {
 [data-spw-surface="plans"] .spw-frame:is(:hover, :focus-within) {
   border-color: color-mix(in srgb, var(--plans-accent) 18%, var(--plans-line));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.46),
     var(--plans-frame-shadow-hover);
 }
 
@@ -220,10 +218,8 @@ body[data-spw-surface="plans"] {
   border-color: color-mix(in srgb, var(--plans-line) 96%, transparent);
   border-radius: 12px;
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.18), transparent 58%),
     color-mix(in srgb, var(--plans-surface-strong) 97%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.3),
     0 5px 14px rgba(34, 22, 14, 0.035);
 }
 
@@ -278,10 +274,8 @@ body[data-spw-surface="plans"] {
   border-radius: 14px;
   padding: 1.15rem 1.15rem 1.2rem;
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.16), transparent 58%),
     color-mix(in srgb, var(--plans-surface-strong) 97%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.3),
     0 6px 16px rgba(34, 22, 14, 0.038);
   transition:
     border-color var(--duration-base, 220ms) var(--ease-mechanical, ease),
@@ -452,7 +446,6 @@ body[data-spw-surface="plans"] {
   border: 1px solid color-mix(in srgb, var(--plans-line) 90%, transparent);
   border-radius: 10px;
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.16), transparent 58%),
     color-mix(in srgb, var(--plans-surface-matte) 97%, transparent);
 }
 
@@ -535,7 +528,6 @@ body[data-spw-surface="plans"] {
     border-radius: 12px;
     background: color-mix(in srgb, var(--plans-surface-strong) 97%, var(--plans-accent-soft) 3%);
     box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.3),
       0 5px 14px rgba(34, 22, 14, 0.035);
   }
 
@@ -570,7 +562,6 @@ body[data-spw-surface="plans"] {
     border-color: color-mix(in srgb, var(--plans-accent) 18%, transparent);
     color: color-mix(in srgb, var(--plans-accent) 86%, var(--plans-ink));
     box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.26),
       0 1px 3px rgba(35, 22, 16, 0.04);
   }
 

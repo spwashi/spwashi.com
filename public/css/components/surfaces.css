@@ -210,7 +210,6 @@ html[data-spw-color-mode="dark"] :where(
   --spw-utility: 0.42;
   transform: translateY(0);
   box-shadow:
-    inset 0 1px 0 var(--specular-soft, rgba(255,255,255,0.28)),
     0 0 0 1px color-mix(in srgb, var(--component-accent) 18%, transparent),
     var(--component-shadow-quiet);
 }

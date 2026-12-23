@@ -84,7 +84,6 @@ body[data-spw-surface="contact"] {
 [data-spw-surface="contact"] .spw-frame:is(:hover, :focus-within) {
   border-color: color-mix(in srgb, var(--contact-accent) 18%, var(--contact-line));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.46),
     var(--contact-frame-shadow-hover);
 }
 
@@ -136,7 +135,6 @@ body[data-spw-surface="contact"] {
 
 [data-spw-surface="contact"] #contact-frame [data-spw-textual-role="kicker"] {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.24), transparent 62%),
     color-mix(in srgb, var(--contact-surface-strong) 92%, transparent);
   border-color: color-mix(in srgb, var(--contact-accent) 18%, transparent);
   color: var(--contact-ink-soft);
@@ -161,19 +159,16 @@ body[data-spw-surface="contact"] {
 [data-spw-surface="contact"] .spw-chip {
   border-radius: var(--radius-pill, 999px);
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.18), transparent 62%),
     color-mix(in srgb, var(--contact-accent) 7%, transparent);
   border-color: color-mix(in srgb, var(--contact-accent) 18%, transparent);
   color: color-mix(in srgb, var(--contact-accent) 86%, var(--contact-ink));
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.26),
     0 1px 3px rgba(35, 22, 16, 0.04);
 }
 
 [data-spw-surface="contact"] .spw-chip:hover,
 [data-spw-surface="contact"] .spw-chip:focus-visible {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.22), transparent 62%),
     color-mix(in srgb, var(--contact-accent) 11%, transparent);
   border-color: color-mix(in srgb, var(--contact-accent) 28%, transparent);
   color: var(--contact-ink);
@@ -197,10 +192,8 @@ body[data-spw-surface="contact"] {
   border-color: color-mix(in srgb, var(--contact-line) 96%, transparent);
   border-radius: 12px;
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.20), transparent 62%),
     color-mix(in srgb, var(--contact-surface-strong) 95%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.28),
     0 6px 16px rgba(34, 22, 14, 0.04);
   transition:
     border-color var(--duration-base, 220ms) var(--ease-mechanical, ease),
@@ -243,12 +236,10 @@ body[data-spw-surface="contact"] {
 
 [data-spw-surface="contact"] #fastest-routes .frame-card:first-child {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.24), transparent 60%),
     linear-gradient(135deg, color-mix(in srgb, var(--contact-accent-3) 12%, transparent), transparent 42%),
     color-mix(in srgb, var(--contact-surface-strong) 96%, transparent);
   border-color: color-mix(in srgb, var(--contact-accent) 22%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.28),
     var(--contact-priority-ring),
     0 10px 24px rgba(34, 22, 14, 0.05);
 }
@@ -261,7 +252,6 @@ body[data-spw-surface="contact"] {
 [data-spw-surface="contact"] #fastest-routes .frame-card:nth-child(3),
 [data-spw-surface="contact"] #fastest-routes .frame-card:nth-child(4) {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.20), transparent 62%),
     linear-gradient(135deg, color-mix(in srgb, var(--contact-accent) 7%, transparent), transparent 46%),
     color-mix(in srgb, var(--contact-surface-strong) 95%, transparent);
 }
@@ -281,10 +271,8 @@ body[data-spw-surface="contact"] {
   border-color: color-mix(in srgb, var(--contact-line) 96%, transparent);
   border-radius: 12px;
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.18), transparent 62%),
     color-mix(in srgb, var(--contact-surface-strong) 94%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.28),
     0 6px 16px rgba(34, 22, 14, 0.04);
 }
 
@@ -317,14 +305,14 @@ body[data-spw-surface="contact"] {
   color: var(--contact-ink);
 }
 
-[data-spw-surface="contact"] a:not(.frame-card):not(.spw-chip):not(.frame-sigil) {
+[data-spw-surface="contact"] main a:not(.frame-card):not(.spw-chip):not(.frame-sigil) {
   color: color-mix(in srgb, var(--contact-accent) 86%, var(--contact-ink));
   text-decoration-color: color-mix(in srgb, var(--contact-accent) 28%, transparent);
   text-underline-offset: 0.16em;
 }
 
-[data-spw-surface="contact"] a:not(.frame-card):not(.spw-chip):not(.frame-sigil):hover,
-[data-spw-surface="contact"] a:not(.frame-card):not(.spw-chip):not(.frame-sigil):focus-visible {
+[data-spw-surface="contact"] main a:not(.frame-card):not(.spw-chip):not(.frame-sigil):hover,
+[data-spw-surface="contact"] main a:not(.frame-card):not(.spw-chip):not(.frame-sigil):focus-visible {
   color: color-mix(in srgb, var(--contact-accent-2) 82%, var(--contact-accent));
   text-decoration-color: currentColor;
   outline: none;

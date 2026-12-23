@@ -158,6 +158,12 @@
   white-space: nowrap;
 }
 
+/* A rail that holds controls is not decoration: it reads at full strength. */
+.spw-ornament-rail:has(> :is(a, button)),
+.spw-ornament-rail:has(> :is(a, button)) > .spw-ornament-kicker {
+  opacity: 1;
+}
+
 .spw-ornament-rail::before,
 .spw-ornament-rail::after {
   content: "";
@@ -479,26 +485,6 @@
    --------------------------------------------------------------------------
    Lets ornament echo room semantics without owning layout.
    ========================================================================== */
-
-:where(.spw-ornament-host, .spw-ornament-ribbon, .spw-ornament-kicker)[data-spw-role-cluster="reference"] {
-  --ornament-local-accent: var(--op-ref-color);
-}
-
-:where(.spw-ornament-host, .spw-ornament-ribbon, .spw-ornament-kicker)[data-spw-role-cluster="schema"] {
-  --ornament-local-accent: var(--op-object-color);
-}
-
-:where(.spw-ornament-host, .spw-ornament-ribbon, .spw-ornament-kicker)[data-spw-role-cluster="probe"] {
-  --ornament-local-accent: var(--op-probe-color);
-}
-
-:where(.spw-ornament-host, .spw-ornament-ribbon, .spw-ornament-kicker)[data-spw-role-cluster="surface"] {
-  --ornament-local-accent: var(--op-surface-color, var(--teal));
-}
-
-:where(.spw-ornament-host, .spw-ornament-ribbon, .spw-ornament-kicker)[data-spw-role-cluster="pragma"] {
-  --ornament-local-accent: var(--op-pragma-color, var(--ink-soft));
-}
 
 .spw-ornament-cluster[data-spw-liminality="entry"],
 .spw-ornament-kicker[data-spw-liminality="entry"] {

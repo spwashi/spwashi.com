@@ -953,7 +953,6 @@ body[data-spw-surface="topics"] #topics-register > .spw-visual-link-board {
     padding: 0.7rem 0.78rem;
     overflow: hidden;
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 58%),
       rgba(18, 23, 26, 0.98);
     color: rgba(244, 248, 246, 0.98);
     backdrop-filter: none;

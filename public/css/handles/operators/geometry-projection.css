@@ -302,7 +302,7 @@
 :where(
   .frame-sigil[data-spw-address-role="identifier"],
   .spw-chip[data-spw-address-role="identifier"],
-  [data-spw-sigil-role="grammar"][data-spw-address-role="identifier"]
+  [data-spw-sigil-role="grammar"][data-spw-address-role="identifier"]:not(:is(p, li, section, article, aside, figure, blockquote, div))
 ) {
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
 }
@@ -315,7 +315,7 @@
   color: color-mix(in srgb, var(--ink-soft, currentColor) 82%, var(--active-op-color, var(--teal)) 18%);
 }
 
-:where([data-spw-sigil-role="grammar"][data-spw-address-role="identifier"]) :where(.syntax-token, [data-spw-operator]) {
+:where([data-spw-sigil-role="grammar"][data-spw-address-role="identifier"]) :where(.syntax-token, [data-spw-operator]:not(:is(p, li, section, article, aside, figure, blockquote, div))) {
   color: var(--spw-operator-color, var(--active-op-color, var(--teal, #008080)));
 }
 

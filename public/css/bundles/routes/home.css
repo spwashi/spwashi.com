@@ -2839,7 +2839,7 @@ body[data-spw-surface="home"] .spw-frame > .frame-actions:has(> .spw-delimiter:o
   border: 1px solid color-mix(in srgb, var(--home-accent-primary) 14%, transparent);
   border-radius: var(--home-radius-sm);
   background: color-mix(in srgb, var(--home-surface-bg-muted) 96%, transparent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: none;
 }
 
 :where(body[data-spw-surface="home"] [data-spw-feature="reading-seats"] code) {

@@ -1203,11 +1203,11 @@ html[data-spw-active-layers="core"] :where(
       background-color var(--attention-echo-duration, 480ms) var(--ease-settle, ease);
   }
 
-  /* Soft ring — peripheral grammar cue, not a second focus outline. */
-  :where([data-spw-operator]:not(:hover):not(:focus-visible))[style*="--spw-resonance"],
-  :where([data-spw-operator]) {
+  /* Soft ring: peripheral grammar cue, not a second focus outline. Only on a handle
+     that is resonating. It once matched every operator and read --spw-local-shadow,
+     which inherits, so each chip and paragraph in a frame wore the frame's shadow. */
+  :where(a, button, span, code, li, summary):where([data-spw-operator]:not(:hover):not(:focus-visible))[style*="--spw-resonance"] {
     box-shadow:
-      var(--spw-local-shadow, none),
       0 0 0 calc(1px * var(--spw-resonance, 0))
         color-mix(in srgb, var(--spw-operator-color, var(--active-op-color, var(--teal))) 32%, transparent);
   }

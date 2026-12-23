@@ -30,7 +30,6 @@
     radial-gradient(circle at top right, color-mix(in srgb, var(--spw-palette-probe-2, var(--op-object-color, #c68a22)) 10%, transparent), transparent 24%),
     var(--spw-shell-panel-bg-strong);
   box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.26),
     0 6px 16px rgba(17, 18, 20, 0.035),
     var(--card-highlight), 
     var(--card-shadow);
@@ -116,7 +115,6 @@
 :where(:is(.vibe-widget, .wonder-memory, .palette-probe)-actions :is(.spw-chip, .spec-pill)[data-site-setting-active="true"],
        :is(.vibe-widget, .palette-probe)-actions [data-spw-palette-probe-active="true"]) {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.18), transparent 64%),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.92)) 90%, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 10%);
   border-color: color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 38%, transparent);
   box-shadow:
@@ -230,7 +228,6 @@
   transform: translateY(-2px) scale(1.18);
   border-radius: 50%;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
     0 6px 16px -2px color-mix(in srgb, var(--active-op-color, #008080) 40%, transparent);
 }
 
@@ -265,7 +262,6 @@
     var(--theme-pack-preview-light) top / 100% 50% no-repeat,
     var(--theme-pack-preview-dark) bottom / 100% 50% no-repeat;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
     0 4px 12px rgba(17, 18, 20, 0.08);
   cursor: pointer;
   transition:
@@ -278,7 +274,6 @@
   transform: translateY(-1px);
   border-color: color-mix(in srgb, var(--active-op-color, #008080) 28%, var(--line-strong));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
     0 6px 14px rgba(17, 18, 20, 0.12);
 }
 
@@ -362,7 +357,7 @@
   min-block-size: 0.6rem;
   border: 1px solid color-mix(in srgb, var(--line-strong) 12%, transparent);
   border-radius: var(--radius-pill, 999px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  box-shadow: none;
 }
 
 :where(.theme-pack-swatch__palette[data-theme-pack-variant="light"]) {
@@ -452,7 +447,6 @@
 :where(.vibe-widget--compact)
   :is(.spw-chip, .spec-pill)[data-site-setting-active="true"] {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.22), transparent 70%),
     color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 18%, var(--surface-strong, rgba(255,255,255,0.96)));
   border-color: color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 52%, transparent);
   box-shadow:
@@ -492,7 +486,6 @@
    This improves visual clarity everywhere with zero markup changes (addresses scattered active styling across surfaces). */
 :where(.spw-chip[data-site-setting-active="true"]:not(.tuning-strip *):not(.vibe-widget--compact *)) {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.18), transparent 68%),
     color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 14%, var(--surface-strong, rgba(255,255,255,0.94)));
   border-color: color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 46%, transparent);
   box-shadow:

@@ -344,13 +344,6 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
   transform: translateY(1px);
 }
 
-:where(.spw-frame[data-spw-attention="ambient"]) [data-spw-slot="body"] {
-  opacity: 0.92;
-}
-
-:where(.spw-frame[data-spw-attention="focused"]) [data-spw-slot="body"] {
-  opacity: 1;
-}
 
 @keyframes frame-bloom {
   0% { box-shadow: var(--component-frame-shadow); filter: brightness(1); }

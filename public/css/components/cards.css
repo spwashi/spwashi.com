@@ -28,9 +28,9 @@
   /* Card detail tokens. Occupancy recedes secondary when the host is full;
      resonance/charge lift it. Hover below still wins at 1. */
   --card-secondary-opacity: clamp(
-    0.7,
+    0.9,
     calc(
-      var(--component-card-detail-opacity, 0.86)
+      var(--component-card-detail-opacity, 0.96)
       + ((var(--spw-pack-occupancy-weight, 0.5) - 0.5) * 0.32)
       + (var(--spw-attention-resonance, 0) * 0.16)
       + (var(--spw-attention-charge, 0) * 0.08)

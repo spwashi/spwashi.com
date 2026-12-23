@@ -833,6 +833,13 @@ html[data-spw-reduce-motion="on"] *::after {
 }
 
 /* Continuous Gradient of Tangibility: 0.0 (radiant plasma / unconstrained field) -> 1.0 (invariant dense substrate) */
+/* A shadow belongs to what casts it. Inherited, a frame's shadow reappeared round
+   every chip, paragraph and group inside the frame. */
+@property --spw-local-shadow {
+  syntax: "*";
+  inherits: false;
+}
+
 @property --spw-tangibility {
   syntax: "<number>";
   inherits: true;
@@ -1568,9 +1575,9 @@ html[data-spw-reduce-motion="on"] *::after {
   --ink-strong: rgba(var(--charcoal-rgb), 0.96);
   --ink: rgba(var(--charcoal-rgb), 0.92);
   --ink-soft: rgba(var(--charcoal-rgb), 0.8);
-  --ink-mid: rgba(var(--charcoal-rgb), 0.68);
-  --ink-muted: rgba(var(--charcoal-rgb), 0.58);
-  --ink-faint: rgba(var(--charcoal-rgb), 0.42);
+  --ink-mid: rgba(var(--charcoal-rgb), 0.74);
+  --ink-muted: rgba(var(--charcoal-rgb), 0.68);
+  --ink-faint: rgba(var(--charcoal-rgb), 0.66);
   --ink-speculative: rgba(var(--charcoal-rgb), 0.24);
   --ink-disabled: rgba(var(--charcoal-rgb), 0.24);
   --ink-on-matte: rgba(var(--charcoal-rgb), 0.96);
@@ -2125,7 +2132,7 @@ html[data-spw-reduce-motion="on"] *::after {
   /* ------------------------------------------------------------------------
      6.1 Resonance Family (Address, Field & Vibration: #>, #:, #)
      ------------------------------------------------------------------------ */
-  --op-frame-color: hsl(180 74% 28%);
+  --op-frame-color: hsl(180 74% 23.5%);
   --op-frame-border: color-mix(in srgb, var(--op-frame-color) 32%, transparent);
   --op-frame-bg-soft: color-mix(in srgb, var(--op-frame-color) 7%, transparent);
   --op-frame-glow: 0 0 12px color-mix(in srgb, var(--op-frame-color) 22%, transparent);
@@ -2167,7 +2174,7 @@ html[data-spw-reduce-motion="on"] *::after {
   /* ------------------------------------------------------------------------
      6.3 Relational & Integration Family (Synthesis, Blend & Constraint: ^, &, =)
      ------------------------------------------------------------------------ */
-  --op-object-color: hsl(36 82% 38%);
+  --op-object-color: hsl(36 82% 28.5%);
   --op-object-border: hsla(36, 82%, 38%, 0.22);
   --op-object-bg-soft: rgba(255, 248, 235, 0.72);
   --op-object-glow: 0 0 12px color-mix(in srgb, var(--op-object-color) 24%, transparent);
@@ -2177,7 +2184,7 @@ html[data-spw-reduce-motion="on"] *::after {
   --op-integration-bg-soft: var(--op-object-bg-soft);
   --op-integration-glow: var(--op-object-glow);
 
-  --op-merge-color: hsl(188 42% 34%);
+  --op-merge-color: hsl(188 42% 30.5%);
   --op-merge-border: hsla(188, 42%, 34%, 0.22);
   --op-merge-bg-soft: rgba(232, 247, 250, 0.68);
   --op-merge-glow: 0 0 10px color-mix(in srgb, var(--op-merge-color) 20%, transparent);
@@ -2195,7 +2202,7 @@ html[data-spw-reduce-motion="on"] *::after {
   /* ------------------------------------------------------------------------
      6.4 Perspective & Operative Family (Viewpoint & Kinetic Commit: @, !)
      ------------------------------------------------------------------------ */
-  --op-action-color: hsl(176 74% 24%);
+  --op-action-color: hsl(176 74% 23%);
   --op-action-border: hsla(176, 74%, 24%, 0.35);
   --op-action-bg-soft: rgba(230, 248, 248, 0.72);
   --op-action-glow: 0 0 12px color-mix(in srgb, var(--op-action-color) 25%, transparent);
@@ -2208,7 +2215,7 @@ html[data-spw-reduce-motion="on"] *::after {
   /* ------------------------------------------------------------------------
      6.5 Conceptual & Morphic Family (Boundaries, Lenses & Staging: <, >, (, [, {)
      ------------------------------------------------------------------------ */
-  --op-topic-color: hsl(168 62% 30%);
+  --op-topic-color: hsl(168 62% 25.5%);
   --op-topic-border: hsla(168, 62%, 30%, 0.24);
   --op-topic-bg-soft: rgba(228, 248, 246, 0.72);
   --op-topic-glow: 0 0 10px color-mix(in srgb, var(--op-topic-color) 22%, transparent);
@@ -2218,7 +2225,7 @@ html[data-spw-reduce-motion="on"] *::after {
   --op-concept-bg-soft: var(--op-topic-bg-soft);
   --op-concept-glow: var(--op-topic-glow);
 
-  --op-surface-color: hsl(180 52% 30%);
+  --op-surface-color: hsl(180 52% 27%);
   --op-surface-border: hsla(180, 52%, 30%, 0.24);
   --op-surface-bg-soft: rgba(230, 248, 248, 0.6);
   --op-surface-glow: 0 0 10px color-mix(in srgb, var(--op-surface-color) 20%, transparent);
@@ -2256,7 +2263,7 @@ html[data-spw-reduce-motion="on"] *::after {
   --op-substrate-bg-soft: var(--op-meta-bg-soft);
   --op-substrate-glow: var(--op-meta-glow);
 
-  --op-stream-color: hsl(160 44% 32%);
+  --op-stream-color: hsl(160 44% 28.5%);
   --op-stream-border: hsla(160, 44%, 32%, 0.22);
   --op-stream-bg-soft: rgba(231, 249, 242, 0.68);
   --op-stream-glow: 0 0 10px color-mix(in srgb, var(--op-stream-color) 22%, transparent);
@@ -2276,7 +2283,7 @@ html[data-spw-reduce-motion="on"] *::after {
   --op-ground-bg-soft: var(--op-baseline-bg-soft);
   --op-ground-glow: var(--op-baseline-glow);
 
-  --op-normalize-color: hsl(95 28% 34%);
+  --op-normalize-color: hsl(95 28% 31%);
   --op-normalize-border: hsla(95, 28%, 34%, 0.2);
   --op-normalize-bg-soft: rgba(239, 248, 230, 0.68);
 
@@ -2723,9 +2730,9 @@ html[data-spw-color-mode="auto"] {
     --ink-strong: light-dark(rgba(var(--charcoal-rgb), 0.96), rgba(236, 241, 238, 0.96));
     --ink: light-dark(rgba(var(--charcoal-rgb), 0.92), rgba(228, 235, 232, 0.92));
     --ink-soft: light-dark(rgba(var(--charcoal-rgb), 0.8), rgba(214, 224, 220, 0.90));
-    --ink-mid: light-dark(rgba(var(--charcoal-rgb), 0.68), rgba(214, 224, 220, 0.80));
-    --ink-muted: light-dark(rgba(var(--charcoal-rgb), 0.58), rgba(202, 214, 210, 0.72));
-    --ink-faint: light-dark(rgba(var(--charcoal-rgb), 0.42), rgba(202, 214, 210, 0.62));
+    --ink-mid: light-dark(rgba(var(--charcoal-rgb), 0.74), rgba(214, 224, 220, 0.80));
+    --ink-muted: light-dark(rgba(var(--charcoal-rgb), 0.68), rgba(202, 214, 210, 0.72));
+    --ink-faint: light-dark(rgba(var(--charcoal-rgb), 0.66), rgba(202, 214, 210, 0.62));
     --ink-speculative: light-dark(rgba(var(--charcoal-rgb), 0.24), rgba(190, 202, 198, 0.18));
     --ink-disabled: light-dark(rgba(var(--charcoal-rgb), 0.24), rgba(190, 202, 198, 0.24));
     --ink-on-matte: light-dark(rgba(var(--charcoal-rgb), 0.96), rgba(246, 250, 248, 0.97));
@@ -2753,19 +2760,19 @@ html[data-spw-color-mode="auto"] {
     --violet: light-dark(hsl(268 36% 42%), hsl(268 42% 70%));
     --resonance-accent: light-dark(hsl(188 54% 45%), hsl(188 54% 62%));
 
-    --op-frame-color: light-dark(hsl(180 74% 28%), hsl(180 62% 62%));
+    --op-frame-color: light-dark(hsl(180 74% 23.5%), hsl(180 62% 62%));
     --op-probe-color: light-dark(hsl(268 54% 44%), hsl(268 48% 72%));
     --op-ref-color: light-dark(hsl(214 66% 40%), hsl(214 58% 68%));
-    --op-object-color: light-dark(hsl(36 82% 38%), hsl(36 70% 64%));
-    --op-merge-color: light-dark(hsl(188 42% 34%), hsl(188 42% 64%));
+    --op-object-color: light-dark(hsl(36 82% 28.5%), hsl(36 70% 64%));
+    --op-merge-color: light-dark(hsl(188 42% 30.5%), hsl(188 42% 64%));
     --op-binding-color: light-dark(hsl(24 48% 34%), hsl(24 48% 66%));
-    --op-action-color: light-dark(hsl(176 74% 24%), hsl(176 58% 58%));
-    --op-topic-color: light-dark(hsl(168 62% 30%), hsl(168 52% 62%));
-    --op-surface-color: light-dark(hsl(180 52% 30%), hsl(180 48% 62%));
+    --op-action-color: light-dark(hsl(176 74% 23%), hsl(176 58% 58%));
+    --op-topic-color: light-dark(hsl(168 62% 25.5%), hsl(168 52% 62%));
+    --op-surface-color: light-dark(hsl(180 52% 27%), hsl(180 48% 62%));
     --op-baseline-color: light-dark(hsl(42 18% 30%), hsl(42 24% 68%));
-    --op-stream-color: light-dark(hsl(160 44% 32%), hsl(160 42% 62%));
+    --op-stream-color: light-dark(hsl(160 44% 28.5%), hsl(160 42% 62%));
     --op-meta-color: light-dark(hsl(220 34% 36%), hsl(220 38% 72%));
-    --op-normalize-color: light-dark(hsl(95 28% 34%), hsl(95 30% 66%));
+    --op-normalize-color: light-dark(hsl(95 28% 31%), hsl(95 30% 66%));
     --op-pragma-color: light-dark(hsl(0 34% 38%), hsl(0 44% 72%));
 
     --op-frame-bg-soft: light-dark(
@@ -5007,7 +5014,6 @@ figure.generic-figure,
   padding: 0.3rem 0.55rem;
   border-radius: var(--shell-panel-radius-tight);
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.18), transparent 64%),
     color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 8%, transparent);
   color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 84%, var(--ink));
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
@@ -5189,7 +5195,6 @@ figure.generic-figure,
   border: 1px solid color-mix(in srgb, var(--line, rgba(14, 18, 20, 0.14)) 90%, transparent);
   border-radius: var(--radius-pill, 999px);
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.22), transparent 62%),
     color-mix(in srgb, var(--surface-strong, rgba(255,255,255,0.78)) 92%, transparent);
   color: var(--ink-soft, rgba(14, 18, 20, 0.68));
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
@@ -5519,7 +5524,6 @@ body > header:empty {
   border: 1px solid color-mix(in srgb, var(--line, rgba(14,18,20,0.14)) 90%, transparent);
   border-radius: var(--radius-pill, 999px);
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.22), transparent 62%),
     color-mix(in srgb, var(--surface-strong, rgba(255,255,255,0.92)) 96%, transparent);
   color: var(--ink, rgba(14, 18, 20, 0.92));
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
@@ -5923,7 +5927,6 @@ body > header:empty {
   border: 1px solid color-mix(in oklab, var(--spw-shell-chrome-accent-local) 14%, var(--line, rgba(14,18,20,0.14)) 86%);
   border-radius: var(--shape-control, 0.78rem);
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.22), transparent 62%),
     color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.78)) 96%, var(--spw-shell-chrome-accent-local) 4%);
   color: color-mix(in oklab, var(--ink, rgba(14, 18, 20, 0.92)) 84%, var(--spw-shell-chrome-accent-local) 16%);
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
@@ -5932,7 +5935,6 @@ body > header:empty {
   white-space: nowrap;
   cursor: pointer;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.34),
     0 1px 4px rgba(14, 18, 20, 0.026);
   transition:
     border-color 140ms var(--shell-ease),
@@ -5948,7 +5950,6 @@ body > header:empty {
   background: color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.78)) 90%, var(--spw-shell-chrome-accent-local) 10%);
   color: var(--ink, rgba(14, 18, 20, 0.92));
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.42),
     0 0 0 1px color-mix(in oklab, var(--spw-shell-chrome-accent-local) 10%, transparent),
     0 2px 7px rgba(14, 18, 20, 0.034);
   outline: none;
@@ -6181,7 +6182,6 @@ body > header:empty {
   overflow: hidden;
   cursor: pointer;
   touch-action: manipulation;
-  opacity: 0.74;
   transition:
     background-color 140ms var(--shell-ease),
     border-color 140ms var(--shell-ease),
@@ -6202,7 +6202,6 @@ body > header:empty {
 .header-annotation[data-spw-annotation-state="pinned"] {
   transform: translateY(-1px);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.32),
     0 0 0 1px color-mix(in srgb, var(--spw-shell-chrome-accent-local) 10%, transparent);
 }
 
@@ -6258,7 +6257,6 @@ body > header:empty {
   border-radius: var(--shell-panel-radius);
   background: color-mix(in srgb, var(--surface-strong, rgba(255,255,255,0.78)) 94%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.28),
     0 4px 10px rgba(0,0,0,0.028);
   overflow: clip;
 }
@@ -6344,9 +6342,8 @@ body > header:empty {
   border: 1px solid color-mix(in srgb, var(--line, rgba(14,18,20,0.14)) 84%, transparent);
   border-radius: calc(var(--shell-panel-radius, 0.9rem) - 0.1rem);
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.18), transparent 68%),
     color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.78)) 94%, var(--semantic-accent, var(--spw-shell-chrome-accent-local)) 6%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22);
+  box-shadow: none;
 }
 
 .spw-sample-preview__header {
@@ -6539,10 +6536,8 @@ body > header:empty {
   border: 1.5px solid color-mix(in oklab, var(--spw-shell-chrome-line-local) 86%, transparent);
   border-radius: var(--shell-panel-radius-loose);
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.12), transparent 60%),
     color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.78)) 92%, var(--spw-shell-chrome-accent-local) 8%);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.36),
     var(--spw-elevation-card-shadow, 0 4px 12px rgba(0,0,0,0.032));
   /*
    * Never fade the start. A two-sided mask plus overflow is what ate
@@ -6637,14 +6632,12 @@ body > header:empty {
 :where(.site-header[data-spw-menu-phase="approach"] nav, body > header[data-spw-menu-phase="approach"] nav) {
   border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 18%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.3),
     0 4px 11px rgba(0,0,0,0.03);
 }
 
 :where(.site-header[data-spw-menu-phase="contact"] nav, body > header[data-spw-menu-phase="contact"] nav) {
   border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 24%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.32),
     0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 8%, transparent),
     0 5px 13px rgba(0,0,0,0.032);
 }
@@ -6652,7 +6645,6 @@ body > header:empty {
 :where(.site-header[data-spw-menu-phase="projecting"] nav, body > header[data-spw-menu-phase="projecting"] nav) {
   border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 30%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.34),
     0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 10%, transparent),
     0 6px 14px rgba(0,0,0,0.036);
 }
@@ -6678,7 +6670,6 @@ body > header:empty {
 
 :where(.site-header[data-spw-menu-reversible="true"] nav, body > header[data-spw-menu-reversible="true"] nav) {
   --spw-shell-return-ring:
-    inset 0 1px 0 rgba(255,255,255,0.32),
     0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 6%, transparent);
   box-shadow: var(--spw-shell-return-ring), 0 4px 12px rgba(0,0,0,0.032);
 }
@@ -6832,7 +6823,6 @@ body > header:empty {
   border: 1px solid color-mix(in oklab, var(--spw-shell-chrome-accent-local) 16%, var(--line, rgba(14,18,20,0.14)) 84%);
   border-radius: var(--shape-control, 0.78rem);
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.24), transparent 62%),
     color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.78)) 98%, var(--spw-shell-chrome-accent-local) 2%);
   color: color-mix(in oklab, var(--ink, rgba(14, 18, 20, 0.92)) 82%, var(--spw-shell-chrome-accent-local) 18%);
   font: inherit;
@@ -6847,7 +6837,6 @@ body > header:empty {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
     var(--spw-elevation-card-shadow, 0 2px 6px rgba(0, 0, 0, 0.022));
   transition:
     border-color var(--spw-motion-quick, var(--shell-duration-fast) var(--shell-ease)),
@@ -6895,7 +6884,6 @@ body > header:empty {
   background: color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.78)) 92%, var(--spw-shell-chrome-accent-local) 8%);
   color: var(--ink, rgba(14, 18, 20, 0.92));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.46),
     0 0 0 1px color-mix(in oklab, var(--spw-shell-chrome-accent-local) 12%, transparent),
     0 3px 8px rgba(0, 0, 0, 0.024);
   transform: translateY(var(--spw-control-hover-lift, -1px));
@@ -6907,7 +6895,6 @@ body > header:empty {
   background: color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.78)) 88%, var(--spw-shell-chrome-accent-local) 12%);
   color: color-mix(in oklab, var(--ink, rgba(14, 18, 20, 0.92)) 72%, var(--spw-shell-chrome-accent-local) 28%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
     0 0 0 1px color-mix(in oklab, var(--spw-shell-chrome-accent-local) 14%, transparent),
     0 4px 10px color-mix(in oklab, var(--spw-shell-chrome-accent-local) 6%, rgba(0, 0, 0, 0.08));
 }
@@ -6927,7 +6914,6 @@ body > header:empty {
 :where(.site-header[data-spw-menu-phase="settling"] .spw-nav-toggle, body > header[data-spw-menu-phase="settling"] .spw-nav-toggle) {
   border-color: color-mix(in oklab, var(--spw-shell-chrome-accent-local) 18%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
     0 0 0 1px color-mix(in oklab, var(--spw-shell-chrome-accent-local) 10%, transparent),
     0 2px 5px rgba(0, 0, 0, 0.02);
 }
@@ -7715,7 +7701,6 @@ body > header[data-spw-shell-tune-surface="strip"] .spw-attention-posture-panel 
     var(--pretext-surface-wash, transparent),
     color-mix(in srgb, var(--surface-strong, rgba(255,255,255,0.78)) 96%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.3),
     0 6px 14px rgba(0,0,0,0.032);
   overflow: auto;
 }
@@ -8096,7 +8081,6 @@ body > header[data-spw-shell-tune-surface="strip"] .spw-attention-posture-panel 
   padding: 0.18rem;
   border-radius: calc(var(--shell-panel-radius) + 0.08rem);
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.14), transparent 60%),
     color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.94)) 99%, var(--spw-shell-mobile-accent) 1%);
 }
 
@@ -8178,8 +8162,9 @@ body > header[data-spw-shell-tune-surface="strip"] .spw-attention-posture-panel 
 
 :where(.site-footer, body > footer) {
   --footer-accent: var(--active-op-color, var(--teal, #008080));
-  --footer-bg: color-mix(in srgb, var(--surface, rgba(255,255,255,0.62)) 88%, transparent);
-  --footer-bg-strong: color-mix(in srgb, var(--surface-strong, rgba(255,255,255,0.78)) 94%, transparent);
+  /* A sheet like any other: the room's material shows around it, not through the words. */
+  --footer-bg: var(--surface);
+  --footer-bg-strong: var(--surface-strong);
   --footer-panel-bg: color-mix(in srgb, var(--surface-strong, rgba(255,255,255,0.92)) 82%, transparent);
   --footer-panel-bg-soft: color-mix(in srgb, var(--surface, rgba(255,255,255,0.72)) 72%, transparent);
   --footer-panel-line: color-mix(in srgb, var(--line, rgba(14, 18, 20, 0.14)) 76%, transparent);
@@ -8195,12 +8180,7 @@ body > header[data-spw-shell-tune-surface="strip"] .spw-attention-posture-panel 
     calc(clamp(1rem, 2.1vw, 1.55rem) + env(safe-area-inset-bottom) + var(--spw-bottom-chrome-clearance, 0px))
     var(--page-gutter-inline, 1rem);
   box-sizing: border-box;
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--footer-bg) 86%, transparent),
-      var(--footer-bg-strong)
-    );
+  background: var(--footer-bg);
   color: var(--ink-soft, rgba(14, 18, 20, 0.68));
   font-size: var(--shell-footer-font-size);
   letter-spacing: 0.02em;
@@ -8842,7 +8822,6 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
   border: 1px solid color-mix(in srgb, var(--line, rgba(14, 18, 20, 0.14)) 84%, transparent);
   border-radius: var(--shape-component, 6px);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 64%),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.92)) 96%, transparent);
   color: var(--ink, rgba(14, 18, 20, 0.92));
   overflow-wrap: anywhere;
@@ -8863,7 +8842,6 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
      Still glass by default for atmosphere, but opaque enough for its focal role. When global matte or high-contrast
      is active the data-spw-metamaterial rule below wins for clear-contrast "credits-like" readability. */
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.48), transparent 48%),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.985)) 99%, transparent);
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.16);
 }
@@ -9136,7 +9114,6 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
    notices become opaque matte surfaces with --ink-on-matte-strong for legibility. */
 html[data-spw-color-mode="dark"] .spw-discovery-notice {
   background:
-    linear-gradient(180deg, var(--surface-sheen, rgba(255, 255, 255, 0.05)), transparent 62%),
     color-mix(in srgb, var(--surface-strong) 97%, transparent);
   color: var(--ink);
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
@@ -9144,7 +9121,6 @@ html[data-spw-color-mode="dark"] .spw-discovery-notice {
 html[data-spw-color-mode="dark"] .spw-discovery-notice--modal {
   /* Stronger for dark glass too — the image showed translucency letting dense text bleed through the promo. */
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.11), transparent 46%),
     color-mix(in srgb, var(--surface-strong, rgba(25, 32, 37, 0.97)) 99%, transparent);
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
   border-color: color-mix(in srgb, var(--op-action-color, var(--teal-deep, #006b6b)) 32%, var(--line, rgba(246, 248, 248, 0.18)) 68%);
@@ -9163,7 +9139,6 @@ html[data-spw-color-mode="dark"] .spw-discovery-notice__meta-value {
 @media (prefers-color-scheme: dark) {
   html[data-spw-color-mode="auto"] .spw-discovery-notice--modal {
     background:
-      linear-gradient(180deg, var(--surface-sheen, rgba(255, 255, 255, 0.07)), transparent 48%),
       color-mix(in srgb, var(--surface-strong) 98%, transparent);
     color: var(--ink);
     border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 26%, var(--line) 74%);
@@ -9422,7 +9397,6 @@ html[data-spw-base-metamaterial="matte"] .spw-discovery-notice .spw-discovery-no
     padding: 0.66rem 0.72rem;
     border-radius: clamp(0.72rem, 3vw, 0.92rem);
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 56%),
       rgba(18, 23, 26, 0.98);
     color: rgba(244, 248, 246, 0.98);
     border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 22%, rgba(255, 255, 255, 0.18));
@@ -10944,7 +10918,6 @@ html[data-spw-cauldron-candidate-visibility="subtle"] .spw-living-term[data-spw-
   border-radius: var(--radius-pill, 999px);
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 32%, var(--card-border, rgba(0, 0, 0, 0.12)));
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 62%),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.94)) 93%, var(--active-op-color) 4%);
   backdrop-filter: blur(14px) saturate(1.15);
   -webkit-backdrop-filter: blur(14px) saturate(1.15);
@@ -11266,7 +11239,7 @@ html[data-spw-page-section-direction="back"] .spw-section-handle-shell {
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 12%, transparent);
   background: color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.94)) 96%, transparent);
   color: var(--ink, rgba(14, 18, 20, 0.92));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+  box-shadow: none;
 }
 
 .spw-section-handle-step,
@@ -13040,6 +13013,7 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
    reads as a paragraph. Cards that are living terms keep their own edge.
    How it answers a press is in handles/operators/adaptive.css. */
 :where(span, a, strong, em, dfn, button):where(.spw-living-term, [data-spw-living-term]) {
+  inline-size: fit-content; /* in a grid or a column the box still hugs its word */
   padding: 0.02em 0.26em 0.08em;
   border: max(1px, 0.06em) solid color-mix(in oklab, var(--emphasis-ink, var(--teal, currentColor)) 66%, transparent);
   border-radius: 0.2em 0.1em 0.24em 0.12em / 0.12em 0.24em 0.1em 0.2em;
@@ -14071,27 +14045,8 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
 }
 
 /* ==========================================================================
-   5. Spatial stance
+   5. Spatial stance: dressed with the labels that carry it, components/foundation.css
    ========================================================================== */
-
-:where([data-spw-stance="entry"]) {
-  letter-spacing: 0.04em;
-  color: color-mix(in oklab, var(--grammar-ink) 78%, transparent);
-  transition: color var(--grammar-duration-deliberate) var(--grammar-ease-mechanical);
-}
-
-:where([data-spw-stance="ground"]) {
-  letter-spacing: 0.01em;
-  transition: color var(--grammar-duration-deliberate) var(--grammar-ease-mechanical);
-}
-
-:where([data-spw-stance="exit"]) {
-  opacity: 0.76;
-  letter-spacing: 0.01em;
-  transition:
-    opacity var(--grammar-duration-deliberate) var(--grammar-ease-mechanical),
-    color var(--grammar-duration-deliberate) var(--grammar-ease-mechanical);
-}
 
 /* ==========================================================================
    6. Frame primitives
@@ -16345,13 +16300,14 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
   border-inline-start: 1.5px dotted var(--spw-fixity-border);
 }
 
-/* Phase-Field Continuum (Ground, Fluid, Plastic, Lattice, Radiant, Membrane) */
-:where([data-spw-phase="ground"], [data-spw-element="earth"])    { --active-op-color: var(--op-frame-color, var(--teal, #008080)); --spw-tangibility: 0.95; }
-:where([data-spw-phase="fluid"], [data-spw-element="water"])     { --active-op-color: var(--op-ref-color, var(--blue, #2d68c4)); --spw-tangibility: 0.35; }
-:where([data-spw-phase="radiant"], [data-spw-element="air"])     { --active-op-color: var(--op-probe-color, #7a4fb5); --spw-tangibility: 0.15; }
-:where([data-spw-phase="plastic"], [data-spw-element="fire"])    { --active-op-color: var(--op-action-color, var(--teal-deep, #0d5f5f)); --spw-tangibility: 0.55; }
-:where([data-spw-phase="lattice"], [data-spw-element="metal"])   { --active-op-color: var(--op-object-color, var(--amber, #c07a1e)); --spw-tangibility: 0.75; }
-:where([data-spw-phase="membrane"], [data-spw-element="wood"])   { --active-op-color: var(--op-topic-color, #227c67); --spw-tangibility: 0.50; }
+/* Phase-Field Continuum (Ground, Fluid, Plastic, Lattice, Radiant, Membrane).
+   A phase says how solid a thing feels. Its hue is the room's (tokens/surfaces.css). */
+:where([data-spw-phase="ground"], [data-spw-element="earth"])    { --spw-tangibility: 0.95; }
+:where([data-spw-phase="fluid"], [data-spw-element="water"])     { --spw-tangibility: 0.35; }
+:where([data-spw-phase="radiant"], [data-spw-element="air"])     { --spw-tangibility: 0.15; }
+:where([data-spw-phase="plastic"], [data-spw-element="fire"])    { --spw-tangibility: 0.55; }
+:where([data-spw-phase="lattice"], [data-spw-element="metal"])   { --spw-tangibility: 0.75; }
+:where([data-spw-phase="membrane"], [data-spw-element="wood"])   { --spw-tangibility: 0.50; }
 
 /* Prairie Succession */
 :where([data-spw-succession="canopy"]) { font-weight: 600; }
@@ -16561,7 +16517,7 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
   /* Debug / inspection */
   --spw-debug-layer-owner: "components";
   --spw-debug-layer-color: #9933cc;
-  --component-card-detail-opacity: 0.86;
+  --component-card-detail-opacity: 0.96;
   --component-card-detail-shift: 0;
   --component-card-detail-weight: 0;
 
@@ -16708,7 +16664,7 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
   .settings-map-card,
   .pwa-status-card
 ) {
-  --component-card-detail-opacity: 0.86;
+  --component-card-detail-opacity: 0.96;
   --component-card-detail-shift: 0;
   --component-card-detail-weight: 0;
   transition:
@@ -16812,7 +16768,7 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
     .settings-map-card,
     .pwa-status-card
   ) {
-    --component-card-detail-opacity: 0.9;
+    --component-card-detail-opacity: 0.96;
   }
 }
 
@@ -16861,7 +16817,7 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
   .settings-map-card,
   .pwa-status-card
 ) {
-  --component-card-detail-opacity: 0.9;
+  --component-card-detail-opacity: 0.96;
 }
 
 :where([data-spw-region-flow="stack"], .spw-region-stack) {
@@ -16926,8 +16882,7 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
   padding: 0.55rem 0.8rem;
   border: 1px solid var(--line-dim, color-mix(in srgb, var(--ink, #111) 12%, transparent));
   border-radius: var(--component-radius-loose, 0.75rem);
-  background: color-mix(in srgb, var(--component-surface-soft, #fff) 85%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--place-sheet, var(--component-surface-strong));
   box-shadow: var(--component-shadow-quiet, 0 2px 8px color-mix(in srgb, var(--shadow-color, #000) 6%, transparent));
 }
 
@@ -17120,6 +17075,7 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
 :where(.frame-topline, .spw-frame > [data-spw-slot="header"], [data-spw-kind="frame"] > [data-spw-slot="header"]) {
   align-items: center;
   min-height: var(--component-header-min-height);
+  flex-shrink: 0; /* a header row never gives its height away to the words below it */
   margin-bottom: 0;
   padding-bottom: 0.32rem;
   gap: 0.38rem clamp(0.42rem, 1.2vw, 0.62rem);
@@ -17779,22 +17735,17 @@ html[data-spw-cauldron-candidate-visibility="subtle"] {
    6. Stance utilities
    ========================================================================== */
 
-:where([data-spw-stance="entry"]) {
+/* A stance is written by hand on a label. The runtime also guesses one for whole
+   sections; on those it said nothing and paled every word a second after they were read. */
+:where(span[data-spw-stance="entry"]) {
   letter-spacing: 0.04em;
   color: color-mix(in srgb, var(--ink, currentColor) 78%, transparent);
   transition: color var(--component-transition-deliberate);
 }
 
-:where([data-spw-stance="ground"]) {
+:where(span[data-spw-stance="ground"]) {
   letter-spacing: 0.01em;
   transition: color var(--component-transition-deliberate);
-}
-
-:where([data-spw-stance="exit"]) {
-  opacity: 0.76;
-  letter-spacing: 0.01em;
-  transition: opacity var(--component-transition-deliberate),
-  color var(--component-transition-deliberate);
 }
 }
 
@@ -18235,7 +18186,6 @@ html[data-spw-color-mode="dark"] :where(
   --spw-utility: 0.42;
   transform: translateY(0);
   box-shadow:
-    inset 0 1px 0 var(--specular-soft, rgba(255,255,255,0.28)),
     0 0 0 1px color-mix(in srgb, var(--component-accent) 18%, transparent),
     var(--component-shadow-quiet);
 }
@@ -18830,9 +18780,9 @@ html[data-spw-color-mode="dark"] :where(
   /* Card detail tokens. Occupancy recedes secondary when the host is full;
      resonance/charge lift it. Hover below still wins at 1. */
   --card-secondary-opacity: clamp(
-    0.7,
+    0.9,
     calc(
-      var(--component-card-detail-opacity, 0.86)
+      var(--component-card-detail-opacity, 0.96)
       + ((var(--spw-pack-occupancy-weight, 0.5) - 0.5) * 0.32)
       + (var(--spw-attention-resonance, 0) * 0.16)
       + (var(--spw-attention-charge, 0) * 0.08)
@@ -21996,13 +21946,6 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
   transform: translateY(1px);
 }
 
-:where(.spw-frame[data-spw-attention="ambient"]) [data-spw-slot="body"] {
-  opacity: 0.92;
-}
-
-:where(.spw-frame[data-spw-attention="focused"]) [data-spw-slot="body"] {
-  opacity: 1;
-}
 
 @keyframes frame-bloom {
   0% { box-shadow: var(--component-frame-shadow); filter: brightness(1); }
@@ -24377,7 +24320,6 @@ main :where(.image-study, .topic-photo-card, figure):has(> figcaption > strong >
 :where(.tuning-strip)
   :is(.spw-chip, .spec-pill)[data-site-setting-active="true"] {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.22), transparent 70%),
     color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 18%, var(--surface-strong, rgba(255,255,255,0.96)));
   border-color: color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 52%, transparent);
   box-shadow:
@@ -24797,7 +24739,6 @@ main :where(.image-study, .topic-photo-card, figure):has(> figcaption > strong >
   backdrop-filter: blur(10px) saturate(1.04);
   -webkit-backdrop-filter: blur(10px) saturate(1.04);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.32),
     0 2px 6px rgba(14, 18, 20, 0.04);
   overflow: visible;
 }
@@ -24847,7 +24788,6 @@ main :where(.image-study, .topic-photo-card, figure):has(> figcaption > strong >
       color-mix(in oklab, var(--spw-shell-chrome-accent-local) 24%, transparent)
     );
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.42),
     0 1px 3px rgba(14, 18, 20, 0.05);
   transition:
     transform 180ms var(--shell-settle-ease),
@@ -24870,7 +24810,6 @@ main :where(.image-study, .topic-photo-card, figure):has(> figcaption > strong >
   transform: rotate(18deg);
   border-color: color-mix(in oklab, var(--spw-shell-chrome-accent-local) 34%, transparent);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.48),
     0 0 0 1px color-mix(in oklab, var(--spw-shell-chrome-accent-local) 10%, transparent),
     0 2px 6px rgba(14, 18, 20, 0.06);
 }
@@ -25021,7 +24960,6 @@ main :where(.image-study, .topic-photo-card, figure):has(> figcaption > strong >
   border: 1px solid color-mix(in oklab, var(--spw-shell-chrome-accent-local) 10%, transparent);
   border-radius: calc(var(--shape-control, 0.78rem) - 0.08rem);
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.16), transparent 58%),
     color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.86)) 78%, transparent);
   box-shadow:
     inset 0 1px 2px rgba(14, 18, 20, 0.04),
@@ -25033,7 +24971,6 @@ main :where(.image-study, .topic-photo-card, figure):has(> figcaption > strong >
   border-radius: var(--radius-pill, 999px);
   padding: 0.1rem;
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.2), transparent 62%),
     color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.86)) 84%, var(--spw-shell-chrome-accent-local) 16%);
 }
 
@@ -25111,7 +25048,6 @@ main :where(.image-study, .topic-photo-card, figure):has(> figcaption > strong >
   border-color: color-mix(in oklab, var(--spw-shell-chrome-accent-local) 30%, transparent);
   background: color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.86)) 82%, var(--spw-shell-chrome-accent-local) 18%);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.42),
     inset 0 -2px 0 color-mix(in oklab, var(--spw-shell-chrome-accent-local) 52%, transparent);
 }
 
@@ -26179,7 +26115,6 @@ html[data-spw-theme-biome="glasshouse"] {
 :where([data-spw-anatomy][data-spw-vocabulary]:not(:is(section, article, main, body, [data-spw-feature]))) {
   --spw-anatomy-color-local: var(--spw-anatomy-color, var(--active-op-color, var(--teal, #008080)));
   --spw-anatomy-surface-local: var(--surface-strong, #fff);
-  --spw-anatomy-highlight: color-mix(in srgb, white 22%, transparent);
   position: relative;
   display: inline-flex;
   min-width: min-content;
@@ -26193,12 +26128,8 @@ html[data-spw-theme-biome="glasshouse"] {
   padding: 0.34rem 0.58rem;
   border: 1px solid color-mix(in srgb, var(--spw-anatomy-color-local) 24%, transparent);
   border-radius: var(--shape-control, 0.78rem);
-  background:
-    linear-gradient(180deg, var(--spw-anatomy-highlight), transparent 70%),
-    color-mix(in srgb, var(--spw-anatomy-surface-local) 94%, var(--spw-anatomy-color-local) 6%);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, white 28%, transparent),
-    0 0.34rem 1rem color-mix(in srgb, var(--spw-anatomy-color-local) 8%, transparent);
+  background: color-mix(in srgb, var(--spw-anatomy-surface-local) 94%, var(--spw-anatomy-color-local) 6%);
+  box-shadow: none;
   color: color-mix(in srgb, var(--ink, #111) 84%, var(--spw-anatomy-color-local) 16%);
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
   font-size: var(--text-size-xs, 0.78rem);
@@ -26217,12 +26148,10 @@ html[data-spw-theme-biome="glasshouse"] {
 /* Theme + material synergy for interactive anatomy anchors */
 html[data-spw-color-mode="dark"] :where(.spw-anatomy-anchor, [data-spw-anatomy][data-spw-vocabulary]:not(:is(section, article, main, body, [data-spw-feature]))) {
   --spw-anatomy-surface-local: color-mix(in srgb, var(--surface-strong, #1a1e20) 94%, var(--spw-anatomy-color-local) 6%);
-  --spw-anatomy-highlight: color-mix(in srgb, white 8%, transparent);
 }
 
 html[data-spw-base-metamaterial="matte"] :where(.spw-anatomy-anchor, [data-spw-anatomy][data-spw-vocabulary]:not(:is(section, article, main, body, [data-spw-feature]))) {
   --spw-anatomy-surface-local: var(--matte-surface, var(--surface-strong, #fff));
-  --spw-anatomy-highlight: transparent;
 }
 
 html[data-spw-base-metamaterial="glass"] :where(.spw-anatomy-anchor, [data-spw-anatomy][data-spw-vocabulary]:not(:is(section, article, main, body, [data-spw-feature]))) {
@@ -36312,7 +36241,6 @@ html[data-spw-page-section-phase="idle"] {
     radial-gradient(circle at top right, color-mix(in srgb, var(--spw-palette-probe-2, var(--op-object-color, #c68a22)) 10%, transparent), transparent 24%),
     var(--spw-shell-panel-bg-strong);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.26),
     0 6px 16px rgba(17, 18, 20, 0.035),
     var(--card-highlight),
     var(--card-shadow);
@@ -36398,7 +36326,6 @@ html[data-spw-page-section-phase="idle"] {
 :where(:is(.vibe-widget, .wonder-memory, .palette-probe)-actions :is(.spw-chip, .spec-pill)[data-site-setting-active="true"],
        :is(.vibe-widget, .palette-probe)-actions [data-spw-palette-probe-active="true"]) {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.18), transparent 64%),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.92)) 90%, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 10%);
   border-color: color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 38%, transparent);
   box-shadow:
@@ -36512,7 +36439,6 @@ html[data-spw-page-section-phase="idle"] {
   transform: translateY(-2px) scale(1.18);
   border-radius: 50%;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
     0 6px 16px -2px color-mix(in srgb, var(--active-op-color, #008080) 40%, transparent);
 }
 
@@ -36547,7 +36473,6 @@ html[data-spw-page-section-phase="idle"] {
     var(--theme-pack-preview-light) top / 100% 50% no-repeat,
     var(--theme-pack-preview-dark) bottom / 100% 50% no-repeat;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
     0 4px 12px rgba(17, 18, 20, 0.08);
   cursor: pointer;
   transition:
@@ -36560,7 +36485,6 @@ html[data-spw-page-section-phase="idle"] {
   transform: translateY(-1px);
   border-color: color-mix(in srgb, var(--active-op-color, #008080) 28%, var(--line-strong));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
     0 6px 14px rgba(17, 18, 20, 0.12);
 }
 
@@ -36644,7 +36568,7 @@ html[data-spw-page-section-phase="idle"] {
   min-block-size: 0.6rem;
   border: 1px solid color-mix(in srgb, var(--line-strong) 12%, transparent);
   border-radius: var(--radius-pill, 999px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  box-shadow: none;
 }
 
 :where(.theme-pack-swatch__palette[data-theme-pack-variant="light"]) {
@@ -36734,7 +36658,6 @@ html[data-spw-page-section-phase="idle"] {
 :where(.vibe-widget--compact)
   :is(.spw-chip, .spec-pill)[data-site-setting-active="true"] {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.22), transparent 70%),
     color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 18%, var(--surface-strong, rgba(255,255,255,0.96)));
   border-color: color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 52%, transparent);
   box-shadow:
@@ -36774,7 +36697,6 @@ html[data-spw-page-section-phase="idle"] {
    This improves visual clarity everywhere with zero markup changes (addresses scattered active styling across surfaces). */
 :where(.spw-chip[data-site-setting-active="true"]:not(.tuning-strip *):not(.vibe-widget--compact *)) {
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.18), transparent 68%),
     color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 14%, var(--surface-strong, rgba(255,255,255,0.94)));
   border-color: color-mix(in srgb, var(--spw-palette-probe-1, var(--active-op-color, #008080)) 46%, transparent);
   box-shadow:
@@ -36979,7 +36901,6 @@ html[data-spw-theme-pack="glass-console"] {
 :where(.spw-shell-resonance-utility .palette-probe-chip--shell:is(:hover, :focus-visible)) {
   transform: scale(1.12);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
     0 0 0 1px color-mix(in srgb, var(--spw-palette-treat-accent, var(--spw-palette-probe-1)) 24%, transparent),
     0 2px 6px color-mix(in srgb, var(--spw-palette-depth-shadow) 18%, transparent);
 }
@@ -37000,7 +36921,6 @@ html[data-spw-theme-pack="glass-console"] {
   block-size: 1.22rem;
   border-radius: var(--radius-pill, 999px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
     0 2px 5px color-mix(in srgb, var(--spw-palette-depth-shadow) 18%, transparent);
 }
 
@@ -37026,7 +36946,6 @@ html[data-spw-theme-pack="glass-console"] {
   block-size: 0.68rem;
   border-radius: var(--radius-pill, 999px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
     0 1px 3px color-mix(in srgb, var(--spw-palette-depth-shadow) 14%, transparent);
 }
 
@@ -38995,10 +38914,8 @@ html[data-spw-reading-groove="on"][data-spw-layout-flow="vertical-ribbon"] :wher
   border: 1px solid color-mix(in srgb, var(--spw-nav-accent) 28%, var(--line, rgba(14, 18, 20, 0.14)) 72%);
   border-radius: var(--radius-pill, 999px);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 58%),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.94)) 94%, var(--spw-nav-accent) 6%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
     0 8px 20px color-mix(in srgb, var(--spw-nav-accent) 10%, rgba(0, 0, 0, 0.08));
   color: var(--ink, rgba(14, 18, 20, 0.92));
   font: inherit;
@@ -39020,7 +38937,6 @@ html[data-spw-reading-groove="on"][data-spw-layout-flow="vertical-ribbon"] :wher
 .spw-nav-trigger[aria-expanded="true"] {
   border-color: color-mix(in srgb, var(--spw-nav-accent) 52%, transparent);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.36), transparent 52%),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.96)) 90%, var(--spw-nav-accent) 10%);
 }
 
@@ -39396,7 +39312,6 @@ html[data-spw-dimensional-breadcrumbs="on"] .spw-spell-path .spw-spell-meaning {
     padding: 0;
     border-color: color-mix(in srgb, var(--op-probe-color, #4a2180) 22%, rgba(255, 255, 255, 0.18));
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 64%),
       color-mix(in srgb, var(--surface-code, #151515) 94%, var(--op-frame-color, #008080) 6%);
     box-shadow:
       0 0.45rem 1.1rem color-mix(in srgb, var(--shadow-color, #111111) 24%, transparent),
@@ -39668,7 +39583,6 @@ html[data-spw-dimensional-breadcrumbs="on"] .spw-spell-path .spw-spell-meaning {
     0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal)) 14%, transparent),
     0 3px 10px rgba(0, 0, 0, 0.025);
   --handle-shadow-latched:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
     0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal)) 22%, transparent);
   --handle-shadow-guided:
     inset 0 0 0 1px color-mix(in srgb, var(--spw-substrate-color, var(--teal)) 22%, transparent),
@@ -40049,7 +39963,7 @@ html[data-spw-dimensional-breadcrumbs="on"] .spw-spell-path .spw-spell-meaning {
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal)) 16%, var(--handle-line-soft, rgba(0, 0, 0, 0.12)) 84%);
   border-radius: var(--handle-radius-tight, 0.28rem);
   background: color-mix(in srgb, var(--surface-strong, #fff) 95%, var(--active-op-color, var(--teal)) 5%);
-  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.38);
+  box-shadow: none;
   transition:
     background var(--handle-duration-fast, 140ms) var(--handle-ease),
     border-color var(--handle-duration-fast, 140ms) var(--handle-ease),
@@ -40256,7 +40170,7 @@ html[data-spw-show-semantic-metadata="on"] :where(.frame-operators > *, .spec-st
   border-inline-start-width: var(--sigil-border-start-width);
   border-radius: var(--shape-control, 0.78rem);
   background: color-mix(in srgb, var(--surface-strong, #fff) 94%, transparent);
-  box-shadow: inset 0 1px 0 var(--specular-soft, rgba(255,255,255,0.24));
+  box-shadow: none;
   color: color-mix(in srgb, var(--ink-soft) 88%, var(--active-op-color, var(--teal)) 12%);
   font-size: var(--text-size-label, 0.76rem);
   line-height: var(--spw-frame-sigil-line-height, 1);
@@ -40329,7 +40243,7 @@ html[data-spw-show-semantic-metadata="on"] :where(.frame-operators > *, .spec-st
 }
 
 :where([data-spw-sigil-position="prefix"], [data-spw-sigil-position="postfix"],
-       [data-spw-op~="position:prefix"], [data-spw-op~="position:postfix"]) {
+       [data-spw-op~="position:prefix"], [data-spw-op~="position:postfix"]):not(:is(p, li, section, article, aside, figure, blockquote, div)) {
   background-image: linear-gradient(
     var(--sigil-flow),
     color-mix(in srgb, var(--active-op-color, var(--teal)) 9%, transparent),
@@ -40697,13 +40611,11 @@ html[data-spw-color-mode="dark"] .spw-chip {
   --operator-chip-active-border: var(--operator-chip-active-border-intent, color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 62%, rgba(255, 255, 255, 0.2) 38%));
   --operator-chip-active-ink: var(--operator-chip-active-ink-intent, var(--ink-strong, rgba(245, 247, 250, 0.98)));
   --operator-chip-active-shadow: var(--operator-chip-active-shadow-intent,
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 22%, transparent),
     0 0.18rem 0.85rem color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 14%, transparent));
   --operator-chip-shadow: var(--operator-chip-shadow-intent, inset 0 1px 0 rgba(255,255,255,0.05),
     0 0 0 1px rgba(0,0,0,0.08));
   --operator-chip-hover-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.08),
     0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 14%, transparent);
 }
 
@@ -40750,13 +40662,11 @@ html[data-spw-color-mode="dark"] .spw-chip {
     --operator-chip-active-border: var(--operator-chip-active-border-intent, color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 62%, rgba(255, 255, 255, 0.2) 38%));
     --operator-chip-active-ink: var(--operator-chip-active-ink-intent, var(--ink-strong, rgba(245, 247, 250, 0.98)));
     --operator-chip-active-shadow: var(--operator-chip-active-shadow-intent,
-      inset 0 1px 0 rgba(255, 255, 255, 0.08),
       0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 22%, transparent),
       0 0.18rem 0.85rem color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 14%, transparent));
     --operator-chip-shadow: var(--operator-chip-shadow-intent, inset 0 1px 0 rgba(255,255,255,0.05),
       0 0 0 1px rgba(0,0,0,0.08));
     --operator-chip-hover-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.08),
       0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 14%, transparent);
   }
 }
@@ -40766,7 +40676,7 @@ html[data-spw-color-mode="dark"] .spw-chip {
   border-color: color-mix(in oklab, var(--active-op-color, var(--teal)) 18%, var(--handle-line-soft) 82%);
   background: color-mix(in oklab, var(--surface-strong, #fff) 94%, var(--active-op-color, var(--teal)) 6%);
   border-radius: var(--shape-control, 0.78rem);
-  box-shadow: inset 0 1px 0 var(--specular-soft, rgba(255, 255, 255, 0.34));
+  box-shadow: none;
 }
 
 .spw-discovery-notice__handle.spec-pill {
@@ -40795,7 +40705,6 @@ html[data-spw-color-mode="dark"] .spw-chip {
   border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 36%, rgba(255, 255, 255, 0.16) 64%);
   color: color-mix(in srgb, var(--ink-strong, rgba(245, 247, 250, 0.98)) 90%, var(--active-op-color, var(--teal, #008080)) 10%);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.05),
     0 0 0 1px rgba(0,0,0,0.08);
 }
 
@@ -40805,7 +40714,6 @@ html[data-spw-color-mode="dark"] .spw-chip {
     border-color: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 36%, rgba(255, 255, 255, 0.16) 64%);
     color: color-mix(in srgb, var(--ink-strong, rgba(245, 247, 250, 0.98)) 90%, var(--active-op-color, var(--teal, #008080)) 10%);
     box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.05),
       0 0 0 1px rgba(0,0,0,0.08);
   }
 }
@@ -40850,11 +40758,9 @@ a.spw-chip:visited {
 )[data-spw-grounded="true"]:not([aria-current="page"]) {
   color: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 82%, var(--active-op-color, var(--teal)) 18%);
   background:
-    linear-gradient(180deg, var(--surface-sheen, rgba(255,255,255,0.2)), transparent 68%),
     color-mix(in oklab, var(--surface-strong, #fff) 90%, var(--active-op-color, var(--teal)) 10%);
   border-color: color-mix(in oklab, var(--active-op-color, var(--teal)) 18%, var(--handle-line-soft));
   box-shadow:
-    inset 0 1px 0 var(--specular-soft, rgba(255,255,255,0.24)),
     0 0 0 1px color-mix(in oklab, var(--active-op-color, var(--teal)) 8%, transparent);
 }
 
@@ -40872,11 +40778,9 @@ a.spw-chip:visited {
 )[data-spw-grounded="true"]:not([aria-current="page"]) {
   color: var(--operator-chip-ink, color-mix(in srgb, var(--ink-strong, rgba(245, 247, 250, 0.98)) 90%, var(--active-op-color, var(--teal, #008080)) 10%));
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.06), transparent 68%),
     var(--operator-chip-bg, color-mix(in srgb, var(--surface-strong, rgba(18, 22, 28, 0.94)) 86%, var(--active-op-color, var(--teal, #008080)) 14%));
   border-color: var(--operator-chip-border, color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 42%, rgba(255, 255, 255, 0.16) 58%));
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.06),
     0 0 0 1px rgba(0,0,0,0.12);
 }
 
@@ -40895,11 +40799,9 @@ a.spw-chip:visited {
   )[data-spw-grounded="true"]:not([aria-current="page"]) {
     color: var(--operator-chip-ink, color-mix(in srgb, var(--ink-strong, rgba(245, 247, 250, 0.98)) 90%, var(--active-op-color, var(--teal, #008080)) 10%));
     background:
-      linear-gradient(180deg, rgba(255,255,255,0.06), transparent 68%),
       var(--operator-chip-bg, color-mix(in srgb, var(--surface-strong, rgba(18, 22, 28, 0.94)) 86%, var(--active-op-color, var(--teal, #008080)) 14%));
     border-color: var(--operator-chip-border, color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 42%, rgba(255, 255, 255, 0.16) 58%));
     box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.06),
       0 0 0 1px rgba(0,0,0,0.12);
   }
 }
@@ -40971,14 +40873,14 @@ a.spw-chip:visited {
   -webkit-touch-callout: none;
   font: inherit;
   text-align: left;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: none;
 }
 
 /* Substrate-aware tags and guide chips inherit the broader linguistic system. */
 :where(.spw-component-tag, .spw-guide-chip)[data-spw-substrate] {
   color: var(--spw-substrate-color, color-mix(in oklab, var(--ink, rgba(14, 18, 20, 0.92)) 78%, var(--active-op-color, var(--teal)) 22%));
   border-color: color-mix(in oklab, var(--spw-substrate-border, var(--handle-line-soft)) 94%, transparent);
-  background: color-mix(in oklab, var(--spw-substrate-bg-soft, var(--surface-soft)) 82%, var(--active-op-color, var(--teal)) 18%);
+  background: color-mix(in oklab, var(--surface-strong, #fff) 92%, var(--spw-substrate-color, var(--active-op-color, var(--teal))));
 }
 
 :where(.spw-component-tag, .spw-guide-chip)[data-spw-role]::before,
@@ -41494,7 +41396,6 @@ html[data-spw-debug-mode="on"] :where(.spw-component-tag, .spw-guide-chip)[data-
   color: color-mix(in srgb, var(--active-op-color, var(--teal)) 86%, var(--ink, rgba(14, 18, 20, 0.92)));
   font-weight: 600;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
     0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal)) 12%, transparent),
     0 2px 8px color-mix(in srgb, var(--active-op-color, var(--teal)) 8%, transparent);
 }
@@ -41507,7 +41408,6 @@ html[data-spw-debug-mode="on"] :where(.spw-component-tag, .spw-guide-chip)[data-
   border-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 18%, transparent);
   color: color-mix(in srgb, var(--active-op-color, var(--teal)) 76%, var(--ink, rgba(14, 18, 20, 0.92)));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
     0 2px 8px color-mix(in srgb, var(--active-op-color, var(--teal)) 5%, transparent);
 }
 
@@ -41715,11 +41615,13 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
 }
 
 .mode-switch[data-spw-lens-track="row"] {
+  inline-size: fit-content;
+  max-inline-size: 100%;
   flex-wrap: nowrap;
 }
 
 .mode-switch[data-spw-lens-track="row"] > .frame-sigil {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
 }
 
 /* The seat glides. The pressed view names itself as an anchor and a silent
@@ -42240,7 +42142,7 @@ html[data-spw-brace-gesture="primed"][data-spw-brace-gesture] [data-spw-cauldron
    --------------------------------------------------------------------------
    Reads as: operator/substrate/role bias, inline delimiters, brace phrases, swappable hints
    Was: handles/operators.css §10–12 (split 2026-07-03, rule order preserved verbatim)
-   Genome — states sensed: data-spw-features, data-spw-gesture, data-spw-handle, data-spw-hint-density, data-spw-hint-surface, data-spw-inline-form, data-spw-operator, data-spw-role-cluster, data-spw-stance, data-spw-substrate, data-spw-swappable
+   Genome — states sensed: data-spw-features, data-spw-gesture, data-spw-handle, data-spw-hint-density, data-spw-hint-surface, data-spw-inline-form, data-spw-operator, data-spw-stance, data-spw-swappable
    Genome — custom properties defined: 4; intent hooks consumed: none
    Probe: toggle me wholesale in DevTools > Sources, or set
    html[data-spw-debug-layers="on"] to see layer owners breathe.
@@ -42250,74 +42152,25 @@ html[data-spw-brace-gesture="primed"][data-spw-brace-gesture] [data-spw-cauldron
    10. Operator, substrate, role, and stance bias
    --------------------------------------------------------------------------
    This is where the file becomes more semantically integrated with the site.
+   data-spw-role-cluster and a guessed data-spw-substrate carry no color here: while
+   they did, the header and any region with a role changed ink a second after it was
+   drawn. An operator inks its own handle; the room inks the rest.
    ========================================================================== */
 
-:where([data-spw-features~="operators"] :where(main, footer) [data-spw-operator],
+/* An operator inks what you can take hold of: a link, a button, a mark. A paragraph
+   or a room that names one keeps the room's ink (material-physics.spw#place). */
+:where([data-spw-features~="operators"] :where(main, footer) [data-spw-operator]:not(:is(p, li, section, article, aside, figure, blockquote, div)),
        [data-spw-features~="console"] .spw-console [data-spw-operator]) {
   color: var(--spw-operator-color, currentColor);
   border-color: var(--spw-operator-border, currentColor);
 }
 
-:where([data-spw-features~="operators"] :where(main, footer) [data-spw-operator]) {
+:where([data-spw-features~="operators"] :where(main, footer) [data-spw-operator]:not(:is(p, li, section, article, aside, figure, blockquote, div))) {
   background: var(--spw-operator-bg-soft, transparent);
 }
 
 :where([data-spw-features~="operators"] :where(main, footer) [data-spw-operator]:is(:hover, :focus-visible)) {
   filter: brightness(1.04);
-}
-
-:where([data-spw-substrate]) {
-  --handle-line:
-    color-mix(in srgb, var(--spw-substrate-border, var(--handle-line)) 92%, transparent);
-  --handle-bg:
-    color-mix(in srgb, var(--spw-substrate-bg-soft, var(--surface-strong)) 72%, transparent);
-  --handle-ink:
-    var(--spw-substrate-color, var(--active-op-color, var(--teal)));
-}
-
-:where([data-spw-role-cluster="reference"]) {
-  --handle-line:
-    color-mix(in srgb, var(--op-ref-border, var(--handle-line)) 92%, transparent);
-  --handle-bg:
-    color-mix(in srgb, var(--op-ref-bg-soft, var(--surface-soft)) 72%, transparent);
-  --handle-ink:
-    var(--op-ref-color, var(--handle-ink));
-}
-
-:where([data-spw-role-cluster="schema"]) {
-  --handle-line:
-    color-mix(in srgb, var(--op-object-border, var(--handle-line)) 92%, transparent);
-  --handle-bg:
-    color-mix(in srgb, var(--op-object-bg-soft, var(--surface-soft)) 72%, transparent);
-  --handle-ink:
-    var(--op-object-color, var(--handle-ink));
-}
-
-:where([data-spw-role-cluster="probe"]) {
-  --handle-line:
-    color-mix(in srgb, var(--op-probe-border, var(--handle-line)) 92%, transparent);
-  --handle-bg:
-    color-mix(in srgb, var(--op-probe-bg-soft, var(--surface-soft)) 72%, transparent);
-  --handle-ink:
-    var(--op-probe-color, var(--handle-ink));
-}
-
-:where([data-spw-role-cluster="surface"]) {
-  --handle-line:
-    color-mix(in srgb, var(--op-surface-border, var(--handle-line)) 92%, transparent);
-  --handle-bg:
-    color-mix(in srgb, var(--op-surface-bg-soft, var(--surface-soft)) 72%, transparent);
-  --handle-ink:
-    var(--op-surface-color, var(--handle-ink));
-}
-
-:where([data-spw-role-cluster="pragma"]) {
-  --handle-line:
-    color-mix(in srgb, var(--op-pragma-border, var(--handle-line)) 92%, transparent);
-  --handle-bg:
-    color-mix(in srgb, var(--op-pragma-bg-soft, var(--surface-soft)) 72%, transparent);
-  --handle-ink:
-    var(--op-pragma-color, var(--handle-ink));
 }
 
 :where([data-spw-stance="entry"]) {
@@ -42326,10 +42179,6 @@ html[data-spw-brace-gesture="primed"][data-spw-brace-gesture] [data-spw-cauldron
 
 :where([data-spw-stance="ground"]) {
   --handle-underline-offset: 0.14em;
-}
-
-:where([data-spw-stance="exit"]) {
-  opacity: 0.86;
 }
 
 /* ==========================================================================
@@ -42505,7 +42354,6 @@ html[data-spw-brace-gesture="primed"][data-spw-brace-gesture] [data-spw-cauldron
   border: 1px solid color-mix(in srgb, var(--teal, #008080) 10%, var(--line, rgba(14, 18, 20, 0.14)) 90%);
   border-radius: var(--shape-control, 0.78rem);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 52%),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.9)) 96%, var(--teal, #008080) 4%);
 }
 
@@ -42638,7 +42486,6 @@ html[data-spw-brace-gesture="primed"][data-spw-brace-gesture] [data-spw-cauldron
   border: 1px solid color-mix(in srgb, var(--op-action-color, #0d7a72) 28%, var(--line, rgba(14, 18, 20, 0.14)) 72%);
   border-radius: var(--radius-pill, 999px);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent 58%),
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.94)) 92%, var(--op-action-color, #0d7a72) 8%);
   color: var(--ink, rgba(14, 18, 20, 0.92));
   font: inherit;
@@ -43727,7 +43574,7 @@ html[data-spw-cognitive-handles="off"] :where(
 .spw-garden-tended {
   border-left: 2px solid color-mix(in srgb, var(--active-op-color, var(--teal)) 18%, var(--handle-line-soft, rgba(0,0,0,0.12)) 82%);
   background: color-mix(in srgb, var(--surface-strong, #fff) 97%, var(--active-op-color, var(--teal)) 3%);
-  box-shadow: inset 0 0.5px 0 rgba(255,255,255,0.5);
+  box-shadow: none;
 }
 
 /* A living term is one phrase, even across a line break, so it stays inline and
@@ -44358,7 +44205,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
 :where(
   .frame-sigil[data-spw-address-role="identifier"],
   .spw-chip[data-spw-address-role="identifier"],
-  [data-spw-sigil-role="grammar"][data-spw-address-role="identifier"]
+  [data-spw-sigil-role="grammar"][data-spw-address-role="identifier"]:not(:is(p, li, section, article, aside, figure, blockquote, div))
 ) {
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
 }
@@ -44371,7 +44218,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   color: color-mix(in srgb, var(--ink-soft, currentColor) 82%, var(--active-op-color, var(--teal)) 18%);
 }
 
-:where([data-spw-sigil-role="grammar"][data-spw-address-role="identifier"]) :where(.syntax-token, [data-spw-operator]) {
+:where([data-spw-sigil-role="grammar"][data-spw-address-role="identifier"]) :where(.syntax-token, [data-spw-operator]:not(:is(p, li, section, article, aside, figure, blockquote, div))) {
   color: var(--spw-operator-color, var(--active-op-color, var(--teal, #008080)));
 }
 
@@ -45024,8 +44871,9 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   --spw-debug-layer-owner: "effects";
   --spw-debug-layer-color: #d23669;
 
-  /* Local tokens */
-  --material-depth-opacity: calc(0.72 + (0.26 * var(--spw-tangibility, 0.5)));
+  /* Local tokens. Even the airiest phase keeps nine tenths of its paper: the ground
+     is loud now, and words never share a surface with it. */
+  --material-depth-opacity: calc(0.9 + (0.1 * var(--spw-tangibility, 0.5)));
   --material-local-surface:
     color-mix(
       in oklab,

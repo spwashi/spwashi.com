@@ -30,7 +30,6 @@
   color: color-mix(in srgb, var(--active-op-color, var(--teal)) 86%, var(--ink, rgba(14, 18, 20, 0.92)));
   font-weight: 600;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.32),
     0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal)) 12%, transparent),
     0 2px 8px color-mix(in srgb, var(--active-op-color, var(--teal)) 8%, transparent);
 }
@@ -43,7 +42,6 @@
   border-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 18%, transparent);
   color: color-mix(in srgb, var(--active-op-color, var(--teal)) 76%, var(--ink, rgba(14, 18, 20, 0.92)));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
     0 2px 8px color-mix(in srgb, var(--active-op-color, var(--teal)) 5%, transparent);
 }
 
@@ -251,11 +249,13 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
 }
 
 .mode-switch[data-spw-lens-track="row"] {
+  inline-size: fit-content;
+  max-inline-size: 100%;
   flex-wrap: nowrap;
 }
 
 .mode-switch[data-spw-lens-track="row"] > .frame-sigil {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
 }
 
 /* The seat glides. The pressed view names itself as an anchor and a silent

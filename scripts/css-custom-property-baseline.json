@@ -49,10 +49,6 @@
     "--grammar-motion-budget": 3,
     "--grammar-boundary-weight": 1
   },
-  "public/css/handles/operators/bias-and-phrases.css": {
-    "--handle-line": 6,
-    "--handle-ink": 5
-  },
   "public/css/handles/operators/geometry-projection.css": {
     "--spw-operator-color": 1
   },
