@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "region-hub-wrapped-bundles"
+  description: "A grid of parcels folded from distinct leaves and sheets, each tied in its own way."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  source: "a_wrapper_collectors_flat_lay_dried_corn_husk_banana_leaf_lot_82b661c0-ac23-48d9-a4c3-4954751b8607_0.png"
+  collection: "seed - Trades and wraps.zip"
+  imported_on: "2026-12-22"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "regional-component-study"
+  seat: "hub"
+  purpose: "Several distinct routes can share one inventory."
+  atlas: ~"../../../../design/components/index.html"
+  alt_text: "A grid of parcels folded from distinct leaves and sheets, each tied in its own way."
+  dimensions: { width: 720, height: 542 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "720x542", formats: ["webp"] }]
+}

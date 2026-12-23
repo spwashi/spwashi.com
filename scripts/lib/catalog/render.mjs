@@ -274,6 +274,7 @@ export function renderCatalogOverview({attrs, cssFiles, tokens, docs, imageAsset
       <h2>Go deep only where the question needs it.</h2>
     </header>
     <div class="catalog-room-grid">
+      <a class="catalog-room-card" href="/design/components/#regional-component-library"><span>regions</span><strong>Regional component library</strong><em>Six spatial seats, art studies, and live specimens.</em></a>
       <a class="catalog-room-card catalog-room-card--visual" href="/design/catalog/assets/"><span>stills</span><strong>Image &amp; still index</strong><em>Route context, alt text, sidecars, and model briefs.</em></a>
       <a class="catalog-room-card" href="/design/catalog/tokens/"><span>tokens</span><strong>Named design decisions</strong><em>Color, type, spacing, shape, material, and motion handles.</em></a>
       <a class="catalog-room-card" href="/design/catalog/systems/"><span>systems</span><strong>Cross-language trace</strong><em>Attributes, CSS owners, JavaScript writers, and meaning docs.</em></a>

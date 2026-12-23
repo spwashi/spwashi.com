@@ -6,11 +6,20 @@
 #:fixity #!stable
 #:archetype #!scientifically_social
 
+@region_ecology: ~"../conventions/region-component-ecology.spw"
+@taxonomy: ~"../conventions/component-taxonomy.spw"
+@image_library: ~"../../design/components/index.html"
+@region_studies: ~"../caches/region-ecology-materials.spw"
+@capture_pipeline: ~"../conventions/component-capture-pipeline.spw"
+@component_fixtures: ~"../../public/ts/component-fixtures.ts"
+@region_fixtures: ~"../../public/ts/region-ecology-fixtures.ts"
+@site_cluster: ~"./site-cluster.spw"
+
 expression = .component[contract]{ { header, meta, body, figure, actions, footer } & @container } <reusable>
 
 ^"thesis"{
   claim: "Components on spwashi.com are stable interaction patterns linking operator forces, phase fields, and attentional real estate."
-  grounding: "Every component adheres to a strict slot contract (header → meta → body → figure → actions → footer), container-relative spatial awareness, and progressive-enhancement JavaScript kinematics."
+  grounding: "A component uses the slots its job requires. A region supplies its space. HTML carries the initial reading and native actions, CSS carries the responsive arrangement, and JavaScript adds state where the interaction needs it."
 }
 
 ^"component_species"{
@@ -110,3 +119,22 @@ expression = .component[contract]{ { header, meta, body, figure, actions, footer
   spatial_gravity: "Components sense room on all four sides (--spw-room-above/below/left/right) and open overlays toward available space."
   thermodynamic_fluidity: "Substrate opacity, transition damping, and boundary sharpness continuously respond to physical parameters (tau, eta, kappa, sigma)."
 }
+
+
+^"regional_library"{
+  address = `/design/components/#regional-component-library`
+  relation = page[posture]{region[seat]{component[role]{slots}<action>}} ~> *capture[context]{still}
+  owners = { @region_ecology & @taxonomy & @capture_pipeline }
+  image = `The figure slot may carry a hand-authored scan, a generated material study, or a diagram. The image has its own ratio, provenance, and reason to be present. A background texture belongs to the material response contract and must leave a readable field for the slots.`
+  register = #[
+    `#region-study-hook · entry aperture · one invitation`,
+    `#region-study-hub · wrapped parcels · comparable destinations`,
+    `#region-study-cluster · seed head · repeated components with local differences`,
+    `#region-study-path · unfolding parcel · ordered consequences`,
+    `#region-study-read · ink pools · legible margin`,
+    `#region-study-wide · street cutaway · related scales`
+  ][reg=set]
+  evidence = { @component_fixtures & @region_fixtures }
+  cross_site = @site_cluster
+  implementation_guide = @region_studies
+}[reg=facet]

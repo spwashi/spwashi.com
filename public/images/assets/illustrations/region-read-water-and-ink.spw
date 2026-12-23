@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "region-read-water-and-ink"
+  description: "Four pools of colored ink gather in a shallow white dish of water."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  source: "a_shallow_white_dish_of_clear_water_seen_from_directly_above__7896617e-f6ba-4f33-879d-8e5b5d1e3881_2.png"
+  collection: "seed - Table and bundles.zip"
+  imported_on: "2026-12-22"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "regional-component-study"
+  seat: "read"
+  purpose: "The empty margin makes concentration and boundaries visible."
+  atlas: ~"../../../../design/components/index.html"
+  alt_text: "Four pools of colored ink gather in a shallow white dish of water."
+  dimensions: { width: 720, height: 720 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "720x720", formats: ["webp"] }]
+}

@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "region-cluster-spiral-cells"
+  description: "Blue-green translucent cells repeat in a spiral around a warm orange core."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  source: "a_living_seed_head_organism_where_every_new_bud_turns_by_the__f175d8b4-732b-4778-a7e0-e80b495d91b6_3.png"
+  collection: "seed - What settles.zip"
+  imported_on: "2026-12-22"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "regional-component-study"
+  seat: "cluster"
+  purpose: "A local assembly varies its repeated parts around a shared relation."
+  atlas: ~"../../../../design/components/index.html"
+  alt_text: "Blue-green translucent cells repeat in a spiral around a warm orange core."
+  dimensions: { width: 720, height: 720 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "720x720", formats: ["webp"] }]
+}

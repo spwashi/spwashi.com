@@ -1,0 +1,29 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "region-hook-folded-aperture"
+  description: "A folded stack of green and translucent amber sheets opens around a lit square."
+}
+
+^"provenance"{
+  generator: "OpenAI image generation"
+  source: "exec-fd7b13c6-2a86-492f-bdb7-bfdcd973a0de.png"
+  collection: "Built-in OpenAI image generation, 2026-12-22"
+  imported_on: "2026-12-22"
+  prompt: "Create one elegant, wide 3:2 landscape photographic illustrative material study for an independent software artist's web component atlas. The composition is a real small handmade architectural aperture on a workbench, constructed out of overlapping translucent cicada-wing-like vellum, dark green paper, and sheets of amber pine-resin glazing with a repaired hairline seam. A shallow folded opening reveals a single smaller illuminated window; the surrounding tabletop has substantial quiet negative space. Deliberate restrained lateral window light from upper left, cool moss shadows, warm brass highlights, fine paper fibers, tactile imperfect handmade edges, matte dark plum accents. A straight-on slightly elevated studio photograph, detailed but uncluttered, intimate Chicago studio craft feel. The central arrangement should read at 300px thumbnail and imply the relationship between outer boundary, inward attention, inner structure and opening. It should work as a crop in the existing web design components atlas beside real paper material studies. No words, no text or interface elements, no logos, no characters or hands, no magical glows, no symbols. Palette subdued and grounded. This is a supporting art specimen, not a design mockup."
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "regional-component-study"
+  seat: "hook"
+  purpose: "One focal opening holds the first invitation."
+  atlas: ~"../../../../design/components/index.html"
+  alt_text: "A folded stack of green and translucent amber sheets opens around a lit square."
+  dimensions: { width: 840, height: 560 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "840x560", formats: ["webp"] }]
+}

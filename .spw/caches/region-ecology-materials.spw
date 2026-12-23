@@ -18,6 +18,14 @@
 @material_physics: ~"../conventions/material-physics.spw"
 @electrostatic_affordances: ~"../conventions/electrostatic-affordances.spw"
 @region_personality: ~"../conventions/component-region-personality.spw"
+@inventory: ~"../surfaces/component-inventory.spw"
+@component_library: ~"../../design/components/index.html"
+@operator_detection: ~"../../public/js/kernel/operator-detection.js"
+@semantic_consequence: ~"../conventions/semantic-expression-consequence.spw"
+@site_cluster: ~"../surfaces/site-cluster.spw"
+@host_inventory: ~"../../workers/cluster.json"
+@material_study: ~"./material-reference-cohesion-2026-12.spw"
+@folio_preference: ~"./folio-lore-materials-2026-12.spw"
 @screenshot_semantics: ~"../../.agents/plans/screenshot-semantics/screenshot-semantics.spw"
 
 operation = "cache"
@@ -65,4 +73,63 @@ fixity = "tending"
   expansion_prime = `First make section locomotion address the authored frames under the home page cluster, then attenuate its existing cadence through the authored region channel; do not animate every frame/card/brace. Next, browser-review a short home sequence and author material/disclosure differences only where the content supplies a real reason.`
   validation = `npm run spw:integrity; rg 'spw-section-attention-authority|spw-e-channel' public/css/components/runtime-states.css public/css/systems/electrostatic-affordances.css; browser stills at rest, scroll-active, focus-within, and reduced-motion.`
   do_not_promote_until = `At least three materially different home regions remain recognizable in still captures with automatic cadence disabled, and the same model explains one non-home route without new attributes.`
+}[reg=facet]
+
+#>regional_material_library_2026_12
+^"regional_visual_grammar"{
+  source = `2026-12-22 regional component library. Five Midjourney selections from the December seed archives and an OpenAI-generated folded aperture. Art studies are illustrative hypotheses and source sidecars record their provenance.`
+  expression = region[seat]{ (component[role]{slots}) & figure[material]{boundary, light, grain} } ~> (try){ operator[effect]{state} } <return>
+  basis = .{
+    language = `The expression names the subject, mode, relations and projection. Preserve the operand's identity across visual variants. An operator is the verb a reader can actually perform. A delimiter delimits scope.`
+    structure = `Seat, component kind and internal slot are distinct levels. A [data-spw-region] frame packs a page; a .spw-panel groups a reading or practice; a .frame-card carries a discrete subject; a .spw-chip opens an address or acts on an operand.`
+    geometry = `Aperture, repeated parts, ordered progression, readable measure and broad comparison express different spatial constraints. SVG and HTML can prove those constraints. Raster study images offer a sensory analogy.`
+    optics = `Room palette names the ambient climate. Metamaterial names surface transmission and response. Grain and light angle are local figure choices. Keep prose and focus visible in both room inks.`
+    attention = `Use one focal image per authored group when an image supplies a reading or an action. A hub with comparable siblings can devote equal ink to comparable choices. A thin edge can carry material signal through repeated cards.`
+    consequence = `Address returns to its subject, wonder opens a reversible inspection, potential keeps an option open, action changes state, and value keeps a receipt where the host defines a write. The site's keep/release handlers are measured local operations. Consult workbench docs/theory/spw/act-chains.spw at b4d539f0 for proposals and measured chain parsing before assigning new chain semantics.`
+    resources = `A shared material can be selected once per region. Reserve dimensions, ship a compressed display derivative, defer below-fold figures, and preserve the same heading, body, and action if the bitmap fails to arrive. Select a larger plate only when it reveals information that a smaller crop loses.`
+  }[reg=facet]
+  applications = .{
+    hook = `Folded aperture. Single opening makes the first address legible. Used in /design/#component-anatomy with the link to the regional study.`
+    hub = `Wrapped bundles. Equal space with distinct contents. Compare /topics/#visual-studies.`
+    cluster = `Spiral seed head. One repeated outline receives varied local contents. Used in /play/rpg-wednesday/tropes/#trope-patterns to help ask what changes when one member moves.`
+    path = `Unfolding parcel. The next state carries evidence of its previous state. Used in /coordination/#growth-loop.`
+    read = `Water and ink. Concentrated subject against a large unmarked margin. Compare /curriculum/#cross-cutting.`
+    wide = `Street cutaway. A visible surface and its hidden support occupy the same view. Compare /#integration-atlas.`
+  }[reg=facet]
+  design_feedback = @folio_preference
+  image_owner = @component_library
+}[reg=facet]
+
+^"ecosystem_component_seats"{
+  # These are documentable analogues across hosts, whose actual implementations remain local.
+  inventory = @host_inventory
+  spwashi = `Regional frames, cards, panels, slots, chips and figure specimens: public/ts/component-fixtures.ts and public/ts/region-ecology-fixtures.ts. Route HTML owns composition and the referenced CSS owns behavior.`
+  quest = `spw.quest provides a specimen shelf, a parser workbench, pivot comparisons, construct cards and a builder. workers/spw-quest/assets/specimens.json keeps carried examples; workers/spw-quest/src/specimens-data.js names their runtime paths.`
+  factshift = `factshift.center holds frames, nodes, gesture tools, canvases and prompt packets. The snapshot's src/ts/spw/prompt-packet.ts binds export to the configured subject and src/ts/spw/register-memory.ts handles memory. Use exact paths for geometry and retain source expression and return leg.`
+  texture = `texture.website offers material layers, symmetry stage, optical controls and a style card. workers/texture-website/assets/texture.js and shader.js own its posture and lighting. The geometry can be reused by the ecosystem; a reference image records the material weather.`
+  mutex = `mutex.buzz holds a clock, active folio, seed forge and seed receipt. workers/mutex-buzz/src/lock.js owns the temporal seed and workers/lib/folio-pattern.js draws shared geometry. Freeze a seed for repeatable composition while the clock moves.`
+  attention = `attention.productions uses a viewfinder, shot choices, aspect and caption. workers/attention-productions/assets/attention.js and attention.css own its scene and framing.`
+  teal = `tealstripesvibes.com uses studio palettes, strips and stamps. workers/tealstripesvibes/src/vibe.js owns its server-side vibe model.`
+  story = `lore.land and the local play/pie port carry scene text, the game board, book entries and a card studio. A role, story consequence or choice justifies figuration. The source remains attributed and the player can return to the same scene.`
+  periodical = `wap.mom uses issues, figures and a cabinet. workers/wap-mom/src/pages.js, figures.js and cabinet.js own that register.`
+  observation = `autonomous.feedback owns the card and writing surfaces in workers/autonomous-feedback/src/pages.js and client.js. smut.today owns its room and choice surfaces in workers/smut-today/src/rooms.js and story-paths.js.`
+  doors = `boon.land, bane.land, bone.land, rpgwednesday.shop, trope.wiki, newyear.life, brainstorm.monster, spw.rest, spwashi.biz and spwashi.click share the files-only door vocabulary. workers/doors/door.js and doors.js carry the entrance, address and exit. Keep the specific subject recognizable across the common format.`
+  boundary = `This map is a lens for comparison. The host registry, component fixtures, module catalog, and local implementations remain the source for their respective contracts. Reuse geometry and provenance where appropriate, without requiring other hosts to copy the site's HTML or runtime.`
+}[reg=facet]
+
+#>signature_material_light
+^"signature_and_operations"{
+  source = "Creator conversation 2026-12-22: stronger branding with my logo, its connection to operational physics, and more colorful pages with Midjourney tiles."
+  mark = ~"../../public/images/logo/spw-mark.svg"
+  logo_runtime = ~"../../public/js/interface/logo-runtime.js"
+  logo_css = ~"../../public/css/handles/logo.css"
+  studio = ~"../../design/logos/index.html"
+  display = `/design/logos/#signature-materials reuses the full two-stroke SVG as a mask over four existing Midjourney texture families. The geometry and the link to the original stay identical across copper, teal, plum and ochre.`
+  interpretation = `The SVG already names the return arc as structure and integration and the angular stroke as action. The curve can suggest gathering a relation, and the point can suggest committing a move. This is a design reading of the mark's geometry.`
+  existing_behavior = `The live logo already runs settled, preview, charged, emitting, settled. Preserve that logic when using it as a control. A static signature sample indicates authorship and can link to the logo study.`
+  expression = ^signature{ arc & point } ~> (preview){ charge; emit; settle } <mark>
+  room = `Surface palette is contextual, with the force/figure/faction/pattern regions receiving copper/teal/plum/ochre atmospheric grounds. The four fictional materials supply edge grain, while their hue can be visible in the opaque reading ground. The same relationships can reach the regional library through an image study and texture family without altering its operator contract.`
+  light = `Use a concentrated field for the mark, with darker central ink beneath the warm light signature. Leave the main text on a separate reading field. At high contrast, strip the tile and carry the silhouette through system ink.`
+  resource = `Both studies and trope panels reuse existing compressed tiles. Static logo plates use the original vector geometry and CSS compositing. No per-material logo raster is required.`
+  probe = `Compare the mark at small and card scale on the four display plates, in light, dark and high-contrast modes. Read the heading, figure, description and action with imagery disabled. If the tiles obscure the silhouette or make an action look like decoration, tune the material field before changing the mark.`
 }[reg=facet]

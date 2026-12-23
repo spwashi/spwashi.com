@@ -1,0 +1,289 @@
+/* region-library.css
+ * Scope: regional art studies, signature plates, and their host components. Each card keeps its image,
+ * caption and action together. Wide seats use the room available at the host.
+ */
+@layer routes {
+#regional-component-library {
+    container-type: inline-size;
+    inline-size: 100%;
+    max-inline-size: none;
+}
+
+#region-library-title { text-wrap: balance; }
+
+#region-library-title,
+#regional-component-library h3 {
+    margin-block: 0;
+}
+
+#regional-component-library .region-studies {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(.7rem, 1.4cqi, 1.1rem);
+    margin-block: 1rem;
+    max-inline-size: none;
+    inline-size: 100%;
+}
+
+#regional-component-library .region-study {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto auto;
+    align-items: start;
+    min-inline-size: 0;
+    block-size: auto;
+    min-block-size: 0;
+    gap: .55rem;
+}
+
+#regional-component-library .region-study header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .2rem .75rem;
+}
+
+#regional-component-library .region-study header code {
+    overflow-wrap: anywhere;
+    font-size: var(--text-size-sm, .8rem);
+}
+
+#regional-component-library .region-study figure {
+    inline-size: 100%;
+    max-inline-size: none;
+}
+
+#regional-component-library .region-study img {
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: 23rem;
+    object-fit: contain;
+    object-position: center;
+    background: var(--surface-soft, #ece9e3);
+}
+
+#regional-component-library .region-study p {
+    margin: 0;
+    max-inline-size: 62ch;
+}
+
+#regional-component-library .region-study-source {
+    color: var(--ink-soft);
+}
+
+@container (min-width: 36rem) {
+    #regional-component-library .region-studies {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (min-width: 58rem) {
+    #regional-component-library .region-studies {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #regional-component-library :is(#region-study-hook, #region-study-path, #region-study-wide) {
+        grid-column: span 2;
+    }
+}
+
+/* Material color is local to the region. The same mark and image geometry survive it. */
+#region-study-hook { --region-tint: #bf8757; }
+#region-study-hub { --region-tint: #78a989; }
+#region-study-cluster { --region-tint: #69a3a8; }
+#region-study-path { --region-tint: #b58ea9; }
+#region-study-read { --region-tint: #85a7cf; }
+#region-study-wide { --region-tint: #c17c55; }
+
+#regional-component-library {
+    background-color: color-mix(in srgb, var(--surface-strong, #f6f3eb) 82%, #a9b9ad 18%);
+}
+
+#regional-component-library .region-study {
+    background: color-mix(in srgb, var(--surface-strong, #fff8f2) 73%, var(--region-tint) 27%);
+    border-color: color-mix(in srgb, var(--ink, #253a33) 21%, var(--region-tint));
+}
+
+html[data-spw-color-mode="dark"] #regional-component-library .region-study {
+    background: color-mix(in srgb, var(--surface-strong, #162527) 87%, var(--region-tint) 13%);
+}
+
+.region-study-figure img,
+#regional-component-library .region-study-figure img {
+    width: 100%;
+    height: auto;
+    max-block-size: none;
+    aspect-ratio: auto;
+    aspect-ratio: auto attr(width type(<number>)) / attr(height type(<number>));
+    object-fit: contain;
+}
+
+.region-study-figure--compact {
+    display: grid;
+    grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+    align-items: center;
+    gap: .55rem;
+    max-inline-size: none;
+}
+.region-study-figure--compact figcaption { padding: .5rem; }
+@media (max-width: 25rem) {
+    .region-study-figure--compact {
+        grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr);
+    }
+}
+
+#growth-loop .region-study-figure,
+#component-anatomy .region-study-figure,
+#trope-ensemble-engine .region-study-figure {
+    background: color-mix(in srgb, var(--surface-strong, #f9f5ec) 72%, #8fb4a6 28%);
+    border-color: color-mix(in srgb, var(--ink, #384f45) 24%, #8fb4a6);
+}
+
+.regional-mark {
+    display: block;
+    inline-size: 3rem;
+    aspect-ratio: 48 / 52;
+    background: currentColor;
+    mask: url('/public/images/logo/spw-mark.svg') center / contain no-repeat;
+}
+
+.regional-mark-link {
+    display: grid;
+    place-items: center;
+    margin-inline-start: auto;
+    min-inline-size: var(--touch-target-min, 44px);
+    min-block-size: var(--touch-target-min, 44px);
+    color: var(--ink, #174f53);
+}
+
+.regional-mark-link .regional-mark { inline-size: 1.65rem; }
+
+#signature-materials {
+    container-type: inline-size;
+    background: color-mix(in srgb, var(--surface-strong, #f6f2e8) 78%, #82b3a7 22%);
+}
+
+#signature-materials .signature-studies {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .8rem;
+    max-inline-size: none;
+}
+
+#signature-materials .signature-study {
+    display: grid;
+    gap: .5rem;
+    align-content: start;
+    min-block-size: 0;
+    min-inline-size: 0;
+}
+
+@container (min-width: 30rem) {
+    #signature-materials .signature-studies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 65rem) {
+    #signature-materials .signature-studies { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+#signature-materials .signature-study :is(h3, p) { margin: 0; }
+
+.signature-swatch {
+    --swatch-tile: var(--spw-texture-resin);
+    --swatch-ground: #682e23;
+    --swatch-shadow: #210f15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: .5rem;
+    min-inline-size: 0;
+    aspect-ratio: 3 / 2;
+    padding: .9rem;
+    border-radius: var(--component-radius-tight, 6px);
+    border: 1px solid color-mix(in srgb, white 32%, var(--swatch-ground));
+    color: #fff3d1;
+    background:
+        radial-gradient(ellipse at center, var(--swatch-shadow) 5%, transparent 95%),
+        linear-gradient(145deg, color-mix(in srgb, var(--swatch-ground) 74%, transparent), color-mix(in srgb, var(--swatch-shadow) 75%, transparent)),
+        var(--swatch-tile) center / cover;
+    background-color: var(--swatch-ground);
+}
+
+.signature-swatch .regional-mark {
+    inline-size: clamp(3.3rem, 7vw, 5.2rem);
+}
+.signature-swatch figcaption {
+    color: inherit;
+    font: 600 1.05rem/1.2 var(--site-editorial-font, Georgia, serif);
+    text-align: center;
+    padding: 0;
+}
+.signature-swatch--cicada { --swatch-tile: var(--spw-texture-cicada); --swatch-ground: #196963; --swatch-shadow: #132b32; }
+.signature-swatch--mycelium { --swatch-tile: var(--spw-texture-mycelium); --swatch-ground: #6a415d; --swatch-shadow: #271b35; }
+.signature-swatch--honeycomb { --swatch-tile: var(--spw-texture-honeycomb); --swatch-ground: #825420; --swatch-shadow: #331b10; }
+
+html[data-spw-high-contrast="on"] :is(#regional-component-library, #regional-component-library .region-study, .signature-swatch) {
+    background: var(--surface-strong, Canvas);
+    color: var(--ink, CanvasText);
+    --spw-texture-slice-opacity: 0;
+}
+@media (forced-colors: active) {
+    .regional-mark { forced-color-adjust: none; background: CanvasText; }
+    .signature-swatch { background: Canvas; color: CanvasText; }
+}
+
+
+/* The material families already name the four trope groups. Color stays in their
+   local region and leaves the same reading and interaction order. */
+[data-rpg-trope-group="force"], #living-edges [data-spw-texture-slice="resin"] { --regional-trope-color: #bc805e; }
+[data-rpg-trope-group="figure"], #living-edges [data-spw-texture-slice="cicada"] { --regional-trope-color: #65a697; }
+[data-rpg-trope-group="faction"], #living-edges [data-spw-texture-slice="mycelium"] { --regional-trope-color: #a993bb; }
+[data-rpg-trope-group="pattern"], #living-edges [data-spw-texture-slice="honeycomb"] { --regional-trope-color: #c4a45b; }
+
+[data-rpg-trope-group].spw-frame {
+    background: color-mix(in srgb, var(--surface-strong, #faf6ee) 82%, var(--regional-trope-color) 18%);
+    border-color: color-mix(in srgb, var(--ink, #37463f) 20%, var(--regional-trope-color));
+}
+[data-rpg-trope-group] .spw-panel[data-rpg-trope],
+#living-edges .living-edge-card {
+    background: color-mix(in srgb, var(--surface-strong, #faf6ee) 73%, var(--regional-trope-color) 27%);
+}
+html[data-spw-color-mode="dark"] [data-rpg-trope-group].spw-frame {
+    background: color-mix(in srgb, var(--surface-strong, #142326) 90%, var(--regional-trope-color) 10%);
+}
+html[data-spw-color-mode="dark"] :is([data-rpg-trope-group] .spw-panel[data-rpg-trope], #living-edges .living-edge-card) {
+    background: color-mix(in srgb, var(--surface-strong, #142326) 87%, var(--regional-trope-color) 13%);
+}
+
+#component-anatomy .spw-panel:has(> .region-study-figure),
+#growth-loop {
+    background: color-mix(in srgb, var(--surface-strong, #f5f0e6) 79%, #90bbae 21%);
+}
+
+html[data-spw-high-contrast="on"] :is(
+    #signature-materials, #growth-loop, #component-anatomy .spw-panel:has(> .region-study-figure),
+    [data-rpg-trope-group].spw-frame, [data-rpg-trope-group] .spw-panel[data-rpg-trope], #living-edges .living-edge-card
+) {
+    background: var(--surface-strong, Canvas);
+    color: var(--ink, CanvasText);
+    --spw-texture-slice-opacity: 0;
+}
+
+/* Give the title and signature the same row on compact seats. */
+#region-library-title { min-inline-size: 0; }
+#region-library-title + .regional-mark-link { justify-self: end; }
+
+@container (max-width: 34rem) {
+    #regional-component-library > .frame-heading {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: .2rem .65rem;
+        align-items: center;
+    }
+    #regional-component-library > .frame-heading > .frame-sigil {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+}
+
+}

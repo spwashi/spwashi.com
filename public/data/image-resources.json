@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-22T19:39:47.707Z",
+  "generatedAt": "2026-12-22T23:00:39.063Z",
   "sourceRoot": "/public/images/",
-  "count": 2626,
+  "count": 2634,
   "concepts": [
     "about",
     "algorithm",
@@ -8686,6 +8686,72 @@
       "role": "image",
       "concepts": [],
       "swapHint": "Use /public/images/assets/illustrations/pretext-physics.png when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "region-cluster-spiral-cells",
+      "title": "Region Cluster Spiral Cells",
+      "path": "/public/images/assets/illustrations/region-cluster-spiral-cells-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 58966,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/region-cluster-spiral-cells-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "region-hook-folded-aperture",
+      "title": "Region Hook Folded Aperture",
+      "path": "/public/images/assets/illustrations/region-hook-folded-aperture-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 62678,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/region-hook-folded-aperture-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "region-hub-wrapped-bundles",
+      "title": "Region Hub Wrapped Bundles",
+      "path": "/public/images/assets/illustrations/region-hub-wrapped-bundles-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 64784,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/region-hub-wrapped-bundles-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "region-path-unfolding-parcel",
+      "title": "Region Path Unfolding Parcel",
+      "path": "/public/images/assets/illustrations/region-path-unfolding-parcel-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 29632,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/region-path-unfolding-parcel-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "region-read-water-and-ink",
+      "title": "Region Read Water And Ink",
+      "path": "/public/images/assets/illustrations/region-read-water-and-ink-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 19506,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/region-read-water-and-ink-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "region-wide-street-cutaway",
+      "title": "Region Wide Street Cutaway",
+      "path": "/public/images/assets/illustrations/region-wide-street-cutaway-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 95580,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/region-wide-street-cutaway-display.webp when a display visual needs a stable tracked asset."
     },
     {
       "id": "research-question-horizon",
@@ -19921,6 +19987,28 @@
       "role": "image",
       "concepts": [],
       "swapHint": "Use /public/images/logo/spwashi.logo-concept.premium.png when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "operators",
+      "title": "Operators",
+      "path": "/public/images/plates/operators.svg",
+      "directory": "public/images/plates",
+      "format": "svg",
+      "bytes": 32543,
+      "role": "vector",
+      "concepts": [],
+      "swapHint": "Use /public/images/plates/operators.svg when a vector visual needs a stable tracked asset."
+    },
+    {
+      "id": "voices",
+      "title": "Voices",
+      "path": "/public/images/plates/voices.svg",
+      "directory": "public/images/plates",
+      "format": "svg",
+      "bytes": 6527,
+      "role": "vector",
+      "concepts": [],
+      "swapHint": "Use /public/images/plates/voices.svg when a vector visual needs a stable tracked asset."
     },
     {
       "id": "rpg-baize-canopy",

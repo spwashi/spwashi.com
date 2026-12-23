@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "region-wide-street-cutaway"
+  description: "A tree-lined city block stands above an illustrated network of underground passages and rooms."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  source: "city_sidewalk_cut_open_to_show_the_neighborhood_below_earthwo_d966a9c1-811f-4bbe-9e53-420cdc59fbbc_0.png"
+  collection: "seed - Small neighbors.zip"
+  imported_on: "2026-12-22"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "regional-component-study"
+  seat: "wide"
+  purpose: "A cutaway reveals relationships between different scales of infrastructure."
+  atlas: ~"../../../../design/components/index.html"
+  alt_text: "A tree-lined city block stands above an illustrated network of underground passages and rooms."
+  dimensions: { width: 1000, height: 560 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "1000x560", formats: ["webp"] }]
+}

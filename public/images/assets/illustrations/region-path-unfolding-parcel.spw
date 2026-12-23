@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "region-path-unfolding-parcel"
+  description: "Four small bundles on a quiet teal shelf gradually open from left to right."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  source: "one_steaming_bundle_being_opened_in_four_stages_from_left_to__0975ed8f-f26b-45da-8f12-ae9f7c1ffa24_0.png"
+  collection: "seed - Trades and wraps.zip"
+  imported_on: "2026-12-22"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "regional-component-study"
+  seat: "path"
+  purpose: "An ordered series preserves evidence of the prior state."
+  atlas: ~"../../../../design/components/index.html"
+  alt_text: "Four small bundles on a quiet teal shelf gradually open from left to right."
+  dimensions: { width: 960, height: 411 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "960x411", formats: ["webp"] }]
+}
