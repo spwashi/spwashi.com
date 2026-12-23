@@ -560,14 +560,14 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
   display: block;
 }
 
-:where([data-spw-feature="home-kernel-entry"] .home-masthead > [data-spw-textual-role="note"]:not(.home-hero-note, .home-hero-skim)) {
+:where([data-spw-feature="home-kernel-entry"] .home-rooms > [data-spw-textual-role="note"]:not(.home-hero-note, .home-hero-skim)) {
   max-inline-size: var(--home-measure);
   font-size: 0.9rem;
   line-height: 1.54;
   color: color-mix(in srgb, var(--ink-soft, rgba(27, 31, 35, 0.68)) 92%, transparent);
 }
 
-:where(html:not([data-spw-semantic-density="rich"]) [data-spw-feature="home-kernel-entry"] .home-masthead > [data-spw-textual-role="note"]:not(.home-hero-note, .home-hero-skim, .home-production-note):nth-of-type(n + 2)) {
+:where(html:not([data-spw-semantic-density="rich"]) [data-spw-feature="home-kernel-entry"] .home-rooms > [data-spw-textual-role="note"]:not(.home-hero-note, .home-hero-skim, .home-production-note):nth-of-type(n + 2)) {
   display: none;
 }
 
@@ -592,6 +592,8 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "masthead"
+    "tree"
+    "rooms"
     "hook"
     "motifs"
     "reasons"
@@ -611,6 +613,12 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
 }
 
 :where([data-spw-feature="home-kernel-entry"] .home-masthead) { grid-area: masthead; }
+:where([data-spw-feature="home-kernel-entry"] .paper-tree) { grid-area: tree; }
+:where([data-spw-feature="home-kernel-entry"] .home-rooms) {
+  grid-area: rooms;
+  container: home-rooms / inline-size;
+  margin-block-start: 0.75rem;
+}
 :where([data-spw-feature="home-kernel-entry"] .hook-call) { grid-area: hook; justify-self: stretch; align-self: start; }
 :where([data-spw-feature="home-kernel-entry"] .spw-copy-motif-strip) { grid-area: motifs; }
 :where([data-spw-feature="home-kernel-entry"] .spw-reason-strip) { grid-area: reasons; }
@@ -619,7 +627,7 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
 
 /* The masthead keeps the copy's rhythm inside itself; the hgroup binds
    kicker, headline, and tagline as one unit at the same gap. */
-:where([data-spw-feature="home-kernel-entry"] .home-masthead),
+:where([data-spw-feature="home-kernel-entry"] :is(.home-masthead, .home-rooms)),
 :where([data-spw-feature="home-kernel-entry"] .home-masthead > hgroup) {
   display: grid;
   align-content: start;
@@ -699,13 +707,13 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
   margin: 0;
 }
 
-:where([data-spw-feature="home-kernel-entry"] .home-masthead > [data-spw-textual-role="lede"] a) {
+:where([data-spw-feature="home-kernel-entry"] :is(.home-masthead, .home-rooms) > [data-spw-textual-role="lede"] a) {
   text-underline-offset: 0.14em;
   text-decoration-thickness: from-font;
   text-decoration-skip-ink: auto;
 }
 
-:where([data-spw-feature="home-kernel-entry"] .home-masthead > [data-spw-textual-role="lede"]) {
+:where([data-spw-feature="home-kernel-entry"] :is(.home-masthead, .home-rooms) > [data-spw-textual-role="lede"]) {
   margin-block-start: calc(var(--home-gap-lg) * 0.28);
 }
 
@@ -950,7 +958,8 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
   :where([data-spw-feature="home-kernel-entry"] .home-hero-copy) {
     grid-template-columns: minmax(22rem, 0.9fr) minmax(16rem, 1fr);
     grid-template-areas:
-      "masthead hook"
+      "masthead tree"
+      "rooms hook"
       "motifs motifs"
       "reasons reasons"
       "narration narration";
@@ -961,15 +970,15 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
 }
 
 @media (min-width: 72rem) {
-  /* Broadsheet pairs visual craft directly beside the masthead title above the
-     fold ("masthead rail") and seats the interactive working lens directly under
-     the artwork ("masthead hook") with no empty grid crater between them. */
+  /* The name and the tree share the first screen. Under them the rooms run long,
+     beside the plate and the folio, with the working lens beneath those two. */
   :where([data-spw-feature="home-kernel-entry"] .home-hero-grid) {
     grid-template-columns: minmax(24rem, 0.92fr) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
     grid-template-areas:
-      "masthead rail"
-      "masthead hook"
+      "masthead tree"
+      "rooms rail"
+      "rooms hook"
       "motifs motifs"
       "reasons reasons"
       "narration narration";
@@ -990,11 +999,37 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
     display: contents;
   }
 
-  /* The brand plate leads the hero rail beside the featured studio scan; the
-     rail spans the hook's width, past the 72ch a region aside keeps elsewhere. */
+  /* The rail spans the hook's width, past the 72ch a region aside keeps elsewhere. */
   :where([data-spw-feature="home-kernel-entry"] .home-hero-rail) {
-    grid-template-columns: minmax(15.5rem, 1.18fr) minmax(0, 1fr);
     align-items: start;
+    max-inline-size: none;
+  }
+
+  /* The plate and the folio read across, picture then words, so neither leaves
+     a hole beside the other. */
+  :where([data-spw-feature="home-kernel-entry"] .home-hero-rail > figure) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(0.9rem, 1.6vw, 1.4rem);
+  }
+
+  /* The studies fill their halves, and the first column ends where the tree does:
+     what is left over goes between its parts. */
+  :where([data-spw-feature="home-kernel-entry"] .home-masthead) {
+    align-self: stretch;
+    align-content: space-between;
+  }
+
+  @media (min-width: 90rem) {
+    :where([data-spw-feature="home-kernel-entry"] .home-masthead > [data-spw-textual-role="lede"]) {
+      font-size: 1.6rem;
+      line-height: 1.5;
+    }
+  }
+
+  :where([data-spw-feature="home-kernel-entry"] .home-opening-studies),
+  :where([data-spw-feature="home-kernel-entry"] .home-opening-studies figure) {
     max-inline-size: none;
   }
 
@@ -1395,7 +1430,7 @@ html:is([data-spw-palette-resonance="inquiry"], [data-spw-palette-resonance="mat
 }
 
 /* Three ways into the studio: each keeps its purpose and destinations together. */
-:where([data-spw-feature="home-kernel-entry"] .home-masthead > .home-quick-start) {
+:where([data-spw-feature="home-kernel-entry"] .home-rooms > .home-quick-start) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   align-items: stretch;
@@ -1406,15 +1441,16 @@ html:is([data-spw-palette-resonance="inquiry"], [data-spw-palette-resonance="mat
   box-shadow: none;
 }
 
-:where([data-spw-feature="home-kernel-entry"] .home-masthead > .home-quick-start:is(:hover, :focus-within)) {
+:where([data-spw-feature="home-kernel-entry"] .home-rooms > .home-quick-start:is(:hover, :focus-within)) {
   box-shadow: none;
 }
 
-:where([data-spw-feature="home-kernel-entry"] .home-masthead > .home-quick-start > p) {
+:where([data-spw-feature="home-kernel-entry"] .home-rooms > .home-quick-start > p) {
   display: grid;
   align-content: start;
   gap: 0.34rem;
   min-width: 0;
+  max-inline-size: none;
   margin: 0;
   padding: 0.72rem 0.82rem;
   border: 1px solid color-mix(in srgb, var(--home-accent-line) 82%, transparent);
@@ -1424,13 +1460,13 @@ html:is([data-spw-palette-resonance="inquiry"], [data-spw-palette-resonance="mat
   line-height: 1.42;
 }
 
-@container spw-frame (min-width: 25rem) and (max-width: 39.5rem) {
-  :where([data-spw-feature="home-kernel-entry"] .home-masthead > .home-quick-start > p:nth-child(5):last-child) {
+@container home-rooms (min-width: 24.65rem) and (max-width: 37.3rem) {
+  :where([data-spw-feature="home-kernel-entry"] .home-rooms > .home-quick-start > p:nth-child(5):last-child) {
     grid-column: 1 / -1;
   }
 }
 
-:where([data-spw-feature="home-kernel-entry"] .home-masthead > .home-quick-start > p:focus-within) {
+:where([data-spw-feature="home-kernel-entry"] .home-rooms > .home-quick-start > p:focus-within) {
   border-color: var(--home-accent-line-strong);
   box-shadow: var(--home-shadow-quiet);
 }
