@@ -1,0 +1,49 @@
+#>quest_pictures
+#:layer #!provenance
+
+^"acorn"{
+  files: "assets/pictures/<mark>.webp"
+  holds: "four squares side by side, 480 pixels each: the word, the mark on the word, the mark alone, the mark on something larger"
+  made_with: "Midjourney 9, 2026-12"
+  asked: "four-panel strip reading left to right, <mark> as <its valence>, first a real acorn, second what happens to it, third that alone as a clean engraved diagram, fourth a place built on the same shape, no writing, ink and gouache"
+  cut: "one square of 468 pixels from each panel of a strip, 38 pixels from the top, centered on the column named here"
+  strips: {
+    potential:     { id: "df76b6dd", at: "256 799 1363 1913" }
+    wonder:        { id: "d210942a", at: "259 800 1366 1916" }
+    action:        { id: "daa54c09", at: "250 798 1359 1915" }
+    value:         { id: "1af14332", at: "254 798 1360 1916" }
+    ground:        { id: "4aa92797", at: "255 798 1362 1917" }
+    ascension:     { id: "7eb11339", at: "246 800 1347 1901" }
+    vibration:     { id: "de728e27", at: "266 800 1366 1914" }
+    perspective:   { id: "1e0ca9e6", at: "255 802 1366 1914" }
+    subject:       { id: "7abac9c1", at: "252 797 1362 1920" }
+    configuration: { id: "311378e1", at: "251 794 1366 1928" }
+    measure:       { id: "696d36ee", at: "252 800 1367 1917" }
+    substrate:     { id: "4ffa5235", at: "249 803 1365 1910" }
+  }
+}
+
+^"learn"{
+  files: "assets/pictures/learn/<panel>.webp"
+  made_with: "Midjourney 9, 2026-12"
+  panels: {
+    write: { id: "f30c2d98", shows: "back porch stairs, every tread a quilt" }
+    act:   { id: "780410f7", shows: "a doorway made of steam" }
+    hold:  { id: "654a28b6", shows: "a raven's stall, its things laid out one by one" }
+    name:  { id: "bd180d9a", shows: "a case built from cereal boxes" }
+    point: { id: "162a9d56", shows: "a kitchen window onto rooftops" }
+    ask:   { id: "b669afa3", shows: "a house of many small doors" }
+    grow:  { id: "a5317fe7", shows: "one branch, its buds opening along it" }
+  }
+}
+
+^"table"{
+  file: "assets/pictures/plaster.webp"
+  from: "the lime plaster ground of spwashi.com, /public/images/assets/grounds/ground-lime-plaster.webp"
+  cut: "relief only: the tile less a blur of itself, around middle grey, so soft light lays it over any color"
+}
+
+^"figures"{
+  file: ~"../lib/mark-figures.js"
+  from: "the third square of each strip, worked out as geometry"
+}

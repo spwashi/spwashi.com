@@ -252,8 +252,7 @@ export function lensCss() {
     ${scope(`[data-domain-lens="${lens.id}"][data-lens-quiet="true"]`)} .examples-row:not(:has(${rowHasSel})) { display: none; }`;
   }).join("\n    ");
 
-  return `.lens-bar { display: grid; gap: .45rem; margin: 1.15rem 0 .35rem; padding: .65rem .85rem; border: 1px solid color-mix(in oklab, var(--accent) 24%, var(--line)); border-radius: var(--radius); background: color-mix(in oklab, var(--accent) 5%, var(--surface)); }
-    ${scope(`[data-domain-lens]`)} .lens-bar { border-color: color-mix(in oklab, var(--accent) 48%, var(--line)); background: color-mix(in oklab, var(--accent) 9%, var(--surface)); }
+  return `.lens-bar { display: grid; gap: .45rem; margin: 2.2rem 0 0; padding: .8rem 0 0; border-top: 1px solid var(--line); }
     .lens-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .75rem; }
     .lens-status { margin: 0; font-size: .88rem; color: var(--fg); line-height: 1.4; }
     .lens-from { font: 600 .8rem/1 var(--mono); color: var(--accent); padding: .1rem .35rem; border-radius: 4px; background: color-mix(in oklab, var(--accent) 12%, transparent); }

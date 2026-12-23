@@ -150,10 +150,13 @@ export const PAGE_CSS = `main { width: min(72rem, calc(100% - 2rem)); padding-to
     .masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1.2rem; margin: 0 0 1.6rem; padding: 0 0 .7rem; border-bottom: 1px solid var(--line); }
     .masthead .brand { color: var(--fg); font: 600 1.05rem/1 var(--mono); letter-spacing: -.01em; text-decoration: none; }
     .masthead .top { display: flex; flex-wrap: wrap; gap: .1rem; margin-right: -.6rem; }
-    @media (max-width: 32rem) {
-      .masthead .top { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; margin: 0; }
-      .masthead .top a { justify-content: center; }
+    @media (max-width: 40rem) {
+      main { padding-top: .3rem; }
+      .masthead { flex-wrap: nowrap; gap: .8rem; margin-bottom: 1.1rem; padding-bottom: .35rem; }
+      .masthead:has(.shelf-rooms) { flex-wrap: wrap; }
+      .masthead .top { flex: 1 1 0; min-width: 0; margin: 0; }
     }
+    ${pickRow(".masthead .top")}
     .masthead .top a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .6rem; color: var(--muted); font-size: .95rem; text-decoration: none; }
     .masthead a:hover, .masthead a:focus-visible, .masthead a[aria-current="page"] { color: var(--accent); }
     .masthead .top a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }

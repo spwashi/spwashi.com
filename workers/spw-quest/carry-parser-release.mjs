@@ -246,6 +246,8 @@ export async function checkAssets(assetsDir = DEFAULT_ASSETS) {
   const found = { published: [], prerelease: [] };
   for (const entry of entries) {
     if (entry.isFile() && Object.values(INDEXES).some((index) => index.file === entry.name)) continue;
+    // The list of releases as a page, written by carry-rooms.mjs.
+    if (entry.isFile() && entry.name === "index.html") continue;
     const named = readName(entry.name);
     if (!entry.isDirectory() || !named) {
       problems.push(`parser/${entry.name}: not a release (YYYY.MM.DD), prerelease (YYYY.MM.DD-pre.N) or patch (YYYY.MM.DD-patch.N)`);

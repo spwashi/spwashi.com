@@ -1,4 +1,5 @@
 import { COMPOSITIONS, CONTAINERS, OPERATORS, OPERATOR_BY_NAME } from "./guide.js";
+import { ACORN_CSS, acornAddress, acornStage } from "./acorn.js";
 import { startersSection } from "./starters.js";
 import { EXAMPLE_FILE, EXAMPLE_FILE_HEADERS, EXAMPLES, EXAMPLE_GROUPS, workedExample, exampleById } from "./examples.js";
 import { EXPECTED_FILES, GIT_GUIDE, GIT_MARKDOWN, INSTRUCTION_SETS, QUEST_PROMPTS, QUEST_TEXT, WORKBENCH } from "./quest.js";
@@ -343,8 +344,8 @@ function renderInstall() {
       <p class="draft-eyebrow">What this does</p>
       <p><strong>${escapeHtml(set.does)}</strong> ${escapeHtml(set.keeps)}</p>
       <p class="note">${escapeHtml(set.next)}</p>
-    </aside>
-    ${set.includesGit ? "" : `<label class="check"><input type="checkbox" data-include-git="set-${escapeHtml(set.id)}"> Include the git commands in this copy</label>
+    </aside>${set.includesGit ? "" : `
+    <label class="check"><input type="checkbox" data-include-git="set-${escapeHtml(set.id)}"> Include the git commands in this copy</label>
     <p class="git-added">This copy now ends with the five git commands. They do not commit.</p>`}
     <figure class="codeblock">
       <figcaption><span>${escapeHtml(set.label)}</span><button type="button" data-copy="set-${escapeHtml(set.id)}">${escapeHtml(set.copy)}</button></figcaption>
@@ -471,15 +472,22 @@ function pathNav(current = -1, word = "") {
 }
 
 /** The guide's own sections below the file. */
-const GUIDE_CSS = `.opening { margin: 0 0 1.6rem; padding-bottom: .2rem; }
-    .opening h1 { max-width: 38rem; margin: 0 0 .75rem; letter-spacing: -.02em; }
-    .opening .lede { max-width: 42rem; margin: .95rem 0 0; color: var(--ink-soft); font-size: clamp(1.05rem, 2.4vw, 1.2rem); line-height: 1.55; }
-    .opening .eyebrow { margin: 0 0 .5rem; color: color-mix(in srgb, var(--accent) 85%, var(--fg)); font: 600 .76rem/1.2 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+const GUIDE_CSS = `.opening { margin: 0; }
+    .opening h1 { margin: 0; letter-spacing: -.02em; }
+    .opening .lede { max-width: 42rem; margin: .5rem 0 0; color: var(--ink-soft); font: 400 clamp(1.12rem, 2.5vw, 1.4rem)/1.4 var(--manuscript); }
+    /* A whole line, beside what holds it together, and under them three ways on. */
+    .whole-line { display: grid; grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); align-items: center; gap: 1rem 2rem; margin: 2.4rem 0 0; }
+    .whole-line > p { margin: 0; font-size: 1.02rem; }
+    .whole-line > :not(.title-spw-wrap, .title-spw-wrap + p) { grid-column: 1 / -1; }
+    .whole-line .answer-brief { margin: 0; }
+    .whole-line .doors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; margin: .4rem 0 0; border-top: 1px solid var(--line); }
+    .whole-line .door { padding: 1rem 0 0; background: none; box-shadow: none; }
+    @media (max-width: 60rem) { .whole-line { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 40rem) { .whole-line .doors { grid-template-columns: minmax(0, 1fr); border-top: 0; } .whole-line .door { padding: .8rem 0; border-top: 1px solid var(--line); } }
     .title-spw { box-sizing: border-box; width: min(100%, 42rem); height: auto; min-height: calc(1lh + 1.15rem + 2px); max-height: 70vh; margin: 0; padding: .65rem .95rem .85rem; overflow: auto; resize: vertical; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(175deg, color-mix(in srgb, var(--field) 94%, #182232) 0%, var(--field) 100%); color: var(--fg); font: 600 .98rem/1.65 var(--mono); font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; white-space: pre; box-shadow: inset 0 2px 6px rgba(0, 0, 0, .14), inset 0 1px 0 rgba(255, 255, 255, .04), 0 2px 10px -2px rgba(0, 0, 0, .06), 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent); }
     .title-spw code { font: inherit; }
-    .title-spw span[data-t] { text-shadow: 0 0 10px color-mix(in srgb, currentColor 22%, transparent); }
-    .eyebrow { margin: 0 0 .5rem; color: var(--muted); font: 600 .78rem/1.2 var(--font); letter-spacing: .08em; text-transform: uppercase; }
-    .band { margin: 3.4rem 0 0; padding: 2.2rem 0 0; border-top: 1px solid var(--line); }
+    h2.eyebrow { margin: 0 0 .5rem; color: var(--fg); font: 600 clamp(1.35rem, 3vw, 1.7rem)/1.15 var(--manuscript); letter-spacing: -.012em; }
+    .band { margin: clamp(3.4rem, 8vw, 5.6rem) 0 0; }
     .band > p { max-width: 48rem; font-size: 1.02rem; line-height: 1.55; }
     details.band > summary { display: block; cursor: pointer; list-style: none; }
     details.band > summary::-webkit-details-marker { display: none; }
@@ -527,10 +535,10 @@ const GUIDE_CSS = `.opening { margin: 0 0 1.6rem; padding-bottom: .2rem; }
     /* The Copy button sits over the box's corner, so the lines keep clear of it. */
     .title-spw-wrap .title-spw { padding-right: 4.6rem; }
     /* The quest's path: the page's four steps in order, a map for a long guide. */
-    .quest-path { margin: 1.3rem 0 0; }
-    .quest-path ol { display: flex; flex-wrap: wrap; gap: .4rem .5rem; margin: 0; padding: 0; list-style: none; }
-    .quest-path a { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.25rem; padding: .2rem .8rem .2rem .3rem; border: 1px solid var(--line); border-radius: var(--pill); background: var(--surface); color: var(--fg); font-size: .88rem; text-decoration: none; }
-    .quest-path a:hover, .quest-path a:focus-visible { border-color: var(--accent); color: var(--accent); }
+    .quest-path { margin: 0; }
+    .quest-path ol { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin: 0; padding: 0; list-style: none; }
+    .quest-path a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: var(--fg); font-size: .95rem; text-decoration: none; white-space: nowrap; }
+    .quest-path a:hover, .quest-path a:focus-visible { color: var(--accent); text-decoration: underline; }
     .quest-path .step { display: inline-grid; place-items: center; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent); font: 700 .78rem/1 var(--mono); }
     @media (max-width: 40rem) {
       /* On a phone the opening lines wrap, so the whole expression is read without scrolling sideways under the Copy button. */
@@ -538,11 +546,10 @@ const GUIDE_CSS = `.opening { margin: 0 0 1.6rem; padding-bottom: .2rem; }
       .quest-path ol { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: .2rem; }
       .quest-path ol::-webkit-scrollbar { display: none; }
       .quest-path li { flex: none; }
-      /* Eight starters are one row that snaps a card at a time, not eight screens of scrolling. */
-      #start .doors { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .7rem; padding: 0 1.2rem .4rem 0; margin-right: -1rem; scrollbar-width: none; }
-      #start .doors::-webkit-scrollbar { display: none; }
-      #start .door { flex: 0 0 min(84%, 20rem); scroll-snap-align: start; }
     }
+    /* The starters are one row at every width, a card and the edge of the next: a set you pick from scrolls sideways, and what you read stacks. */
+    #start .doors { display: flex; gap: .9rem; margin-inline: -.5rem; padding: .3rem .5rem .9rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: .5rem; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
+    #start .door { flex: 0 0 min(84%, 16.3rem); scroll-snap-align: start; }
     .starter p { font-size: .9rem; }
     /* Hear: the line as the reader says it, the quiet gloss under the line it reads. */
     .starter .said { margin-top: -.15rem; color: var(--muted); font-size: .8rem; line-height: 1.4; }
@@ -600,7 +607,7 @@ const GUIDE_CSS = `.opening { margin: 0 0 1.6rem; padding-bottom: .2rem; }
     .edges-in { display: flex; flex-wrap: wrap; gap: 0 .6rem; padding-top: .35rem; font: .78rem/1.2 var(--mono); }
     .edges-in a { display: inline-flex; align-items: center; gap: .25rem; min-height: 32px; text-decoration: none; }
     .edges-in .n { color: var(--muted); font-variant-numeric: tabular-nums; }
-    .braces { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: .65rem 1.4rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+    .braces { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: .75rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
     .braces li { display: grid; grid-template-columns: 3.8rem minmax(0, 1fr); gap: .18rem .75rem; align-content: start; margin: 0; padding: .75rem .9rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .03); transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease; }
     .braces li > :not(.pair) { grid-column: 2; min-width: 0; }
     .braces li p { margin: 0; }
@@ -614,27 +621,29 @@ const GUIDE_CSS = `.opening { margin: 0 0 1.6rem; padding-bottom: .2rem; }
     .braces .brace-reads { font-size: .9rem; line-height: 1.45; }
     .braces .brace-reads strong { font-weight: 700; color: var(--fg); margin-right: .3rem; }
     .braces .edges-in { grid-column: 2; padding-top: 0; }
-    .compositions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: .5rem .8rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
-    .compositions li { display: grid; gap: .15rem; margin: 0; padding: .55rem .75rem; border: 1px dashed color-mix(in srgb, var(--line) 85%, transparent); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 60%, transparent); font-size: .84rem; line-height: 1.4; }
+    .compositions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: 0 1.6rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+    .compositions li { display: grid; gap: .15rem; align-content: start; margin: 0; padding: .7rem 0 .5rem; border-top: 1px solid var(--line); font-size: .88rem; line-height: 1.4; }
     .compositions .comp-head { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; }
     .compositions code { font: 600 .86rem/1.3 var(--mono); font-variant-ligatures: none; }
-    .compositions .comp-kind { color: var(--muted); font: .72rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+    .compositions .comp-kind { color: var(--muted); font: .76rem/1.2 var(--mono); }
     .compositions .comp-says { color: var(--ink-soft); }
     .join-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .25rem 1.4rem; max-width: 48rem; margin: .9rem 0 1.1rem; padding: 0; list-style: none; }
     .join-list li { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); gap: .2rem .7rem; align-items: baseline; margin: 0; padding: .5rem 0; border-top: 1px solid var(--line); }
     .join-list code { font: 700 1.1rem/1.2 var(--mono); font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
     .doors { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: .8rem; margin: 1.4rem 0 0; }
-    .door { display: grid; align-content: start; gap: .4rem; margin: 0; padding: 1.15rem 1.15rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .03); position: relative; transition: transform .18s cubic-bezier(.16, 1, .3, 1), box-shadow .18s cubic-bezier(.16, 1, .3, 1), border-color .18s ease; }
-    .door:hover, .door:focus-within { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 70%, var(--line)); box-shadow: 0 8px 22px -4px rgba(0, 0, 0, .08), 0 2px 6px -1px rgba(0, 0, 0, .04); }
-    .door:active { transform: translateY(1px) scale(.995); box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
-    .door:has(a:hover, a:focus-visible) { border-color: var(--accent); }
+    .door { display: grid; align-content: start; gap: .4rem; margin: 0; padding: 1.15rem 1.15rem 1.25rem; border: 0; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
     .door h3 { margin: 0; font-size: 1.05rem; }
     .door h3 a { color: var(--fg); text-decoration: none; }
-    .door h3 a::after { content: "→"; margin-inline-start: .28em; color: var(--accent); display: inline-block; transition: transform .18s ease; }
-    .door:hover h3 a::after { transform: translateX(3px); }
+    .door h3 a::after { content: "→"; margin-inline-start: .28em; color: var(--accent); }
+    .door h3 a:hover, .door h3 a:focus-visible { text-decoration: underline; }
     .door p { margin: 0; color: var(--ink-soft); font-size: .92rem; line-height: 1.48; }
-    .door p:has(code) { margin-top: .2rem; padding-top: .45rem; border-top: 1px dashed color-mix(in srgb, var(--line) 75%, transparent); }
-    .door code { display: block; overflow-wrap: anywhere; font-size: .82rem; }
+    .door p:has(> code:first-child) { margin-top: .2rem; padding-top: .45rem; border-top: 1px solid var(--line); }
+    .door code { overflow-wrap: anywhere; font-size: .82rem; }
+    .door p > code:first-child { display: block; }
+    #embed { grid-column: span 2; }
+    #embed .expr-row { min-width: 0; }
+    #embed .expr-row code { min-width: 0; overflow-x: auto; white-space: nowrap; }
+    @media (max-width: 40rem) { #embed { grid-column: auto; } }
     .shell-line { max-width: 34rem; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem .8rem; padding: .65rem 1rem; border-color: color-mix(in srgb, var(--accent) 35%, var(--edge, var(--line))); background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 4px 20px -2px rgba(0, 0, 0, .14), 0 2px 6px -1px rgba(0, 0, 0, .06); }
     .shell-line .quiet-button { border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); font-weight: 600; color: var(--accent); }
     .shell-line .quiet-button:hover { background: color-mix(in srgb, var(--accent) 24%, var(--surface)); }
@@ -738,23 +747,30 @@ function renderGuide(parser = null, example = EXAMPLES[0], at = "", lens = null)
   <meta property="og:url" content="https://spw.quest/">
   <meta property="og:image" content="${socialImage("https://spw.quest/icons/quest-512.png")}">
   <meta property="og:image:alt" content="The spw.quest mark">`,
-    script: `document.documentElement.dataset.setupSets = ${JSON.stringify(setIds)};\ndocument.documentElement.dataset.panels = ${JSON.stringify(STEPS.map((step) => step.id).join(" "))};\n(${forwardOldHash.toString()})();\n(${toolActions.toString()})((${selectionKit.toString()})(), ${JSON.stringify(PINNED_RELEASE)});\n(${interactiveInterpretations.toString()})(${JSON.stringify(interpretCatalog).replace(/</g, "\\u003c")});\n(${releaseNotice.toString()})(${JSON.stringify(PINNED_RELEASE)}, ${newestPublished.toString()});\n(${clientLensInit.toString()})(${JSON.stringify(clientLensPayload())});`,
+    script: `document.documentElement.dataset.setupSets = ${JSON.stringify(setIds)};\ndocument.documentElement.dataset.panels = ${JSON.stringify(STEPS.map((step) => step.id).join(" "))};\n(${forwardOldHash.toString()})();\n(${acornAddress.toString()})();\n(${toolActions.toString()})((${selectionKit.toString()})(), ${JSON.stringify(PINNED_RELEASE)});\n(${interactiveInterpretations.toString()})(${JSON.stringify(interpretCatalog).replace(/</g, "\\u003c")});\n(${releaseNotice.toString()})(${JSON.stringify(PINNED_RELEASE)}, ${newestPublished.toString()});\n(${clientLensInit.toString()})(${JSON.stringify(clientLensPayload())});`,
     themeCss: `${FILE_CSS}
     ${GUIDE_CSS}
+    ${ACORN_CSS}
     ${WALK_CSS}
     ${ANSWER_BRIEF_CSS}
     ${lensCss()}${parser ? `\n    ${SWITCH_CSS}` : ""}`,
     body: `${masthead("/")}
 <div class="lens-scope"${scopeAttr}>
 ${parser ? `${switchBanner(parser.value, parser.from)}\n` : ""}<section class="opening" aria-labelledby="title">
-  <p class="eyebrow">Spw · readable marks and containers for people, editors, and tools</p>
   <h1 id="title">A notation for readings you can compare.</h1>
+  <p class="lede">A mark says how you stand toward a word. Put one on the acorn.</p>
+  ${acornStage(escapeHtml, {
+    editHref: (line) => `/build?script=${encodeURIComponent(line)}#build`,
+    canvasHref: (line) => factshiftScriptHref(line),
+  })}
+</section>
+<section class="whole-line" aria-label="A whole line">
   <div class="title-spw-wrap">
     <pre class="title-spw" data-spw-expr="${escapeHtml(heroExpr)}" aria-label="Two Spw lines showing prefix force, perspective, path, and containment"><code><span data-t="perspective">editor@</span>cut<span data-t="b-direction">{</span>rough <span data-t="stream">~&gt;</span> fine <span data-t="stream">~&gt;</span> locked<span data-t="b-direction">}</span><span data-t="b-scene">(</span>deadline<span data-t="b-scene">)</span><span data-t="b-concept">&lt;</span>reel<span data-t="b-concept">&gt;</span>
 <span data-t="wonder">?</span><span data-t="b-mode">[</span>"what broke the pacing?"<span data-t="b-mode">]</span><span data-t="b-direction">{</span> <span data-t="action">!</span>probe<span data-t="b-direction">{</span> "watch scene 3 muted" <span data-t="b-direction">}</span> <span data-t="b-direction">}</span></code></pre>
     <button type="button" class="copy-expr" data-copy-line="${escapeHtml(heroExpr)}" aria-label="Copy opening Spw example">Copy</button>
   </div>
-  <p class="lede">A mark says how you stand toward a word. A container bounds what belongs inside — in any order, nested, or alone. Click any colored mark or brace to trace it across the page, or project lines onto a spatial canvas at <a href="https://factshift.center" target="_blank" rel="noopener">factshift.center</a>.</p>
+  <p>A container bounds what belongs inside — in any order, nested, or alone. Click any colored mark or brace to trace it across the page, or project lines onto a spatial canvas at <a href="https://factshift.center" target="_blank" rel="noopener">factshift.center</a>.</p>
   <div class="doors" aria-label="Choose your path into Spw">
     <article class="door"><h3><a href="/learn">New to Spw</a></h3><p>Seven one-line storyboard panels starting from plain prose — no jargon required.</p></article>
     <article class="door"><h3><a href="/build">Engineer or editor</a></h3><p>Take a line apart, compare <a href="/forms/">forms side by side</a>, or mount <a href="/install#repository">.spw/_workbench</a>.</p></article>
@@ -951,6 +967,33 @@ function offerHeldWord(carried) {
   said.textContent = `${word} is the word of the line you last held${held.file ? `, in ${held.file}` : ""}. Carry it to read these panels with it.`;
 }
 
+/**
+ * /learn is a file (carry-rooms.mjs), so a word in its address is carried here:
+ * every panel's line is written with it and read again. A page the worker drew
+ * with the word already in it is left alone.
+ */
+function carryAddressWord(questWord) {
+  const word = (new URLSearchParams(location.search).get("word") || "").trim().toLowerCase();
+  const field = document.querySelector("[data-carry-word]");
+  if (!field || !/^[a-z][a-z0-9_]{0,23}$/.test(word) || word === questWord || field.defaultValue === word) return;
+  // In an address the mark before the word may be %3F, so an escape counts as an edge.
+  const swap = (text) => text.replace(new RegExp(`(^|[^A-Za-z_]|%[0-9A-F]{2})${questWord}(?![A-Za-z0-9_])`, "g"), `$1${word}`);
+  field.value = word;
+  for (const link of document.querySelectorAll(".quest a[href]")) link.setAttribute("href", swap(link.getAttribute("href")));
+  for (const link of document.querySelectorAll(".quest a[data-then], .quest .try")) {
+    const walk = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) walk.currentNode.data = swap(walk.currentNode.data);
+  }
+  for (const form of document.querySelectorAll("form.line")) {
+    form.elements.line.value = swap(form.elements.line.value);
+    form.elements.line.dispatchEvent(new Event("input"));
+  }
+  const back = document.createElement("a");
+  back.href = "/learn";
+  back.textContent = `Back to ${questWord}`;
+  document.querySelector("[data-carry-said]")?.replaceChildren(`The panels read with ${word}. `, back);
+}
+
 /** The seven panels from the workbench's quest, walked as a path; each line is read as it changes. `word` is a word of the reader's, carried through the panels where the quest says door. */
 function renderLearn(word = "") {
   const steps = STEPS.map((step, index) => `<li>${stepSurface(withWord(step, word), { index, word })}</li>`).join("\n  ");
@@ -962,16 +1005,24 @@ function renderLearn(word = "") {
     themeCss: `${PANEL_CSS}
     ${PATH_CSS}
     .opening { margin: 0 0 1.2rem; }
-    .opening h1 { margin: 0 0 .5rem; font-size: clamp(1.8rem, 5vw, 2.4rem); }
+    .opening h1 { margin: 0; }
     .opening .lede { margin: 0; color: var(--ink-soft); }
-    .learn { max-width: 46rem; }
-    .quest { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.4rem; }
-    .quest > li { margin: 0; }`,
+    html:not(.js) .carry { display: none; }
+    .learn .opening { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0 2.5rem; align-items: end; }
+    .learn .opening h1 { grid-column: 1 / -1; }
+    .learn .opening .lede { align-self: start; margin-top: .9rem; }
+    /* A page of panels: two to a tier, each tier ending on one line, and the last one the width of the page. */
+    .quest { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: 1.4rem; }
+    .quest > li { display: grid; margin: 0; }
+    /* A shorter panel gives the spare height to its picture. */
+    .quest .step { align-content: stretch; grid-template-rows: 1fr; grid-auto-rows: auto; }
+    .quest form.line { display: grid; grid-template-rows: 1fr auto; }
+    @media (min-width: 58rem) { .quest > li:last-child { grid-column: 1 / -1; } }`,
     body: `${masthead("/learn")}
 <div class="learn">
 <section class="opening" aria-labelledby="learn-title">
   <h1 id="learn-title">Learn it a mark at a time</h1>
-  <p class="lede">Seven panels, one line each. Change a line and it is read again; with scripts off, Read sends it to the worker, which reads it the same way.</p>
+  <p class="lede">Seven panels, one line each. Change a line and it is read again.</p>
   <form class="carry" method="get" action="/learn">
     <label for="carry-word">A word of yours, through every panel</label>
     <div class="carry-row"><input id="carry-word" name="word" type="text" value="${escapeHtml(word)}" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${QUEST_WORD}" aria-describedby="carry-said" data-carry-word><button type="submit">Carry it</button></div>
@@ -985,7 +1036,8 @@ ${pathNav()}
 <p class="also"><a href="/">Back to the guide</a> · <a href="/build">Take one line apart</a> · <a href="/specimens">Specimens</a> · <a href="/constructs">Constructs</a> · <a href="/pivot">Pivot a line</a> · <a href="/install">Install the workbench</a></p>
 </div>
 ${liveScript()}
-<script>(${offerHeldWord.toString()})(${JSON.stringify(word)});</script>
+<script>(${offerHeldWord.toString()})(new URLSearchParams(location.search).get("word") || "");</script>
+<script type="module">(${carryAddressWord.toString()})(${JSON.stringify(QUEST_WORD)});</script>
 ${displayScript()}`,
   });
 }
@@ -1279,6 +1331,12 @@ function serveQuestSheet(request, url) {
   });
 }
 
+async function servePicture(request, env) {
+  const file = await env.ASSETS.fetch(new Request(request.url));
+  if (!file.ok) return new Response("Not found", { status: 404, headers: BASE_SECURITY });
+  return new Response(file.body, { headers: { "Content-Type": "image/webp", "Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff", "Cross-Origin-Resource-Policy": "same-origin" } });
+}
+
 /** GET /sw.js: the shell script from assets, with no Content-Security-Policy (a policy on a worker script would become the worker's own). */
 async function serveShellScript(request, url, env) {
   if (!["GET", "HEAD"].includes(request.method)) return new Response("Method not allowed", { status: 405, headers: { "X-Content-Type-Options": "nosniff", Allow: "GET, HEAD" } });
@@ -1320,6 +1378,9 @@ async function route(request, env) {
   if (isParserPath(url.pathname)) return handleParser(request, url, env);
   // The site's faces and script modules, carried by scripts/build-peer-kit.mjs into assets/fonts/ and assets/peer/.
   if (isPeerAssetPath(url.pathname)) return servePeerAsset(request, url, env);
+  // The guide's pictures (src/acorn.js, src/panel.js), committed under assets/pictures/. The assets
+  // layer answers them first; this answers where that layer is not in front, as in the tests.
+  if (/^\/pictures\/(?:learn\/)?[a-z]+\.webp$/.test(url.pathname)) return servePicture(request, env);
   // The app icons, committed under assets/icons/ (src/quest-manifest.js).
   if (isAppIconPath(url.pathname)) return serveAppIcon(request, url, env);
   // The shell (assets/sw.js), which keeps the guide for reading offline.

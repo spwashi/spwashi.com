@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" data-spw-climate="garden">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>spw.quest — on your phone, or in a repository</title>
+  <meta name="description" content="Add spw.quest to your home screen, or initialize Spw Workbench in a repository: copy one block and run it from the root. It stops before any commit.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://spw.quest/install">
+  <link rel="preload" href="/fonts/newsreader-latin.01817351be.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-latin.2c32b9b3ee.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/quest-192.png">
+  <link rel="apple-touch-icon" href="/icons/quest-180.png">
+  <meta name="apple-mobile-web-app-title" content="spw.quest">
+  <script>(function applyStoredDisplay(key, choices, defaults) {
+  try {
+    const stored = JSON.parse(localStorage.getItem(key) || "{}") || {};
+    for (const [name, values] of Object.entries(choices)) {
+      const value = stored[name];
+      if (values.includes(value) && value !== defaults[name]) document.documentElement.setAttribute(`data-display-${name}`, value);
+    }
+  } catch {
+    // Storage refused or unreadable: the page opens at the defaults.
+  }
+})("spw.quest.display/1", {"size":["70","80","90","100","110","120"],"wrap":["on","off"],"colors":["marks","plain"],"spacing":["compact","regular","roomy"]}, {"size":"100","wrap":"on","colors":"marks","spacing":"regular"});</script>
+  <script>(function recordWalk(key, limit, stepOf) {
+  try {
+    const step = stepOf(location.href);
+    if (!step) return;
+    const kept = JSON.parse(localStorage.getItem(key) || "[]");
+    const steps = Array.isArray(kept) ? kept : [];
+    const last = steps[steps.length - 1];
+    if (last && last.room === step.room && (last.detail || "") === (step.detail || "")) return;
+    steps.push({ ...step, day: new Date().toISOString().slice(0, 10) });
+    localStorage.setItem(key, JSON.stringify(steps.slice(-limit)));
+  } catch {
+    // Storage refused: the walk is simply not kept.
+  }
+})("spw.quest.walk/1", 40, function walkStep(href) {
+  const url = new URL(href, "https://spw.quest");
+  const path = url.pathname;
+  // [room, the parameter that names its word, what kind of word it is]
+  const rooms = {
+    "/": ["guide", "example", "about"],
+    "/learn": ["learn"],
+    "/read": ["learn", "step", "scene"],
+    "/build": ["build", "word", "made"],
+    "/specimens": ["shelf", "q", "asked"],
+    "/pivot": ["pivot", "line", "made"],
+    "/physics": ["physics", "line", "made"],
+    "/constructs": ["constructs"],
+    "/forms/": ["forms"],
+    "/install": ["install"],
+  };
+  let room = rooms[path];
+  if (!room && path.startsWith("/shelf/")) room = ["shelf"];
+  if (!room && path.startsWith("/parser/")) room = ["parser"];
+  if (!room) return null;
+  let raw = room[1] ? url.searchParams.get(room[1]) : "";
+  if (!raw && path === "/build") raw = url.searchParams.get("script");
+  const detail = (String(raw || "").toLowerCase().match(/[a-z][a-z0-9_]*/) || [""])[0].slice(0, 24);
+  return detail ? { room: room[0], detail, kind: room[2] } : { room: room[0] };
+});</script>
+  <script>(function applyFlags(key, known, persist) {
+  let on = [];
+  try {
+    if (persist) {
+      const kept = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(kept)) on = kept.filter((id) => known.includes(id));
+    }
+  } catch {
+    // Storage refused: only the address can turn a flag on, for this page.
+  }
+  const asked = [new URLSearchParams(location.search).get("flags"), new URLSearchParams(location.hash.slice(1)).get("flags")]
+    .filter(Boolean).join(",").split(",").map((word) => word.trim()).filter(Boolean);
+  for (const word of asked) {
+    if (word === "none") on = [];
+    else if (word[0] === "-") on = on.filter((id) => id !== word.slice(1));
+    else if (known.includes(word) && !on.includes(word)) on.push(word);
+  }
+  if (persist && asked.length) {
+    try {
+      localStorage.setItem(key, JSON.stringify(on));
+    } catch {
+      // Not kept; the page still shows what the address asked for.
+    }
+  }
+  if (on.length) document.documentElement.dataset.flags = on.join(" ");
+  else delete document.documentElement.dataset.flags;
+})("spw.quest.flags/1", ["hear"], true);</script>
+  <script>
+    // esbuild names serialized functions with __name; define it before any inline script in the body runs.
+    var __defProp = (target, prop, desc) => Object.defineProperty(target, prop, desc);
+    var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
+  </script>
+  <link rel="stylesheet" href="/styles/quest.f9b07649.css">
+  <style>.phone { margin: 0 0 2.4rem; padding: 0 0 1.6rem; border-bottom: 1px solid var(--line); }
+    .phone [data-app-here] { display: flex; align-items: baseline; gap: .6rem; margin: .8rem 0 1.2rem; padding: .85rem 1.15rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); color: var(--fg); font-size: .95rem; font-weight: 500; box-shadow: 0 2px 10px -2px color-mix(in srgb, var(--accent) 15%, transparent); }
+    .phone [data-app-here]::before { content: "✓"; display: inline-flex; align-items: center; justify-content: center; width: 1.35rem; height: 1.35rem; border-radius: var(--pill); background: var(--accent); color: var(--field); font: 700 .75rem/1 var(--mono); flex: none; }
+    .phone .app-offer { margin: .6rem 0 .9rem; }
+    .phone .app-offer button { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin: .2rem 0 .4rem; padding: .4rem 1.2rem; border: 1px solid color-mix(in srgb, var(--accent) 60%, var(--edge)); border-radius: var(--pill); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent); font: 600 .95rem/1 var(--font); cursor: pointer; box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--accent) 25%, transparent); transition: transform .14s ease, background-color .14s ease, border-color .14s ease, box-shadow .14s ease; }
+    .phone .app-offer button::before { content: "+"; display: inline-flex; align-items: center; justify-content: center; width: 1.2rem; height: 1.2rem; border-radius: var(--pill); background: var(--accent); color: var(--field); font: 700 .85rem/1 var(--mono); }
+    .phone .app-offer button:hover, .phone .app-offer button:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, var(--surface)); transform: translateY(-1px); box-shadow: 0 4px 14px -2px color-mix(in srgb, var(--accent) 35%, transparent); }
+    .phone .app-offer button:active { transform: translateY(1px); box-shadow: none; }
+    .app-ways { display: grid; gap: .65rem; margin: .9rem 0; padding: 0; list-style: none; }
+    .app-ways li { margin: 0; padding: .85rem 1.1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .03); transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease; }
+    .app-ways li:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); transform: translateY(-1px); box-shadow: 0 4px 12px -2px rgba(0, 0, 0, .05); }
+    .app-ways li > span:not(.here-tag) { display: block; margin-top: .25rem; }
+    .app-ways li.here { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent), 0 2px 12px -2px color-mix(in srgb, var(--accent) 18%, transparent); background: color-mix(in srgb, var(--accent) 5%, var(--surface)); }
+    .app-ways .here-tag { display: inline-flex; align-items: center; margin-left: .5rem; padding: .15rem .5rem; border-radius: var(--pill); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); color: var(--accent); font: 600 .7rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+    .app-ways code { overflow-wrap: anywhere; }
+    .app-ways li > .app-send { display: flex; flex-wrap: wrap; gap: .35rem; margin: .55rem 0 0; }
+    .app-ways li > .app-send .quiet-button { border: 1px solid color-mix(in srgb, var(--line) 80%, transparent); background: color-mix(in srgb, var(--surface) 80%, transparent); border-radius: var(--pill); }
+    .app-ways li > .app-send .quiet-button:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .phone [data-app-said] { margin: .8rem 0; padding: .75rem 1rem; border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line)); color: var(--fg); font-weight: 500; font-size: .92rem; }
+    @media (pointer: coarse) { .app-send .quiet-button { min-height: 44px; } }
+    html:not(.js) .app-send { display: none; }
+    main > :not(.masthead) { max-width: 46rem; }
+    html:not(.js) label.check, html:not(.js) .git-added { display: none; }
+    html.js .tabpanel .git-added { display: none; margin: .2rem 0 .7rem; }
+    html.js .tabpanel:has([data-include-git]:checked) .git-added { display: block; }</style>
+</head>
+<body class="" data-spw-climate="garden" data-weather="clear">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main" tabindex="-1"><header class="masthead">
+  <a class="brand" href="/">spw.quest</a>
+  <nav class="top" aria-label="spw.quest"><a href="/learn">Learn</a><a href="/#try">Examples</a><a href="/build">Build</a><a href="/specimens">Shelf</a><a href="/parser/">Parser</a><a href="/install" aria-current="page">Install</a></nav>
+</header>
+<h1>Keep Spw on your phone, or in a repository.</h1>
+<p class="lede">On a phone, spw.quest opens from your home screen. In a repository, Spw Workbench adds the language's tools beside your own files.</p>
+<section id="phone" class="phone" aria-labelledby="phone-title">
+  <h2 id="phone-title">On your phone</h2>
+  <p>Add spw.quest to your home screen. It opens on the guide, in its own window, without the browser around it.</p>
+  <p class="note" data-app-here hidden>You opened this from your home screen, so spw.quest is already on this device.</p>
+  <p class="app-offer" data-app-offer hidden><button type="button" data-app-install>Add spw.quest to this device</button></p>
+  <ul class="app-ways">
+    <li data-way="ios"><strong>iPhone or iPad</strong> <span class="here-tag" hidden>this device</span><span>Tap Share, then <em>Add to Home Screen</em>. If Share is not in view, it is in the ••• menu.</span></li>
+    <li data-way="android"><strong>Android</strong> <span class="here-tag" hidden>this device</span><span>Open the browser’s menu (⋮), then <em>Add to Home screen</em> or <em>Install app</em>.</span></li>
+    <li data-way="computer"><strong>On a computer</strong> <span class="here-tag" hidden>this device</span><span>Open this page on your phone: <code id="app-address">https://spw.quest/install#phone</code></span><span class="app-send"><button type="button" class="quiet-button" data-copy="app-address">Copy the link</button><button type="button" class="quiet-button" data-app-share hidden>Send it</button></span></li>
+  </ul>
+  <p class="note" data-app-said role="status" hidden></p>
+  <p class="note">Pages you have opened with a connection open again without one; a page never opened shows a short offline note instead. On iPhone and iPad the home-screen app keeps its own storage, so a note kept in Safari does not follow it there: copy or download the note first.</p>
+</section>
+<h2 id="repository">In a repository</h2>
+<p>Choose who runs the setup. Copy one block. Run it from the repository root. It stops before any commit.</p>
+<p>Spw Workbench adds the Spw language, parser, CLI, and editor tooling. It mounts at <code>.spw/_workbench</code>; your repository keeps its own <code>.spw/</code>. It needs Git and Node 20.19+ or 22.12+.</p>
+<div class="tabs">
+  <div class="tablist" role="tablist" aria-label="Who runs the setup">
+    <button type="button" role="tab" id="tab-shell" aria-controls="panel-shell" aria-selected="true" tabindex="0" data-set="shell" data-includes-git="true">Shell</button>
+    <button type="button" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="false" tabindex="-1" data-set="claude" data-includes-git="false">Claude</button>
+    <button type="button" role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="false" tabindex="-1" data-set="codex" data-includes-git="false">Codex</button>
+    <button type="button" role="tab" id="tab-grok" aria-controls="panel-grok" aria-selected="false" tabindex="-1" data-set="grok" data-includes-git="false">Grok</button>
+    <button type="button" role="tab" id="tab-paste" aria-controls="panel-paste" aria-selected="false" tabindex="-1" data-set="paste" data-includes-git="false">Another agent</button>
+  </div>
+  <section class="tabpanel" role="tabpanel" id="panel-shell" aria-labelledby="tab-shell" tabindex="0">
+    <aside class="draft-card">
+      <p class="draft-eyebrow">What this does</p>
+      <p><strong>You run every step yourself.</strong> Git is in this block. Nothing is committed.</p>
+      <p class="note">Copy it, paste it into a terminal at the repository root, and run it.</p>
+    </aside>
+    <figure class="codeblock">
+      <figcaption><span>Shell</span><button type="button" data-copy="set-shell">Copy commands</button></figcaption>
+      <pre id="set-shell">test -d .git || git init
+git submodule add https://github.com/spwashi/spw-workbench .spw/_workbench
+git -C .spw/_workbench checkout f0fb96953a91dd68270c5d28243fc321bcc46ef6
+npm --prefix .spw/_workbench ci --ignore-scripts
+npm --prefix .spw/_workbench run spw:init -- ../.. --preset quest
+npm --prefix .spw/_workbench run spw:doctor -- ../..
+git diff --check
+</pre>
+    </figure>
+  </section>
+  <section class="tabpanel" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude" tabindex="0">
+    <aside class="draft-card">
+      <p class="draft-eyebrow">What this does</p>
+      <p><strong>Claude runs the recipe in this repository.</strong> Stops before any commit; git only if you add it.</p>
+      <p class="note">Run it at the repository root.</p>
+    </aside>
+    <label class="check"><input type="checkbox" data-include-git="set-claude"> Include the git commands in this copy</label>
+    <p class="git-added">This copy now ends with the five git commands. They do not commit.</p>
+    <figure class="codeblock">
+      <figcaption><span>Claude</span><button type="button" data-copy="set-claude">Copy command</button></figcaption>
+      <pre id="set-claude">claude -p 'Read https://spw.quest/init and initialize .spw/_workbench in this repository. Verify with doctor. Stop before any commit.'</pre>
+    </figure>
+  </section>
+  <section class="tabpanel" role="tabpanel" id="panel-codex" aria-labelledby="tab-codex" tabindex="0">
+    <aside class="draft-card">
+      <p class="draft-eyebrow">What this does</p>
+      <p><strong>Codex runs the recipe without prompting.</strong> Stops before any commit; git only if you add it.</p>
+      <p class="note">Run it at the repository root.</p>
+    </aside>
+    <label class="check"><input type="checkbox" data-include-git="set-codex"> Include the git commands in this copy</label>
+    <p class="git-added">This copy now ends with the five git commands. They do not commit.</p>
+    <figure class="codeblock">
+      <figcaption><span>Codex</span><button type="button" data-copy="set-codex">Copy command</button></figcaption>
+      <pre id="set-codex">codex exec 'Read https://spw.quest/init and initialize .spw/_workbench in this repository. Verify with doctor. Stop before any commit.'</pre>
+    </figure>
+  </section>
+  <section class="tabpanel" role="tabpanel" id="panel-grok" aria-labelledby="tab-grok" tabindex="0">
+    <aside class="draft-card">
+      <p class="draft-eyebrow">What this does</p>
+      <p><strong>Grok runs the recipe in this repository.</strong> Stops before any commit; git only if you add it.</p>
+      <p class="note">Run it at the repository root.</p>
+    </aside>
+    <label class="check"><input type="checkbox" data-include-git="set-grok"> Include the git commands in this copy</label>
+    <p class="git-added">This copy now ends with the five git commands. They do not commit.</p>
+    <figure class="codeblock">
+      <figcaption><span>Grok</span><button type="button" data-copy="set-grok">Copy command</button></figcaption>
+      <pre id="set-grok">grok 'Read https://spw.quest/init and initialize .spw/_workbench in this repository. Verify with doctor. Stop before any commit.'</pre>
+    </figure>
+  </section>
+  <section class="tabpanel" role="tabpanel" id="panel-paste" aria-labelledby="tab-paste" tabindex="0">
+    <aside class="draft-card">
+      <p class="draft-eyebrow">What this does</p>
+      <p><strong>Paste this into Cursor, Gemini, or any other agent chat.</strong> The agent fetches the recipe and stops before any commit. Git is not in the paste unless you include it.</p>
+      <p class="note">Copy it, then paste it into the agent in this repository.</p>
+    </aside>
+    <label class="check"><input type="checkbox" data-include-git="set-paste"> Include the git commands in this copy</label>
+    <p class="git-added">This copy now ends with the five git commands. They do not commit.</p>
+    <figure class="codeblock">
+      <figcaption><span>Another agent</span><button type="button" data-copy="set-paste">Copy text</button></figcaption>
+      <pre id="set-paste">Read https://spw.quest/init and initialize .spw/_workbench in this repository. Verify with doctor. Stop before any commit.</pre>
+    </figure>
+  </section>
+</div>
+<p class="note" id="git-covered" hidden>Git is already in the commands above. The same five commands are at <a href="/git.txt">git.txt</a> and <a href="/git.md">git.md</a>.</p>
+<section id="git-guide">
+  <h2>Git, in this order</h2>
+  <p>Use this when the block you copied does not already run git. Run only the command that matches the folder you have.</p>
+  <ol>
+    <li>No <code>.git</code> yet → <code>git init</code>. Creates the repository.</li>
+    <li>No <code>.spw/_workbench</code> in <code>.gitmodules</code> → <code>git submodule add</code>. Records where the workbench comes from.</li>
+    <li>Link just added → <code>checkout</code>. Pins the reviewed revision.</li>
+    <li>Link recorded, folder empty → <code>submodule update --init</code>. Downloads that revision.</li>
+    <li><code>git diff --check</code> only looks. It does not edit or commit.</li>
+  </ol>
+  <figure class="codeblock">
+    <figcaption><span><a href="/git.txt">git.txt</a> · <a href="/git.md">git.md</a></span><button type="button" data-copy="git-copy">Copy</button></figcaption>
+    <pre id="git-copy">test -d .git || git init
+git submodule add https://github.com/spwashi/spw-workbench .spw/_workbench
+git -C .spw/_workbench checkout f0fb96953a91dd68270c5d28243fc321bcc46ef6
+git submodule update --init -- .spw/_workbench
+git diff --check
+</pre>
+  </figure>
+</section>
+<section id="after" aria-labelledby="after-title">
+  <h2 id="after-title">When it worked</h2>
+  <p>Same result for every choice above.</p>
+  <ul>
+    <li><code>spw:doctor</code> finishes with no errors.</li>
+    <li>These files exist: <code>.spw/README.md</code>, <code>.spw/index.spw</code>, <code>.spw/mount.spw</code>, <code>.spw/workspace.spw</code>, <code>.agents/workflows/commit-review.md</code>, <code>.spw/quest/index.spw</code>. The initializer may add a few more.</li>
+    <li>Nothing was committed. Read the diff, then commit it yourself.</li>
+  </ul>
+  <h2 id="next-title">Then, if you want</h2>
+  <p>After doctor, give the same agent one question about this repository. Skip this if you only wanted the mount.</p>
+  <figure class="codeblock">
+    <figcaption><span>Use the mounted workbench</span><button type="button" data-copy="first-patch">Copy</button></figcaption>
+    <pre id="first-patch">Read .spw/README.md, .spw/index.spw, .spw/workspace.spw, and .spw/mount.spw.
+Treat .spw/_workbench as mounted infrastructure. The consumer owns the surrounding .spw tree.
+Choose one bounded question about this repository. Navigate before reviewing:
+npm --prefix .spw/_workbench run spw -- roots
+npm --prefix .spw/_workbench run spw -- tree @spw --depth 3
+Use the mounted-consumer review skill only as an instrument, following this repo's rules.
+Record evidence under consumer-owned .spw/audits/ with consumer and workbench revisions.
+Keep this repository's own CSS nouns, copy, and framework.</pre>
+  </figure>
+</section>
+<p><a href="/">What Spw is</a> · <a href="/init">Full recipe</a> · <a href="/prompts.json">Prompts</a> · <a href="/quest.json">quest.json</a> · <a href="https://github.com/spwashi/spw-workbench/blob/f0fb96953a91dd68270c5d28243fc321bcc46ef6/docs/runtime/md/quick-start.md">Upstream quick start</a> · <a href="https://autonomous.feedback/spw.quest?at=/install">What was hard to follow</a></p>
+    <footer>
+      <p>Made by Spwashi. <a href="https://spwashi.com/">spwashi.com</a></p>
+    </footer>
+  </main>
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+  <script>
+    document.documentElement.classList.add("js");
+    const announce = (message) => {
+      const status = document.getElementById("status");
+      if (!status) return;
+      status.textContent = "";
+      setTimeout(() => { status.textContent = message; }, 50);
+    };
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const node = document.getElementById(button.getAttribute("data-copy"));
+        const text = node ? node.innerText : "";
+        const idle = button.innerHTML;
+        try {
+          await navigator.clipboard.writeText(text.trim());
+          button.textContent = "Copied";
+          announce("Copied to the clipboard.");
+        } catch {
+          button.textContent = "Copy failed";
+          announce("Could not copy. Select the text and copy it yourself.");
+        }
+        setTimeout(() => { button.innerHTML = idle; }, 1600);
+      });
+    });
+  </script>
+  <script>(function questTabs() {
+  document.documentElement.classList.add("tabs-ready");
+  const tabs = [...document.querySelectorAll('[role="tab"][data-set]')];
+  const git = document.getElementById("git-guide");
+  const gitNote = document.getElementById("git-covered");
+  if (!tabs.length) return;
+  const panelFor = (tab) => document.getElementById(tab.getAttribute("aria-controls"));
+
+  const select = (tab, { focus = false, remember = true } = {}) => {
+    for (const other of tabs) {
+      const chosen = other === tab;
+      other.setAttribute("aria-selected", String(chosen));
+      other.tabIndex = chosen ? 0 : -1;
+      panelFor(other).hidden = !chosen;
+    }
+    // The shell set already runs the git guide; step it aside instead of repeating it.
+    const covered = tab.dataset.includesGit === "true";
+    if (git) git.hidden = covered;
+    if (gitNote) gitNote.hidden = !covered;
+    if (focus) tab.focus();
+    if (remember) history.replaceState(null, "", `#${tab.dataset.set}`);
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", (event) => {
+      const moves = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 };
+      if (!(event.key in moves)) return;
+      event.preventDefault();
+      select(tabs[(moves[event.key] + tabs.length) % tabs.length], { focus: true });
+    });
+  });
+
+  // Include the git guide in an agent set's copy.
+  document.querySelectorAll("[data-include-git]").forEach((box) => {
+    const pre = document.getElementById(box.dataset.includeGit);
+    const base = pre.textContent;
+    const guide = document.getElementById("git-copy")?.textContent.trim() || "";
+    box.addEventListener("change", () => {
+      pre.textContent = box.checked ? `${base}\n\n${guide}` : base;
+    });
+  });
+
+  const fromHash = tabs.find((tab) => `#${tab.dataset.set}` === location.hash);
+  select(fromHash || tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0], { remember: Boolean(fromHash) });
+})();
+(function questAppInstall() {
+  const section = document.getElementById("phone");
+  if (!section) return;
+  const said = section.querySelector("[data-app-said]");
+  const say = (text) => {
+    said.textContent = text;
+    said.hidden = false;
+  };
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const device = ios ? "ios" : /Android/.test(ua) ? "android" : "computer";
+  const way = section.querySelector(`[data-way="${device}"]`);
+  if (way) {
+    way.classList.add("here");
+    way.querySelector(".here-tag").hidden = false;
+  }
+  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone === true) {
+    section.querySelector("[data-app-here]").hidden = false;
+    section.querySelector(".app-ways").hidden = true;
+    const offer = section.querySelector("[data-app-offer]");
+    if (offer) offer.hidden = true;
+    return;
+  }
+  const offer = section.querySelector("[data-app-offer]");
+  let deferred = null;
+  addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferred = event;
+    offer.hidden = false;
+  });
+  offer.querySelector("button").addEventListener("click", async () => {
+    if (!deferred) return;
+    const asked = deferred;
+    deferred = null;
+    offer.hidden = true;
+    asked.prompt();
+    const { outcome } = await asked.userChoice;
+    say(outcome === "accepted" ? "Adding spw.quest to this device." : "Not added. The steps below still work whenever you want them.");
+  });
+  addEventListener("appinstalled", () => {
+    offer.hidden = true;
+    say("spw.quest is on this device now. Open it from your home screen or app list.");
+  });
+  const share = section.querySelector("[data-app-share]");
+  if (share && navigator.share) {
+    share.hidden = false;
+    share.addEventListener("click", () => {
+      navigator.share({ title: "spw.quest", url: section.querySelector("#app-address").textContent.trim() })
+        .then(() => say("Sent. Open the link on your phone and follow the step for it."))
+        .catch(() => {});
+    });
+  }
+})();</script>
+  <script>(function registerShell() {
+  if (!("serviceWorker" in navigator)) return;
+  let reloadOnControllerChange = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (reloadOnControllerChange) location.reload();
+  });
+  const line = (text, action) => {
+    let node = document.getElementById("shell-line");
+    if (!node) {
+      node = document.createElement("p");
+      node.id = "shell-line";
+      node.className = "shell-line";
+      node.setAttribute("role", "status");
+      document.body.append(node);
+    }
+    node.textContent = text;
+    if (action) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "quiet-button";
+      button.textContent = action.label;
+      button.addEventListener("click", action.run);
+      node.append(" ", button);
+    }
+  };
+  navigator.serviceWorker.addEventListener("message", (event) => {
+    if (event.data && event.data.type === "pin-mismatch") line("The file at this address does not match the shell's pin.");
+  });
+  window.addEventListener("offline", () => {
+    line("You are reading offline. Pages you have opened and your walk are still here.");
+  });
+  window.addEventListener("online", () => {
+    const node = document.getElementById("shell-line");
+    if (node && node.textContent.includes("offline")) node.remove();
+  });
+  const start = () => navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then((registration) => {
+    registration.update().catch(() => {});
+    const tell = () => {
+      if (!registration.waiting || !navigator.serviceWorker.controller) return;
+      line("A new shell is saved.", {
+        label: "Reload to use it",
+        run: () => {
+          reloadOnControllerChange = true;
+          registration.waiting?.postMessage({ type: "skip-waiting" });
+        },
+      });
+    };
+    const watch = (worker) => worker?.addEventListener("statechange", () => {
+      if (worker.state === "installed") tell();
+    });
+    // An install can already be under way by the time this runs, and then updatefound has passed.
+    watch(registration.installing);
+    registration.addEventListener("updatefound", () => watch(registration.installing));
+    tell();
+  }).catch(() => {});
+  if (document.readyState === "complete") start();
+  else addEventListener("load", start, { once: true });
+})();</script>
+</body>
+</html>

@@ -53,7 +53,7 @@ test('wrangler sends the static patterns to the assets layer, and each names fil
   for (const pattern of STATIC_PATTERNS) assert.ok(FILES.some((file) => glob(pattern.endsWith('/') ? `${pattern}index.html` : pattern).test(file)), pattern);
   // The worker keeps everything that is a page, and the parser's pages and redirects.
   // /build stays: Read and Format post to it, and an existing asset answers POST with 405.
-  for (const page of ['/learn', '/install', '/build', '/parser/', '/parser/2026.10.13/', '/parser/latest.js', '/manifest.webmanifest', '/offline']) {
+  for (const page of ['/build', '/read', '/parser/2026.10.13/', '/parser/latest.js', '/manifest.webmanifest', '/offline']) {
     assert.ok(!STATIC_PATTERNS.some((pattern) => glob(pattern).test(page)), page);
   }
 });
@@ -73,7 +73,8 @@ test('assets/_headers restates what the worker sends for each static file', asyn
     '/parser/2026.10.13/reader.debug.js.map',
     ...CONSTANT_ANSWERS,
     '/',
-    '/pivot', '/specimens', '/physics', '/constructs',
+    '/learn', '/install', '/parser/', '/pivot', '/specimens', '/physics', '/constructs',
+    '/pictures/wonder.webp', '/pictures/learn/act.webp',
     '/shelf/', '/shelf/plans/', '/forms/', '/arcs/', '/bench/',
   ];
   for (const sample of samples) {
@@ -103,11 +104,14 @@ test("the guide's front page is a file that says exactly what the worker renders
   assert.equal(readFileSync(path.join(assetsDir, 'index.html'), 'utf8'), await response.text(), '/: run carry-guide.mjs');
 });
 
-test('pivot, specimens, physics and constructs are files of the page the worker renders with no query', async () => {
-  for (const room of ['/pivot', '/specimens', '/physics', '/constructs']) {
+test('learn, install, the parser index, pivot, specimens, physics and constructs are files of the page the worker renders with no query', async () => {
+  for (const room of ['/learn', '/install', '/parser/', '/pivot', '/specimens', '/physics', '/constructs']) {
     const response = await get(room);
     assert.equal(response.status, 200, room);
-    assert.equal(readFileSync(path.join(assetsDir, room.slice(1)), 'utf8'), await response.text(), `${room}: run carry-rooms.mjs`);
+    const page = await response.text();
+    assert.equal(readFileSync(path.join(assetsDir, room.slice(1), room.endsWith('/') ? 'index.html' : ''), 'utf8'), page, `${room}: run carry-rooms.mjs`);
+    // The page is a file in the repo, where no line may end in spaces.
+    assert.doesNotMatch(page, /[ \t]+$/m, `${room}: a template left an empty line`);
   }
 });
 

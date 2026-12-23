@@ -170,6 +170,8 @@ await copyDir("styles");
 await copyDir("files");
 await copyDir("peer");
 await copyDir("icons");
+await copyDir("pictures");
+await copyDir("pictures/learn");
 for (const name of releases) await copyDir(`parser/${name}`, (entry) => entry !== "index.html");
 // latest.js redirects on the worker; a file host has no redirect to give, so it is the newest release's bytes.
 put("parser/latest.js", files.get(`parser/${releases[0]}/parser.js`));

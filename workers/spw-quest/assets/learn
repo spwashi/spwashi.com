@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en" data-spw-climate="garden">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>spw.quest — learn Spw a mark at a time</title>
+  <meta name="description" content="Seven panels, one line each, from plain words to a question that carries its own probe.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://spw.quest/learn">
+  <link rel="preload" href="/fonts/newsreader-latin.01817351be.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-latin.2c32b9b3ee.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/quest-192.png">
+  <link rel="apple-touch-icon" href="/icons/quest-180.png">
+  <meta name="apple-mobile-web-app-title" content="spw.quest">
+  <script>(function applyStoredDisplay(key, choices, defaults) {
+  try {
+    const stored = JSON.parse(localStorage.getItem(key) || "{}") || {};
+    for (const [name, values] of Object.entries(choices)) {
+      const value = stored[name];
+      if (values.includes(value) && value !== defaults[name]) document.documentElement.setAttribute(`data-display-${name}`, value);
+    }
+  } catch {
+    // Storage refused or unreadable: the page opens at the defaults.
+  }
+})("spw.quest.display/1", {"size":["70","80","90","100","110","120"],"wrap":["on","off"],"colors":["marks","plain"],"spacing":["compact","regular","roomy"]}, {"size":"100","wrap":"on","colors":"marks","spacing":"regular"});</script>
+  <script>(function recordWalk(key, limit, stepOf) {
+  try {
+    const step = stepOf(location.href);
+    if (!step) return;
+    const kept = JSON.parse(localStorage.getItem(key) || "[]");
+    const steps = Array.isArray(kept) ? kept : [];
+    const last = steps[steps.length - 1];
+    if (last && last.room === step.room && (last.detail || "") === (step.detail || "")) return;
+    steps.push({ ...step, day: new Date().toISOString().slice(0, 10) });
+    localStorage.setItem(key, JSON.stringify(steps.slice(-limit)));
+  } catch {
+    // Storage refused: the walk is simply not kept.
+  }
+})("spw.quest.walk/1", 40, function walkStep(href) {
+  const url = new URL(href, "https://spw.quest");
+  const path = url.pathname;
+  // [room, the parameter that names its word, what kind of word it is]
+  const rooms = {
+    "/": ["guide", "example", "about"],
+    "/learn": ["learn"],
+    "/read": ["learn", "step", "scene"],
+    "/build": ["build", "word", "made"],
+    "/specimens": ["shelf", "q", "asked"],
+    "/pivot": ["pivot", "line", "made"],
+    "/physics": ["physics", "line", "made"],
+    "/constructs": ["constructs"],
+    "/forms/": ["forms"],
+    "/install": ["install"],
+  };
+  let room = rooms[path];
+  if (!room && path.startsWith("/shelf/")) room = ["shelf"];
+  if (!room && path.startsWith("/parser/")) room = ["parser"];
+  if (!room) return null;
+  let raw = room[1] ? url.searchParams.get(room[1]) : "";
+  if (!raw && path === "/build") raw = url.searchParams.get("script");
+  const detail = (String(raw || "").toLowerCase().match(/[a-z][a-z0-9_]*/) || [""])[0].slice(0, 24);
+  return detail ? { room: room[0], detail, kind: room[2] } : { room: room[0] };
+});</script>
+  <script>(function applyFlags(key, known, persist) {
+  let on = [];
+  try {
+    if (persist) {
+      const kept = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(kept)) on = kept.filter((id) => known.includes(id));
+    }
+  } catch {
+    // Storage refused: only the address can turn a flag on, for this page.
+  }
+  const asked = [new URLSearchParams(location.search).get("flags"), new URLSearchParams(location.hash.slice(1)).get("flags")]
+    .filter(Boolean).join(",").split(",").map((word) => word.trim()).filter(Boolean);
+  for (const word of asked) {
+    if (word === "none") on = [];
+    else if (word[0] === "-") on = on.filter((id) => id !== word.slice(1));
+    else if (known.includes(word) && !on.includes(word)) on.push(word);
+  }
+  if (persist && asked.length) {
+    try {
+      localStorage.setItem(key, JSON.stringify(on));
+    } catch {
+      // Not kept; the page still shows what the address asked for.
+    }
+  }
+  if (on.length) document.documentElement.dataset.flags = on.join(" ");
+  else delete document.documentElement.dataset.flags;
+})("spw.quest.flags/1", ["hear"], true);</script>
+  <script>
+    // esbuild names serialized functions with __name; define it before any inline script in the body runs.
+    var __defProp = (target, prop, desc) => Object.defineProperty(target, prop, desc);
+    var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
+  </script>
+  <link rel="stylesheet" href="/styles/quest.f9b07649.css">
+  <style>:root { --ink-line: rgba(14, 18, 20, .72); --caption: hsl(42 62% 87%); --burst: rgba(27, 92, 93, .2); }
+    @media (prefers-color-scheme: dark) { :root { --ink-line: rgba(228, 235, 232, .6); --caption: hsl(38 22% 16%); --burst: rgba(86, 210, 210, .22); } }
+    .step { position: relative; display: grid; align-content: start; padding: 0 1rem 1rem; border-radius: 4px; background: var(--surface); box-shadow: 0 0 0 1.5px var(--ink-line), .2rem .3rem .6rem -.1rem rgba(40, 32, 18, .4); scroll-margin-top: 4.5rem; }
+    /* A drawn panel: the scene's picture, its number and its scene as captions on it, and the balloon over its foot. */
+    .drawn { position: relative; isolation: isolate; display: grid; align-content: end; min-height: clamp(13rem, 25vw, 17rem); margin: 0 -1rem; padding: 0 1rem 1rem; border-bottom: 1.5px solid var(--ink-line); }
+    .drawn .ground { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; border-radius: 4px 4px 0 0; }
+    .drawn .panel-head { position: absolute; inset: .7rem .7rem auto; }
+    .drawn .panel-head :is(h1, h2) { padding: .12rem .6rem .16rem .45rem; background: var(--caption); box-shadow: 0 0 0 1.5px var(--ink-line); }
+    .step:has([data-bubble="thought"]) { --bubble-accent: var(--op-potential-color, var(--accent)); }
+    .step:has([data-bubble="question"]) { --bubble-accent: var(--op-wonder-color, var(--accent)); }
+    .step:has([data-bubble="burst"]) { --bubble-accent: var(--op-action-color, var(--accent)); }
+    .step:has([data-bubble="statement"]) { --bubble-accent: var(--op-binding-color, var(--ink-line)); }
+    .step:has([data-bubble="nameplate"]) { --bubble-accent: var(--op-frame-color, var(--accent)); }
+    .step:target { box-shadow: 0 0 0 3px var(--bubble-accent, var(--accent)), var(--shadow); animation: settle 900ms ease-out 1; }
+    @keyframes settle { from { box-shadow: 0 0 0 9px var(--accent-soft), 0 0 0 3px var(--bubble-accent, var(--accent)), var(--shadow); } to { box-shadow: 0 0 0 3px var(--bubble-accent, var(--accent)), var(--shadow); } }
+    .panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem .8rem; margin: 0; }
+    .step :is(h1, h2) { display: flex; align-items: baseline; gap: .55rem; margin: 0; font-size: 1.45rem; }
+    .step h1 { font-size: clamp(1.8rem, 6.4vw, 2.3rem); }
+    .step .n { color: var(--muted); font: 600 .9rem/1 var(--mono); font-variant-numeric: tabular-nums; text-align: right; text-decoration: none; }
+    .step a.n:hover, .step a.n:focus-visible, .step:target a.n { color: var(--accent); }
+    .scene { margin: 0; padding: .05rem .5rem; background: var(--caption); box-shadow: 0 0 0 1.5px var(--ink-line); font: .85rem/1.5 var(--mono); }
+    form.line { margin: 0; }
+    form.line label.speaker { justify-self: start; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .45rem; margin: 0; padding: .1rem .5rem; background: var(--field); box-shadow: 0 0 0 1.5px var(--ink-line); color: var(--fg); font: 600 .92rem/1.4 var(--mono); }
+    .speaker .kind { color: var(--muted); font: 400 .88rem/1.3 var(--font); }
+    .balloon { position: relative; z-index: 0; margin: 1rem 0 0; padding: 0 1.1rem; border: 2px solid color-mix(in srgb, var(--bubble-accent, var(--ink-line)) 28%, var(--ink-line)); border-radius: 1.6rem; background: var(--field); transition: border-color 140ms ease; }
+    .balloon:focus-within { border-color: var(--bubble-accent, var(--accent)); outline: 2px solid var(--bubble-accent, var(--accent)); outline-offset: 3px; }
+    form.line .balloon textarea[name="line"] { display: block; width: 100%; min-height: 48px; max-height: 12rem; margin: 0; padding: .7rem 0; border: 0; border-radius: 0; background: transparent; color: var(--fg); font: 1rem/1.45 var(--mono); resize: none; overflow-y: auto; field-sizing: content; }
+    form.line .balloon textarea[name="line"]:focus-visible { outline: none; }
+    .balloon:is([data-bubble="statement"], [data-bubble="question"])::before { content: ""; position: absolute; left: 1.4rem; top: -14px; width: 18px; height: 14px; background: var(--ink-line); clip-path: polygon(0 100%, 100% 100%, 12% 0); }
+    .balloon:is([data-bubble="statement"], [data-bubble="question"])::after { content: ""; position: absolute; left: calc(1.4rem + 3px); top: -9px; width: 12.5px; height: 11px; background: var(--field); clip-path: polygon(0 100%, 100% 100%, 12% 0); }
+    .balloon[data-bubble="thought"] { margin-top: 1.75rem; border-radius: 2.6rem; }
+    .balloon[data-bubble="thought"]::before { content: ""; position: absolute; left: 1.3rem; top: -15px; width: 13px; height: 10px; border: 2px solid var(--ink-line); border-radius: 50%; background: var(--field); }
+    .balloon[data-bubble="thought"]::after { content: ""; position: absolute; left: .7rem; top: -26px; width: 8px; height: 7px; border: 2px solid var(--ink-line); border-radius: 50%; background: var(--field); }
+    .balloon[data-bubble="burst"] { margin: 1.35rem 0 .7rem; border-color: transparent; border-radius: 0; background: transparent; }
+    .balloon[data-bubble="burst"]::before { content: ""; position: absolute; inset: -11px; z-index: -1; background: var(--burst); clip-path: polygon(0.00% 0, 8.33% 11px, 16.67% 0, 25.00% 11px, 33.33% 0, 41.67% 11px, 50.00% 0, 58.33% 11px, 66.67% 0, 75.00% 11px, 83.33% 0, 91.67% 11px, 100.00% 0, calc(100% - 11px) 25.00%, 100% 50.00%, calc(100% - 11px) 75.00%, 100% 100.00%, 91.67% calc(100% - 11px), 83.33% 100%, 75.00% calc(100% - 11px), 66.67% 100%, 58.33% calc(100% - 11px), 50.00% 100%, 41.67% calc(100% - 11px), 33.33% 100%, 25.00% calc(100% - 11px), 16.67% 100%, 8.33% calc(100% - 11px), 0.00% 100%, 11px 75.00%, 0 50.00%, 11px 25.00%); }
+    .balloon[data-bubble="burst"]::after { content: ""; position: absolute; inset: -2px; z-index: -1; border: 3px solid var(--ink-line); border-radius: 3px; background: var(--field); }
+    .balloon[data-bubble="caption"] { border-radius: 2px; background: var(--caption); }
+    .balloon[data-bubble="nameplate"] { padding: 0 1.8rem; border: 4px double var(--ink-line); border-radius: 4px; background: radial-gradient(circle at .8rem 50%, var(--ink-line) 2.5px, transparent 3px), radial-gradient(circle at calc(100% - .8rem) 50%, var(--ink-line) 2.5px, transparent 3px), var(--field); }
+    form.line .balloon[data-bubble="nameplate"] textarea[name="line"] { text-align: center; }
+    .line-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; margin: .75rem 0 0; }
+    .line-actions button { min-width: 5.5rem; margin: 0; }
+    .line-actions .quiet-button { display: inline-flex; align-items: center; min-width: 0; min-height: 44px; text-decoration: none; }
+    .carry { display: grid; gap: .35rem; max-width: 30rem; margin: .9rem 0 0; }
+    .carry label { margin: 0; color: var(--fg); font-weight: 650; }
+    .carry-row { display: flex; gap: .5rem; }
+    .carry input { flex: 1; min-width: 0; min-height: 44px; margin: 0; font: 1rem/1.3 var(--mono); }
+    .carry button { min-height: 44px; margin: 0; }
+    .carry .note { min-height: 2.6em; margin: 0; }
+    .then { margin: 0; color: var(--muted); font-size: .92rem; }
+    .then a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .15rem; font-family: var(--mono); }
+    .nuance { display: grid; grid-template-columns: max-content minmax(0, 1fr); margin: .8rem 0 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+    .nuance li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: .1rem .9rem; align-items: baseline; margin: 0; padding: .1rem .35rem; border-bottom: 1px solid var(--line); }
+    .nuance li[aria-current] { background: var(--accent-soft); }
+    .nuance .try { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font: 1rem/1.25 var(--mono); text-decoration: none; overflow-wrap: anywhere; }
+    .nuance mark { background: none; color: var(--accent); font-weight: 700; }
+    .nuance .said a { font-weight: 600; }
+    @media (max-width: 30rem) { .nuance li { column-gap: .6rem; } .nuance .said { font-size: .94rem; } }
+    .reading { margin: .8rem 0 0; padding: .7rem .85rem .75rem; border-left: 3px solid var(--edge); border-radius: 0 calc(var(--radius) * .8) calc(var(--radius) * .8) 0; background: var(--field); }
+    .reading:has(.check[data-state="pass"]) { border-left-color: var(--accent); }
+    .reading:has(.check[data-state="fail"]) { border-left-color: var(--warn); }
+    /* The comparison under it says the same line in its lit row. */
+    .step:has(.nuance [aria-current]) .reading .parts { display: none; }
+    .check { margin: 0; }
+    .check strong { margin-right: .15rem; }
+    .check[data-state="pass"] strong { color: var(--accent); }
+    .check[data-state="fail"] strong { color: var(--warn); }
+    .parts { list-style: none; padding: 0; margin: .55rem 0 0; display: grid; gap: .4rem; }
+    .parts li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: .5rem; align-items: baseline; margin: 0; }
+    .mark { color: var(--accent); font: 600 1.05rem/1.35 var(--mono); white-space: nowrap; }
+    .parts a { font-weight: 600; }
+    .parts .held { color: var(--accent); font-family: var(--mono); }
+    .reading .note { margin: .5rem 0 0; }
+    .edges { display: flex; justify-content: space-between; gap: .5rem; margin: .9rem -.4rem -.35rem; padding-top: .55rem; border-top: 1px solid var(--line); font: .86rem/1.2 var(--mono); }
+    .edges a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 .4rem; border-radius: 4px; text-decoration: none; }
+    .edges a[rel="next"] { margin-left: auto; }
+    .edges .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .step a:not(.n):hover, .step a:focus-visible { background: var(--accent-soft); }
+    .step a { transition: background-color 140ms ease, color 140ms ease; }
+    @media (prefers-reduced-motion: reduce) { .step:target { animation: none; } .step a { transition: none; } }
+    .path { margin: 0 0 1.5rem; }
+    .path ol { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+    .path ol::before { content: ""; position: absolute; top: 22px; left: calc(100% / 14); right: calc(100% / 14); height: 1px; background: var(--edge); }
+    .path li { display: flex; justify-content: center; margin: 0; }
+    .path a { position: relative; display: grid; justify-items: center; gap: .3rem; color: var(--muted); text-decoration: none; }
+    .path a:visited { color: color-mix(in oklab, var(--accent) 55%, var(--muted)); }
+    .path .n { display: grid; place-items: center; width: 44px; height: 44px; border: 4px solid transparent; border-radius: 50%; background: var(--surface) padding-box; box-shadow: inset 0 0 0 1px currentColor; font: 600 .92rem/1 var(--mono); font-variant-numeric: tabular-nums; transition: background-color 140ms ease, box-shadow 140ms ease; }
+    .path a[aria-current="step"] { color: var(--accent); }
+    .path a[aria-current="step"] .n { background-color: var(--accent); color: var(--field); box-shadow: none; }
+    .path .id { font: .76rem/1 var(--mono); }
+    .path a:hover, .path a:focus-visible { color: var(--accent); }
+    .path a:hover .n, .path a:focus-visible .n { background: var(--accent-soft); }
+    .path a:focus-visible { outline: none; }
+    .path a:focus-visible .n { outline: 2px solid var(--accent); outline-offset: 2px; }
+    body:has(#write:target) .path a[href="#write"],
+    body:has(#act:target) .path a[href="#act"],
+    body:has(#hold:target) .path a[href="#hold"],
+    body:has(#name:target) .path a[href="#name"],
+    body:has(#point:target) .path a[href="#point"],
+    body:has(#ask:target) .path a[href="#ask"],
+    body:has(#grow:target) .path a[href="#grow"] { color: var(--accent); }
+    body:has(#write:target) .path a[href="#write"] .n,
+    body:has(#act:target) .path a[href="#act"] .n,
+    body:has(#hold:target) .path a[href="#hold"] .n,
+    body:has(#name:target) .path a[href="#name"] .n,
+    body:has(#point:target) .path a[href="#point"] .n,
+    body:has(#ask:target) .path a[href="#ask"] .n,
+    body:has(#grow:target) .path a[href="#grow"] .n { background-color: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
+    @media (prefers-reduced-motion: reduce) { .path .n { transition: none; } }
+    .opening { margin: 0 0 1.2rem; }
+    .opening h1 { margin: 0; }
+    .opening .lede { margin: 0; color: var(--ink-soft); }
+    html:not(.js) .carry { display: none; }
+    .learn .opening { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0 2.5rem; align-items: end; }
+    .learn .opening h1 { grid-column: 1 / -1; }
+    .learn .opening .lede { align-self: start; margin-top: .9rem; }
+    /* A page of panels: two to a tier, each tier ending on one line, and the last one the width of the page. */
+    .quest { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: 1.4rem; }
+    .quest > li { display: grid; margin: 0; }
+    /* A shorter panel gives the spare height to its picture. */
+    .quest .step { align-content: stretch; grid-template-rows: 1fr; grid-auto-rows: auto; }
+    .quest form.line { display: grid; grid-template-rows: 1fr auto; }
+    @media (min-width: 58rem) { .quest > li:last-child { grid-column: 1 / -1; } }</style>
+</head>
+<body class="" data-spw-climate="garden" data-weather="clear">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main" tabindex="-1"><header class="masthead">
+  <a class="brand" href="/">spw.quest</a>
+  <nav class="top" aria-label="spw.quest"><a href="/learn" aria-current="page">Learn</a><a href="/#try">Examples</a><a href="/build">Build</a><a href="/specimens">Shelf</a><a href="/parser/">Parser</a><a href="/install">Install</a></nav>
+</header>
+<div class="learn">
+<section class="opening" aria-labelledby="learn-title">
+  <h1 id="learn-title">Learn it a mark at a time</h1>
+  <p class="lede">Seven panels, one line each. Change a line and it is read again.</p>
+  <form class="carry" method="get" action="/learn">
+    <label for="carry-word">A word of yours, through every panel</label>
+    <div class="carry-row"><input id="carry-word" name="word" type="text" value="" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="door" aria-describedby="carry-said" data-carry-word><button type="submit">Carry it</button></div>
+    <p class="note" id="carry-said" data-carry-said>The panels follow one word, <code>door</code>. Give them one of yours and each line is written with it.</p>
+  </form>
+</section>
+<nav class="path" aria-label="Panels">
+  <ol>
+    <li><a href="#write"><span class="n">1</span><span class="id">write</span></a></li>
+    <li><a href="#act"><span class="n">2</span><span class="id">act</span></a></li>
+    <li><a href="#hold"><span class="n">3</span><span class="id">hold</span></a></li>
+    <li><a href="#name"><span class="n">4</span><span class="id">name</span></a></li>
+    <li><a href="#point"><span class="n">5</span><span class="id">point</span></a></li>
+    <li><a href="#ask"><span class="n">6</span><span class="id">ask</span></a></li>
+    <li><a href="#grow"><span class="n">7</span><span class="id">grow</span></a></li>
+  </ol>
+</nav>
+<ol class="quest" role="list" aria-label="Seven panels">
+  <li><section class="step" id="write" aria-labelledby="write-title">
+    <form class="line" id="form-write" method="get" action="/read">
+      <input type="hidden" name="step" value="write">
+      <div class="drawn">
+      <img class="ground" src="/pictures/learn/write.webp" alt="" width="1040" height="585" decoding="async">
+      <div class="panel-head">
+        <h2 id="write-title"><a class="n" href="#write">1</a> write</h2>
+        <p class="scene"><span class="sr-only">Scene: </span>(morning)</p>
+      </div>
+      <label class="speaker" for="line-write"><span class="who">@you</span> <span class="kind">caption</span><span class="sr-only"> balloon, your line</span></label>
+      <div class="balloon" data-bubble="caption">
+        <textarea id="line-write" name="line" rows="2" maxlength="400" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" enterkeyhint="go" aria-describedby="check-write">the same door, again this morning</textarea>
+      </div>
+      </div>
+      <div class="line-actions">
+        <button type="submit">Read</button>
+        <button type="submit" class="quiet-button" formaction="/build#build">Build</button>
+        <a class="quiet-button" data-canvas href="/canvas?line=the%20same%20door%2C%20again%20this%20morning" target="_blank" rel="noopener" title="Open this line on factshift.center's canvas">Canvas ↗</a>
+      </div>
+    </form>
+    <div class="reading" id="reading-write"><p class="check" id="check-write" data-state="pass"><strong>Passes.</strong></p><p class="note">No marks and no braces: Spw keeps these as words.</p></div>
+    <nav class="edges" aria-label="Panels"><a href="#act" rel="next"><span class="n">2</span> act →</a></nav>
+  </section></li>
+  <li><section class="step" id="act" aria-labelledby="act-title">
+    <form class="line" id="form-act" method="get" action="/read">
+      <input type="hidden" name="step" value="act">
+      <div class="drawn">
+      <img class="ground" src="/pictures/learn/act.webp" alt="" width="1040" height="585" loading="lazy" decoding="async">
+      <div class="panel-head">
+        <h2 id="act-title"><a class="n" href="#act">2</a> act</h2>
+        <p class="scene"><span class="sr-only">Scene: </span>(threshold)</p>
+      </div>
+      <label class="speaker" for="line-act"><span class="who">@you</span> <span class="kind">thought</span><span class="sr-only"> balloon, your line</span></label>
+      <div class="balloon" data-bubble="thought">
+        <textarea id="line-act" name="line" rows="1" maxlength="400" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" enterkeyhint="go" aria-describedby="check-act">~door</textarea>
+      </div>
+      </div>
+      <div class="line-actions">
+        <button type="submit">Read</button>
+        <button type="submit" class="quiet-button" formaction="/pivot">Pivot it</button>
+        <button type="submit" class="quiet-button" formaction="/build#build">Build</button>
+        <a class="quiet-button" data-canvas href="/canvas?line=~door" target="_blank" rel="noopener" title="Open this line on factshift.center's canvas">Canvas ↗</a>
+      </div>
+    </form>
+    <div class="reading" id="reading-act"><p class="check" id="check-act" data-state="pass"><strong>Passes.</strong></p><ul class="parts" aria-label="What Spw reads in the line"><li><code class="mark">~</code><span><a href="/#op-potential">potential</a> Keeps a possibility, draft, or distant file within reach without collapsing it into action; pairs with @ perspective, which names who is looking down that thread.</span></li></ul></div>
+    <ul class="nuance" aria-label="~door, ?door, !door">
+      <li aria-current="true"><a class="try" href="/read?step=act&amp;line=~door" data-then="act"><code><mark>~</mark>door</code></a><span class="said"><a href="/#op-potential">potential</a> Keeps a possibility, draft, or distant file within reach without collapsing it into action; pairs with @ perspective, which names who is looking down that thread.</span></li>
+      <li><a class="try" href="/read?step=act&amp;line=%3Fdoor" data-then="act"><code><mark>?</mark>door</code></a><span class="said"><a href="/#op-wonder">wonder</a> Opens an explicit unknown, hypothesis, or conditional gate you can return to and test; balances ! action, which crosses from inquiry into an observable move.</span></li>
+      <li><a class="try" href="/read?step=act&amp;line=!door" data-then="act"><code><mark>!</mark>door</code></a><span class="said"><a href="/#op-action">action</a> Commits a concrete turn, dispatch, or probe so its consequence becomes checkable; completes ? wonder by turning open tension into evidence.</span></li>
+    </ul>
+    <nav class="edges" aria-label="Panels"><a href="#write" rel="prev">← <span class="n">1</span> write</a><a href="#hold" rel="next"><span class="n">3</span> hold →</a></nav>
+  </section></li>
+  <li><section class="step" id="hold" aria-labelledby="hold-title">
+    <form class="line" id="form-hold" method="get" action="/read">
+      <input type="hidden" name="step" value="hold">
+      <div class="drawn">
+      <img class="ground" src="/pictures/learn/hold.webp" alt="" width="1040" height="585" loading="lazy" decoding="async">
+      <div class="panel-head">
+        <h2 id="hold-title"><a class="n" href="#hold">3</a> hold</h2>
+        <p class="scene"><span class="sr-only">Scene: </span>(threshold)</p>
+      </div>
+      <label class="speaker" for="line-hold"><span class="who">@door</span> <span class="kind">statement</span><span class="sr-only"> balloon, your line</span></label>
+      <div class="balloon" data-bubble="statement">
+        <textarea id="line-hold" name="line" rows="2" maxlength="400" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" enterkeyhint="go" aria-describedby="check-hold">door[closed]{hinge, frame, key}</textarea>
+      </div>
+      </div>
+      <div class="line-actions">
+        <button type="submit">Read</button>
+        <button type="submit" class="quiet-button" formaction="/pivot">Pivot it</button>
+        <button type="submit" class="quiet-button" formaction="/build#build">Build</button>
+        <a class="quiet-button" data-canvas href="/canvas?line=door%5Bclosed%5D%7Bhinge%2C%20frame%2C%20key%7D" target="_blank" rel="noopener" title="Open this line on factshift.center's canvas">Canvas ↗</a>
+      </div>
+    </form>
+    <div class="reading" id="reading-hold"><p class="check" id="check-hold" data-state="pass"><strong>Passes.</strong></p><ul class="parts" aria-label="What Spw reads in the line"><li><code class="mark">[ ]</code><span><a href="/#brace-mode">mode</a> Selects a stance, lens, or schema coordinate ([rough], [Session], [reg=facet]) while keeping sibling variants imaginable.</span></li><li><code class="mark">{ }</code><span><a href="/#brace-definition">definition</a> Bounds what lives inside (opening { leans objective, closing } leans subjective): dots fuse one name, commas hold company, semicolons keep order, and ~&gt; relays a path. <span class="held">3 parts</span></span></li></ul></div>
+    <nav class="edges" aria-label="Panels"><a href="#act" rel="prev">← <span class="n">2</span> act</a><a href="#name" rel="next"><span class="n">4</span> name →</a></nav>
+  </section></li>
+  <li><section class="step" id="name" aria-labelledby="name-title">
+    <form class="line" id="form-name" method="get" action="/read">
+      <input type="hidden" name="step" value="name">
+      <div class="drawn">
+      <img class="ground" src="/pictures/learn/name.webp" alt="" width="1040" height="585" loading="lazy" decoding="async">
+      <div class="panel-head">
+        <h2 id="name-title"><a class="n" href="#name">4</a> name</h2>
+        <p class="scene"><span class="sr-only">Scene: </span>(desk)</p>
+      </div>
+      <label class="speaker" for="line-name"><span class="who">@you</span> <span class="kind">name plate</span><span class="sr-only"> balloon, your line</span></label>
+      <div class="balloon" data-bubble="nameplate">
+        <textarea id="line-name" name="line" rows="1" maxlength="400" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" enterkeyhint="go" aria-describedby="check-name">#&gt;my_notes</textarea>
+      </div>
+      </div>
+      <div class="line-actions">
+        <button type="submit">Read</button>
+        <button type="submit" class="quiet-button" formaction="/build#build">Build</button>
+        <a class="quiet-button" data-canvas href="/canvas?line=%23%3Emy_notes" target="_blank" rel="noopener" title="Open this line on factshift.center's canvas">Canvas ↗</a>
+        <p class="then">Then try <a href="/read?step=name&amp;line=noticed%20%3D%20%60the%20same%20door%60" data-then="name">noticed = `the same door`</a>.</p>
+      </div>
+    </form>
+    <div class="reading" id="reading-name"><p class="check" id="check-name" data-state="pass"><strong>Passes.</strong></p><ul class="parts" aria-label="What Spw reads in the line"><li><code class="mark">#&gt;</code><span><a href="/#op-vibration">vibration</a> A frame address: names a destination or block another file can cite.</span></li></ul></div>
+    <nav class="edges" aria-label="Panels"><a href="#hold" rel="prev">← <span class="n">3</span> hold</a><a href="#point" rel="next"><span class="n">5</span> point →</a></nav>
+  </section></li>
+  <li><section class="step" id="point" aria-labelledby="point-title">
+    <form class="line" id="form-point" method="get" action="/read">
+      <input type="hidden" name="step" value="point">
+      <div class="drawn">
+      <img class="ground" src="/pictures/learn/point.webp" alt="" width="1040" height="585" loading="lazy" decoding="async">
+      <div class="panel-head">
+        <h2 id="point-title"><a class="n" href="#point">5</a> point</h2>
+        <p class="scene"><span class="sr-only">Scene: </span>(kitchen)</p>
+      </div>
+      <label class="speaker" for="line-point"><span class="who">@yesterday</span> <span class="kind">thought</span><span class="sr-only"> balloon, your line</span></label>
+      <div class="balloon" data-bubble="thought">
+        <textarea id="line-point" name="line" rows="2" maxlength="400" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" enterkeyhint="go" aria-describedby="check-point">@yesterday: ~&quot;./yesterday.spw&quot;</textarea>
+      </div>
+      </div>
+      <div class="line-actions">
+        <button type="submit">Read</button>
+        <button type="submit" class="quiet-button" formaction="/build#build">Build</button>
+        <a class="quiet-button" data-canvas href="/canvas?line=%40yesterday%3A%20~%22.%2Fyesterday.spw%22" target="_blank" rel="noopener" title="Open this line on factshift.center's canvas">Canvas ↗</a>
+      </div>
+    </form>
+    <div class="reading" id="reading-point"><p class="check" id="check-point" data-state="pass"><strong>Passes.</strong></p><ul class="parts" aria-label="What Spw reads in the line"><li><code class="mark">@</code><span><a href="/#op-perspective">perspective</a> Names the observer, role, or coordinate origin reading the subject — making viewpoint explicit instead of pretending a note has a view from nowhere.</span></li><li><code class="mark">~</code><span><a href="/#op-potential">potential</a> Keeps a possibility, draft, or distant file within reach without collapsing it into action; pairs with @ perspective, which names who is looking down that thread.</span></li></ul></div>
+    <nav class="edges" aria-label="Panels"><a href="#name" rel="prev">← <span class="n">4</span> name</a><a href="#ask" rel="next"><span class="n">6</span> ask →</a></nav>
+  </section></li>
+  <li><section class="step" id="ask" aria-labelledby="ask-title">
+    <form class="line" id="form-ask" method="get" action="/read">
+      <input type="hidden" name="step" value="ask">
+      <div class="drawn">
+      <img class="ground" src="/pictures/learn/ask.webp" alt="" width="1040" height="585" loading="lazy" decoding="async">
+      <div class="panel-head">
+        <h2 id="ask-title"><a class="n" href="#ask">6</a> ask</h2>
+        <p class="scene"><span class="sr-only">Scene: </span>(kitchen)</p>
+      </div>
+      <label class="speaker" for="line-ask"><span class="who">@you</span> <span class="kind">question</span><span class="sr-only"> balloon, your line</span></label>
+      <div class="balloon" data-bubble="question">
+        <textarea id="line-ask" name="line" rows="3" maxlength="400" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" enterkeyhint="go" aria-describedby="check-ask">?[&quot;why the same door&quot;]{ !probe{ &quot;count the doors this week&quot; } }</textarea>
+      </div>
+      </div>
+      <div class="line-actions">
+        <button type="submit">Read</button>
+        <button type="submit" class="quiet-button" formaction="/build#build">Build</button>
+        <a class="quiet-button" data-canvas href="/canvas?line=%3F%5B%22why%20the%20same%20door%22%5D%7B%20!probe%7B%20%22count%20the%20doors%20this%20week%22%20%7D%20%7D" target="_blank" rel="noopener" title="Open this line on factshift.center's canvas">Canvas ↗</a>
+      </div>
+    </form>
+    <div class="reading" id="reading-ask"><p class="check" id="check-ask" data-state="pass"><strong>Passes.</strong></p><ul class="parts" aria-label="What Spw reads in the line"><li><code class="mark">?</code><span><a href="/#op-wonder">wonder</a> Opens an explicit unknown, hypothesis, or conditional gate you can return to and test; balances ! action, which crosses from inquiry into an observable move.</span></li><li><code class="mark">!</code><span><a href="/#op-action">action</a> Commits a concrete turn, dispatch, or probe so its consequence becomes checkable; completes ? wonder by turning open tension into evidence.</span></li><li><code class="mark">[ ]</code><span><a href="/#brace-mode">mode</a> Selects a stance, lens, or schema coordinate ([rough], [Session], [reg=facet]) while keeping sibling variants imaginable.</span></li><li><code class="mark">{ }</code><span><a href="/#brace-definition">definition</a> Bounds what lives inside (opening { leans objective, closing } leans subjective): dots fuse one name, commas hold company, semicolons keep order, and ~&gt; relays a path. <span class="held">1 part</span></span></li></ul></div>
+    <nav class="edges" aria-label="Panels"><a href="#point" rel="prev">← <span class="n">5</span> point</a><a href="#grow" rel="next"><span class="n">7</span> grow →</a></nav>
+  </section></li>
+  <li><section class="step" id="grow" aria-labelledby="grow-title">
+    <form class="line" id="form-grow" method="get" action="/read">
+      <input type="hidden" name="step" value="grow">
+      <div class="drawn">
+      <img class="ground" src="/pictures/learn/grow.webp" alt="" width="1040" height="585" loading="lazy" decoding="async">
+      <div class="panel-head">
+        <h2 id="grow-title"><a class="n" href="#grow">7</a> grow</h2>
+        <p class="scene"><span class="sr-only">Scene: </span>(repository)</p>
+      </div>
+      <label class="speaker" for="line-grow"><span class="who">@tools</span> <span class="kind">caption</span><span class="sr-only"> balloon, the commands</span></label>
+      <div class="balloon" data-bubble="caption">
+        <textarea id="line-grow" name="line" rows="2" maxlength="400" spellcheck="false" autocomplete="off" autocapitalize="none" autocorrect="off" enterkeyhint="go" aria-describedby="check-grow">spw lint .spw &amp;&amp; spw resolve --from .spw</textarea>
+      </div>
+      </div>
+      <div class="line-actions">
+        <button type="submit">Read</button>
+      </div>
+    </form>
+    <div class="reading" id="reading-grow"><p class="check" id="check-grow" data-state="terminal"><strong>Runs in a terminal.</strong> In a repository with the workbench mounted, both commands should exit 0. They run in a terminal; this page does not run them.</p><p class="note"><a href="/install">Install the workbench</a>, or give an agent <a href="/init">the recipe</a>; it ends with this panel.</p></div>
+    <nav class="edges" aria-label="Panels"><a href="#ask" rel="prev">← <span class="n">6</span> ask</a></nav>
+  </section></li>
+</ol>
+<p class="also"><a href="/">Back to the guide</a> · <a href="/build">Take one line apart</a> · <a href="/specimens">Specimens</a> · <a href="/constructs">Constructs</a> · <a href="/pivot">Pivot a line</a> · <a href="/install">Install the workbench</a></p>
+</div>
+<script type="module">
+import { parse } from "/parser.js";
+(function liveReader(kit, parseLine) {
+  const say = (message) => {
+    const status = document.getElementById("status");
+    if (!status) return;
+    status.textContent = "";
+    setTimeout(() => { status.textContent = message; }, 50);
+  };
+  for (const form of document.querySelectorAll("form.line")) {
+    const id = form.elements.step.value;
+    const input = form.elements.line;
+    const out = document.getElementById(`reading-${id}`);
+    const balloon = form.querySelector(".balloon");
+    const kind = form.querySelector(".kind");
+    let last = out.querySelector(".check")?.dataset.state;
+    let queued = false;
+    const update = (speak) => {
+      queued = false;
+      const reading = kit.read(parseLine, id, input.value);
+      out.innerHTML = kit.render(reading);
+      if (balloon) balloon.dataset.bubble = reading.balloon;
+      // The canvas link opens the line as it stands now.
+      const canvas = form.querySelector("[data-canvas]");
+      if (canvas) canvas.setAttribute("href", `/canvas?line=${encodeURIComponent(input.value)}`);
+      if (kind) kind.textContent = kit.balloonWord(reading.balloon);
+      if (speak || reading.state !== last) say(`${id}: ${out.querySelector(".check").textContent}`);
+      last = reading.state;
+    };
+    // Browsers without field-sizing grow the balloon to its line here; Enter reads instead of breaking the line.
+    const fit = () => {
+      if (CSS.supports("field-sizing", "content")) return;
+      input.style.height = "auto";
+      input.style.height = `${input.scrollHeight}px`;
+    };
+    fit();
+    input.addEventListener("input", () => {
+      fit();
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => update(false));
+    });
+    input.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+      event.preventDefault();
+      form.requestSubmit();
+    });
+    form.addEventListener("submit", (event) => {
+      // A button that names another room (Pivot it) carries the line there; Read reads it here.
+      if (event.submitter && event.submitter.hasAttribute("formaction")) return;
+      event.preventDefault();
+      update(true);
+    });
+  }
+  for (const link of document.querySelectorAll("a[data-then]")) {
+    link.addEventListener("click", (event) => {
+      const input = document.getElementById(`line-${link.dataset.then}`);
+      if (!input) return;
+      event.preventDefault();
+      input.value = link.textContent;
+      input.dispatchEvent(new Event("input"));
+      input.focus();
+    });
+  }
+})((function readingKit(data) {
+  const OPS = new Map(data.operators.map((op) => [op.sigil, op]));
+  const BRACES = new Map(data.containers.map((c) => [c.open, c]));
+  const PANELS = new Map(data.steps.map((s) => [s.id, s]));
+  const WORD_OPS = new Set(["~", "?", "!", "*", ".", "^", "#", "&", "=", "%", "$"]);
+  const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  // AST nodes are PascalCase (Expression); tokens are upper case (IDENTIFIER).
+  const isNode = (v) => typeof v.type === "string" && v.type[0] === v.type[0].toUpperCase() && v.type !== v.type.toUpperCase();
+  const nodesIn = (root) => {
+    const out = [];
+    const visit = (value) => {
+      if (!value || typeof value !== "object") return;
+      if (Array.isArray(value)) { value.forEach(visit); return; }
+      if (isNode(value)) out.push(value);
+      for (const key of Object.keys(value)) if (key !== "span") visit(value[key]);
+    };
+    visit(root);
+    return out;
+  };
+  const isOp = (node, sigil) => node.type === "Operation" && Boolean(node.operator) && node.operator.value === sigil;
+  const word = (node) => (node.operatorLabel && node.operatorLabel.type === "IDENTIFIER" ? node.operatorLabel.value : "");
+  const parts = (node) => (node.body.sequence && node.body.sequence.type === "Sequence" ? node.body.sequence.expressions.length : 0);
+
+  const CHECKS = {
+    parses: (result) => (result.success === true
+      ? { pass: true, says: "Spw read the line." }
+      : { pass: false, says: "Spw could not read this line." }),
+    operation_before_word: (result, nodes) => {
+      const hit = nodes.find((n) => n.type === "Operation" && n.operator && WORD_OPS.has(n.operator.value) && word(n));
+      if (hit) return { pass: true, says: `${hit.operator.value} is in front of ${word(hit)}, and says what ${word(hit)} is doing.` };
+      const seen = nodes.find((n) => n.type === "Reference");
+      if (seen) return { pass: true, says: `@ is in front of ${seen.raw || "the word"}, and says from where you are looking.` };
+      return { pass: false, says: "No mark in front of a word yet. Put ~, ? or ! right before a word, with no space." };
+    },
+    frame_and_body: (result, nodes) => {
+      const held = nodes.filter((n) => n.type === "Expression" && n.frame && n.frame.type === "Frame"
+        && (n.frame.content || []).some((p) => p && p.type === "Parameter") && n.body && n.body.type === "Body");
+      const hit = held.find((n) => parts(n) >= 2);
+      if (hit) return { pass: true, says: `A way of seeing in [ ], and ${parts(hit)} parts held in { }.` };
+      if (held.length) return { pass: false, says: "The braces hold one part. Words joined by dots read as one name; a comma keeps the parts apart." };
+      return { pass: false, says: "No [ ] and { } after a word yet. Put [ ] and then { } right after it." };
+    },
+    frame_address_and_binding: (result, nodes) => {
+      const name = nodes.find((n) => n.type === "Particle" && n.aim === ">" && n.token && n.token.value.slice(0, 2) === "#>");
+      if (name) return { pass: true, says: `#> names this page${name.name ? ` ${name.name.value}` : ""}, so other pages can call it.` };
+      if (nodes.some((n) => isOp(n, "="))) return { pass: true, says: "= keeps a value under a word of its own." };
+      return { pass: false, says: "No #> name and no = yet. Try #>a_name, or a_name = `a value`." };
+    },
+    path_ref: (result, nodes) => {
+      const hit = nodes.find((n) => n.type === "Binding" && n.key && n.key.type === "Reference" && nodesIn(n.value).some((m) => m.type === "PathRef"));
+      if (!hit) return { pass: false, says: "No citation yet. Try @a_name: ~\"./a-page.spw\"." };
+      const ref = nodesIn(hit.value).find((m) => m.type === "PathRef");
+      const target = ref.path && ref.path.token ? ref.path.token.value : "a path";
+      return { pass: true, says: `@${hit.key.raw || ""} keeps ${target} within reach, as a path the tools can follow.` };
+    },
+    wonder_with_probe: (result, nodes) => {
+      const asks = nodes.filter((n) => isOp(n, "?") && n.frame && n.frame.type === "Frame" && n.body && n.body.type === "Body");
+      if (asks.some((n) => nodesIn(n.body).some((m) => isOp(m, "!") && word(m) === "probe"))) {
+        return { pass: true, says: "A question, and inside it a probe that would answer it." };
+      }
+      if (asks.length) return { pass: false, says: "A question with braces, but no !probe inside them yet." };
+      return { pass: false, says: "No question with a probe yet. Try ?[\"a question\"]{ !probe{ \"what to try\" } }." };
+    },
+  };
+
+  function read(parseLine, stepId, line) {
+    const panel = PANELS.get(stepId);
+    const text = String(line == null ? "" : line);
+    const reading = { step: stepId, line: text, state: "empty", says: "", balloon: panel ? panel.balloon : "caption", operators: [], containers: [], prose: false };
+    if (!panel || !(panel.check in CHECKS || panel.check === "commands_pass")) return { ...reading, state: "fail", says: "There is no panel by that name." };
+    if (panel.check === "commands_pass") {
+      return { ...reading, state: "terminal", says: "In a repository with the workbench mounted, both commands should exit 0. They run in a terminal; this page does not run them." };
+    }
+    if (!text.trim()) return { ...reading, says: "Write a line, and Spw reads it here." };
+    let result;
+    try {
+      result = parseLine(text);
+    } catch {
+      return { ...reading, state: "fail", says: "The parser stopped on this line." };
+    }
+    const key = result.completeness?.keyHoles?.[0];
+    const closes = (result.completeness?.holes ?? []).map(hole => hole.close).reverse().join("");
+    const issue = result.errors?.[0];
+    const verdict = issue
+      ? { pass: false, says: issue.data?.message || "Check the syntax of this line." }
+      : result.success && !result.completeness?.proseFallback && (key || closes)
+      ? { pass: false, says: [key && `Give ${key.key}: a value.`, closes && `Close the open brackets with ${closes}.`].filter(Boolean).join(" ") }
+      : CHECKS[panel.check](result, nodesIn(result.ast));
+    reading.state = verdict.pass ? "pass" : "fail";
+    reading.says = verdict.says;
+    reading.prose = Boolean(result.completeness && result.completeness.proseFallback);
+    const tokens = (result.tokens || []).filter((t) => t.type !== "WHITESPACE" && t.type !== "COMMENT" && t.type !== "EOF");
+    // The operator in front of the line's first word picks the balloon; without one the panel keeps its own.
+    const lead = tokens[0] ? (tokens[0].type === "PARTICLE" ? tokens[0].value.slice(0, 2) : tokens[0].type === "OPERATOR" ? tokens[0].value : "") : "";
+    if (data.balloons[lead]) reading.balloon = data.balloons[lead];
+    const seen = new Set();
+    for (const token of tokens) {
+      if (token.type === "OPERATOR" && !seen.has(token.value)) {
+        seen.add(token.value);
+        const op = OPS.get(token.value);
+        reading.operators.push(op ? { sigil: op.sigil, name: op.name, reads: op.reads } : { sigil: token.value, name: "", reads: "An operator this guide does not name yet." });
+      } else if (token.type === "PARTICLE" && !seen.has(token.value.slice(0, 2))) {
+        const sigil = token.value.slice(0, 2);
+        const op = OPS.get(sigil[0]);
+        seen.add(sigil);
+        reading.operators.push({ sigil, name: op ? op.name : "", reads: data.particles[token.kind] || (op ? op.reads : "") });
+      } else if ((token.type === "CONTAINER_OPEN" || token.type === "CAPSULE_OPEN") && BRACES.has(token.value) && !seen.has(token.value)) {
+        seen.add(token.value);
+        const c = BRACES.get(token.value);
+        reading.containers.push({ pair: `${c.open} ${c.close}`, name: c.name, reads: c.reads });
+      }
+    }
+    const held = text.match(/\{([^{}]*)\}/);
+    const entry = held && reading.containers.find((c) => c.name === "definition");
+    if (entry) {
+      const body = held[1];
+      if (body.includes(",")) {
+        const count = body.split(",").map((part) => part.trim()).filter(Boolean).length;
+        entry.count = `${count} part${count === 1 ? "" : "s"}`;
+      } else if (body.includes(".")) entry.count = "1 name";
+      else if (body.trim()) entry.count = "1 part";
+    }
+    return reading;
+  }
+
+  const LABELS = { pass: "Passes.", fail: "Not yet.", empty: "Empty.", terminal: "Runs in a terminal." };
+  function render(reading) {
+    const id = esc(reading.step);
+    const says = reading.state === "pass" ? "" : ` ${esc(reading.says)}`;
+    const html = `<p class="check" id="check-${id}" data-state="${reading.state}"><strong>${LABELS[reading.state]}</strong>${says}</p>`;
+    if (reading.state === "terminal") {
+      return `${html}<p class="note"><a href="/install">Install the workbench</a>, or give an agent <a href="/init">the recipe</a>; it ends with this panel.</p>`;
+    }
+    if (reading.state === "empty") return html;
+    const items = [
+      ...reading.operators.map((op) => `<li><code class="mark">${esc(op.sigil)}</code><span>${op.name ? `<a href="/#op-${esc(op.name)}">${esc(op.name)}</a> ` : ""}${esc(op.reads)}</span></li>`),
+      ...reading.containers.map((c) => `<li><code class="mark">${esc(c.pair)}</code><span><a href="/#brace-${esc(c.name)}">${esc(c.name)}</a> ${esc(c.reads)}${c.count ? ` <span class="held">${esc(c.count)}</span>` : ""}</span></li>`),
+    ];
+    return html
+      + (items.length ? `<ul class="parts" aria-label="What Spw reads in the line">${items.join("")}</ul>` : `<p class="note">No marks and no braces: Spw keeps these as words.</p>`)
+      + (reading.prose ? `<p class="note">Something in this line did not close, so Spw kept the line as plain words.</p>` : "");
+  }
+
+  const balloonWord = (kind) => data.balloonWords[kind] || kind;
+  return { read, render, balloonWord };
+})({"steps":[{"id":"write","check":"parses","balloon":"caption"},{"id":"act","check":"operation_before_word","balloon":"thought"},{"id":"hold","check":"frame_and_body","balloon":"statement"},{"id":"name","check":"frame_address_and_binding","balloon":"nameplate"},{"id":"point","check":"path_ref","balloon":"thought"},{"id":"ask","check":"wonder_with_probe","balloon":"question"},{"id":"grow","check":"commands_pass","balloon":"caption"}],"operators":[{"sigil":"~","name":"potential","reads":"Keeps a possibility, draft, or distant file within reach without collapsing it into action; pairs with @ perspective, which names who is looking down that thread."},{"sigil":"?","name":"wonder","reads":"Opens an explicit unknown, hypothesis, or conditional gate you can return to and test; balances ! action, which crosses from inquiry into an observable move."},{"sigil":"!","name":"action","reads":"Commits a concrete turn, dispatch, or probe so its consequence becomes checkable; completes ? wonder by turning open tension into evidence."},{"sigil":"*","name":"value","reads":"Highlights the settled outcome, proof, or non-negotiable invariant carrying weight in a line; pairs with $ substrate, which names the cost or medium underneath."},{"sigil":".","name":"ground","reads":"Returns attention to the quiet local baseline, structural facet, or qualified dot-path; anchors # vibration, which projects a resonant name outward."},{"sigil":"^","name":"ascension","reads":"Elevates separate elements onto a higher structural register so the whole arc can be inspected at once; complements & subject's lateral confluence."},{"sigil":"#","name":"vibration","reads":"Strikes a stable symbol (#>, #:, #!, #[…]) that editors, outlines, and cross-file links can locate by name; balances . ground's unnamed local floor."},{"sigil":"@","name":"perspective","reads":"Names the observer, role, or coordinate origin reading the subject — making viewpoint explicit instead of pretending a note has a view from nowhere."},{"sigil":"&","name":"subject","reads":"Holds concurrent concerns, participants, or constraints together on a single shared subject without flattening their differences; pairs laterally with ^ ascension."},{"sigil":"=","name":"configuration","reads":"Binds a constant, clock, or local rule under an explicit name so downstream lines share one fixed coordinate; sets the reference that % measure compares against."},{"sigil":"%","name":"measure","reads":"Reads proportion, cadence, latency, or before-and-after shift along a shared scale; turns = configuration's fixed pin into a comparable gradient."},{"sigil":"$","name":"substrate","reads":"Surfaces the real-world or computational medium paying for the line — hours, budget, memory, attention, or hardware; grounds * value in what carries it."}],"containers":[{"open":"\u003c","close":">","name":"concept","reads":"Names the kind of thing, outward channel, or conceptual coupling — can wrap a concept on its own or project outward beside other containers."},{"open":"(","close":")","name":"scene","reads":"Stages where or when the line happens — before a word, after a body, or alone as an observable midprocess moment."},{"open":"[","close":"]","name":"mode","reads":"Selects a stance, lens, or schema coordinate ([rough], [Session], [reg=facet]) while keeping sibling variants imaginable."},{"open":"{","close":"}","name":"definition","reads":"Bounds what lives inside (opening { leans objective, closing } leans subjective): dots fuse one name, commas hold company, semicolons keep order, and ~> relays a path."}],"particles":{">":"A frame address: names a destination or block another file can cite.",":":"A role or layer tag: classifies what kind of record or tier this is.","!":"An intent mark: declares the active stance or operational focus."},"balloons":{"~":"thought","?":"question","!":"burst",".":"statement","#>":"nameplate"},"balloonWords":{"caption":"caption","thought":"thought","question":"question","burst":"burst","statement":"statement","nameplate":"name plate"}}), parse);
+</script>
+<script>(function offerHeldWord(carried) {
+  const field = document.querySelector("[data-carry-word]");
+  const said = document.querySelector("[data-carry-said]");
+  if (!field || !said) return;
+  let held = null;
+  try {
+    held = JSON.parse(localStorage.getItem("spw.quest.hand/1") || "null");
+  } catch {
+    // Nothing kept, nothing to offer.
+  }
+  const word = held && /^[a-z][a-z0-9_]{0,23}$/.test(held.word || "") ? held.word : "";
+  if (!word || word === carried) return;
+  if (!field.value) field.value = word;
+  said.textContent = `${word} is the word of the line you last held${held.file ? `, in ${held.file}` : ""}. Carry it to read these panels with it.`;
+})(new URLSearchParams(location.search).get("word") || "");</script>
+<script type="module">(function carryAddressWord(questWord) {
+  const word = (new URLSearchParams(location.search).get("word") || "").trim().toLowerCase();
+  const field = document.querySelector("[data-carry-word]");
+  if (!field || !/^[a-z][a-z0-9_]{0,23}$/.test(word) || word === questWord || field.defaultValue === word) return;
+  // In an address the mark before the word may be %3F, so an escape counts as an edge.
+  const swap = (text) => text.replace(new RegExp(`(^|[^A-Za-z_]|%[0-9A-F]{2})${questWord}(?![A-Za-z0-9_])`, "g"), `$1${word}`);
+  field.value = word;
+  for (const link of document.querySelectorAll(".quest a[href]")) link.setAttribute("href", swap(link.getAttribute("href")));
+  for (const link of document.querySelectorAll(".quest a[data-then], .quest .try")) {
+    const walk = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) walk.currentNode.data = swap(walk.currentNode.data);
+  }
+  for (const form of document.querySelectorAll("form.line")) {
+    form.elements.line.value = swap(form.elements.line.value);
+    form.elements.line.dispatchEvent(new Event("input"));
+  }
+  const back = document.createElement("a");
+  back.href = "/learn";
+  back.textContent = `Back to ${questWord}`;
+  document.querySelector("[data-carry-said]")?.replaceChildren(`The panels read with ${word}. `, back);
+})("door");</script>
+<script type="module">
+import { bindPinchTextScale, supportsPinchTextScaleInput } from "/peer/pinch-text-scale.1c2ad61442.js";
+(function questDisplay(bindPinchTextScale, supportsPinchTextScaleInput, key, choices, defaults) {
+  const html = document.documentElement;
+  const read = () => {
+    try {
+      return JSON.parse(localStorage.getItem(key) || "{}") || {};
+    } catch {
+      return {};
+    }
+  };
+  const current = (name) => {
+    const value = html.getAttribute(`data-display-${name}`);
+    return choices[name].includes(value) ? value : defaults[name];
+  };
+  let badgeNode = null;
+  let badgeTimer = 0;
+  const badge = (text) => {
+    if (!badgeNode) {
+      badgeNode = document.createElement("p");
+      badgeNode.className = "display-badge";
+      badgeNode.setAttribute("role", "status");
+      document.body.append(badgeNode);
+    }
+    badgeNode.textContent = text;
+    badgeNode.hidden = false;
+    clearTimeout(badgeTimer);
+    badgeTimer = setTimeout(() => { badgeNode.hidden = true; }, 1400);
+  };
+  const menu = document.querySelector("[data-display-menu]");
+  const toggle = document.querySelector("[data-display-toggle]");
+  const sync = () => {
+    if (!menu) return;
+    for (const button of menu.querySelectorAll("[data-display-set]")) {
+      button.setAttribute("aria-pressed", String(current(button.dataset.displaySet) === button.dataset.value));
+    }
+    const size = menu.querySelector("[data-display-size]");
+    if (size) size.textContent = `${current("size")}%`;
+    const index = choices.size.indexOf(current("size"));
+    const [smaller, larger] = [...menu.querySelectorAll("[data-display-step]")];
+    if (smaller) smaller.disabled = index <= 0;
+    if (larger) larger.disabled = index >= choices.size.length - 1;
+  };
+  const set = (name, value) => {
+    if (!choices[name].includes(value)) return;
+    if (value === defaults[name]) html.removeAttribute(`data-display-${name}`);
+    else html.setAttribute(`data-display-${name}`, value);
+    const stored = read();
+    stored[name] = value;
+    try {
+      localStorage.setItem(key, JSON.stringify(stored));
+    } catch {
+      // Not kept on this device; the page still changes.
+    }
+    sync();
+  };
+  const stepSize = (by) => {
+    const index = choices.size.indexOf(current("size"));
+    const next = choices.size[Math.max(0, Math.min(choices.size.length - 1, index + by))];
+    if (next !== current("size")) set("size", next);
+    badge(`Text ${next}%`);
+  };
+
+  if (menu && toggle) {
+    toggle.hidden = false;
+    const open = (yes) => {
+      menu.hidden = !yes;
+      toggle.setAttribute("aria-expanded", String(yes));
+    };
+    toggle.addEventListener("click", () => open(menu.hidden));
+    // The file's name is its handle: a tap opens the same panel.
+    const name = document.querySelector("[data-file-name]");
+    if (name) {
+      name.classList.add("display-handle");
+      name.title = "Display";
+      name.addEventListener("click", () => open(menu.hidden));
+    }
+    menu.addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      if (button.dataset.displayStep) stepSize(Number(button.dataset.displayStep));
+      else if (button.dataset.displaySet) set(button.dataset.displaySet, button.dataset.value);
+    });
+    menu.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      open(false);
+      toggle.focus();
+    });
+    if (supportsPinchTextScaleInput()) {
+      const hint = menu.querySelector("[data-display-pinch]");
+      if (hint) hint.hidden = false;
+    }
+  }
+  sync();
+
+  // The pinch reaches the code too: textareas are not left out here, as the site's default leaves them.
+  const main = document.querySelector("main");
+  if (main && supportsPinchTextScaleInput()) {
+    bindPinchTextScale({
+      main,
+      steps: choices.size,
+      getScale: () => current("size"),
+      setScale: (next) => {
+        set("size", next);
+        badge(`Text ${next}%`);
+      },
+      ignore: "a, button, input, select, label, summary, details, video, audio, iframe",
+    });
+  }
+})(bindPinchTextScale, supportsPinchTextScaleInput, "spw.quest.display/1", {"size":["70","80","90","100","110","120"],"wrap":["on","off"],"colors":["marks","plain"],"spacing":["compact","regular","roomy"]}, {"size":"100","wrap":"on","colors":"marks","spacing":"regular"});
+</script>
+    <footer>
+      <p>Made by Spwashi. <a href="https://spwashi.com/">spwashi.com</a></p>
+    </footer>
+  </main>
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+  <script>
+    document.documentElement.classList.add("js");
+    const announce = (message) => {
+      const status = document.getElementById("status");
+      if (!status) return;
+      status.textContent = "";
+      setTimeout(() => { status.textContent = message; }, 50);
+    };
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const node = document.getElementById(button.getAttribute("data-copy"));
+        const text = node ? node.innerText : "";
+        const idle = button.innerHTML;
+        try {
+          await navigator.clipboard.writeText(text.trim());
+          button.textContent = "Copied";
+          announce("Copied to the clipboard.");
+        } catch {
+          button.textContent = "Copy failed";
+          announce("Could not copy. Select the text and copy it yourself.");
+        }
+        setTimeout(() => { button.innerHTML = idle; }, 1600);
+      });
+    });
+  </script>
+  <script>(function registerShell() {
+  if (!("serviceWorker" in navigator)) return;
+  let reloadOnControllerChange = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (reloadOnControllerChange) location.reload();
+  });
+  const line = (text, action) => {
+    let node = document.getElementById("shell-line");
+    if (!node) {
+      node = document.createElement("p");
+      node.id = "shell-line";
+      node.className = "shell-line";
+      node.setAttribute("role", "status");
+      document.body.append(node);
+    }
+    node.textContent = text;
+    if (action) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "quiet-button";
+      button.textContent = action.label;
+      button.addEventListener("click", action.run);
+      node.append(" ", button);
+    }
+  };
+  navigator.serviceWorker.addEventListener("message", (event) => {
+    if (event.data && event.data.type === "pin-mismatch") line("The file at this address does not match the shell's pin.");
+  });
+  window.addEventListener("offline", () => {
+    line("You are reading offline. Pages you have opened and your walk are still here.");
+  });
+  window.addEventListener("online", () => {
+    const node = document.getElementById("shell-line");
+    if (node && node.textContent.includes("offline")) node.remove();
+  });
+  const start = () => navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then((registration) => {
+    registration.update().catch(() => {});
+    const tell = () => {
+      if (!registration.waiting || !navigator.serviceWorker.controller) return;
+      line("A new shell is saved.", {
+        label: "Reload to use it",
+        run: () => {
+          reloadOnControllerChange = true;
+          registration.waiting?.postMessage({ type: "skip-waiting" });
+        },
+      });
+    };
+    const watch = (worker) => worker?.addEventListener("statechange", () => {
+      if (worker.state === "installed") tell();
+    });
+    // An install can already be under way by the time this runs, and then updatefound has passed.
+    watch(registration.installing);
+    registration.addEventListener("updatefound", () => watch(registration.installing));
+    tell();
+  }).catch(() => {});
+  if (document.readyState === "complete") start();
+  else addEventListener("load", start, { once: true });
+})();</script>
+</body>
+</html>

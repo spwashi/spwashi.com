@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-spw-climate="garden">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>spw.quest — parser releases</title>
+  <meta name="description" content="Dated builds of the Spw parser, newest first. A dated path never changes.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://spw.quest/parser/">
+  <link rel="preload" href="/fonts/newsreader-latin.01817351be.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono-latin.2c32b9b3ee.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/quest-192.png">
+  <link rel="apple-touch-icon" href="/icons/quest-180.png">
+  <meta name="apple-mobile-web-app-title" content="spw.quest">
+  <script>(function applyStoredDisplay(key, choices, defaults) {
+  try {
+    const stored = JSON.parse(localStorage.getItem(key) || "{}") || {};
+    for (const [name, values] of Object.entries(choices)) {
+      const value = stored[name];
+      if (values.includes(value) && value !== defaults[name]) document.documentElement.setAttribute(`data-display-${name}`, value);
+    }
+  } catch {
+    // Storage refused or unreadable: the page opens at the defaults.
+  }
+})("spw.quest.display/1", {"size":["70","80","90","100","110","120"],"wrap":["on","off"],"colors":["marks","plain"],"spacing":["compact","regular","roomy"]}, {"size":"100","wrap":"on","colors":"marks","spacing":"regular"});</script>
+  <script>(function recordWalk(key, limit, stepOf) {
+  try {
+    const step = stepOf(location.href);
+    if (!step) return;
+    const kept = JSON.parse(localStorage.getItem(key) || "[]");
+    const steps = Array.isArray(kept) ? kept : [];
+    const last = steps[steps.length - 1];
+    if (last && last.room === step.room && (last.detail || "") === (step.detail || "")) return;
+    steps.push({ ...step, day: new Date().toISOString().slice(0, 10) });
+    localStorage.setItem(key, JSON.stringify(steps.slice(-limit)));
+  } catch {
+    // Storage refused: the walk is simply not kept.
+  }
+})("spw.quest.walk/1", 40, function walkStep(href) {
+  const url = new URL(href, "https://spw.quest");
+  const path = url.pathname;
+  // [room, the parameter that names its word, what kind of word it is]
+  const rooms = {
+    "/": ["guide", "example", "about"],
+    "/learn": ["learn"],
+    "/read": ["learn", "step", "scene"],
+    "/build": ["build", "word", "made"],
+    "/specimens": ["shelf", "q", "asked"],
+    "/pivot": ["pivot", "line", "made"],
+    "/physics": ["physics", "line", "made"],
+    "/constructs": ["constructs"],
+    "/forms/": ["forms"],
+    "/install": ["install"],
+  };
+  let room = rooms[path];
+  if (!room && path.startsWith("/shelf/")) room = ["shelf"];
+  if (!room && path.startsWith("/parser/")) room = ["parser"];
+  if (!room) return null;
+  let raw = room[1] ? url.searchParams.get(room[1]) : "";
+  if (!raw && path === "/build") raw = url.searchParams.get("script");
+  const detail = (String(raw || "").toLowerCase().match(/[a-z][a-z0-9_]*/) || [""])[0].slice(0, 24);
+  return detail ? { room: room[0], detail, kind: room[2] } : { room: room[0] };
+});</script>
+  <script>(function applyFlags(key, known, persist) {
+  let on = [];
+  try {
+    if (persist) {
+      const kept = JSON.parse(localStorage.getItem(key) || "[]");
+      if (Array.isArray(kept)) on = kept.filter((id) => known.includes(id));
+    }
+  } catch {
+    // Storage refused: only the address can turn a flag on, for this page.
+  }
+  const asked = [new URLSearchParams(location.search).get("flags"), new URLSearchParams(location.hash.slice(1)).get("flags")]
+    .filter(Boolean).join(",").split(",").map((word) => word.trim()).filter(Boolean);
+  for (const word of asked) {
+    if (word === "none") on = [];
+    else if (word[0] === "-") on = on.filter((id) => id !== word.slice(1));
+    else if (known.includes(word) && !on.includes(word)) on.push(word);
+  }
+  if (persist && asked.length) {
+    try {
+      localStorage.setItem(key, JSON.stringify(on));
+    } catch {
+      // Not kept; the page still shows what the address asked for.
+    }
+  }
+  if (on.length) document.documentElement.dataset.flags = on.join(" ");
+  else delete document.documentElement.dataset.flags;
+})("spw.quest.flags/1", ["hear"], true);</script>
+  <script>
+    // esbuild names serialized functions with __name; define it before any inline script in the body runs.
+    var __defProp = (target, prop, desc) => Object.defineProperty(target, prop, desc);
+    var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
+  </script>
+  <link rel="stylesheet" href="/styles/quest.f9b07649.css">
+  <style>main > :not(.masthead) { max-width: 52rem; }
+    .releases { list-style: none; margin: 1rem 0 1.5rem; padding: 0; }
+    .releases li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; padding: .6rem 0; border-top: 1px solid var(--line); }
+    .releases li:last-child { border-bottom: 1px solid var(--line); }
+    .releases strong { font: 600 1.05rem var(--mono); font-variant-numeric: tabular-nums; }
+    .file { margin: 2rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+    .file h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; font-size: 1.05rem; }
+    .file h2 code { font-size: 1em; overflow-wrap: anywhere; }
+    .badge { padding: .05rem .5rem; border: 1px solid var(--accent); border-radius: var(--pill); color: var(--accent); font: .74rem/1.5 var(--mono); }
+    .fields dd { font-variant-numeric: tabular-nums; }
+    .fields dd code { overflow-wrap: anywhere; }</style>
+</head>
+<body class="" data-spw-climate="garden" data-weather="clear">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main" tabindex="-1"><header class="masthead">
+  <a class="brand" href="/">spw.quest</a>
+  <nav class="top" aria-label="spw.quest"><a href="/learn">Learn</a><a href="/#try">Examples</a><a href="/build">Build</a><a href="/specimens">Shelf</a><a href="/parser/" aria-current="page">Parser</a><a href="/install">Install</a></nav>
+</header>
+<h1>Parser releases</h1>
+<p class="lede">Dated builds of the Spw parser, newest first. A file under a dated path never changes, so another page can import it by its full address. A published day is never cut again; a fix to it is a patch, <code>-patch.1</code> and on, listed above its day.</p>
+<ul class="releases">
+    <li><a href="/parser/2026.12.17/"><strong>2026.12.17</strong></a>
+      <span class="note">workbench <code>f0fb96953a91</code> · <a href="/parser/2026.12.17/parser.js"><code>parser.js</code></a></span></li>
+    <li><a href="/parser/2026.12.13/"><strong>2026.12.13</strong></a>
+      <span class="note">workbench <code>0ecd2af8d218</code> · <a href="/parser/2026.12.13/parser.js"><code>parser.js</code></a></span></li>
+    <li><a href="/parser/2026.11.13/"><strong>2026.11.13</strong></a>
+      <span class="note">workbench <code>0bb93f6082e9</code> · <a href="/parser/2026.11.13/parser.js"><code>parser.js</code></a></span></li>
+    <li><a href="/parser/2026.10.13/"><strong>2026.10.13</strong></a>
+      <span class="note">workbench <code>0eb1d1c0e454</code> · <a href="/parser/2026.10.13/parser.js"><code>parser.js</code></a></span></li>
+  </ul>
+<p><a href="/parser/index.json"><code>index.json</code></a> lists the same releases for a program. <a href="/parser/latest.js"><code>latest.js</code></a> redirects to the newest release; it moves, so it is for trying a release, not for importing one.</p>
+    <footer>
+      <p>Made by Spwashi. <a href="https://spwashi.com/">spwashi.com</a></p>
+    </footer>
+  </main>
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+  <script>
+    document.documentElement.classList.add("js");
+    const announce = (message) => {
+      const status = document.getElementById("status");
+      if (!status) return;
+      status.textContent = "";
+      setTimeout(() => { status.textContent = message; }, 50);
+    };
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const node = document.getElementById(button.getAttribute("data-copy"));
+        const text = node ? node.innerText : "";
+        const idle = button.innerHTML;
+        try {
+          await navigator.clipboard.writeText(text.trim());
+          button.textContent = "Copied";
+          announce("Copied to the clipboard.");
+        } catch {
+          button.textContent = "Copy failed";
+          announce("Could not copy. Select the text and copy it yourself.");
+        }
+        setTimeout(() => { button.innerHTML = idle; }, 1600);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -92,7 +92,7 @@ export const CONSTANT_ANSWERS = Object.freeze([
 
 /** The paths wrangler.jsonc sends to the assets layer instead of the worker. */
 export const STATIC_PATTERNS = Object.freeze([
-  "/fonts/*", "/peer/*", "/icons/*", "/styles/*", "/files/*", "/sw.js", "/robots.txt", "/sitemap.xml",
+  "/fonts/*", "/peer/*", "/icons/*", "/pictures/*", "/styles/*", "/files/*", "/sw.js", "/robots.txt", "/sitemap.xml",
   "/parser/index.json", "/parser/*/*.js", "/parser/*/*.map", "/parser/*/manifest.json", "/arcs/index.json",
   ...CONSTANT_ANSWERS,
   // The browser's parser: the site bundle, copied byte for byte by carry-answers.mjs. The worker
@@ -103,7 +103,7 @@ export const STATIC_PATTERNS = Object.freeze([
   // Rooms that answer one page with no query (carry-rooms.mjs). A query on
   // these paths opens the same file. /build stays off this list: Read and
   // Format post to it, and an existing asset answers POST with 405.
-  "/pivot", "/specimens", "/physics", "/constructs",
+  "/learn", "/install", "/parser/", "/pivot", "/specimens", "/physics", "/constructs",
   // The card other pages frame (embed.js); its line rides in the fragment, so one file serves every line.
   "/embed",
   // The shelf's pages, carried as the worker serves them (shelf.js shelfPages, carry-arcs.mjs).

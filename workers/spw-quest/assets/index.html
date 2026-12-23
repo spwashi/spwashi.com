@@ -103,7 +103,7 @@
     var __defProp = (target, prop, desc) => Object.defineProperty(target, prop, desc);
     var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
   </script>
-  <link rel="stylesheet" href="/styles/quest.42136b5e.css">
+  <link rel="stylesheet" href="/styles/quest.f9b07649.css">
   <style>.try { margin: 0; }
     .example-steps:not([hidden]) { display: flex; gap: .5rem; align-items: center; justify-content: space-between; scroll-margin-top: 1rem; }
     .example-steps span { font: .82rem/1.4 var(--mono); text-align: center; color: var(--muted); }
@@ -251,15 +251,22 @@
     .marks .count { color: var(--muted); font: .74rem/1 var(--mono); }
     @media (max-width: 30rem) { .facts > div { grid-template-columns: minmax(0, 1fr); } .entries li { grid-template-columns: 5.4rem minmax(0, 1fr); } .entries .what { grid-column: 1 / -1; } }
     @media (prefers-reduced-motion: no-preference) { #reading > * { transition: opacity 160ms ease; } }
-    .opening { margin: 0 0 1.6rem; padding-bottom: .2rem; }
-    .opening h1 { max-width: 38rem; margin: 0 0 .75rem; letter-spacing: -.02em; }
-    .opening .lede { max-width: 42rem; margin: .95rem 0 0; color: var(--ink-soft); font-size: clamp(1.05rem, 2.4vw, 1.2rem); line-height: 1.55; }
-    .opening .eyebrow { margin: 0 0 .5rem; color: color-mix(in srgb, var(--accent) 85%, var(--fg)); font: 600 .76rem/1.2 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .opening { margin: 0; }
+    .opening h1 { margin: 0; letter-spacing: -.02em; }
+    .opening .lede { max-width: 42rem; margin: .5rem 0 0; color: var(--ink-soft); font: 400 clamp(1.12rem, 2.5vw, 1.4rem)/1.4 var(--manuscript); }
+    /* A whole line, beside what holds it together, and under them three ways on. */
+    .whole-line { display: grid; grid-template-columns: minmax(0, 42rem) minmax(0, 1fr); align-items: center; gap: 1rem 2rem; margin: 2.4rem 0 0; }
+    .whole-line > p { margin: 0; font-size: 1.02rem; }
+    .whole-line > :not(.title-spw-wrap, .title-spw-wrap + p) { grid-column: 1 / -1; }
+    .whole-line .answer-brief { margin: 0; }
+    .whole-line .doors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2rem; margin: .4rem 0 0; border-top: 1px solid var(--line); }
+    .whole-line .door { padding: 1rem 0 0; background: none; box-shadow: none; }
+    @media (max-width: 60rem) { .whole-line { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 40rem) { .whole-line .doors { grid-template-columns: minmax(0, 1fr); border-top: 0; } .whole-line .door { padding: .8rem 0; border-top: 1px solid var(--line); } }
     .title-spw { box-sizing: border-box; width: min(100%, 42rem); height: auto; min-height: calc(1lh + 1.15rem + 2px); max-height: 70vh; margin: 0; padding: .65rem .95rem .85rem; overflow: auto; resize: vertical; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(175deg, color-mix(in srgb, var(--field) 94%, #182232) 0%, var(--field) 100%); color: var(--fg); font: 600 .98rem/1.65 var(--mono); font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; white-space: pre; box-shadow: inset 0 2px 6px rgba(0, 0, 0, .14), inset 0 1px 0 rgba(255, 255, 255, .04), 0 2px 10px -2px rgba(0, 0, 0, .06), 0 0 0 1px color-mix(in srgb, var(--line) 70%, transparent); }
     .title-spw code { font: inherit; }
-    .title-spw span[data-t] { text-shadow: 0 0 10px color-mix(in srgb, currentColor 22%, transparent); }
-    .eyebrow { margin: 0 0 .5rem; color: var(--muted); font: 600 .78rem/1.2 var(--font); letter-spacing: .08em; text-transform: uppercase; }
-    .band { margin: 3.4rem 0 0; padding: 2.2rem 0 0; border-top: 1px solid var(--line); }
+    h2.eyebrow { margin: 0 0 .5rem; color: var(--fg); font: 600 clamp(1.35rem, 3vw, 1.7rem)/1.15 var(--manuscript); letter-spacing: -.012em; }
+    .band { margin: clamp(3.4rem, 8vw, 5.6rem) 0 0; }
     .band > p { max-width: 48rem; font-size: 1.02rem; line-height: 1.55; }
     details.band > summary { display: block; cursor: pointer; list-style: none; }
     details.band > summary::-webkit-details-marker { display: none; }
@@ -307,10 +314,10 @@
     /* The Copy button sits over the box's corner, so the lines keep clear of it. */
     .title-spw-wrap .title-spw { padding-right: 4.6rem; }
     /* The quest's path: the page's four steps in order, a map for a long guide. */
-    .quest-path { margin: 1.3rem 0 0; }
-    .quest-path ol { display: flex; flex-wrap: wrap; gap: .4rem .5rem; margin: 0; padding: 0; list-style: none; }
-    .quest-path a { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.25rem; padding: .2rem .8rem .2rem .3rem; border: 1px solid var(--line); border-radius: var(--pill); background: var(--surface); color: var(--fg); font-size: .88rem; text-decoration: none; }
-    .quest-path a:hover, .quest-path a:focus-visible { border-color: var(--accent); color: var(--accent); }
+    .quest-path { margin: 0; }
+    .quest-path ol { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin: 0; padding: 0; list-style: none; }
+    .quest-path a { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: var(--fg); font-size: .95rem; text-decoration: none; white-space: nowrap; }
+    .quest-path a:hover, .quest-path a:focus-visible { color: var(--accent); text-decoration: underline; }
     .quest-path .step { display: inline-grid; place-items: center; width: 1.65rem; height: 1.65rem; border-radius: 50%; background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent); font: 700 .78rem/1 var(--mono); }
     @media (max-width: 40rem) {
       /* On a phone the opening lines wrap, so the whole expression is read without scrolling sideways under the Copy button. */
@@ -318,11 +325,10 @@
       .quest-path ol { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: .2rem; }
       .quest-path ol::-webkit-scrollbar { display: none; }
       .quest-path li { flex: none; }
-      /* Eight starters are one row that snaps a card at a time, not eight screens of scrolling. */
-      #start .doors { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .7rem; padding: 0 1.2rem .4rem 0; margin-right: -1rem; scrollbar-width: none; }
-      #start .doors::-webkit-scrollbar { display: none; }
-      #start .door { flex: 0 0 min(84%, 20rem); scroll-snap-align: start; }
     }
+    /* The starters are one row at every width, a card and the edge of the next: a set you pick from scrolls sideways, and what you read stacks. */
+    #start .doors { display: flex; gap: .9rem; margin-inline: -.5rem; padding: .3rem .5rem .9rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: .5rem; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
+    #start .door { flex: 0 0 min(84%, 16.3rem); scroll-snap-align: start; }
     .starter p { font-size: .9rem; }
     /* Hear: the line as the reader says it, the quiet gloss under the line it reads. */
     .starter .said { margin-top: -.15rem; color: var(--muted); font-size: .8rem; line-height: 1.4; }
@@ -395,7 +401,7 @@
     .edges-in { display: flex; flex-wrap: wrap; gap: 0 .6rem; padding-top: .35rem; font: .78rem/1.2 var(--mono); }
     .edges-in a { display: inline-flex; align-items: center; gap: .25rem; min-height: 32px; text-decoration: none; }
     .edges-in .n { color: var(--muted); font-variant-numeric: tabular-nums; }
-    .braces { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: .65rem 1.4rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+    .braces { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: .75rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
     .braces li { display: grid; grid-template-columns: 3.8rem minmax(0, 1fr); gap: .18rem .75rem; align-content: start; margin: 0; padding: .75rem .9rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .03); transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease; }
     .braces li > :not(.pair) { grid-column: 2; min-width: 0; }
     .braces li p { margin: 0; }
@@ -409,27 +415,29 @@
     .braces .brace-reads { font-size: .9rem; line-height: 1.45; }
     .braces .brace-reads strong { font-weight: 700; color: var(--fg); margin-right: .3rem; }
     .braces .edges-in { grid-column: 2; padding-top: 0; }
-    .compositions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: .5rem .8rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
-    .compositions li { display: grid; gap: .15rem; margin: 0; padding: .55rem .75rem; border: 1px dashed color-mix(in srgb, var(--line) 85%, transparent); border-radius: var(--radius); background: color-mix(in srgb, var(--surface) 60%, transparent); font-size: .84rem; line-height: 1.4; }
+    .compositions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: 0 1.6rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+    .compositions li { display: grid; gap: .15rem; align-content: start; margin: 0; padding: .7rem 0 .5rem; border-top: 1px solid var(--line); font-size: .88rem; line-height: 1.4; }
     .compositions .comp-head { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; }
     .compositions code { font: 600 .86rem/1.3 var(--mono); font-variant-ligatures: none; }
-    .compositions .comp-kind { color: var(--muted); font: .72rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+    .compositions .comp-kind { color: var(--muted); font: .76rem/1.2 var(--mono); }
     .compositions .comp-says { color: var(--ink-soft); }
     .join-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .25rem 1.4rem; max-width: 48rem; margin: .9rem 0 1.1rem; padding: 0; list-style: none; }
     .join-list li { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); gap: .2rem .7rem; align-items: baseline; margin: 0; padding: .5rem 0; border-top: 1px solid var(--line); }
     .join-list code { font: 700 1.1rem/1.2 var(--mono); font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
     .doors { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr)); gap: .8rem; margin: 1.4rem 0 0; }
-    .door { display: grid; align-content: start; gap: .4rem; margin: 0; padding: 1.15rem 1.15rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .03); position: relative; transition: transform .18s cubic-bezier(.16, 1, .3, 1), box-shadow .18s cubic-bezier(.16, 1, .3, 1), border-color .18s ease; }
-    .door:hover, .door:focus-within { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 70%, var(--line)); box-shadow: 0 8px 22px -4px rgba(0, 0, 0, .08), 0 2px 6px -1px rgba(0, 0, 0, .04); }
-    .door:active { transform: translateY(1px) scale(.995); box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
-    .door:has(a:hover, a:focus-visible) { border-color: var(--accent); }
+    .door { display: grid; align-content: start; gap: .4rem; margin: 0; padding: 1.15rem 1.15rem 1.25rem; border: 0; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
     .door h3 { margin: 0; font-size: 1.05rem; }
     .door h3 a { color: var(--fg); text-decoration: none; }
-    .door h3 a::after { content: "→"; margin-inline-start: .28em; color: var(--accent); display: inline-block; transition: transform .18s ease; }
-    .door:hover h3 a::after { transform: translateX(3px); }
+    .door h3 a::after { content: "→"; margin-inline-start: .28em; color: var(--accent); }
+    .door h3 a:hover, .door h3 a:focus-visible { text-decoration: underline; }
     .door p { margin: 0; color: var(--ink-soft); font-size: .92rem; line-height: 1.48; }
-    .door p:has(code) { margin-top: .2rem; padding-top: .45rem; border-top: 1px dashed color-mix(in srgb, var(--line) 75%, transparent); }
-    .door code { display: block; overflow-wrap: anywhere; font-size: .82rem; }
+    .door p:has(> code:first-child) { margin-top: .2rem; padding-top: .45rem; border-top: 1px solid var(--line); }
+    .door code { overflow-wrap: anywhere; font-size: .82rem; }
+    .door p > code:first-child { display: block; }
+    #embed { grid-column: span 2; }
+    #embed .expr-row { min-width: 0; }
+    #embed .expr-row code { min-width: 0; overflow-x: auto; white-space: nowrap; }
+    @media (max-width: 40rem) { #embed { grid-column: auto; } }
     .shell-line { max-width: 34rem; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem .8rem; padding: .65rem 1rem; border-color: color-mix(in srgb, var(--accent) 35%, var(--edge, var(--line))); background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 4px 20px -2px rgba(0, 0, 0, .14), 0 2px 6px -1px rgba(0, 0, 0, .06); }
     .shell-line .quiet-button { border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); font-weight: 600; color: var(--accent); }
     .shell-line .quiet-button:hover { background: color-mix(in srgb, var(--accent) 24%, var(--surface)); }
@@ -439,6 +447,83 @@
       .masthead { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding-top: max(.4rem, env(safe-area-inset-top)); border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent); }
       .masthead .brand { display: inline-flex; align-items: center; gap: .45rem; }
       .masthead .brand::before { content: "#>"; display: inline-flex; align-items: center; justify-content: center; width: 1.45rem; height: 1.45rem; border-radius: 4px; background: color-mix(in srgb, var(--accent) 15%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); color: var(--accent); font: 700 .75rem/1 var(--mono); }
+    }
+    .acorn { --bg: hsl(218 20% 8.5%); --bg-deep: hsl(220 24% 6%); --bg-field: hsl(216 16% 12%); --surface-matte: rgba(26, 33, 39, 0.97); --surface-matte-strong: rgba(33, 41, 48, 0.99); --ink-strong: rgba(236, 241, 238, 0.96); --ink: rgba(228, 235, 232, 0.92); --ink-soft: rgba(214, 224, 220, 0.90); --ink-mid: rgba(214, 224, 220, 0.80); --ink-muted: rgba(202, 214, 210, 0.72); --ink-faint: rgba(202, 214, 210, 0.62); --line: rgba(228, 235, 232, 0.14); --line-strong: rgba(96, 210, 210, 0.34); --line-matte: rgba(228, 235, 232, 0.09); --teal: hsl(180 58% 58%); --teal-deep: hsl(180 52% 42%); --op-frame-color: hsl(180 62% 62%); --op-layer-color: var(--ink-soft); --op-probe-color: hsl(268 48% 72%); --op-ref-color: hsl(214 58% 68%); --op-object-color: hsl(36 70% 64%); --op-merge-color: hsl(188 42% 64%); --op-binding-color: hsl(24 48% 66%); --op-action-color: hsl(176 58% 58%); --op-topic-color: hsl(168 52% 62%); --op-surface-color: hsl(180 48% 62%); --op-meta-color: hsl(220 38% 72%); --op-stream-color: hsl(160 42% 62%); --op-baseline-color: hsl(42 24% 68%); --op-normalize-color: hsl(95 30% 66%); --site-editorial-font: "Newsreader", var(--font-family-manuscript), Georgia, serif; --op-vibration-color: var(--op-frame-color); --op-wonder-color: var(--op-probe-color); --op-potential-color: var(--op-ref-color); --op-integration-color: var(--op-object-color); --op-subject-color: var(--op-merge-color); --op-perspective-color: var(--op-action-color); --op-concept-color: var(--op-topic-color); --op-concept-edge-color: var(--op-surface-color); --op-scene-color: var(--op-surface-color); --op-mode-color: var(--op-probe-color); --op-direction-color: var(--op-frame-color); --op-substrate-color: var(--op-meta-color); --op-value-color: var(--op-stream-color); --op-ground-color: var(--op-baseline-color); --fg: var(--ink); --muted: var(--ink-mid); --edge: var(--ink-faint); --surface: var(--surface-matte); --field: var(--surface-matte-strong); --accent: color-mix(in oklab, var(--teal) 68%, var(--ink) 32%); --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent); --warn: var(--op-binding-color); --font: var(--font-family-sans); --mono: var(--font-family-mono); --manuscript: var(--site-editorial-font);
+      min-width: 0; margin: 1.4rem 0 0; padding: clamp(.55rem, 1.6vw, 1rem); border: 0; border-radius: .7rem; color: var(--fg);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--light, #2f6f6c) 34%, #101918), #0e1615 72%); box-shadow: inset 0 0 0 1px rgba(255, 244, 214, .09), 0 1px 0 rgba(255, 255, 255, .5), 0 .9rem 1.6rem -1rem rgba(24, 20, 12, .6); }
+    .acorn .story { display: none; }
+    /* Without :has() the keys cannot turn the page, so the first mark stands. */
+    @supports not selector(:has(*)) { .acorn .story:first-of-type { display: block; } .acorn .keys { display: none; } }
+    .acorn:has([value="potential"]:checked) { --light: #2f6f6c; }
+    .acorn:has([value="potential"]:checked) .story[data-mark="potential"] { display: block; }
+    .acorn .story[data-mark="potential"] .picture { background-image: url("/pictures/potential.webp"); }
+    .acorn:has([value="wonder"]:checked) { --light: #6b4a78; }
+    .acorn:has([value="wonder"]:checked) .story[data-mark="wonder"] { display: block; }
+    .acorn .story[data-mark="wonder"] .picture { background-image: url("/pictures/wonder.webp"); }
+    .acorn:has([value="action"]:checked) { --light: #8a4a22; }
+    .acorn:has([value="action"]:checked) .story[data-mark="action"] { display: block; }
+    .acorn .story[data-mark="action"] .picture { background-image: url("/pictures/action.webp"); }
+    .acorn:has([value="value"]:checked) { --light: #8b6a2c; }
+    .acorn:has([value="value"]:checked) .story[data-mark="value"] { display: block; }
+    .acorn .story[data-mark="value"] .picture { background-image: url("/pictures/value.webp"); }
+    .acorn:has([value="ground"]:checked) { --light: #5f7a64; }
+    .acorn:has([value="ground"]:checked) .story[data-mark="ground"] { display: block; }
+    .acorn .story[data-mark="ground"] .picture { background-image: url("/pictures/ground.webp"); }
+    .acorn:has([value="ascension"]:checked) { --light: #6d7a2e; }
+    .acorn:has([value="ascension"]:checked) .story[data-mark="ascension"] { display: block; }
+    .acorn .story[data-mark="ascension"] .picture { background-image: url("/pictures/ascension.webp"); }
+    .acorn:has([value="vibration"]:checked) { --light: #6d3c66; }
+    .acorn:has([value="vibration"]:checked) .story[data-mark="vibration"] { display: block; }
+    .acorn .story[data-mark="vibration"] .picture { background-image: url("/pictures/vibration.webp"); }
+    .acorn:has([value="perspective"]:checked) { --light: #3f7f7a; }
+    .acorn:has([value="perspective"]:checked) .story[data-mark="perspective"] { display: block; }
+    .acorn .story[data-mark="perspective"] .picture { background-image: url("/pictures/perspective.webp"); }
+    .acorn:has([value="subject"]:checked) { --light: #a0565a; }
+    .acorn:has([value="subject"]:checked) .story[data-mark="subject"] { display: block; }
+    .acorn .story[data-mark="subject"] .picture { background-image: url("/pictures/subject.webp"); }
+    .acorn:has([value="configuration"]:checked) { --light: #6e5a34; }
+    .acorn:has([value="configuration"]:checked) .story[data-mark="configuration"] { display: block; }
+    .acorn .story[data-mark="configuration"] .picture { background-image: url("/pictures/configuration.webp"); }
+    .acorn:has([value="measure"]:checked) { --light: #a5672f; }
+    .acorn:has([value="measure"]:checked) .story[data-mark="measure"] { display: block; }
+    .acorn .story[data-mark="measure"] .picture { background-image: url("/pictures/measure.webp"); }
+    .acorn:has([value="substrate"]:checked) { --light: #a8662a; }
+    .acorn:has([value="substrate"]:checked) .story[data-mark="substrate"] { display: block; }
+    .acorn .story[data-mark="substrate"] .picture { background-image: url("/pictures/substrate.webp"); }
+    .acorn .pictures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.35rem, .8vw, .6rem); margin: 0; padding: 0; list-style: none; }
+    .acorn .pictures li { min-width: 0; margin: 0; text-align: center; }
+    .acorn .picture { display: block; aspect-ratio: 1; border-radius: .3rem; background: #18211f 0 0 / 400% 100% no-repeat; box-shadow: 0 0 0 1px rgba(255, 244, 214, .14), 0 .35rem .7rem -.3rem rgba(0, 0, 0, .7); }
+    .acorn .pictures li:nth-child(2) .picture { background-position-x: 33.3333%; }
+    .acorn .pictures li:nth-child(3) .picture { background-position-x: 66.6667%; }
+    .acorn .pictures li:nth-child(4) .picture { background-position-x: 100%; }
+    .acorn .pictures code { display: block; padding: .5rem 0 0; color: #f3ead6; font: 500 clamp(.92rem, 1.7vw, 1.2rem)/1.3 var(--mono); white-space: nowrap; }
+    .acorn .pictures b { font-weight: 700; }
+    .acorn .says { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .1rem .9rem; min-height: 1.6em; margin: .8rem 0 .9rem; font-size: 1.02rem; line-height: 1.5; text-align: center; }
+    .acorn .says .name { color: #f3ead6; font: 600 1.25rem/1.3 var(--manuscript); text-decoration: none; }
+    .acorn .says .name:hover, .acorn .says .name:focus-visible { text-decoration: underline; }
+    .acorn .says .name b { margin-right: .15rem; font-family: var(--mono); }
+    .acorn .ways { display: inline-flex; gap: 1rem; }
+    .acorn .ways a { color: #e8d5a6; font-size: .92rem; }
+    .acorn .keys { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .35rem; }
+    .acorn .key { position: relative; display: grid; grid-template-columns: auto auto; place-content: start center; align-items: center; gap: .1rem .4rem; min-height: 4.6rem; margin: 0; padding: .55rem .2rem .3rem; border-radius: .4rem; background: rgba(255, 244, 214, .055); box-shadow: inset 0 0 0 1px rgba(255, 244, 214, .1); cursor: pointer; }
+    .acorn .key input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .acorn .key svg { width: 1.9rem; height: 1.9rem; }
+    .acorn .key b { font: 700 1.35rem/1 var(--mono); }
+    .acorn .key small { grid-column: 1 / -1; color: #d9d2bf; font: 500 .74rem/1.2 var(--font); text-align: center; }
+    .acorn .key:hover { background: rgba(255, 244, 214, .12); }
+    .acorn .key:has(:focus-visible) { outline: 2px solid #f3ead6; outline-offset: 2px; }
+    .acorn .key:has(:checked) { background: #f3ead6; box-shadow: 0 .3rem .7rem -.25rem rgba(0, 0, 0, .8); color: #1d2a2a; }
+    .acorn .key:has(:checked) small { color: #3d4643; }
+    @media (max-width: 60rem) { .acorn .keys { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+    @media (max-width: 40rem) {
+      .acorn .pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .15rem .4rem; }
+      .acorn .pictures code { padding: .25rem 0 .35rem; font-size: 1rem; }
+      .acorn .says { gap: 0 .8rem; min-height: 6.2em; margin: .35rem 0 .5rem; font-size: .95rem; }
+      .acorn .says > span:not(.ways) { flex-basis: 100%; }
+      .acorn .key { place-content: center; min-height: 3.2rem; padding: .25rem 0; gap: 0 .3rem; }
+      .acorn .key svg { width: 1.35rem; height: 1.35rem; }
+      .acorn .key b { font-size: 1.15rem; }
+      .acorn .key small { display: none; }
     }
     .walk { margin: 0 0 2rem; padding: 1rem 1.1rem 1.05rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
     .walk-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; }
@@ -463,8 +548,7 @@
     .answer-brief summary { cursor: pointer; font-weight: 600; }
     .answer-brief .brief-marks { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin: .4rem 0 .6rem; padding: 0; list-style: none; font-size: .9rem; }
     .answer-brief .brief-marks code { font: 700 1.1rem/1 var(--mono); }
-    .lens-bar { display: grid; gap: .45rem; margin: 1.15rem 0 .35rem; padding: .65rem .85rem; border: 1px solid color-mix(in oklab, var(--accent) 24%, var(--line)); border-radius: var(--radius); background: color-mix(in oklab, var(--accent) 5%, var(--surface)); }
-    :is(html[data-domain-lens], .lens-scope[data-domain-lens]) .lens-bar { border-color: color-mix(in oklab, var(--accent) 48%, var(--line)); background: color-mix(in oklab, var(--accent) 9%, var(--surface)); }
+    .lens-bar { display: grid; gap: .45rem; margin: 2.2rem 0 0; padding: .8rem 0 0; border-top: 1px solid var(--line); }
     .lens-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .75rem; }
     .lens-status { margin: 0; font-size: .88rem; color: var(--fg); line-height: 1.4; }
     .lens-from { font: 600 .8rem/1 var(--mono); color: var(--accent); padding: .1rem .35rem; border-radius: 4px; background: color-mix(in oklab, var(--accent) 12%, transparent); }
@@ -616,8 +700,99 @@
 </header>
 <div class="lens-scope">
 <section class="opening" aria-labelledby="title">
-  <p class="eyebrow">Spw · readable marks and containers for people, editors, and tools</p>
   <h1 id="title">A notation for readings you can compare.</h1>
+  <p class="lede">A mark says how you stand toward a word. Put one on the acorn.</p>
+  <fieldset class="acorn">
+    <legend class="sr-only">Put a mark on the acorn</legend>
+    <div class="story" data-mark="potential">
+      <ol class="pictures" role="img" aria-label="An acorn on still water. Faint acorns along a wave. The wave alone. A moonlit lake with the same swell.">
+        <li><span class="picture"></span><code>acorn</code></li><li><span class="picture"></span><code><b data-t="potential">~</b>acorn</code></li><li><span class="picture"></span><code><b data-t="potential">~</b></code></li><li><span class="picture"></span><code><b data-t="potential">~</b>lake</code></li>
+      </ol>
+      <p class="says"><a class="name" href="#op-potential"><b data-t="potential">~</b> potential</a> <span>Hold an open path without taking it yet.</span> <span class="ways"><a href="/build?script=~acorn#build">Take it apart</a> <a href="https://factshift.center/#spw64=fmFjb3Ju" target="_blank" rel="noopener">On the canvas</a></span></p>
+    </div>
+    <div class="story" data-mark="wonder">
+      <ol class="pictures" role="img" aria-label="An acorn seen through a half-open iris. Light spreading in rings. The iris alone. A keyhole with a forest behind it.">
+        <li><span class="picture"></span><code>acorn</code></li><li><span class="picture"></span><code><b data-t="wonder">?</b>acorn</code></li><li><span class="picture"></span><code><b data-t="wonder">?</b></code></li><li><span class="picture"></span><code><b data-t="wonder">?</b>forest</code></li>
+      </ol>
+      <p class="says"><a class="name" href="#op-wonder"><b data-t="wonder">?</b> wonder</a> <span>Open a testable question or gate.</span> <span class="ways"><a href="/build?script=%3Facorn#build">Take it apart</a> <a href="https://factshift.center/#spw64=P2Fjb3Ju" target="_blank" rel="noopener">On the canvas</a></span></p>
+    </div>
+    <div class="story" data-mark="action">
+      <ol class="pictures" role="img" aria-label="A hammer over an acorn. The acorn in flight. Its arc alone. A curtain thrown open along the same arc.">
+        <li><span class="picture"></span><code>acorn</code></li><li><span class="picture"></span><code><b data-t="action">!</b>acorn</code></li><li><span class="picture"></span><code><b data-t="action">!</b></code></li><li><span class="picture"></span><code><b data-t="action">!</b>curtain</code></li>
+      </ol>
+      <p class="says"><a class="name" href="#op-action"><b data-t="action">!</b> action</a> <span>Commit a move so its consequence shows.</span> <span class="ways"><a href="/build?script=!acorn#build">Take it apart</a> <a href="https://factshift.center/#spw64=IWFjb3Ju" target="_blank" rel="noopener">On the canvas</a></span></p>
+    </div>
+    <div class="story" data-mark="value">
+      <ol class="pictures" role="img" aria-label="Gold grains falling in a flask. The grains settled as an acorn. The lattice alone. A gold mountain above the mist.">
+        <li><span class="picture"></span><code>grains</code></li><li><span class="picture"></span><code><b data-t="value">*</b>acorn</code></li><li><span class="picture"></span><code><b data-t="value">*</b></code></li><li><span class="picture"></span><code><b data-t="value">*</b>mountain</code></li>
+      </ol>
+      <p class="says"><a class="name" href="#op-value"><b data-t="value">*</b> value</a> <span>Mark what carries concrete worth here.</span> <span class="ways"><a href="/build?script=*acorn#build">Take it apart</a> <a href="https://factshift.center/#spw64=KmFjb3Ju" target="_blank" rel="noopener">On the canvas</a></span></p>
+    </div>
+    <div class="story" data-mark="ground">
+      <ol class="pictures" role="img" aria-label="An acorn at rest in a bowl. The traces of its rocking. The curve and its lowest point. A small house lit at the bottom of a valley.">
+        <li><span class="picture"></span><code>acorn</code></li><li><span class="picture"></span><code><b data-t="ground">.</b>acorn</code></li><li><span class="picture"></span><code><b data-t="ground">.</b></code></li><li><span class="picture"></span><code><b data-t="ground">.</b>home</code></li>
+      </ol>
+      <p class="says"><a class="name" href="#op-ground"><b data-t="ground">.</b> ground</a> <span>Settle to the local baseline or path.</span> <span class="ways"><a href="/build?script=.acorn#build">Take it apart</a> <a href="https://factshift.center/#spw64=LmFjb3Ju" target="_blank" rel="noopener">On the canvas</a></span></p>
+    </div>
+    <div class="story" data-mark="ascension">
+      <ol class="pictures" role="img" aria-label="Loose acorns. Acorns rising into an arch. The arch and its keystone. Oaks grown into one long arch.">
+        <li><span class="picture"></span><code>acorns</code></li><li><span class="picture"></span><code><b data-t="integration">^</b>acorns</code></li><li><span class="picture"></span><code><b data-t="integration">^</b></code></li><li><span class="picture"></span><code><b data-t="integration">^</b>oaks</code></li>
+      </ol>
+      <p class="says"><a class="name" href="#op-ascension"><b data-t="integration">^</b> ascension</a> <span>Lift parts into one inspectable whole.</span> <span class="ways"><a href="/build?script=%5Eacorns#build">Take it apart</a> <a href="https://factshift.center/#spw64=XmFjb3Jucw" target="_blank" rel="noopener">On the canvas</a></span></p>
+    </div>
+    <div class="story" data-mark="vibration">
+      <ol class="pictures" role="img" aria-label="An acorn on a plate of scattered sand. The sand drawn into a flower. The flower alone. A night city on the same plan, one window lit.">
+        <li><span class="picture"></span><code>acorn</code></li><li><span class="picture"></span><code><b data-t="vibration">#</b>acorn</code></li><li><span class="picture"></span><code><b data-t="vibration">#</b></code></li><li><span class="picture"></span><code><b data-t="vibration">#</b>city</code></li>
+      </ol>
+      <p class="says"><a class="name" href="#op-vibration"><b data-t="vibration">#</b> vibration</a> <span>Address or tag a structure across files.</span> <span class="ways"><a href="/build?script=%23acorn#build">Take it apart</a> <a href="https://factshift.center/#spw64=I2Fjb3Ju" target="_blank" rel="noopener">On the canvas</a></span></p>
+    </div>
+    <div class="story" data-mark="perspective">
+      <ol class="pictures" role="img" aria-label="A squirrel and an acorn. The acorn from above, level and below. Sight lines from one point. A lighthouse over the sea.">
+        <li><span class="picture"></span><code>acorn</code></li><li><span class="picture"></span><code>squirrel<b data-t="perspective">@</b>acorn</code></li><li><span class="picture"></span><code><b data-t="perspective">@</b></code></li><li><span class="picture"></span><code>lighthouse<b data-t="perspective">@</b>sea</code></li>
+      </ol>
+      <p class="says"><a class="name" href="#op-perspective"><b data-t="perspective">@</b> perspective</a> <span>Situate who is looking and from where.</span> <span class="ways"><a href="/build?script=squirrel%40acorn#build">Take it apart</a> <a href="https://factshift.center/#spw64=c3F1aXJyZWxAYWNvcm4" target="_blank" rel="noopener">On the canvas</a></span></p>
+    </div>
+    <div class="story" data-mark="subject">
+      <ol class="pictures" role="img" aria-label="Two acorns on one stem. A glow they share. Two orbits that overlap. Two hills joined by a bridge of lanterns.">
+        <li><span class="picture"></span><code>acorn</code></li><li><span class="picture"></span><code>acorn <b data-t="subject">&amp;</b> acorn</code></li><li><span class="picture"></span><code><b data-t="subject">&amp;</b></code></li><li><span class="picture"></span><code>hill <b data-t="subject">&amp;</b> hill</code></li>
+      </ol>
+      <p class="says"><a class="name" href="#op-subject"><b data-t="subject">&amp;</b> subject</a> <span>Bind parallel streams onto one focus.</span> <span class="ways"><a href="/build?script=acorn%20%26%20acorn#build">Take it apart</a> <a href="https://factshift.center/#spw64=YWNvcm4gJiBhY29ybg" target="_blank" rel="noopener">On the canvas</a></span></p>
+    </div>
+    <div class="story" data-mark="configuration">
+      <ol class="pictures" role="img" aria-label="An acorn pinned in a box. The acorn sharp while everything else moves. Two axes and one fixed point. Stars turning around one that stays.">
+        <li><span class="picture"></span><code>acorn</code></li><li><span class="picture"></span><code><b data-t="binding">=</b>acorn</code></li><li><span class="picture"></span><code><b data-t="binding">=</b></code></li><li><span class="picture"></span><code><b data-t="binding">=</b>north</code></li>
+      </ol>
+      <p class="says"><a class="name" href="#op-configuration"><b data-t="binding">=</b> configuration</a> <span>Pin a named parameter or invariant.</span> <span class="ways"><a href="/build?script=%3Dacorn#build">Take it apart</a> <a href="https://factshift.center/#spw64=PWFjb3Ju" target="_blank" rel="noopener">On the canvas</a></span></p>
+    </div>
+    <div class="story" data-mark="measure">
+      <ol class="pictures" role="img" aria-label="Acorns in order of size on a ruler. The same row from cool to warm. Contour lines. Hills in bands of color.">
+        <li><span class="picture"></span><code>acorns</code></li><li><span class="picture"></span><code><b data-t="normalize">%</b>acorns</code></li><li><span class="picture"></span><code><b data-t="normalize">%</b></code></li><li><span class="picture"></span><code><b data-t="normalize">%</b>hills</code></li>
+      </ol>
+      <p class="says"><a class="name" href="#op-measure"><b data-t="normalize">%</b> measure</a> <span>Measure, weight, or compare across a scale.</span> <span class="ways"><a href="/build?script=%25acorns#build">Take it apart</a> <a href="https://factshift.center/#spw64=JWFjb3Jucw" target="_blank" rel="noopener">On the canvas</a></span></p>
+    </div>
+    <div class="story" data-mark="substrate">
+      <ol class="pictures" role="img" aria-label="An acorn hanging in amber. Rings passing through the amber. The grain alone. A town in the same light.">
+        <li><span class="picture"></span><code>acorn</code></li><li><span class="picture"></span><code><b data-t="substrate">$</b>acorn</code></li><li><span class="picture"></span><code><b data-t="substrate">$</b></code></li><li><span class="picture"></span><code><b data-t="substrate">$</b>town</code></li>
+      </ol>
+      <p class="says"><a class="name" href="#op-substrate"><b data-t="substrate">$</b> substrate</a> <span>Expose the medium: time, cost, memory, care.</span> <span class="ways"><a href="/build?script=%24acorn#build">Take it apart</a> <a href="https://factshift.center/#spw64=JGFjb3Ju" target="_blank" rel="noopener">On the canvas</a></span></p>
+    </div>
+    <div class="keys">
+      <label class="key" data-t="potential"><input type="radio" name="mark" value="potential" autocomplete="off" checked><svg class="mark-figure" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><path d="M6 25.5C7.5 24.8 11.9 22.4 14.8 21.5C17.7 20.6 20.7 20 23.6 20C26.5 20 29.5 20.4 32.4 21.2C35.3 22.1 38.3 23.4 41.2 25C44.1 26.7 47.1 28.8 50 31.1C52.9 33.4 55.9 36.1 58.8 38.8C61.7 41.6 64.7 44.6 67.6 47.5C70.5 50.5 73.5 53.6 76.4 56.5C79.3 59.4 82.3 62.3 85.2 64.9C88.1 67.5 92.5 70.8 94 71.9M6 41.8C7.5 41.6 11.9 40.8 14.8 40.5C17.7 40.2 20.7 40 23.6 40C26.5 40 29.5 40.1 32.4 40.4C35.3 40.7 38.3 41.1 41.2 41.7C44.1 42.2 47.1 42.9 50 43.7C52.9 44.5 55.9 45.4 58.8 46.3C61.7 47.2 64.7 48.2 67.6 49.2C70.5 50.2 73.5 51.2 76.4 52.2C79.3 53.1 82.3 54.1 85.2 55C88.1 55.8 92.5 56.9 94 57.3M6 58.2C7.5 58.4 11.9 59.2 14.8 59.5C17.7 59.8 20.7 60 23.6 60C26.5 60 29.5 59.9 32.4 59.6C35.3 59.3 38.3 58.9 41.2 58.3C44.1 57.8 47.1 57.1 50 56.3C52.9 55.5 55.9 54.6 58.8 53.7C61.7 52.8 64.7 51.8 67.6 50.8C70.5 49.8 73.5 48.8 76.4 47.8C79.3 46.9 82.3 45.9 85.2 45C88.1 44.2 92.5 43.1 94 42.7M6 74.5C7.5 75.2 11.9 77.6 14.8 78.5C17.7 79.4 20.7 80 23.6 80C26.5 80 29.5 79.6 32.4 78.8C35.3 77.9 38.3 76.6 41.2 75C44.1 73.3 47.1 71.2 50 68.9C52.9 66.6 55.9 63.9 58.8 61.2C61.7 58.4 64.7 55.4 67.6 52.5C70.5 49.5 73.5 46.4 76.4 43.5C79.3 40.6 82.3 37.7 85.2 35.1C88.1 32.5 92.5 29.2 94 28.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><b aria-hidden="true">~</b><span class="sr-only">potential: </span><small>held open</small></label>
+      <label class="key" data-t="wonder"><input type="radio" name="mark" value="wonder" autocomplete="off"><svg class="mark-figure" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><path d="M6 50a44 44 0 1 0 88 0a44 44 0 1 0 -88 0ZM94 50A40 40 0 0 1 43.9 61.5M72 88.1A40 40 0 0 1 37 50.5M28 88.1A40 40 0 0 1 43.1 39M6 50A40 40 0 0 1 56.1 38.5M28 11.9A40 40 0 0 1 63 49.5M72 11.9A40 40 0 0 1 56.9 61M43.9 61.5L37 50.5L43.1 39L56.1 38.5L63 49.5L56.9 61Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><b aria-hidden="true">?</b><span class="sr-only">wonder: </span><small>asked</small></label>
+      <label class="key" data-t="action"><input type="radio" name="mark" value="action" autocomplete="off"><svg class="mark-figure" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><path d="M12 88C14.3 84.6 21.3 74 26 67.8C30.7 61.6 35.3 55.9 40 50.8C44.7 45.6 49.3 41 54 36.8C58.7 32.7 63.3 29.1 68 26C72.7 22.9 77.3 20.4 82 18.3C86.7 16.3 93.7 14.5 96 13.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M18.2 72.4a4.4 4.4 0 1 0 8.8 0a4.4 4.4 0 1 0 -8.8 0ZM37.2 46a7.3 7.3 0 1 0 14.5 0a7.3 7.3 0 1 0 -14.5 0ZM56.1 27.2a10.1 10.1 0 1 0 20.3 0a10.1 10.1 0 1 0 -20.3 0ZM75 16a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z" fill="currentColor"/></svg><b aria-hidden="true">!</b><span class="sr-only">action: </span><small>done</small></label>
+      <label class="key" data-t="value"><input type="radio" name="mark" value="value" autocomplete="off"><svg class="mark-figure" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><path d="M50 91L14.5 70.5M14.5 70.5L14.5 29.5M14.5 29.5L50 9M50 9L85.5 29.5M85.5 29.5L85.5 70.5M85.5 70.5L50 91M50 50L50 91M50 50L14.5 70.5M50 50L14.5 29.5M50 50L50 9M50 50L85.5 29.5M50 50L85.5 70.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M45 91a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM9.5 70.5a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM9.5 29.5a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM45 9a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM80.5 29.5a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM80.5 70.5a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM45 50a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z" fill="currentColor"/></svg><b aria-hidden="true">*</b><span class="sr-only">value: </span><small>worth</small></label>
+      <label class="key" data-t="ground"><input type="radio" name="mark" value="ground" autocomplete="off"><svg class="mark-figure" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><path d="M10 10V48A40 40 0 0 0 90 48V10M24 10V48A26 26 0 0 0 76 48V10M38 10V48A12 12 0 0 0 62 48V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M43 81a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z" fill="currentColor"/></svg><b aria-hidden="true">.</b><span class="sr-only">ground: </span><small>grounded</small></label>
+      <label class="key" data-t="integration"><input type="radio" name="mark" value="ascension" autocomplete="off"><svg class="mark-figure" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><path d="M8 94V50A42 42 0 0 1 92 50V94M28 94V50A22 22 0 0 1 72 50V94M8 94H28M72 94H92M69.1 39L86.4 29M30.9 39L13.6 29" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M58.8 4.8L41.2 4.8L45.2 30.6L54.8 30.6Z" fill="currentColor"/></svg><b aria-hidden="true">^</b><span class="sr-only">ascension: </span><small>lifted whole</small></label>
+      <label class="key" data-t="vibration"><input type="radio" name="mark" value="vibration" autocomplete="off"><svg class="mark-figure" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><path d="M50 50C66.2 67 80.6 67 95 50C80.6 33 66.2 33 50 50ZM50 50C33 66.2 33 80.6 50 95C67 80.6 67 66.2 50 50ZM50 50C33.8 33 19.4 33 5 50C19.4 67 33.8 67 50 50ZM50 50C67 33.8 67 19.4 50 5C33 19.4 33 33.8 50 50Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><b aria-hidden="true">#</b><span class="sr-only">vibration: </span><small>named</small></label>
+      <label class="key" data-t="perspective"><input type="radio" name="mark" value="perspective" autocomplete="off"><svg class="mark-figure" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><path d="M66 50L96 50M64.8 56.1L87 65.3M61.3 61.3L82.5 82.5M56.1 64.8L65.3 87M50 66L50 96M43.9 64.8L34.7 87M38.7 61.3L17.5 82.5M35.2 56.1L13 65.3M34 50L4 50M35.2 43.9L13 34.7M38.7 38.7L17.5 17.5M43.9 35.2L34.7 13M50 34L50 4M56.1 35.2L65.3 13M61.3 38.7L82.5 17.5M64.8 43.9L87 34.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M42 50a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z" fill="currentColor"/></svg><b aria-hidden="true">@</b><span class="sr-only">perspective: </span><small>seen by someone</small></label>
+      <label class="key" data-t="subject"><input type="radio" name="mark" value="subject" autocomplete="off"><svg class="mark-figure" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><path d="M9 50a25 38 0 1 0 50 0a25 38 0 1 0 -50 0ZM41 50a25 38 0 1 0 50 0a25 38 0 1 0 -50 0Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M50 20.8A25 38 0 0 1 50 79.2A25 38 0 0 1 50 20.8Z" fill="currentColor"/></svg><b aria-hidden="true">&amp;</b><span class="sr-only">subject: </span><small>bound together</small></label>
+      <label class="key" data-t="binding"><input type="radio" name="mark" value="configuration" autocomplete="off"><svg class="mark-figure" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><path d="M50 7V93M7 50H93M72 47L72 53M28 47L28 53M47 72L53 72M47 28L53 28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M50 5L53.3 11.2L46.7 11.2ZM50 95L46.7 88.8L53.3 88.8ZM5 50L11.2 46.7L11.2 53.3ZM95 50L88.8 53.3L88.8 46.7ZM43 50a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z" fill="currentColor"/></svg><b aria-hidden="true">=</b><span class="sr-only">configuration: </span><small>set</small></label>
+      <label class="key" data-t="normalize"><input type="radio" name="mark" value="measure" autocomplete="off"><svg class="mark-figure" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><path d="M5 92.4C6.3 92.3 10 91.9 12.5 91.7C15 91.4 17.5 91.1 20 91C22.5 90.9 25 91 27.5 91C30 91.1 32.5 91.3 35 91.3C37.5 91.2 40 91 42.5 90.6C45 90.2 47.5 89.5 50 88.9C52.5 88.4 55 87.6 57.5 87.3C60 87 62.5 86.9 65 87.1C67.5 87.4 70 88 72.5 88.6C75 89.1 77.5 90 80 90.6C82.5 91.1 85 91.7 87.5 92C90 92.4 93.8 92.6 95 92.7M5 79.9C6.3 79.6 10 78.8 12.5 78.3C15 77.8 17.5 77.2 20 77C22.5 76.8 25 77 27.5 77.1C30 77.1 32.5 77.7 35 77.5C37.5 77.4 40 77 42.5 76.2C45 75.4 47.5 73.9 50 72.8C52.5 71.7 55 70.2 57.5 69.6C60 69.1 62.5 68.9 65 69.3C67.5 69.7 70 71 72.5 72.2C75 73.3 77.5 75 80 76.1C82.5 77.3 85 78.3 87.5 79C90 79.7 93.8 80.2 95 80.4M5 67.3C6.3 66.9 10 65.7 12.5 65C15 64.2 17.5 63.3 20 63C22.5 62.7 25 63 27.5 63.1C30 63.2 32.5 64 35 63.8C37.5 63.6 40 63 42.5 61.8C45 60.6 47.5 58.4 50 56.7C52.5 55.1 55 52.8 57.5 52C60 51.1 62.5 50.8 65 51.4C67.5 52.1 70 54 72.5 55.7C75 57.4 77.5 59.9 80 61.7C82.5 63.4 85 65 87.5 66C90 67.1 93.8 67.8 95 68.1M5 54.8C6.3 54.3 10 52.6 12.5 51.6C15 50.6 17.5 49.4 20 49C22.5 48.5 25 48.9 27.5 49.1C30 49.3 32.5 50.3 35 50C37.5 49.8 40 49 42.5 47.4C45 45.8 47.5 42.8 50 40.6C52.5 38.5 55 35.5 57.5 34.3C60 33.1 62.5 32.7 65 33.6C67.5 34.4 70 37 72.5 39.3C75 41.6 77.5 44.9 80 47.2C82.5 49.5 85 51.6 87.5 53C90 54.5 93.8 55.4 95 55.8M5 42.2C6.3 41.6 10 39.5 12.5 38.3C15 37.1 17.5 35.5 20 34.9C22.5 34.4 25 34.9 27.5 35.1C30 35.4 32.5 36.7 35 36.3C37.5 35.9 40 34.9 42.5 33C45 31 47.5 27.3 50 24.6C52.5 21.8 55 18.1 57.5 16.6C60 15.1 62.5 14.7 65 15.7C67.5 16.8 70 20.1 72.5 22.9C75 25.7 77.5 29.9 80 32.8C82.5 35.6 85 38.3 87.5 40C90 41.8 93.8 43 95 43.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><b aria-hidden="true">%</b><span class="sr-only">measure: </span><small>measured</small></label>
+      <label class="key" data-t="substrate"><input type="radio" name="mark" value="substrate" autocomplete="off"><svg class="mark-figure" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true" focusable="false"><path d="M5 21C6.3 21.1 10 21.6 12.5 21.6C15 21.7 17.5 21.5 20 21.1C22.5 20.8 25 20.2 27.5 19.7C30 19.1 32.5 18.4 35 17.9C37.5 17.4 40 17 42.5 16.6C45 16.3 47.5 16.1 50 15.9C52.5 15.7 55 15.6 57.5 15.4C60 15.2 62.5 15 65 14.7C67.5 14.5 70 14.2 72.5 14C75 13.8 77.5 13.5 80 13.5C82.5 13.4 85 13.4 87.5 13.6C90 13.8 93.8 14.3 95 14.4M5 41.2C6.3 41.1 10 41.2 12.5 40.6C15 40.1 17.5 39 20 37.9C22.5 36.8 25 35.1 27.5 33.8C30 32.5 32.5 31.1 35 30.3C37.5 29.5 40 29.2 42.5 29.2C45 29.3 47.5 30 50 30.6C52.5 31.2 55 32.1 57.5 32.7C60 33.3 62.5 33.8 65 34C67.5 34.3 70 34.3 72.5 34.4C75 34.4 77.5 34.3 80 34.3C82.5 34.4 85 34.4 87.5 34.6C90 34.7 93.8 35.3 95 35.4M5 64C6.3 64.4 10 65.6 12.5 66.4C15 67.3 17.5 68.2 20 69C22.5 69.8 25 70.7 27.5 71.2C30 71.7 32.5 72 35 71.9C37.5 71.7 40 71.2 42.5 70.3C45 69.4 47.5 68 50 66.7C52.5 65.5 55 63.8 57.5 62.6C60 61.3 62.5 60 65 59.1C67.5 58.1 70 57.3 72.5 56.8C75 56.2 77.5 55.9 80 55.7C82.5 55.5 85 55.5 87.5 55.6C90 55.8 93.8 56.3 95 56.4M5 84.6C6.3 84.9 10 85.8 12.5 86.3C15 86.8 17.5 87.3 20 87.7C22.5 88 25 88.3 27.5 88.4C30 88.5 32.5 88.4 35 88.2C37.5 87.9 40 87.3 42.5 86.7C45 86 47.5 85.1 50 84.2C52.5 83.4 55 82.4 57.5 81.5C60 80.7 62.5 79.8 65 79.1C67.5 78.5 70 77.9 72.5 77.5C75 77 77.5 76.8 80 76.6C82.5 76.5 85 76.5 87.5 76.6C90 76.8 93.8 77.3 95 77.4M31 44a7 5 0 1 0 14 0a7 5 0 1 0 -14 0Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><b aria-hidden="true">$</b><span class="sr-only">substrate: </span><small>cost</small></label>
+    </div>
+  </fieldset>
+</section>
+<section class="whole-line" aria-label="A whole line">
   <div class="title-spw-wrap">
     <pre class="title-spw" data-spw-expr="editor@cut{rough ~&gt; fine ~&gt; locked}(deadline)&lt;reel&gt;
 ?[&quot;what broke the pacing?&quot;]{ !probe{ &quot;watch scene 3 muted&quot; } }" aria-label="Two Spw lines showing prefix force, perspective, path, and containment"><code><span data-t="perspective">editor@</span>cut<span data-t="b-direction">{</span>rough <span data-t="stream">~&gt;</span> fine <span data-t="stream">~&gt;</span> locked<span data-t="b-direction">}</span><span data-t="b-scene">(</span>deadline<span data-t="b-scene">)</span><span data-t="b-concept">&lt;</span>reel<span data-t="b-concept">&gt;</span>
@@ -625,7 +800,7 @@
     <button type="button" class="copy-expr" data-copy-line="editor@cut{rough ~&gt; fine ~&gt; locked}(deadline)&lt;reel&gt;
 ?[&quot;what broke the pacing?&quot;]{ !probe{ &quot;watch scene 3 muted&quot; } }" aria-label="Copy opening Spw example">Copy</button>
   </div>
-  <p class="lede">A mark says how you stand toward a word. A container bounds what belongs inside — in any order, nested, or alone. Click any colored mark or brace to trace it across the page, or project lines onto a spatial canvas at <a href="https://factshift.center" target="_blank" rel="noopener">factshift.center</a>.</p>
+  <p>A container bounds what belongs inside — in any order, nested, or alone. Click any colored mark or brace to trace it across the page, or project lines onto a spatial canvas at <a href="https://factshift.center" target="_blank" rel="noopener">factshift.center</a>.</p>
   <div class="doors" aria-label="Choose your path into Spw">
     <article class="door"><h3><a href="/learn">New to Spw</a></h3><p>Seven one-line storyboard panels starting from plain prose — no jargon required.</p></article>
     <article class="door"><h3><a href="/build">Engineer or editor</a></h3><p>Take a line apart, compare <a href="/forms/">forms side by side</a>, or mount <a href="/install#repository">.spw/_workbench</a>.</p></article>
@@ -2831,6 +3006,22 @@ document.documentElement.dataset.panels = "write act hold name point ask grow";
   const id = location.hash.slice(1);
   if (sets.includes(id)) location.replace(`/install#${id}`);
   else if (panels.includes(id)) location.replace(`/learn#${id}`);
+})();
+(function acornAddress() {
+  const keys = [...document.querySelectorAll('.acorn input[name="mark"]')];
+  const press = () => {
+    const asked = new URLSearchParams(location.search).get("mark");
+    const key = keys.find((one) => one.value === asked);
+    if (key) key.checked = true;
+  };
+  press();
+  addEventListener("popstate", press);
+  document.querySelector(".acorn")?.addEventListener("change", (event) => {
+    if (event.target.name !== "mark") return;
+    const url = new URL(location.href);
+    url.searchParams.set("mark", event.target.value);
+    history.replaceState(history.state, "", url);
+  });
 })();
 (function toolActions(selection, reader) {
   const box = document.querySelector("form[data-file]");
