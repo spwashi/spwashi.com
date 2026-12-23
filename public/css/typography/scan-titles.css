@@ -1,0 +1,92 @@
+/* scan-titles.css
+ * Scope: opt-in .scan-title headings using the signature and block faces.
+ * scripts/scan-lettering.py records the source of each letter.
+ * Only the name uses the signature's exact spacing.
+ */
+@font-face {
+  font-family: "Spwashi Signature";
+  src: url("/public/fonts/spwashi-signature.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Spwashi Block";
+  src: url("/public/fonts/spwashi-block.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer routes {
+  .scan-title {
+    text-wrap: balance;
+    line-height: 1.12;
+  }
+
+  /* Keep short groups such as "has to" together. The shared typography
+     sheet owns the scale and weight of the connecting words. */
+  .scan-title .small-words {
+    white-space: nowrap;
+  }
+
+  .scan-title :is(.signature, .marker) {
+    font-weight: 400;
+    font-style: normal;
+    font-size-adjust: none;
+    font-synthesis: none;
+    letter-spacing: normal;
+    line-height: 1;
+    color: var(--place-signal, var(--teal, currentColor));
+  }
+
+  .scan-title .signature {
+    font-family: "Spwashi Signature", var(--site-display-font, Georgia, serif);
+    font-size: 1.12em;
+    -webkit-text-stroke: .006em;
+    color: inherit;
+  }
+
+  .scan-title .marker {
+    font-family: "Spwashi Block", var(--site-display-font, Georgia, serif);
+    font-size: .78em;
+    text-transform: uppercase;
+  }
+
+  #recipe-field-title .marker {
+    color: light-dark(#275e50, #97d8bd);
+  }
+
+  /* A larger, darker initial starts each line of the weekdays sheet. */
+  .scan-title .day-initial {
+    display: inline-block;
+    font-size: .73em;
+  }
+
+  .scan-title .day-initial::first-letter {
+    color: var(--ink, currentColor);
+    font-size: 1.25em;
+  }
+
+  /* Like the sauce card and the labels in Companies, a second pass at
+     the border meets the first at opposite corners. */
+  .scan-title .ruled {
+    position: relative;
+    display: inline-block;
+    padding: .05em .15em .08em;
+    border: .045em solid;
+    border-radius: 3% 1% 4% 2% / 7% 3% 6% 4%;
+  }
+
+  .scan-title .ruled::after {
+    content: "";
+    position: absolute;
+    inset: -.035em -.06em -.04em -.02em;
+    border: 1px solid;
+    border-radius: 2% 4% 1% 3% / 4% 6% 2% 7%;
+    transform: rotate(-1deg);
+    pointer-events: none;
+  }
+
+  .scan-title .phrase { white-space: nowrap; }
+
+  @media (max-width: 28rem) {
+    .scan-title .phrase { white-space: normal; }
+  }
+}

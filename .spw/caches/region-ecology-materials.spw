@@ -133,3 +133,18 @@ fixity = "tending"
   resource = `Both studies and trope panels reuse existing compressed tiles. Static logo plates use the original vector geometry and CSS compositing. No per-material logo raster is required.`
   probe = `Compare the mark at small and card scale on the four display plates, in light, dark and high-contrast modes. Read the heading, figure, description and action with imagery disabled. If the tiles obscure the silhouette or make an action look like decoration, tune the material field before changing the mark.`
 }[reg=facet]
+
+#>scan_titles
+^"lettering_from_the_cutouts"{
+  source = "Creator references, 2026-12-23. Use the hierarchy on the cut sheets to decide which words deserve ink."
+  method = ~"../../scripts/scan-lettering.py"
+  display = ~"../../public/css/typography/scan-titles.css"
+  signature = "The Spwashi name at the foot of cutout-signature supplies seven glyphs, with a common baseline, original advances and the curl over the i. Reserve this face for the name."
+  block = "The weekday list and the Web APIs labels supply most capitals. Alfredo sauce supplies F, K and V. The alphabet card supplies J, Q, X and Z with a wider nib. The generator records the exact source box for each letter and follows the ink into quadratic curves."
+  scale = "On Making Stuff the linking words sit small between the larger claims. Keep them on the same baseline. The small-words span carries that role on the site. At a new width let the sentence break where it can still be read aloud."
+  label = "On Companies a rule picks out a word you might have to define. In Alfredo Sauce a line identifies the recipe. The ruled marker in the Atlas, Coordination and Recipes picks out the subject someone can come back to."
+  initial = "On Weekdays the dark first letter sets the rhythm and the rest of the day takes color. Holidays and Now use that treatment on one time word or action."
+  voice = "Craft and Membership use Spwashi Hand on touch and hold. The printed words around them set up a beat in which that verb matters."
+  extension = "Choose one relationship present in a source piece. Carry the relationship across pages, change the word that needs it, and keep its source traceable. Compare the heading with the piece at reading size. Keep the text addressable in the document and the pen work in the font."
+  rebuild = "With the five display WebPs in public/images/assets/cutouts, run python3 scripts/scan-lettering.py with ImageMagick and fontTools with Brotli support. Check the name as a whole, the alphabet A to Z and the inner spaces of the marker letters on both paper colors."
+}[reg=facet]
