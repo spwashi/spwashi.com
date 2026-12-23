@@ -68,6 +68,7 @@ export function acornAddress() {
     if (event.target.name !== "mark") return;
     const url = new URL(location.href);
     url.searchParams.set("mark", event.target.value);
+    if (url.hash === "#pictures") url.hash = "";
     history.replaceState(history.state, "", url);
   });
 }

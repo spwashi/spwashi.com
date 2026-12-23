@@ -23,6 +23,25 @@
   }
 }
 
+^"read"{
+  files: "assets/pictures/read/<picture>.webp, and reel.webp with one small square of each"
+  made_with: "Midjourney 9, 2026-12"
+  places: "each word of a line keeps its polygon in src/pictures.js, in hundredths of the picture; a word that opens with ? has none"
+  kept_from_the_prompt: "the line follows what was asked for: a machine in one loop, crabs trading up by size, one bundle opened in four stages, a building committee"
+  pictures: {
+    dragon:  { id: "47c4d40e", shows: "a dragon holding up a wall while the mortar dries" }
+    raven:   { id: "654a28b6", shows: "a raven's stall, and one button under consideration" }
+    machine: { id: "f6f59310", shows: "wheel, shell, spoon, jar, flower and string, going round" }
+    okra:    { id: "a0d54f4f", shows: "okra in two bowls" }
+    tower:   { id: "3015c9ab", shows: "a committee around a clay tower with no doors" }
+    heron:   { id: "a09f7f46", shows: "a heron listening to pipes, each with its own color" }
+    crabs:   { id: "a0de4024", shows: "hermit crabs lined up by size, an otter with the ledger" }
+    lake:    { id: "d55808ec", shows: "a bare tree whose reflection is in bloom" }
+    bundle:  { id: "0975ed8f", shows: "one bundle in four stages, second of two takes" }
+    street:  { id: "d966a9c1", shows: "a sidewalk cut open, second of two takes" }
+  }
+}
+
 ^"learn"{
   files: "assets/pictures/learn/<panel>.webp"
   made_with: "Midjourney 9, 2026-12"

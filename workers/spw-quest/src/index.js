@@ -1,5 +1,6 @@
 import { COMPOSITIONS, CONTAINERS, OPERATORS, OPERATOR_BY_NAME } from "./guide.js";
 import { ACORN_CSS, acornAddress, acornStage } from "./acorn.js";
+import { PICTURES_CSS, pictureAddress, pictureStage } from "./pictures.js";
 import { startersSection } from "./starters.js";
 import { EXAMPLE_FILE, EXAMPLE_FILE_HEADERS, EXAMPLES, EXAMPLE_GROUPS, workedExample, exampleById } from "./examples.js";
 import { EXPECTED_FILES, GIT_GUIDE, GIT_MARKDOWN, INSTRUCTION_SETS, QUEST_PROMPTS, QUEST_TEXT, WORKBENCH } from "./quest.js";
@@ -747,10 +748,11 @@ function renderGuide(parser = null, example = EXAMPLES[0], at = "", lens = null)
   <meta property="og:url" content="https://spw.quest/">
   <meta property="og:image" content="${socialImage("https://spw.quest/icons/quest-512.png")}">
   <meta property="og:image:alt" content="The spw.quest mark">`,
-    script: `document.documentElement.dataset.setupSets = ${JSON.stringify(setIds)};\ndocument.documentElement.dataset.panels = ${JSON.stringify(STEPS.map((step) => step.id).join(" "))};\n(${forwardOldHash.toString()})();\n(${acornAddress.toString()})();\n(${toolActions.toString()})((${selectionKit.toString()})(), ${JSON.stringify(PINNED_RELEASE)});\n(${interactiveInterpretations.toString()})(${JSON.stringify(interpretCatalog).replace(/</g, "\\u003c")});\n(${releaseNotice.toString()})(${JSON.stringify(PINNED_RELEASE)}, ${newestPublished.toString()});\n(${clientLensInit.toString()})(${JSON.stringify(clientLensPayload())});`,
+    script: `document.documentElement.dataset.setupSets = ${JSON.stringify(setIds)};\ndocument.documentElement.dataset.panels = ${JSON.stringify(STEPS.map((step) => step.id).join(" "))};\n(${forwardOldHash.toString()})();\n(${acornAddress.toString()})();\n(${pictureAddress.toString()})();\n(${toolActions.toString()})((${selectionKit.toString()})(), ${JSON.stringify(PINNED_RELEASE)});\n(${interactiveInterpretations.toString()})(${JSON.stringify(interpretCatalog).replace(/</g, "\\u003c")});\n(${releaseNotice.toString()})(${JSON.stringify(PINNED_RELEASE)}, ${newestPublished.toString()});\n(${clientLensInit.toString()})(${JSON.stringify(clientLensPayload())});`,
     themeCss: `${FILE_CSS}
     ${GUIDE_CSS}
     ${ACORN_CSS}
+    ${PICTURES_CSS}
     ${WALK_CSS}
     ${ANSWER_BRIEF_CSS}
     ${lensCss()}${parser ? `\n    ${SWITCH_CSS}` : ""}`,
@@ -764,6 +766,10 @@ ${parser ? `${switchBanner(parser.value, parser.from)}\n` : ""}<section class="o
     canvasHref: (line) => factshiftScriptHref(line),
   })}
 </section>
+${pictureStage(escapeHtml, {
+  editHref: (line) => `/build?script=${encodeURIComponent(line)}#build`,
+  canvasHref: (line) => factshiftScriptHref(line),
+})}
 <section class="whole-line" aria-label="A whole line">
   <div class="title-spw-wrap">
     <pre class="title-spw" data-spw-expr="${escapeHtml(heroExpr)}" aria-label="Two Spw lines showing prefix force, perspective, path, and containment"><code><span data-t="perspective">editor@</span>cut<span data-t="b-direction">{</span>rough <span data-t="stream">~&gt;</span> fine <span data-t="stream">~&gt;</span> locked<span data-t="b-direction">}</span><span data-t="b-scene">(</span>deadline<span data-t="b-scene">)</span><span data-t="b-concept">&lt;</span>reel<span data-t="b-concept">&gt;</span>
@@ -1378,9 +1384,9 @@ async function route(request, env) {
   if (isParserPath(url.pathname)) return handleParser(request, url, env);
   // The site's faces and script modules, carried by scripts/build-peer-kit.mjs into assets/fonts/ and assets/peer/.
   if (isPeerAssetPath(url.pathname)) return servePeerAsset(request, url, env);
-  // The guide's pictures (src/acorn.js, src/panel.js), committed under assets/pictures/. The assets
+  // The guide's pictures (src/acorn.js, src/pictures.js, src/panel.js), committed under assets/pictures/. The assets
   // layer answers them first; this answers where that layer is not in front, as in the tests.
-  if (/^\/pictures\/(?:learn\/)?[a-z]+\.webp$/.test(url.pathname)) return servePicture(request, env);
+  if (/^\/pictures\/(?:learn\/|read\/)?[a-z]+\.webp$/.test(url.pathname)) return servePicture(request, env);
   // The app icons, committed under assets/icons/ (src/quest-manifest.js).
   if (isAppIconPath(url.pathname)) return serveAppIcon(request, url, env);
   // The shell (assets/sw.js), which keeps the guide for reading offline.
