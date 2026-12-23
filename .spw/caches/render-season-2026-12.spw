@@ -2,7 +2,7 @@
 #
 # operation: cache | fixity: tending
 # What the December renders and the creator's scans say together, and what to build from them.
-# Direction only. No page, stylesheet or worker has changed from this file yet.
+# The direction, and since 2026-12-23 what has landed from it (see landed).
 
 #>render_season_2026_12
 #:cache #!season #!direction
@@ -50,7 +50,7 @@ expression = ^season[2026_12]{ ground(render) & figure(hand) & light(one) }<foli
   ground = `a render, tiled, darker lower on the page`
   figure = `the creator's cutouts and scans, never boxed in a white card`
   sheet = `paper that hugs its own lines, so the edge steps with the words`
-  letter = `Spwashi Hand for display, Newsreader for reading, mono for marks`
+  letter = `Newsreader for titles and reading, mono for marks. The creator's hand is for emphasis: living concepts first, then one word in a title. Arrangements are designed from many sheets, never lifted from one.`
   light = `one lamp per page, from the top`
   floor = `soil threads under the footer, the section's street standing on it`
   square = `the small picture unit, from squares painted in Chicago bars; borrow the shape, credit no square to the creator unless it plainly is theirs, since some are the community's`
@@ -58,7 +58,7 @@ expression = ^season[2026_12]{ ground(render) & figure(hand) & light(one) }<foli
 }[reg=facet]
 
 ^"section_materials"{
-  .note: "draft pairing, one material and one reason each; judge in the browser in day and night"
+  .note: "the draft, one reason each; the pairing in use is public/css/tokens/surfaces.css"
   home = `mineral rings: each ring farther out by one ratio`
   about = `stone ferns: each branch repeats the whole`
   topics = `leaf skin: cells that lock`
@@ -119,7 +119,7 @@ expression = ^season[2026_12]{ ground(render) & figure(hand) & light(one) }<foli
 }[reg=facet]
 
 ^"why_the_site_reads_flat"{
-  .note: "read in code 2026-12-22, not yet changed"
+  .note: "read in code 2026-12-22; all six were closed on 2026-12-23, when the nine stored palettes were retired and depth began to read the room. The method stays useful: ask which rule wins before adding one."
   f1 = `--semantic-accent always resolves, so route accents written as fallbacks never show`
   f2 = `palette-depth.css sets depth on :root while surfaces set their probes on body`
   f3 = `one rule there gives 185 of 218 pages the same cedar palette`
@@ -132,12 +132,22 @@ expression = ^season[2026_12]{ ground(render) & figure(hand) & light(one) }<foli
 
 ^"kept_pieces"{
   where = `public/images/renders/_raw/season-2026-12, local and untracked: 28 seamless tiles, 6 frame parts, 68 die-cut figures of which about half are clean, 39 cutouts, the job list and the cutting tools`
-  cutter = `scripts/cut-render.mjs with scripts/lib/render-cuts.mjs: written, untracked, no tests yet`
+  cutter = `scripts/cut-render.mjs with scripts/lib/render-cuts.mjs: in the repo, no tests yet`
   provenance = `Every image that ships gets a sidecar naming its generator. Profile and moodboard codes stay out of public files.`
 }[reg=facet]
 
+^"landed"{
+  places = `twenty rooms, each on its own material, with one lamp and one sheet; math and film moved out of the topics room into their own`
+  inks = `eight operator inks deepened by day, so every operator reads in every room; what the runtime guesses no longer recolors anything`
+  lens = `every switch is one line: craft[ .tactile ^fragments ~svg @collaboration ]`
+  tree = `.paper-tree: cut paper on the room's tile, joined by grains. Home opens on eight pieces; craft answers its exercise with the five sheets that carry the creator's mark.`
+  street = `.paper-street: the wrapped street stands where the teal house stood on services, and its five doors are the five offers`
+  inlay = `.inlay: a page's own name filled with the room's material`
+  packets = `tools/midjourney/#reference-packets: someone, an event, a scan and a render become one prompt for Midjourney or Grok Imagine`
+}[reg=facet]
+
 ^"queue"{
-  q1 = `Openings on home, craft and services, with the lens as a line of Spw and the teal house retired`
+  q1 = `Done 2026-12-23: openings on home, craft and services, the lens as a line of Spw, the teal house retired`
   q2 = `Section materials, one light, hand lettering for display; contrast read from painted pixels at 390 and 1280, day and night`
   q3 = `Cutouts turned upright, placed as figures, then the prompt tree with particles as its connective material`
   q4 = `The new year page, then the film's reading room`

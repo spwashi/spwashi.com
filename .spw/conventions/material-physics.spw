@@ -49,6 +49,36 @@ expression = %canopy(arrival) ^ %material{ transmission, specular, blur } ~> .su
   probe: `grep -rn -- "--material-" public/css/tokens/core.css`
 }
 
+^"place"{
+  ~#note: "The third part, named 2026-12-23: what the paper is lying on. Without it every room was the same cream."
+  place: ground[room]{tile.deep.signal.spark.sheet}
+  owner = `public/css/tokens/surfaces.css`
+  selects = `the root, by the page's own data-spw-surface; each room gives day values, and night is derived from them`
+  divides = #{
+    place = `material and hue`
+    seat = `value: how much lighter a sheet is than its ground`
+    component = `an edge`
+    operator = `one constant hue, at the size of a mark`
+    reader = `the lamp: from above, one to a page`
+  }
+  ~#law: "a hue arrives with a material or with an operator; a component never brings its own"
+  ~#refuse: "a fallback as a palette: var(--x, teal) never shows teal while --x resolves, which is how the route accents were lost"
+  inks = #{
+    handle = `an operator inks what you can take hold of: a link, a button, a mark`
+    region = `a paragraph, card or section that names an operator keeps the room's ink`
+    guess = `what the runtime infers (role cluster, substrate, phase) may say how solid a thing is, never its color`
+    floor = `4.5 to 1 for every operator, signal and spark on the softest sheet of every room, day and night`
+  }
+  shadow = `belongs to what casts it, and is never inherited`
+  highlight = `the lamp is the only one; no sheet carries a white rim of its own`
+  tests = #[
+    `Take the tile away: the page still reads.`,
+    `Capture it in grey: the sheet nearest the lamp is still the lightest.`,
+    `scripts/tests/place-inks.test.mjs reads both token files and names any pair under the floor.`,
+    `Count colored literals under public/css/components: 482 on 2026-12-23, and the count only falls.`
+  ]
+}
+
 ^"states"{
   ~#note: "Two, not many. A material at rest and a material lifted."
   rest = `--material-shadow-rest`

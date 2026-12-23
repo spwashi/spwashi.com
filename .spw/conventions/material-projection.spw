@@ -99,7 +99,7 @@ expression = declaration[spw]{channel.register.dispatch}<html>
     `if it names a reading posture rather than an effect, it wants canon and prose, not a selector`
   ][reg=set]
   ~#antipattern(the inert pair): "an opt-in attribute guarding an effect that is already unconditional. Both failures hide each other — nobody notices a dead attribute when the thing it should control is on everywhere."
-  ~#measured: `data-spw-micro-world was stamped on 5 routes, selected nothing, and named a layer painting on all 594`
+  ~#measured: `data-spw-micro-world was stamped on 5 routes, selected nothing, and named a layer painting on all 594; the attribute and the layer were removed on 2026-12-23`
   ~#rule(projection): "a .spw declaration should state the channel and the register; the attribute name is the least interesting part and the easiest to get back"
 }
 

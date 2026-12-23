@@ -50,6 +50,15 @@ expression = ~drawer[2026_12]{ grounds & cutouts & scenes & strips }<page>
   descent = `Light falls as the page goes down (page_length_descent). Depth is brightness before it is hue.`
 }[reg=facet]
 
+^"memes"{
+  .note: "Renders with room for someone else's joke. The caption is the reader's; we ship the picture and the space. Ids are the first eight of the job."
+  blank_paper = #{ "305fe722": "a blank sign", "66cef448": "a banner", e93c84bc: "a label", "35b3496b": "speech bubbles in eight materials" }
+  straight_faces = #{ a893373b: "a sea slug at a clerk's window", "3015c9ab": "a very small committee", "5ae89e9a": "an otter sits a pipe exam", "2b17eeb8": "a badger mechanic", ef9683af: "a mime folds dough" }
+  small_company = #{ aceb72f5: "raccoon and goose at a taco counter", e31efe77: "pigeons play records", "1da413af": "flying squirrel burglars", "47c4d40e": "a dragon reading", cc34092a: "the animals' diner", d4d59733: "a dorm kitchen at three in the morning" }
+  loose_2026_12_21 = #{ cat_message_wall: "a cat looks over a wall of messages; the widest eyes in the set", eggshell_cap: "a violet bird wears half an egg in a shop aisle", egg_to_orbit: "one egg in four panels, lit from inside until it is a galaxy", mushroom_lookout: "a frog under a red cap watches a snowy town", mushroom_scale: "two friends on a scale, a star in the other pan", egg_sticker_shadow: "a clear dragon sticker and the shadow it throws", globe_station: "a town in a glass globe; its painted sign reads boonhonk" }
+  first_use = `texture.website's table: pick a picture, lay your words on it, pass it on`
+}[reg=facet]
+
 ^"rules"{
   figure = `The creator's own art leads. A render is the ground or the scene, never the hand.`
   type = `Newsreader carries titles and reading. The creator's lettering is for emphasis: living concepts first, then one word in a title.`

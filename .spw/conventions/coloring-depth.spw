@@ -39,7 +39,7 @@
 }
 
 ^"palette_depth_ladder"{
-  definition: "Atmospheric material derived from --spw-palette-probe-1..4 and resonance bias."
+  definition: "Atmospheric material derived from --spw-palette-probe-1..4 and resonance bias. Until a visitor picks a palette the probes are the room's own: its signal, its spark, the material in shadow, the material in light."
   tokens: #[`--spw-palette-depth-shadow`, `--spw-palette-depth-mid`, `--spw-palette-depth-highlight`, `--spw-palette-depth-wash`, `--spw-palette-depth-glow`, `--spw-palette-depth-field`][reg=set]
   strength: `--palette-depth-strength` modulated by `data-spw-color-tuner` and `data-spw-high-contrast`
   surfaces: #[`.vibe-widget`, `.palette-probe`, `.spw-shell-theme-utility`, `.spw-shell-resonance-utility`][reg=set]

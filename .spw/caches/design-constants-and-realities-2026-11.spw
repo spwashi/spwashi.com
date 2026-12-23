@@ -64,6 +64,7 @@ contents = #[
   motion = `prefers-reduced-motion`
   reading = `how much the reader asks for: semantic density, legibility, copy depth, the reading groove`
   role = `what the element is for: ground control, pocket chrome, an inline target, a seam, a card (CLAUDE.md; component taxonomy)`
+  place = `which room of the site this is: the page's data-spw-surface, read on the root by tokens/surfaces.css (added 2026-12-23; the law is @material_physics#place)`
   none = `a universal constant: nothing re-binds it`
 }[reg=facet]
 
@@ -126,6 +127,7 @@ contents = #[
     move = `description never paints: an attribute the runtime infers may set custom properties at most; borders, fills, edges and pseudo content key on authored classes and attributes`
     first_slice = `the card baseline drops [data-spw-component-kind] (always runtime); the role edge keys on frames and cards, or retires`
     gate = `a demo at 390 and 1280 for the creator's look: Home loses up to 189 hairlines and the paint component-kind adds to 13 elements`
+    landed = `2026-12-23: the card baseline reads authored kinds only, the profiler no longer writes a filler kind, and the kind mirror runs one way. No box arrives after first paint on the craft page.`
   }[reg=facet]
   p2 = .{
     move = `one control size, re-bound by body and role: compact by default, the coarse pointer lifts ground controls, pocket and inline keep their own`

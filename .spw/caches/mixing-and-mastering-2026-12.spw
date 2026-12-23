@@ -1,0 +1,58 @@
+# Mixing and mastering, as a way to give a page depth
+#
+# operation: cache | fixity: experimental
+# A working model for whoever tunes a page. It is not a theme: no visitor should meet a fader.
+
+#>mixing_and_mastering_2026_12
+#:cache #!light #!depth #!performance
+#:operation #!cache
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@place_table: ~"../../public/css/tokens/surfaces.css"
+@material_physics: ~"../conventions/material-physics.spw"
+@render_season: ~"./render-season-2026-12.spw"
+
+operation = "cache"
+fixity = "experimental"
+source = "creator, 2026-12-22: reflect on mixing and mastering as a concept and aim for more performant visual depth"
+
+expression = depth[page]{ ground & sheet & figure }<one last pass>
+
+summary = `Mixing gives every layer one job. Mastering is a single pass over the whole, done last and done the same way on every page. The site had been adding an effect to each layer and never making the pass.`
+
+^"mix"{
+  .note: "one job per layer; the word on the left is the console's, the job on the right is the page's"
+  level = `Value contrast. One thing on a screen is loudest: the darkest mark on the lightest sheet.`
+  pan = `Position. Two loud things sit apart, never one on top of the other.`
+  equalizer = `Each layer keeps its own range of detail. The ground holds the soft, low detail; the sheet holds none; type holds the highs. Where words cross the ground, the veil cuts the ground's range beneath them.`
+  compressor = `A cap on the ground's contrast, so its brightest vein stays under the quietest word.`
+  reverb = `One shadow shared by everything in the room: near is short and dry, far is long and soft.`
+  ducking = `When one thing speaks, the rest dips. Hover, focus and a selected lens are the only voices allowed to ask for it.`
+}[reg=facet]
+
+^"master"{
+  chain = `the lamp from above, the veil over the ground, the range between ink and paper`
+  where = `The place table on the root. No component has its own lamp.`
+  rooms = #[ `at 390 px`, `in greyscale`, `by squinting`, `page after page, the way an album is checked for level` ]
+}[reg=facet]
+
+^"measured_2026_12_22"{
+  .note: "three interleaved runs each; drawn in software, so read the ratio and not the milliseconds"
+  blur = `Blurring behind sheets that were already 97 percent solid cost 68 ms a frame. Without it the same scroll drew in 23 ms.`
+  overlays = `Gloss, resting rings and seam rails cost nothing that could be measured. They left because they said nothing.`
+  before = `Twelve first screens: mean chroma 0.010, 92 percent grey.`
+}[reg=facet]
+
+^"cheap_depth"{
+  buys_most = `A small tile that repeats, one shadow, one veil, and a real difference in value between ground and sheet.`
+  buys_least = `Blur, glow, a second border, a gradient too faint to see.`
+  order = `Take a layer away first. Add one only when the row above it is already doing its job.`
+}[reg=facet]
+
+^"probes"{
+  #>wonder_mute
+  ?["Mute one layer at a time. Which one does nobody miss?"]
+  #>wonder_album
+  ?["Lay twelve first screens side by side. Is one of them shouting, and is it the one that should?"]
+}
