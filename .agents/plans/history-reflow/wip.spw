@@ -1,4 +1,4 @@
-# Review 2026-11-06 — two open questions for the creator, the symbol table here and the subject length in index.spw; the grammar, method and rebase recipe stay in PLAN.md.
+# Review 2026-12-22 — recorded 2,718-commit / 1,927-episode census (26c13200b) and added Lane B commits HR1 (quarterly 2027 episode digest) and HR2 (subject symbol table).
 # wip — history-reflow
 #
 # Questions the commit grammar cannot answer from the tree alone.
@@ -16,6 +16,7 @@
 @patch_consolidator: ~"../../skills/patch-consolidator/SKILL.md"
 @operator_table: ~"../../../public/js/kernel/operator-detection.js"
 @index: ~"./index.spw"
+@episodic_2027: ~"../../../.spw/caches/episodic-commit-history-2027-2026-12.spw"
 
 operation = "cache"
 fixity = "tending"
@@ -41,17 +42,19 @@ fixity = "tending"
  >>[2026-11-06 12:32] probe — wonder_history_reflow_symbols: since 2026-09-01, &[ 198, +[ 177, ~[ 170, .[ 155, ![ 98, ^[ 46, =[ 21, -[ 5, ?[ 4, !fix[ 4. Since 2026-10-12 the lead changed: ~ 59, + 52, = 12, ^ 8, . 8, & 5, - 4. The expect held; - and !fix are new since the question was written.
  >>[2026-11-06 12:34] plan — proposal for wonder_history_reflow_symbols, offered as commit.operator_reading, not chosen: read each symbol through its type in operator-detection.js (& subject, . ground, ~ potential, ! action, ^ integration, = binding, ? wonder) and name + and - as the two that are not operators, so every subject line teaches one operator. Some already fit (^[runtime] Align module ownership; =[manifest] Stamp the expression manifest); others would not (&[plans] Archive forty plans). Which reading the table takes is the creator's.
  >>[2026-11-06 12:36] probe — wonder_history_reflow_subject_length: 133 of 150 subjects since 2026-10-12 pass 72 characters; mean 106, longest 189; August was 73 of 338, mean 65. The expect held. Rule left as written; the wonder sits in index.spw.
+ >>[2026-12-22 16:45] align — Linked episodic-commit-history-2027-2026-12.spw (26c13200b: 2,718 commits, 1,927 structured #[episode] blocks, 70.9% coverage across 7 arcs) and added interleaved Lane B commits HR1 (quarterly #[episode] digest script for 2027 13/26 almanac closes) and HR2 (subject symbol table) in PLAN.md while staying under the 200-line open-first budget.
 }
 
 ^"open"{
  symbols = ~"./wip.spw#wonder_history_reflow_symbols"
  subject_length = ~"./index.spw#wonder_history_reflow_subject_length"
+ episode_compression = ~"../../../.spw/caches/episodic-commit-history-2027-2026-12.spw#wonder_2027_episode_compression"
 }
 
 ^"cache"{
- ~#status: "waiting"
- ~#next_commit: "+[history] Say what each subject symbol means here, in one table beside the grammar"
- ~#files_hot: ".agents/plans/history-reflow/PLAN.md, .agents/skills/patch-consolidator/SKILL.md"
- ~#gate: "the creator's call on what each symbol means on this site, and on whether the 72-character subject stands"
- ~#last_stream: "2026-11-06"
+ ~#status: "implementing"
+ ~#next_commit: "HR1 — +[history] Add quarterly #[episode] digest script for 2027 13/26 almanac closes (W2 · Lane B)"
+ ~#files_hot: ".agents/plans/history-reflow/PLAN.md, .agents/skills/patch-consolidator/SKILL.md, .spw/caches/episodic-commit-history-2027-2026-12.spw"
+ ~#gate: "nothing for HR1; HR2 waits on the creator's call on wonder_history_reflow_symbols and subject_length"
+ ~#last_stream: "2026-12-22"
 }

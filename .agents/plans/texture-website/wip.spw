@@ -1,4 +1,4 @@
-# Review 2026-11-17 — hot notes for texture.website: T1-T5 technique curriculum, collectible slot-handle syntax parity with attention.productions, and number-theory tile ratios.
+# Review 2026-12-22 — December jazz-pool, social presets, radial seed geometry, and living-material slices landed (a68435887, 599312c57, 6159750e2); TW1-TW4 interleaved in Lane C.
 # wip — texture-website
 #
 #>plan_texture_website_wip
@@ -23,6 +23,7 @@ fixity = "tending"
 
 ^"stream"{
  >>[2026-11-17 13:37] align — Created sibling wip notebook beside PLAN.md and refined collectible syntax affordances after reviewing attention.productions/src/compose.js and the active dirty worker patterns (unmodified here). Today texture.website emits ~material[light, wear, process]{~layer} in spwLayersNode while (scene) and <format> live only in external ladders, lacking compose.js's <a class="slot"> inline scrubbers and MARK_OP/BRACKET_OP data-op parity. Next slice extends T1-T5 with T6: full four-slot Spw cards (~material[...]{layer}(scene)<format>), script-off slot links + drag scrubbers, #spw64= round-trip with spw.quest/pivot and factshift.center, and rational/modular tile geometry parameters.
+ >>[2026-12-22 16:45] land — Recorded December texture.website landings (a68435887 shared radial symmetry geometry, 599312c57 typography/mode-tempo/social-framing/UI jazz pool, 6159750e2 distinct living-material slice cuts) and added interleaved Lane C commits TW1-TW4 in PLAN.md (T1-T2 scripts-off pivots, T6 four-slot handles, laws.json/vocabulary.json bridge to factshift FS5, and T4 V8.2 --sref hue-bias session).
 }
 
 ^"open"{
@@ -31,8 +32,8 @@ fixity = "tending"
 
 ^"cache"{
  ~#status: "implementing"
- ~#next_commit: "~[texture] Complete T1-T2 (tile & exclude pivots as scripts-off links) and expose collectible four-slot Spw cards with MARK_OP/BRACKET_OP parity (T6)"
- ~#files_hot: "workers/texture-website/src/vocabulary.js, workers/texture-website/src/raster.js, workers/texture-website/carry.mjs, workers/texture-website/assets/texture.js"
- ~#gate: "T4 Midjourney session (~/.spw cache wonder_texture_hue_bias) waits on the creator; T1-T3 and T6 design specs wait only on browser preview"
- ~#last_stream: "2026-11-17"
+ ~#next_commit: "TW1 — ~[texture] Add tile and exclude pivots as scripts-off curriculum links (W1 · Lane C)"
+ ~#files_hot: "workers/texture-website/src/vocabulary.js, workers/texture-website/carry.mjs, workers/texture-website/assets/texture.js"
+ ~#gate: "nothing for TW1 or TW3; TW2 needs browser preview; TW4 waits on creator V8.2 session (wonder_texture_hue_bias)"
+ ~#last_stream: "2026-12-22"
 }

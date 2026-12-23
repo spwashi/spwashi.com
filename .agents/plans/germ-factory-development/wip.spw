@@ -1,4 +1,4 @@
-# Review 2026-12-06 — active wip notebook; G1.1, G1.2, G1.3, and G2.1 landed (4de97e455, 24ef995a9); G2.2 is next.
+# Review 2026-12-22 — active wip notebook; G1.1-G1.3 and G2.1 landed (4de97e455, 24ef995a9); added G2.4, G3.3 (Germ Foil meme cards), and G3.4 (score-free draft/prop bridge) interleaved in Lane A W1-W4.
 # wip — germ-factory-development
 #>plan_germ_factory_development_wip
 #:operation #!prime
@@ -9,6 +9,7 @@
 @index: ~"./index.spw"
 @experiential_audit: ~"../experiential-audit/PLAN.md"
 @metamaterials_germs: ~"../../../.spw/caches/metamaterials-charge-germs-2026-12.spw"
+@germs_meme_ecology: ~"../../../.spw/caches/germs-meme-gaming-ecology-2026-12.spw"
 
 operation = "prime"
 fixity = "experimental"
@@ -17,18 +18,20 @@ fixity = "experimental"
   >>[2026-12-06 08:10] observe — Opened germ-factory-development as a standalone plan strictly separated from experiential-audit, page-cluster-ontology-audit, and component-cluster-biology-audit. Grounded in Dec 1 129-germ ledger defects (gr_003-gr_007, ca_007) and framed as a closed-loop operational Spw factory across ten atomic commits (G1.1-G4.2).
   >>[2026-12-06 17:13] align — Split component-snapshots.mjs into scripts/lib/snapshots/{cli,measure,outputs,prepare}.mjs (02895aeb9) and landed G1.1 (gr_004, navigationRouteForJob drops visual:plan --profile germs from 136 to 116 navs) + G1.3 (ca_007, isLineScaleClip allows 36x16 compact/linguistics component clips) in 4de97e455. Verified 71/71 in visual-capture-plan + wander-batch tests.
   >>[2026-12-06 17:22] align — Landed G1.2 (settleBeyondViewportCompositor in scripts/lib/snapshots/prepare.mjs) and G2.1 (canonicalOperatorType backed by operator-detection.js in visual-capture-germs.mjs, all 39 aliases tested) in 24ef995a9, and extracted scripts/lib/snapshots/{geometry,nightly}.mjs in b6090868a (95/95 tests pass).
+  >>[2026-12-22 16:45] align — Linked germs-meme-gaming-ecology-2026-12.spw (26c13200b) and expanded PLAN.md with interleaved Lane A slices G2.4 (authored data-spw-semantic-expression germ seeds), G3.3 (paired Germ Foil proof-card memes in cards/index.html), and G3.4 (score-free orphan-rescue drafts and Town prop cards); G2.2 (%honesty_delta + ownMaterial clearing 128/129 gr_006 nulls) stays first in W1.
 }
 
 ^"open"{
   operational_ir = ~"./index.spw#wonder_germ_factory_operational_ir"
   scripts_off_diff = ~"./index.spw#wonder_germ_factory_scripts_off_diff"
   peer_germs = ~"./index.spw#wonder_germ_factory_peer_germs"
+  meme_cards = ~"../../../.spw/caches/germs-meme-gaming-ecology-2026-12.spw#wonder_germs_meme_cards"
 }
 
 ^"cache"{
-  ~#status: "implementing — G1.1, G1.2, G1.3, and G2.1 landed; G2.2 next"
-  ~#next_commit: "G2.2 — ^[germs] Record scripts-off, material, and bundle germ fields"
-  ~#files_hot: "scripts/lib/visual-capture-germs.mjs, scripts/lib/visual-capture-germ-keeping.mjs"
-  ~#gate: "verify scripts-off parity delta and owned-material fields in visual-capture-germs.test.mjs"
-  ~#last_stream: "2026-12-06 17:22"
+  ~#status: "implementing"
+  ~#next_commit: "G2.2 — ^[germs] Record scripts-off, material, and bundle germ fields (W1 · Lane A)"
+  ~#files_hot: "scripts/lib/visual-capture-germs.mjs, scripts/lib/visual-capture-germ-keeping.mjs, cards/index.html"
+  ~#gate: "nothing for G2.2-G2.4; creator look for G3.3 (Germ Foil proof cards) and G3.4 (play/prop bridge)"
+  ~#last_stream: "2026-12-22"
 }

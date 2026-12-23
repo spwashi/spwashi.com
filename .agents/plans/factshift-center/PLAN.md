@@ -1,6 +1,7 @@
 # factshift.center
 
-**Status 2026-11-26.**
+**Status 2026-12-22.**
+- **2026-12-22 (carried in `2212882ad`, live deployed — app & deploy hashes in pins below):** Architectural cockpit polish (warm limestone `#72706b` drafting field with 28px dot grid and unified smoked-obsidian/brass corner chrome across `#title`, `#held-expressions`, `#focal-square`, `#mode-menu`, and `[...]`), Spw-native menus (`.make`, `@select`, `?inspect`, `>prompt`, `^arrange`, `$store`, `~feel`, `!move`; 3-cluster mode rail; contiguous verb-cabinet clusters), `%cluster` kinship physics (`cluster-physics.ts`) with `0.38` wall absorption that respects authored anchors, and 9 parse-verified metaphysical component operads (`head[mode]{ body }<lens>`) with `[mode]`/`<lens>` pivots, 4 algebraic joins (`~>`, `&`, `~`, `crawl`), `!stage` to canvas, and `>midjourney` / `*concept_art` / `.spw` prompts. Abstract design direction cached in [factshift-abstract-design-direction](../../../.spw/caches/factshift-abstract-design-direction-2026-12.spw) (`827229c89`). Next interleaved commits (Lane C, W1–W4): **FS1** (anatomy-drop preview/release parity & UTF-16 span resolution) and **FS2** (P0 `claimedPointer` & corner-only container resize), followed by **FS3** (clean still-plate mode feeding `midjourney-design-concepts` **MJ6**), **FS4** (`%cluster` dashed halos), **FS5** (`=material` ground pivots), and **FS6** (`=bind[reflexive]` live operad binding).
 - **2026-11-27:** the site carries the one-compass build (app hash in the pins), built from a clean worktree so the checkout's uncommitted scene-tune work stayed out. [INTERACTION.md](./INTERACTION.md) Four constants.
 - **2026-11-27, later:** the other session's interrupted work is finished and carried (mark seats and contours, the scene tune with `?scene=`, ↑ on the hash copying the stage with no visible button), and landmarks answer in place of most notes (INTERACTION.md, Accessibility and annotation). Live, probed headless on factshift.center; app and deploy hashes in the pins.
 - **2026-11-27, evening:** live (app and deploy hashes in the pins). The frame's edge lights only for a held hand, at the hold time chosen in [...] (quick, deliberate, slow), and goes dark on lift. With one line held, the left edge walks its layers and the right reads the layer's strata. A link takes two taps. The [...] menu leads with the moment's rows. The corner strip keeps clear of the lens on a phone. [INTERACTION.md](./INTERACTION.md), Four constants and Devices.
@@ -13,7 +14,7 @@
 
 *Status 2026-11-08, as it stood:* The site now serves two things around the snapshot. One is the canvas's offline shell (`58db05a9`). The other is its installed face: the snapshot's manifest with the site's description, any orientation, a launch handler and two shortcuts, plus a theme color, an iOS icon and a link preview in the head (`src/manifest.js`). The app's `main` fast-forwarded `edge-history` on 2026-11-08 (hash in pins below). Another session's uncommitted work from 2026-11-06 (tie modes, camera zoom from the focal square, line stepping, a formatted print face) is preserved whole on branch `wip/other-session-2026-11-06` (pins below) and restored in the checkout as uncommitted changes. Its three overlapping files were then reconciled there by device (uncommitted): its 72px side band carries history steps on touch, and its print face is the prompt at rest on a coarse pointer while a fine pointer keeps the painted editor (`wonder_factshift_devices`). *Was, on 2026-11-06:* nothing had moved in either repository since 2026-10-30. The snapshot in `workers/factshift-center/version.json` is the app's last commit, the `revision` it records, carried on the site as `aece505a`; the app's own hashes resolve only in `workers/factshift-center/app` (gitignored here), so they sit in the pins below. factshift.com is the prototype, settled October 2024; factshift.center examines which concepts a particular set of physics can represent (*The difference*, below, in the creator's words). Next on the canvas: slice 5, one reading from the workbench in place of the app's second slot reader; slice 1a and slice 2 need no gate. Interaction depth is in [INTERACTION.md](./INTERACTION.md) and is not yet a patch. Deploy remains the creator's.
 
-**Related:** [the UI model](../../../.spw/surfaces/factshift-center.spw) (the canvas as the site's .spw tree holds it: decisions apart from readings, and known gaps) · [aperture re-derivation](../../../.spw/caches/factshift-aperture-rederivation-2026-11.spw) (six distributed principles & symmetric grain aperture) · [ecosystem round-trip](../../../.spw/caches/ecosystem-roundtrip-architecture-2026-11.spw) · [planes/pivots/ontologies audit](../../../.spw/audits/ecosystem-planes-pivots-ontologies-2026-11.spw) · [spw-quest](../spw-quest/PLAN.md) (its pivot and construct cards can open a line here) · [spw-inquiry-loop](../spw-inquiry-loop/PLAN.md) (parser releases, the capability ledger) · [brace-semantics](../brace-semantics/PLAN.md) (`[ ]` as a frame) · [spw-metaphysical-language](../spw-metaphysical-language/PLAN.md) (depth passes) · [ecosystem-architecture](../ecosystem-architecture/PLAN.md) (peers).
+**Related:** [the UI model](../../../.spw/surfaces/factshift-center.spw) (the canvas as the site's .spw tree holds it: decisions apart from readings, and known gaps) · [abstract design direction](../../../.spw/caches/factshift-abstract-design-direction-2026-12.spw) (2026-12-22 drafting ground, Spw-native menus, `%cluster` physics, 9 cockpit operads, and H1–H4 evolution tracks) · [aperture re-derivation](../../../.spw/caches/factshift-aperture-rederivation-2026-11.spw) (six distributed principles & symmetric grain aperture) · [ecosystem round-trip](../../../.spw/caches/ecosystem-roundtrip-architecture-2026-11.spw) · [planes/pivots/ontologies audit](../../../.spw/audits/ecosystem-planes-pivots-ontologies-2026-11.spw) · [spw-quest](../spw-quest/PLAN.md) (its pivot and construct cards can open a line here) · [spw-inquiry-loop](../spw-inquiry-loop/PLAN.md) (parser releases, the capability ledger) · [brace-semantics](../brace-semantics/PLAN.md) (`[ ]` as a frame) · [spw-metaphysical-language](../spw-metaphysical-language/PLAN.md) (depth passes) · [ecosystem-architecture](../ecosystem-architecture/PLAN.md) (peers).
 
 operation: align (the app's canvas with the workbench's reading of a line)
 
@@ -28,8 +29,12 @@ A waiting shell is now offered (`A new canvas is saved`, `Reload to use it`) rat
 - The app is TypeScript and Vite, with a d3 v7 force simulation drawn in SVG. It compiles the workbench from source through two aliases, `spw-workbench/runtime` and `spw-workbench/parser`, both pointing into its own submodule.
 
 ```text
-pins (2026-11-26; app hashes resolve in workers/factshift-center/app, deploy versions outside the repository)
-app carried    4dd6511 (2026-11-28: the menu makes way for what it sows, a step stays in its file, each held line
+pins (2026-12-22; app hashes resolve in workers/factshift-center/app, deploy versions outside the repository)
+app carried    0784b57 (2026-12-22: 9 parse-verified cockpit operads, [mode]/<lens> pivots, 4 algebraic joins,
+               !stage, >midjourney/*concept_art/.spw prompts; 277/277 app tests; carried in 2212882ad, live 94488ed9)
+               d9d746a (2026-12-22: warm limestone #72706b ground + 28px grid, obsidian/brass corner chrome,
+               Spw-native menus, %cluster kinship physics + 0.38 wall absorption; carried in 2212882ad)
+               4dd6511 (2026-11-28: the menu makes way for what it sows, a step stays in its file, each held line
                fitted, mark seats in the language's colours from the shell's palette; not deployed)
                61d5bfd (2026-11-28: a realistic file arrives whole on a phone; title in three lines, strip in its
                width, the reading framed above the strip, step arrows 1.9rem under a thumb; deployed 2026-11-28)
@@ -43,7 +48,8 @@ app history    f06caf5 -> 8de4f19 (edge-history), 8fbfef2 (wip/other-session-202
                dbb44f8 (body laws & folds), 76ad8b4 (particles/molecule/well, carried in 525e3613),
                bd2e7ad (hand on body & summaries), c4b0ca1 (summary overflow fix, carried in 7214c6e8),
                517c036 (arrival/pins/trail/surfaces), 253b949 (doc paste & tactile chrome)
-deploy pins    ecdf9aa0 (2026-11-06, snapshot 4995915c), e00fe5aa (2026-11-09, snapshot 525e3613),
+deploy pins    94488ed9-7951-438b-b10c-4533224040cd (2026-12-22, snapshot 2212882ad, app 0784b57: cockpit + operads),
+               ecdf9aa0 (2026-11-06, snapshot 4995915c), e00fe5aa (2026-11-09, snapshot 525e3613),
                2fbb2287 (2026-11-09, snapshot 7214c6e8), 629c2efb (2026-11-10, site rev 4),
                62bef6e9 (2026-11-27, snapshot 9b32e963, one compass),
                e000f54c (2026-11-27, snapshot 3e08cde7, app fcd21f0: seats, scene, landmarks answer),
@@ -369,6 +375,19 @@ Full analysis: [factshift-aperture-rederivation](../../../.spw/caches/factshift-
   - **Ladder:** snaps on release to the canonical 4-rung cross-host ladder `quiet -> lean -> hold -> saturate` (one live receipt naming brace + rung; clears on next act). `forces.charge` remains exclusively owned by `Shift+wheel` and Reflex.
 - **P4 — Surface kept-line memory:** Elevate `spw-kept.ts` (`localStorage`) from an invisible side-effect inside the Spw panel into a legible, clearable memory strip with perspective color and diff/restore (`⇆`), respecting the `L1` vs `L2` boundary.
 - **P5 — Slice 5 typed reader release:** Replace the March 2026 workbench submodule + prerelease vendor reader once upstream ships `.d.ts` `typed_variants`, `spw.pivots/1`, `operator_table`, and `grainsAt` ([stage-and-physics](../../../.spw/reviews/upstream-workbench-recommendations/stage-and-physics.spw) ranks 6–8).
+
+## Proposed Commits (Interleaved · Lane C)
+
+Coordinated in [ecosystem-architecture](../ecosystem-architecture/PLAN.md#interleaved-implementation-matrix-2026-12---2027-q1). App commits land in `workers/factshift-center/app` first, then carry cleanly via `node workers/factshift-center/carry-snapshot.mjs`; deploy remains the creator's.
+
+| ID | Wave | Proposed subject | Touch & gate | Verify |
+|---|---|---|---|---|
+| **FS1** | W1 | `=[spw] Unify anatomy-drop preview/release & per-occurrence UTF-16 spans` | App `src/js/modes/spw/held-line.ts`, `src/js/modes/spw/line-anatomy.ts`, `test/` (closes preview vs drop drift and duplicate-word span ambiguity). Gate: none. | `npm --prefix workers/factshift-center/app test` |
+| **FS2** | W1 | `=[ui] Arbitrate horizontal gestures via claimedPointer and corner-only resize` | App `src/js/ui/body-gestures.ts`, `src/js/ui/gestures.ts`, `src/js/ui/held-expressions.ts` (P0 horizontal hygiene; retires redundant `#held-expressions` swipe). Gate: 390px touch probe. | `npm --prefix workers/factshift-center/app test` |
+| **FS3** | W2 | `^[ui] Add one-click clean still-plate mode (tuck chrome + =labels[hidden] + aspect frame)` | App `src/js/ui/prompt-card.ts`, `src/js/ui/reading.ts`, `src/css/widgets/prompt-card.scss` (`h3_still_choreography`; hands off clean plates to `midjourney-design-concepts` **MJ6**). Gate: creator look. | `npm --prefix workers/factshift-center/app test && npm run check:workers` |
+| **FS4** | W2 | `~[ui] Render dashed %cluster halos on =contrast[high] and @color selection` | App `src/ts/simulation/cluster-physics.ts`, `src/js/simulation/regions/region-rects.ts` (`h2_cluster_membranes`, `wonder_factshift_cluster_membranes`). Gate: creator look. | `npm --prefix workers/factshift-center/app test` |
+| **FS5** | W3 | `+[ui] Add =material[limestone, vellum, slate, enamel] ground pivots and per-frame heat clocks` | App `src/css/theme.scss`, `src/ts/simulation/forces.ts` (`h1_material_grounds` keeping dark node ink + P1 `spw.quest/src/physics.js` per-frame warm/cool locality). Gate: creator look. | `npm --prefix workers/factshift-center/app test` |
+| **FS6** | W4 | `+[spw] Add opt-in =bind[reflexive] operad roundtrip and P2 orthogonal slot materials` | App `src/ts/spw/prompt-packet.ts`, `src/js/ui/prompt-card.ts`, `src/js/simulation/regions/region-rects.ts` (`h4_live_operad_binding` safe UI posture pivots + P2 `[ ]/{ }/( )/< >` materials). Gate: `wonder_factshift_self_modifying_operads`. | `npm --prefix workers/factshift-center/app test && npm run check:workers` |
 
 ## Open questions
 

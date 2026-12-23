@@ -1,4 +1,4 @@
-# Review 2026-11-16 — hot notes for the shared kit and the set; the landed lines, design considerations, slices and boundaries stay in PLAN.md.
+# Review 2026-12-22 — December radial seed geometry (a68435887), texture jazz pool (599312c57, 6159750e2), mutex V8.2 forge (4cd3763a8), and live factshift/quest deploys recorded; WK1-WK4 queued in PLAN.md.
 # wip — workers-wonder-kit
 #
 #>plan_workers_wonder_kit_wip
@@ -42,6 +42,7 @@ fixity = "tending"
  >>[2026-11-28 05:30] land — attention.productions' state and buttons (creator: "better state handling, button arrangement on attention.productions"). One writer (setShot) for every change: ladders, scrubs, handles, takes, today and the subject; the last kept shot goes on an undo stack forty deep (a gesture's preview never does, a typing burst is one step), with undo and redo buttons and ⌘Z / ⇧⌘Z outside text fields. This tab's takes and the way back to texture.website survive a reload (sessionStorage; a new arrival starts fresh). The card's actions are three named groups (copy: Midjourney, Plain, Spw; shot: undo, redo, roll, today; open: 3-shot beat). A take is named by what it would change ("brass nib", "close-up"; the current one "this shot"). On a phone each ladder is one sideways row with its name pinned and its word centred (on load and on resize), the surface picker on its own line, and a mark keeps its slot on the same line.
  >>[2026-11-28 06:10] land — the set's install marks lit from the upper left (begun by another session, which ran out partway; rounded out here at the creator's word). workers/lib/png.js gains iconLight, a broad upper-left exposure; mutex.buzz's hexagon, wap.mom's π on paper, tealstripesvibes.com's stripes (with a ribbon sheen) and texture.website's weave take it; attention.productions and factshift.center draw from new SVG sources and spw.quest's quest.svg gains a lit ground and a shadowed mark; factshift.center's site revision and spw.quest's shell version move so installed readers fetch the new marks. Rounding out: wap.mom's and tealstripesvibes.com's icons re-rendered from their edited renderers, and spw.quest's _headers restates shell 3. Reviewed before and after at 96px, as a launcher's circle, and at 48px: each silhouette kept, each mark inside the safe circle.
  >>[2026-11-28 07:40] land — attention.productions reads what a link carries (creator: "doesn't handle undefined entries well", "better composite subject and palette handling", "set the subject through the links"). A sender's "undefined", "null" or "NaN" is no word (workers/lib/near-word.js ABSENT, so texture.website reads them the same way); a composite path (/vellum/~moss) is one subject read as texture.website's sentence and keeps its layers on every link and on the way back; subject= sets the subject as written and every address carries it when the path cannot; texture.website's palette is a surface word with a row, a slot, a prompt phrase and a gradient map over the viewfinder. texture.website's frame link carries its layers and palette. Worker audit, slow 4G and CPU x4: every installable host warm-loads entirely from its service worker; factshift.center cold CLS 0.74 and TBT 486ms (its app), texture.website LCP 2.7s behind a module waterfall (modulepreload and a vocabulary preload now), spw.quest FCP 1.56s on 82 KiB of HTML and 160 KiB of preloaded fonts. Scans: scripts/scan-orientation.mjs turns a scan whose whole lettering reads upside down (note decides, tesseract confirms, a confident disagreement stops it), from the master, within each tier's old byte budget; five folios turned, the rest listed to decide. The factshift cabinet folio is the factshift.com interface drawn (creator), and its alt text says so.
+ >>[2026-12-22 16:45] land — Recorded December worker landings: shared radial symmetry seed geometry across mutex.buzz and texture.website (a68435887), texture.website typography/presets/jazz pool (599312c57), living-material slices (6159750e2), mutex.buzz algopunk lock register and Midjourney V8.2 seed forge (4cd3763a8), spw-quest live deploy (version 3db4e7c9-12b4-45a2-a071-e942758983fc at 89154751f), and factshift-center live deploy (version 94488ed9-7951-438b-b10c-4533224040cd at 2212882ad); check:workers passes 444/444. Added interleaved Lane C commits WK1-WK4 in PLAN.md.
 }
 
 ^"open"{
@@ -50,9 +51,9 @@ fixity = "tending"
 }
 
 ^"cache"{
- ~#status: "landed"
- ~#next_commit: "S4 waits on the creator saying which doors have a sentence; the ?spw-shot= return into spwashi.com's image memory and S5 theme record remain next"
- ~#files_hot: "workers/lib/slot-scrub.js, workers/lib/peer-kit.js, scripts/check-workers.mjs, public/js/kernel/gesture-measure.js"
- ~#gate: "S4 waits on the creator saying which doors have a sentence"
- ~#last_stream: "2026-11-27"
+ ~#status: "implementing"
+ ~#next_commit: "WK1 — ~[workers] Close bidirectional from= return legs across peers with scripts off (W1 · Lane C)"
+ ~#files_hot: "workers/lib/set-ring.js, workers/lib/slot-scrub.js, workers/lib/peer-kit.js, scripts/check-workers.mjs"
+ ~#gate: "nothing for WK1; WK2 waits on creator wording for ring doors; WK3 waits on wonder_set_cue_planes; WK4 waits on S7 first landing surface"
+ ~#last_stream: "2026-12-22"
 }

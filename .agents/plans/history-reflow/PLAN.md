@@ -1,6 +1,6 @@
 # Plan: history-reflow
 
-**Status 2026-11-06.** No sequence is pending. The August 2026 reflow ran and was pushed; its sequence, squash table and retrospect live in [HISTORY.md](./HISTORY.md). This plan holds the commit grammar, the reflow method and the rebase recipe; the last rule landed in 6937ddf2 (no operation line in bodies). The grammar holds with no validator: each of the 150 commits since 2026-10-12 opens one `#[episode]{` under a `symbol[scope]` subject. Two questions wait on the creator; see Open below.
+**Status 2026-12-22.** No rebase sequence is pending. The August 2026 reflow ran and was pushed; its sequence, squash table and retrospect live in [HISTORY.md](./HISTORY.md). On 2026-12-22 (`26c13200b`) a full episodic history census was cached in [episodic-commit-history-2027](../../../.spw/caches/episodic-commit-history-2027-2026-12.spw): **2,718 commits** (`1,927` with structured `#[episode]{}` blocks, `70.9%` coverage across seven arcs from 2024–2026; peak churn in 2026-09 at 622 commits). This plan holds the commit grammar, the reflow method, the rebase recipe, and 2027 episodic compression commits (`HR1–HR2`, Lane B). Two creator questions stay open below.
 
 ## Public Goal
 
@@ -84,6 +84,15 @@ a commit that overstates.
 
 - **What each subject symbol means here.** No file on this repo's side says. `wonder_history_reflow_symbols` in [wip.spw](./wip.spw) holds the counts and the workbench table it must not copy. Lands as one table under Message discipline.
 - **Whether the subject length rule still stands.** Message discipline says under ~72 characters, as does `.agents/skills/patch-consolidator/SKILL.md`. 133 of the 150 subjects since 2026-10-12 run longer (mean 106); in August 73 of 338 did. `wonder_history_reflow_subject_length` in [index.spw](./index.spw) asks which one moves. Until it is answered the rule above stands.
+
+## Proposed Commits (Interleaved · Lane B)
+
+Coordinated in [ecosystem-architecture](../ecosystem-architecture/PLAN.md#interleaved-implementation-matrix-2026-12---2027-q1) and [episodic-commit-history-2027](../../../.spw/caches/episodic-commit-history-2027-2026-12.spw).
+
+| ID | Wave | Proposed subject | Touch & gate | Verify |
+|---|---|---|---|---|
+| **HR1** | W2 | `+[history] Add quarterly #[episode] digest script for 2027 13/26 almanac closes` | `scripts/episode-digest.mjs` (proposed) extracting `~[scene]`, `![change]`, `*[verify]` grouped by scope and 13/26 cycle (`≤150L/quarter`, `wonder_2027_episode_compression`). Gate: none. | `npm run sense -- spw && npm run check:local` |
+| **HR2** | W3 | `+[history] Document canonical commit subject symbols beside Message discipline` | `.agents/plans/history-reflow/PLAN.md`, `.agents/skills/patch-consolidator/SKILL.md` (`& . + ~ ! ^ = ? -`). Gate: `wonder_history_reflow_symbols` & `subject_length`. | `npm run audit:plans -- --slug=history-reflow --check && npm run check:agents` |
 
 ## Execution
 
