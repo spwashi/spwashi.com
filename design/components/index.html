@@ -90,7 +90,7 @@
                 >
                     <p id="design-components-lede" class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="design.components.hook.lede" data-spw-semantic-expression="components[machine]{size;name;card;chip}(desk)<attention>">
                         <span id="design-components-lede-machine" data-spw-copy-unit="design.components.hook.lede.machine">A component is a small machine for arranging attention.</span>
-                        <span id="design-components-lede-tap" data-spw-copy-unit="design.components.hook.lede.tap">Tap an underlined word to inspect it.</span>
+                        <span id="design-components-lede-tap" data-spw-copy-unit="design.components.hook.lede.tap">Tap a boxed word to inspect it.</span>
                         <span id="design-components-lede-hold" data-spw-copy-unit="design.components.hook.lede.hold">Hold that word to carry it.</span>
                     </p>
                     <p class="hook-sub">
@@ -877,11 +877,11 @@
                     <article class="spw-panel" id="lens-seat-a">
                         <p data-spw-textual-role="note">as authored · 2×2 when narrow, capsule and feedback line</p>
                         <h3>A · chassis</h3>
-                        <div class="mode-switch" role="group" aria-label="Bench lens A" data-spw-kind="lens" data-spw-operator="mode" data-spw-semantic-expression="bench_a[reading]{sit[open]}">
-                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-a" data-set-mode="reading" aria-pressed="true" data-spw-operator="ground">.reading</button>
-                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-a" data-set-mode="kernel" aria-pressed="false" data-spw-operator="integration">^kernel</button>
-                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-a" data-set-mode="lattice" aria-pressed="false" data-spw-operator="potential">~lattice</button>
-                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-a" data-set-mode="hospitality" aria-pressed="false" data-spw-operator="perspective">@hospitality</button>
+                        <div class="mode-switch" role="group" data-spw-lens-subject="bench" aria-label="Bench lens A" data-spw-kind="lens" data-spw-operator="mode" data-spw-semantic-expression="bench_a[reading]{sit[open]}">
+                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-a" data-set-mode="reading" aria-pressed="true" data-spw-operator="ground"><span class="lens-mark" aria-hidden="true">.</span>reading</button>
+                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-a" data-set-mode="kernel" aria-pressed="false" data-spw-operator="integration"><span class="lens-mark" aria-hidden="true">^</span>kernel</button>
+                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-a" data-set-mode="lattice" aria-pressed="false" data-spw-operator="potential"><span class="lens-mark" aria-hidden="true">~</span>lattice</button>
+                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-a" data-set-mode="hospitality" aria-pressed="false" data-spw-operator="perspective"><span class="lens-mark" aria-hidden="true">@</span>hospitality</button>
                         </div>
                             <p class="mode-panel" data-mode-group="bench-lens-a" data-mode-panel="reading" data-spw-kind="lens">Reading: the page as a map around one sentence.</p>
                             <p class="mode-panel" data-mode-group="bench-lens-a" data-mode-panel="kernel" data-spw-kind="lens" hidden>Kernel: the identity that does not change.</p>
@@ -893,10 +893,10 @@
                         <p data-spw-textual-role="note">one row · the pressed seat carries its operator · the expression is the consequence</p>
                         <h3>B · seat row</h3>
                         <div class="mode-switch" role="group" aria-label="Bench lens B" data-spw-kind="lens" data-spw-operator="mode" data-spw-semantic-expression="bench_b[reading]{sit[open]}" data-spw-lens-track="row" data-spw-lens-chrome="silent seat">
-                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-b" data-set-mode="reading" aria-pressed="true" data-spw-operator="ground">.reading</button>
-                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-b" data-set-mode="kernel" aria-pressed="false" data-spw-operator="integration">^kernel</button>
-                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-b" data-set-mode="lattice" aria-pressed="false" data-spw-operator="potential">~lattice</button>
-                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-b" data-set-mode="hospitality" aria-pressed="false" data-spw-operator="perspective">@hospitality</button>
+                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-b" data-set-mode="reading" aria-pressed="true" data-spw-operator="ground"><span class="lens-mark" aria-hidden="true">.</span>reading</button>
+                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-b" data-set-mode="kernel" aria-pressed="false" data-spw-operator="integration"><span class="lens-mark" aria-hidden="true">^</span>kernel</button>
+                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-b" data-set-mode="lattice" aria-pressed="false" data-spw-operator="potential"><span class="lens-mark" aria-hidden="true">~</span>lattice</button>
+                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-b" data-set-mode="hospitality" aria-pressed="false" data-spw-operator="perspective"><span class="lens-mark" aria-hidden="true">@</span>hospitality</button>
                         </div>
                             <p class="mode-panel" data-mode-group="bench-lens-b" data-mode-panel="reading" data-spw-kind="lens">Reading: the page as a map around one sentence.</p>
                             <p class="mode-panel" data-mode-group="bench-lens-b" data-mode-panel="kernel" data-spw-kind="lens" hidden>Kernel: the identity that does not change.</p>
@@ -908,10 +908,10 @@
                         <p data-spw-textual-role="note">one row · silent · only the pressed seat's color says which</p>
                         <h3>C · silent row</h3>
                         <div class="mode-switch" role="group" aria-label="Bench lens C" data-spw-kind="lens" data-spw-operator="mode" data-spw-semantic-expression="bench_c[reading]{sit[open]}" data-spw-lens-track="row" data-spw-lens-chrome="silent">
-                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-c" data-set-mode="reading" aria-pressed="true" data-spw-operator="ground">.reading</button>
-                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-c" data-set-mode="kernel" aria-pressed="false" data-spw-operator="integration">^kernel</button>
-                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-c" data-set-mode="lattice" aria-pressed="false" data-spw-operator="potential">~lattice</button>
-                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-c" data-set-mode="hospitality" aria-pressed="false" data-spw-operator="perspective">@hospitality</button>
+                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-c" data-set-mode="reading" aria-pressed="true" data-spw-operator="ground"><span class="lens-mark" aria-hidden="true">.</span>reading</button>
+                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-c" data-set-mode="kernel" aria-pressed="false" data-spw-operator="integration"><span class="lens-mark" aria-hidden="true">^</span>kernel</button>
+                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-c" data-set-mode="lattice" aria-pressed="false" data-spw-operator="potential"><span class="lens-mark" aria-hidden="true">~</span>lattice</button>
+                            <button class="frame-sigil" type="button" data-mode-group="bench-lens-c" data-set-mode="hospitality" aria-pressed="false" data-spw-operator="perspective"><span class="lens-mark" aria-hidden="true">@</span>hospitality</button>
                         </div>
                             <p class="mode-panel" data-mode-group="bench-lens-c" data-mode-panel="reading" data-spw-kind="lens">Reading: the page as a map around one sentence.</p>
                             <p class="mode-panel" data-mode-group="bench-lens-c" data-mode-panel="kernel" data-spw-kind="lens" hidden>Kernel: the identity that does not change.</p>
