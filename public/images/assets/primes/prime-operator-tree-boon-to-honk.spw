@@ -26,7 +26,7 @@
   tiers: {
     thumb: { width: 182, height: 256, avif_kib: 19, webp_kib: 12 }
     display: { width: 364, height: 512, avif_kib: 56, webp_kib: 37 }
-    hero: { width: 728, height: 1024, avif_kib: 117, webp_kib: 101 }
+    hero: { width: 728, height: 1024, avif_kib: 116, webp_kib: 101 }
   }
 }
 
@@ -34,6 +34,7 @@
   tool: "image-optimize illustrations tiers (magick → cwebp / avifenc), from a -strip intermediate at 2048px"
   png: "none — AVIF and WebP only, as the September sets ship"
   alpha: "the lid keyed before tiers are cut: a 5x5 median, dark under 30% and neutral under 10% chroma, a core that survives a wide opening, regrown a little inside a fine mask, reached from the scan edge; light slivers in an 8px edge band clear where they meet the lid, and pure white reached from the edge is uncovered glass"
+  ink_kept: "31x39+1099+1560"
   hero_budget: "under 120 KiB; stepped from quality 75 to AVIF 55, WebP 75"
   metadata: "none embedded; the intermediate is stripped before any tier is cut"
 }

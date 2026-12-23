@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T06:48:09.035Z",
+  "generatedAt": "2026-12-23T07:27:48.571Z",
   "sourceRoot": "/public/images/",
   "count": 2156,
   "concepts": [
@@ -256,7 +256,7 @@
       "path": "/public/images/assets/cutouts/cutout-boat-thumb.webp",
       "directory": "public/images/assets/cutouts",
       "format": "webp",
-      "bytes": 7418,
+      "bytes": 7464,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/cutouts/cutout-boat-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -267,7 +267,7 @@
       "path": "/public/images/assets/cutouts/cutout-braces-display.webp",
       "directory": "public/images/assets/cutouts",
       "format": "webp",
-      "bytes": 29068,
+      "bytes": 29160,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/cutouts/cutout-braces-display.webp when a display visual needs a stable tracked asset."
@@ -278,7 +278,7 @@
       "path": "/public/images/assets/cutouts/cutout-braces-thumb.webp",
       "directory": "public/images/assets/cutouts",
       "format": "webp",
-      "bytes": 10530,
+      "bytes": 10292,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/cutouts/cutout-braces-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -601,7 +601,7 @@
       "path": "/public/images/assets/cutouts/cutout-lantern-display.webp",
       "directory": "public/images/assets/cutouts",
       "format": "webp",
-      "bytes": 27632,
+      "bytes": 24694,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/cutouts/cutout-lantern-display.webp when a display visual needs a stable tracked asset."
@@ -612,7 +612,7 @@
       "path": "/public/images/assets/cutouts/cutout-lantern-thumb.webp",
       "directory": "public/images/assets/cutouts",
       "format": "webp",
-      "bytes": 10180,
+      "bytes": 8906,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/cutouts/cutout-lantern-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -739,7 +739,7 @@
       "path": "/public/images/assets/cutouts/cutout-music-display.webp",
       "directory": "public/images/assets/cutouts",
       "format": "webp",
-      "bytes": 45144,
+      "bytes": 44686,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/cutouts/cutout-music-display.webp when a display visual needs a stable tracked asset."
@@ -750,7 +750,7 @@
       "path": "/public/images/assets/cutouts/cutout-music-thumb.webp",
       "directory": "public/images/assets/cutouts",
       "format": "webp",
-      "bytes": 15728,
+      "bytes": 15430,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/cutouts/cutout-music-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -1017,7 +1017,7 @@
       "path": "/public/images/assets/cutouts/cutout-weekdays-display.webp",
       "directory": "public/images/assets/cutouts",
       "format": "webp",
-      "bytes": 32728,
+      "bytes": 32584,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/cutouts/cutout-weekdays-display.webp when a display visual needs a stable tracked asset."
@@ -1028,7 +1028,7 @@
       "path": "/public/images/assets/cutouts/cutout-weekdays-thumb.webp",
       "directory": "public/images/assets/cutouts",
       "format": "webp",
-      "bytes": 12590,
+      "bytes": 12224,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/cutouts/cutout-weekdays-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -14354,7 +14354,7 @@
       "path": "/public/images/assets/primes/prime-alfredo-sauce-rpg-wednesday-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 53479,
+      "bytes": 53081,
       "role": "display",
       "concepts": [
         "rpg-wednesday",
@@ -14370,7 +14370,7 @@
       "path": "/public/images/assets/primes/prime-alfredo-sauce-rpg-wednesday-display.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 37130,
+      "bytes": 36936,
       "role": "display",
       "concepts": [
         "rpg-wednesday",
@@ -14386,7 +14386,7 @@
       "path": "/public/images/assets/primes/prime-alfredo-sauce-rpg-wednesday-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 205790,
+      "bytes": 121695,
       "role": "hero",
       "concepts": [
         "rpg-wednesday",
@@ -14402,7 +14402,7 @@
       "path": "/public/images/assets/primes/prime-alfredo-sauce-rpg-wednesday-hero.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 92536,
+      "bytes": 92088,
       "role": "hero",
       "concepts": [
         "rpg-wednesday",
@@ -14418,7 +14418,7 @@
       "path": "/public/images/assets/primes/prime-alfredo-sauce-rpg-wednesday-thumb.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 18206,
+      "bytes": 18037,
       "role": "thumbnail",
       "concepts": [
         "rpg-wednesday",
@@ -14434,7 +14434,7 @@
       "path": "/public/images/assets/primes/prime-alfredo-sauce-rpg-wednesday-thumb.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 13226,
+      "bytes": 13136,
       "role": "thumbnail",
       "concepts": [
         "rpg-wednesday",
@@ -14660,7 +14660,7 @@
       "path": "/public/images/assets/primes/prime-autumn-lantern-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 24917,
+      "bytes": 18683,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-autumn-lantern-display.avif when a display visual needs a stable tracked asset."
@@ -14671,7 +14671,7 @@
       "path": "/public/images/assets/primes/prime-autumn-lantern-display.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 18182,
+      "bytes": 14380,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-autumn-lantern-display.webp when a display visual needs a stable tracked asset."
@@ -14682,7 +14682,7 @@
       "path": "/public/images/assets/primes/prime-autumn-lantern-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 62243,
+      "bytes": 48632,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-autumn-lantern-hero.avif when a hero visual needs a stable tracked asset."
@@ -14693,7 +14693,7 @@
       "path": "/public/images/assets/primes/prime-autumn-lantern-hero.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 40296,
+      "bytes": 33296,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-autumn-lantern-hero.webp when a hero visual needs a stable tracked asset."
@@ -14704,7 +14704,7 @@
       "path": "/public/images/assets/primes/prime-autumn-lantern-thumb.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 9736,
+      "bytes": 7350,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-autumn-lantern-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -14715,7 +14715,7 @@
       "path": "/public/images/assets/primes/prime-autumn-lantern-thumb.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 7204,
+      "bytes": 5624,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-autumn-lantern-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -14792,7 +14792,7 @@
       "path": "/public/images/assets/primes/prime-boat-on-lined-paper-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 33976,
+      "bytes": 33564,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-boat-on-lined-paper-display.avif when a display visual needs a stable tracked asset."
@@ -14803,7 +14803,7 @@
       "path": "/public/images/assets/primes/prime-boat-on-lined-paper-display.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 23784,
+      "bytes": 23666,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-boat-on-lined-paper-display.webp when a display visual needs a stable tracked asset."
@@ -14814,7 +14814,7 @@
       "path": "/public/images/assets/primes/prime-boat-on-lined-paper-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 89615,
+      "bytes": 89255,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-boat-on-lined-paper-hero.avif when a hero visual needs a stable tracked asset."
@@ -14825,7 +14825,7 @@
       "path": "/public/images/assets/primes/prime-boat-on-lined-paper-hero.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 61726,
+      "bytes": 61486,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-boat-on-lined-paper-hero.webp when a hero visual needs a stable tracked asset."
@@ -14836,7 +14836,7 @@
       "path": "/public/images/assets/primes/prime-boat-on-lined-paper-thumb.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 11575,
+      "bytes": 11449,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-boat-on-lined-paper-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -14847,7 +14847,7 @@
       "path": "/public/images/assets/primes/prime-boat-on-lined-paper-thumb.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 8182,
+      "bytes": 8142,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-boat-on-lined-paper-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -15056,7 +15056,7 @@
       "path": "/public/images/assets/primes/prime-daily-bap-wap-mom-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 34635,
+      "bytes": 31299,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-daily-bap-wap-mom-display.avif when a display visual needs a stable tracked asset."
@@ -15067,7 +15067,7 @@
       "path": "/public/images/assets/primes/prime-daily-bap-wap-mom-display.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 25082,
+      "bytes": 23358,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-daily-bap-wap-mom-display.webp when a display visual needs a stable tracked asset."
@@ -15078,7 +15078,7 @@
       "path": "/public/images/assets/primes/prime-daily-bap-wap-mom-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 90802,
+      "bytes": 83180,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-daily-bap-wap-mom-hero.avif when a hero visual needs a stable tracked asset."
@@ -15089,7 +15089,7 @@
       "path": "/public/images/assets/primes/prime-daily-bap-wap-mom-hero.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 62006,
+      "bytes": 58542,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-daily-bap-wap-mom-hero.webp when a hero visual needs a stable tracked asset."
@@ -15100,7 +15100,7 @@
       "path": "/public/images/assets/primes/prime-daily-bap-wap-mom-thumb.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 12279,
+      "bytes": 10951,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-daily-bap-wap-mom-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -15111,7 +15111,7 @@
       "path": "/public/images/assets/primes/prime-daily-bap-wap-mom-thumb.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 8970,
+      "bytes": 8230,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-daily-bap-wap-mom-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -15122,7 +15122,7 @@
       "path": "/public/images/assets/primes/prime-daydreaming-boat-over-about-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 69796,
+      "bytes": 38555,
       "role": "display",
       "concepts": [
         "about"
@@ -15135,7 +15135,7 @@
       "path": "/public/images/assets/primes/prime-daydreaming-boat-over-about-display.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 27402,
+      "bytes": 27262,
       "role": "display",
       "concepts": [
         "about"
@@ -15148,7 +15148,7 @@
       "path": "/public/images/assets/primes/prime-daydreaming-boat-over-about-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 104138,
+      "bytes": 103758,
       "role": "hero",
       "concepts": [
         "about"
@@ -15161,7 +15161,7 @@
       "path": "/public/images/assets/primes/prime-daydreaming-boat-over-about-hero.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 73580,
+      "bytes": 73344,
       "role": "hero",
       "concepts": [
         "about"
@@ -15174,7 +15174,7 @@
       "path": "/public/images/assets/primes/prime-daydreaming-boat-over-about-thumb.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 13382,
+      "bytes": 13246,
       "role": "thumbnail",
       "concepts": [
         "about"
@@ -15187,7 +15187,7 @@
       "path": "/public/images/assets/primes/prime-daydreaming-boat-over-about-thumb.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 9250,
+      "bytes": 9210,
       "role": "thumbnail",
       "concepts": [
         "about"
@@ -16274,7 +16274,7 @@
       "path": "/public/images/assets/primes/prime-math-to-linguistic-physics-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 26429,
+      "bytes": 25291,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-math-to-linguistic-physics-display.avif when a display visual needs a stable tracked asset."
@@ -16285,7 +16285,7 @@
       "path": "/public/images/assets/primes/prime-math-to-linguistic-physics-display.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 20820,
+      "bytes": 20254,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-math-to-linguistic-physics-display.webp when a display visual needs a stable tracked asset."
@@ -16296,7 +16296,7 @@
       "path": "/public/images/assets/primes/prime-math-to-linguistic-physics-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 76350,
+      "bytes": 74310,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-math-to-linguistic-physics-hero.avif when a hero visual needs a stable tracked asset."
@@ -16307,7 +16307,7 @@
       "path": "/public/images/assets/primes/prime-math-to-linguistic-physics-hero.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 52936,
+      "bytes": 51526,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-math-to-linguistic-physics-hero.webp when a hero visual needs a stable tracked asset."
@@ -16318,7 +16318,7 @@
       "path": "/public/images/assets/primes/prime-math-to-linguistic-physics-thumb.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 8159,
+      "bytes": 7668,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-math-to-linguistic-physics-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -16329,7 +16329,7 @@
       "path": "/public/images/assets/primes/prime-math-to-linguistic-physics-thumb.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 7106,
+      "bytes": 6832,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-math-to-linguistic-physics-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -16340,7 +16340,7 @@
       "path": "/public/images/assets/primes/prime-meet-hundreds-sharpen-visible-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 34098,
+      "bytes": 33798,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-meet-hundreds-sharpen-visible-display.avif when a display visual needs a stable tracked asset."
@@ -16351,7 +16351,7 @@
       "path": "/public/images/assets/primes/prime-meet-hundreds-sharpen-visible-display.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 24370,
+      "bytes": 24292,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-meet-hundreds-sharpen-visible-display.webp when a display visual needs a stable tracked asset."
@@ -16362,7 +16362,7 @@
       "path": "/public/images/assets/primes/prime-meet-hundreds-sharpen-visible-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 103529,
+      "bytes": 102637,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-meet-hundreds-sharpen-visible-hero.avif when a hero visual needs a stable tracked asset."
@@ -16373,7 +16373,7 @@
       "path": "/public/images/assets/primes/prime-meet-hundreds-sharpen-visible-hero.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 74944,
+      "bytes": 74480,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-meet-hundreds-sharpen-visible-hero.webp when a hero visual needs a stable tracked asset."
@@ -16384,7 +16384,7 @@
       "path": "/public/images/assets/primes/prime-meet-hundreds-sharpen-visible-thumb.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 9885,
+      "bytes": 9766,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-meet-hundreds-sharpen-visible-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -16395,7 +16395,7 @@
       "path": "/public/images/assets/primes/prime-meet-hundreds-sharpen-visible-thumb.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 7306,
+      "bytes": 7210,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-meet-hundreds-sharpen-visible-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -16406,7 +16406,7 @@
       "path": "/public/images/assets/primes/prime-mindful-prompting-sequencing-honk-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 39239,
+      "bytes": 38749,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-mindful-prompting-sequencing-honk-display.avif when a display visual needs a stable tracked asset."
@@ -16417,7 +16417,7 @@
       "path": "/public/images/assets/primes/prime-mindful-prompting-sequencing-honk-display.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 27862,
+      "bytes": 27542,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-mindful-prompting-sequencing-honk-display.webp when a display visual needs a stable tracked asset."
@@ -16428,7 +16428,7 @@
       "path": "/public/images/assets/primes/prime-mindful-prompting-sequencing-honk-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 117943,
+      "bytes": 116863,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-mindful-prompting-sequencing-honk-hero.avif when a hero visual needs a stable tracked asset."
@@ -16439,7 +16439,7 @@
       "path": "/public/images/assets/primes/prime-mindful-prompting-sequencing-honk-hero.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 89710,
+      "bytes": 89052,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-mindful-prompting-sequencing-honk-hero.webp when a hero visual needs a stable tracked asset."
@@ -16450,7 +16450,7 @@
       "path": "/public/images/assets/primes/prime-mindful-prompting-sequencing-honk-thumb.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 10206,
+      "bytes": 9971,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-mindful-prompting-sequencing-honk-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -16461,7 +16461,7 @@
       "path": "/public/images/assets/primes/prime-mindful-prompting-sequencing-honk-thumb.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 7822,
+      "bytes": 7716,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-mindful-prompting-sequencing-honk-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -16538,7 +16538,7 @@
       "path": "/public/images/assets/primes/prime-music-dominoes-due-date-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 37244,
+      "bytes": 36804,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-music-dominoes-due-date-display.avif when a display visual needs a stable tracked asset."
@@ -16549,7 +16549,7 @@
       "path": "/public/images/assets/primes/prime-music-dominoes-due-date-display.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 27152,
+      "bytes": 26944,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-music-dominoes-due-date-display.webp when a display visual needs a stable tracked asset."
@@ -16560,7 +16560,7 @@
       "path": "/public/images/assets/primes/prime-music-dominoes-due-date-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 115838,
+      "bytes": 114940,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-music-dominoes-due-date-hero.avif when a hero visual needs a stable tracked asset."
@@ -16571,7 +16571,7 @@
       "path": "/public/images/assets/primes/prime-music-dominoes-due-date-hero.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 85450,
+      "bytes": 84930,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-music-dominoes-due-date-hero.webp when a hero visual needs a stable tracked asset."
@@ -16582,7 +16582,7 @@
       "path": "/public/images/assets/primes/prime-music-dominoes-due-date-thumb.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 10090,
+      "bytes": 9944,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-music-dominoes-due-date-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -16593,7 +16593,7 @@
       "path": "/public/images/assets/primes/prime-music-dominoes-due-date-thumb.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 7742,
+      "bytes": 7676,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-music-dominoes-due-date-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -16688,7 +16688,7 @@
       "path": "/public/images/assets/primes/prime-october-production-season-begins-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 25938,
+      "bytes": 25749,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-october-production-season-begins-display.avif when a display visual needs a stable tracked asset."
@@ -16699,7 +16699,7 @@
       "path": "/public/images/assets/primes/prime-october-production-season-begins-display.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 18038,
+      "bytes": 17958,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-october-production-season-begins-display.webp when a display visual needs a stable tracked asset."
@@ -16710,7 +16710,7 @@
       "path": "/public/images/assets/primes/prime-october-production-season-begins-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 64946,
+      "bytes": 64545,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-october-production-season-begins-hero.avif when a hero visual needs a stable tracked asset."
@@ -16721,7 +16721,7 @@
       "path": "/public/images/assets/primes/prime-october-production-season-begins-hero.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 45754,
+      "bytes": 45328,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-october-production-season-begins-hero.webp when a hero visual needs a stable tracked asset."
@@ -16732,7 +16732,7 @@
       "path": "/public/images/assets/primes/prime-october-production-season-begins-thumb.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 9094,
+      "bytes": 9030,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-october-production-season-begins-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -16743,7 +16743,7 @@
       "path": "/public/images/assets/primes/prime-october-production-season-begins-thumb.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 6058,
+      "bytes": 6028,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-october-production-season-begins-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -16820,7 +16820,7 @@
       "path": "/public/images/assets/primes/prime-once-weekly-app-ecology-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 88222,
+      "bytes": 47759,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-once-weekly-app-ecology-display.avif when a display visual needs a stable tracked asset."
@@ -16831,7 +16831,7 @@
       "path": "/public/images/assets/primes/prime-once-weekly-app-ecology-display.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 35380,
+      "bytes": 34754,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-once-weekly-app-ecology-display.webp when a display visual needs a stable tracked asset."
@@ -16842,7 +16842,7 @@
       "path": "/public/images/assets/primes/prime-once-weekly-app-ecology-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 121326,
+      "bytes": 118651,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-once-weekly-app-ecology-hero.avif when a hero visual needs a stable tracked asset."
@@ -16853,7 +16853,7 @@
       "path": "/public/images/assets/primes/prime-once-weekly-app-ecology-hero.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 100724,
+      "bytes": 99034,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-once-weekly-app-ecology-hero.webp when a hero visual needs a stable tracked asset."
@@ -16864,7 +16864,7 @@
       "path": "/public/images/assets/primes/prime-once-weekly-app-ecology-thumb.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 15455,
+      "bytes": 14976,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-once-weekly-app-ecology-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -16875,7 +16875,7 @@
       "path": "/public/images/assets/primes/prime-once-weekly-app-ecology-thumb.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 11430,
+      "bytes": 11154,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-once-weekly-app-ecology-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -16952,7 +16952,7 @@
       "path": "/public/images/assets/primes/prime-operator-tree-boon-to-honk-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 56800,
+      "bytes": 56670,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-operator-tree-boon-to-honk-display.avif when a display visual needs a stable tracked asset."
@@ -16963,7 +16963,7 @@
       "path": "/public/images/assets/primes/prime-operator-tree-boon-to-honk-display.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 37852,
+      "bytes": 37794,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-operator-tree-boon-to-honk-display.webp when a display visual needs a stable tracked asset."
@@ -16974,7 +16974,7 @@
       "path": "/public/images/assets/primes/prime-operator-tree-boon-to-honk-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 118815,
+      "bytes": 118561,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-operator-tree-boon-to-honk-hero.avif when a hero visual needs a stable tracked asset."
@@ -16985,7 +16985,7 @@
       "path": "/public/images/assets/primes/prime-operator-tree-boon-to-honk-hero.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 102830,
+      "bytes": 102684,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-operator-tree-boon-to-honk-hero.webp when a hero visual needs a stable tracked asset."
@@ -16996,7 +16996,7 @@
       "path": "/public/images/assets/primes/prime-operator-tree-boon-to-honk-thumb.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 19097,
+      "bytes": 19057,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-operator-tree-boon-to-honk-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -17007,7 +17007,7 @@
       "path": "/public/images/assets/primes/prime-operator-tree-boon-to-honk-thumb.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 12210,
+      "bytes": 12168,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-operator-tree-boon-to-honk-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -17018,7 +17018,7 @@
       "path": "/public/images/assets/primes/prime-operator-years-valence-lands-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 82610,
+      "bytes": 44899,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-operator-years-valence-lands-display.avif when a display visual needs a stable tracked asset."
@@ -17029,7 +17029,7 @@
       "path": "/public/images/assets/primes/prime-operator-years-valence-lands-display.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 33580,
+      "bytes": 32920,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-operator-years-valence-lands-display.webp when a display visual needs a stable tracked asset."
@@ -17040,7 +17040,7 @@
       "path": "/public/images/assets/primes/prime-operator-years-valence-lands-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 113291,
+      "bytes": 120009,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-operator-years-valence-lands-hero.avif when a hero visual needs a stable tracked asset."
@@ -17051,7 +17051,7 @@
       "path": "/public/images/assets/primes/prime-operator-years-valence-lands-hero.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 80754,
+      "bytes": 79570,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-operator-years-valence-lands-hero.webp when a hero visual needs a stable tracked asset."
@@ -17062,7 +17062,7 @@
       "path": "/public/images/assets/primes/prime-operator-years-valence-lands-thumb.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 15792,
+      "bytes": 15437,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-operator-years-valence-lands-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -17073,7 +17073,7 @@
       "path": "/public/images/assets/primes/prime-operator-years-valence-lands-thumb.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 11602,
+      "bytes": 11378,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-operator-years-valence-lands-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -17936,7 +17936,7 @@
       "path": "/public/images/assets/primes/prime-seven-chakras-receive-feedback-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 36589,
+      "bytes": 36445,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-seven-chakras-receive-feedback-display.avif when a display visual needs a stable tracked asset."
@@ -17947,7 +17947,7 @@
       "path": "/public/images/assets/primes/prime-seven-chakras-receive-feedback-display.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 28254,
+      "bytes": 28202,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-seven-chakras-receive-feedback-display.webp when a display visual needs a stable tracked asset."
@@ -17958,7 +17958,7 @@
       "path": "/public/images/assets/primes/prime-seven-chakras-receive-feedback-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 108760,
+      "bytes": 108390,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-seven-chakras-receive-feedback-hero.avif when a hero visual needs a stable tracked asset."
@@ -17969,7 +17969,7 @@
       "path": "/public/images/assets/primes/prime-seven-chakras-receive-feedback-hero.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 79830,
+      "bytes": 79514,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-seven-chakras-receive-feedback-hero.webp when a hero visual needs a stable tracked asset."
@@ -17980,7 +17980,7 @@
       "path": "/public/images/assets/primes/prime-seven-chakras-receive-feedback-thumb.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 10623,
+      "bytes": 10530,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-seven-chakras-receive-feedback-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -17991,7 +17991,7 @@
       "path": "/public/images/assets/primes/prime-seven-chakras-receive-feedback-thumb.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 8654,
+      "bytes": 8570,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-seven-chakras-receive-feedback-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -18662,7 +18662,7 @@
       "path": "/public/images/assets/primes/prime-which-roots-to-water-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 57206,
+      "bytes": 57121,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-which-roots-to-water-display.avif when a display visual needs a stable tracked asset."
@@ -18673,7 +18673,7 @@
       "path": "/public/images/assets/primes/prime-which-roots-to-water-display.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 39590,
+      "bytes": 39508,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-which-roots-to-water-display.webp when a display visual needs a stable tracked asset."
@@ -18684,7 +18684,7 @@
       "path": "/public/images/assets/primes/prime-which-roots-to-water-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 119446,
+      "bytes": 119214,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-which-roots-to-water-hero.avif when a hero visual needs a stable tracked asset."
@@ -18695,7 +18695,7 @@
       "path": "/public/images/assets/primes/prime-which-roots-to-water-hero.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 111160,
+      "bytes": 110928,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-which-roots-to-water-hero.webp when a hero visual needs a stable tracked asset."
@@ -18706,7 +18706,7 @@
       "path": "/public/images/assets/primes/prime-which-roots-to-water-thumb.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 18857,
+      "bytes": 18801,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-which-roots-to-water-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -18717,7 +18717,7 @@
       "path": "/public/images/assets/primes/prime-which-roots-to-water-thumb.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 12666,
+      "bytes": 12644,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-which-roots-to-water-thumb.webp when a thumbnail visual needs a stable tracked asset."
@@ -18794,7 +18794,7 @@
       "path": "/public/images/assets/primes/prime-writing-for-modern-audiences-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 54168,
+      "bytes": 54073,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-writing-for-modern-audiences-display.avif when a display visual needs a stable tracked asset."
@@ -18805,7 +18805,7 @@
       "path": "/public/images/assets/primes/prime-writing-for-modern-audiences-display.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 37038,
+      "bytes": 36974,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-writing-for-modern-audiences-display.webp when a display visual needs a stable tracked asset."
@@ -18816,7 +18816,7 @@
       "path": "/public/images/assets/primes/prime-writing-for-modern-audiences-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 118205,
+      "bytes": 117932,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-writing-for-modern-audiences-hero.avif when a hero visual needs a stable tracked asset."
@@ -18827,7 +18827,7 @@
       "path": "/public/images/assets/primes/prime-writing-for-modern-audiences-hero.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 105128,
+      "bytes": 105032,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-writing-for-modern-audiences-hero.webp when a hero visual needs a stable tracked asset."
@@ -18838,7 +18838,7 @@
       "path": "/public/images/assets/primes/prime-writing-for-modern-audiences-thumb.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 18105,
+      "bytes": 18084,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-writing-for-modern-audiences-thumb.avif when a thumbnail visual needs a stable tracked asset."
@@ -18849,7 +18849,7 @@
       "path": "/public/images/assets/primes/prime-writing-for-modern-audiences-thumb.webp",
       "directory": "public/images/assets/primes",
       "format": "webp",
-      "bytes": 11826,
+      "bytes": 11810,
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-writing-for-modern-audiences-thumb.webp when a thumbnail visual needs a stable tracked asset."

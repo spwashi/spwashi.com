@@ -21,8 +21,8 @@
   words: "Autumn, over a small stage with its curtains tied back"
   alt_text: "Autumn, over a small stage with its curtains tied back"
   tiers: {
-    thumb: { width: 169, height: 320, webp_kib: 10 }
-    display: { width: 380, height: 720, webp_kib: 27 }
+    thumb: { width: 169, height: 320, webp_kib: 9 }
+    display: { width: 380, height: 720, webp_kib: 24 }
   }
 }
 

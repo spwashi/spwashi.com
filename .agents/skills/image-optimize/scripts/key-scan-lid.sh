@@ -14,7 +14,13 @@
 # 8px edge band clear only where they meet the lid; pure white reached from the
 # edge is uncovered glass (paper sits near 232). A black-paper cutout cannot be
 # told from the lid: keep that scan as scanned. Read every result by eye on a
-# coloured ground. Record: .spw/surfaces/folio-archive/release-2026-10-31.spw.
+# coloured ground.
+#
+# Broad marker inside a cutout clears too, and no threshold tells it from a hole:
+# paper bounces warm light into a narrow gap. So every gap closed in by paper is
+# listed in <out>.gaps as a box (WxH+X+Y, area). Brighten the master there: ink
+# shows strokes, the lid flat speckle. Hand the ink back and run again:
+#   KEEP_INK="172x40+1820+510 60x58+470+1110" key-scan-lid.sh … Record: .spw/surfaces/folio-archive/release-2026-10-31.spw.
 set -e
 IN="$1"; OUT="$2"; DK="${3:-30}"; CH="${4:-10}"; R="${5:-5}"; RC="${6:-10}"
 T=$(mktemp -d "${TMPDIR:-/tmp}/key.XXXXXX")
@@ -35,7 +41,21 @@ for k in 1 2 3; do magick "$T/lidcore.png" -morphology Dilate Disk:2 "$T/fine.pn
 magick "$T/lidcore.png" -morphology Dilate Disk:12 "$T/band.png" -compose Multiply -composite "$T/lidband.png"
 magick "$T/i.png" -colorspace Gray -threshold 98.5% -morphology Open Disk:2 -bordercolor white -border 1 \
   -fill gray50 -draw 'color 0,0 floodfill' -shave 1x1 -fill black +opaque gray50 -fill white -opaque gray50 "$T/glass.png"
-magick "$T/lidcore.png" "$T/lidband.png" -compose Lighten -composite "$T/glass.png" -compose Lighten -composite -negate -blur 0x0.7 "$T/alpha.png"
+magick "$T/lidcore.png" "$T/lidband.png" -compose Lighten -composite "$T/glass.png" -compose Lighten -composite "$T/clear.png"
+# gaps: cleared places the edge cannot reach
+magick "$T/clear.png" -threshold 50% -bordercolor white -border 1 -fill black -draw 'color 0,0 floodfill' -shave 1x1 "$T/gaps.png"
+magick "$T/gaps.png" -define connected-components:verbose=true -define connected-components:exclude-header=true \
+  -define connected-components:area-threshold=120 -connected-components 4 null: | awk '$5 ~ /255|white/ {print $2, $4}' > "$OUT.gaps"
+boxes=""
+for box in ${KEEP_INK:-}; do
+  w=${box%%x*}; r=${box#*x}; h=${r%%+*}; r=${r#*+}; x=${r%%+*}; y=${r#*+}
+  boxes="$boxes rectangle $x,$y $((x+w)),$((y+h))"
+done
+if [ -n "$boxes" ]; then
+  magick "$T/gaps.png" \( +clone -fill black -colorize 100 -fill white -draw "$boxes" \) -compose Multiply -composite -negate \
+    "$T/clear.png" -compose Multiply -composite "$T/clear.png"
+fi
+magick "$T/clear.png" -negate -blur 0x0.7 "$T/alpha.png"
 magick "$T/i.png" "$T/alpha.png" -alpha off -compose CopyOpacity -composite "$OUT"
 magick "$T/alpha.png" -format "%[fx:1-mean]" info: > "$OUT.cleared"
 rm -rf "$T"

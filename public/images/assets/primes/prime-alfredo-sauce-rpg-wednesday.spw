@@ -25,8 +25,8 @@
   alt_text: "Cutouts on a clear sheet: teal weekdays, Doing the Opposite about an emotion is not Ignoring an emotion, Spicy? and Ambience, an ALFREDO SAUCE card, RPG Wednesday OCTOBER 29 2025, and brace rows over Experiences, Memories, Interests, Ideas"
   tiers: {
     thumb: { width: 256, height: 220, avif_kib: 18, webp_kib: 13 }
-    display: { width: 512, height: 439, avif_kib: 53, webp_kib: 37 }
-    hero: { width: 1024, height: 878, avif_kib: 112, webp_kib: 91 }
+    display: { width: 512, height: 439, avif_kib: 52, webp_kib: 37 }
+    hero: { width: 1024, height: 878, avif_kib: 119, webp_kib: 90 }
   }
 }
 
@@ -34,6 +34,7 @@
   tool: "image-optimize illustrations tiers (magick → cwebp / avifenc), from a -strip intermediate at 2048px"
   png: "none — AVIF and WebP only, as the September sets ship"
   alpha: "the lid keyed before tiers are cut: a 5x5 median, dark under 30% and neutral under 10% chroma, a core that survives a wide opening, regrown a little inside a fine mask, reached from the scan edge; light slivers in an 8px edge band clear where they meet the lid, and pure white reached from the edge is uncovered glass"
+  ink_kept: "39x38+1475+1044 47x68+1458+1082"
   hero_budget: "under 120 KiB; stepped from quality 75 to AVIF 60, WebP 75"
   metadata: "none embedded; the intermediate is stripped before any tier is cut"
 }

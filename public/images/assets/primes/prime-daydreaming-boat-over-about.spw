@@ -23,7 +23,7 @@
   ground: "clear — the black behind the cutouts was the scanner lid seen through a clear sheet, so every tier keys it to transparent; a page gives the piece its ground"
   alt_text: "Cutouts on a clear sheet, rearranged: the lined-paper boat, I feel less stress daydreaming, pick a lens and the over and about window, with the top of a fifth cutout lettered in COLLE… at the bottom edge"
   tiers: {
-    thumb: { width: 190, height: 256, avif_kib: 14, webp_kib: 10 }
+    thumb: { width: 190, height: 256, avif_kib: 13, webp_kib: 9 }
     display: { width: 380, height: 512, avif_kib: 38, webp_kib: 27 }
     hero: { width: 760, height: 1024, avif_kib: 102, webp_kib: 72 }
   }
@@ -33,6 +33,7 @@
   tool: "image-optimize illustrations tiers (magick → cwebp / avifenc), from a -strip intermediate at 2048px"
   png: "none — AVIF and WebP only, as the September sets ship"
   alpha: "the lid keyed before tiers are cut: a 5x5 median, dark under 30% and neutral under 10% chroma, a core that survives a wide opening, regrown a little inside a fine mask, reached from the scan edge; light slivers in an 8px edge band clear where they meet the lid, and pure white reached from the edge is uncovered glass"
+  ink_kept: "46x48+257+189"
   hero_budget: "hero at quality 75, under 120 KiB"
   metadata: "none embedded; the intermediate is stripped before any tier is cut"
 }

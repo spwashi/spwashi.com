@@ -25,8 +25,8 @@
   alt_text: "Cutouts on a clear sheet: the skills-gap card, performance list, a kraft-backed MUSIC badge, domino tiles bracketed to 1600, and sideways cards: Books (novels) are 1 reason to do 50,000 things in order, due NOV 26!, Today is!"
   tiers: {
     thumb: { width: 173, height: 256, avif_kib: 10, webp_kib: 8 }
-    display: { width: 345, height: 512, avif_kib: 37, webp_kib: 27 }
-    hero: { width: 691, height: 1024, avif_kib: 114, webp_kib: 84 }
+    display: { width: 345, height: 512, avif_kib: 36, webp_kib: 27 }
+    hero: { width: 691, height: 1024, avif_kib: 113, webp_kib: 83 }
   }
 }
 
@@ -34,6 +34,7 @@
   tool: "image-optimize illustrations tiers (magick → cwebp / avifenc), from a -strip intermediate at 2048px"
   png: "none — AVIF and WebP only, as the September sets ship"
   alpha: "the lid keyed before tiers are cut: a 5x5 median, dark under 30% and neutral under 10% chroma, a core that survives a wide opening, regrown a little inside a fine mask, reached from the scan edge; light slivers in an 8px edge band clear where they meet the lid, and pure white reached from the edge is uncovered glass"
+  ink_kept: "39x39+413+978 41x64+554+1019"
   hero_budget: "hero at quality 75, under 120 KiB"
   metadata: "none embedded; the intermediate is stripped before any tier is cut"
 }
