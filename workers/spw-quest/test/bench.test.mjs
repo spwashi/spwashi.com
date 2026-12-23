@@ -74,7 +74,7 @@ test('arcs: a season counts new lines by week, month and season, and the page an
   assert.deepEqual(arcs.lenses.map((arc) => [arc.key, arc.counts]), [['hook', [2, 3, 3]], ['rest', [0, 0, 2]]]);
   assert.equal(arcs.lenses[0].example, 'a[hook]{x}<atlas>', 'the newest line is the example');
   assert.deepEqual(arcs.marks, [], 'one ~ line is not an arc yet');
-  for (const kind of ['lenses', 'projections', 'marks', 'subjects', 'shapes']) assert.ok(Array.isArray(ARCS[kind]), kind);
+  for (const kind of ['lenses', 'projections', 'marks', 'subjects', 'shapes']) assert.ok(ARCS[kind].length, `${kind}: a season read without its history would be empty`);
   assert.equal(ARCS.windows.length, ARCS.total.length);
   // Carried as the worker serves it, so the assets layer answers /arcs/ (src/crawl.js STATIC_PATTERNS).
   assert.equal(readFileSync(path.join(assetsDir, 'arcs/index.html'), 'utf8'), asServed(renderArcs(ARCS), new URL('/arcs/', ORIGIN)));

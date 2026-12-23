@@ -146,6 +146,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const stamp = git("log", "-1", "--format=%cI").trim();
     const head = new Date(stamp);
     const arcs = season(newLines(head), head, stamp.slice(0, 10));
+    // A copy of the tree without its past (a shallow or exported checkout) reads as a season of nothing.
+    if (!arcs.total.at(-1)) {
+      console.error("[carry-arcs] found no lines in this checkout's history, so the season stays as it was");
+      process.exit(1);
+    }
     await writeFile(DATA, dataModule(arcs));
     console.log(`[carry-arcs] read ${arcs.total.join(" / ")} new lines (week / month / season) up to ${arcs.asOf}`);
   }
