@@ -281,23 +281,6 @@
       linear-gradient(135deg, #dfe9ee, #8ba9b1);
 }
 
-:where(body[data-spw-surface="home"] .spec-pill) {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.24rem;
-  min-height: 1.85rem;
-  padding: 0.16rem 0.56rem;
-  border: 1px solid color-mix(in srgb, var(--home-accent-primary) 16%, transparent);
-  border-radius: var(--home-radius-pill);
-  background: color-mix(in srgb, var(--home-surface-bg-strong) 92%, var(--home-accent-primary) 8%);
-  color: color-mix(in srgb, var(--home-accent-primary) 70%, var(--ink-soft, rgba(27, 31, 35, 0.68)) 30%);
-  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-  font-size: 0.76rem;
-  font-weight: 650;
-  line-height: 1.1;
-  white-space: nowrap;
-}
-
 :where(body[data-spw-surface="home"] .vibe-widget-status) {
   color: var(--ink-soft, rgba(27, 31, 35, 0.68));
   font-size: 0.88rem;
@@ -703,11 +686,6 @@ body[data-spw-surface="home"] .spw-frame > .frame-actions:has(> .spw-delimiter:o
     border-radius: var(--home-radius-sm);
   }
 
-  :where([data-spw-feature="home-kernel-entry"] h1) {
-    max-inline-size: 12ch;
-    font-size: clamp(1.8rem, 1.25rem + 3vw, 3rem);
-  }
-
   :where(body[data-spw-surface="home"] .frame-topline),
   :where(body[data-spw-surface="home"] .frame-heading) {
     align-items: flex-start;
@@ -736,10 +714,6 @@ body[data-spw-surface="home"] .spw-frame > .frame-actions:has(> .spw-delimiter:o
       inset 0 0.5px 0 rgba(255, 255, 255, 0.5);
   }
 
-  :where(body[data-spw-surface="home"] .mode-switch) {
-    width: 100%;
-  }
-
   :where(body[data-spw-surface="home"] #returner-drift .returner-card, body[data-spw-surface="home"] #returner-drift .returner-ledger) {
     padding: 0.86rem;
   }
@@ -756,16 +730,8 @@ body[data-spw-surface="home"] .spw-frame > .frame-actions:has(> .spw-delimiter:o
   }
 
   :where(body[data-spw-surface="home"] .spw-chip),
-  :where(body[data-spw-surface="home"] .spec-pill),
   :where(body[data-spw-surface="home"] .frame-sigil) {
     white-space: normal;
-  }
-
-  :where(body[data-spw-surface="home"] .mode-switch > .frame-sigil) {
-    hyphens: manual;
-    overflow-wrap: normal;
-    white-space: nowrap;
-    word-break: keep-all;
   }
 
   :where([data-spw-feature="home-kernel-entry"] [data-spw-textual-role="lede"]),
@@ -783,8 +749,6 @@ body[data-spw-surface="home"] .spw-frame > .frame-actions:has(> .spw-delimiter:o
 
 html[data-spw-color-mode="dark"] body[data-spw-surface="home"] {
   --home-accent-ink: color-mix(in oklab, white 84%, var(--home-accent-primary) 16%);
-  --home-surface-bg: color-mix(in oklab, rgba(31, 25, 20, 0.92) 86%, var(--home-accent-primary) 4%);
-  --home-surface-bg-strong: color-mix(in oklab, rgba(48, 39, 31, 0.97) 88%, var(--home-accent-primary) 5%);
   --home-surface-bg-muted: color-mix(in oklab, rgba(42, 34, 28, 0.97) 88%, var(--home-accent-ember) 5%);
   --home-surface-border: 1px solid color-mix(in oklab, var(--home-accent-primary) 26%, rgba(255, 236, 210, 0.11));
   --home-surface-border-strong: 1px solid color-mix(in oklab, var(--home-accent-primary) 46%, rgba(255, 236, 210, 0.16));
@@ -798,8 +762,6 @@ html[data-spw-color-mode="dark"] body[data-spw-surface="home"] {
 @media (prefers-color-scheme: dark) {
   html:not([data-spw-color-mode="light"]) body[data-spw-surface="home"] {
     --home-accent-ink: color-mix(in oklab, white 84%, var(--home-accent-primary) 16%);
-    --home-surface-bg: color-mix(in oklab, rgba(31, 25, 20, 0.92) 86%, var(--home-accent-primary) 4%);
-    --home-surface-bg-strong: color-mix(in oklab, rgba(48, 39, 31, 0.97) 88%, var(--home-accent-primary) 5%);
     --home-surface-bg-muted: color-mix(in oklab, rgba(42, 34, 28, 0.97) 88%, var(--home-accent-ember) 5%);
     --home-surface-border: 1px solid color-mix(in oklab, var(--home-accent-primary) 26%, rgba(255, 236, 210, 0.11));
     --home-surface-border-strong: 1px solid color-mix(in oklab, var(--home-accent-primary) 46%, rgba(255, 236, 210, 0.16));

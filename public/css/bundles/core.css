@@ -300,7 +300,7 @@ pre,
 code,
 kbd,
 samp {
-  font-family: inherit;
+  font-family: var(--site-mono-font, 'JetBrains Mono', monospace);
 }
 
 kbd {
@@ -562,10 +562,6 @@ html[data-spw-reduce-motion="on"] *::after {
     scroll-behavior: auto;
   }
 
-  body {
-    background-image: none;
-  }
-
   *,
   *::before,
   *::after {
@@ -582,10 +578,30 @@ html[data-spw-reduce-motion="on"] *::after {
 /* ==========================================================================
    tokens/fonts.css
    --------------------------------------------------------------------------
-   Local @font-face for JetBrains Mono and Newsreader. These replace the
-   Google Fonts @import that used to sit at the top of style-core.css.
+   Local @font-face. Three voices, one job each: Newsreader sets titles and
+   reading, JetBrains Mono sets code, and Spwashi Hand leans in on the word
+   that matters (typography/base.css, "Emphasis is in the hand").
    Latin loads first; latin-ext is a second face with the same family name.
    ========================================================================== */
+
+/* The creator's own lettering, traced from their folios. Its lowercase runs
+   small, so size-adjust brings a title in it level with the other two. */
+@font-face {
+  font-family: "Spwashi Hand";
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 124%;
+  src: url("/public/fonts/spwashi-hand.woff2") format("woff2");
+}
+
+/* The same letters in a double stroke, for a word that calls out. */
+@font-face {
+  font-family: "Spwashi Outline";
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 124%;
+  src: url("/public/fonts/spwashi-outline.woff2") format("woff2");
+}
 
 @font-face {
   font-family: "JetBrains Mono";
@@ -1387,7 +1403,9 @@ html[data-spw-reduce-motion="on"] *::after {
 :root {
   --font-family-sans: Inter, "Segoe UI", system-ui, sans-serif;
   --font-family-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-family-display: Inter, "Segoe UI", system-ui, sans-serif;
+  --font-family-display: "Newsreader", Georgia, serif;
+  --font-family-hand: "Spwashi Hand", "Newsreader", Georgia, serif;
+  --font-family-outline: "Spwashi Outline", var(--font-family-hand);
   --font-family-manuscript: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 
   --text-size-2xs: clamp(0.72rem, 0.7rem + 0.06vw, 0.76rem);
@@ -1433,6 +1451,7 @@ html[data-spw-reduce-motion="on"] *::after {
   --site-mono-font: var(--font-family-mono);
   --site-sans-font: var(--font-family-sans);
   --site-display-font: var(--font-family-display);
+  --site-hand-font: var(--font-family-hand);
   --site-editorial-font: "Newsreader", var(--font-family-manuscript), Georgia, serif;
   --site-serif-font: var(--site-editorial-font);
   --font-mono: var(--site-mono-font);
@@ -1453,6 +1472,9 @@ html[data-spw-reduce-motion="on"] *::after {
   --measure-card: 42ch;
   --measure-panel: 52ch;
   --measure-reading: 68ch;
+  /* A line of reading. ch counts the width of a 0, and Newsreader's 0 is half
+     again as wide as its average letter, so 46ch holds about 70 letters. */
+  --measure-line: 46ch;
   --measure-code: 84ch;
   --measure-maximal: 96ch;
 
@@ -3872,6 +3894,261 @@ html[data-spw-flourish="ready"] {
 }
 }
 
+/* /public/css/tokens/surfaces.css */
+@layer tokens {
+/* ==========================================================================
+   tokens/surfaces.css
+   --------------------------------------------------------------------------
+   Place: every section stands on one material, under one lamp.
+
+     ground   a rendered tile, never under running text
+     sheet    the paper that carries the words
+     signal   links and controls, readable on the sheet
+     spark    the small second color, for a mark or a grain
+     deep     the material in shadow: header, footer, night
+
+   A page names its section once, in body[data-spw-surface]; the values land on
+   the root so tokens computed there can see them. Night is the same material
+   with the lamp turned down, so it is mixed here and never written twice. To
+   try another material on a section, change its line and look at the page.
+   Direction: .spw/caches/render-season-2026-12.spw. Tiles: images/assets/grounds.
+   ========================================================================== */
+
+html:root {
+  --place-tile: url("/public/images/assets/grounds/ground-lime-plaster.webp");
+  --place-tile-size: 30rem;
+  --place-ground: #ddd4c1;
+  --place-deep: #3e3a33;
+  --place-signal-day: #66462b;
+  --place-spark-day: #33626a;
+  --place-sheet-day: #fffcf4;
+
+  --place-sheet: light-dark(var(--place-sheet-day), color-mix(in oklab, var(--place-deep) 46%, #101314));
+  --place-signal: light-dark(var(--place-signal-day), color-mix(in oklab, var(--place-signal-day) 34%, #f4efe2));
+  --place-spark: light-dark(var(--place-spark-day), color-mix(in oklab, var(--place-spark-day) 44%, #f6e7c8));
+  --place-lamp: light-dark(#fff6dc, #f3d9a4);
+  --place-lamp-reach: 34%;
+  --place-veil: light-dark(transparent, color-mix(in oklab, color-mix(in oklab, var(--place-deep) 58%, #050607) 66%, transparent));
+
+  /* The shared names every component already reads, now spoken by the place. */
+  --bg: light-dark(color-mix(in oklab, var(--place-ground) 34%, var(--place-sheet-day)), color-mix(in oklab, var(--place-deep) 40%, #0b0d0e));
+  --bg-field: light-dark(color-mix(in oklab, var(--place-ground) 20%, var(--place-sheet-day)), color-mix(in oklab, var(--place-deep) 52%, #0f1213));
+  --bg-deep: light-dark(color-mix(in oklab, var(--place-ground) 58%, var(--place-sheet-day)), color-mix(in oklab, var(--place-deep) 30%, #070809));
+  --surface-strong: var(--place-sheet);
+  --surface: color-mix(in oklab, var(--place-sheet) 95%, var(--place-ground));
+  --surface-soft: color-mix(in oklab, var(--place-sheet) 88%, var(--place-ground));
+  --surface-panel: color-mix(in oklab, var(--place-sheet) 97%, var(--place-ground));
+  --surface-panel-strong: var(--place-sheet);
+  --surface-matte: var(--surface-panel);
+  --surface-matte-strong: var(--place-sheet);
+  --paper: var(--place-sheet);
+  --paper-warm: color-mix(in oklab, var(--place-sheet) 92%, var(--place-spark));
+  --teal: var(--place-signal);
+  --teal-soft: color-mix(in srgb, var(--place-signal) 74%, transparent);
+  --teal-deep: color-mix(in oklab, var(--place-signal) 80%, var(--place-deep));
+  --line-strong: color-mix(in srgb, var(--place-signal) 38%, transparent);
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--place-signal) 30%, transparent);
+}
+
+/* home: each ring sits farther out than the last by one ratio */
+html:root:where(:has(> body:is([data-spw-surface="home"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-mineral-rings.webp");
+  --place-tile-size: 30rem;
+  --place-ground: #8f9a86;
+  --place-deep: #22383a;
+  --place-signal-day: #0f5e5c;
+  --place-spark-day: #a8481f;
+  --place-sheet-day: #f8f5ea;
+}
+
+/* about: each branch repeats the whole */
+html:root:where(:has(> body:is([data-spw-surface="about"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-stone-ferns.webp");
+  --place-tile-size: 38rem;
+  --place-ground: #8b8d80;
+  --place-deep: #2b3744;
+  --place-signal-day: #2f5872;
+  --place-spark-day: #9c5a1c;
+  --place-sheet-day: #f6f4ec;
+}
+
+/* topics: cells that lock */
+html:root:where(:has(> body:is([data-spw-surface="topics"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-leaf-skin.webp");
+  --place-tile-size: 28rem;
+  --place-ground: #5f8f68;
+  --place-deep: #143d2c;
+  --place-signal-day: #12633f;
+  --place-spark-day: #a2335c;
+  --place-sheet-day: #f5f7ea;
+}
+
+/* software: color from structure, not dye */
+html:root:where(:has(> body:is([data-spw-surface="software"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-wing-scales.webp");
+  --place-tile-size: 26rem;
+  --place-ground: #78887a;
+  --place-deep: #1d3945;
+  --place-signal-day: #1b5a75;
+  --place-spark-day: #9d4a1b;
+  --place-sheet-day: #f3f6ef;
+}
+
+/* math: a line that branches and keeps its count */
+html:root:where(:has(> body:is([data-spw-surface="math"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-violet-threads.webp");
+  --place-tile-size: 34rem;
+  --place-ground: #4b3558;
+  --place-deep: #2a1c36;
+  --place-signal-day: #5b3a86;
+  --place-spark-day: #9a4f16;
+  --place-sheet-day: #f7f3f6;
+}
+
+/* craft: layers sanded back until they show */
+html:root:where(:has(> body:is([data-spw-surface="craft"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-lacquer.webp");
+  --place-tile-size: 32rem;
+  --place-ground: #3f483d;
+  --place-deep: #1c2420;
+  --place-signal-day: #8f2f1b;
+  --place-spark-day: #75591c;
+  --place-sheet-day: #f8f3e6;
+}
+
+/* recipes: the wrapping is half the recipe */
+html:root:where(:has(> body:is([data-spw-surface="recipes"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-corn-husk.webp");
+  --place-tile-size: 36rem;
+  --place-ground: #a0926a;
+  --place-deep: #3a391d;
+  --place-signal-day: #555a14;
+  --place-spark-day: #9a4117;
+  --place-sheet-day: #fbf7e8;
+}
+
+/* play: thin sheets overlap into new colors */
+html:root:where(:has(> body:is([data-spw-surface="play"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-seaweed-sheets.webp");
+  --place-tile-size: 36rem;
+  --place-ground: #8d8f76;
+  --place-deep: #1d4540;
+  --place-signal-day: #0f655a;
+  --place-spark-day: #9c3b4f;
+  --place-sheet-day: #f6f6ec;
+}
+
+/* rpg-wednesday: a tree builds its visitor a room */
+html:root:where(:has(> body:is([data-spw-surface="rpg-wednesday"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-oak-gall.webp");
+  --place-tile-size: 28rem;
+  --place-ground: #7c8f78;
+  --place-deep: #3a1f26;
+  --place-signal-day: #7a2a3c;
+  --place-spark-day: #2a6656;
+  --place-sheet-day: #f4f5ec;
+}
+
+/* services: one glaze, many small rooms */
+html:root:where(:has(> body:is([data-spw-surface^="services"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-glazed-tile.webp");
+  --place-tile-size: 30rem;
+  --place-ground: #7b6a55;
+  --place-deep: #47161b;
+  --place-signal-day: #7d2328;
+  --place-spark-day: #3f6659;
+  --place-sheet-day: #f9f4ea;
+}
+
+/* design, website: a hurt made smooth, one coat at a time */
+html:root:where(:has(> body:is([data-spw-surface="design"], [data-spw-surface="website"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-nacre.webp");
+  --place-tile-size: 30rem;
+  --place-ground: #c1bfa8;
+  --place-deep: #36454a;
+  --place-signal-day: #26636c;
+  --place-spark-day: #964a6d;
+  --place-sheet-day: #fbfaf4;
+}
+
+/* tools, settings: mostly the lines that hold it */
+html:root:where(:has(> body:is([data-spw-surface^="tools"], [data-spw-surface="settings"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-cicada-wing.webp");
+  --place-tile-size: 28rem;
+  --place-ground: #ae9f80;
+  --place-deep: #46291d;
+  --place-signal-day: #7c3d1d;
+  --place-spark-day: #41614f;
+  --place-sheet-day: #f9f6ec;
+}
+
+/* now: moves first, hardens later */
+html:root:where(:has(> body:is([data-spw-surface="now"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-pine-resin.webp");
+  --place-tile-size: 30rem;
+  --place-ground: #a67a45;
+  --place-deep: #40280f;
+  --place-signal-day: #84460d;
+  --place-spark-day: #48623a;
+  --place-sheet-day: #fbf5e5;
+}
+
+/* care, services-care: not yet woven */
+html:root:where(:has(> body:is([data-spw-surface="care"], [data-spw-surface="services-care"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-raw-silk.webp");
+  --place-tile-size: 32rem;
+  --place-ground: #d2ba92;
+  --place-deep: #584230;
+  --place-signal-day: #7c4b28;
+  --place-spark-day: #4f6b54;
+  --place-sheet-day: #fdf8ed;
+}
+
+/* membership, cards, tiktok: many hands, one angle */
+html:root:where(:has(> body:is([data-spw-surface="membership"], [data-spw-surface="cards"], [data-spw-surface="tiktok"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-honeycomb.webp");
+  --place-tile-size: 26rem;
+  --place-ground: #a76c3c;
+  --place-deep: #45220d;
+  --place-signal-day: #863c0f;
+  --place-spark-day: #625d17;
+  --place-sheet-day: #fcf4e4;
+}
+
+/* curriculum: a cell brightens as its neighbor dims */
+html:root:where(:has(> body:is([data-spw-surface="curriculum"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-living-cells.webp");
+  --place-tile-size: 40rem;
+  --place-ground: #2a333b;
+  --place-deep: #161d24;
+  --place-signal-day: #245a63;
+  --place-spark-day: #98561f;
+  --place-sheet-day: #f4f5ee;
+}
+
+/* town, newyear, holidays: wrapping for a year with two beginnings */
+html:root:where(:has(> body:is([data-spw-surface="town"], [data-spw-surface="newyear"], [data-spw-surface="holidays"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-new-year-paper.webp");
+  --place-tile-size: 34rem;
+  --place-ground: #8f7a4f;
+  --place-deep: #163a39;
+  --place-signal-day: #9c330e;
+  --place-spark-day: #1a6245;
+  --place-sheet-day: #fcf4de;
+}
+
+/* coordination, plans, projects: binds scraps into one board */
+html:root:where(:has(> body:is([data-spw-surface="coordination"], [data-spw-surface="plans"], [data-spw-surface="projects"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-mycelium-board.webp");
+  --place-tile-size: 28rem;
+  --place-ground: #bbab8e;
+  --place-deep: #493825;
+  --place-signal-day: #74451f;
+  --place-spark-day: #50643f;
+  --place-sheet-day: #faf6eb;
+}
+}
+
 /* /public/css/shell/layout.css */
 @layer shell {
 /* ==========================================================================
@@ -4166,8 +4443,16 @@ body {
   flex-direction: column;
   margin: 0;
   color: var(--ink, rgba(14, 18, 20, 0.92));
-  background:
-    linear-gradient(180deg, var(--bg-field, var(--bg, hsl(42 77% 82%))), var(--bg, hsl(42 77% 82%)));
+  /* The section's material, one lamp from the top, and more shade lower down
+     (tokens/surfaces.css). Routes add nothing here: a second wash hides it. */
+  background-color: var(--place-ground);
+  background-image:
+    radial-gradient(ellipse 78rem 30rem at 50% -6rem, color-mix(in oklab, var(--place-lamp) var(--place-lamp-reach), transparent), transparent 72%),
+    linear-gradient(180deg, transparent, color-mix(in oklab, var(--place-deep) 46%, transparent) 120rem),
+    linear-gradient(var(--place-veil) 0 0),
+    var(--place-tile);
+  background-size: auto, auto, auto, var(--place-tile-size) auto;
+  background-attachment: scroll;
   text-rendering: optimizeLegibility;
 
   /* Outside edge only. Header/main/footer add --page-gutter-inline next. */
@@ -4404,6 +4689,12 @@ main {
 
 /* Gutter rail: auxiliary content that lives beside reading on wide screens
    and collapses into the document flow on narrow ones. */
+/* The rail scrolls, so its cards keep their height; left to shrink, each one was
+   squeezed until its own heading was cut in half. */
+.spw-gutter-rail > * {
+  flex-shrink: 0;
+}
+
 .spw-gutter-rail {
   display: flex;
   flex-direction: column;
@@ -4565,7 +4856,6 @@ main :where(article > ul, article > ol, section > ul, section > ol) {
   font-weight: 400;
   line-height: 1.5;
   letter-spacing: 0.004em;
-  max-inline-size: min(56ch, 100%);
   text-wrap: pretty;
 }
 
@@ -12388,7 +12678,7 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
 
 :where(p) {
   margin: 0;
-  max-inline-size: min(100%, var(--measure-reading, 68ch));
+  max-inline-size: min(100%, var(--measure-line, 46ch));
   text-wrap: pretty;
   overflow-wrap: break-word;
   color: var(--ink, #161c1d);
@@ -12401,10 +12691,9 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
 :where(h1, h2, h3, h4, h5, h6) {
   margin: 0;
   color: color-mix(in srgb, var(--ink-strong, #090b0c) 94%, var(--active-op-color, var(--teal, #008080)) 6%);
-  font-family: var(--site-sans-font, system-ui, sans-serif);
-  font-feature-settings: "kern" 1, "liga" 1, "cv05" 1, "cv11" 1;
+  font-family: var(--site-editorial-font, Georgia, serif);
   line-height: var(--line-height-heading, 1.15);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.008em;
   text-wrap: balance;
   overflow-wrap: break-word;
   /* Ranked air before headings only — avoid margin-block-end so flex/grid
@@ -12416,21 +12705,104 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
   margin-block-start: 0;
 }
 
+/* Titles are the reading face at display size: Newsreader's optical sizing
+   draws a finer, tighter letter there. */
+:where(h1, h2) {
+  font-family: var(--site-display-font, Georgia, serif);
+  font-optical-sizing: auto;
+}
+
+/* Reading is Newsreader. The code face keeps to what is code or a label: marks,
+   chips, commands, kickers, and lists that are really menus. The size is set by
+   the height of the small letters, so a note that was sized for the wider code
+   face stays as easy to read, and a fallback serif takes the same room. */
+:where(main, .site-footer) :where(p, li, dd, td, figcaption, blockquote):not(:where(nav :is(li, dd, td), [data-spw-floating-chrome] *, [data-spw-textual-role="kicker"], .spec-kicker)) {
+  font-family: var(--site-body-font, var(--site-editorial-font, Georgia, serif));
+  font-size-adjust: var(--reading-x-height, 0.5);
+  /* A frame's operator may track its own label out; the prose inside it stays
+     as the face was drawn. */
+  letter-spacing: normal;
+}
+
+:where(.spw-chip, .spec-pill, .frame-sigil, .syntax-token, button, input, select, textarea) {
+  font-size-adjust: none;
+}
+
+/* What the creator's sheets do with words
+   --------------------------------------
+   Their letters are one sample of a hand. Their arrangements are a design, so
+   the page sets type by those, in its own faces, and each has one job:
+
+     "ROLES are not JOBS"        .small-words      joining words step back in a title
+     "Companies ... direct"      .spw-living-term  a box is drawn round the term
+     "HOME SCHOOL and BRAIN"     .joining-word     a plaque holds two things together
+     the alphabet sheet itself   em.hand           a word somebody has picked up
+
+   scripts/set-small-words.mjs marks the small words in a page title. */
+.small-words {
+  font-size: 0.62em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.004em;
+}
+
+/* It sits between two boxed terms and touches both, a bar out to either side. */
+.joining-word {
+  position: relative;
+  display: inline-block;
+  margin-inline: 0.42em;
+  padding: 0.14em 0.5em 0.24em;
+  border-radius: 0.42em;
+  background: var(--emphasis-ink, var(--teal, #0a6b66));
+  color: var(--place-sheet, var(--paper, #fff));
+  font-size: 0.72em;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.joining-word::before,
+.joining-word::after {
+  content: "";
+  position: absolute;
+  inset-block: 34%;
+  inline-size: 0.44em;
+  background: var(--ink-strong, currentColor);
+}
+
+.joining-word::before { inset-inline-end: 100%; }
+.joining-word::after { inset-inline-start: 100%; }
+
+/* The hand has one weight and draws small letters low, so it is given a little
+   size and a little stroke to stand level with the print beside it. */
+:where(em.hand) {
+  color: var(--emphasis-ink, var(--teal, currentColor));
+  font-family: var(--site-hand-font, Georgia, serif);
+  font-size: 1.12em;
+  font-size-adjust: none;
+  font-style: normal;
+  font-synthesis: none;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.9;
+  -webkit-text-stroke: 0.02em currentColor;
+}
+
 /* Ranked air before headings — lower ranks sit closer to prior prose. */
 :where(h1) {
   --spw-heading-flow-space-multiplier: 1.8;
-  font-size: clamp(1.95rem, 4.5vw, 3.15rem);
-  font-weight: 800;
-  letter-spacing: -0.034em;
-  line-height: 1.1;
+  font-size: clamp(2.2rem, 6vw, 3.9rem);
+  font-weight: 600;
+  letter-spacing: -0.024em;
+  line-height: 1.02;
   max-inline-size: min(100%, calc(var(--spw-real-estate-inline, var(--measure-reading, 68ch)) * var(--spw-typography-rank-1, 1)));
 }
 :where(h2) {
   --spw-heading-flow-space-multiplier: 1.5;
-  font-size: clamp(1.45rem, 3.2vw, 2.05rem);
-  font-weight: 700;
-  letter-spacing: -0.026em;
-  line-height: var(--line-height-heading, 1.15);
+  font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+  font-weight: 500;
+  letter-spacing: -0.016em;
+  line-height: 1.1;
   max-inline-size: min(100%, calc(var(--spw-real-estate-inline, var(--measure-reading, 68ch)) * var(--spw-typography-rank-2, 0.88)));
 }
 :where(h3) {
@@ -12473,7 +12845,7 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
   line-height: 1.42;
   letter-spacing: -0.014em;
   color: var(--ink-soft, rgba(14, 18, 20, 0.76));
-  max-inline-size: min(100%, var(--measure-reading, 68ch));
+  max-inline-size: min(100%, var(--measure-line, 46ch));
   text-wrap: pretty;
 }
 
@@ -12498,7 +12870,7 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
   line-height: 1.56;
   letter-spacing: -0.012em;
   color: color-mix(in srgb, var(--ink, #161c1d) 92%, var(--ink-soft, rgba(14, 18, 20, 0.68)) 8%);
-  max-inline-size: min(100%, var(--measure-reading, 68ch));
+  max-inline-size: min(100%, var(--measure-line, 46ch));
   text-wrap: pretty;
 }
 
@@ -12568,20 +12940,19 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
 :where(ul, ol) {
   margin: 0;
   padding-inline-start: 1.35rem;
-  max-inline-size: min(100%, var(--measure-reading, 68ch));
 }
 
 :where(blockquote, figcaption, dd, li) {
-  max-inline-size: min(100%, var(--measure-reading, 68ch));
+  max-inline-size: min(100%, var(--measure-line, 46ch));
   overflow-wrap: break-word;
 }
 
 :where([data-spw-textual-role="note"], .inline-note) {
-  max-inline-size: min(100%, var(--measure-panel, 52ch));
+  max-inline-size: min(100%, var(--measure-line, 46ch));
 }
 
 :where(.plan-thesis, .plan-wonder p) {
-  max-inline-size: min(100%, var(--measure-panel, 52ch));
+  max-inline-size: min(100%, var(--measure-line, 46ch));
 }
 
 :where(pre, code, .demo-code-output, .seed-card pre) {
@@ -12589,7 +12960,7 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
 }
 
 :where([data-reading-region], [data-spw-readable]) {
-  max-inline-size: var(--measure-reading, 68ch);
+  max-inline-size: var(--measure-line, 46ch);
 }
 
 :where(
@@ -12644,7 +13015,7 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
 
 /* Pair terms with explanations, including lists with div wrappers. */
 :where(.prose, article, .frame-copy) :where(dl) {
-  max-inline-size: min(100%, var(--measure-reading, 68ch));
+  max-inline-size: min(100%, var(--measure-line, 46ch));
 }
 
 :where(.prose, article, .frame-copy) :where(dl > div + div, dl > dd + dt) {
@@ -12699,32 +13070,19 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
   opacity: 0.55;
 }
 
-/* Living terms & semantic vocabulary */
-:where(.spw-living-term, [data-spw-living-term]) {
-  font-weight: 600;
-  color: color-mix(in srgb, var(--ink-strong, #090b0c) 88%, var(--active-op-color, var(--teal, #008080)) 12%);
-  border-bottom: 1.5px dashed color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 45%, transparent);
-  cursor: pointer;
-  padding-block-end: 1px;
-  border-radius: 2px;
-  transition:
-    border-color var(--duration-fast, 140ms) var(--ease-mechanical, ease),
-    color var(--duration-fast, 140ms) var(--ease-mechanical, ease),
-    background-color var(--duration-fast, 140ms) var(--ease-mechanical, ease);
-}
-
-:where(.spw-living-term, [data-spw-living-term]):is(:hover, :focus-visible) {
-  color: var(--active-op-color, var(--teal, #008080));
-  border-bottom-color: var(--active-op-color, var(--teal, #008080));
-  border-bottom-style: solid;
-  outline: none;
-}
-
-/* A living term with a home is an <a>. It keeps the term's dashed underline,
-   not the editorial link underline, so the word reads the same whether or not
-   it links; the dashed line already says "this word opens". */
-:where(a.spw-living-term, a[data-spw-living-term]) {
+/* A living concept has a box drawn round it, the way the creator boxes a term in
+   a sentence. The corners are uneven because a pen made them. The word keeps the
+   face, weight and size of its line, so a paragraph with five of them still
+   reads as a paragraph. Cards that are living terms keep their own edge.
+   How it answers a press is in handles/operators/adaptive.css. */
+:where(span, a, strong, em, dfn, button):where(.spw-living-term, [data-spw-living-term]) {
+  padding: 0.02em 0.26em 0.08em;
+  border: max(1px, 0.06em) solid color-mix(in oklab, var(--emphasis-ink, var(--teal, currentColor)) 66%, transparent);
+  border-radius: 0.2em 0.1em 0.24em 0.12em / 0.12em 0.24em 0.1em 0.2em;
+  color: inherit;
   text-decoration: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 :where([data-spw-vocab]) {
@@ -14478,27 +14836,6 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
       justify-content: flex-start;
     }
 
-    /* Soft PE for mode-switch inside narrow containers.
-       Canonical track/chrome lives in handles/state-semantics (lens-track, lens-chrome).
-       These :where() rules only reinforce flex equal-share when handles media
-       queries have not already applied; they never reintroduce 2-col grid. */
-    :where(.mode-switch[aria-label]:not([data-spw-lens-track="row"])) {
-      display: flex;
-      flex-flow: row wrap;
-      gap: calc(var(--spw-control-gap, 0.24rem) + 0.14rem);
-      width: 100%;
-      min-inline-size: 0;
-    }
-
-    :where(.mode-switch[aria-label]:not([data-spw-lens-chrome~="silent"]))::before {
-      flex: 1 1 100%;
-      max-inline-size: none;
-      overflow: visible;
-      text-overflow: clip;
-      white-space: normal;
-      text-wrap: balance;
-    }
-
     :where(
       .frame-topline > .mode-switch:not([data-spw-lens-track="row"]) > .frame-sigil,
       .frame-topline > .frame-operators > *
@@ -15849,6 +16186,12 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
     opacity var(--grammar-duration-fast) var(--grammar-ease-mechanical);
 }
 
+/* An opening brace in front of a title is a container with nothing named in it.
+   The two that are buttons keep their glyph; the rest say nothing, so they go. */
+:where(.frame-topline, .frame-heading) > .spw-delimiter--brace[aria-hidden="true"] {
+  display: none;
+}
+
 :where(.spw-delimiter--brace) {
   color: color-mix(in srgb, var(--op-frame-color, var(--teal)) 70%, var(--ink, #111) 30%);
   --spw-operator-color: var(--op-frame-color, var(--teal));
@@ -16871,7 +17214,7 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
 :where([data-spw-slot="caption"]) {
   color: var(--ink-soft, rgba(0, 0, 0, 0.6));
   font-size: 0.88em;
-  max-inline-size: min(100%, 65ch);
+  max-inline-size: min(100%, var(--measure-line, 46ch));
   text-wrap: pretty;
   overflow-wrap: break-word;
 }
@@ -16964,6 +17307,12 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
   --spw-dimension-count: 1;
   --component-module-rail-width: 2px;
   --component-module-rail-opacity: 0.32;
+}
+
+/* The sheet wears the rail for its own seams: one mark for one wired thing, and
+   none of them running down through the first letters of a paragraph. */
+:where(.spw-frame) :where(.frame-topline, .frame-heading, .frame-body, .mode-switch, .mode-panel, [data-spw-kind="hook"])[data-spw-module]::after {
+  content: none;
 }
 
 :where([data-spw-module])::after {
@@ -17304,18 +17653,6 @@ html[data-spw-cauldron-candidate-visibility="prominent"] .spw-living-term[aria-p
     text-decoration-color var(--spw-control-transition-fast, 120ms ease),
     background-color var(--spw-control-transition-fast, 120ms ease),
     outline-color var(--spw-control-transition-fast, 120ms ease);
-}
-
-/* Terms only. A gesture contract that mentions prime also lands on main,
-   sections, and paragraphs ("hold:prime-to-cauldron"), and an underline on a
-   block propagates to every line inside it — ruling the whole page and hiding
-   which words are links. */
-:is(.spw-living-term, [data-spw-living-term])[data-spw-cauldron-candidate="true"]:not([data-spw-prime-state]):not(.cauldron-ingredient):not([data-spw-groundable="false"]) {
-  text-decoration-line: underline;
-  text-decoration-style: dotted;
-  text-decoration-thickness: 0.06em;
-  text-decoration-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 24%, transparent);
-  text-underline-offset: 0.16em;
 }
 
 [data-spw-prime-state="primed"] {
@@ -17663,7 +18000,7 @@ html[data-spw-cauldron-candidate-visibility="subtle"] {
 
 :where([data-spw-typeset-surface="editorial"] .prose p,
        [data-spw-typeset-surface="editorial"] .settings-prose p) {
-  max-inline-size: min(100%, var(--manuscript-measure, 72ch));
+  max-inline-size: min(100%, var(--measure-line, 46ch));
   line-height: var(--manuscript-line-height, 1.74);
 }
 
@@ -17791,6 +18128,18 @@ html[data-spw-cauldron-candidate-visibility="subtle"] {
     color var(--component-transition-fast),
     opacity var(--component-transition-fast),
     transform var(--component-transition-arrival);
+}
+
+/* A lens view is the sheet's own text seen another way, so it draws no box. */
+:where(.mode-panel) {
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  contain: style;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 
 :where(
@@ -18842,6 +19191,12 @@ html[data-spw-color-mode="dark"] :where(
   margin-block-start: 0;
 }
 
+/* A card's heading is small: the reading face, a little heavier. */
+:where(.spw-card, .frame-card, :is(.spw-panel, .frame-panel)) :where(h2, h3, h4) {
+  font-family: var(--site-editorial-font, Georgia, serif);
+  font-weight: 600;
+}
+
 :where(.frame-grid, .frame-grid--dense, .card-grid, .spw-grid) {
   align-items: stretch;
 }
@@ -18984,13 +19339,16 @@ html[data-spw-color-mode="dark"] :where(
   box-shadow: 0 6px 18px var(--card-shadow-color);
 }
 
-/* Liminality: Threshold */
+/* Liminality: Threshold. A dashed edge needs an edge: on a list item, which has
+   none, border-style alone drew a 3px dashed box round the words. */
 :where([data-spw-liminality="threshold"]) {
   --spw-physics-mass: 0.95;
+}
+:where([data-spw-liminality="threshold"]):not(li, p, span, a, h1, h2, h3, .frame-body, .mode-switch, .mode-panel, [data-spw-kind="hook"], .spw-playable-hook) {
   border-style: dashed;
   border-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 45%, var(--line, rgba(0, 0, 0, 0.15)));
 }
-:where([data-spw-liminality="threshold"]:is(:hover, :focus-within)) {
+:where([data-spw-liminality="threshold"]:is(:hover, :focus-within)):not(li, p, span, a, h1, h2, h3, .frame-body, .mode-switch, .mode-panel, [data-spw-kind="hook"], .spw-playable-hook) {
   --card-lift: -1.5px;
   --card-scale: var(--spw-hover-scale, 1.006);
   border-style: solid;
@@ -19658,27 +20016,18 @@ html[data-spw-cauldron-candidate-visibility="prominent"] [data-spw-region="cauld
   }
 }
 
+/* The line a page opens with. It is reading text a size up, beside a short bar in
+   its operator's color; the bar is the whole mark, so there is no tinted slab
+   behind it and no bold. Its length is typography/base.css's to say. */
 .spw-playable-hook {
-  /* This element carries the surface — border, radius, background, padding — so
-     it IS the carrier, not prose inside one. It fills what it is given; a measure
-     below ordinary carrier width shrinks the visible chip and strands the
-     remainder as space nothing can claim (64ch here, overridden to 60ch by the
-     ancestor sweep below, inside panels routinely 80ch+).
-
-     --measure-maximal is a legibility ceiling, not a design measure: it engages
-     only in unusually wide carriers, where a bound is correct typography rather
-     than stranded space. A region that wants to be narrower than this should say
-     so itself — measure belongs to the carrier. */
-  max-inline-size: min(100%, var(--measure-maximal, 96ch));
   margin-block: var(--component-gap) var(--component-gap-loose);
-  padding: var(--spw-component-pad-tight, 0.65rem) var(--spw-component-pad, 0.84rem);
-  border-inline-start: 0.25rem solid var(--active-op-color, var(--component-accent));
-  border-radius: var(--component-radius-loose);
-  background: color-mix(in srgb, var(--component-surface-strong) 88%, var(--active-op-color, var(--component-accent)) 8%);
+  padding: 0.1rem 0 0.1rem 0.9rem;
+  border-inline-start: 0.2rem solid var(--active-op-color, var(--component-accent));
+  background: none;
   color: var(--ink, rgba(14, 18, 20, 0.92));
-  font-weight: 700;
-  line-height: 1.35;
-  text-wrap: balance;
+  font-weight: 500;
+  line-height: 1.42;
+  text-wrap: pretty;
 }
 
 :where(.spw-reason-strip, .spw-role-hooks) {
@@ -19814,7 +20163,6 @@ html[data-spw-cauldron-candidate-visibility="prominent"] [data-spw-region="cauld
 }
 
 .spw-card-reason > :where(p, li) {
-  max-inline-size: 60ch;
   line-height: 1.48;
 }
 
@@ -19937,13 +20285,6 @@ html[data-spw-cauldron-candidate-visibility="prominent"] [data-spw-region="cauld
   span:not(.frame-card-sigil):not(.media-card-tag):not(.media-focus-operator):not(.operator-symbol):not(.spec-pill):not(.plan-status)
 ) {
   line-height: 1.46;
-  /* A reading floor, not a verdict. :where() keeps this at zero specificity so a
-     component that owns a decorated surface can state its own measure and win.
-     As :is(), the :not(.class) arguments raised this ancestor sweep to class
-     specificity — it then outranked .spw-playable-hook's own 64ch and capped a
-     full-width chip at 60ch, stranding the rest of the carrier as space nothing
-     could claim. */
-  max-inline-size: min(100%, 60ch);
   overflow-wrap: break-word;
   word-break: break-word;
 }
@@ -20379,7 +20720,7 @@ html[data-spw-cauldron-candidate-visibility="prominent"] [data-spw-region="cauld
 :where(.spw-settings-cluster__note) {
   display: grid;
   gap: var(--space-3xs, 0.125rem);
-  max-inline-size: 74ch;
+  max-inline-size: min(100%, var(--measure-line, 46ch));
   padding: 0.68rem 0.78rem;
   border: 1px dashed color-mix(in srgb, var(--active-op-color) 22%, var(--line));
   border-radius: var(--shape-component, 8px);
@@ -21517,30 +21858,29 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
        .spw-frame[data-spw-annotation-scope] p,
        .spw-frame[data-spw-memory-managed="true"] li,
        .spw-frame[data-spw-annotation-scope] li) {
-  max-inline-size: 68ch; /* slightly tighter for resonant reading */
   overflow-wrap: break-word;
 }
 
 :where(.spw-frame, [data-spw-kind="frame"]) h1 {
-  font-size: clamp(1.55rem, 1.2rem + 2cqi, 2.2rem);
-  font-weight: 700;
-  line-height: 1.16;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.1rem, 1.4rem + 3.2cqi, 3.8rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.022em;
 }
 
 :where(.spw-frame, [data-spw-kind="frame"]) h2 {
-  font-size: clamp(1.1rem, 0.9rem + 1.1cqi, 1.45rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.35rem, 1.1rem + 1.1cqi, 1.9rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.014em;
 }
 
 /* The level follows the outline; the size follows the seat. A heading marked
    subhead (an h2 under a hero h1, say) sits at the same scale as an h3 here. */
 :where(.spw-frame, [data-spw-kind="frame"]) :is(h3, :where([data-spw-textual-role="subhead"])) {
-  font-size: clamp(0.92rem, 0.85rem + 0.5cqi, 1.05rem);
+  font-size: clamp(1.06rem, 0.98rem + 0.5cqi, 1.24rem);
   font-weight: 600;
-  line-height: 1.28;
+  line-height: 1.22;
   letter-spacing: -0.005em;
 }
 
@@ -21548,14 +21888,12 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
   font-size: clamp(1rem, 0.88rem + 0.7cqi, 1.2rem);
   font-weight: 500;
   line-height: 1.58;
-  max-inline-size: min(52ch, 100%);
   text-wrap: pretty;
   overflow-wrap: break-word;
   color: color-mix(in srgb, var(--ink, #161c1d) 86%, transparent);
 }
 
 :where(.spw-frame > p:not([data-spw-textual-role="note"]):not(.inline-note):not([data-spw-textual-role="lede"]):not([data-spw-textual-role="lede"]):not(.spec-kicker):not([data-spw-textual-role="kicker"])) {
-  max-inline-size: min(66ch, 100%);
   text-wrap: pretty;
   overflow-wrap: break-word;
 }
@@ -22075,20 +22413,12 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
   outline-offset: 3px;
 }
 
+/* The hook is the opening's own words, already on a sheet. A second box around
+   them pushed the words in and said nothing, so it has none: no border, fill,
+   shadow or padding (effects/material.css leaves it out of the carriers too). */
 :where([data-spw-kind="hook"]) {
-  /* Slightly more charged than default frame for "volatile" entry presence */
-  border-color: color-mix(in srgb, var(--active-op-color, var(--component-accent)) 38%, transparent);
-  background: color-mix(
-    in srgb,
-    var(--component-surface) 93%,
-    var(--active-op-color, var(--component-accent)) 7%
-  );
   --surface-gap: 0.7rem;
-  --surface-padding: clamp(0.85rem, 1.6vw, 1.2rem);
-  /* The hook is a bordered card; without this its text sat on the border
-     (services, design, home: 2026-11-28). Routes that pad their hook keep theirs. */
-  padding: var(--surface-padding);
-  box-shadow: var(--component-frame-shadow);
+  padding: 0;
 
   /* Layout hygiene: proper containment when used as grid/flex child inside hero bodies or split layouts */
   min-width: 0;
@@ -22100,45 +22430,14 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
 :where([data-spw-kind="hook"]) [data-spw-textual-role="note"],
 :where([data-spw-kind="hook"]) [data-spw-textual-role="lede"] {
   text-wrap: pretty;
-  max-inline-size: 62ch;
-}
-
-/* When the hook carries a primary operator, surface it more strongly */
-:where([data-spw-kind="hook"][data-spw-operator], [data-spw-component-kind="hook"][data-spw-operator]) {
-  border-left-width: 3px;
-  border-left-color: var(--active-op-color, var(--component-accent));
-}
-
-/* Variant flavors for different calls (wonder vs action vs operator-forward) */
-:where([data-spw-kind="hook"][data-spw-hook-variant="wonder"]) {
-  background: color-mix(
-    in srgb,
-    var(--component-surface) 91%,
-    var(--op-probe-color, var(--violet, #7c3aed)) 9%
-  );
-}
-
-:where([data-spw-kind="hook"][data-spw-hook-variant="action"]) {
-  background: color-mix(
-    in srgb,
-    var(--component-surface) 92%,
-    var(--op-action-color, var(--teal-deep)) 8%
-  );
 }
 
 /* Gesture-ready state (pairs with brace-gestures armed/charging) */
 :where([data-spw-kind="hook"][data-spw-gesture="armed"]) {
-  border-style: dashed;
-  border-color: color-mix(in srgb, var(--active-op-color, var(--component-accent)) 55%, transparent);
+  outline: 1px dashed color-mix(in srgb, var(--active-op-color, var(--component-accent)) 55%, transparent);
+  outline-offset: 0.5rem;
 }
 
-:where([data-spw-kind="hook"]) :where(.spw-playable-hook, [data-spw-semantic-expression]) {
-  /* Hooks often contain or are the memorable playable line.
-     Slightly tighter than base playable-hook for call-to-action density, but respects parent grid constraints. */
-  font-weight: 600;
-  max-inline-size: min(58ch, 100%);
-  text-wrap: balance;
-}
 
 /* (numericity now lives inside the real cauldron as typed ingredients with derived quantifiers — see composition.js) */
 
@@ -22169,6 +22468,64 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
 
 .frame-card-sigil {
   min-inline-size: 0;
+}
+}
+
+/* /public/css/components/cut-paper.css */
+@layer components {
+/* ==========================================================================
+   components/cut-paper.css
+   --------------------------------------------------------------------------
+   Cut paper: words on a sheet that was cut to fit them.
+
+     <h1 class="cut-paper"><span>I build software and make art.</span></h1>
+
+   The span is inline and its background is cloned for every line, so the paper
+   steps in and out with the words, the way the creator cuts lettering out of a
+   sheet. The white margin and the ink contour are shadows of that shape, drawn
+   on the parent: they follow the steps, they never box them. The shadow under
+   it is short and falls away from the place's lamp, which hangs above.
+
+     --paper-sheet   the paper (default: the place's sheet)
+     --paper-ink     the words and the contour
+   ========================================================================== */
+
+.cut-paper {
+  --paper-sheet: var(--place-sheet, var(--surface-strong, #fffdf6));
+  --paper-ink: var(--ink, #14181b);
+  /* Room for the paper that stands past the words on every side. */
+  padding: 0.16em 0.3em 0.22em;
+  margin-inline-start: -0.3em;
+  filter:
+    drop-shadow(0 0 0.5px color-mix(in oklab, var(--paper-ink) 70%, transparent))
+    drop-shadow(0 0.06rem 0.05rem color-mix(in oklab, var(--place-deep, #1a1a1a) 34%, transparent))
+    drop-shadow(0 0.32rem 0.5rem color-mix(in oklab, var(--place-deep, #1a1a1a) 26%, transparent));
+}
+
+.cut-paper > span {
+  padding: 0.1em 0.3em 0.16em;
+  border-radius: 0.16em 0.1em 0.18em 0.08em / 0.1em 0.18em 0.08em 0.16em;
+  background: var(--paper-sheet);
+  color: var(--paper-ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Each line on its own piece, for a title that is said in beats. */
+.cut-paper > span + span {
+  margin-block-start: 0;
+}
+
+/* A picture that was cut out by hand already has its edge; it only needs the
+   lamp. Its own turn is the scanner's, straightened when the file was made. */
+.cutout {
+  display: block;
+  inline-size: var(--cutout-size, 100%);
+  max-inline-size: 100%;
+  block-size: auto;
+  filter:
+    drop-shadow(0 0.06rem 0.05rem color-mix(in oklab, var(--place-deep, #1a1a1a) 40%, transparent))
+    drop-shadow(0 0.38rem 0.55rem color-mix(in oklab, var(--place-deep, #1a1a1a) 30%, transparent));
 }
 }
 
@@ -23154,7 +23511,6 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
 }
 
 :where(.frame-list li) {
-  max-inline-size: 68ch;
   line-height: 1.5;
 }
 
@@ -25691,7 +26047,6 @@ html[data-spw-theme-biome="glasshouse"] {
 
 .spw-room-path > p {
   margin: 0 0 0.45rem;
-  max-inline-size: 62ch;
 }
 
 .spw-room-path a {
@@ -25742,7 +26097,6 @@ html[data-spw-theme-biome="glasshouse"] {
 
 .spw-room-path--sequence li,
 .spw-room-path--places li {
-  max-inline-size: 58ch;
   padding-inline-start: 0.2rem;
   line-height: 1.45;
 }
@@ -28216,14 +28570,18 @@ html[data-spw-site-rhythm-authority="runtime"] {
   --spw-ecology-readiness-ring-strength: max(var(--spw-ecology-readiness-ring-strength, 0), 0.72);
 }
 
+/* The ring says a part is being fetched, so it is as strong as the fetching and
+   nothing at rest. It used to rest at 1px with a card shadow under it, which drew
+   a box round every header and body slot on the page for the whole visit. A seam
+   (heading, body, lens line, opening words) is not a part and never rings. */
 :where(html[data-spw-prefetch-mode="selective"]) :where(
-  [data-spw-module],
+  [data-spw-module]:not(.frame-topline, .frame-heading, .frame-body, .mode-switch, .mode-panel, [data-spw-kind="hook"]),
   [data-spw-image-reward],
   [data-spw-image-discovery]
 ) {
   --spw-runtime-readiness-ring:
-    0 0 0 calc(1px + (1px * var(--spw-ecology-readiness-ring-strength, 0)))
-      color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) calc(10% + (8% * var(--spw-ecology-readiness-ring-strength, 0))), transparent),
+    0 0 0 calc(2px * var(--spw-ecology-readiness-ring-strength, 0))
+      color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) calc(18% * var(--spw-ecology-readiness-ring-strength, 0)), transparent),
     0 0 calc(8px * var(--spw-ecology-twinkle, 0) * var(--spw-ecology-readiness-ring-strength, 0))
       color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 8%, transparent);
   box-shadow: var(--spw-runtime-readiness-ring), var(--spw-local-shadow, var(--component-shadow, none));
@@ -28368,35 +28726,6 @@ html[data-spw-site-rhythm-authority="runtime"] {
       width: 100%;
       margin-inline-start: 0;
       justify-content: flex-start;
-    }
-
-    :where(.frame-topline > .mode-switch, [data-spw-slot="actions"] > .mode-switch) {
-      width: 100%;
-      justify-content: stretch;
-    }
-
-    /* Soft PE only — handles/state-semantics owns track/chrome contracts. */
-    :where(.mode-switch[aria-label]:not([data-spw-lens-track="row"])) {
-      display: flex;
-      flex-flow: row wrap;
-      width: 100%;
-      min-inline-size: 0;
-    }
-
-    :where(.mode-switch[aria-label]:not([data-spw-lens-chrome~="silent"]))::before {
-      flex: 1 1 100%;
-      max-inline-size: none;
-      overflow: visible;
-      text-overflow: clip;
-      white-space: normal;
-      text-wrap: balance;
-    }
-
-    :where(.mode-switch:not([data-spw-lens-track="row"])[aria-label] > .frame-sigil) {
-      flex: 1 1 0;
-      min-inline-size: min(100%, 4.25rem);
-      white-space: nowrap;
-      justify-content: center;
     }
 
     :where([data-spw-anatomy="hero-split"]) > [data-spw-slot="body"] {
@@ -28639,10 +28968,6 @@ html[data-spw-site-rhythm-authority="runtime"] {
   display: flex;
   flex-wrap: wrap;
   gap: 0.34rem;
-}
-
-:where(.spw-embedded-workshop [data-spw-textual-role="note"]) {
-  max-inline-size: 62ch;
 }
 
 @media (max-width: 45rem) {
@@ -29232,34 +29557,6 @@ html[data-spw-site-rhythm-authority="runtime"] {
    --------------------------------------------------------------------------
    Distinguish lens (content filter) from form (structural grammar) controls.
    ========================================================================== */
-
-/* Lens axis — mode-switch filters panels without changing frame grammar */
-:where(.frame-topline .mode-switch, .frame-heading .mode-switch) {
-  --spw-control-axis: lens;
-  --spw-control-axis-color: var(--op-probe-color, #4a2180);
-  padding: 0.14rem;
-  border-radius: var(--radius-pill, 999px);
-  border: 1px solid color-mix(in srgb, var(--spw-control-axis-color) 22%, var(--line, rgba(14, 18, 20, 0.14)) 78%);
-  background: color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.92)) 90%, var(--spw-control-axis-color) 10%);
-}
-
-:where(
-  html[data-spw-tuning-discoverability="revealed"],
-  html[data-spw-capture-mode="screenshot"],
-  html[data-spw-capture-mode="study"]
-)
-  :where(.frame-topline .mode-switch, .frame-heading .mode-switch)[aria-label]::before {
-  content: "lens";
-  display: block;
-  margin-block-end: 0.12rem;
-  color: color-mix(in srgb, var(--spw-control-axis-color) 62%, var(--ink-soft) 38%);
-  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-  font-size: 0.52rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  line-height: 1;
-  text-transform: uppercase;
-}
 
 /* Form axis — brace/block/angle grammar swaps on the frame container */
 :where(.spw-frame[data-spw-form-options], .frame-card[data-spw-form-options]) {
@@ -29923,7 +30220,6 @@ html[data-spw-theme-pack="banked-ember"]:not([data-spw-color-mode="light"]) {
 :where(.study-summary__move) {
   font-size: var(--text-size-xs, 0.82rem);
   line-height: 1.45;
-  max-inline-size: 62ch;
 }
 
 :where(.study-summary strong) {
@@ -32025,7 +32321,6 @@ html[data-spw-loading-ecology-phase="settled"] {
     var(--spw-attention-resonance, 0) * 100% * var(--attention-region-seam-weight, 0.14)
   );
   --spw-region-track: 16rem;
-  --spw-region-prose: min(100%, var(--shell-reading-measure, 68ch));
   container-type: inline-size;
   container-name: spw-region;
 }
@@ -32237,15 +32532,6 @@ html[data-spw-loading-ecology-phase="settled"] {
   }
 }
 
-/* Lede / orientation: one breath. Do not columnize a greeting. */
-:where(
-  .spw-frame[data-spw-region] :is([data-spw-textual-role="lede"], .entrance-lede),
-  .spw-frame[data-spw-region-role="entry-spine"] [data-spw-textual-role="lede"],
-  .spw-frame[data-spw-region="hero"] [data-spw-textual-role="lede"]
-) {
-  max-inline-size: var(--spw-region-prose);
-}
-
 /* Sustained voice may use width when the seat actually has it. */
 @container spw-region (min-width: 44rem) {
   :where(
@@ -32328,14 +32614,8 @@ html[data-spw-loading-ecology-phase="settled"] {
   }
 }
 
-/* Read: prose measure; a second column only when 2×32ch fits. */
-:where(
-  .spw-frame[data-spw-region="read"] .frame-body > :is(p, [data-spw-textual-role="note"], .inline-note),
-  .spw-frame[data-spw-region-role="reading"] .frame-body > :is(p, [data-spw-textual-role="note"], .inline-note)
-) {
-  max-inline-size: var(--spw-region-prose);
-}
-
+/* Read: typography/base.css says how long a line runs; a second column opens
+   only when 2×32ch fits. */
 @container spw-read (min-width: 52rem) {
   :where(.frame-body) {
     column-width: 32ch;
@@ -35319,7 +35599,7 @@ html[data-spw-page-section-phase="idle"] {
 
 :where(.spw-frame .inline-note) {
   margin: 0;
-  max-inline-size: var(--spw-layout-measure, 68ch);
+  max-inline-size: min(100%, var(--measure-line, 46ch));
   color: color-mix(in srgb, var(--ink-soft, rgba(14, 18, 20, 0.68)) 88%, var(--active-op-color, var(--teal)) 12%);
   line-height: 1.52;
   text-wrap: pretty;
@@ -37422,6 +37702,11 @@ html[data-spw-interactive-medium-ready="true"] {
     var(--spw-copy-depth-accent) var(--spw-copy-depth-bg-mix)
   );
   display: none;
+}
+
+/* A passage gets a card of its own. The label inside a button does not: it is
+   the button's word at one depth, and boxed it looked like a button in a button. */
+:where([data-spw-copy-depth]):not(.spw-chip > *) {
   margin-block: 0.75rem;
   padding: 0.72rem 0.85rem;
   border: 1px solid var(--spw-copy-depth-line);
@@ -37431,7 +37716,7 @@ html[data-spw-interactive-medium-ready="true"] {
   line-height: 1.5;
 }
 
-:where([data-spw-copy-depth])::before {
+:where([data-spw-copy-depth]):not(.spw-chip > *)::before {
   display: block;
   margin-block-end: 0.32rem;
   color: color-mix(in srgb, var(--spw-copy-depth-accent) 72%, var(--ink, #111) 28%);
@@ -37704,7 +37989,7 @@ html[data-spw-interactive-medium-ready="true"] {
   margin-block: calc(0.85rem * var(--spw-kind-rhythm, 1));
 }
 
-:where(main [data-spw-kind="lens"], main [data-spw-component-kind="lens"]) {
+:where(main [data-spw-kind="lens"], main [data-spw-component-kind="lens"]):not(.mode-switch, .mode-panel) {
   --spw-kind-rhythm: 0.92;
   --spw-variant-accent: var(--op-probe-color, var(--active-op-color, #7a4fb5));
   padding-block: 0.35rem;
@@ -39574,6 +39859,14 @@ html[data-spw-dimensional-breadcrumbs="on"] .spw-spell-path .spw-spell-meaning {
   min-width: 0;
 }
 
+/* On a phone the facts strip took five lines above the title. The title comes
+   first there, and the same facts are in the page below it. */
+@media (max-width: 40rem) {
+  :where([data-spw-region-role="entry-spine"]) > .frame-topline > .spec-strip {
+    display: none;
+  }
+}
+
 /* Swipe rails: keep vertical scroll native but claim horizontal gestures for
    badge cycling (topic-discovery.js), so a sideways drag isn't cancelled by
    the browser mid-swipe. */
@@ -40376,18 +40669,6 @@ html[data-spw-show-semantic-metadata="on"] :where(.frame-operators > *, .spec-st
      above the heading's cap height. Centring the box on the text's midline is
      what makes "Seed original $35" read as one phrase. */
   vertical-align: middle;
-}
-
-/* Same argument in a frame topline. A <span class="spec-pill"> there is a
- * descriptor ("software", "local-first"), not a control: no href, no button,
- * no tabindex. At the 44px floor it stood twice as tall as its row-mates — the
- * frame sigil and the component tag already sit at the compact height — so the
- * topline read as a row of unpressed buttons on every coarse pointer. Anything
- * focusable or linked keeps the ground-control floor.
- */
-:where(.frame-topline, .frame-heading) > :where(.spec-strip) > :where(span.spec-pill:not([tabindex])) {
-  --handle-min-height: var(--handle-min-height-compact, 1.64rem);
-  --handle-baseline-offset: 0;
 }
 
 :where([data-spw-fixity-tier="volatile"]) {
@@ -41471,17 +41752,25 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
 }
 
 /* --------------------------------------------------------------------------
-   Mode-switch clusters (handles layer — outranks routes)
+   The lens (handles layer)
    --------------------------------------------------------------------------
-   Layout and chrome live here so routes never need !important escapes.
-   Routes set palette via --mode-switch-*-intent and opt into chrome/track:
+   A lens is one line of Spw: a subject, a bracket, and the views inside it.
 
-     data-spw-lens-chrome="silent"  — AT keeps aria-label; visual label chip off
-     data-spw-lens-chrome="quiet"   — flat editorial tabs; no capsule chassis
-     data-spw-lens-track="row"      — full-width equal-share flex track (no 2×2)
+     craft[ .tactile  ^fragments  ~svg  @collaboration ]
 
-   Progressive enhancement: labeled chrome only when aria-label is present;
-   silent/row are pure attribute contracts (no JS).
+   The subject and the brackets are code, the views are words, and each mark is
+   in the hand and wears its operator's hue. The view you are in has a box drawn round it, the way a word is boxed
+   in the folios, and the box's lower edge wears the mark's hue. Nothing else
+   is boxed. A route chooses the words; it never restyles the line.
+
+     data-spw-lens-subject="craft"  the word before the bracket
+     data-spw-lens-chrome="silent"  no subject; the brackets stand full height
+     data-spw-lens-chrome~="quiet"  no brackets, inside a host that has its own
+     data-spw-lens-track="row"      the views share one line
+     data-spw-lens-track="grid"     the views count themselves into columns
+
+   In markup the mark is its own piece, so it can take a color and stay out of
+   the button's spoken name: <span class="lens-mark" aria-hidden="true">^</span>
    -------------------------------------------------------------------------- */
 
 /* Hidden panels: handles outranks routes. Topics lanes set display:grid in
@@ -41493,202 +41782,119 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   display: none;
 }
 
-/* Cluster A — track layout (flex-first; grid only as a narrow 4+ fallback) */
+/* The line. It wraps where a line of code would, mark and word together. */
 .mode-switch {
-  --spw-lens-cascade-color: var(--active-op-color, var(--teal));
-  --spw-lens-track-bg: color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.9)) 88%, var(--spw-lens-cascade-color) 12%);
-  --spw-lens-track-border: color-mix(in srgb, var(--spw-lens-cascade-color) 20%, var(--line, rgba(14, 18, 20, 0.14)) 80%);
+  --spw-lens-cascade-color: var(--op-mode-color, var(--op-probe-color, #4a2180));
+  --spw-lens-bracket: color-mix(in oklab, var(--spw-lens-cascade-color) 44%, var(--ink, #14181b));
   display: flex;
-  flex-wrap: wrap;
+  flex-flow: row wrap;
   align-items: center;
-  gap: calc(var(--spw-control-gap, 0.24rem) + 0.1rem);
-  min-width: 0;
-  padding: 0.16rem;
-  border: 1px solid var(--spw-lens-track-border);
-  border-radius: var(--shape-control, 0.68rem);
-  background: var(--spw-lens-track-bg);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--surface-strong, #fff) 44%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--spw-lens-cascade-color) 7%, transparent);
+  gap: 0.1rem;
+  inline-size: fit-content;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-variant-caps: normal;
   isolation: isolate;
+}
+
+.mode-switch::before,
+.mode-switch::after {
+  position: static;
+  flex: 0 0 auto;
+  color: var(--spw-lens-bracket);
+  font-family: var(--site-mono-font, monospace);
+  font-size: 1.05rem;
+  font-variant-caps: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+}
+
+.mode-switch::before {
+  content: attr(data-spw-lens-subject) "[";
+  content: attr(data-spw-lens-subject) "[" / "";
+}
+
+.mode-switch::after {
+  content: "]";
+  content: "]" / "";
 }
 
 /* The footer cauldron's vessel switch waits behind Show while the panel is
    compact: a first visit read five vessel buttons and a Spw expression before
    any sentence. The rule lives here, not in components/cauldron.css, because
    this layer's `.mode-switch { display: flex }` outranks the components layer. */
-.site-footer__cauldron[data-spw-cauldron-panel="compact"] .mode-switch.site-footer__cauldron-vessels {
+.site-footer__cauldron[data-spw-cauldron-panel="compact"] .mode-switch[aria-label].site-footer__cauldron-vessels {
   display: none;
 }
 
-/* Cluster B — labeled chrome (default when aria-label is authored) */
-.mode-switch[aria-label]::before {
-  content: attr(aria-label);
-  flex: 0 0 auto;
-  max-inline-size: min(100%, 22ch);
-  overflow: hidden;
-  padding: 0.14rem 0.42rem;
-  border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal)) 14%, transparent);
-  border-radius: var(--radius-pill, 999px);
-  box-shadow: var(--spw-chassis-highlight, inset 0 1px 0 rgba(255, 255, 255, 0.2));
-  color: color-mix(in srgb, var(--ink-soft, rgba(14, 18, 20, 0.72)) 82%, var(--active-op-color, var(--teal)) 18%);
-  font-family: var(--handle-meta-font, var(--site-mono-font, monospace));
-  font-size: 0.62rem;
-  font-weight: 750;
-  letter-spacing: 0.08em;
-  line-height: 1.2;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  text-wrap: balance;
-  white-space: nowrap;
+/* A silent lens sits where the words around it already say what it is. Its
+   brackets are drawn, not typed, so they stand as tall as the views do. */
+.mode-switch[data-spw-lens-chrome~="silent"] {
+  inline-size: 100%;
+  box-sizing: border-box;
+  padding: 0.2rem 0.8rem;
+  --spw-lens-stroke: linear-gradient(var(--spw-lens-bracket) 0 0);
+  background:
+    var(--spw-lens-stroke) left top / 0.5rem 2px,
+    var(--spw-lens-stroke) left bottom / 0.5rem 2px,
+    var(--spw-lens-stroke) left center / 2px 100%,
+    var(--spw-lens-stroke) right top / 0.5rem 2px,
+    var(--spw-lens-stroke) right bottom / 0.5rem 2px,
+    var(--spw-lens-stroke) right center / 2px 100%;
+  background-repeat: no-repeat;
 }
 
-@media (min-width: 61.25rem) {
-  .mode-switch[aria-label]::before {
-    max-inline-size: min(100%, 36ch);
-    overflow: visible;
-    text-overflow: clip;
-    white-space: normal;
-  }
-}
-
-.mode-switch[data-spw-lens-feedback]::after {
-  content: attr(data-spw-lens-feedback);
-  flex: 1 1 9rem;
-  min-inline-size: 0;
-  max-inline-size: min(100%, 24ch);
-  overflow: hidden;
-  padding: 0.14rem 0.42rem;
-  border-radius: var(--radius-pill, 999px);
-  color: color-mix(in srgb, var(--ink-muted, rgba(14, 18, 20, 0.64)) 78%, var(--spw-lens-cascade-color) 22%);
-  font-family: var(--handle-meta-font, var(--site-mono-font, monospace));
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.2;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Cluster C — silent chrome (specificity must beat Cluster B) */
 .mode-switch[data-spw-lens-chrome~="silent"]::before,
-.mode-switch[data-spw-lens-chrome~="silent"][aria-label]::before,
-.mode-switch[data-spw-lens-chrome~="silent"]::after,
-.mode-switch[data-spw-lens-chrome~="silent"][data-spw-lens-feedback]::after {
+.mode-switch[data-spw-lens-chrome~="silent"]::after {
   content: none;
-  display: none;
 }
 
-/* Quiet chrome keeps the same mode semantics and touch geometry but removes
-   the nested capsule treatment when a local editorial instrument already has
-   an authored label and boundary. */
 .mode-switch[data-spw-lens-chrome~="quiet"] {
-  gap: 0;
+  inline-size: fit-content;
   padding: 0;
-  border: 0;
-  border-block-end: 1px solid color-mix(in srgb, var(--spw-lens-cascade-color) 24%, var(--line, transparent) 76%);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
+  background: none;
 }
 
+/* The Spw keyboard has this bracket open: the next key picks a view. */
 .mode-switch[data-spw-mode-seat="open"] {
-  --spw-lens-cascade-color: var(--op-mode-color, var(--op-probe-color, #4a2180));
-  border-color: color-mix(in srgb, var(--op-mode-color, var(--op-probe-color, #4a2180)) 46%, var(--line, rgba(14, 18, 20, 0.14)) 54%);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--surface-strong, #fff) 44%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--op-mode-color, var(--op-probe-color, #4a2180)) 28%, transparent);
+  --spw-lens-bracket: var(--spw-lens-cascade-color);
 }
 
 .mode-switch[data-spw-mode-seat="open"]::before,
-.mode-switch[data-spw-mode-seat="open"][aria-label]::before,
-.mode-switch[data-spw-mode-seat="open"][data-spw-lens-chrome~="silent"]::before {
-  content: "[";
-  display: inline-flex;
-  flex: 0 0 auto;
-  max-inline-size: none;
-  padding: 0.08rem 0.28rem;
-  border: 0;
-  box-shadow: none;
-  color: var(--op-mode-color, var(--op-probe-color, #4a2180));
-  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
+.mode-switch[data-spw-mode-seat="open"]::after {
+  -webkit-text-stroke: 0.06em currentColor;
 }
 
-.mode-switch[data-spw-mode-seat="open"]::after,
-.mode-switch[data-spw-mode-seat="open"][data-spw-lens-feedback]::after,
-.mode-switch[data-spw-mode-seat="open"][data-spw-lens-chrome~="silent"]::after {
-  content: "]";
-  display: inline-flex;
-  flex: 0 0 auto;
-  max-inline-size: none;
-  padding: 0.08rem 0.28rem;
-  border: 0;
-  color: var(--op-mode-color, var(--op-probe-color, #4a2180));
-  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-/* Cluster D — dedicated full-row track (composition hub, standalone lens rows) */
 .mode-switch[data-spw-lens-track="row"] {
-  display: flex;
-  flex-flow: row nowrap;
-  align-items: stretch;
-  width: 100%;
-  max-inline-size: 100%;
-  min-inline-size: 0;
-  margin: 0;
-  box-sizing: border-box;
-  grid-template-columns: none;
-}
-
-/* Broadsheet: a full-row lens steals the meta tag (kernel_entry, spec pills).
-   Share the topline when leftover room exists. Pocket/fold keep 100% width. */
-@media (min-width: 61.25rem) {
-  .frame-topline > .mode-switch[data-spw-lens-track="row"],
-  .frame-heading > .mode-switch[data-spw-lens-track="row"] {
-    width: auto;
-    flex: 1 1 16rem;
-    max-inline-size: min(100%, 38rem);
-  }
+  flex-wrap: nowrap;
 }
 
 .mode-switch[data-spw-lens-track="row"] > .frame-sigil {
-  flex: 1 1 0;
-  min-inline-size: 0;
-  max-inline-size: none;
-  padding-inline: 0.55rem;
-  white-space: nowrap;
-  overflow: visible;
-  text-overflow: clip;
-  justify-content: center;
-  text-align: center;
+  flex: 1 1 auto;
 }
 
-/* Cluster D2 — the seat glides.
-   The pressed option names itself as an anchor and the track's ::after is a
-   bar positioned to it: wherever the pressed option sits (a row, a wrapped
-   pocket track, a 2×2 grid) the bar sits under it, and because anchor()
-   resolves to lengths, the inset transitions and the bar slides to the next
-   option instead of blinking. Silent chrome leaves ::after free (Cluster C);
-   labeled chrome keeps ::after for its feedback chip and keeps the pressed
-   dot. anchor-scope keeps each track's bar on its own pressed option when a
-   page hosts several switches. Browsers without anchor positioning keep the
-   pressed state as it was. Reduced motion keeps the bar and drops the slide. */
+/* The seat glides. The pressed view names itself as an anchor and a silent
+   track's ::after is the lower edge of its box: wherever that view sits (a
+   row, a wrapped track, a grid) the edge sits under it, and because anchor()
+   resolves to lengths, the inset transitions and the edge slides to the next
+   view instead of blinking. A typed lens needs ::after for its bracket, so its
+   edge stays put. anchor-scope keeps each track's edge on its own pressed view
+   when a page hosts several. Browsers without anchor positioning keep the
+   box's own edge. Reduced motion keeps the edge and drops the slide. */
 @supports (anchor-name: --spw-lens-seat) and (anchor-scope: --spw-lens-seat) {
   .mode-switch[data-spw-lens-mode][data-spw-lens-chrome~="silent"]:not([data-spw-mode-seat="open"]) {
-    --spw-lens-seat-color: color-mix(in srgb, var(--spw-lens-cascade-color) 58%, var(--ink, #111) 42%);
+    --spw-lens-seat-color: var(--spw-lens-cascade-color);
     position: relative;
     anchor-scope: --spw-lens-seat;
   }
 
   .mode-switch[data-spw-lens-mode][data-spw-lens-chrome~="silent"]:not([data-spw-mode-seat="open"]) > .frame-sigil[aria-pressed="true"] {
+    --spw-lens-edge: var(--spw-lens-box-ink);
     anchor-name: --spw-lens-seat;
   }
 
@@ -41697,11 +41903,11 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
     display: block;
     position: absolute;
     position-anchor: --spw-lens-seat;
-    inset-inline-start: calc(anchor(left) + 0.42rem);
-    inset-block-start: calc(anchor(bottom) - 0.46rem);
-    inline-size: calc(anchor-size(width) - 0.84rem);
-    block-size: 0.18rem;
-    border-radius: var(--radius-pill, 999px);
+    inset-inline-start: calc(anchor(left) + 0.5rem);
+    inset-block-start: calc(anchor(bottom) - 0.24rem);
+    inline-size: calc(anchor-size(width) - 1rem);
+    block-size: 0.2rem;
+    border-radius: 0.2rem;
     background: var(--spw-lens-seat-color);
     pointer-events: none;
     z-index: 1;
@@ -41711,15 +41917,6 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
       inline-size var(--spw-interaction-settle, var(--touch-recover, 320ms) var(--ease-settle, cubic-bezier(0.2, 0.8, 0.2, 1)));
   }
 
-  /* Hover previews the move: the idle option under the pointer takes the seat
-     ink, so the reader feels where the bar goes before pressing. Fine pointers
-     only; a thumb has no hover to preview with. */
-  @media (hover: hover) and (pointer: fine) {
-    .mode-switch[data-spw-lens-mode][data-spw-lens-chrome~="silent"] > .frame-sigil:not([aria-pressed="true"]):hover {
-      color: var(--spw-lens-seat-color);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .mode-switch[data-spw-lens-mode]::after {
       transition: none;
@@ -41727,63 +41924,11 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   }
 }
 
-/* Row tracks pack tighter: the label sits closer to its neighbours and the
-   chassis loses the breathing room a 2×2 grid needed. The 44px floor stays. */
-.mode-switch[data-spw-lens-track="row"] {
-  gap: calc(var(--spw-control-gap, 0.24rem) + 0.1rem);
-  padding: 0.16rem;
-}
-
-.mode-switch[data-spw-lens-track="row"] > .frame-sigil {
-  padding-block: calc(var(--spw-control-padding-block, 0.24rem) - 0.08rem);
-}
-
-/* Cluster E — tablet / narrow shells: flex equal-share, not 2×2 masonry.
-   A rigid 2×2 grid clipped 3-button lenses (read|inspect|reuse). */
+/* In a crowded frame head the lens takes its own line. */
 @media (max-width: 56rem) {
-  .mode-switch[aria-label]:not([data-spw-lens-track]) {
-    display: flex;
-    flex-flow: row wrap;
-    align-items: stretch;
-    width: 100%;
-    max-inline-size: 100%;
-    min-inline-size: 0;
-    box-sizing: border-box;
-    gap: calc(var(--spw-control-gap, 0.24rem) + 0.14rem);
-  }
-
-  .mode-switch[data-spw-lens-feedback]:not([data-spw-lens-chrome~="silent"])::after {
-    flex: 1 1 100%;
-    max-inline-size: 100%;
-  }
-
-  .mode-switch[aria-label]:not([data-spw-lens-chrome~="silent"])::before {
-    flex: 1 1 100%;
-    width: 100%;
-    max-inline-size: none;
-    overflow: visible;
-    text-overflow: clip;
-    white-space: normal;
-    text-wrap: balance;
-  }
-
-  .mode-switch:not([data-spw-lens-track]) .frame-sigil {
-    flex: 1 1 0;
-    inline-size: auto;
-    width: auto;
-    min-inline-size: min(100%, 4.25rem);
-    font-size: clamp(0.72rem, 2.7vw, calc(var(--text-size-chip, 0.84rem) - 0.04rem));
-    padding-inline: calc(var(--spw-control-padding-inline, 0.72rem) - 0.2rem);
-    white-space: nowrap;
-    justify-content: center;
-    text-align: center;
-  }
-
-  /* Inside a frame topline: occupy a full second row so chips don't steal width. */
   .frame-topline > .mode-switch,
   .frame-heading > .mode-switch {
     flex: 1 0 100%;
-    width: 100%;
     margin-inline-start: 0;
   }
 
@@ -41799,84 +41944,6 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
     align-self: flex-start;
     flex: 0 0 auto;
     position: static;
-  }
-
-  body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
-    width: 100%;
-    max-inline-size: 100%;
-    flex: 1 0 auto;
-  }
-}
-
-/* Cluster F — phone density; 2×2 for multi-option tracks (not row).
-   Keep the 44px floor. Compact type is fine; shrinking the tap height is not. */
-@media (max-width: 48rem) {
-  .mode-switch .frame-sigil {
-    min-inline-size: 0;
-    min-block-size: var(--touch-target-min, 2.75rem);
-    min-height: var(--touch-target-min, 2.75rem);
-    padding-inline: 0.4rem;
-    font-size: clamp(0.68rem, 3.2vw, 0.8rem);
-  }
-
-  .mode-switch[data-spw-lens-track="row"] > .frame-sigil {
-    font-size: clamp(0.72rem, 2.8vw, 0.84rem);
-    padding-inline: 0.4rem;
-  }
-
-  /* 3+ lens options: 2×2 when the track is narrow and not a forced row. */
-  .mode-switch[aria-label]:has(> .frame-sigil:nth-child(3)):not([data-spw-lens-track]) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.32rem;
-    width: 100%;
-    inline-size: 100%;
-  }
-
-  /* The compact footer cauldron keeps its vessel switch hidden on narrow
-     tracks too; this outranks the 2×2 fallback above (five selectors, later). */
-  .site-footer__cauldron[data-spw-cauldron-panel="compact"] .mode-switch[aria-label].site-footer__cauldron-vessels {
-    display: none;
-  }
-
-  .mode-switch:not([data-spw-lens-track]) > .frame-sigil {
-    width: 100%;
-    min-width: 0;
-    justify-content: center;
-    text-align: center;
-  }
-
-  .mode-switch[aria-label]:not([data-spw-lens-track])::before,
-  .mode-switch[aria-label]:not([data-spw-lens-track])[data-spw-lens-feedback]::after {
-    grid-column: 1 / -1;
-  }
-}
-
-/* Progressive: honor container width when the parent establishes a container. */
-@supports (container-type: inline-size) {
-  @container (max-width: 38rem) {
-    .mode-switch[aria-label]:not([data-spw-lens-track]) {
-      display: flex;
-      flex-flow: row wrap;
-      width: 100%;
-      min-inline-size: 0;
-    }
-
-    .mode-switch[aria-label]:not([data-spw-lens-chrome~="silent"])::before {
-      flex: 1 1 100%;
-      max-inline-size: none;
-      overflow: visible;
-      text-overflow: clip;
-      white-space: normal;
-      text-wrap: balance;
-    }
-
-    .mode-switch:not([data-spw-lens-track]) > .frame-sigil {
-      flex: 1 1 0;
-      min-inline-size: min(100%, 4.25rem);
-      white-space: nowrap;
-      justify-content: center;
-    }
   }
 }
 
@@ -41895,7 +41962,6 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   gap: var(--spw-lens-gap);
   inline-size: 100%;
   min-inline-size: 0;
-  padding: var(--spw-lens-gap);
   box-sizing: border-box;
 }
 
@@ -41911,15 +41977,13 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   grid-template-columns: repeat(auto-fit, minmax(min(100%, max((100% - var(--spw-lens-gap)) / 2, (var(--spw-lens-one-up, 7rem) - 100%) * 999)), 1fr));
 }
 
-.mode-switch[data-spw-lens-track="grid"]::before,
-.mode-switch[data-spw-lens-track="grid"][data-spw-lens-feedback]::after {
-  grid-column: 1 / -1;
-}
-
 /* A seat stacks its name over its token: the word a reader chooses, then the
    Spw term it sits. The token is code, so it keeps its own case. */
 .mode-switch[data-spw-lens-track="grid"] > .frame-sigil {
+  display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 0.1rem;
   inline-size: auto;
   min-inline-size: 0;
@@ -41938,46 +42002,19 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   text-transform: none;
 }
 
-.mode-switch[data-spw-lens-track="grid"] > .frame-sigil[aria-pressed]::after {
-  content: none;
-}
-
-/* Operator chrome: each seat wears its own operator's ink. The seat's
-   data-spw-operator already resolves --spw-operator-color through the one
-   table of operator colors (effects/cinematic.css); this chrome spends it as
-   the seat's --active-op-color, so the pressed fill, the hover wash, the
-   token, and the focus ring all speak the operator the seat names. */
-.mode-switch[data-spw-lens-chrome~="operator"] > .frame-sigil[data-spw-operator] {
-  --active-op-color: var(--spw-operator-color, var(--teal));
-  --mode-switch-idle-bg-intent: transparent;
-  --mode-switch-idle-border-intent: transparent;
-  --mode-switch-idle-shadow-intent: none;
-  --mode-switch-idle-ink-intent: color-mix(in srgb, var(--ink, currentColor) 84%, var(--active-op-color) 16%);
-  --mode-switch-hover-bg-intent: color-mix(in srgb, var(--active-op-color) 10%, transparent);
-  --mode-switch-hover-border-intent: color-mix(in srgb, var(--active-op-color) 34%, transparent);
-  --mode-switch-hover-shadow-intent: none;
-  --mode-switch-active-bg-intent: color-mix(in srgb, var(--active-op-color) 18%, var(--surface-strong, transparent));
-  --mode-switch-active-border-intent: color-mix(in srgb, var(--active-op-color) 48%, transparent);
-  --mode-switch-active-ink-intent: var(--ink-strong, var(--ink, currentColor));
-  --mode-switch-active-shadow-intent: none;
-  --mode-switch-focus-shadow-intent: 0 0 0 2px color-mix(in srgb, var(--active-op-color) 60%, transparent);
-  --mode-switch-pressed-animation-intent: none;
-  --spw-lens-token-ink: color-mix(in srgb, var(--active-op-color) 78%, var(--ink, currentColor) 22%);
-}
-
-/* The glide bar is the track's, so it learns the pressed seat's operator
-   through :has(). Alias lists match effects/cinematic.css. */
+/* The sliding edge belongs to the track, so it learns the pressed view's
+   operator through :has(). Alias lists match effects/cinematic.css. */
 @supports (anchor-name: --spw-lens-seat) and (anchor-scope: --spw-lens-seat) {
-  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="ground"], [data-spw-operator="baseline"], [data-spw-operator="intrinsic"])) { --spw-lens-seat-color: var(--op-ground-color, var(--op-baseline-color, #594d3f)); }
-  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"])) { --spw-lens-seat-color: var(--op-integration-color, var(--op-object-color, #a67c00)); }
-  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="potential"], [data-spw-operator="ref"])) { --spw-lens-seat-color: var(--op-potential-color, var(--op-ref-color, #1d57a3)); }
-  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="perspective"], [data-spw-operator="situate"])) { --spw-lens-seat-color: var(--op-perspective-color, var(--op-action-color, #005959)); }
-  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="wonder"], [data-spw-operator="probe"])) { --spw-lens-seat-color: var(--op-wonder-color, var(--op-probe-color, #4a2180)); }
-  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"])) { --spw-lens-seat-color: var(--op-action-color, #005959); }
-  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="mode"], [data-spw-operator="select"])) { --spw-lens-seat-color: var(--op-mode-color, var(--op-probe-color, #4a2180)); }
-  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"])) { --spw-lens-seat-color: var(--op-concept-edge-color, var(--op-surface-color, #178282)); }
-  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="frame"], [data-spw-operator="address"])) { --spw-lens-seat-color: var(--op-frame-color, #008080); }
-  .mode-switch[data-spw-lens-chrome~="operator"]:has(> [aria-pressed="true"]:is([data-spw-operator="value"], [data-spw-operator="stream"])) { --spw-lens-seat-color: var(--op-value-color, var(--op-stream-color, #208259)); }
+  .mode-switch[data-spw-lens-chrome~="silent"]:has(> [aria-pressed="true"]:is([data-spw-operator="ground"], [data-spw-operator="baseline"], [data-spw-operator="intrinsic"])) { --spw-lens-seat-color: var(--op-ground-color, var(--op-baseline-color, #594d3f)); }
+  .mode-switch[data-spw-lens-chrome~="silent"]:has(> [aria-pressed="true"]:is([data-spw-operator="integration"], [data-spw-operator="object"], [data-spw-operator="integrate"])) { --spw-lens-seat-color: var(--op-integration-color, var(--op-object-color, #a67c00)); }
+  .mode-switch[data-spw-lens-chrome~="silent"]:has(> [aria-pressed="true"]:is([data-spw-operator="potential"], [data-spw-operator="ref"])) { --spw-lens-seat-color: var(--op-potential-color, var(--op-ref-color, #1d57a3)); }
+  .mode-switch[data-spw-lens-chrome~="silent"]:has(> [aria-pressed="true"]:is([data-spw-operator="perspective"], [data-spw-operator="situate"])) { --spw-lens-seat-color: var(--op-perspective-color, var(--op-action-color, #005959)); }
+  .mode-switch[data-spw-lens-chrome~="silent"]:has(> [aria-pressed="true"]:is([data-spw-operator="wonder"], [data-spw-operator="probe"])) { --spw-lens-seat-color: var(--op-wonder-color, var(--op-probe-color, #4a2180)); }
+  .mode-switch[data-spw-lens-chrome~="silent"]:has(> [aria-pressed="true"]:is([data-spw-operator="action"], [data-spw-operator="act"], [data-spw-operator="pragma"])) { --spw-lens-seat-color: var(--op-action-color, #005959); }
+  .mode-switch[data-spw-lens-chrome~="silent"]:has(> [aria-pressed="true"]:is([data-spw-operator="mode"], [data-spw-operator="select"])) { --spw-lens-seat-color: var(--op-mode-color, var(--op-probe-color, #4a2180)); }
+  .mode-switch[data-spw-lens-chrome~="silent"]:has(> [aria-pressed="true"]:is([data-spw-operator="concept-edge"], [data-spw-operator="route"], [data-spw-operator="surface"])) { --spw-lens-seat-color: var(--op-concept-edge-color, var(--op-surface-color, #178282)); }
+  .mode-switch[data-spw-lens-chrome~="silent"]:has(> [aria-pressed="true"]:is([data-spw-operator="frame"], [data-spw-operator="address"])) { --spw-lens-seat-color: var(--op-frame-color, #008080); }
+  .mode-switch[data-spw-lens-chrome~="silent"]:has(> [aria-pressed="true"]:is([data-spw-operator="value"], [data-spw-operator="stream"])) { --spw-lens-seat-color: var(--op-value-color, var(--op-stream-color, #208259)); }
 }
 
 /* Carried intent (runtime/page/lens-intent.js). Holding a seat carries its
@@ -42039,230 +42076,84 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   }
 }
 
-/* Shared mode-switch state lives here; routes supply palette/intent through
-   --mode-switch-*-intent variables (set on the switch, a sigil, or any ancestor)
-   instead of re-describing pressed/hover logic. The -intent indirection exists
-   because these defaults are declared on the sigil itself in the handles layer,
-   which outranks both route-layer declarations and inherited ancestor values. */
+/* A view: its mark, then its word. */
 .mode-switch .frame-sigil {
-  --mode-switch-border-width: var(--mode-switch-border-width-intent, 1px);
-  --mode-switch-idle-bg: var(--mode-switch-idle-bg-intent, color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.9)) 90%, var(--active-op-color, var(--teal)) 10%));
-  --mode-switch-idle-border: var(--mode-switch-idle-border-intent, color-mix(in srgb, var(--active-op-color, var(--teal)) 34%, var(--line, rgba(14, 18, 20, 0.14)) 66%));
-  --mode-switch-idle-ink: var(--mode-switch-idle-ink-intent, color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 88%, var(--active-op-color, var(--teal)) 12%));
-  --mode-switch-idle-shadow: var(--mode-switch-idle-shadow-intent,
-    inset 0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal)) 8%, transparent));
-  --mode-switch-idle-weight: var(--mode-switch-idle-weight-intent, 500);
-  --mode-switch-hover-bg: var(--mode-switch-hover-bg-intent, color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.9)) 84%, var(--active-op-color, var(--teal)) 16%));
-  --mode-switch-hover-border: var(--mode-switch-hover-border-intent, color-mix(in srgb, var(--active-op-color, var(--teal)) 42%, transparent));
-  --mode-switch-hover-ink: var(--mode-switch-hover-ink-intent, var(--ink, rgba(14, 18, 20, 0.92)));
-  --mode-switch-hover-shadow: var(--mode-switch-hover-shadow-intent,
-    inset 0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal)) 12%, transparent));
-  --mode-switch-hover-lift: var(--mode-switch-hover-lift-intent, 0);
-  --mode-switch-active-bg: var(--mode-switch-active-bg-intent, color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.9)) 72%, var(--active-op-color, var(--teal)) 28%));
-  --mode-switch-active-border: var(--mode-switch-active-border-intent, color-mix(in srgb, var(--active-op-color, var(--teal)) 58%, transparent));
-  --mode-switch-active-ink: var(--mode-switch-active-ink-intent, var(--ink, rgba(14, 18, 20, 0.92)));
-  --mode-switch-active-weight: var(--mode-switch-active-weight-intent, 600);
-  --mode-switch-active-shadow: var(--mode-switch-active-shadow-intent,
-    inset 0 1px 0 rgba(255, 255, 255, 0.36),
-    inset 0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal)) 22%, transparent),
-    0 2px 6px color-mix(in srgb, var(--active-op-color, var(--teal)) 10%, transparent));
-  --mode-switch-active-lift: var(--mode-switch-active-lift-intent, 0px);
-  --mode-switch-focus-shadow: var(--mode-switch-focus-shadow-intent,
-    0 0 0 2px color-mix(in srgb, var(--active-op-color, var(--teal)) 20%, transparent),
-    var(--mode-switch-hover-shadow));
-  --mode-switch-pressed-animation: var(--mode-switch-pressed-animation-intent, spw-operator-breath 2s ease-in-out 3 forwards);
+  --spw-lens-box-ink: color-mix(in oklab, var(--ink, #14181b) 82%, transparent);
+  --spw-lens-edge: var(--active-op-color, var(--teal));
   position: relative;
-  top: auto;
-  left: auto;
-  display: inline-flex;
-  flex: 1 1 max(7.5rem, 20%);
+  inset: auto;
+  display: block;
+  flex: 0 1 auto;
   inline-size: auto;
-  width: auto;
-  max-width: 100%;
-  min-height: max(
-    var(--touch-target-min, 2.75rem),
-    calc(var(--spw-control-min-height, 2.1rem) - 0.22rem)
-  );
-  padding: calc(var(--spw-control-padding-block, 0.24rem) - 0.04rem) calc(var(--spw-control-padding-inline, 0.72rem) - 0.08rem);
-  border: var(--mode-switch-border-width) solid var(--mode-switch-idle-border);
-  border-radius: var(--spw-control-radius, var(--shape-control, 0.68rem));
-  background: var(--mode-switch-idle-bg);
-  box-shadow: var(--mode-switch-idle-shadow);
-  opacity: 1;
-  justify-content: center;
-  align-items: center;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: var(--touch-target-min, 2.75rem);
+  padding: 0.3rem 0.6rem;
+  border: 1.5px solid transparent;
+  border-block-end-width: 3px;
+  border-radius: 0.95rem 0.6rem 0.85rem 0.55rem / 0.6rem 0.9rem 0.55rem 0.85rem;
+  background: transparent;
+  box-shadow: none;
+  color: color-mix(in oklab, var(--ink, #14181b) 88%, transparent);
+  font-family: var(--site-editorial-font, Georgia, serif);
+  font-size: 1.14rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.1;
   text-align: center;
+  text-transform: none;
+  font-variant-caps: normal;
   white-space: nowrap;
-  overflow-wrap: normal;
-  word-break: keep-all;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  /* The clip above would cut a corner badge, so badges sit inside the corner. */
-  --spw-corner-badge-inset: 0.12rem 0.12rem auto auto;
-  color: var(--mode-switch-idle-ink);
-  font-weight: var(--mode-switch-idle-weight);
-  font-size: var(--text-size-chip, 0.84rem);
-  line-height: 1.02;
+  opacity: 1;
+  overflow: visible;
   cursor: default;
+  /* Corner badges sit inside the drawn corner. */
+  --spw-corner-badge-inset: 0.12rem 0.12rem auto auto;
   transition:
     background-color var(--spw-interaction-commit, var(--touch-commit, 180ms) var(--ease-mechanical, ease)),
     border-color var(--spw-interaction-commit, var(--touch-commit, 180ms) var(--ease-mechanical, ease)),
     color var(--spw-interaction-commit, var(--touch-commit, 180ms) var(--ease-mechanical, ease)),
-    box-shadow var(--spw-interaction-settle, var(--touch-recover, 520ms) var(--ease-settle, ease)),
-    transform var(--spw-interaction-acknowledge, var(--touch-acknowledge, 90ms) var(--ease-chassis, ease)),
-    font-weight var(--spw-interaction-commit, var(--touch-commit, 180ms) var(--ease-mechanical, ease));
+    box-shadow var(--spw-interaction-commit, var(--touch-commit, 180ms) var(--ease-mechanical, ease)),
+    transform var(--spw-interaction-acknowledge, var(--touch-acknowledge, 90ms) var(--ease-chassis, ease));
 }
 
-.mode-switch .frame-sigil[data-set-mode="surface"] {
-  --active-op-color: var(--op-surface-color, var(--op-topic-color, var(--teal)));
+.mode-switch .frame-sigil[data-spw-operator] {
+  --active-op-color: var(--spw-operator-color, var(--teal));
 }
 
-.mode-switch .frame-sigil[data-set-mode="syntax"] {
-  --active-op-color: var(--op-object-color, var(--teal));
+.mode-switch .frame-sigil::before,
+.mode-switch .frame-sigil::after {
+  content: none;
 }
 
-.mode-switch .frame-sigil[data-set-mode="artifacts"] {
-  --active-op-color: var(--op-stream-color, var(--op-frame-color, var(--teal)));
-}
-
-.mode-switch .frame-sigil[data-set-mode="website"] {
-  --active-op-color: var(--op-action-color, var(--teal));
+.lens-mark {
+  margin-inline-end: 0.08em;
+  color: var(--active-op-color, var(--spw-operator-color, currentColor));
+  font-family: var(--site-mono-font, ui-monospace, monospace);
+  font-size: 0.92em;
+  font-weight: 700;
 }
 
 .mode-switch .frame-sigil:active {
   transform: translateY(var(--spw-control-press-depth, 1px)) scale(var(--spw-micro-press-scale, 0.998));
-  transition:
-    transform var(--spw-interaction-acknowledge, var(--touch-acknowledge, 90ms) var(--ease-chassis, cubic-bezier(0.22, 0, 0, 1))),
-    box-shadow var(--spw-interaction-acknowledge, var(--touch-acknowledge, 90ms) var(--ease-chassis, cubic-bezier(0.22, 0, 0, 1)));
 }
 
-.mode-switch .frame-sigil[aria-pressed]::after {
-  content: "";
-  inline-size: 0.38rem;
-  block-size: 0.38rem;
-  margin-inline-start: 0.38rem;
-  border-radius: var(--radius-pill, 999px);
-  background: currentColor;
-  opacity: 0.18;
-  transform: scale(0.72);
-  transition:
-    opacity var(--spw-interaction-commit, var(--handle-duration-fast, 140ms) var(--handle-ease, ease)),
-    transform var(--spw-interaction-acknowledge, var(--handle-duration-fast, 140ms) var(--handle-ease, ease));
-}
-
-@media (prefers-color-scheme: dark) {
-  .mode-switch .frame-sigil {
-    --mode-switch-idle-bg: var(--mode-switch-idle-bg-intent, color-mix(in srgb, var(--surface-strong, rgba(18, 22, 28, 0.92)) 82%, var(--active-op-color, var(--teal)) 18%));
-    --mode-switch-idle-border: var(--mode-switch-idle-border-intent, color-mix(in srgb, var(--active-op-color, var(--teal)) 44%, rgba(255, 255, 255, 0.18) 56%));
-    --mode-switch-idle-ink: var(--mode-switch-idle-ink-intent, color-mix(in srgb, var(--ink, rgba(245, 247, 250, 0.96)) 92%, var(--active-op-color, var(--teal)) 8%));
-    --mode-switch-hover-bg: var(--mode-switch-hover-bg-intent, color-mix(in srgb, var(--surface-strong, rgba(18, 22, 28, 0.92)) 74%, var(--active-op-color, var(--teal)) 26%));
-    --mode-switch-active-bg: var(--mode-switch-active-bg-intent, color-mix(in srgb, var(--surface-strong, rgba(18, 22, 28, 0.92)) 64%, var(--active-op-color, var(--teal)) 36%));
-    --mode-switch-active-ink: var(--mode-switch-active-ink-intent, color-mix(in srgb, var(--ink, rgba(245, 247, 250, 0.98)) 96%, var(--active-op-color, var(--teal)) 4%));
-  }
-}
-
-.mode-switch .frame-sigil:is(:hover, :focus-visible) {
-  background: var(--mode-switch-hover-bg);
-  border-color: var(--mode-switch-hover-border);
-  color: var(--mode-switch-hover-ink);
-  box-shadow: var(--mode-switch-hover-shadow);
-  opacity: 1;
+.mode-switch .frame-sigil:hover {
+  background: color-mix(in oklab, var(--active-op-color, var(--teal)) 11%, transparent);
+  color: var(--ink, #14181b);
 }
 
 .mode-switch .frame-sigil:focus-visible {
-  box-shadow: var(--mode-switch-focus-shadow);
   outline: none;
+  box-shadow: 0 0 0 2px var(--surface-strong, #fff), 0 0 0 4px var(--active-op-color, var(--teal));
 }
 
-/* Explicit selected state must come after the base .mode-switch .frame-sigil rule to win cascade. */
+/* The chosen view comes last so it wins over hover. */
 .mode-switch .frame-sigil[aria-pressed="true"] {
-  background: var(--mode-switch-active-bg);
-  border-color: var(--mode-switch-active-border);
-  color: var(--mode-switch-active-ink);
-  font-weight: var(--mode-switch-active-weight);
-  box-shadow: var(--mode-switch-active-shadow);
-  opacity: 1;
-  transform: translateY(var(--mode-switch-active-lift));
-  animation: var(--mode-switch-pressed-animation);
-}
-
-.mode-switch .frame-sigil[aria-pressed="true"]::after {
-  opacity: 0.72;
-  transform: scale(1);
-}
-
-.mode-switch .frame-sigil:not([aria-pressed="true"]) {
-  opacity: 1;
-  background: var(--mode-switch-idle-bg);
-  border-color: var(--mode-switch-idle-border);
-  color: var(--mode-switch-idle-ink);
-  box-shadow: var(--mode-switch-idle-shadow);
-  font-weight: var(--mode-switch-idle-weight);
-  transform: none;
-}
-
-.mode-switch .frame-sigil:not([aria-pressed="true"]):is(:hover, :focus-visible) {
-  opacity: 1;
-}
-
-/* Quiet-state composition follows the shared pressed/idle rules so the local
-   editorial treatment remains the final handle-layer decision. */
-.mode-switch[data-spw-lens-chrome~="quiet"] > .frame-sigil {
-  --mode-switch-border-width-intent: 0;
-  --mode-switch-idle-bg-intent: transparent;
-  --mode-switch-idle-shadow-intent: none;
-  --mode-switch-hover-bg-intent: color-mix(in srgb, var(--active-op-color, var(--teal)) 7%, transparent);
-  --mode-switch-hover-border-intent: transparent;
-  --mode-switch-hover-shadow-intent: none;
-  --mode-switch-hover-lift-intent: 0;
-  --mode-switch-active-bg-intent: color-mix(in srgb, var(--active-op-color, var(--teal)) 16%, transparent);
-  --mode-switch-active-border-intent: transparent;
-  --mode-switch-active-shadow-intent: inset 0 -0.2rem 0 color-mix(in srgb, var(--active-op-color, var(--teal)) 82%, transparent);
-  --mode-switch-active-ink-intent: var(--ink-strong, var(--ink, currentColor));
-  --mode-switch-idle-ink-intent: color-mix(in srgb, var(--ink, currentColor) 78%, var(--active-op-color, var(--teal)) 22%);
-  --mode-switch-active-lift-intent: 0;
-  --mode-switch-focus-shadow-intent: inset 0 0 0 2px color-mix(in srgb, var(--active-op-color, var(--teal)) 26%, transparent);
-  --mode-switch-pressed-animation-intent: none;
-  border: 0;
-  border-radius: 0;
-}
-
-.mode-switch[data-spw-lens-chrome~="quiet"] > .frame-sigil:not([aria-pressed="true"]) {
-  background: transparent;
-  color: var(--mode-switch-idle-ink);
-  box-shadow: none;
-}
-
-.mode-switch[data-spw-lens-chrome~="quiet"] > .frame-sigil[aria-pressed="true"] {
-  border: 0;
-  background: var(--mode-switch-active-bg-intent, color-mix(in srgb, var(--active-op-color, var(--teal)) 16%, transparent));
-  color: var(--mode-switch-active-ink-intent, var(--ink-strong, var(--ink, currentColor)));
-  box-shadow: var(--mode-switch-active-shadow-intent, inset 0 -0.2rem 0 color-mix(in srgb, var(--active-op-color, var(--teal)) 82%, transparent));
-}
-
-.mode-switch[data-spw-lens-chrome~="quiet"] > .frame-sigil[aria-pressed]::after {
-  content: none;
-  display: none;
-}
-
-@keyframes spw-lens-commit-pulse {
-  0% {
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--surface-strong, #fff) 44%, transparent),
-      0 0 0 1px color-mix(in srgb, var(--spw-lens-cascade-color) 7%, transparent);
-  }
-
-  42% {
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--surface-strong, #fff) 44%, transparent),
-      0 0 0 3px color-mix(in srgb, var(--spw-lens-cascade-color) 18%, transparent);
-  }
-
-  100% {
-    box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--surface-strong, #fff) 44%, transparent),
-      0 0 0 1px color-mix(in srgb, var(--spw-lens-cascade-color) 7%, transparent);
-  }
+  border-color: var(--spw-lens-box-ink);
+  border-block-end-color: var(--spw-lens-edge);
+  background: color-mix(in oklab, var(--active-op-color, var(--teal)) 9%, var(--surface-strong, #fff));
+  color: var(--ink-strong, var(--ink, #14181b));
 }
 
 @keyframes spw-lens-panel-enter {
@@ -42291,10 +42182,6 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
 
 :where(.mode-switch[data-spw-lens-mode="website"], [data-spw-lens-mode="website"]) {
   --spw-lens-cascade-color: var(--op-action-color, var(--teal));
-}
-
-:where(.mode-switch[data-spw-lens-state="changed"]) {
-  animation: spw-lens-commit-pulse 520ms var(--handle-ease, ease-out);
 }
 
 :where(.spw-frame[data-spw-lens-mode]) > :where(.frame-topline, .frame-heading) {
@@ -42387,8 +42274,7 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
 /* Cohesion patch (Patch 008): living garden terms and tended disclosures inherit core gesture charge/armed visuals for unified feel */
 .spw-living-term[data-spw-gesture="armed"],
 .spw-garden-tended [data-spw-living-term][data-spw-gesture="armed"] {
-  border-bottom-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 55%, transparent);
-  background: color-mix(in srgb, var(--active-op-color, var(--teal)) 8%, transparent);
+  background: color-mix(in srgb, var(--active-op-color, var(--teal)) 18%, transparent);
 }
 
 /* ARIA hygiene: armed state on any focusable gesture target shows distinct "hold to commit" affordance.
@@ -42400,15 +42286,13 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
 
 .spw-living-term[data-spw-gesture="charging"],
 .spw-garden-tended [data-spw-living-term][data-spw-gesture="charging"] {
-  border-bottom-color: var(--active-op-color, var(--teal));
   background: color-mix(in srgb, var(--active-op-color, var(--teal)) 12%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal)) 25%, transparent);
 }
 
 .spw-living-term[data-spw-gesture="sustained"],
 .spw-garden-tended [data-spw-living-term][data-spw-gesture="sustained"] {
-  border-bottom-style: solid;
-  border-bottom-color: var(--active-op-color, var(--teal));
+  background: color-mix(in srgb, var(--active-op-color, var(--teal)) 18%, transparent);
 }
 
 @keyframes spw-handle-sustain-breath {
@@ -43556,7 +43440,7 @@ a.spell-ingredient:hover {
 .spell-note {
   margin: 0;
   color: var(--ink-soft, rgba(14, 18, 20, 0.72));
-  max-inline-size: var(--measure-reading, 68ch);
+  max-inline-size: min(100%, var(--measure-line, 46ch));
   font-size: var(--text-size-sm, 0.9rem);
   line-height: var(--site-line-height, 1.64);
 }
@@ -44002,76 +43886,36 @@ html[data-spw-cognitive-handles="off"] :where(
   box-shadow: inset 0 0.5px 0 rgba(255,255,255,0.5);
 }
 
-/* One phrase, even across a line break. This read `white-space: nowrap`, which
-   let long terms overrun the measure and clip; the default `slice` fragmentation
-   is what keeps a wrapped phrase reading as one highlight, where `clone` would
-   redraw the radius and wash on each half and make it read as two chips. */
+/* A living term is one phrase, even across a line break, so it stays inline and
+   may wrap. The bleed around it is the room a press lights up; its face and ink
+   are set in typography/base.css. */
 .spw-living-term,
 [data-spw-living-term] {
   display: inline;
-  font-weight: 600;
-  border-bottom: 1.5px dashed color-mix(in srgb, var(--active-op-color, var(--teal)) 62%, transparent);
-  background: color-mix(in srgb, var(--active-op-color, var(--teal)) 8%, transparent);
-  cursor: help;
+  cursor: pointer;
   position: relative;
-  border-radius: 3px;
-  padding: 0.04em 0.22em;
-  margin: -0.04em -0.22em;
-  text-decoration-skip-ink: none;
   touch-action: manipulation;
   transition:
-    border-color var(--handle-duration-fast, 140ms) var(--handle-ease),
     background-color var(--handle-duration-fast, 140ms) var(--handle-ease),
     box-shadow var(--handle-duration-fast, 140ms) var(--handle-ease);
 }
 
-/* In prose the term bleeds 0.22em to sit flush with the text; inside a chip the
-   term is the label and the bleed paints past it. */
+/* Inside a chip the term is the label: it wears the chip's face and keeps to the
+   chip's own room. */
 :where(.spw-chip, .frame-sigil, .syntax-token) > .spw-living-term,
 :where(.spw-chip, .frame-sigil, .syntax-token) > [data-spw-living-term] {
-  padding-inline: 0;
-  margin-inline: 0;
-}
-
-/* The ✧ hangs outside the term for running text; a chip clips it anyway. */
-:where(.spw-chip, .frame-sigil, .syntax-token) > .spw-living-term::after,
-:where(.spw-chip, .frame-sigil, .syntax-token) > [data-spw-living-term]::after {
-  content: none;
-}
-
-/* Make gestureability easy to discover even when idle — subtle garden marker that only appears on interaction or focus */
-.spw-living-term::after,
-[data-spw-living-term]::after {
-  content: "✧";
-  /* A zero-width inline-block: it rides the end of the last fragment and spends
-     no measure. Absolute positioning resolved against the union of a wrapped
-     inline's fragments and stranded the marker mid-sentence; giving it real
-     width pushed the punctuation after the term. */
-  display: inline-block;
-  inline-size: 0;
-  vertical-align: 0.42em;
-  font-size: 0.52em;
-  color: color-mix(in srgb, var(--active-op-color, var(--teal)) 42%, transparent);
-  opacity: 0.55;
-  pointer-events: none;
-  transition: opacity 120ms ease, color 120ms ease;
-}
-
-.spw-living-term:hover::after,
-.spw-living-term:focus-visible::after,
-[data-spw-living-term]:hover::after,
-[data-spw-living-term]:focus-visible::after {
-  opacity: 0.95;
-  color: var(--active-op-color, var(--teal));
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
 }
 
 .spw-living-term:hover,
 .spw-living-term:focus-visible,
 [data-spw-living-term]:hover,
 [data-spw-living-term]:focus-visible {
-  border-bottom-color: var(--active-op-color, var(--teal));
-  background: color-mix(in srgb, var(--active-op-color, var(--teal)) 9%, transparent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--active-op-color, var(--teal)) 14%, transparent);
+  background: color-mix(in srgb, var(--active-op-color, var(--teal)) 10%, transparent);
 }
 
 .spw-living-term[tabindex="0"]:focus-visible,
@@ -44084,15 +43928,12 @@ html[data-spw-cognitive-handles="off"] :where(
 [data-spw-living-term][data-spw-gesture="charging"] {
   background: color-mix(in srgb, var(--active-op-color, var(--teal)) 16%, transparent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--active-op-color, var(--teal)) 22%, transparent);
-  border-bottom-color: var(--active-op-color, var(--teal));
 }
 
 .spw-living-term[data-spw-gesture="armed"],
 [data-spw-living-term][data-spw-gesture="armed"] {
   background: color-mix(in srgb, var(--active-op-color, var(--teal)) 26%, transparent);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--active-op-color, var(--teal)) 38%, transparent);
-  border-bottom-style: solid;
-  border-bottom-color: var(--active-op-color, var(--teal));
 }
 
 /* Numericity emphasis mode — makes rhythm numbers easy to discover and interact with.
@@ -44103,15 +43944,8 @@ html[data-spw-numericity-emphasis="prominent"] .spw-living-term[data-spw-concept
 html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-concept*="day"],
 html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-concept*="step"],
 html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-concept*="trace"] {
-  font-weight: 600;
-  border-bottom-width: 2px;
-  --spw-numericity-lift: var(--spw-numericity-emphasis-factor, 1.35);
-}
-
-html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-concept*="day"],
-html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-concept*="step"],
-html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-concept*="trace"] {
   background: color-mix(in srgb, var(--active-op-color, var(--teal)) 8%, transparent);
+  --spw-numericity-lift: var(--spw-numericity-emphasis-factor, 1.35);
 }
 
 /* Garden consequence live strip (home inspector + KERNEL ENTRY carry surface)
@@ -45335,13 +45169,12 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   .media-card,
   .operator-card,
   :is(.spw-panel, .frame-panel),
-  .mode-panel,
   /* Anatomy seams are not lifted cards. Figure slots that are already surfaces still match kind.
      A slot is a seam too: semantic chrome writes component-kind="slot" on body, header and
      footer slots after load, and as a card each grew a border, a fill and a consequence-colored
      edge its text sat flush against (2026-11-28). The region profiler never writes kind="slot". */
-  [data-spw-component-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-component-kind="slot"]),
-  [data-spw-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-kind="slot"]),
+  [data-spw-component-kind]:not(body):not(main):not(.mode-switch):not(.mode-panel):not([data-spw-kind="hook"]):not(.frame-topline):not(.frame-heading):not([data-spw-component-kind="slot"]),
+  [data-spw-kind]:not(body):not(main):not(.mode-switch):not(.mode-panel):not([data-spw-kind="hook"]):not(.frame-topline):not(.frame-heading):not([data-spw-kind="slot"]),
   .design-promo-specimen
 ) {
   /* Debug / inspection */
@@ -45522,8 +45355,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
 :where(
   .spw-route-bridge,
   .spw-route-bridge__links > li > a,
-  .spw-reason-strip > *,
-  .mode-switch:not([data-spw-lens-chrome~="quiet"])
+  .spw-reason-strip > *
 ) {
   --spw-debug-layer-owner: "effects";
   --material-veil-opacity: calc(0.34 + (0.26 * var(--spw-tangibility, 0.5)));
@@ -45576,8 +45408,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
 :where([data-spw-metamaterial="matte"]) :where(
   .spw-route-bridge,
   .spw-route-bridge__links > li > a,
-  .spw-reason-strip > *,
-  .mode-switch:not([data-spw-lens-chrome~="quiet"])
+  .spw-reason-strip > *
 ) {
   --material-highlight-inset: 0 0 #0000;
   --material-secondary-shadow: 0 1px 0 color-mix(in oklab, var(--material-ink-matte) 8%, transparent);
@@ -45587,8 +45418,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
 :where([data-spw-metamaterial="glass"]) :where(
   .spw-route-bridge,
   .spw-route-bridge__links > li > a,
-  .spw-reason-strip > *,
-  .mode-switch:not([data-spw-lens-chrome~="quiet"])
+  .spw-reason-strip > *
 ) {
   --material-veil-opacity: calc(0.22 + (0.2 * var(--spw-tangibility, 0.5)));
 }
@@ -45678,7 +45508,6 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   .spw-frame,
   .frame-card,
   :is(.spw-panel, .frame-panel),
-  .mode-panel,
   .operator-card
 ):not([data-spw-metamaterial]) {
   /* Empty, not `none`: the baseline box-shadow is a list (see 2b matte). */
@@ -45698,7 +45527,6 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   .spw-frame,
   .frame-card,
   :is(.spw-panel, .frame-panel),
-  .mode-panel,
   .operator-card
 ):not([data-spw-metamaterial]) :where(p, li, dd, figcaption, [data-spw-textual-role="note"], .spec-kicker) {
   color: var(--material-ink-matte-soft);
@@ -45708,7 +45536,6 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   .spw-frame,
   .frame-card,
   :is(.spw-panel, .frame-panel),
-  .mode-panel,
   .operator-card
 ):not([data-spw-metamaterial]) {
   --material-local-background: color-mix(in oklab, var(--material-surface) 96%, rgba(215, 193, 160, 0.12));
@@ -45719,7 +45546,6 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   .spw-frame,
   .frame-card,
   :is(.spw-panel, .frame-panel),
-  .mode-panel,
   .operator-card
 ):not([data-spw-metamaterial]) {
   --material-local-background:
@@ -45740,7 +45566,6 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   .spw-frame,
   .frame-card,
   :is(.spw-panel, .frame-panel),
-  .mode-panel,
   .operator-card
 ):not([data-spw-metamaterial]) {
   --material-local-background:
@@ -45750,21 +45575,27 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
       color-mix(in oklab, var(--material-surface) 92%, transparent) 100%
     );
   --material-local-border-color: color-mix(in oklab, var(--specular-soft, white) 48%, var(--material-line));
-  --material-local-shadow:
-    var(--material-shadow-rest),
-    var(--material-highlight-inset);
 }
 
-@supports (backdrop-filter: blur(1px)) {
-  :where(html[data-spw-base-metamaterial="glass"]:not([data-spw-filters="off"])) :where(
-    .spw-frame,
-    .frame-card,
-    :is(.spw-panel, .frame-panel),
-    .mode-panel
-  ):not([data-spw-metamaterial]) {
-    backdrop-filter: blur(var(--material-blur-soft)) saturate(1.04);
-    -webkit-backdrop-filter: blur(var(--material-blur-soft)) saturate(1.04);
-  }
+/* No blur here. A sheet is 97% solid, so blurring what lies under it was work
+   nobody could see: drawing one frame of the home page took 68 ms with it and
+   23 ms without (three runs, 2026-12-23). A component that asks for glass by
+   name still gets it, in section 5. */
+
+/* One lamp, three heights. A sheet floats over the ground, a card rests on its
+   sheet, a handle lies flat. The shade is the ground's own dark, so it reads as
+   shade on that material and not as gray. */
+:where(.spw-frame) {
+  --material-shadow-rest:
+    0 1px 2px color-mix(in oklab, var(--place-deep, #1d1810) 20%, transparent),
+    0 1.2rem 2.4rem -1.2rem color-mix(in oklab, var(--place-deep, #1d1810) 44%, transparent);
+}
+
+/* The token inherits, so the sheet hands everything it holds the lower height. */
+:where(.spw-frame > *, .spw-frame .spw-frame) {
+  --material-shadow-rest:
+    0 1px 1px color-mix(in oklab, var(--place-deep, #1d1810) 12%, transparent),
+    0 0.4rem 0.8rem -0.5rem color-mix(in oklab, var(--place-deep, #1d1810) 26%, transparent);
 }
 
 /* Explicit metamaterial hosts own their surface corner, control corner, optics,
@@ -45776,7 +45607,6 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   .media-card,
   .operator-card,
   :is(.spw-panel, .frame-panel),
-  .mode-panel,
   .design-material-specimen
 ):where(
   [data-spw-metamaterial="matte"],
@@ -46096,7 +45926,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
    paint; every other base-metamaterial rule in the tree already keys on html.
    Children inherit the matte projection, and an explicit data-spw-metamaterial on
    a child still wins on cascade and specificity. */
-:where(:is(html, body)[data-spw-base-metamaterial="matte"][data-spw-high-contrast="on"]) :where(.spw-frame, .frame-card, :is(.spw-panel, .frame-panel), .mode-panel, [data-spw-component-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-component-kind="slot"]), [data-spw-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-kind="slot"])) {
+:where(:is(html, body)[data-spw-base-metamaterial="matte"][data-spw-high-contrast="on"]) :where(.spw-frame, .frame-card, :is(.spw-panel, .frame-panel), .mode-panel, [data-spw-component-kind]:not(body):not(main):not(.mode-switch):not(.frame-topline):not(.frame-heading):not([data-spw-component-kind="slot"]), [data-spw-kind]:not(body):not(main):not(.mode-switch):not(.frame-topline):not(.frame-heading):not([data-spw-kind="slot"])) {
   /* When matte + high-contrast, force the strongest clear ink for the treatment. */
   color: var(--material-ink-matte-strong);
 }
@@ -46202,7 +46032,14 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
 /* Atmospheric Lighting: Ambient top-down specular highlight.
    --surface-sheen follows color-scheme; do not restyle with a second
    hardcoded white wash that ignores auto. */
-:where(.spw-frame, .frame-card, .mode-panel, .operator-card) {
+/* A panel lying straight on the ground needs the same paper as a sheet; inside
+   one it is only a tint. */
+:where(.spw-frame, .frame-card, .operator-card),
+:where(main) :where(.spw-panel, .frame-panel):not(:where(.spw-frame, .frame-card) *) {
+  /* The sheet. A wash alone left nothing under it: glass resolves to a
+     gradient, this background-image replaced that gradient, and the page's
+     ground came through behind the words. */
+  background-color: color-mix(in oklab, var(--place-sheet, var(--material-surface-strong)) var(--material-sheet-opacity, 97%), transparent);
   background-image:
     radial-gradient(
       ellipse 80% 50% at 50% 0%,
@@ -46464,10 +46301,50 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
    5. Spec Tokens
    ========================================================================== */
 
+/* A box means you can press it. A tag that only states a fact is plain words
+   with a dot between them; a tag that links keeps its edge. */
+:where(span.spec-pill, span.spw-component-tag):where(:not([tabindex], [role="button"], .spw-discovery-notice__handle)) {
+    display: inline;
+    min-block-size: 0;
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--ink-soft, rgba(14, 18, 20, 0.72));
+    font-family: var(--site-mono-font, monospace);
+    font-size: var(--text-size-sm, 0.8rem);
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.5;
+    text-decoration: none;
+    text-transform: none;
+    white-space: normal;
+    overflow: visible;
+}
+
+:where(span.spec-pill, span.spw-component-tag):where(:not([tabindex], [role="button"], .spw-discovery-notice__handle))::before {
+    content: none;
+}
+
+:where(span.spec-pill, span.spw-component-tag):where(:not([tabindex], [role="button"], .spw-discovery-notice__handle))::after {
+    content: none;
+}
+
+:where(.spec-strip) > :where(span.spec-pill:not(:last-child, [tabindex], [role="button"]))::after {
+    content: "·";
+    position: static;
+    display: inline;
+    margin-inline-start: 0.6em;
+    background: none;
+    color: inherit;
+    opacity: 0.6;
+}
+
 /* Ornament paints the token; it does not re-seat the box. `inline-block` here
    outranked the handle primitive's centred inline-flex (ornament is the last
    layer), so a pill holding a min-height parked its label at the top edge. */
-:where(.spec-pill) {
+:where(a.spec-pill, button.spec-pill, .spec-pill[tabindex]) {
     display: inline-flex;
     align-items: center;
     padding: 0.25rem 0.65rem;
@@ -46503,11 +46380,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
     box-shadow: inset 0 1px 0 color-mix(in srgb, white 28%, transparent);
 }
 
-:where(.spec-pill::before) {
-    content: none;
-}
-
-:where(.spec-strip:hover .spec-pill) {
+:where(.spec-strip:hover :is(a, button).spec-pill) {
     border-color: var(--token-border-strong, rgba(0, 128, 128, 0.8));
     background:
         color-mix(
@@ -46520,7 +46393,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
 
 /* A swipe in flight (topic-discovery.js marks the rail) acknowledges itself the
    same way hover does — the rail is awake and listening, not silently absorbing. */
-:where(.spec-strip[data-spw-gesture="swipe"] .spec-pill,
+:where(.spec-strip[data-spw-gesture="swipe"] :is(a, button).spec-pill,
        .frame-operators[data-spw-gesture="swipe"] .spw-chip) {
     border-color: var(--token-border-strong, rgba(0, 128, 128, 0.8));
     color: var(--ink-strong, var(--ink, #161c1d));
@@ -46550,7 +46423,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
 
 :where(html[data-spw-color-mode="dark"]) :where(.spw-chip:hover, button:hover,
        input[type="button"]:hover, input[type="submit"]:hover),
-:where(html[data-spw-color-mode="dark"]) :where(.spec-strip:hover .spec-pill),
+:where(html[data-spw-color-mode="dark"]) :where(.spec-strip:hover :is(a, button).spec-pill),
 :where(html[data-spw-color-mode="dark"]) :where(label.settings-option:hover, .settings-option:hover) {
     background:
         color-mix(
@@ -46564,7 +46437,7 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
 @media (prefers-color-scheme: dark) {
     :where(html[data-spw-color-mode="auto"]) :where(.spw-chip:hover, button:hover,
            input[type="button"]:hover, input[type="submit"]:hover),
-    :where(html[data-spw-color-mode="auto"]) :where(.spec-strip:hover .spec-pill),
+    :where(html[data-spw-color-mode="auto"]) :where(.spec-strip:hover :is(a, button).spec-pill),
     :where(html[data-spw-color-mode="auto"]) :where(label.settings-option:hover, .settings-option:hover) {
         background:
             color-mix(
@@ -46614,30 +46487,6 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
 
 :where(nav a:hover::after, nav a[aria-current="page"]::after, .breadcrumb a:hover::before) {
     opacity: 0.7;
-}
-
-/* ==========================================================================
-   8. Role Edges (Top-Border Context Hooks)
-   ========================================================================== */
-
-:where([data-spw-role="hub"], [data-spw-role="orientation"]) { --phase-color: var(--phase-initiation); }
-:where([data-spw-role="category"], [data-spw-role="schema"]) { --phase-color: var(--phase-expression); }
-:where([data-spw-role="reference"], [data-spw-role="projection"]) { --phase-color: var(--phase-return); }
-:where([data-spw-role="control"], [data-spw-role="settings"]) { --phase-color: var(--phase-resistance); }
-
-:where([data-spw-role])::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    border-top: 2px solid var(--phase-color, var(--active-op-border));
-    opacity: 0.35;
-    transition: opacity var(--spw-fold-duration) var(--spw-fold-ease);
-}
-
-:where([data-spw-role]:hover)::before {
-    opacity: 0.65;
 }
 
 /* ==========================================================================

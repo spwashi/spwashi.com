@@ -248,7 +248,7 @@ ol.spw-plates > .spw-plate--or::before {
 }
 .spw-plate-figure--beside > .spw-plate-art { max-inline-size: calc(var(--plate-size) * 3); }
 
-.spw-plate-figure figcaption { color: var(--ink-soft); font-size: 0.9rem; line-height: 1.5; max-inline-size: 60ch; }
+.spw-plate-figure figcaption { color: var(--ink-soft); font-size: 0.9rem; line-height: 1.5; }
 .spw-plate-figure figcaption strong { display: block; color: var(--ink); font-size: 1.02rem; }
 .spw-plate-line { font-size: 0.86rem; line-height: 1.45; color: var(--ink-soft); max-inline-size: 60ch; }
 

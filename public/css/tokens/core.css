@@ -723,7 +723,9 @@
 :root {
   --font-family-sans: Inter, "Segoe UI", system-ui, sans-serif;
   --font-family-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-family-display: Inter, "Segoe UI", system-ui, sans-serif;
+  --font-family-display: "Newsreader", Georgia, serif;
+  --font-family-hand: "Spwashi Hand", "Newsreader", Georgia, serif;
+  --font-family-outline: "Spwashi Outline", var(--font-family-hand);
   --font-family-manuscript: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 
   --text-size-2xs: clamp(0.72rem, 0.7rem + 0.06vw, 0.76rem);
@@ -769,6 +771,7 @@
   --site-mono-font: var(--font-family-mono);
   --site-sans-font: var(--font-family-sans);
   --site-display-font: var(--font-family-display);
+  --site-hand-font: var(--font-family-hand);
   --site-editorial-font: "Newsreader", var(--font-family-manuscript), Georgia, serif;
   --site-serif-font: var(--site-editorial-font);
   --font-mono: var(--site-mono-font);
@@ -789,6 +792,9 @@
   --measure-card: 42ch;
   --measure-panel: 52ch;
   --measure-reading: 68ch;
+  /* A line of reading. ch counts the width of a 0, and Newsreader's 0 is half
+     again as wide as its average letter, so 46ch holds about 70 letters. */
+  --measure-line: 46ch;
   --measure-code: 84ch;
   --measure-maximal: 96ch;
 

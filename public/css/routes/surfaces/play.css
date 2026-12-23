@@ -27,12 +27,7 @@
   --measure-code: var(--spw-preset-code-readable-width, 48rem);
 
   /* Overriding Global Material/Semantic Tokens for the Play Route */
-  --bg: color-mix(in srgb, #f4e2b5 94%, rgba(24, 123, 135, 0.05));
-  --bg-deep: color-mix(in srgb, var(--bg) 88%, rgba(129, 69, 25, 0.06));
 
-  --surface: color-mix(in srgb, rgba(255, 255, 255, 0.78) 86%, transparent);
-  --surface-strong: color-mix(in srgb, rgba(255, 255, 255, 0.90) 88%, transparent);
-  --surface-soft: color-mix(in srgb, rgba(255, 255, 255, 0.70) 84%, transparent);
 
   --ink: var(--site-ink, #1f2423);
   --ink-soft: var(--site-ink-soft, rgba(28, 34, 33, 0.68));
@@ -66,19 +61,11 @@
   --play-pretext-line-gap-projecting: 0.24rem;
   --play-pretext-line-gap-contact: 0.2rem;
 
-  background:
-    radial-gradient(circle at top center, rgba(255,255,255,0.18), transparent 36%),
-    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
 }
 
 /* Keep the warm Play palette on the same side of the light/dark switch as
    the site's inherited heading and control ink. */
 html[data-spw-color-mode="dark"] :where(body[data-spw-surface="play"]) {
-  --bg: #201d21;
-  --bg-deep: #15161b;
-  --surface: rgba(35, 33, 39, 0.9);
-  --surface-strong: rgba(44, 42, 48, 0.96);
-  --surface-soft: rgba(32, 30, 36, 0.82);
   --ink: rgba(238, 241, 237, 0.96);
   --ink-soft: rgba(219, 227, 221, 0.88);
   --line: rgba(231, 238, 232, 0.2);
@@ -87,11 +74,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="play"]) {
 
 @media (prefers-color-scheme: dark) {
   html[data-spw-color-mode="auto"] :where(body[data-spw-surface="play"]) {
-    --bg: #201d21;
-    --bg-deep: #15161b;
-    --surface: rgba(35, 33, 39, 0.9);
-    --surface-strong: rgba(44, 42, 48, 0.96);
-    --surface-soft: rgba(32, 30, 36, 0.82);
     --ink: rgba(238, 241, 237, 0.96);
     --ink-soft: rgba(219, 227, 221, 0.88);
     --line: rgba(231, 238, 232, 0.2);
@@ -151,14 +133,8 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="play"]) {
   gap: var(--space-md, 1rem);
   margin-bottom: var(--space-xl, 1.9rem);
   padding: var(--inset-surface, 1.5rem);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--surface-strong) 96%, transparent) 0%,
-    color-mix(in srgb, var(--surface) 92%, transparent) 100%
-  );
   border: 1px solid color-mix(in srgb, var(--play-accent) calc(18% + var(--play-rhythm-accent-mix)), var(--line));
   border-radius: var(--shape-floating, 16px);
-  box-shadow: var(--shadow-sm, 0 10px 32px rgba(0, 0, 0, 0.08));
 }
 
 body[data-spw-surface="play"] #play-surface > .frame-topline {
@@ -174,12 +150,6 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .frame-sigil {
   align-self: flex-start;
   flex: 0 0 auto;
   position: static;
-}
-
-body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
-  width: 100%;
-  max-inline-size: 100%;
-  flex: 1 0 auto;
 }
 
 :where(body[data-spw-surface="play"] [data-spw-region-role="entry-spine"] :is(p, .inline-note, [data-spw-textual-role="note"])) {
@@ -266,19 +236,6 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
 :where(body[data-spw-surface="play"]) {
   --operator-chip-border-intent: color-mix(in srgb, var(--play-accent) 18%, var(--line));
   --operator-chip-hover-bg-intent: var(--play-accent-soft);
-  --mode-switch-idle-border-intent: color-mix(in srgb, var(--play-accent) 18%, var(--line));
-  --mode-switch-hover-border-intent: color-mix(in srgb, var(--play-accent) 44%, var(--line));
-  --mode-switch-hover-bg-intent: color-mix(in srgb, var(--surface-strong) 88%, var(--play-accent-soft));
-  --mode-switch-hover-shadow-intent: var(--focus-ring, 0 0 0 3px rgba(0, 128, 128, 0.18));
-  --mode-switch-active-border-intent: color-mix(in srgb, var(--play-accent) calc(60% + var(--play-rhythm-accent-mix)), var(--line));
-  --mode-switch-active-bg-intent: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--play-accent-soft) 72%, transparent) 0%,
-    color-mix(in srgb, var(--surface-strong) 95%, transparent) 100%
-  );
-  --mode-switch-active-shadow-intent:
-    var(--focus-ring, 0 0 0 3px rgba(0, 128, 128, 0.18)),
-    0 0.3rem 0.8rem rgba(0, 0, 0, var(--play-rhythm-shadow-strength));
 }
 
 :where(body[data-spw-surface="play"] .frame-operators) {
@@ -287,7 +244,7 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
   gap: var(--space-xs, 0.55rem);
 }
 
-:where(body[data-spw-surface="play"] :is(.frame-sigil, .spw-chip, .syntax-token)) {
+:where(body[data-spw-surface="play"] :is(.frame-sigil:not(.mode-switch *), .spw-chip, .syntax-token)) {
   min-height: var(--play-control-min-height);
   padding: 0.32rem 0.65rem;
   border: 1px solid color-mix(in srgb, var(--play-accent) 18%, var(--line));
@@ -345,27 +302,15 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
     transform var(--duration-fast, 120ms) var(--ease-mechanical, ease);
 }
 
-:where(body[data-spw-surface="play"] main :is(button:hover, .mode-switch button:hover, [data-mode-group][data-set-mode]:hover, .phase-menu-trigger:hover)) {
+:where(body[data-spw-surface="play"] main :is(button:hover:not(.mode-switch *), .phase-menu-trigger:hover)) {
   border-color: color-mix(in srgb, var(--play-accent) 44%, var(--line));
   background: color-mix(in srgb, var(--surface-strong) 88%, var(--play-accent-soft));
 }
 
-:where(body[data-spw-surface="play"] main :is(button:focus-visible, .mode-switch button:focus-visible, [data-mode-group][data-set-mode]:focus-visible, .phase-menu-trigger:focus-visible)) {
+:where(body[data-spw-surface="play"] main :is(button:focus-visible:not(.mode-switch *), .phase-menu-trigger:focus-visible)) {
   outline: var(--play-focus-outline, 2px solid #008080);
   outline-offset: 3px;
   box-shadow: var(--focus-ring, 0 0 0 3px rgba(0, 128, 128, 0.18));
-}
-
-:where(body[data-spw-surface="play"] :is(.mode-switch button.is-selected, [data-mode-group][data-set-mode].is-selected, [data-mode-group][data-set-mode][aria-pressed="true"])) {
-  border-color: color-mix(in srgb, var(--play-accent) calc(60% + var(--play-rhythm-accent-mix)), var(--line));
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--play-accent-soft) 72%, transparent) 0%,
-    color-mix(in srgb, var(--surface-strong) 95%, transparent) 100%
-  );
-  box-shadow:
-    var(--focus-ring, 0 0 0 3px rgba(0, 128, 128, 0.18)),
-    0 0.3rem 0.8rem rgba(0, 0, 0, var(--play-rhythm-shadow-strength));
 }
 
 :where(body[data-spw-surface="play"] [data-media-cauldron] .spw-metric-grid) {

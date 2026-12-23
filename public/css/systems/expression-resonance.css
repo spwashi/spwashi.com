@@ -173,16 +173,6 @@
   box-shadow: none;
 }
 
-:where(body[data-spw-capture-mode] .spw-living-term, body[data-spw-capture-mode] [data-spw-living-term]) {
-  border-bottom-style: solid;
-  border-bottom-width: 2px;
-  background: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 16%, transparent);
-}
-
-:where(body[data-spw-capture-mode] .spw-living-term::after, body[data-spw-capture-mode] [data-spw-living-term]::after) {
-  content: none;
-}
-
 /* ── Joins: crawl is authored; project and common are punctuated ─────────
    Crawl is `{mill}.{laminate}.{cure}` — complete practices.
    Ident is `{mill.laminate.cure}` — one name the parser keeps whole.
@@ -231,17 +221,12 @@
   box-shadow: none;
 }
 
-:where([data-spw-feature="join-specimens"] .spw-living-term, [data-spw-feature="join-specimens"] [data-spw-living-term]) {
-  border-bottom-style: solid;
-  background: color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 12%, transparent);
-}
-
 /* Living terms inherit kin/salience without a second palette. */
 :where(.spw-living-term[data-spw-expression-kin], [data-spw-living-term][data-spw-expression-kin]) {
-  border-bottom-color: color-mix(
+  background: color-mix(
     in srgb,
     var(--spw-expression-accent, var(--active-op-color, #008080))
-      calc(var(--spw-expression-resonance, 0.45) * 70%),
+      calc(var(--spw-expression-resonance, 0.45) * 22%),
     transparent
   );
 }

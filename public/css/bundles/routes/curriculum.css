@@ -23,9 +23,6 @@
   --curriculum-checked-bg: color-mix(in srgb, var(--curriculum-accent) 11%, var(--curriculum-surface-card));
   --curriculum-code-bg: color-mix(in srgb, var(--ink, #141a1d) 5%, var(--curriculum-surface-inset));
 
-  background:
-    radial-gradient(ellipse 85% 32% at 50% 0%, color-mix(in srgb, var(--curriculum-accent) 7%, transparent), transparent 72%),
-    linear-gradient(180deg, rgba(248, 246, 241, 0.98), rgba(238, 234, 225, 0.98));
 }
 
 :where(html[data-spw-color-mode="dark"] body[data-spw-surface="curriculum"]) {

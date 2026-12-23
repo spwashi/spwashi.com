@@ -74,6 +74,11 @@
     var(--spw-copy-depth-accent) var(--spw-copy-depth-bg-mix)
   );
   display: none;
+}
+
+/* A passage gets a card of its own. The label inside a button does not: it is
+   the button's word at one depth, and boxed it looked like a button in a button. */
+:where([data-spw-copy-depth]):not(.spw-chip > *) {
   margin-block: 0.75rem;
   padding: 0.72rem 0.85rem;
   border: 1px solid var(--spw-copy-depth-line);
@@ -83,7 +88,7 @@
   line-height: 1.5;
 }
 
-:where([data-spw-copy-depth])::before {
+:where([data-spw-copy-depth]):not(.spw-chip > *)::before {
   display: block;
   margin-block-end: 0.32rem;
   color: color-mix(in srgb, var(--spw-copy-depth-accent) 72%, var(--ink, #111) 28%);

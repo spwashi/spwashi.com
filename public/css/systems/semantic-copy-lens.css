@@ -182,7 +182,7 @@
   margin-block: calc(0.85rem * var(--spw-kind-rhythm, 1));
 }
 
-:where(main [data-spw-kind="lens"], main [data-spw-component-kind="lens"]) {
+:where(main [data-spw-kind="lens"], main [data-spw-component-kind="lens"]):not(.mode-switch, .mode-panel) {
   --spw-kind-rhythm: 0.92;
   --spw-variant-accent: var(--op-probe-color, var(--active-op-color, #7a4fb5));
   padding-block: 0.35rem;

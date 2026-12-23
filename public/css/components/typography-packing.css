@@ -166,7 +166,7 @@
 
 :where([data-spw-typeset-surface="editorial"] .prose p,
        [data-spw-typeset-surface="editorial"] .settings-prose p) {
-  max-inline-size: min(100%, var(--manuscript-measure, 72ch));
+  max-inline-size: min(100%, var(--measure-line, 46ch));
   line-height: var(--manuscript-line-height, 1.74);
 }
 

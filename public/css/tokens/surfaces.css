@@ -1,0 +1,251 @@
+/* ==========================================================================
+   tokens/surfaces.css
+   --------------------------------------------------------------------------
+   Place: every section stands on one material, under one lamp.
+
+     ground   a rendered tile, never under running text
+     sheet    the paper that carries the words
+     signal   links and controls, readable on the sheet
+     spark    the small second color, for a mark or a grain
+     deep     the material in shadow: header, footer, night
+
+   A page names its section once, in body[data-spw-surface]; the values land on
+   the root so tokens computed there can see them. Night is the same material
+   with the lamp turned down, so it is mixed here and never written twice. To
+   try another material on a section, change its line and look at the page.
+   Direction: .spw/caches/render-season-2026-12.spw. Tiles: images/assets/grounds.
+   ========================================================================== */
+
+html:root {
+  --place-tile: url("/public/images/assets/grounds/ground-lime-plaster.webp");
+  --place-tile-size: 30rem;
+  --place-ground: #ddd4c1;
+  --place-deep: #3e3a33;
+  --place-signal-day: #66462b;
+  --place-spark-day: #33626a;
+  --place-sheet-day: #fffcf4;
+
+  --place-sheet: light-dark(var(--place-sheet-day), color-mix(in oklab, var(--place-deep) 46%, #101314));
+  --place-signal: light-dark(var(--place-signal-day), color-mix(in oklab, var(--place-signal-day) 34%, #f4efe2));
+  --place-spark: light-dark(var(--place-spark-day), color-mix(in oklab, var(--place-spark-day) 44%, #f6e7c8));
+  --place-lamp: light-dark(#fff6dc, #f3d9a4);
+  --place-lamp-reach: 34%;
+  --place-veil: light-dark(transparent, color-mix(in oklab, color-mix(in oklab, var(--place-deep) 58%, #050607) 66%, transparent));
+
+  /* The shared names every component already reads, now spoken by the place. */
+  --bg: light-dark(color-mix(in oklab, var(--place-ground) 34%, var(--place-sheet-day)), color-mix(in oklab, var(--place-deep) 40%, #0b0d0e));
+  --bg-field: light-dark(color-mix(in oklab, var(--place-ground) 20%, var(--place-sheet-day)), color-mix(in oklab, var(--place-deep) 52%, #0f1213));
+  --bg-deep: light-dark(color-mix(in oklab, var(--place-ground) 58%, var(--place-sheet-day)), color-mix(in oklab, var(--place-deep) 30%, #070809));
+  --surface-strong: var(--place-sheet);
+  --surface: color-mix(in oklab, var(--place-sheet) 95%, var(--place-ground));
+  --surface-soft: color-mix(in oklab, var(--place-sheet) 88%, var(--place-ground));
+  --surface-panel: color-mix(in oklab, var(--place-sheet) 97%, var(--place-ground));
+  --surface-panel-strong: var(--place-sheet);
+  --surface-matte: var(--surface-panel);
+  --surface-matte-strong: var(--place-sheet);
+  --paper: var(--place-sheet);
+  --paper-warm: color-mix(in oklab, var(--place-sheet) 92%, var(--place-spark));
+  --teal: var(--place-signal);
+  --teal-soft: color-mix(in srgb, var(--place-signal) 74%, transparent);
+  --teal-deep: color-mix(in oklab, var(--place-signal) 80%, var(--place-deep));
+  --line-strong: color-mix(in srgb, var(--place-signal) 38%, transparent);
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--place-signal) 30%, transparent);
+}
+
+/* home: each ring sits farther out than the last by one ratio */
+html:root:where(:has(> body:is([data-spw-surface="home"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-mineral-rings.webp");
+  --place-tile-size: 30rem;
+  --place-ground: #8f9a86;
+  --place-deep: #22383a;
+  --place-signal-day: #0f5e5c;
+  --place-spark-day: #a8481f;
+  --place-sheet-day: #f8f5ea;
+}
+
+/* about: each branch repeats the whole */
+html:root:where(:has(> body:is([data-spw-surface="about"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-stone-ferns.webp");
+  --place-tile-size: 38rem;
+  --place-ground: #8b8d80;
+  --place-deep: #2b3744;
+  --place-signal-day: #2f5872;
+  --place-spark-day: #9c5a1c;
+  --place-sheet-day: #f6f4ec;
+}
+
+/* topics: cells that lock */
+html:root:where(:has(> body:is([data-spw-surface="topics"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-leaf-skin.webp");
+  --place-tile-size: 28rem;
+  --place-ground: #5f8f68;
+  --place-deep: #143d2c;
+  --place-signal-day: #12633f;
+  --place-spark-day: #a2335c;
+  --place-sheet-day: #f5f7ea;
+}
+
+/* software: color from structure, not dye */
+html:root:where(:has(> body:is([data-spw-surface="software"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-wing-scales.webp");
+  --place-tile-size: 26rem;
+  --place-ground: #78887a;
+  --place-deep: #1d3945;
+  --place-signal-day: #1b5a75;
+  --place-spark-day: #9d4a1b;
+  --place-sheet-day: #f3f6ef;
+}
+
+/* math: a line that branches and keeps its count */
+html:root:where(:has(> body:is([data-spw-surface="math"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-violet-threads.webp");
+  --place-tile-size: 34rem;
+  --place-ground: #4b3558;
+  --place-deep: #2a1c36;
+  --place-signal-day: #5b3a86;
+  --place-spark-day: #9a4f16;
+  --place-sheet-day: #f7f3f6;
+}
+
+/* craft: layers sanded back until they show */
+html:root:where(:has(> body:is([data-spw-surface="craft"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-lacquer.webp");
+  --place-tile-size: 32rem;
+  --place-ground: #3f483d;
+  --place-deep: #1c2420;
+  --place-signal-day: #8f2f1b;
+  --place-spark-day: #75591c;
+  --place-sheet-day: #f8f3e6;
+}
+
+/* recipes: the wrapping is half the recipe */
+html:root:where(:has(> body:is([data-spw-surface="recipes"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-corn-husk.webp");
+  --place-tile-size: 36rem;
+  --place-ground: #a0926a;
+  --place-deep: #3a391d;
+  --place-signal-day: #555a14;
+  --place-spark-day: #9a4117;
+  --place-sheet-day: #fbf7e8;
+}
+
+/* play: thin sheets overlap into new colors */
+html:root:where(:has(> body:is([data-spw-surface="play"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-seaweed-sheets.webp");
+  --place-tile-size: 36rem;
+  --place-ground: #8d8f76;
+  --place-deep: #1d4540;
+  --place-signal-day: #0f655a;
+  --place-spark-day: #9c3b4f;
+  --place-sheet-day: #f6f6ec;
+}
+
+/* rpg-wednesday: a tree builds its visitor a room */
+html:root:where(:has(> body:is([data-spw-surface="rpg-wednesday"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-oak-gall.webp");
+  --place-tile-size: 28rem;
+  --place-ground: #7c8f78;
+  --place-deep: #3a1f26;
+  --place-signal-day: #7a2a3c;
+  --place-spark-day: #2a6656;
+  --place-sheet-day: #f4f5ec;
+}
+
+/* services: one glaze, many small rooms */
+html:root:where(:has(> body:is([data-spw-surface^="services"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-glazed-tile.webp");
+  --place-tile-size: 30rem;
+  --place-ground: #7b6a55;
+  --place-deep: #47161b;
+  --place-signal-day: #7d2328;
+  --place-spark-day: #3f6659;
+  --place-sheet-day: #f9f4ea;
+}
+
+/* design, website: a hurt made smooth, one coat at a time */
+html:root:where(:has(> body:is([data-spw-surface="design"], [data-spw-surface="website"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-nacre.webp");
+  --place-tile-size: 30rem;
+  --place-ground: #c1bfa8;
+  --place-deep: #36454a;
+  --place-signal-day: #26636c;
+  --place-spark-day: #964a6d;
+  --place-sheet-day: #fbfaf4;
+}
+
+/* tools, settings: mostly the lines that hold it */
+html:root:where(:has(> body:is([data-spw-surface^="tools"], [data-spw-surface="settings"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-cicada-wing.webp");
+  --place-tile-size: 28rem;
+  --place-ground: #ae9f80;
+  --place-deep: #46291d;
+  --place-signal-day: #7c3d1d;
+  --place-spark-day: #41614f;
+  --place-sheet-day: #f9f6ec;
+}
+
+/* now: moves first, hardens later */
+html:root:where(:has(> body:is([data-spw-surface="now"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-pine-resin.webp");
+  --place-tile-size: 30rem;
+  --place-ground: #a67a45;
+  --place-deep: #40280f;
+  --place-signal-day: #84460d;
+  --place-spark-day: #48623a;
+  --place-sheet-day: #fbf5e5;
+}
+
+/* care, services-care: not yet woven */
+html:root:where(:has(> body:is([data-spw-surface="care"], [data-spw-surface="services-care"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-raw-silk.webp");
+  --place-tile-size: 32rem;
+  --place-ground: #d2ba92;
+  --place-deep: #584230;
+  --place-signal-day: #7c4b28;
+  --place-spark-day: #4f6b54;
+  --place-sheet-day: #fdf8ed;
+}
+
+/* membership, cards, tiktok: many hands, one angle */
+html:root:where(:has(> body:is([data-spw-surface="membership"], [data-spw-surface="cards"], [data-spw-surface="tiktok"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-honeycomb.webp");
+  --place-tile-size: 26rem;
+  --place-ground: #a76c3c;
+  --place-deep: #45220d;
+  --place-signal-day: #863c0f;
+  --place-spark-day: #625d17;
+  --place-sheet-day: #fcf4e4;
+}
+
+/* curriculum: a cell brightens as its neighbor dims */
+html:root:where(:has(> body:is([data-spw-surface="curriculum"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-living-cells.webp");
+  --place-tile-size: 40rem;
+  --place-ground: #2a333b;
+  --place-deep: #161d24;
+  --place-signal-day: #245a63;
+  --place-spark-day: #98561f;
+  --place-sheet-day: #f4f5ee;
+}
+
+/* town, newyear, holidays: wrapping for a year with two beginnings */
+html:root:where(:has(> body:is([data-spw-surface="town"], [data-spw-surface="newyear"], [data-spw-surface="holidays"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-new-year-paper.webp");
+  --place-tile-size: 34rem;
+  --place-ground: #8f7a4f;
+  --place-deep: #163a39;
+  --place-signal-day: #9c330e;
+  --place-spark-day: #1a6245;
+  --place-sheet-day: #fcf4de;
+}
+
+/* coordination, plans, projects: binds scraps into one board */
+html:root:where(:has(> body:is([data-spw-surface="coordination"], [data-spw-surface="plans"], [data-spw-surface="projects"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-mycelium-board.webp");
+  --place-tile-size: 28rem;
+  --place-ground: #bbab8e;
+  --place-deep: #493825;
+  --place-signal-day: #74451f;
+  --place-spark-day: #50643f;
+  --place-sheet-day: #faf6eb;
+}

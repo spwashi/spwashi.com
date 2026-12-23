@@ -93,7 +93,7 @@
 :where(.spw-settings-cluster__note) {
   display: grid;
   gap: var(--space-3xs, 0.125rem);
-  max-inline-size: 74ch;
+  max-inline-size: min(100%, var(--measure-line, 46ch));
   padding: 0.68rem 0.78rem;
   border: 1px dashed color-mix(in srgb, var(--active-op-color) 22%, var(--line));
   border-radius: var(--shape-component, 8px);

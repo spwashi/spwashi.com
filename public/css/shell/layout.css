@@ -290,8 +290,16 @@ body {
   flex-direction: column;
   margin: 0;
   color: var(--ink, rgba(14, 18, 20, 0.92));
-  background:
-    linear-gradient(180deg, var(--bg-field, var(--bg, hsl(42 77% 82%))), var(--bg, hsl(42 77% 82%)));
+  /* The section's material, one lamp from the top, and more shade lower down
+     (tokens/surfaces.css). Routes add nothing here: a second wash hides it. */
+  background-color: var(--place-ground);
+  background-image:
+    radial-gradient(ellipse 78rem 30rem at 50% -6rem, color-mix(in oklab, var(--place-lamp) var(--place-lamp-reach), transparent), transparent 72%),
+    linear-gradient(180deg, transparent, color-mix(in oklab, var(--place-deep) 46%, transparent) 120rem),
+    linear-gradient(var(--place-veil) 0 0),
+    var(--place-tile);
+  background-size: auto, auto, auto, var(--place-tile-size) auto;
+  background-attachment: scroll;
   text-rendering: optimizeLegibility;
 
   /* Outside edge only. Header/main/footer add --page-gutter-inline next. */
@@ -528,6 +536,12 @@ main {
 
 /* Gutter rail: auxiliary content that lives beside reading on wide screens
    and collapses into the document flow on narrow ones. */
+/* The rail scrolls, so its cards keep their height; left to shrink, each one was
+   squeezed until its own heading was cut in half. */
+.spw-gutter-rail > * {
+  flex-shrink: 0;
+}
+
 .spw-gutter-rail {
   display: flex;
   flex-direction: column;
@@ -689,7 +703,6 @@ main :where(article > ul, article > ol, section > ul, section > ol) {
   font-weight: 400;
   line-height: 1.5;
   letter-spacing: 0.004em;
-  max-inline-size: min(56ch, 100%);
   text-wrap: pretty;
 }
 

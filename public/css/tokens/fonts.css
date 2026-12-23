@@ -1,10 +1,30 @@
 /* ==========================================================================
    tokens/fonts.css
    --------------------------------------------------------------------------
-   Local @font-face for JetBrains Mono and Newsreader. These replace the
-   Google Fonts @import that used to sit at the top of style-core.css.
+   Local @font-face. Three voices, one job each: Newsreader sets titles and
+   reading, JetBrains Mono sets code, and Spwashi Hand leans in on the word
+   that matters (typography/base.css, "Emphasis is in the hand").
    Latin loads first; latin-ext is a second face with the same family name.
    ========================================================================== */
+
+/* The creator's own lettering, traced from their folios. Its lowercase runs
+   small, so size-adjust brings a title in it level with the other two. */
+@font-face {
+  font-family: "Spwashi Hand";
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 124%;
+  src: url("/public/fonts/spwashi-hand.woff2") format("woff2");
+}
+
+/* The same letters in a double stroke, for a word that calls out. */
+@font-face {
+  font-family: "Spwashi Outline";
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 124%;
+  src: url("/public/fonts/spwashi-outline.woff2") format("woff2");
+}
 
 @font-face {
   font-family: "JetBrains Mono";

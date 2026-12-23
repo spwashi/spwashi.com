@@ -1,0 +1,54 @@
+/* ==========================================================================
+   components/cut-paper.css
+   --------------------------------------------------------------------------
+   Cut paper: words on a sheet that was cut to fit them.
+
+     <h1 class="cut-paper"><span>I build software and make art.</span></h1>
+
+   The span is inline and its background is cloned for every line, so the paper
+   steps in and out with the words, the way the creator cuts lettering out of a
+   sheet. The white margin and the ink contour are shadows of that shape, drawn
+   on the parent: they follow the steps, they never box them. The shadow under
+   it is short and falls away from the place's lamp, which hangs above.
+
+     --paper-sheet   the paper (default: the place's sheet)
+     --paper-ink     the words and the contour
+   ========================================================================== */
+
+.cut-paper {
+  --paper-sheet: var(--place-sheet, var(--surface-strong, #fffdf6));
+  --paper-ink: var(--ink, #14181b);
+  /* Room for the paper that stands past the words on every side. */
+  padding: 0.16em 0.3em 0.22em;
+  margin-inline-start: -0.3em;
+  filter:
+    drop-shadow(0 0 0.5px color-mix(in oklab, var(--paper-ink) 70%, transparent))
+    drop-shadow(0 0.06rem 0.05rem color-mix(in oklab, var(--place-deep, #1a1a1a) 34%, transparent))
+    drop-shadow(0 0.32rem 0.5rem color-mix(in oklab, var(--place-deep, #1a1a1a) 26%, transparent));
+}
+
+.cut-paper > span {
+  padding: 0.1em 0.3em 0.16em;
+  border-radius: 0.16em 0.1em 0.18em 0.08em / 0.1em 0.18em 0.08em 0.16em;
+  background: var(--paper-sheet);
+  color: var(--paper-ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Each line on its own piece, for a title that is said in beats. */
+.cut-paper > span + span {
+  margin-block-start: 0;
+}
+
+/* A picture that was cut out by hand already has its edge; it only needs the
+   lamp. Its own turn is the scanner's, straightened when the file was made. */
+.cutout {
+  display: block;
+  inline-size: var(--cutout-size, 100%);
+  max-inline-size: 100%;
+  block-size: auto;
+  filter:
+    drop-shadow(0 0.06rem 0.05rem color-mix(in oklab, var(--place-deep, #1a1a1a) 40%, transparent))
+    drop-shadow(0 0.38rem 0.55rem color-mix(in oklab, var(--place-deep, #1a1a1a) 30%, transparent));
+}

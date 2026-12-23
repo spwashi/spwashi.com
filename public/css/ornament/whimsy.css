@@ -188,10 +188,50 @@
    5. Spec Tokens
    ========================================================================== */
 
+/* A box means you can press it. A tag that only states a fact is plain words
+   with a dot between them; a tag that links keeps its edge. */
+:where(span.spec-pill, span.spw-component-tag):where(:not([tabindex], [role="button"], .spw-discovery-notice__handle)) {
+    display: inline;
+    min-block-size: 0;
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--ink-soft, rgba(14, 18, 20, 0.72));
+    font-family: var(--site-mono-font, monospace);
+    font-size: var(--text-size-sm, 0.8rem);
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.5;
+    text-decoration: none;
+    text-transform: none;
+    white-space: normal;
+    overflow: visible;
+}
+
+:where(span.spec-pill, span.spw-component-tag):where(:not([tabindex], [role="button"], .spw-discovery-notice__handle))::before {
+    content: none;
+}
+
+:where(span.spec-pill, span.spw-component-tag):where(:not([tabindex], [role="button"], .spw-discovery-notice__handle))::after {
+    content: none;
+}
+
+:where(.spec-strip) > :where(span.spec-pill:not(:last-child, [tabindex], [role="button"]))::after {
+    content: "·";
+    position: static;
+    display: inline;
+    margin-inline-start: 0.6em;
+    background: none;
+    color: inherit;
+    opacity: 0.6;
+}
+
 /* Ornament paints the token; it does not re-seat the box. `inline-block` here
    outranked the handle primitive's centred inline-flex (ornament is the last
    layer), so a pill holding a min-height parked its label at the top edge. */
-:where(.spec-pill) {
+:where(a.spec-pill, button.spec-pill, .spec-pill[tabindex]) {
     display: inline-flex;
     align-items: center;
     padding: 0.25rem 0.65rem;
@@ -227,11 +267,7 @@
     box-shadow: inset 0 1px 0 color-mix(in srgb, white 28%, transparent);
 }
 
-:where(.spec-pill::before) {
-    content: none;
-}
-
-:where(.spec-strip:hover .spec-pill) {
+:where(.spec-strip:hover :is(a, button).spec-pill) {
     border-color: var(--token-border-strong, rgba(0, 128, 128, 0.8));
     background:
         color-mix(
@@ -244,7 +280,7 @@
 
 /* A swipe in flight (topic-discovery.js marks the rail) acknowledges itself the
    same way hover does — the rail is awake and listening, not silently absorbing. */
-:where(.spec-strip[data-spw-gesture="swipe"] .spec-pill,
+:where(.spec-strip[data-spw-gesture="swipe"] :is(a, button).spec-pill,
        .frame-operators[data-spw-gesture="swipe"] .spw-chip) {
     border-color: var(--token-border-strong, rgba(0, 128, 128, 0.8));
     color: var(--ink-strong, var(--ink, #161c1d));
@@ -274,7 +310,7 @@
 
 :where(html[data-spw-color-mode="dark"]) :where(.spw-chip:hover, button:hover,
        input[type="button"]:hover, input[type="submit"]:hover),
-:where(html[data-spw-color-mode="dark"]) :where(.spec-strip:hover .spec-pill),
+:where(html[data-spw-color-mode="dark"]) :where(.spec-strip:hover :is(a, button).spec-pill),
 :where(html[data-spw-color-mode="dark"]) :where(label.settings-option:hover, .settings-option:hover) {
     background:
         color-mix(
@@ -288,7 +324,7 @@
 @media (prefers-color-scheme: dark) {
     :where(html[data-spw-color-mode="auto"]) :where(.spw-chip:hover, button:hover,
            input[type="button"]:hover, input[type="submit"]:hover),
-    :where(html[data-spw-color-mode="auto"]) :where(.spec-strip:hover .spec-pill),
+    :where(html[data-spw-color-mode="auto"]) :where(.spec-strip:hover :is(a, button).spec-pill),
     :where(html[data-spw-color-mode="auto"]) :where(label.settings-option:hover, .settings-option:hover) {
         background:
             color-mix(
@@ -338,30 +374,6 @@
 
 :where(nav a:hover::after, nav a[aria-current="page"]::after, .breadcrumb a:hover::before) {
     opacity: 0.7;
-}
-
-/* ==========================================================================
-   8. Role Edges (Top-Border Context Hooks)
-   ========================================================================== */
-
-:where([data-spw-role="hub"], [data-spw-role="orientation"]) { --phase-color: var(--phase-initiation); }
-:where([data-spw-role="category"], [data-spw-role="schema"]) { --phase-color: var(--phase-expression); }
-:where([data-spw-role="reference"], [data-spw-role="projection"]) { --phase-color: var(--phase-return); }
-:where([data-spw-role="control"], [data-spw-role="settings"]) { --phase-color: var(--phase-resistance); }
-
-:where([data-spw-role])::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    border-top: 2px solid var(--phase-color, var(--active-op-border));
-    opacity: 0.35;
-    transition: opacity var(--spw-fold-duration) var(--spw-fold-ease);
-}
-
-:where([data-spw-role]:hover)::before {
-    opacity: 0.65;
 }
 
 /* ==========================================================================

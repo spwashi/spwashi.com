@@ -1057,14 +1057,18 @@ html[data-spw-site-rhythm-authority="runtime"] {
   --spw-ecology-readiness-ring-strength: max(var(--spw-ecology-readiness-ring-strength, 0), 0.72);
 }
 
+/* The ring says a part is being fetched, so it is as strong as the fetching and
+   nothing at rest. It used to rest at 1px with a card shadow under it, which drew
+   a box round every header and body slot on the page for the whole visit. A seam
+   (heading, body, lens line, opening words) is not a part and never rings. */
 :where(html[data-spw-prefetch-mode="selective"]) :where(
-  [data-spw-module],
+  [data-spw-module]:not(.frame-topline, .frame-heading, .frame-body, .mode-switch, .mode-panel, [data-spw-kind="hook"]),
   [data-spw-image-reward],
   [data-spw-image-discovery]
 ) {
   --spw-runtime-readiness-ring:
-    0 0 0 calc(1px + (1px * var(--spw-ecology-readiness-ring-strength, 0)))
-      color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) calc(10% + (8% * var(--spw-ecology-readiness-ring-strength, 0))), transparent),
+    0 0 0 calc(2px * var(--spw-ecology-readiness-ring-strength, 0))
+      color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) calc(18% * var(--spw-ecology-readiness-ring-strength, 0)), transparent),
     0 0 calc(8px * var(--spw-ecology-twinkle, 0) * var(--spw-ecology-readiness-ring-strength, 0))
       color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 8%, transparent);
   box-shadow: var(--spw-runtime-readiness-ring), var(--spw-local-shadow, var(--component-shadow, none));
@@ -1209,35 +1213,6 @@ html[data-spw-site-rhythm-authority="runtime"] {
       width: 100%;
       margin-inline-start: 0;
       justify-content: flex-start;
-    }
-
-    :where(.frame-topline > .mode-switch, [data-spw-slot="actions"] > .mode-switch) {
-      width: 100%;
-      justify-content: stretch;
-    }
-
-    /* Soft PE only — handles/state-semantics owns track/chrome contracts. */
-    :where(.mode-switch[aria-label]:not([data-spw-lens-track="row"])) {
-      display: flex;
-      flex-flow: row wrap;
-      width: 100%;
-      min-inline-size: 0;
-    }
-
-    :where(.mode-switch[aria-label]:not([data-spw-lens-chrome~="silent"]))::before {
-      flex: 1 1 100%;
-      max-inline-size: none;
-      overflow: visible;
-      text-overflow: clip;
-      white-space: normal;
-      text-wrap: balance;
-    }
-
-    :where(.mode-switch:not([data-spw-lens-track="row"])[aria-label] > .frame-sigil) {
-      flex: 1 1 0;
-      min-inline-size: min(100%, 4.25rem);
-      white-space: nowrap;
-      justify-content: center;
     }
 
     :where([data-spw-anatomy="hero-split"]) > [data-spw-slot="body"] {

@@ -775,6 +775,14 @@ html[data-spw-dimensional-breadcrumbs="on"] .spw-spell-path .spw-spell-meaning {
   min-width: 0;
 }
 
+/* On a phone the facts strip took five lines above the title. The title comes
+   first there, and the same facts are in the page below it. */
+@media (max-width: 40rem) {
+  :where([data-spw-region-role="entry-spine"]) > .frame-topline > .spec-strip {
+    display: none;
+  }
+}
+
 /* Swipe rails: keep vertical scroll native but claim horizontal gestures for
    badge cycling (topic-discovery.js), so a sideways drag isn't cancelled by
    the browser mid-swipe. */

@@ -248,7 +248,6 @@
 :where(.study-summary__move) {
   font-size: var(--text-size-xs, 0.82rem);
   line-height: 1.45;
-  max-inline-size: 62ch;
 }
 
 :where(.study-summary strong) {

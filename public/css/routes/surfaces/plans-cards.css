@@ -170,25 +170,21 @@
   margin: 0;
 }
 
+/* The first three verbs keep their hue, in the word itself. */
 [data-spw-surface="plans"] .plan-verb-strip .spec-pill {
-  border-radius: var(--radius-pill, 999px);
-  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-  font-size: var(--text-size-2xs, 0.72rem);
-  letter-spacing: 0.04em;
   text-transform: lowercase;
-  background: var(--surface-soft, rgba(255, 255, 255, 0.6));
-  border: 1px solid color-mix(in srgb, var(--plans-line) 92%, transparent);
-  color: var(--plans-ink-soft);
 }
 
 [data-spw-surface="plans"] .plan-verb-strip .spec-pill:nth-child(1) {
-  border-color: color-mix(in srgb, var(--plans-verb-refine) 24%, transparent);
+  color: color-mix(in oklab, var(--plans-verb-refine) 62%, var(--ink));
 }
+
 [data-spw-surface="plans"] .plan-verb-strip .spec-pill:nth-child(2) {
-  border-color: color-mix(in srgb, var(--plans-verb-build) 24%, transparent);
+  color: color-mix(in oklab, var(--plans-verb-build) 62%, var(--ink));
 }
+
 [data-spw-surface="plans"] .plan-verb-strip .spec-pill:nth-child(3) {
-  border-color: color-mix(in srgb, var(--plans-verb-map) 24%, transparent);
+  color: color-mix(in oklab, var(--plans-verb-map) 62%, var(--ink));
 }
 
 /* ==========================================================================

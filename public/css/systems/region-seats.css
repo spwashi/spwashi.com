@@ -24,7 +24,6 @@
     var(--spw-attention-resonance, 0) * 100% * var(--attention-region-seam-weight, 0.14)
   );
   --spw-region-track: 16rem;
-  --spw-region-prose: min(100%, var(--shell-reading-measure, 68ch));
   container-type: inline-size;
   container-name: spw-region;
 }
@@ -236,15 +235,6 @@
   }
 }
 
-/* Lede / orientation: one breath. Do not columnize a greeting. */
-:where(
-  .spw-frame[data-spw-region] :is([data-spw-textual-role="lede"], .entrance-lede),
-  .spw-frame[data-spw-region-role="entry-spine"] [data-spw-textual-role="lede"],
-  .spw-frame[data-spw-region="hero"] [data-spw-textual-role="lede"]
-) {
-  max-inline-size: var(--spw-region-prose);
-}
-
 /* Sustained voice may use width when the seat actually has it. */
 @container spw-region (min-width: 44rem) {
   :where(
@@ -327,14 +317,8 @@
   }
 }
 
-/* Read: prose measure; a second column only when 2×32ch fits. */
-:where(
-  .spw-frame[data-spw-region="read"] .frame-body > :is(p, [data-spw-textual-role="note"], .inline-note),
-  .spw-frame[data-spw-region-role="reading"] .frame-body > :is(p, [data-spw-textual-role="note"], .inline-note)
-) {
-  max-inline-size: var(--spw-region-prose);
-}
-
+/* Read: typography/base.css says how long a line runs; a second column opens
+   only when 2×32ch fits. */
 @container spw-read (min-width: 52rem) {
   :where(.frame-body) {
     column-width: 32ch;

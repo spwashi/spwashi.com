@@ -30,12 +30,7 @@
   --measure-code: var(--spw-preset-code-readable-width, 48rem);
 
   /* Overriding Global Material/Semantic Tokens for the Play Route */
-  --bg: color-mix(in srgb, #f4e2b5 94%, rgba(24, 123, 135, 0.05));
-  --bg-deep: color-mix(in srgb, var(--bg) 88%, rgba(129, 69, 25, 0.06));
 
-  --surface: color-mix(in srgb, rgba(255, 255, 255, 0.78) 86%, transparent);
-  --surface-strong: color-mix(in srgb, rgba(255, 255, 255, 0.90) 88%, transparent);
-  --surface-soft: color-mix(in srgb, rgba(255, 255, 255, 0.70) 84%, transparent);
 
   --ink: var(--site-ink, #1f2423);
   --ink-soft: var(--site-ink-soft, rgba(28, 34, 33, 0.68));
@@ -69,19 +64,11 @@
   --play-pretext-line-gap-projecting: 0.24rem;
   --play-pretext-line-gap-contact: 0.2rem;
 
-  background:
-    radial-gradient(circle at top center, rgba(255,255,255,0.18), transparent 36%),
-    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
 }
 
 /* Keep the warm Play palette on the same side of the light/dark switch as
    the site's inherited heading and control ink. */
 html[data-spw-color-mode="dark"] :where(body[data-spw-surface="play"]) {
-  --bg: #201d21;
-  --bg-deep: #15161b;
-  --surface: rgba(35, 33, 39, 0.9);
-  --surface-strong: rgba(44, 42, 48, 0.96);
-  --surface-soft: rgba(32, 30, 36, 0.82);
   --ink: rgba(238, 241, 237, 0.96);
   --ink-soft: rgba(219, 227, 221, 0.88);
   --line: rgba(231, 238, 232, 0.2);
@@ -90,11 +77,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="play"]) {
 
 @media (prefers-color-scheme: dark) {
   html[data-spw-color-mode="auto"] :where(body[data-spw-surface="play"]) {
-    --bg: #201d21;
-    --bg-deep: #15161b;
-    --surface: rgba(35, 33, 39, 0.9);
-    --surface-strong: rgba(44, 42, 48, 0.96);
-    --surface-soft: rgba(32, 30, 36, 0.82);
     --ink: rgba(238, 241, 237, 0.96);
     --ink-soft: rgba(219, 227, 221, 0.88);
     --line: rgba(231, 238, 232, 0.2);
@@ -154,14 +136,8 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="play"]) {
   gap: var(--space-md, 1rem);
   margin-bottom: var(--space-xl, 1.9rem);
   padding: var(--inset-surface, 1.5rem);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--surface-strong) 96%, transparent) 0%,
-    color-mix(in srgb, var(--surface) 92%, transparent) 100%
-  );
   border: 1px solid color-mix(in srgb, var(--play-accent) calc(18% + var(--play-rhythm-accent-mix)), var(--line));
   border-radius: var(--shape-floating, 16px);
-  box-shadow: var(--shadow-sm, 0 10px 32px rgba(0, 0, 0, 0.08));
 }
 
 body[data-spw-surface="play"] #play-surface > .frame-topline {
@@ -177,12 +153,6 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .frame-sigil {
   align-self: flex-start;
   flex: 0 0 auto;
   position: static;
-}
-
-body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
-  width: 100%;
-  max-inline-size: 100%;
-  flex: 1 0 auto;
 }
 
 :where(body[data-spw-surface="play"] [data-spw-region-role="entry-spine"] :is(p, .inline-note, [data-spw-textual-role="note"])) {
@@ -269,19 +239,6 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
 :where(body[data-spw-surface="play"]) {
   --operator-chip-border-intent: color-mix(in srgb, var(--play-accent) 18%, var(--line));
   --operator-chip-hover-bg-intent: var(--play-accent-soft);
-  --mode-switch-idle-border-intent: color-mix(in srgb, var(--play-accent) 18%, var(--line));
-  --mode-switch-hover-border-intent: color-mix(in srgb, var(--play-accent) 44%, var(--line));
-  --mode-switch-hover-bg-intent: color-mix(in srgb, var(--surface-strong) 88%, var(--play-accent-soft));
-  --mode-switch-hover-shadow-intent: var(--focus-ring, 0 0 0 3px rgba(0, 128, 128, 0.18));
-  --mode-switch-active-border-intent: color-mix(in srgb, var(--play-accent) calc(60% + var(--play-rhythm-accent-mix)), var(--line));
-  --mode-switch-active-bg-intent: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--play-accent-soft) 72%, transparent) 0%,
-    color-mix(in srgb, var(--surface-strong) 95%, transparent) 100%
-  );
-  --mode-switch-active-shadow-intent:
-    var(--focus-ring, 0 0 0 3px rgba(0, 128, 128, 0.18)),
-    0 0.3rem 0.8rem rgba(0, 0, 0, var(--play-rhythm-shadow-strength));
 }
 
 :where(body[data-spw-surface="play"] .frame-operators) {
@@ -290,7 +247,7 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
   gap: var(--space-xs, 0.55rem);
 }
 
-:where(body[data-spw-surface="play"] :is(.frame-sigil, .spw-chip, .syntax-token)) {
+:where(body[data-spw-surface="play"] :is(.frame-sigil:not(.mode-switch *), .spw-chip, .syntax-token)) {
   min-height: var(--play-control-min-height);
   padding: 0.32rem 0.65rem;
   border: 1px solid color-mix(in srgb, var(--play-accent) 18%, var(--line));
@@ -348,27 +305,15 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
     transform var(--duration-fast, 120ms) var(--ease-mechanical, ease);
 }
 
-:where(body[data-spw-surface="play"] main :is(button:hover, .mode-switch button:hover, [data-mode-group][data-set-mode]:hover, .phase-menu-trigger:hover)) {
+:where(body[data-spw-surface="play"] main :is(button:hover:not(.mode-switch *), .phase-menu-trigger:hover)) {
   border-color: color-mix(in srgb, var(--play-accent) 44%, var(--line));
   background: color-mix(in srgb, var(--surface-strong) 88%, var(--play-accent-soft));
 }
 
-:where(body[data-spw-surface="play"] main :is(button:focus-visible, .mode-switch button:focus-visible, [data-mode-group][data-set-mode]:focus-visible, .phase-menu-trigger:focus-visible)) {
+:where(body[data-spw-surface="play"] main :is(button:focus-visible:not(.mode-switch *), .phase-menu-trigger:focus-visible)) {
   outline: var(--play-focus-outline, 2px solid #008080);
   outline-offset: 3px;
   box-shadow: var(--focus-ring, 0 0 0 3px rgba(0, 128, 128, 0.18));
-}
-
-:where(body[data-spw-surface="play"] :is(.mode-switch button.is-selected, [data-mode-group][data-set-mode].is-selected, [data-mode-group][data-set-mode][aria-pressed="true"])) {
-  border-color: color-mix(in srgb, var(--play-accent) calc(60% + var(--play-rhythm-accent-mix)), var(--line));
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--play-accent-soft) 72%, transparent) 0%,
-    color-mix(in srgb, var(--surface-strong) 95%, transparent) 100%
-  );
-  box-shadow:
-    var(--focus-ring, 0 0 0 3px rgba(0, 128, 128, 0.18)),
-    0 0.3rem 0.8rem rgba(0, 0, 0, var(--play-rhythm-shadow-strength));
 }
 
 :where(body[data-spw-surface="play"] [data-media-cauldron] .spw-metric-grid) {
@@ -543,21 +488,13 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
   --rpg-character-image-max-inline-size: 20rem;
   --rpg-line:
     color-mix(in srgb, var(--rpg-accent) 20%, var(--line, rgba(18, 24, 28, 0.14)));
-  --rpg-paper:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.95)) 96%, var(--rpg-accent) 4%),
-      color-mix(in srgb, var(--surface, rgba(240, 245, 240, 0.93)) 94%, var(--rpg-accent) 6%)
-    );
+  --rpg-paper: var(--surface-strong);
   --rpg-panel:
     linear-gradient(
       180deg,
       color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.88)) 94%, var(--rpg-accent) 6%),
       color-mix(in srgb, var(--surface, rgba(238, 244, 238, 0.94)) 92%, var(--rpg-accent) 8%)
     );
-  background:
-    radial-gradient(circle at top center, color-mix(in srgb, var(--rpg-accent) 10%, transparent), transparent 32%),
-    linear-gradient(180deg, color-mix(in srgb, var(--bg, #f4f7f2) 96%, var(--rpg-accent) 4%), var(--bg-field, #ece8e0));
 }
 
 :where(body[data-spw-surface="rpg-wednesday"]) main > article {
@@ -568,10 +505,6 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
 :where(body[data-spw-surface="rpg-wednesday"] .spw-frame) {
   overflow: clip;
   border-color: var(--rpg-line);
-  background: var(--rpg-paper);
-  box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.05),
-    0 2px 8px rgba(0, 0, 0, 0.025);
 }
 
 :where(body[data-spw-surface="rpg-wednesday"] .rpg-gameplay-kit) {
@@ -600,13 +533,6 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
   background:
     linear-gradient(135deg, color-mix(in srgb, var(--rpg-accent) 8%, transparent), transparent 58%),
     var(--rpg-panel);
-}
-
-:where(body[data-spw-surface="rpg-wednesday"] [data-spw-region-role="entry-spine"]) {
-  background:
-    radial-gradient(circle at 86% 20%, rgba(176, 106, 91, 0.12), transparent 22%),
-    radial-gradient(circle at 18% 10%, rgba(93, 147, 103, 0.08), transparent 24%),
-    var(--rpg-paper);
 }
 
 :where(body[data-spw-surface="rpg-wednesday"] [data-spw-region-role="entry-spine"] > :where(
@@ -663,29 +589,6 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
     0 10px 22px rgba(0, 0, 0, 0.14);
-}
-
-:where(body[data-spw-surface="rpg-wednesday"] .mode-switch) {
-  --active-op-color: var(--rpg-accent);
-  --mode-switch-idle-border-intent: color-mix(in srgb, var(--rpg-accent) 28%, var(--line, rgba(18, 24, 28, 0.12)));
-  --mode-switch-idle-bg-intent: var(--surface-strong, rgba(255, 255, 255, 0.88));
-  --mode-switch-active-bg-intent:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--rpg-accent-soft) 70%, var(--surface-strong, rgba(255, 255, 255, 0.88))),
-      var(--surface-strong, rgba(255, 255, 255, 0.94))
-    );
-  --mode-switch-active-shadow-intent:
-    0 0 0 3px rgba(93, 147, 103, 0.14),
-    0 0.3rem 0.8rem rgba(0, 0, 0, 0.08);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-:where(body[data-spw-surface="rpg-wednesday"] .mode-switch button) {
-  min-width: 8.5rem;
-  --spw-control-min-height: 2.57rem; /* shared sigil min-height is calc(this - 0.22rem) = 2.35rem */
 }
 
 :where(body[data-spw-surface="rpg-wednesday"] .rpg-quick-actions) {
@@ -786,7 +689,6 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
 
 :where(body[data-spw-surface="rpg-wednesday"] .rpg-mode-widget__copy p) {
   margin: 0;
-  max-inline-size: 62ch;
   font-size: var(--text-size-sm, 0.94rem);
   line-height: 1.45;
 }
@@ -806,7 +708,7 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
   gap: 0.38rem;
 }
 
-:where(body[data-spw-surface="rpg-wednesday"] .rpg-mode-widget :is(.spec-pill, .spw-chip)) {
+:where(body[data-spw-surface="rpg-wednesday"] .rpg-mode-widget .spw-chip) {
   min-block-size: 1.7rem;
   max-inline-size: 100%;
   padding: 0.18rem 0.52rem;
@@ -814,12 +716,6 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
   font-size: var(--text-size-2xs, 0.72rem);
   letter-spacing: 0;
   white-space: normal;
-}
-
-:where(body[data-spw-surface="rpg-wednesday"] .rpg-mode-widget .spec-pill) {
-  border-color: color-mix(in srgb, var(--rpg-accent) 24%, var(--line, transparent));
-  background: color-mix(in srgb, var(--surface-strong, #fff) 88%, var(--rpg-accent) 8%);
-  color: color-mix(in srgb, var(--ink, #111) 86%, var(--rpg-accent) 14%);
 }
 
 :where(body[data-spw-surface="rpg-wednesday"] .rpg-mode-widget .spw-chip) {
@@ -1595,12 +1491,6 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > .mode-switch {
     flex: 0 0 auto;
   }
 
-  :where(body[data-spw-surface="rpg-wednesday"] .frame-topline .mode-switch) {
-    width: 100%;
-    flex: 0 0 auto;
-    min-width: 0;
-  }
-
   :where(body[data-spw-surface="rpg-wednesday"] .frame-topline .mode-switch button) {
     width: auto;
     min-width: 0;
@@ -1809,7 +1699,6 @@ html[data-spw-high-contrast='on'] .rpg-prop[data-spw-texture-slice] {
 .rpg-prop-actions button { min-block-size: var(--touch-target-min, 44px); }
 .rpg-material-table footer { font-size: .88rem; }
 
-.rpg-material-table header p { max-inline-size: 72ch; }
 .rpg-prop-trace { border-inline-start: .2rem solid var(--rpg-bench-brass); padding-inline-start: .6rem; }
 .rpg-prop-question { font-weight: 650; }
 .rpg-material-table footer output:not(:empty) { flex-basis: 100%; }

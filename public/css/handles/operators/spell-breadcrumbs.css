@@ -819,7 +819,7 @@ a.spell-ingredient:hover {
 .spell-note {
   margin: 0;
   color: var(--ink-soft, rgba(14, 18, 20, 0.72));
-  max-inline-size: var(--measure-reading, 68ch);
+  max-inline-size: min(100%, var(--measure-line, 46ch));
   font-size: var(--text-size-sm, 0.9rem);
   line-height: var(--site-line-height, 1.64);
 }

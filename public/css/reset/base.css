@@ -297,7 +297,7 @@ pre,
 code,
 kbd,
 samp {
-  font-family: inherit;
+  font-family: var(--site-mono-font, 'JetBrains Mono', monospace);
 }
 
 kbd {
@@ -557,10 +557,6 @@ html[data-spw-reduce-motion="on"] *::after {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  body {
-    background-image: none;
   }
 
   *,

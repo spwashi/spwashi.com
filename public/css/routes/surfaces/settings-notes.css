@@ -415,7 +415,6 @@
 
 :where(body[data-spw-surface="settings"] .settings-feature-scope-panel > p) {
   margin: 0;
-  max-inline-size: 58ch;
   color: var(--settings-ink-soft);
   line-height: 1.55;
 }
@@ -526,7 +525,6 @@
 
 :where(body[data-spw-surface="settings"] .settings-partial-lab-panel > p) {
   margin: 0;
-  max-inline-size: 62ch;
   color: var(--settings-ink-soft);
   line-height: 1.55;
 }

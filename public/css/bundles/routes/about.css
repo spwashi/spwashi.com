@@ -26,13 +26,13 @@
   --spw-debug-layer-color: #a67c00;
 
   /* Route Tokens */
-  --about-bg: hsl(42 34% 95%);
-  --about-bg-deep: hsl(38 24% 89%);
-  --about-bg-field: hsl(44 28% 97%);
+  --about-bg: var(--bg);
+  --about-bg-deep: var(--bg-deep);
+  --about-bg-field: var(--bg-field);
 
-  --about-surface: rgba(255, 252, 248, 0.86);
-  --about-surface-strong: rgba(255, 253, 250, 0.95);
-  --about-surface-soft: rgba(247, 242, 235, 0.74);
+  --about-surface: var(--surface);
+  --about-surface-strong: var(--surface-strong);
+  --about-surface-soft: var(--surface-soft);
   --about-surface-matte: rgba(248, 245, 239, 0.96);
 
   --about-ink: rgba(24, 22, 20, 0.96);
@@ -180,9 +180,6 @@ body[data-spw-surface="about"] {
   --grain-body-opacity: calc(var(--grain-opacity, 0.028) * 0.46);
   --grain-atmosphere-bias: -0.035;
   --grain-resonance-bias: 0;
-  background:
-    radial-gradient(circle at top center, color-mix(in srgb, var(--about-accent-2) 4%, transparent), transparent 24%),
-    linear-gradient(180deg, var(--about-bg-field), var(--about-bg));
   color: var(--about-ink);
 }
 
@@ -260,12 +257,6 @@ body[data-spw-surface="about"] {
     grid-column: 7 / -1;
     grid-template-columns: minmax(0, 1fr);
   }
-
-  /* At the newspaper measure the hero topline is tighter; let the spec strip
-     claim enough row to keep pills at two-per-line instead of a tall tower. */
-  [data-spw-surface="about"] .frame-topline > .spec-strip {
-    flex: 2 1 26rem;
-  }
 }
 
 /* ==========================================================================
@@ -282,9 +273,6 @@ body[data-spw-surface="about"] {
 [data-spw-surface="about"] .spw-frame {
   border-color: color-mix(in srgb, var(--about-line) 96%, transparent);
   border-radius: var(--about-panel-radius);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--about-accent-soft) 56%, transparent), transparent 18%),
-    var(--about-surface);
   box-shadow:
     var(--material-highlight-inset),
     var(--about-frame-shadow);
@@ -381,7 +369,6 @@ body[data-spw-surface="about"] {
 
 [data-spw-surface="about"] #about-orientation-note[data-spw-textual-role="lede"],
 [data-spw-surface="about"] #about-frame [data-spw-textual-role="lede"] {
-  max-width: 60ch;
   margin-block-start: 0.55em;
   color: color-mix(in srgb, var(--about-ink-soft) 92%, var(--about-accent));
   font-size: clamp(1.02rem, 1.1rem + 0.2vw, 1.14rem);
@@ -657,7 +644,9 @@ body[data-spw-surface="about"] {
       grid-row: 4;
     }
 
-    [data-spw-surface="about"] #about-frame > .frame-body > .image-study {
+    /* The seat beside the title holds one picture, the creator's own folio. Every
+       figure here was sent to it, so a render from far down the page lay on top. */
+    [data-spw-surface="about"] #about-frame > .frame-body > .image-study:not(.topic-photo-card) {
       grid-column: 2;
       grid-row: 1 / 5;
       inline-size: min(100%, 34rem);
@@ -902,7 +891,7 @@ body[data-spw-surface="about"] {
 }
 
 [data-spw-surface="about"] #boonhonk-valence-study figcaption span {
-  max-inline-size: 58ch;
+  max-inline-size: min(100%, var(--measure-line, 46ch));
   color: var(--about-ink-soft);
   line-height: 1.48;
 }
@@ -1119,7 +1108,7 @@ body[data-spw-surface="about"] {
 }
 
 [data-spw-surface="about"] #current-direction p {
-  max-inline-size: var(--measure-reading);
+  max-inline-size: min(100%, var(--measure-line, 46ch));
 }
 
 [data-spw-surface="about"] #current-direction strong {
@@ -1132,11 +1121,6 @@ body[data-spw-surface="about"] {
 
 [data-spw-surface="about"] h2 {
   color: color-mix(in srgb, var(--about-ink) 90%, var(--about-accent-2));
-  font-family: var(--craft-display, var(--site-display-font));
-  font-size: clamp(1.55rem, 2.5vw, 2rem);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.08;
 }
 
 [data-spw-surface="about"] :is(h3, :where([data-spw-textual-role="subhead"])) {
@@ -1169,41 +1153,6 @@ body[data-spw-surface="about"] {
     min-inline-size: 0;
     margin-inline-start: 0;
     max-inline-size: calc(100% - 1.75rem);
-  }
-
-  [data-spw-surface="about"] #about-frame .mode-switch {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    inline-size: 100%;
-    min-inline-size: 0;
-    max-inline-size: 100%;
-  }
-
-  [data-spw-surface="about"] #about-frame .mode-switch::before {
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-
-  [data-spw-surface="about"] #about-frame .mode-switch > .frame-sigil {
-    min-inline-size: 0;
-    max-inline-size: 100%;
-  }
-
-  [data-spw-surface="about"] #about-frame > .frame-topline > .spec-strip {
-    flex: 0 1 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.28rem 0.38rem;
-    inline-size: auto;
-    min-inline-size: 0;
-  }
-
-  [data-spw-surface="about"] #about-frame .spec-pill {
-    min-inline-size: 0;
-    max-inline-size: 100%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   [data-spw-surface="about"] .frame-grid {

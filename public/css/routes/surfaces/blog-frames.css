@@ -15,7 +15,6 @@
   border-left-color: var(--blog-objective-line);
   border-right-color: var(--blog-subjective-line);
   border-radius: var(--blog-radius);
-  background: var(--blog-bg-card);
   transition:
     border-color var(--blog-transition-ui),
     box-shadow var(--blog-transition-ui),

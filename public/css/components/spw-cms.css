@@ -326,7 +326,6 @@
   margin: 0;
   color: var(--theater-muted);
   font-size: 0.9rem;
-  max-inline-size: 68ch;
 }
 
 :where(.spw-theater-endpoint__presets) {

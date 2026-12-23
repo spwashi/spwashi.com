@@ -82,13 +82,6 @@
   span:not(.frame-card-sigil):not(.media-card-tag):not(.media-focus-operator):not(.operator-symbol):not(.spec-pill):not(.plan-status)
 ) {
   line-height: 1.46;
-  /* A reading floor, not a verdict. :where() keeps this at zero specificity so a
-     component that owns a decorated surface can state its own measure and win.
-     As :is(), the :not(.class) arguments raised this ancestor sweep to class
-     specificity — it then outranked .spw-playable-hook's own 64ch and capped a
-     full-width chip at 60ch, stranding the rest of the carrier as space nothing
-     could claim. */
-  max-inline-size: min(100%, 60ch);
   overflow-wrap: break-word;
   word-break: break-word;
 }

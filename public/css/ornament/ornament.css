@@ -1151,21 +1151,6 @@
   height: 0.26rem;
 }
 
-/* RPG Mode is injected after route content and uses ordinary spec pills.
-   Keep those pills readable when global ornament color-mode rules make
-   surface and text tokens converge. */
-:where(body[data-spw-surface="rpg-wednesday"] .rpg-mode-widget .spec-pill) {
-  border-color: color-mix(in srgb, var(--rpg-accent, #5d9367) 34%, rgba(18, 24, 28, 0.16));
-  background: color-mix(in srgb, #f4efe5 88%, var(--rpg-accent, #5d9367) 12%);
-  color: #18211f;
-}
-
-:where(html[data-spw-color-mode="dark"] body[data-spw-surface="rpg-wednesday"] .rpg-mode-widget .spec-pill) {
-  border-color: color-mix(in srgb, var(--rpg-accent, #5d9367) 42%, rgba(244, 239, 229, 0.24));
-  background: color-mix(in srgb, #f4efe5 84%, var(--rpg-accent, #5d9367) 16%);
-  color: #121816;
-}
-
 /* RPG syntax-list labels sit inside operator-enabled pages, so later
    operator/effect projections flatten them back into inline handles.
    This final ornament pass restores their local "step chip" hierarchy
@@ -1247,17 +1232,6 @@ body[data-spw-surface="topics"] #topics-register.spw-frame > :where(.frame-topli
   line-height: 1;
   opacity: 0.88;
   transform: translateY(-50%);
-}
-
-body[data-spw-surface="topics"] #topics-register .frame-topline .spec-pill {
-  border-color: color-mix(in srgb, var(--topics-accent, var(--active-op-color, #70cbd2)) 58%, rgba(255, 255, 255, 0.2));
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 62%),
-    color-mix(in srgb, var(--topics-surface-strong, rgba(20, 26, 28, 0.96)) 74%, var(--topics-accent, var(--active-op-color, #70cbd2)) 26%);
-  color: var(--topics-ink, rgba(244, 248, 246, 0.98));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 0 0 1px color-mix(in srgb, var(--topics-accent, var(--active-op-color, #70cbd2)) 14%, transparent);
 }
 
 /* Compact reading clarity: avoid glow + screen overlays reading as a blur scrim. */

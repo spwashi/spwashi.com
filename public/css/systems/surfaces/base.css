@@ -226,7 +226,7 @@
 
 :where(.spw-frame .inline-note) {
   margin: 0;
-  max-inline-size: var(--spw-layout-measure, 68ch);
+  max-inline-size: min(100%, var(--measure-line, 46ch));
   color: color-mix(in srgb, var(--ink-soft, rgba(14, 18, 20, 0.68)) 88%, var(--active-op-color, var(--teal)) 12%);
   line-height: 1.52;
   text-wrap: pretty;

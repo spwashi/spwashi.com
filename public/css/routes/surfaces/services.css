@@ -21,25 +21,13 @@
     color-mix(in srgb, var(--services-accent-cool) 18%, var(--line, rgba(18, 24, 28, 0.12)));
   --services-line-strong:
     color-mix(in srgb, var(--services-accent) 32%, transparent);
-  --services-paper:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.94)) 97%, var(--services-accent) 3%),
-      color-mix(in srgb, var(--surface, rgba(248, 245, 239, 0.92)) 95%, var(--services-accent) 5%)
-    );
+  --services-paper: var(--surface-strong);
   --services-panel:
     linear-gradient(
       180deg,
       color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.86)) 95%, var(--services-accent) 5%),
       color-mix(in srgb, var(--surface, rgba(245, 241, 234, 0.94)) 94%, var(--services-accent) 6%)
     );
-  background:
-    radial-gradient(
-      circle at top center,
-      color-mix(in srgb, var(--services-glow) 10%, transparent),
-      transparent 34%
-    ),
-    linear-gradient(180deg, var(--bg-field, rgba(248, 245, 239, 0.92)), var(--bg, rgba(241, 237, 230, 0.98)));
 
   & main > article {
     display: grid;
@@ -72,20 +60,6 @@
 
   & #services-frame {
     min-height: clamp(22rem, 50vw, 30rem);
-    background:
-      linear-gradient(
-        110deg,
-        color-mix(in srgb, var(--surface-strong, #faf7f1) 96%, transparent) 0%,
-        color-mix(in srgb, var(--surface-strong, #faf7f1) 90%, transparent) 28%,
-        color-mix(in srgb, var(--surface-strong, #faf7f1) 72%, transparent) 54%,
-        rgba(36, 46, 45, 0.42) 100%
-      ),
-      radial-gradient(
-        circle at 82% 18%,
-        color-mix(in srgb, var(--services-accent) 24%, transparent),
-        transparent 24%
-      ),
-      url('/public/images/services/studio-house-hero.webp') center/cover no-repeat;
 
     & :is(.frame-topline, h1, p, nav) {
       max-width: min(50rem, 100%);
@@ -95,11 +69,6 @@
       color: color-mix(in srgb, var(--ink, #1f2423) 88%, var(--services-accent-cool));
     }
 
-    & .spec-pill {
-      border-color: color-mix(in srgb, var(--services-accent) 18%, transparent);
-      background: color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.96)) 95%, var(--services-accent) 5%);
-      color: color-mix(in srgb, var(--ink, #1f2423) 82%, var(--services-accent-cool) 18%);
-    }
   }
 
   & :is(.spw-panel, .frame-panel) {
@@ -256,19 +225,6 @@
   :where(body[data-spw-surface="services"]) {
     & #services-frame {
       padding-inline: 0.9rem;
-      background:
-        linear-gradient(
-          180deg,
-          color-mix(in srgb, var(--surface-strong, #faf7f1) 97%, transparent) 0%,
-          color-mix(in srgb, var(--surface-strong, #faf7f1) 94%, transparent) 46%,
-          color-mix(in srgb, var(--surface-strong, #faf7f1) 88%, transparent) 100%
-        ),
-        radial-gradient(
-          circle at 82% 18%,
-          color-mix(in srgb, var(--services-accent) 18%, transparent),
-          transparent 28%
-        ),
-        url('/public/images/services/studio-house-hero.webp') center/cover no-repeat;
 
       & :is(.frame-topline, h1, p, nav) {
         max-width: 100%;
@@ -278,28 +234,8 @@
         align-items: stretch;
       }
 
-      & > .frame-topline > .spec-strip {
-        flex: 0 1 auto;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        inline-size: 100%;
-        min-inline-size: 0;
-      }
-
       & .spec-strip {
         gap: 0.34rem 0.42rem;
-      }
-
-      & .spec-pill {
-        justify-content: center;
-        text-align: center;
-        min-inline-size: 0;
-        max-inline-size: 100%;
-        min-height: 1.72rem;
-        padding: 0.16rem 0.5rem;
-        font-size: 0.74rem;
-        white-space: normal;
-        overflow-wrap: anywhere;
       }
 
       & #services-hook > p {

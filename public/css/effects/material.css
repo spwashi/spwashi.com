@@ -58,13 +58,12 @@
   .media-card,
   .operator-card,
   :is(.spw-panel, .frame-panel),
-  .mode-panel,
   /* Anatomy seams are not lifted cards. Figure slots that are already surfaces still match kind.
      A slot is a seam too: semantic chrome writes component-kind="slot" on body, header and
      footer slots after load, and as a card each grew a border, a fill and a consequence-colored
      edge its text sat flush against (2026-11-28). The region profiler never writes kind="slot". */
-  [data-spw-component-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-component-kind="slot"]),
-  [data-spw-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-kind="slot"]),
+  [data-spw-component-kind]:not(body):not(main):not(.mode-switch):not(.mode-panel):not([data-spw-kind="hook"]):not(.frame-topline):not(.frame-heading):not([data-spw-component-kind="slot"]),
+  [data-spw-kind]:not(body):not(main):not(.mode-switch):not(.mode-panel):not([data-spw-kind="hook"]):not(.frame-topline):not(.frame-heading):not([data-spw-kind="slot"]),
   .design-promo-specimen
 ) {
   /* Debug / inspection */
@@ -245,8 +244,7 @@
 :where(
   .spw-route-bridge,
   .spw-route-bridge__links > li > a,
-  .spw-reason-strip > *,
-  .mode-switch:not([data-spw-lens-chrome~="quiet"])
+  .spw-reason-strip > *
 ) {
   --spw-debug-layer-owner: "effects";
   --material-veil-opacity: calc(0.34 + (0.26 * var(--spw-tangibility, 0.5)));
@@ -299,8 +297,7 @@
 :where([data-spw-metamaterial="matte"]) :where(
   .spw-route-bridge,
   .spw-route-bridge__links > li > a,
-  .spw-reason-strip > *,
-  .mode-switch:not([data-spw-lens-chrome~="quiet"])
+  .spw-reason-strip > *
 ) {
   --material-highlight-inset: 0 0 #0000;
   --material-secondary-shadow: 0 1px 0 color-mix(in oklab, var(--material-ink-matte) 8%, transparent);
@@ -310,8 +307,7 @@
 :where([data-spw-metamaterial="glass"]) :where(
   .spw-route-bridge,
   .spw-route-bridge__links > li > a,
-  .spw-reason-strip > *,
-  .mode-switch:not([data-spw-lens-chrome~="quiet"])
+  .spw-reason-strip > *
 ) {
   --material-veil-opacity: calc(0.22 + (0.2 * var(--spw-tangibility, 0.5)));
 }
@@ -401,7 +397,6 @@
   .spw-frame,
   .frame-card,
   :is(.spw-panel, .frame-panel),
-  .mode-panel,
   .operator-card
 ):not([data-spw-metamaterial]) {
   /* Empty, not `none`: the baseline box-shadow is a list (see 2b matte). */
@@ -421,7 +416,6 @@
   .spw-frame,
   .frame-card,
   :is(.spw-panel, .frame-panel),
-  .mode-panel,
   .operator-card
 ):not([data-spw-metamaterial]) :where(p, li, dd, figcaption, [data-spw-textual-role="note"], .spec-kicker) {
   color: var(--material-ink-matte-soft);
@@ -431,7 +425,6 @@
   .spw-frame,
   .frame-card,
   :is(.spw-panel, .frame-panel),
-  .mode-panel,
   .operator-card
 ):not([data-spw-metamaterial]) {
   --material-local-background: color-mix(in oklab, var(--material-surface) 96%, rgba(215, 193, 160, 0.12));
@@ -442,7 +435,6 @@
   .spw-frame,
   .frame-card,
   :is(.spw-panel, .frame-panel),
-  .mode-panel,
   .operator-card
 ):not([data-spw-metamaterial]) {
   --material-local-background:
@@ -463,7 +455,6 @@
   .spw-frame,
   .frame-card,
   :is(.spw-panel, .frame-panel),
-  .mode-panel,
   .operator-card
 ):not([data-spw-metamaterial]) {
   --material-local-background:
@@ -473,21 +464,27 @@
       color-mix(in oklab, var(--material-surface) 92%, transparent) 100%
     );
   --material-local-border-color: color-mix(in oklab, var(--specular-soft, white) 48%, var(--material-line));
-  --material-local-shadow:
-    var(--material-shadow-rest),
-    var(--material-highlight-inset);
 }
 
-@supports (backdrop-filter: blur(1px)) {
-  :where(html[data-spw-base-metamaterial="glass"]:not([data-spw-filters="off"])) :where(
-    .spw-frame,
-    .frame-card,
-    :is(.spw-panel, .frame-panel),
-    .mode-panel
-  ):not([data-spw-metamaterial]) {
-    backdrop-filter: blur(var(--material-blur-soft)) saturate(1.04);
-    -webkit-backdrop-filter: blur(var(--material-blur-soft)) saturate(1.04);
-  }
+/* No blur here. A sheet is 97% solid, so blurring what lies under it was work
+   nobody could see: drawing one frame of the home page took 68 ms with it and
+   23 ms without (three runs, 2026-12-23). A component that asks for glass by
+   name still gets it, in section 5. */
+
+/* One lamp, three heights. A sheet floats over the ground, a card rests on its
+   sheet, a handle lies flat. The shade is the ground's own dark, so it reads as
+   shade on that material and not as gray. */
+:where(.spw-frame) {
+  --material-shadow-rest:
+    0 1px 2px color-mix(in oklab, var(--place-deep, #1d1810) 20%, transparent),
+    0 1.2rem 2.4rem -1.2rem color-mix(in oklab, var(--place-deep, #1d1810) 44%, transparent);
+}
+
+/* The token inherits, so the sheet hands everything it holds the lower height. */
+:where(.spw-frame > *, .spw-frame .spw-frame) {
+  --material-shadow-rest:
+    0 1px 1px color-mix(in oklab, var(--place-deep, #1d1810) 12%, transparent),
+    0 0.4rem 0.8rem -0.5rem color-mix(in oklab, var(--place-deep, #1d1810) 26%, transparent);
 }
 
 /* Explicit metamaterial hosts own their surface corner, control corner, optics,
@@ -499,7 +496,6 @@
   .media-card,
   .operator-card,
   :is(.spw-panel, .frame-panel),
-  .mode-panel,
   .design-material-specimen
 ):where(
   [data-spw-metamaterial="matte"],
@@ -819,7 +815,7 @@
    paint; every other base-metamaterial rule in the tree already keys on html.
    Children inherit the matte projection, and an explicit data-spw-metamaterial on
    a child still wins on cascade and specificity. */
-:where(:is(html, body)[data-spw-base-metamaterial="matte"][data-spw-high-contrast="on"]) :where(.spw-frame, .frame-card, :is(.spw-panel, .frame-panel), .mode-panel, [data-spw-component-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-component-kind="slot"]), [data-spw-kind]:not(body):not(main):not(.frame-topline):not(.frame-heading):not([data-spw-kind="slot"])) {
+:where(:is(html, body)[data-spw-base-metamaterial="matte"][data-spw-high-contrast="on"]) :where(.spw-frame, .frame-card, :is(.spw-panel, .frame-panel), .mode-panel, [data-spw-component-kind]:not(body):not(main):not(.mode-switch):not(.frame-topline):not(.frame-heading):not([data-spw-component-kind="slot"]), [data-spw-kind]:not(body):not(main):not(.mode-switch):not(.frame-topline):not(.frame-heading):not([data-spw-kind="slot"])) {
   /* When matte + high-contrast, force the strongest clear ink for the treatment. */
   color: var(--material-ink-matte-strong);
 }
@@ -925,7 +921,14 @@
 /* Atmospheric Lighting: Ambient top-down specular highlight.
    --surface-sheen follows color-scheme; do not restyle with a second
    hardcoded white wash that ignores auto. */
-:where(.spw-frame, .frame-card, .mode-panel, .operator-card) {
+/* A panel lying straight on the ground needs the same paper as a sheet; inside
+   one it is only a tint. */
+:where(.spw-frame, .frame-card, .operator-card),
+:where(main) :where(.spw-panel, .frame-panel):not(:where(.spw-frame, .frame-card) *) {
+  /* The sheet. A wash alone left nothing under it: glass resolves to a
+     gradient, this background-image replaced that gradient, and the page's
+     ground came through behind the words. */
+  background-color: color-mix(in oklab, var(--place-sheet, var(--material-surface-strong)) var(--material-sheet-opacity, 97%), transparent);
   background-image:
     radial-gradient(
       ellipse 80% 50% at 50% 0%,

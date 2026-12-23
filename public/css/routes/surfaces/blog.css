@@ -35,8 +35,8 @@
   --blog-transition-ui: var(--duration-base, 180ms) var(--ease-mechanical, ease);
 
   /* semantic palette: light */
-  --blog-bg: hsl(188 32% 97%);
-  --blog-bg-deep: hsl(146 24% 93%);
+  --blog-bg: var(--bg);
+  --blog-bg-deep: var(--bg-deep);
   --blog-bg-card: rgba(255, 255, 255, 0.80);
   --blog-bg-card-strong: rgba(255, 255, 255, 0.92);
   --blog-field-bg: rgba(255, 255, 255, 0.84);
@@ -67,7 +67,6 @@
   --spw-prompt-block-line: color-mix(in srgb, var(--blog-accent) 24%, var(--blog-line));
   --spw-prompt-block-ink: var(--blog-ink);
 
-  background-color: var(--blog-bg);
   color: var(--blog-ink);
   line-height: var(--site-line-height, 1.65);
   overflow-wrap: break-word;
@@ -163,13 +162,6 @@
 
 :where(body[data-spw-surface="blog"]) :is([data-spw-textual-role="note"], .blog-transition) {
   max-width: var(--blog-measure);
-}
-
-:where(body[data-spw-surface="blog"] #recording-cues) {
-  background:
-    radial-gradient(circle at 84% 18%, color-mix(in srgb, var(--blog-wonder) 11%, transparent), transparent 24%),
-    radial-gradient(circle at top left, color-mix(in srgb, var(--blog-accent) 8%, transparent), transparent 28%),
-    var(--blog-bg-card);
 }
 
 :where(body[data-spw-surface="blog"] #recording-cues .demo-control-group),

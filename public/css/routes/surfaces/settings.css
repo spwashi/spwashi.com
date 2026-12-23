@@ -39,7 +39,6 @@
   --settings-muted: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 78%, transparent);
 
   /* Force the background to slightly distinguish from standard reading routes */
-  background: color-mix(in srgb, var(--bg, #f4e2b5) 85%, var(--surface-strong, #fff) 15%);
 }
 
 /* Dark theme specific background tint */
@@ -75,9 +74,7 @@
 
 :where(body[data-spw-surface="settings"] .spw-frame) {
   padding: var(--settings-pad-block) var(--settings-pad-inline);
-  background: var(--settings-panel-bg);
   border: 1px solid var(--line-strong, rgba(0, 128, 128, 0.34));
-  box-shadow: var(--shadow-sm, 0 4px 12px rgba(0,0,0,0.04));
 }
 
 :where(body[data-spw-surface="settings"] .spw-frame[data-state~="active"]) {

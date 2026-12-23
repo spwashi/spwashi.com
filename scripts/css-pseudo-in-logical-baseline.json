@@ -1,7 +1,7 @@
 {
   "note": "Selectors that put a pseudo-element inside :where()/:is(), held per file. Such a branch never matches. Shrink toward zero; never grow.",
-  "generatedAt": "2026-12-13",
-  "total": 90,
+  "generatedAt": "2026-12-23",
+  "total": 88,
   "files": {
     "public/css/components/controls.css": 1,
     "public/css/components/gesture-anatomy.css": 1,
@@ -15,7 +15,7 @@
     "public/css/handles/cognitive-handles.css": 12,
     "public/css/handles/phase-controls.css": 4,
     "public/css/ornament/ornament.css": 1,
-    "public/css/ornament/whimsy.css": 11,
+    "public/css/ornament/whimsy.css": 10,
     "public/css/routes/surfaces/home.css": 3,
     "public/css/routes/surfaces/play.css": 3,
     "public/css/routes/surfaces/rpg-wednesday.css": 4,
@@ -25,7 +25,6 @@
     "public/css/routes/surfaces/topics.css": 1,
     "public/css/routes/surfaces/website.css": 1,
     "public/css/systems/effect-interpretation.css": 1,
-    "public/css/systems/expression-resonance.css": 1,
     "public/css/systems/image-interaction.css": 1,
     "public/css/systems/pretext-physics.css": 4,
     "public/css/systems/print-precipitation.css": 2,

@@ -963,27 +963,6 @@
       justify-content: flex-start;
     }
 
-    /* Soft PE for mode-switch inside narrow containers.
-       Canonical track/chrome lives in handles/state-semantics (lens-track, lens-chrome).
-       These :where() rules only reinforce flex equal-share when handles media
-       queries have not already applied; they never reintroduce 2-col grid. */
-    :where(.mode-switch[aria-label]:not([data-spw-lens-track="row"])) {
-      display: flex;
-      flex-flow: row wrap;
-      gap: calc(var(--spw-control-gap, 0.24rem) + 0.14rem);
-      width: 100%;
-      min-inline-size: 0;
-    }
-
-    :where(.mode-switch[aria-label]:not([data-spw-lens-chrome~="silent"]))::before {
-      flex: 1 1 100%;
-      max-inline-size: none;
-      overflow: visible;
-      text-overflow: clip;
-      white-space: normal;
-      text-wrap: balance;
-    }
-
     :where(
       .frame-topline > .mode-switch:not([data-spw-lens-track="row"]) > .frame-sigil,
       .frame-topline > .frame-operators > *
@@ -2332,6 +2311,12 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
     text-shadow var(--grammar-duration-fast) var(--grammar-ease-mechanical),
     transform var(--grammar-duration-fast) var(--grammar-ease-settle),
     opacity var(--grammar-duration-fast) var(--grammar-ease-mechanical);
+}
+
+/* An opening brace in front of a title is a container with nothing named in it.
+   The two that are buttons keep their glyph; the rest say nothing, so they go. */
+:where(.frame-topline, .frame-heading) > .spw-delimiter--brace[aria-hidden="true"] {
+  display: none;
 }
 
 :where(.spw-delimiter--brace) {

@@ -16,15 +16,6 @@
    ========================================================================== */
 
 [data-spw-surface="craft"] {
-  --bg: hsl(38 46% 94%);
-  --bg-deep: hsl(34 34% 88%);
-  --bg-field: hsl(42 36% 96%);
-
-  --surface: rgba(255, 252, 248, 0.82);
-  --surface-strong: rgba(255, 253, 250, 0.94);
-  --surface-soft: rgba(247, 242, 235, 0.76);
-  --surface-inkwash: rgba(249, 246, 240, 0.88);
-
   --ink: rgba(28, 24, 22, 0.92);
   --ink-soft: rgba(28, 24, 22, 0.68);
   --ink-faint: rgba(28, 24, 22, 0.34);
@@ -58,15 +49,6 @@
 }
 
 html[data-spw-color-mode="dark"] [data-spw-surface="craft"] {
-  --bg: hsl(18 12% 10%);
-  --bg-deep: hsl(18 14% 7%);
-  --bg-field: hsl(22 10% 12%);
-
-  --surface: rgba(255, 248, 239, 0.08);
-  --surface-strong: rgba(255, 248, 239, 0.12);
-  --surface-soft: rgba(255, 248, 239, 0.06);
-  --surface-inkwash: rgba(24, 20, 18, 0.88);
-
   --ink: hsl(32 26% 90%);
   --ink-soft: hsl(30 14% 72%);
   --ink-faint: hsla(30, 14%, 72%, 0.42);
@@ -97,15 +79,6 @@ html[data-spw-color-mode="dark"] [data-spw-surface="craft"] {
 
 @media (prefers-color-scheme: dark) {
   html[data-spw-color-mode="auto"] [data-spw-surface="craft"] {
-    --bg: hsl(18 12% 10%);
-    --bg-deep: hsl(18 14% 7%);
-    --bg-field: hsl(22 10% 12%);
-
-    --surface: rgba(255, 248, 239, 0.08);
-    --surface-strong: rgba(255, 248, 239, 0.12);
-    --surface-soft: rgba(255, 248, 239, 0.06);
-    --surface-inkwash: rgba(24, 20, 18, 0.88);
-
     --ink: hsl(32 26% 90%);
     --ink-soft: hsl(30 14% 72%);
     --ink-faint: hsla(30, 14%, 72%, 0.42);
@@ -141,33 +114,16 @@ html[data-spw-high-contrast="on"] [data-spw-surface="craft"] {
   --line-accent: currentColor;
 }
 
-body[data-spw-surface="craft"] {
-  background:
-    radial-gradient(circle at top center, color-mix(in srgb, var(--craft-gold-dust) 6%, transparent), transparent 38%),
-    linear-gradient(180deg, var(--bg-field), var(--bg));
-}
-
 /* craft uses site-default mono for system logic;
    serif/display are for drop caps, quotations, and chapter-like emphasis */
 
 [data-spw-surface="craft"] h1 {
-  max-width: 15ch;
   color: color-mix(in srgb, var(--ink) 88%, var(--craft-accent));
-  font-family: var(--craft-display);
-  font-size: clamp(2.3rem, 4vw, 3rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
   text-wrap: balance;
 }
 
 [data-spw-surface="craft"] h2 {
   color: color-mix(in srgb, var(--ink) 90%, var(--craft-rose-ink));
-  font-family: var(--craft-display);
-  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.08;
 }
 
 [data-spw-surface="craft"] h3 {
@@ -186,9 +142,6 @@ body[data-spw-surface="craft"] {
 [data-spw-surface="craft"] .spw-frame {
   border-color: color-mix(in srgb, var(--craft-fold-edge) 24%, transparent);
   border-radius: 12px;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--craft-accent-soft) 32%, transparent), transparent 16%),
-    var(--surface);
   box-shadow:
     var(--craft-panel-glow),
     var(--craft-panel-shadow);
@@ -197,11 +150,6 @@ body[data-spw-surface="craft"] {
 [data-spw-surface="craft"] .frame-card,
 [data-spw-surface="craft"] .spw-chip {
   border-radius: 10px;
-}
-
-[data-spw-surface="craft"] .frame-heading,
-[data-spw-surface="craft"] .frame-topline {
-  align-items: baseline;
 }
 
 [data-spw-surface="craft"] [data-spw-textual-role="note"],
@@ -222,7 +170,6 @@ body[data-spw-surface="craft"] {
 }
 
 [data-spw-surface="craft"] .craft-lede {
-  max-width: 54ch;
   color: color-mix(in srgb, var(--ink-soft) 92%, var(--craft-ink-blue));
   font-family: var(--craft-sans);
   font-size: 1.12rem;

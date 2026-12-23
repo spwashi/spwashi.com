@@ -73,6 +73,18 @@
     transform var(--component-transition-arrival);
 }
 
+/* A lens view is the sheet's own text seen another way, so it draws no box. */
+:where(.mode-panel) {
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  contain: style;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
 :where(
   .frame-card,
   .media-card,

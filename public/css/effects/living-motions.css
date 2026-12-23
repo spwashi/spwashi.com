@@ -21,23 +21,6 @@
     filter var(--spw-motion-duration) var(--spw-motion-ease);
 }
 
-/* Collectible affordance cue */
-:where(
-  .spw-living-term[data-spw-cauldron-candidate="true"],
-  [data-spw-living-term][data-spw-cauldron-candidate="true"]
-)::before {
-  content: "";
-  position: absolute;
-  inset-block-start: 0.45rem;
-  inset-inline-end: 0.5rem;
-  width: 0.38rem;
-  height: 0.38rem;
-  border-radius: var(--radius-pill, 999px);
-  background: color-mix(in oklab, var(--active-op-color, var(--teal, #008080)) 42%, transparent);
-  opacity: 0.55;
-  pointer-events: none;
-}
-
 :where(
   .spw-living-term[data-spw-cauldron-candidate="true"],
   [data-spw-living-term][data-spw-cauldron-candidate="true"]

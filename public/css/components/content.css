@@ -978,7 +978,6 @@ html[data-spw-viewport-tier="compact"] :where(.frame-grid, .plans-grid, .contact
 }
 
 :where(.frame-list li) {
-  max-inline-size: 68ch;
   line-height: 1.5;
 }
 

@@ -357,6 +357,12 @@
   margin-block-start: 0;
 }
 
+/* A card's heading is small: the reading face, a little heavier. */
+:where(.spw-card, .frame-card, :is(.spw-panel, .frame-panel)) :where(h2, h3, h4) {
+  font-family: var(--site-editorial-font, Georgia, serif);
+  font-weight: 600;
+}
+
 :where(.frame-grid, .frame-grid--dense, .card-grid, .spw-grid) {
   align-items: stretch;
 }
@@ -499,13 +505,16 @@
   box-shadow: 0 6px 18px var(--card-shadow-color);
 }
 
-/* Liminality: Threshold */
+/* Liminality: Threshold. A dashed edge needs an edge: on a list item, which has
+   none, border-style alone drew a 3px dashed box round the words. */
 :where([data-spw-liminality="threshold"]) {
   --spw-physics-mass: 0.95;
+}
+:where([data-spw-liminality="threshold"]):not(li, p, span, a, h1, h2, h3, .frame-body, .mode-switch, .mode-panel, [data-spw-kind="hook"], .spw-playable-hook) {
   border-style: dashed;
   border-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 45%, var(--line, rgba(0, 0, 0, 0.15)));
 }
-:where([data-spw-liminality="threshold"]:is(:hover, :focus-within)) {
+:where([data-spw-liminality="threshold"]:is(:hover, :focus-within)):not(li, p, span, a, h1, h2, h3, .frame-body, .mode-switch, .mode-panel, [data-spw-kind="hook"], .spw-playable-hook) {
   --card-lift: -1.5px;
   --card-scale: var(--spw-hover-scale, 1.006);
   border-style: solid;

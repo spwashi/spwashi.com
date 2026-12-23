@@ -20,9 +20,9 @@
   --design-surface-ink-on-matte-soft: var(--ink-on-matte-soft, rgba(14, 18, 20, 0.78));
   --design-surface-line: color-mix(in srgb, var(--design-surface-accent) 30%, rgba(14, 18, 20, 0.12));
   --design-surface-line-strong: color-mix(in srgb, var(--design-surface-accent-strong) 48%, rgba(14, 18, 20, 0.16));
-  --design-surface-base: rgba(255, 255, 255, 0.76);
-  --design-surface-base-strong: rgba(255, 255, 255, 0.9);
-  --design-surface-base-soft: rgba(255, 255, 255, 0.58);
+  --design-surface-base: var(--surface);
+  --design-surface-base-strong: var(--surface-strong);
+  --design-surface-base-soft: var(--surface-soft);
   --design-surface-matte: var(--surface-matte, rgba(247, 244, 238, 0.96));
   --design-surface-matte-strong: var(--surface-matte-strong, rgba(252, 249, 243, 0.98));
   --design-surface-contrast: var(--surface-contrast, rgba(255, 253, 248, 0.99));
@@ -69,9 +69,6 @@
   --ink-mid: var(--design-surface-ink-mid);
   --line: var(--design-surface-line);
   --line-strong: var(--design-surface-line-strong);
-  --surface: var(--design-surface-base);
-  --surface-strong: var(--design-surface-base-strong);
-  --surface-soft: var(--design-surface-base-soft);
   --surface-matte: var(--design-surface-matte);
   --surface-matte-strong: var(--design-surface-matte-strong);
   --surface-contrast: var(--design-surface-contrast);
@@ -98,9 +95,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   --design-surface-ink-on-matte-soft: var(--ink-on-matte-soft, rgba(220, 230, 226, 0.84));
   --design-surface-line: color-mix(in srgb, var(--active-op-color, #60d2d2) 24%, var(--line, rgba(246, 250, 248, 0.18)));
   --design-surface-line-strong: color-mix(in srgb, var(--active-op-color, #60d2d2) 44%, var(--line, rgba(246, 250, 248, 0.22)));
-  --design-surface-base: var(--surface, rgba(18, 24, 28, 0.78));
-  --design-surface-base-strong: var(--surface-strong, rgba(25, 32, 37, 0.92));
-  --design-surface-base-soft: var(--surface-soft, rgba(18, 24, 28, 0.58));
   --design-surface-matte: var(--surface-matte, rgba(28, 36, 42, 0.96));
   --design-surface-matte-strong: var(--surface-matte-strong, rgba(34, 43, 50, 0.98));
   --design-surface-contrast: var(--surface-contrast, rgba(38, 48, 56, 0.98));
@@ -117,9 +111,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
     --design-surface-ink-on-matte-soft: var(--ink-on-matte-soft, rgba(220, 230, 226, 0.84));
     --design-surface-line: color-mix(in srgb, var(--active-op-color, #60d2d2) 24%, var(--line, rgba(246, 250, 248, 0.18)));
     --design-surface-line-strong: color-mix(in srgb, var(--active-op-color, #60d2d2) 44%, var(--line, rgba(246, 250, 248, 0.22)));
-    --design-surface-base: var(--surface, rgba(18, 24, 28, 0.78));
-    --design-surface-base-strong: var(--surface-strong, rgba(25, 32, 37, 0.92));
-    --design-surface-base-soft: var(--surface-soft, rgba(18, 24, 28, 0.58));
     --design-surface-matte: var(--surface-matte, rgba(28, 36, 42, 0.96));
     --design-surface-matte-strong: var(--surface-matte-strong, rgba(34, 43, 50, 0.98));
     --design-surface-contrast: var(--surface-contrast, rgba(38, 48, 56, 0.98));
@@ -176,18 +167,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   overflow: clip;
   border: 1px solid color-mix(in srgb, var(--design-surface-line) 90%, transparent);
   border-radius: calc(var(--shape-surface, 10px) + 2px);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--design-surface-base-strong) 98%, transparent), color-mix(in srgb, var(--design-surface-base) 94%, transparent)),
-    var(--design-surface-paper);
-  box-shadow:
-    0 12px 30px rgba(8, 18, 24, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.42);
-}
-
-:where(body[data-spw-page-seed="page_design_design_hub"]) :where([data-spw-region-role="entry-spine"]) {
-  background:
-    radial-gradient(circle at 14% 0%, color-mix(in srgb, var(--design-surface-accent) 14%, transparent), transparent 36%),
-    linear-gradient(180deg, color-mix(in srgb, var(--design-surface-base-strong) 98%, transparent), color-mix(in srgb, var(--design-surface-panel-strong) 96%, transparent));
 }
 
 :where(body[data-spw-page-seed^="page_design_"]) :where(.spw-frame) .frame-grid--dense,
@@ -1335,11 +1314,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   gap: 0.55rem;
 }
 
-:where(body[data-spw-page-seed="page_design_folios"]) .folio-lens-switcher {
-  --active-op-color: color-mix(in srgb, var(--op-object-color, #c58b2a) 70%, var(--teal, #008080) 30%);
-  margin-block: 0.15rem 0.35rem;
-}
-
 :where(body[data-spw-page-seed="page_design_folios"]) .folio-card__readings {
   margin: 0;
   padding: 0.55rem 0.62rem;
@@ -1373,12 +1347,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   gap: 1rem;
 }
 
-@media (max-width: 45rem) {
-  :where(body[data-spw-page-seed="page_design_folios"]) .folio-lens-switcher .frame-sigil {
-    flex: 1 1 calc(50% - 0.35rem);
-    min-width: 0;
-  }
-}
 
 :where(body[data-spw-page-seed="page_design_folios"]) .folio-probe {
   display: grid;

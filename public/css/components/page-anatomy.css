@@ -270,7 +270,6 @@ html[data-spw-theme-biome="glasshouse"] {
 
 .spw-room-path > p {
   margin: 0 0 0.45rem;
-  max-inline-size: 62ch;
 }
 
 .spw-room-path a {
@@ -321,7 +320,6 @@ html[data-spw-theme-biome="glasshouse"] {
 
 .spw-room-path--sequence li,
 .spw-room-path--places li {
-  max-inline-size: 58ch;
   padding-inline-start: 0.2rem;
   line-height: 1.45;
 }

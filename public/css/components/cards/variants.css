@@ -538,27 +538,18 @@ html[data-spw-cauldron-candidate-visibility="prominent"] [data-spw-region="cauld
   }
 }
 
+/* The line a page opens with. It is reading text a size up, beside a short bar in
+   its operator's color; the bar is the whole mark, so there is no tinted slab
+   behind it and no bold. Its length is typography/base.css's to say. */
 .spw-playable-hook {
-  /* This element carries the surface — border, radius, background, padding — so
-     it IS the carrier, not prose inside one. It fills what it is given; a measure
-     below ordinary carrier width shrinks the visible chip and strands the
-     remainder as space nothing can claim (64ch here, overridden to 60ch by the
-     ancestor sweep below, inside panels routinely 80ch+).
-
-     --measure-maximal is a legibility ceiling, not a design measure: it engages
-     only in unusually wide carriers, where a bound is correct typography rather
-     than stranded space. A region that wants to be narrower than this should say
-     so itself — measure belongs to the carrier. */
-  max-inline-size: min(100%, var(--measure-maximal, 96ch));
   margin-block: var(--component-gap) var(--component-gap-loose);
-  padding: var(--spw-component-pad-tight, 0.65rem) var(--spw-component-pad, 0.84rem);
-  border-inline-start: 0.25rem solid var(--active-op-color, var(--component-accent));
-  border-radius: var(--component-radius-loose);
-  background: color-mix(in srgb, var(--component-surface-strong) 88%, var(--active-op-color, var(--component-accent)) 8%);
+  padding: 0.1rem 0 0.1rem 0.9rem;
+  border-inline-start: 0.2rem solid var(--active-op-color, var(--component-accent));
+  background: none;
   color: var(--ink, rgba(14, 18, 20, 0.92));
-  font-weight: 700;
-  line-height: 1.35;
-  text-wrap: balance;
+  font-weight: 500;
+  line-height: 1.42;
+  text-wrap: pretty;
 }
 
 :where(.spw-reason-strip, .spw-role-hooks) {
@@ -694,7 +685,6 @@ html[data-spw-cauldron-candidate-visibility="prominent"] [data-spw-region="cauld
 }
 
 .spw-card-reason > :where(p, li) {
-  max-inline-size: 60ch;
   line-height: 1.48;
 }
 

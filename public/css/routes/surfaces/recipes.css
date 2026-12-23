@@ -15,26 +15,16 @@
   --spw-main-width: 1160px;
   --recipes-ink: rgba(28, 24, 20, 0.94);
   --recipes-ink-soft: rgba(28, 24, 20, 0.82);
-  --recipes-surface: rgba(255, 252, 247, 0.9);
-  --recipes-surface-strong: rgba(255, 253, 249, 0.97);
-  --recipes-surface-soft: rgba(255, 248, 239, 0.76);
+  --recipes-surface: var(--surface);
+  --recipes-surface-strong: var(--surface-strong);
+  --recipes-surface-soft: var(--surface-soft);
   --recipes-line: color-mix(in srgb, var(--recipes-accent) 20%, rgba(40, 28, 20, 0.12));
   --recipes-line-strong: color-mix(in srgb, var(--recipes-ember) 28%, var(--recipes-accent));
   --recipes-accent-soft: color-mix(in srgb, var(--recipes-accent) 10%, transparent);
   --recipes-shadow:
     0 12px 28px rgba(44, 28, 17, 0.06),
     0 2px 8px rgba(44, 28, 17, 0.035);
-  --recipes-paper:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--recipes-accent-soft) 60%, transparent),
-      transparent 18%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--recipes-surface-strong) 98%, hsl(38 42% 95%)),
-      color-mix(in srgb, var(--recipes-surface) 96%, hsl(32 32% 92%))
-    );
+  --recipes-paper: var(--surface-strong);
   --recipes-panel:
     linear-gradient(
       180deg,
@@ -55,17 +45,10 @@
   --ink-soft: var(--recipes-ink-soft);
   --line: var(--recipes-line);
   --line-strong: var(--recipes-line-strong);
-  --surface: var(--recipes-surface);
-  --surface-strong: var(--recipes-surface-strong);
-  --surface-soft: var(--recipes-surface-soft);
   --active-op-color: var(--recipes-accent);
   --active-op-border: color-mix(in srgb, var(--recipes-accent) 28%, transparent);
   --active-op-bg-soft: color-mix(in srgb, var(--recipes-accent) 8%, transparent);
 
-  background:
-    radial-gradient(circle at top center, color-mix(in srgb, var(--recipes-gold) 10%, transparent), transparent 28%),
-    radial-gradient(circle at 84% 12%, color-mix(in srgb, var(--recipes-accent) 6%, transparent), transparent 22%),
-    linear-gradient(180deg, hsl(38 48% 97%), hsl(34 34% 92%));
   color: var(--recipes-ink);
 }
 
@@ -75,30 +58,16 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="recipes"]) {
   --recipes-gold: #d2b06d;
   --recipes-ink: rgba(240, 235, 227, 0.94);
   --recipes-ink-soft: rgba(212, 205, 193, 0.76);
-  --recipes-surface: rgba(24, 20, 18, 0.82);
-  --recipes-surface-strong: rgba(31, 27, 24, 0.92);
-  --recipes-surface-soft: rgba(24, 20, 18, 0.62);
   --recipes-line: color-mix(in srgb, var(--recipes-accent) 18%, rgba(240, 235, 227, 0.12));
   --recipes-line-strong: color-mix(in srgb, var(--recipes-ember) 32%, var(--recipes-accent));
   --recipes-accent-soft: color-mix(in srgb, var(--recipes-accent) 12%, transparent);
   --recipes-shadow:
     0 14px 34px rgba(0, 0, 0, 0.28),
     0 4px 12px rgba(0, 0, 0, 0.18);
-  --recipes-paper:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--recipes-accent) 8%, rgba(30, 24, 22, 0.98)),
-      rgba(24, 20, 18, 0.96) 36%,
-      rgba(18, 15, 14, 0.98)
-    );
   --recipes-panel:
     linear-gradient(180deg, rgba(34, 29, 26, 0.96), rgba(24, 20, 18, 0.98));
   --recipes-panel-warm:
     linear-gradient(180deg, rgba(44, 34, 29, 0.96), rgba(27, 22, 20, 0.98));
-  background:
-    radial-gradient(circle at top center, color-mix(in srgb, var(--recipes-gold) 10%, transparent), transparent 28%),
-    radial-gradient(circle at 84% 12%, color-mix(in srgb, var(--recipes-accent) 8%, transparent), transparent 22%),
-    linear-gradient(180deg, rgba(20, 17, 15, 0.99), rgba(13, 11, 10, 0.99));
 }
 
 @media (prefers-color-scheme: dark) {
@@ -108,30 +77,16 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="recipes"]) {
     --recipes-gold: #d2b06d;
     --recipes-ink: rgba(240, 235, 227, 0.94);
     --recipes-ink-soft: rgba(212, 205, 193, 0.76);
-    --recipes-surface: rgba(24, 20, 18, 0.82);
-    --recipes-surface-strong: rgba(31, 27, 24, 0.92);
-    --recipes-surface-soft: rgba(24, 20, 18, 0.62);
     --recipes-line: color-mix(in srgb, var(--recipes-accent) 18%, rgba(240, 235, 227, 0.12));
     --recipes-line-strong: color-mix(in srgb, var(--recipes-ember) 32%, var(--recipes-accent));
     --recipes-accent-soft: color-mix(in srgb, var(--recipes-accent) 12%, transparent);
     --recipes-shadow:
       0 14px 34px rgba(0, 0, 0, 0.28),
       0 4px 12px rgba(0, 0, 0, 0.18);
-    --recipes-paper:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--recipes-accent) 8%, rgba(30, 24, 22, 0.98)),
-        rgba(24, 20, 18, 0.96) 36%,
-        rgba(18, 15, 14, 0.98)
-      );
     --recipes-panel:
       linear-gradient(180deg, rgba(34, 29, 26, 0.96), rgba(24, 20, 18, 0.98));
     --recipes-panel-warm:
       linear-gradient(180deg, rgba(44, 34, 29, 0.96), rgba(27, 22, 20, 0.98));
-    background:
-      radial-gradient(circle at top center, color-mix(in srgb, var(--recipes-gold) 10%, transparent), transparent 28%),
-      radial-gradient(circle at 84% 12%, color-mix(in srgb, var(--recipes-accent) 8%, transparent), transparent 22%),
-      linear-gradient(180deg, rgba(20, 17, 15, 0.99), rgba(13, 11, 10, 0.99));
   }
 }
 
@@ -174,38 +129,12 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="recipes"]) {
 }
 
 :where(body[data-spw-surface="recipes"] #recipe-field h1) {
-  max-width: 13ch;
   margin: 0;
-  font-family: var(--craft-display, var(--site-display-font));
-  font-size: clamp(2.2rem, 3.8vw, 3.2rem);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
   text-wrap: balance;
-}
-
-:where(body[data-spw-surface="recipes"] #recipe-field .recipe-hero-copy > :is(p, [data-spw-textual-role="note"])) {
-  max-width: 66ch;
 }
 
 :where(body[data-spw-surface="recipes"] #recipe-field > :where([data-spw-slot="header"], [data-spw-slot="body"], [data-spw-slot="figure"], [data-spw-slot="actions"])) {
   min-width: 0;
-}
-
-:where(body[data-spw-surface="recipes"] #recipe-field [data-spw-slot="header"] .spec-strip) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  align-items: stretch;
-}
-
-:where(body[data-spw-surface="recipes"] #recipe-field [data-spw-slot="header"] .spec-pill) {
-  --spw-component-function: culinary-handle;
-  flex: 1 1 min(100%, 13rem);
-  justify-content: flex-start;
-  min-height: 2.25rem;
-  padding: 0.36rem 0.58rem;
-  border-color: color-mix(in srgb, var(--recipes-line-strong) 30%, var(--recipes-line));
-  background: color-mix(in srgb, var(--recipes-surface-strong) 94%, transparent);
 }
 
 :where(body[data-spw-surface="recipes"] #recipe-field [data-spw-slot="actions"].frame-operators) {
@@ -256,24 +185,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="recipes"]) {
     gap: 0.46rem;
   }
 
-  :where(body[data-spw-surface="recipes"] #recipe-field [data-spw-slot="header"] .spec-strip) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    justify-content: flex-start;
-  }
-
-  :where(body[data-spw-surface="recipes"] #recipe-field [data-spw-slot="header"] .spec-pill) {
-    min-width: 0;
-    min-height: 2.35rem;
-    font-size: clamp(0.68rem, 3vw, 0.84rem);
-    line-height: 1.1;
-  }
-}
-
-@media (max-width: 35rem) {
-  :where(body[data-spw-surface="recipes"] #recipe-field [data-spw-slot="header"] .spec-strip) {
-    grid-template-columns: 1fr;
-  }
 }
 
 :where(body[data-spw-surface="recipes"] #recipes-index) {
@@ -396,10 +307,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="recipes"]) {
     radial-gradient(circle at 92% 92%, color-mix(in srgb, var(--recipes-accent) 10%, transparent), transparent 38%),
     var(--recipes-paper);
   border-color: color-mix(in srgb, var(--recipes-ember) 26%, var(--recipes-line));
-}
-
-:where(body[data-spw-surface="recipes"] #production-season .production-season-intro) {
-  max-inline-size: 78ch;
 }
 
 :where(body[data-spw-surface="recipes"] #production-season .production-season-grid) {

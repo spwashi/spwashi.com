@@ -23,9 +23,9 @@
 
   --website-ink: rgba(14, 18, 20, 0.92);
   --website-ink-soft: rgba(14, 18, 20, 0.68);
-  --website-surface: rgba(255, 255, 255, 0.72);
-  --website-surface-strong: rgba(255, 255, 255, 0.86);
-  --website-surface-soft: rgba(255, 255, 255, 0.48);
+  --website-surface: var(--surface);
+  --website-surface-strong: var(--surface-strong);
+  --website-surface-soft: var(--surface-soft);
   --website-surface-panel: rgba(255, 255, 255, 0.82);
   --website-surface-panel-strong: rgba(255, 255, 255, 0.9);
   --website-line: color-mix(in srgb, var(--website-accent) 22%, rgba(14, 18, 20, 0.1));
@@ -33,13 +33,7 @@
   --website-sheen: rgba(255, 255, 255, 0.18);
   --website-sheen-soft: rgba(255, 255, 255, 0.12);
 
-  --website-paper:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--website-accent) 3%, var(--website-surface-strong)),
-      color-mix(in srgb, var(--website-surface-strong) 96%, hsl(42 24% 96%)) 38%,
-      color-mix(in srgb, var(--website-surface-panel-strong) 96%, hsl(36 28% 95%))
-    );
+  --website-paper: var(--surface-strong);
 
   --website-panel:
     linear-gradient(
@@ -80,9 +74,6 @@
   --ink-soft: var(--website-ink-soft);
   --line: var(--website-line);
   --line-strong: var(--website-line-strong);
-  --surface: var(--website-surface);
-  --surface-strong: var(--website-surface-strong);
-  --surface-soft: var(--website-surface-soft);
   --surface-panel: var(--website-surface-panel);
   --surface-panel-strong: var(--website-surface-panel-strong);
   --card-shadow: 0 8px 18px rgba(0, 0, 0, 0.04);
@@ -99,22 +90,12 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   --website-accent-quiet: color-mix(in srgb, var(--website-accent) 10%, transparent);
   --website-ink: rgba(235, 241, 240, 0.94);
   --website-ink-soft: rgba(205, 214, 212, 0.76);
-  --website-surface: rgba(18, 24, 26, 0.82);
-  --website-surface-strong: rgba(25, 31, 34, 0.92);
-  --website-surface-soft: rgba(18, 24, 26, 0.58);
   --website-surface-panel: rgba(24, 30, 33, 0.92);
   --website-surface-panel-strong: rgba(31, 38, 41, 0.96);
   --website-line: color-mix(in srgb, var(--website-accent) 18%, rgba(226, 234, 231, 0.1));
   --website-line-strong: color-mix(in srgb, var(--website-accent) 28%, rgba(226, 234, 231, 0.16));
   --website-sheen: rgba(255, 255, 255, 0.06);
   --website-sheen-soft: rgba(255, 255, 255, 0.04);
-  --website-paper:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--website-accent) 7%, rgba(16, 21, 23, 0.98)),
-      rgba(18, 23, 26, 0.96) 38%,
-      rgba(13, 17, 19, 0.99)
-    );
   --website-panel:
     linear-gradient(180deg, rgba(30, 37, 40, 0.96), rgba(20, 25, 28, 0.98));
   --website-panel-strong:
@@ -142,22 +123,12 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
     --website-accent-quiet: color-mix(in srgb, var(--website-accent) 10%, transparent);
     --website-ink: rgba(235, 241, 240, 0.94);
     --website-ink-soft: rgba(205, 214, 212, 0.76);
-    --website-surface: rgba(18, 24, 26, 0.82);
-    --website-surface-strong: rgba(25, 31, 34, 0.92);
-    --website-surface-soft: rgba(18, 24, 26, 0.58);
     --website-surface-panel: rgba(24, 30, 33, 0.92);
     --website-surface-panel-strong: rgba(31, 38, 41, 0.96);
     --website-line: color-mix(in srgb, var(--website-accent) 18%, rgba(226, 234, 231, 0.1));
     --website-line-strong: color-mix(in srgb, var(--website-accent) 28%, rgba(226, 234, 231, 0.16));
     --website-sheen: rgba(255, 255, 255, 0.06);
     --website-sheen-soft: rgba(255, 255, 255, 0.04);
-    --website-paper:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--website-accent) 7%, rgba(16, 21, 23, 0.98)),
-        rgba(18, 23, 26, 0.96) 38%,
-        rgba(13, 17, 19, 0.99)
-      );
     --website-panel:
       linear-gradient(180deg, rgba(30, 37, 40, 0.96), rgba(20, 25, 28, 0.98));
     --website-panel-strong:
@@ -231,21 +202,12 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   text-wrap: balance;
 }
 
-:where(body[data-spw-surface="website"] #website-field-guide > p) {
-  max-width: 74ch;
-}
-
 :where(body[data-spw-surface="website"] #website-field-guide > p strong) {
   color: color-mix(in srgb, var(--website-accent) 72%, var(--ink));
 }
 
 :where(body[data-spw-surface="website"] #website-field-guide .spec-strip) {
   gap: 0.34rem;
-}
-
-:where(body[data-spw-surface="website"] #website-field-guide .spec-pill) {
-  border-color: color-mix(in srgb, var(--website-accent) 18%, transparent);
-  background: color-mix(in srgb, var(--website-accent) 7%, var(--website-surface-strong));
 }
 
 :where(body[data-spw-surface="website"] .palette-probe) {
@@ -502,11 +464,9 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
 
 :where(body[data-spw-surface="website"] .frame-list li) {
   margin-bottom: 0.5rem;
-  max-width: 74ch;
 }
 
 :where(body[data-spw-surface="website"] .inline-note) {
-  max-width: 72ch;
   color: var(--website-ink-soft);
 }
 
@@ -712,7 +672,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   font-weight: 650;
   line-height: 1.4;
   text-wrap: pretty;
-  max-inline-size: none;
   overflow-wrap: normal;
   word-break: normal;
 }
@@ -722,7 +681,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   font-size: 0.92rem;
   line-height: 1.55;
   color: var(--website-ink-soft, var(--ink-soft, rgba(14, 18, 20, 0.72)));
-  max-inline-size: none;
   overflow-wrap: normal;
   word-break: normal;
 }
@@ -882,9 +840,9 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   --design-surface-ink-on-matte-soft: var(--ink-on-matte-soft, rgba(14, 18, 20, 0.78));
   --design-surface-line: color-mix(in srgb, var(--design-surface-accent) 30%, rgba(14, 18, 20, 0.12));
   --design-surface-line-strong: color-mix(in srgb, var(--design-surface-accent-strong) 48%, rgba(14, 18, 20, 0.16));
-  --design-surface-base: rgba(255, 255, 255, 0.76);
-  --design-surface-base-strong: rgba(255, 255, 255, 0.9);
-  --design-surface-base-soft: rgba(255, 255, 255, 0.58);
+  --design-surface-base: var(--surface);
+  --design-surface-base-strong: var(--surface-strong);
+  --design-surface-base-soft: var(--surface-soft);
   --design-surface-matte: var(--surface-matte, rgba(247, 244, 238, 0.96));
   --design-surface-matte-strong: var(--surface-matte-strong, rgba(252, 249, 243, 0.98));
   --design-surface-contrast: var(--surface-contrast, rgba(255, 253, 248, 0.99));
@@ -931,9 +889,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
   --ink-mid: var(--design-surface-ink-mid);
   --line: var(--design-surface-line);
   --line-strong: var(--design-surface-line-strong);
-  --surface: var(--design-surface-base);
-  --surface-strong: var(--design-surface-base-strong);
-  --surface-soft: var(--design-surface-base-soft);
   --surface-matte: var(--design-surface-matte);
   --surface-matte-strong: var(--design-surface-matte-strong);
   --surface-contrast: var(--design-surface-contrast);
@@ -960,9 +915,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   --design-surface-ink-on-matte-soft: var(--ink-on-matte-soft, rgba(220, 230, 226, 0.84));
   --design-surface-line: color-mix(in srgb, var(--active-op-color, #60d2d2) 24%, var(--line, rgba(246, 250, 248, 0.18)));
   --design-surface-line-strong: color-mix(in srgb, var(--active-op-color, #60d2d2) 44%, var(--line, rgba(246, 250, 248, 0.22)));
-  --design-surface-base: var(--surface, rgba(18, 24, 28, 0.78));
-  --design-surface-base-strong: var(--surface-strong, rgba(25, 32, 37, 0.92));
-  --design-surface-base-soft: var(--surface-soft, rgba(18, 24, 28, 0.58));
   --design-surface-matte: var(--surface-matte, rgba(28, 36, 42, 0.96));
   --design-surface-matte-strong: var(--surface-matte-strong, rgba(34, 43, 50, 0.98));
   --design-surface-contrast: var(--surface-contrast, rgba(38, 48, 56, 0.98));
@@ -979,9 +931,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
     --design-surface-ink-on-matte-soft: var(--ink-on-matte-soft, rgba(220, 230, 226, 0.84));
     --design-surface-line: color-mix(in srgb, var(--active-op-color, #60d2d2) 24%, var(--line, rgba(246, 250, 248, 0.18)));
     --design-surface-line-strong: color-mix(in srgb, var(--active-op-color, #60d2d2) 44%, var(--line, rgba(246, 250, 248, 0.22)));
-    --design-surface-base: var(--surface, rgba(18, 24, 28, 0.78));
-    --design-surface-base-strong: var(--surface-strong, rgba(25, 32, 37, 0.92));
-    --design-surface-base-soft: var(--surface-soft, rgba(18, 24, 28, 0.58));
     --design-surface-matte: var(--surface-matte, rgba(28, 36, 42, 0.96));
     --design-surface-matte-strong: var(--surface-matte-strong, rgba(34, 43, 50, 0.98));
     --design-surface-contrast: var(--surface-contrast, rgba(38, 48, 56, 0.98));
@@ -1038,18 +987,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   overflow: clip;
   border: 1px solid color-mix(in srgb, var(--design-surface-line) 90%, transparent);
   border-radius: calc(var(--shape-surface, 10px) + 2px);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--design-surface-base-strong) 98%, transparent), color-mix(in srgb, var(--design-surface-base) 94%, transparent)),
-    var(--design-surface-paper);
-  box-shadow:
-    0 12px 30px rgba(8, 18, 24, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.42);
-}
-
-:where(body[data-spw-page-seed="page_design_design_hub"]) :where([data-spw-region-role="entry-spine"]) {
-  background:
-    radial-gradient(circle at 14% 0%, color-mix(in srgb, var(--design-surface-accent) 14%, transparent), transparent 36%),
-    linear-gradient(180deg, color-mix(in srgb, var(--design-surface-base-strong) 98%, transparent), color-mix(in srgb, var(--design-surface-panel-strong) 96%, transparent));
 }
 
 :where(body[data-spw-page-seed^="page_design_"]) :where(.spw-frame) .frame-grid--dense,
@@ -2197,11 +2134,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   gap: 0.55rem;
 }
 
-:where(body[data-spw-page-seed="page_design_folios"]) .folio-lens-switcher {
-  --active-op-color: color-mix(in srgb, var(--op-object-color, #c58b2a) 70%, var(--teal, #008080) 30%);
-  margin-block: 0.15rem 0.35rem;
-}
-
 :where(body[data-spw-page-seed="page_design_folios"]) .folio-card__readings {
   margin: 0;
   padding: 0.55rem 0.62rem;
@@ -2235,12 +2167,6 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   gap: 1rem;
 }
 
-@media (max-width: 45rem) {
-  :where(body[data-spw-page-seed="page_design_folios"]) .folio-lens-switcher .frame-sigil {
-    flex: 1 1 calc(50% - 0.35rem);
-    min-width: 0;
-  }
-}
 
 :where(body[data-spw-page-seed="page_design_folios"]) .folio-probe {
   display: grid;
