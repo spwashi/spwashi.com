@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-23T07:27:48.571Z",
+  "generatedAt": "2026-12-23T07:54:24.500Z",
   "sourceRoot": "/public/images/",
-  "count": 2156,
+  "count": 2161,
   "concepts": [
     "about",
     "algorithm",
@@ -9963,6 +9963,50 @@
       "role": "image",
       "concepts": [],
       "swapHint": "Use /public/images/assets/illustrations/semantic-phases.png when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "services-wrapped-street",
+      "title": "Services Wrapped Street",
+      "path": "/public/images/assets/illustrations/services-wrapped-street-display.avif",
+      "directory": "public/images/assets/illustrations",
+      "format": "avif",
+      "bytes": 55304,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/services-wrapped-street-display.avif when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "services-wrapped-street",
+      "title": "Services Wrapped Street",
+      "path": "/public/images/assets/illustrations/services-wrapped-street-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 80586,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/services-wrapped-street-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "services-wrapped-street",
+      "title": "Services Wrapped Street",
+      "path": "/public/images/assets/illustrations/services-wrapped-street-hero.avif",
+      "directory": "public/images/assets/illustrations",
+      "format": "avif",
+      "bytes": 94306,
+      "role": "hero",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/services-wrapped-street-hero.avif when a hero visual needs a stable tracked asset."
+    },
+    {
+      "id": "services-wrapped-street",
+      "title": "Services Wrapped Street",
+      "path": "/public/images/assets/illustrations/services-wrapped-street-hero.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 141290,
+      "role": "hero",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/services-wrapped-street-hero.webp when a hero visual needs a stable tracked asset."
     },
     {
       "id": "spw-quest-open-wonder-pwa-study",
@@ -25597,6 +25641,17 @@
         "website"
       ],
       "swapHint": "Use /public/images/routes/website-field-instrument-square.webp when a site-design / route-architecture / website visual needs a stable tracked asset."
+    },
+    {
+      "id": "services-street-share",
+      "title": "Services Street Share",
+      "path": "/public/images/services/services-street-share.jpg",
+      "directory": "public/images/services",
+      "format": "jpg",
+      "bytes": 184238,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/services/services-street-share.jpg when a image visual needs a stable tracked asset."
     },
     {
       "id": "studio-house",

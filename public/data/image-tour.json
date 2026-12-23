@@ -1,8 +1,53 @@
 {
  "about": "Pictures the public pages show, newest first, each with the page that keeps it. Written by scripts/generate-image-tour.mjs.",
  "recentDays": 21,
- "count": 298,
+ "count": 302,
  "pieces": [
+  {
+   "src": "/public/images/assets/cutouts/cutout-app-ecology-thumb.webp",
+   "width": 590,
+   "height": 720,
+   "label": "Build an app ecology",
+   "kind": "scan",
+   "href": "/services/systems/",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-healing-thumb.webp",
+   "width": 720,
+   "height": 702,
+   "label": "Healing journey: professional listener, practice, pragmatics specialist…",
+   "kind": "scan",
+   "href": "/services/care/",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-hundreds-thumb.webp",
+   "width": 720,
+   "height": 588,
+   "label": "Meet hundreds of people. Sharpen visible skills. Produce sustainable re…",
+   "kind": "scan",
+   "href": "/services/ecosystem/",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-modern-audiences-thumb.webp",
+   "width": 685,
+   "height": 720,
+   "label": "Writing for modern audiences",
+   "kind": "scan",
+   "href": "/services/creator/",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-product-engineering-thumb.webp",
+   "width": 720,
+   "height": 496,
+   "label": "Product engineering: creators, series, compelling media",
+   "kind": "scan",
+   "href": "/services/#services-description",
+   "added": "2026-12-23"
+  },
   {
    "src": "/public/images/assets/grounds/ground-amber-syrup.webp",
    "width": 640,
@@ -2611,15 +2656,6 @@
    "label": "Glowing RPG Wednesday study with green ritual light, sigils, and table-…",
    "kind": "image",
    "href": "/play/rpg-wednesday/#image-publishing-loop",
-   "added": "2026-04-15"
-  },
-  {
-   "src": "/public/images/services/studio-house-hero.webp",
-   "width": 1600,
-   "height": 720,
-   "label": "A round teal studio house at dusk, with warm lit windows and a wooden d…",
-   "kind": "image",
-   "href": "/services/#service-scenario",
    "added": "2026-04-15"
   },
   {

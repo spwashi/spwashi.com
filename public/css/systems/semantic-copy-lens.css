@@ -58,6 +58,19 @@
   display: block;
 }
 
+/* The line everyone reads is the page's own text. A box marks what a lens brought. */
+:where([data-spw-copy-lens="default"], [data-spw-copy-lens="always"]) {
+  margin-block: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+:where([data-spw-copy-lens="default"], [data-spw-copy-lens="always"])::before {
+  content: none;
+}
+
 /* Match document active lens (from lens-modes.js) */
 :where(html[data-spw-active-lens-mode="reading"] [data-spw-copy-lens~="reading"]),
 :where(html[data-spw-active-lens-mode="studio"] [data-spw-copy-lens~="studio"]),

@@ -433,10 +433,10 @@ export const REGION_ECOLOGY_FIXTURES = Object.freeze([
         cssOwner: 'public/css/routes/surfaces/services.css',
         layoutScenarios: ['pocket', 'fold', 'broadsheet'],
         socialAspects: ['fit', 'og'],
-        captureValue: 'Services hero scrim, spec pills, and four-path entry over studio-house photography.',
+        captureValue: 'Services opening: the ask, the first prices, and five doors on a painted street.',
         chapter: 'region',
         liminality: 'entry',
-        wonder: 'Does the photographic hero scrim stay legible in both light and dark modes across all three widths?',
+        wonder: 'Can a visitor tell which door is theirs at all three widths, by day and at dusk?',
     },
 ]);
 export function getRegionEcologyFixture(id) {

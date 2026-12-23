@@ -1300,6 +1300,13 @@ body[data-spw-features~="route-discovery"] > header[data-spw-menu-mode="inline"]
   display: none;
 }
 
+/* Hidden actions leave their column to the menu. Reserved, it narrowed the menu
+   by 304px seconds after arrival and faded its last link beside empty space. */
+body[data-spw-features~="route-discovery"] .site-header[data-spw-menu-mode="inline"]:has(.spw-spell-path),
+body[data-spw-features~="route-discovery"] > header[data-spw-menu-mode="inline"]:has(.spw-spell-path) {
+  --spw-shell-grid-columns: max-content minmax(0, 1fr) 0 0 max-content;
+}
+
 .site-header[data-spw-menu-mode="inline"] .spw-route-menu-host,
 body > header[data-spw-menu-mode="inline"] .spw-route-menu-host {
   flex: 0 0 auto;

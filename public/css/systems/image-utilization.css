@@ -101,6 +101,12 @@ html[data-spw-image-provenance="off"] .spw-provenance-mark {
   display: none;
 }
 
+/* A tree or a street of cut paper is one picture. Its root or its ground wears
+   the mark; on every piece, the marks sat on the lettering. */
+:is(.paper-tree, .paper-street) li .spw-provenance-mark {
+  display: none;
+}
+
 @supports not (anchor-name: --spw-provenance) {
   .spw-provenance-mark {
     display: none;

@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1256,
+  "count": 1257,
   "specimens": [
     {
       "id": "h-capsule",
@@ -3699,6 +3699,11 @@
       "id": "r-1f3781e6",
       "source": "routes",
       "line": "services[bundle]{record ~> since}"
+    },
+    {
+      "id": "r-f3b7dca8",
+      "source": "routes",
+      "line": "services[street]{ build; draw; introduce; tend; publish }<doors>"
     },
     {
       "id": "r-212e475a",

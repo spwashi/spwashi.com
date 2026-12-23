@@ -142,6 +142,43 @@
 
 /* The hand has one weight and draws small letters low, so it is given a little
    size and a little stroke to stand level with the print beside it. */
+/* A page's own name, inlaid with the material of its room. Large type only: the
+   grain needs a wide stroke to be seen in. The wash over it keeps the letter dark
+   on a day sheet and pale on a night one. */
+.inlay {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding-block-end: 0.14em;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@supports (background-clip: text) {
+  html:not([data-spw-high-contrast="on"]) .inlay {
+    --inlay-wash: light-dark(
+      color-mix(in oklab, var(--place-deep, #1c2628) 54%, transparent),
+      color-mix(in oklab, var(--place-sheet-day, #fffcf4) 50%, transparent)
+    );
+    background:
+      linear-gradient(var(--inlay-wash), var(--inlay-wash)),
+      var(--place-ground, #6f7a70) var(--place-tile, none) 62% 40% / 21rem;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.inlay::selection {
+  background: var(--place-spark, Highlight);
+  color: var(--place-sheet, HighlightText);
+}
+
+@media (forced-colors: active) {
+  html:not([data-spw-high-contrast="on"]) .inlay {
+    background: none;
+    color: CanvasText;
+  }
+}
+
 :where(em.hand) {
   color: var(--emphasis-ink, var(--teal, currentColor));
   font-family: var(--site-hand-font, Georgia, serif);

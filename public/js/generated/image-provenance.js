@@ -55,6 +55,7 @@ export const IMAGE_PROVENANCE_RECORDS = Object.freeze([
   Object.freeze({"stem":"/public/images/assets/illustrations/region-read-water-and-ink","kind":"generated","tool":"Midjourney"}),
   Object.freeze({"stem":"/public/images/assets/illustrations/region-wide-street-cutaway","kind":"generated","tool":"Midjourney"}),
   Object.freeze({"stem":"/public/images/assets/illustrations/research-question-horizon","kind":"generated","tool":"Midjourney"}),
+  Object.freeze({"stem":"/public/images/assets/illustrations/services-wrapped-street","kind":"generated","tool":"Midjourney"}),
   Object.freeze({"stem":"/public/images/assets/motifs/ornament-scaffold","kind":"generated","tool":"Grok Imagine"}),
   Object.freeze({"stem":"/public/images/assets/motifs/texture-cicada-wing","kind":"generated","tool":"Midjourney V9"}),
   Object.freeze({"stem":"/public/images/assets/motifs/texture-cream-ochre-wash","kind":"generated","tool":"Midjourney"}),

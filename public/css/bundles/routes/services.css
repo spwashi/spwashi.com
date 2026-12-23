@@ -1704,10 +1704,50 @@
   }
 
   & #services-frame {
-    min-height: clamp(22rem, 50vw, 30rem);
+    & h1 {
+      margin-block: 0.12em 0;
+      font-size: clamp(3.4rem, 8.4vw, 6.4rem);
+      line-height: 0.95;
+    }
 
-    & :is(.frame-topline, h1, p, nav) {
-      max-width: min(50rem, 100%);
+    & #services-hook {
+      margin: 0;
+      padding: 0;
+    }
+
+    & :is(.services-ask, .services-terms) {
+      display: grid;
+      align-content: start;
+      gap: 1rem;
+      min-inline-size: 0;
+    }
+
+    /* A short price list, read across like a menu. */
+    & .spw-metric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      padding: 0;
+      border: 0;
+      border-block-start: 1px solid var(--services-line-strong);
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+    }
+
+    & .spw-metric-grid > p {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      gap: 0.2rem 1rem;
+      align-items: baseline;
+      max-inline-size: none;
+      margin: 0;
+      padding: 0.6rem 0;
+      border: 0;
+      border-block-end: 1px solid var(--services-line-strong);
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
     }
 
     & [data-spw-textual-role="lede"] {
@@ -1803,48 +1843,140 @@
       grid-column: span 4;
     }
 
+    /* What you say and what it costs, side by side; the street and the rest
+       below take the whole width. */
     & #services-frame > .frame-body {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
       align-items: start;
       inline-size: 100%;
       max-inline-size: none;
-      column-gap: clamp(1.1rem, 2.6vw, 2rem);
+      column-gap: clamp(1.8rem, 4vw, 3.4rem);
     }
 
-    /* A child takes the whole row unless a rule below seats it. Unplaced ones
-       took one track of twelve: 75px for the room path, then 66px for a section. */
-    & #services-frame > .frame-body > *,
-    & #services-frame > .frame-body > figure + p {
+    & #services-frame > .frame-body > * {
       grid-column: 1 / -1;
     }
 
-    & #services-frame > .frame-body > :is(
-      h1,
-      #services-description,
-      [data-spw-copy-depth="entry"],
-      [data-spw-copy-depth="normal"],
-      .spw-metric-grid
-    ) {
-      grid-column: 1 / 6;
+    & #services-frame > .frame-body > :is(.services-ask, .services-terms) {
+      grid-column: auto;
     }
 
-    & #services-frame > .frame-body > .image-study {
-      grid-column: 6 / -1;
-      grid-row: 2 / span 5;
-      margin-block: 0;
+    & #services-frame > .frame-body > .services-terms {
+      align-self: stretch;
+      align-content: space-between;
+      padding-block-start: 0.9rem;
     }
 
-    & #services-frame > .frame-body > figure + p + p,
-    & #services-frame > .frame-body > .frame-list + p {
-      grid-column: 1 / 6;
+    /* One column of words under each building. */
+    & #services-frame > .frame-body > .frame-list {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       max-inline-size: none;
     }
+  }
+}
 
-    & #services-frame > .frame-body > .frame-list,
-    & #services-frame > .frame-body > .frame-list + p + p {
-      grid-column: 6 / -1;
-      max-inline-size: none;
-    }
+/* --------------------------------------------------------------------------
+   The street: the picture is the menu. A door is a link the size of its
+   building, the creator's own paper stands on the roof as the sign, and the
+   verb sits on the pavement in front.
+
+     --x, --w   the building's left edge and width, percents of the picture
+     --roof     how far down the picture its roof is
+     --sign     the sign's width, percent of the picture
+
+   On a phone the block keeps its size and is walked along.
+   -------------------------------------------------------------------------- */
+:where(body[data-spw-surface="services"]) .paper-street {
+  margin: 0;
+  min-inline-size: 0;
+  border: 0;
+  box-shadow: none;
+
+  & > nav {
+    overflow-x: auto;
+    padding-block: 3.4rem 0.5rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+
+  & .paper-street__block {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    inline-size: max(100%, 58rem);
+    aspect-ratio: 1680 / 720;
+  }
+
+  & picture > img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 0.5rem 0.35rem 0.55rem 0.3rem;
+  }
+
+  /* The room's light falls on the street as well. */
+  & picture::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--place-veil, transparent);
+    mix-blend-mode: multiply;
+  }
+
+  & ul {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  & li > a {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--x) * 1%);
+    inline-size: calc(var(--w) * 1%);
+    scroll-snap-align: center;
+  }
+
+  /* Two posts, from the roof up behind the paper. */
+  & li > a::before {
+    content: "";
+    position: absolute;
+    inset-inline: 30%;
+    inset-block-end: calc(100% - var(--roof) * 1% - 0.5cqi);
+    block-size: 7cqi;
+    border-inline: 0.45cqi solid #55402f;
+  }
+
+  & .cutout {
+    position: absolute;
+    inset-inline-start: 50%;
+    inset-block-end: calc(100% - var(--roof) * 1% + 0.9cqi);
+    inline-size: calc(var(--sign) * 1cqi);
+    max-inline-size: none;
+    translate: -50% 0;
+  }
+
+  & .joining-word {
+    inset-inline-start: 50%;
+    inset-block-end: 2.6%;
+    translate: -50% 0;
+  }
+
+  & > figcaption {
+    margin-block-start: 0.7rem;
+    max-inline-size: none;
+  }
+}
+
+/* On a phone the street comes before the prices: the doors are what to do next. */
+@media (max-width: 61.24rem) {
+  :where(body[data-spw-surface="services"]) #services-frame > .frame-body {
+    & > * { order: 2; }
+    & > :is(.services-ask, .paper-street) { order: 0; }
+    & > .services-terms { order: 1; }
   }
 }
 
@@ -1859,9 +1991,8 @@
       --spw-main-padding-inline: 0.8rem;
     }
 
-    & #services-frame {
-      min-height: 0;
-      background-position: center right;
+    & #services-frame > .frame-body > .frame-list {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 }
@@ -1870,10 +2001,6 @@
   :where(body[data-spw-surface="services"]) {
     & #services-frame {
       padding-inline: 0.9rem;
-
-      & :is(.frame-topline, h1, p, nav) {
-        max-width: 100%;
-      }
 
       & > .frame-topline {
         align-items: stretch;

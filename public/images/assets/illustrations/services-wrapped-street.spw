@@ -1,0 +1,27 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "services-wrapped-street"
+  description: "Five small buildings tied up like parcels, on a block the train passes behind."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "f5184f77-2e5b-433a-a8f5-dd5e4d9b4971"
+  prompt: "a street of small buildings that are wrapped like parcels, one in corn husk, one in banana leaf, one in quilt, one in brown paper, tied with rope, warm windows showing through the wrapping, elevated train passing behind, sunny, storybook gouache, quaint and strange, no words"
+  imported_on: "2026-12-23"
+  edit: "Turned left to right, so the first door is software and the second is art."
+}
+
+^"usage"{
+  surface: "/services/"
+  role: "ground"
+  purpose: "The menu of the page. Each building is a door to one kind of work; the creator's own paper stands on its roof as the sign."
+  alt_text: "A sunny block of five small buildings wrapped like parcels: brown paper, patchwork, banana leaf, planks and corn husk. An elevated train runs behind them."
+  dimensions: { width: 1680, height: 720 }
+}
+
+#>wonder_services_wrapped_street
+?["Would you know which door is yours with the words taken away?"]

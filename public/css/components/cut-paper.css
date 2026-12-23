@@ -109,11 +109,14 @@
 }
 
 .paper-tree .joining-word {
-  position: absolute;
-  z-index: 1;
   inset-inline-start: calc(var(--along, 50) * 1%);
   inset-block-start: calc(var(--at) * 1%);
   translate: -50% -50%;
+}
+
+:is(.paper-tree, .paper-street) .joining-word {
+  position: absolute;
+  z-index: 1;
   display: grid;
   justify-items: center;
   margin: 0;
@@ -123,31 +126,31 @@
   white-space: nowrap;
 }
 
-.paper-tree .joining-word::before,
-.paper-tree .joining-word::after {
+:is(.paper-tree, .paper-street) .joining-word::before,
+:is(.paper-tree, .paper-street) .joining-word::after {
   content: none;
 }
 
-.paper-tree .joining-word :is(b, small) {
+:is(.paper-tree, .paper-street) .joining-word :is(b, small) {
   color: inherit;
 }
 
-.paper-tree .joining-word small {
+:is(.paper-tree, .paper-street) .joining-word small {
   font-size: 0.8em;
   font-weight: 400;
   line-height: 1.15;
 }
 
-.paper-tree a:is(:hover, :focus-visible) .joining-word b {
+:is(.paper-tree, .paper-street) a:is(:hover, :focus-visible) .joining-word b {
   text-decoration: underline;
   text-underline-offset: 0.14em;
 }
 
-.paper-tree a:focus-visible {
+:is(.paper-tree, .paper-street) a:focus-visible {
   outline: 0;
 }
 
-.paper-tree a:focus-visible .cutout {
+:is(.paper-tree, .paper-street) a:focus-visible .cutout {
   outline: 3px solid var(--focus-ring-color, currentColor);
   outline-offset: 3px;
 }

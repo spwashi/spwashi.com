@@ -12236,6 +12236,13 @@ body[data-spw-features~="route-discovery"] > header[data-spw-menu-mode="inline"]
   display: none;
 }
 
+/* Hidden actions leave their column to the menu. Reserved, it narrowed the menu
+   by 304px seconds after arrival and faded its last link beside empty space. */
+body[data-spw-features~="route-discovery"] .site-header[data-spw-menu-mode="inline"]:has(.spw-spell-path),
+body[data-spw-features~="route-discovery"] > header[data-spw-menu-mode="inline"]:has(.spw-spell-path) {
+  --spw-shell-grid-columns: max-content minmax(0, 1fr) 0 0 max-content;
+}
+
 .site-header[data-spw-menu-mode="inline"] .spw-route-menu-host,
 body > header[data-spw-menu-mode="inline"] .spw-route-menu-host {
   flex: 0 0 auto;
@@ -12776,6 +12783,43 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
 
 /* The hand has one weight and draws small letters low, so it is given a little
    size and a little stroke to stand level with the print beside it. */
+/* A page's own name, inlaid with the material of its room. Large type only: the
+   grain needs a wide stroke to be seen in. The wash over it keeps the letter dark
+   on a day sheet and pale on a night one. */
+.inlay {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding-block-end: 0.14em;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@supports (background-clip: text) {
+  html:not([data-spw-high-contrast="on"]) .inlay {
+    --inlay-wash: light-dark(
+      color-mix(in oklab, var(--place-deep, #1c2628) 54%, transparent),
+      color-mix(in oklab, var(--place-sheet-day, #fffcf4) 50%, transparent)
+    );
+    background:
+      linear-gradient(var(--inlay-wash), var(--inlay-wash)),
+      var(--place-ground, #6f7a70) var(--place-tile, none) 62% 40% / 21rem;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.inlay::selection {
+  background: var(--place-spark, Highlight);
+  color: var(--place-sheet, HighlightText);
+}
+
+@media (forced-colors: active) {
+  html:not([data-spw-high-contrast="on"]) .inlay {
+    background: none;
+    color: CanvasText;
+  }
+}
+
 :where(em.hand) {
   color: var(--emphasis-ink, var(--teal, currentColor));
   font-family: var(--site-hand-font, Georgia, serif);
@@ -22585,11 +22629,14 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
 }
 
 .paper-tree .joining-word {
-  position: absolute;
-  z-index: 1;
   inset-inline-start: calc(var(--along, 50) * 1%);
   inset-block-start: calc(var(--at) * 1%);
   translate: -50% -50%;
+}
+
+:is(.paper-tree, .paper-street) .joining-word {
+  position: absolute;
+  z-index: 1;
   display: grid;
   justify-items: center;
   margin: 0;
@@ -22599,31 +22646,31 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
   white-space: nowrap;
 }
 
-.paper-tree .joining-word::before,
-.paper-tree .joining-word::after {
+:is(.paper-tree, .paper-street) .joining-word::before,
+:is(.paper-tree, .paper-street) .joining-word::after {
   content: none;
 }
 
-.paper-tree .joining-word :is(b, small) {
+:is(.paper-tree, .paper-street) .joining-word :is(b, small) {
   color: inherit;
 }
 
-.paper-tree .joining-word small {
+:is(.paper-tree, .paper-street) .joining-word small {
   font-size: 0.8em;
   font-weight: 400;
   line-height: 1.15;
 }
 
-.paper-tree a:is(:hover, :focus-visible) .joining-word b {
+:is(.paper-tree, .paper-street) a:is(:hover, :focus-visible) .joining-word b {
   text-decoration: underline;
   text-underline-offset: 0.14em;
 }
 
-.paper-tree a:focus-visible {
+:is(.paper-tree, .paper-street) a:focus-visible {
   outline: 0;
 }
 
-.paper-tree a:focus-visible .cutout {
+:is(.paper-tree, .paper-street) a:focus-visible .cutout {
   outline: 3px solid var(--focus-ring-color, currentColor);
   outline-offset: 3px;
 }
@@ -29967,6 +30014,12 @@ html[data-spw-image-provenance="named"] .spw-provenance-mark__word {
 }
 
 html[data-spw-image-provenance="off"] .spw-provenance-mark {
+  display: none;
+}
+
+/* A tree or a street of cut paper is one picture. Its root or its ground wears
+   the mark; on every piece, the marks sat on the lettering. */
+:is(.paper-tree, .paper-street) li .spw-provenance-mark {
   display: none;
 }
 
@@ -37963,6 +38016,19 @@ html[data-spw-interactive-medium-ready="true"] {
   [data-spw-copy-lens~="always"]
 ) {
   display: block;
+}
+
+/* The line everyone reads is the page's own text. A box marks what a lens brought. */
+:where([data-spw-copy-lens="default"], [data-spw-copy-lens="always"]) {
+  margin-block: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+:where([data-spw-copy-lens="default"], [data-spw-copy-lens="always"])::before {
+  content: none;
 }
 
 /* Match document active lens (from lens-modes.js) */
