@@ -121,6 +121,7 @@
   border-radius: 0.42em;
   background: var(--emphasis-ink, var(--teal, #0a6b66));
   color: var(--place-sheet, var(--paper, #fff));
+  font-family: var(--site-editorial-font, "Newsreader", Georgia, serif);
   font-size: 0.72em;
   font-style: normal;
   font-weight: 600;

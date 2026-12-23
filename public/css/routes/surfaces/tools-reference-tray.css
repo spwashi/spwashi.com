@@ -1,0 +1,560 @@
+/* ==========================================================================
+   tools-reference-tray.css — the packet on /tools/midjourney/#reference-packets
+   --------------------------------------------------------------------------
+   One sentence in four boxes, joined by plaques: someone, in what happens,
+   drawn like a scan, made of a render. The arrangement is the creator's, from
+   the sheet where a small AND holds two boxed names together.
+
+     dashed box    nothing chosen yet
+     drawn box     filled
+     heavy foot    the open box; the shelf below shows what fits it
+
+   Logic: public/js/semantic/reference-packet.js. The plaque itself and its bars
+   belong to typography/base.css; here it only turns to stand between rows.
+   ========================================================================== */
+
+/* The bench lays its sections two to a row; the packet needs the whole row. */
+[data-spw-surface="tools-midjourney"] main > article > :is(#reference-packets, .spw-wonder-block) {
+  flex: 1 1 100%;
+}
+
+.packet {
+  container: packet / inline-size;
+  display: grid;
+  gap: var(--space-lg);
+  border: 0;
+  background: none;
+  box-shadow: none;
+  --packet-edge: color-mix(in oklab, var(--place-signal, var(--teal)) 62%, transparent);
+  --packet-drawn: .5rem .7rem .55rem .65rem / .65rem .5rem .7rem .55rem;
+}
+
+/* The tray is taller than the row of pictures it replaces. Hold its place while
+   the script is on its way, so the cards under it never jump. */
+@media (scripting: enabled) {
+  .packet:is(:not([data-reference-tray-state]), [data-reference-tray-state="opening"]) {
+    align-content: start;
+    min-block-size: 92rem;
+  }
+
+  @media (min-width: 48rem) {
+    .packet:is(:not([data-reference-tray-state]), [data-reference-tray-state="opening"]) {
+      min-block-size: 56rem;
+    }
+  }
+}
+
+/* The page's words before the script: pictures whose links are the addresses. */
+.packet__begin {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding: 0;
+  list-style: none;
+}
+
+.packet__begin a {
+  display: grid;
+  gap: var(--space-2xs);
+  justify-items: start;
+  font-size: var(--text-size-sm);
+}
+
+.packet__begin img {
+  block-size: 7rem;
+  inline-size: auto;
+}
+
+.packet__line {
+  display: flex;
+  flex-direction: column;
+}
+
+.packet__join {
+  display: contents;
+}
+
+.packet__seat {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2xs);
+  min-block-size: 4.5rem;
+  padding: var(--space-sm);
+  border: 2px solid var(--packet-edge);
+  border-block-end-width: 2px;
+  border-radius: var(--packet-drawn);
+  background: var(--place-sheet, var(--surface-strong));
+  cursor: pointer;
+}
+
+.packet__seat[data-filled="false"] {
+  border-style: dashed;
+  border-color: var(--line-strong);
+}
+
+.packet__seat[data-open] {
+  border-color: var(--place-signal, var(--teal));
+  box-shadow: inset 0 -3px 0 var(--place-signal, var(--teal));
+}
+
+.packet__open {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: italic 400 var(--text-size-base) / 1.3 var(--site-editorial-font, "Newsreader", Georgia, serif);
+  text-align: start;
+  cursor: pointer;
+}
+
+.packet__seat[data-filled="false"] .packet__open {
+  font-size: var(--text-size-xl);
+}
+
+/* Filled, the whole box opens the seat, so its small label need not be tall. */
+.packet__seat[data-filled="true"] .packet__open,
+.packet__name {
+  min-block-size: 0;
+}
+
+.packet__open:focus-visible {
+  outline: 2px solid var(--place-signal, var(--teal));
+  outline-offset: 4px;
+}
+
+/* Between rows the plaque stands up: its bars run to the box above and below. */
+.packet .joining-word {
+  align-self: start;
+  z-index: 1;
+  margin: .5rem 0 .5rem 1.4rem;
+  font-size: var(--text-size-sm);
+}
+
+.packet .joining-word::before,
+.packet .joining-word::after {
+  inset: auto;
+  inset-inline-start: calc(50% - .09rem);
+  inline-size: .18rem;
+  block-size: .55rem;
+  translate: none;
+}
+
+.packet .joining-word::before {
+  inset-block-end: 100%;
+}
+
+.packet .joining-word::after {
+  inset-block-start: 100%;
+}
+
+.packet__scene {
+  inline-size: 100%;
+  min-block-size: 3.6em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-strong);
+  font: 400 var(--text-size-lg) / 1.4 var(--site-editorial-font, "Newsreader", Georgia, serif);
+  resize: vertical;
+  field-sizing: content;
+}
+
+.packet__scene:focus-visible {
+  outline: none;
+}
+
+.packet__seat:has(.packet__scene:focus-visible) {
+  outline: 2px solid var(--place-signal, var(--teal));
+  outline-offset: 2px;
+}
+
+.packet__held {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: end;
+}
+
+.packet__held:empty {
+  display: none;
+}
+
+.packet__name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-strong);
+  font: 600 var(--text-size-xl) / 1.15 var(--site-editorial-font, "Newsreader", Georgia, serif);
+  text-align: start;
+  cursor: pointer;
+}
+
+.packet__name:hover,
+.packet__name:focus-visible {
+  text-decoration: underline dashed 1px;
+  text-underline-offset: .2em;
+}
+
+.packet__picture {
+  position: relative;
+  margin: 0;
+}
+
+.packet__picture img {
+  display: block;
+  inline-size: auto;
+  block-size: 6.5rem;
+  max-inline-size: 12rem;
+  object-fit: contain;
+  cursor: grab;
+}
+
+.packet__back {
+  position: absolute;
+  inset-block-start: -.45rem;
+  inset-inline-end: -.45rem;
+  inline-size: 1.7rem;
+  block-size: 1.7rem;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 0;
+  border: 1px solid var(--packet-edge);
+  border-radius: 50%;
+  background: var(--place-sheet, var(--surface-strong));
+  color: var(--ink-strong);
+  font: 600 1rem / 1 var(--site-mono-font, monospace);
+  cursor: pointer;
+}
+
+/* The round mark stays small; the finger gets a wider circle around it. */
+.packet__back::after {
+  content: "";
+  position: absolute;
+  inset: -.5rem;
+  border-radius: 50%;
+}
+
+.packet__shelf {
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: start;
+}
+
+.packet__find,
+.packet__starts,
+.packet__settings,
+.packet__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-sm);
+  align-items: center;
+}
+
+.packet__title {
+  font: 600 var(--text-size-lg) / 1.2 var(--site-editorial-font, "Newsreader", Georgia, serif);
+  color: var(--ink-strong);
+}
+
+.packet__query {
+  inline-size: min(100%, 14rem);
+  padding: .4rem .6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--place-sheet, var(--surface-strong));
+  color: var(--ink-strong);
+  font: inherit;
+}
+
+.packet__start {
+  padding: .3rem .1rem;
+  border: 0;
+  border-block-end: 1px solid transparent;
+  background: none;
+  color: var(--place-signal, var(--teal));
+  font: 400 var(--text-size-base) / 1.2 var(--site-editorial-font, "Newsreader", Georgia, serif);
+  cursor: pointer;
+}
+
+.packet__start:hover,
+.packet__start[aria-pressed="true"] {
+  border-block-end-color: currentColor;
+}
+
+.packet__start[aria-pressed="true"] {
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.packet__act {
+  min-block-size: 2.4rem;
+  padding: .45rem .8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--place-sheet, var(--surface-strong));
+  color: var(--place-signal, var(--teal));
+  font: 600 var(--text-size-sm) / 1.2 var(--site-mono-font, monospace);
+  cursor: pointer;
+}
+
+.packet__act:hover {
+  border-color: var(--place-signal, var(--teal));
+}
+
+.packet :is(.packet__act, .packet__start, .packet__piece, .packet__person, .packet__back, .packet__name):focus-visible {
+  outline: 2px solid var(--place-signal, var(--teal));
+  outline-offset: 2px;
+}
+
+/* A contact sheet: every picture keeps its own proportions at one height. */
+.packet__pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Where the page is one column, the shelf is a tray of two rows that slides, so
+   what you take with you stays near. */
+@container packet (max-width: 45.99rem) {
+  .packet__pieces {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
+    justify-content: start;
+    inline-size: 100%;
+    padding: 6px 6px var(--space-xs);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+}
+
+.packet__piece {
+  display: grid;
+  gap: .3rem;
+  justify-items: start;
+  inline-size: min-content;
+  min-inline-size: 5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: 400 var(--text-size-xs) / 1.25 var(--site-editorial-font, "Newsreader", Georgia, serif);
+  text-align: start;
+  cursor: pointer;
+}
+
+.packet__piece img {
+  display: block;
+  inline-size: auto;
+  block-size: 6rem;
+  max-inline-size: 11rem;
+  object-fit: contain;
+}
+
+.packet__piece[aria-pressed="true"] {
+  color: var(--ink-strong);
+  font-weight: 600;
+}
+
+.packet__piece[aria-pressed="true"] img {
+  outline: 3px solid var(--place-signal, var(--teal));
+  outline-offset: 3px;
+}
+
+.packet__people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-xs) var(--space-lg);
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.packet__person {
+  display: block;
+  inline-size: 100%;
+  padding: .35rem 0 .35rem .7rem;
+  border: 0;
+  border-inline-start: 3px solid var(--line);
+  background: none;
+  color: var(--ink-soft);
+  font: 400 var(--text-size-sm) / 1.35 var(--site-editorial-font, "Newsreader", Georgia, serif);
+  text-align: start;
+  cursor: pointer;
+}
+
+.packet__person strong {
+  display: block;
+  color: var(--ink-strong);
+  font-size: var(--text-size-base);
+}
+
+.packet__person[aria-pressed="true"] {
+  border-inline-start-color: var(--place-signal, var(--teal));
+  background: color-mix(in oklab, var(--place-signal, var(--teal)) 8%, transparent);
+}
+
+.packet__shapes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-md);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.packet__shapes legend {
+  float: inline-start;
+  padding: 0;
+  margin-inline-end: var(--space-sm);
+  font-weight: 600;
+}
+
+.packet__shapes label,
+.packet__own {
+  display: inline-flex;
+  gap: .4rem;
+  align-items: center;
+  min-block-size: 2rem;
+  cursor: pointer;
+}
+
+/* The drawn shape is the control; the round button stays for the keyboard. */
+.packet__shapes input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.packet__shape {
+  display: inline-block;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 2px;
+}
+
+.packet__shapes label:has(input:checked) {
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.packet__shapes label:has(input:checked) .packet__shape {
+  border-color: var(--place-signal, var(--teal));
+  background: var(--place-signal, var(--teal));
+}
+
+.packet__shapes label:has(input:focus-visible) {
+  outline: 2px solid var(--place-signal, var(--teal));
+  outline-offset: 2px;
+}
+
+.packet__status {
+  margin: 0;
+  color: var(--place-signal, var(--teal));
+  font-style: italic;
+}
+
+.packet__from {
+  font: 400 var(--text-size-base) / 1.2 var(--site-editorial-font, "Newsreader", Georgia, serif);
+}
+
+.packet__out {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.packet__tool {
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+  justify-items: start;
+  min-inline-size: 0;
+}
+
+.packet__tool h3,
+.packet__tool p {
+  margin: 0;
+}
+
+.packet__text {
+  color: var(--ink-strong);
+  font: 400 var(--text-size-sm) / 1.55 var(--site-mono-font, monospace);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.packet__text [data-from="like"],
+.packet__text [data-from="of"] {
+  color: var(--place-signal, var(--teal));
+}
+
+.packet__base {
+  opacity: .62;
+}
+
+.packet__text [data-from="flag"] {
+  white-space: nowrap;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.packet__hint {
+  color: var(--ink-soft);
+  font-size: var(--text-size-sm);
+}
+
+.packet__sheet {
+  max-inline-size: 100%;
+  max-block-size: 20rem;
+  inline-size: auto;
+  block-size: auto;
+  border-radius: 2px;
+}
+
+@container packet (min-width: 46rem) {
+  .packet__out {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Wide enough for the whole sentence on one line: the plaques lie down again. */
+@container packet (min-width: 62rem) {
+  .packet__line {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .packet__seat {
+    flex: 1 1 10rem;
+    min-inline-size: 0;
+  }
+
+  .packet__seat[data-seat="scene"] {
+    flex-grow: 1.6;
+  }
+
+  .packet .joining-word {
+    align-self: center;
+    margin: 0 .5rem;
+  }
+
+  .packet .joining-word::before,
+  .packet .joining-word::after {
+    inset-block: calc(50% - .09rem) auto;
+    inset-inline-start: auto;
+    inline-size: .5rem;
+    block-size: .18rem;
+  }
+
+  .packet .joining-word::before {
+    inset-inline-end: 100%;
+  }
+
+  .packet .joining-word::after {
+    inset-inline-start: 100%;
+  }
+}

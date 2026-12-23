@@ -20,6 +20,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readProvenance } from './lib/image-provenance-records.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = 'public/data/image-tour.json';
@@ -35,18 +36,21 @@ function routeFor(file) {
   return dir === '.' ? '/' : `/${dir}/`;
 }
 
+const baseOf = (src) => src.replace(/-(thumb|display|hero|full)(?=\.)/, '').replace(/\.(webp|avif|png|jpe?g)$/i, '');
+
 function attr(tag, name) {
   return new RegExp(`\\b${name}="([^"]*)"`).exec(tag)?.[1] ?? '';
 }
 
+/** The note beside a picture says how it was made. The folder it sits in does not. */
 function kindFor(src) {
-  if (/\/assets\/(folios|panels|primes|pads)\//.test(src)) return 'scan';
-  if (/\/assets\/rpg-wednesday\/|\/ink-\d{4}-\d{2}-\d{2}/.test(src)) return 'drawing';
+  const note = path.join(ROOT, `${baseOf(src)}.spw`);
+  if (/\/assets\/(folios|panels|primes|pads|cutouts)\//.test(src)) return 'scan';
+  if (existsSync(note) && readProvenance(readFileSync(note, 'utf8'))?.kind === 'generated') return 'render';
+  if (/\/ink-\d{4}-\d{2}-\d{2}/.test(src)) return 'drawing';
   if (/\/(renders|illustrations|routes|home)\//.test(src)) return 'render';
   return 'image';
 }
-
-const baseOf = (src) => src.replace(/-(thumb|display|hero|full)(?=\.)/, '').replace(/\.(webp|avif|png|jpe?g)$/i, '');
 
 function thumbFor(src) {
   const candidate = src.replace(/-(display|hero|full)(?=\.)/, '-thumb').replace(/\.(avif|png|jpe?g)$/i, '.webp');

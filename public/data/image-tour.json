@@ -1,8 +1,440 @@
 {
  "about": "Pictures the public pages show, newest first, each with the page that keeps it. Written by scripts/generate-image-tour.mjs.",
  "recentDays": 21,
- "count": 254,
+ "count": 298,
  "pieces": [
+  {
+   "src": "/public/images/assets/grounds/ground-amber-syrup.webp",
+   "width": 640,
+   "height": 640,
+   "label": "Amber syrup with light held inside it",
+   "kind": "render",
+   "href": "/tools/midjourney/#reference-packets",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/grounds/ground-new-year-paper.webp",
+   "width": 640,
+   "height": 640,
+   "label": "Patterned wrapping paper",
+   "kind": "render",
+   "href": "/tools/midjourney/#reference-packets",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/grounds/ground-seaweed-sheets.webp",
+   "width": 640,
+   "height": 359,
+   "label": "Thin overlapping sheets of seaweed",
+   "kind": "render",
+   "href": "/tools/midjourney/#reference-packets",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/illustrations/region-cluster-spiral-cells-display.webp",
+   "width": 720,
+   "height": 720,
+   "label": "Blue-green translucent cells repeat in a spiral around a warm orange co…",
+   "kind": "render",
+   "href": "/design/components/#region-study-cluster",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/assets/illustrations/region-hook-folded-aperture-display.webp",
+   "width": 840,
+   "height": 560,
+   "label": "A folded stack of green and translucent amber sheets opens around a lit…",
+   "kind": "render",
+   "href": "/design/components/#region-study-hook",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/assets/illustrations/region-hub-wrapped-bundles-display.webp",
+   "width": 720,
+   "height": 542,
+   "label": "A grid of parcels folded from distinct leaves and sheets, each tied in…",
+   "kind": "render",
+   "href": "/design/components/#region-study-hub",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/assets/illustrations/region-path-unfolding-parcel-display.webp",
+   "width": 960,
+   "height": 411,
+   "label": "Four small bundles on a quiet teal shelf gradually open from left to ri…",
+   "kind": "render",
+   "href": "/coordination/#growth-loop-title",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/assets/illustrations/region-read-water-and-ink-display.webp",
+   "width": 720,
+   "height": 720,
+   "label": "Four pools of colored ink gather in a shallow white dish of water.",
+   "kind": "render",
+   "href": "/design/components/#region-study-read",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/assets/illustrations/region-wide-street-cutaway-display.webp",
+   "width": 1000,
+   "height": 560,
+   "label": "A tree-lined city block stands above an illustrated network of undergro…",
+   "kind": "render",
+   "href": "/design/components/#region-study-wide",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/play/rpg-wednesday/rpg-baize-canopy.webp",
+   "width": 900,
+   "height": 504,
+   "label": "Gold cells of light run through a green vaulted room.",
+   "kind": "image",
+   "href": "/design/materials/#living-edges-title",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/play/rpg-wednesday/rpg-cicada-wing.webp",
+   "width": 144,
+   "height": 144,
+   "label": "Rpg cicada wing",
+   "kind": "image",
+   "href": "/design/materials/#living-edges-title",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/play/rpg-wednesday/rpg-ember-market.webp",
+   "width": 900,
+   "height": 386,
+   "label": "A brass scale stands between a warm stall and a cool one above a dark d…",
+   "kind": "image",
+   "href": "/design/materials/#living-edges-title",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/play/rpg-wednesday/rpg-honeycomb-wax.webp",
+   "width": 144,
+   "height": 144,
+   "label": "Rpg honeycomb wax",
+   "kind": "image",
+   "href": "/design/materials/#living-edges-title",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/play/rpg-wednesday/rpg-lantern-roof.webp",
+   "width": 900,
+   "height": 386,
+   "label": "A veined canopy glows above shuttered windows.",
+   "kind": "image",
+   "href": "/design/materials/#living-edges-title",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/play/rpg-wednesday/rpg-mycelium-paper.webp",
+   "width": 144,
+   "height": 144,
+   "label": "Rpg mycelium paper",
+   "kind": "image",
+   "href": "/design/materials/#living-edges-title",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/play/rpg-wednesday/rpg-mycelium-thread.webp",
+   "width": 220,
+   "height": 220,
+   "label": "Rpg mycelium thread",
+   "kind": "image",
+   "href": "/design/materials/#living-edges-title",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/play/rpg-wednesday/rpg-notice-desk.webp",
+   "width": 900,
+   "height": 600,
+   "label": "A little green clerk faces a stack of paper many times its height.",
+   "kind": "image",
+   "href": "/design/materials/#living-edges-title",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/play/rpg-wednesday/rpg-pine-resin.webp",
+   "width": 144,
+   "height": 144,
+   "label": "Rpg pine resin",
+   "kind": "image",
+   "href": "/design/materials/#living-edges-title",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/play/rpg-wednesday/rpg-resin-edge.webp",
+   "width": 220,
+   "height": 220,
+   "label": "Rpg resin edge",
+   "kind": "image",
+   "href": "/design/materials/#living-edges-title",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/play/rpg-wednesday/rpg-teal-scales.webp",
+   "width": 220,
+   "height": 220,
+   "label": "Rpg teal scales",
+   "kind": "image",
+   "href": "/design/materials/#living-edges-title",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/play/rpg-wednesday/rpg-woven-crust.webp",
+   "width": 220,
+   "height": 220,
+   "label": "Rpg woven crust",
+   "kind": "image",
+   "href": "/design/materials/#living-edges-title",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/routes/folio-mix-resin.webp",
+   "width": 768,
+   "height": 600,
+   "label": "A jagged gold seam joins the sliders of a hand-drawn mixing board to a…",
+   "kind": "render",
+   "href": "/topics/craft/",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/routes/folio-mix-wax.webp",
+   "width": 768,
+   "height": 600,
+   "label": "Yellow legal pad marks shine through a honeycomb cut in a lavender foli…",
+   "kind": "render",
+   "href": "/topics/craft/?a=stars&amp;b=pie&amp;cut=wax&amp;fade=54&amp;light=-60#visual-dj",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/assets/compression-crystals-display.webp",
+   "width": 1024,
+   "height": 1024,
+   "label": "A crystal-like study of clustered facets and luminous planes suggesting…",
+   "kind": "image",
+   "href": "/topics/math/field-theory/#field-theory-title",
+   "added": "2026-12-16"
+  },
+  {
+   "src": "/public/images/assets/scheduler-clockwork-display.webp",
+   "width": 1024,
+   "height": 1024,
+   "label": "Complex clockwork mechanism representing priority queues and time-slice…",
+   "kind": "image",
+   "href": "/topics/software/schedulers/#schedulers-title",
+   "added": "2026-12-16"
+  },
+  {
+   "src": "/public/images/assets/illustrations/attention-aperture-glass-pwa-study.webp",
+   "width": 512,
+   "height": 512,
+   "label": "A teal glass lens held by four brass viewfinder corners on dark green a…",
+   "kind": "render",
+   "href": "/design/logos/#pwa-material-studies-title",
+   "added": "2026-12-04"
+  },
+  {
+   "src": "/public/images/assets/illustrations/factshift-relation-lantern-pwa-study.webp",
+   "width": 512,
+   "height": 512,
+   "label": "Three amber nodes joined by a curved line inside a glowing square on da…",
+   "kind": "render",
+   "href": "/design/logos/#pwa-material-studies-title",
+   "added": "2026-12-04"
+  },
+  {
+   "src": "/public/images/assets/illustrations/material-plum-diffusion-study-thumb.webp",
+   "width": 256,
+   "height": 256,
+   "label": "Plum and moss ink layers drifting across warm peach paper.",
+   "kind": "render",
+   "href": "/tools/midjourney/#reference-packets",
+   "added": "2026-12-04"
+  },
+  {
+   "src": "/public/images/assets/illustrations/material-tidal-enamel-study-display.webp",
+   "width": 512,
+   "height": 288,
+   "label": "Overlapping teal enamel fields with fine cracks and amber light at thei…",
+   "kind": "render",
+   "href": "/design/materials/#material-glass",
+   "added": "2026-12-04"
+  },
+  {
+   "src": "/public/images/assets/illustrations/spw-quest-open-wonder-pwa-study.webp",
+   "width": 512,
+   "height": 512,
+   "label": "A cream question mark inside an open arc on layered indigo and plum pap…",
+   "kind": "render",
+   "href": "/design/logos/#pwa-material-studies-title",
+   "added": "2026-12-04"
+  },
+  {
+   "src": "/public/images/assets/illustrations/spwashi-signature-enamel-pwa-study.webp",
+   "width": 512,
+   "height": 512,
+   "label": "Cream enamel loop above a pointed gold W on deep teal, a material inter…",
+   "kind": "render",
+   "href": "/design/logos/#pwa-material-studies-title",
+   "added": "2026-12-04"
+  },
+  {
+   "src": "/public/images/assets/illustrations/texture-ink-strata-pwa-study.webp",
+   "width": 512,
+   "height": 512,
+   "label": "Layers of plum and moss ink with a gold edge on peach paper",
+   "kind": "render",
+   "href": "/design/logos/#pwa-material-studies-title",
+   "added": "2026-12-04"
+  },
+  {
+   "src": "/public/images/routes/character-clay-wire-blank.webp",
+   "width": 768,
+   "height": 768,
+   "label": "A faceless clay and wire armature beside samples of paper, felt, and pa…",
+   "kind": "render",
+   "href": "/tools/character-sheet/#character-style-blanks-title",
+   "added": "2026-12-02"
+  },
+  {
+   "src": "/public/images/routes/character-linen-paper-blank.webp",
+   "width": 768,
+   "height": 768,
+   "label": "An empty linen and paper costume on a wire armature beside a glass vess…",
+   "kind": "render",
+   "href": "/tools/character-sheet/#character-style-blanks-title",
+   "added": "2026-12-02"
+  },
+  {
+   "src": "/public/images/routes/craft-threaded-page-study.webp",
+   "width": 768,
+   "height": 768,
+   "label": "A small wool and wire figure threads together layers of paper and cloth…",
+   "kind": "render",
+   "href": "/topics/craft/fragments/",
+   "added": "2026-12-02"
+  },
+  {
+   "src": "/public/images/routes/fermentation-living-jar-og.jpg",
+   "width": 1200,
+   "height": 630,
+   "label": "Bubbles rise through vegetables in a cloth-covered jar on a wooden tabl…",
+   "kind": "render",
+   "href": "/recipes/fermentation/#fermentation-rhythm",
+   "added": "2026-12-02"
+  },
+  {
+   "src": "/public/images/routes/operator-action-character-study.webp",
+   "width": 512,
+   "height": 512,
+   "label": "A blank figure moves a bridge across a stream.",
+   "kind": "render",
+   "href": "/tools/character-sheet/#character-style-blanks-title",
+   "added": "2026-12-02"
+  },
+  {
+   "src": "/public/images/routes/operator-ascension-character-study.webp",
+   "width": 512,
+   "height": 512,
+   "label": "A blank figure rises beneath layers of folded paper.",
+   "kind": "render",
+   "href": "/tools/character-sheet/#character-style-blanks-title",
+   "added": "2026-12-02"
+  },
+  {
+   "src": "/public/images/routes/operator-configuration-character-study.webp",
+   "width": 512,
+   "height": 512,
+   "label": "A figure faces an arrangement of stones on a worktable.",
+   "kind": "render",
+   "href": "/tools/character-sheet/#character-style-blanks-title",
+   "added": "2026-12-02"
+  },
+  {
+   "src": "/public/images/routes/operator-ground-character-study.webp",
+   "width": 512,
+   "height": 512,
+   "label": "A blank figure rests on a quiet textured ground.",
+   "kind": "render",
+   "href": "/tools/character-sheet/#character-style-blanks-title",
+   "added": "2026-12-02"
+  },
+  {
+   "src": "/public/images/routes/operator-measure-character-study.webp",
+   "width": 512,
+   "height": 512,
+   "label": "A figure crosses a stream on a sequence of stepping stones.",
+   "kind": "render",
+   "href": "/tools/character-sheet/#character-style-blanks-title",
+   "added": "2026-12-02"
+  },
+  {
+   "src": "/public/images/routes/operator-perspective-character-study.webp",
+   "width": 512,
+   "height": 512,
+   "label": "A figure looks out from a perch over a layered landscape.",
+   "kind": "render",
+   "href": "/tools/character-sheet/#character-style-blanks-title",
+   "added": "2026-12-02"
+  },
+  {
+   "src": "/public/images/routes/operator-potential-character-study.webp",
+   "width": 512,
+   "height": 512,
+   "label": "A blank figure holds a seed within a suspended vessel.",
+   "kind": "render",
+   "href": "/tools/character-sheet/#character-style-blanks-title",
+   "added": "2026-12-02"
+  },
+  {
+   "src": "/public/images/routes/operator-subject-character-study.webp",
+   "width": 512,
+   "height": 512,
+   "label": "Figures meet across a shared table between woven paths.",
+   "kind": "render",
+   "href": "/tools/character-sheet/#character-style-blanks-title",
+   "added": "2026-12-02"
+  },
+  {
+   "src": "/public/images/routes/operator-substrate-character-study.webp",
+   "width": 512,
+   "height": 512,
+   "label": "A small figure stands on a layered paper and fabric ground.",
+   "kind": "render",
+   "href": "/tools/character-sheet/#character-style-blanks-title",
+   "added": "2026-12-02"
+  },
+  {
+   "src": "/public/images/routes/operator-value-character-study.webp",
+   "width": 512,
+   "height": 512,
+   "label": "A small figure tends an object in a sheltered workshop.",
+   "kind": "render",
+   "href": "/tools/character-sheet/#character-style-blanks-title",
+   "added": "2026-12-02"
+  },
+  {
+   "src": "/public/images/routes/operator-vibration-character-study.webp",
+   "width": 512,
+   "height": 512,
+   "label": "A figure stands among ripples spreading across water.",
+   "kind": "render",
+   "href": "/tools/character-sheet/#character-style-blanks-title",
+   "added": "2026-12-02"
+  },
+  {
+   "src": "/public/images/routes/operator-wonder-character-study.webp",
+   "width": 512,
+   "height": 512,
+   "label": "A blank figure reaches toward a lit opening in a garden.",
+   "kind": "render",
+   "href": "/tools/character-sheet/#character-style-blanks-title",
+   "added": "2026-12-02"
+  },
   {
    "src": "/public/images/assets/folios/folio-honk-bazongas-graph-paper-thumb.webp",
    "width": 256,
@@ -1044,7 +1476,7 @@
    "height": 256,
    "label": "Cutouts on a clear sheet: Year 1 loose art, Year 2 laminated folios, Ye…",
    "kind": "scan",
-   "href": "/design/logos/#logo-signature-mark-title",
+   "href": "/design/logos/#logo-signature-live-caption",
    "added": "2026-09-28"
   },
   {
@@ -1808,7 +2240,7 @@
    "width": 640,
    "height": 640,
    "label": "A tactile brass machine with mechanical gears, levers, and a warm glowi…",
-   "kind": "drawing",
+   "kind": "render",
    "href": "/play/rpg-wednesday/#rpg-doodler-lede",
    "added": "2026-09-10"
   },
@@ -1943,7 +2375,7 @@
    "width": 1024,
    "height": 576,
    "label": "'l'n'd'r, a blue-grey clay-bodied figure with a pointed hat, slides a b…",
-   "kind": "drawing",
+   "kind": "render",
    "href": "/play/rpg-wednesday/#rpgw-library-build",
    "added": "2026-08-23"
   },
@@ -1952,7 +2384,7 @@
    "width": 1024,
    "height": 576,
    "label": "A performer portraying WAPboy braces a huge berry pie on a metal tray w…",
-   "kind": "drawing",
+   "kind": "render",
    "href": "/play/rpg-wednesday/#wap-production-note-title",
    "added": "2026-08-23"
   },
@@ -1960,8 +2392,8 @@
    "src": "/public/images/assets/rpg-wednesday/rpg-wapboy-market-pie-balance-thumb.webp",
    "width": 640,
    "height": 640,
-   "label": "A physical brass balance scale holding market pies, showing physical we…",
-   "kind": "drawing",
+   "label": "A small round orange-headed performer stands beneath an enormous berry…",
+   "kind": "render",
    "href": "/play/rpg-wednesday/#image-publishing-loop",
    "added": "2026-08-23"
   },
@@ -1980,16 +2412,16 @@
    "height": 512,
    "label": "Papyrus and biofilm material study demonstrating cellulose grain and wa…",
    "kind": "render",
-   "href": "/design/materials/#design-materials-lede-six",
+   "href": "/design/materials/#material-paper",
    "added": "2026-08-15"
   },
   {
    "src": "/public/images/assets/illustrations/design-papergami-layout-machine-thumb.webp",
    "width": 512,
    "height": 512,
-   "label": "Papergami layout apparatus with translucent geometric apertures and spa…",
+   "label": "Papergami layout apparatus showing anatomical component slot hierarchy…",
    "kind": "render",
-   "href": "/design/materials/#design-materials-lede-six",
+   "href": "/design/slots/#design-slots-lede-anatomy",
    "added": "2026-08-15"
   },
   {
@@ -1998,7 +2430,7 @@
    "height": 512,
    "label": "Weathered copper and moss living surface study with organic matte patin…",
    "kind": "render",
-   "href": "/design/materials/#design-materials-lede-six",
+   "href": "/design/materials/#material-matte",
    "added": "2026-08-15"
   },
   {
@@ -2006,7 +2438,7 @@
    "width": 640,
    "height": 640,
    "label": "Lndr the rockgnome artisan working meticulously with miniature tools at…",
-   "kind": "drawing",
+   "kind": "render",
    "href": "/play/rpg-wednesday/character/#character-living-tools-desc",
    "added": "2026-08-15"
   },
@@ -2036,15 +2468,6 @@
    "kind": "render",
    "href": "/design/folios/#folio-growth-probe",
    "added": "2026-08-13"
-  },
-  {
-   "src": "/public/images/renders/2026-05-B-rhythms/fermentation-bubble-choir-thumb.webp",
-   "width": 512,
-   "height": 358,
-   "label": "Glass fermentation vessel where rising bubbles form rhythmic wave patte…",
-   "kind": "render",
-   "href": "/recipes/fermentation/#fermentation-rhythm",
-   "added": "2026-05-26"
   },
   {
    "src": "/public/images/renders/2026-05-B-rhythms/pollination-golden-spiral-thumb.webp",
@@ -2128,21 +2551,12 @@
    "added": "2026-04-16"
   },
   {
-   "src": "/public/images/routes/craft-fragment-studio-square.webp",
-   "width": 1600,
-   "height": 1600,
-   "label": "Books, notebook fragments, and craft materials merged into a warm studi…",
-   "kind": "render",
-   "href": "/topics/craft/fragments/",
-   "added": "2026-04-16"
-  },
-  {
    "src": "/public/images/routes/math-signal-field-hero.webp",
    "width": 1600,
    "height": 960,
    "label": "A cool signal field with teal lattice lines and amber proof nodes, read…",
    "kind": "render",
-   "href": "/research/#research-ladder-svg-desc",
+   "href": "/research/#research-description",
    "added": "2026-04-16"
   },
   {
@@ -2203,9 +2617,9 @@
    "src": "/public/images/services/studio-house-hero.webp",
    "width": 1600,
    "height": 720,
-   "label": "A studio-house threshold with warm light, teal structure, and a service…",
+   "label": "A round teal studio house at dusk, with warm lit windows and a wooden d…",
    "kind": "image",
-   "href": "/services/#services-description",
+   "href": "/services/#service-scenario",
    "added": "2026-04-15"
   },
   {
@@ -2216,24 +2630,6 @@
    "kind": "image",
    "href": "/topics/software/algorithms/#algorithms-title",
    "added": "2026-04-15"
-  },
-  {
-   "src": "/public/images/assets/compression-crystals.png",
-   "width": 1024,
-   "height": 1024,
-   "label": "A crystal-like study of clustered facets and luminous planes suggesting…",
-   "kind": "image",
-   "href": "/topics/math/field-theory/#field-theory-title",
-   "added": "2026-04-11"
-  },
-  {
-   "src": "/public/images/assets/scheduler-clockwork.png",
-   "width": 1024,
-   "height": 1024,
-   "label": "Complex clockwork mechanism representing priority queues and time-slice…",
-   "kind": "image",
-   "href": "/topics/software/schedulers/#schedulers-title",
-   "added": "2026-04-11"
   },
   {
    "src": "/public/images/creatures/lndr-garden.webp",

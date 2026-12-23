@@ -210,7 +210,8 @@ export function composeVisionSeed(ingredients = [], {
   const trace = `${traceLabel}: ${gestureHistory || 'direct'}.`;
   const tail = use ? [use] : [];
   parts.push(...(traceFirst ? [trace, ...tail] : [...tail, trace]));
-  return { prompt: parts.join(' '), drafts, provenance };
+  const pictures = [...new Set(ingredients.map((ingredient) => baseName(ingredient?.payload?.image?.stem || '')).filter(Boolean))];
+  return { prompt: parts.join(' '), drafts, provenance, pictures };
 }
 
 /* ── Component variants ─────────────────────────────────────────────────── */

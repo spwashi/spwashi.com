@@ -186,6 +186,22 @@ export const FEATURE_DEFS = [
     load: () => import('../../modules/tools/theme-expression.js'),
   },
   {
+    id: 'reference-tray',
+    layer: MODULE_LAYERS.FEATURE,
+    when: MOUNT_WHEN.VISIBLE,
+    selector: '[data-reference-tray]',
+    rootMode: 'single',
+    describes: 'packet[who]{like}<of> pick a scan to draw from and a render for the surface, add who and what happens, and carry the packet to an image tool as a line of addresses or one sheet',
+    updates: [
+      'structural:data-reference-tray-state',
+      'structural:data-spw-semantic-expression',
+    ],
+    evaluates: ['surface'],
+    timingArc: 'visible-feature',
+    effectScope: ['local-dom', 'element-state', 'listeners', 'network'],
+    load: () => import('../../modules/tools/reference-tray.js'),
+  },
+  {
     id: 'image-tour',
     layer: MODULE_LAYERS.FEATURE,
     when: MOUNT_WHEN.VISIBLE,

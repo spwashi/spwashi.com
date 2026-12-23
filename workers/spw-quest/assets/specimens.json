@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1253,
+  "count": 1255,
   "specimens": [
     {
       "id": "h-capsule",
@@ -1184,6 +1184,11 @@
       "id": "r-f0a2663b",
       "source": "routes",
       "line": "folio[table]{issue}"
+    },
+    {
+      "id": "r-d1564d71",
+      "source": "routes",
+      "line": "picture[someone]{scan + render}"
     },
     {
       "id": "r-4aad8557",
@@ -4094,6 +4099,11 @@
       "id": "r-7d2124c2",
       "source": "routes",
       "line": "orbit[chat]{still}<share>"
+    },
+    {
+      "id": "r-40bb49cd",
+      "source": "routes",
+      "line": "packet[who]{like}<of>"
     },
     {
       "id": "r-ffd0b2c8",
