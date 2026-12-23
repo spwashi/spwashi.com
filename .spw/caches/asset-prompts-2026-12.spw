@@ -14,11 +14,13 @@
 @render_season: ~"./render-season-2026-12.spw"
 @asset_management: ~"../conventions/asset-management.spw"
 @places: ~"../../public/css/tokens/surfaces.css"
+@canvas_direction: ~"./factshift-abstract-design-direction-2026-12.spw"
+@canvas_tables: ~"../../workers/factshift-center/app/src/images/tables.spw"
 
 operation = "cache"
 fixity = "tending"
 
-expression = ~asset[ letter | place | page ]{ reference & material & lamp }<sheet>
+expression = ~asset[ letter | place | page | table ]{ reference & material & lamp }<sheet>
 
 ^"spend"{
   first = `Look at one sheet in the picture drawer before generating. The piece may exist.`
@@ -88,6 +90,42 @@ expression = ~asset[ letter | place | page ]{ reference & material & lamp }<shee
   folio = `This page rebuilt as a paper object on a table: every block is a real scrap, the title is printed, one word in it is handwritten, the ground is {material}. Keep the arrangement and the order. Change only what things are made of.`
   lamp = `The same page lit by one lamp above the title. What is nearest the lamp is lightest. Nothing else changes.`
   read_back = `Name three things in the result that CSS can do with what the page already has: an edge, a shadow, an overlap. Build those. Leave the rest as a picture.`
+}[reg=facet]
+
+^"canvas_tables"{
+  .note: "added 2026-12-23 for factshift.center, where a line of words lies on a table; @canvas_tables says where the five in use came from"
+  job = `A ground is what words lie on. A frame is a border that holds still at the window's edge, and it is what the table comes out of. No text, no people and no logos in any of them.`
+  have = #{ plaster: "drawn grain, dark green, a plain maroon board", stage: "painted, with real corners", threads: "dark violet, a strip of soil", shell: "pale plaster, a strip of nacre", husk: "backlit husk, a strip of pressed husk" }
+  missing = `Only the stage has a frame with corners of its own. None of the five has relief, light or bloom.`
+  ground = `Works today. Straight from above, even light, no focal point, a quiet middle, clearly dark or clearly pale so words can be read on it. 3:2`
+  frame = `Works today. Seen straight on, ornament in the four corners only, plain sides between them, one flat color in the middle. 4:3`
+  relief = `For later. Grey only: white is high and black is low, soft, with no light and no shadow, of the same surface as a ground above. 3:2`
+  light = `For later. Only light and its shadow on a blank pale gray wall. 16:9`
+  bloom = `For later. One black shape spreading from the middle of white, feathered at its edge. 1:1`
+  paper = `For later. One flat sheet, evenly lit, no writing, its edges out of the picture. 4:5`
+  worth_downloading = `An empty middle with a decorated edge, light on a bare wall, a calm surface from above.`
+}[reg=facet]
+
+^"canvas_table_prompts"{
+  .note: "as sent; add the aspect flag for the generator in use, and keep account codes out of this file"
+  plaster_frame = `empty ornamental page frame, oxblood terra-cotta from an old Chicago facade, dense leaf ornament in the four corners only, plain smooth molding between them, flat dark green center, seen straight on, even light from the upper left`
+  shell_frame = `empty page frame of pale driftwood bound with cord, pearls and small shells gathered in the four corners only, plain bare wood between them, flat cream center, seen straight on, soft light from the upper left`
+  husk_frame = `The shell frame's sentence with braided corn husk, dried flowers and seed heads in place of driftwood, cord, pearls and shells.`
+  threads_frame = `The same again with black soil and roots, and small pale mushrooms in the corners.`
+  river_ground = `river stones under shallow water at dusk, straight from above, very quiet, low contrast, no focal point`
+  cloth_ground = `The same quiet, of indigo cloth.`
+  husk_relief = `grayscale height map of overlapping corn husks, seen straight from above, white is high and black is low, soft even gradients, no light, no shadows, no text`
+  leaf_light = `late sun through leaves falling on a blank pale gray wall, only the light and its shadow, nothing else, straight on`
+  other_lights = `The same wall by one candle, by light off moving water, and under one stage spot.`
+  ink_bloom = `one drop of black ink spreading on wet white paper, feathered edges, centered, nothing else`
+}[reg=facet]
+
+^"canvas_questions"{
+  .note: "for whoever renders next, person or model"
+  q1 = `When a heavy word lies on a table, should the ground dent, soak or grow?`
+  q2 = `What is outside each table, so that its frame is where the table comes from?`
+  q3 = `What would each of the twelve marks leave on paper, as one black shape?`
+  q4 = `Which surfaces hold words well because nobody looks at them twice?`
 }[reg=facet]
 
 ^"one_set_done"{

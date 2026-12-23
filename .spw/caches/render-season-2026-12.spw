@@ -144,15 +144,23 @@ expression = ^season[2026_12]{ ground(render) & figure(hand) & light(one) }<foli
   street = `.paper-street: the wrapped street stands where the teal house stood on services, and its five doors are the five offers`
   inlay = `.inlay: a page's own name filled with the room's material`
   packets = `tools/midjourney/#reference-packets: someone, an event, a scan and a render become one prompt for Midjourney or Grok Imagine`
+  letters = `One word of a title is in the creator's hand, on eight pages, with Newsreader around it. A whole title in the hand was tried and taken back.`
+  rims = `A frame's rim is cut from its room's own material: rings, cells, wing, husk, gall, nacre. The gallery is /design/components/#remix-edges.`
+  branch = `The new year page is a branch of thirty-six days, a flower a day from January 1 to February 6. Its seeds are the days something was built here in 2026.`
+  film = `/topics/film/treatment/: lore.land's two books as twenty-six title cards in thirteen genres, on the painted stage. Play any of them as another genre.`
+  acorn = `spw.quest opens on one acorn under one light, and twelve marks to put on it. Each mark changes the picture.`
+  tables = `factshift.center lays a line on one of five materials from the season, with a mat for each. The frame is what the table comes out of.`
+  type_page = `The canvas can set a line as a page of type, in Newsreader, with the marks kept in mono.`
+  retired = `Nine stored palettes and the full-screen wash. A room's color now comes from the place table alone.`
 }[reg=facet]
 
 ^"queue"{
   q1 = `Done 2026-12-23: openings on home, craft and services, the lens as a line of Spw, the teal house retired`
-  q2 = `Section materials, one light, hand lettering for display; contrast read from painted pixels at 390 and 1280, day and night`
-  q3 = `Cutouts turned upright, placed as figures, then the prompt tree with particles as its connective material`
-  q4 = `The new year page, then the film's reading room`
-  q5 = `texture.website/table: whatever is selected takes the material; the address holds the whole piece; pass it on`
-  q6 = `factshift.center: a view is light, projection and frame; the line itself never changes`
+  q2 = `Done 2026-12-23: section materials and one light. Contrast is read from painted pixels, and across sixteen rooms text below the line went from 153 places to 5.`
+  q3 = `Part done. The cutouts are upright, and home and craft use them as figures. Next: hub pages where a cutout asks a question and grains lead to its door. The questions are drafts for the creator.`
+  q4 = `Done 2026-12-23: the new year page and the film's reading room. The film's lines, its cast of genres and its open questions wait for the creator.`
+  q5 = `Next for texture.website: the table, where whatever is selected takes the material. Designed in .agents/plans/texture-website/PLAN.md; nothing built.`
+  q6 = `Under way on factshift.center. The direction moved to factshift-abstract-design-direction-2026-12.spw: a table, words on film, and a reach for every setting.`
   q7 = `Refresh older Midjourney pictures from the season; bring multimodal theory from v8.2 to v9`
 }[reg=facet]
 

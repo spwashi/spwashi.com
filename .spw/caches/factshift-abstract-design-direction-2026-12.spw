@@ -1,13 +1,12 @@
-# FactShift Abstract Design Direction (2026-12-22)
+# FactShift Abstract Design Direction (2026-12-22, turned 2026-12-23)
 #
 # operation: prime | fixity: tending
-# Scholarly Spw synthesis of factshift.center's abstract design direction:
-# architectural drafting ground, Spw-native menu topology, kinship clustering
-# physics, and self-describing component operads for payload composition,
-# operational pivoting, Midjourney still seeding, and concept-art direction.
+# Where the canvas is going, and the order it is being built in.
+# The drafting cockpit of December 22 stood for a day. What it left is in
+# from_the_cockpit; the rest of this file is the direction since.
 
 #>factshift_abstract_design_direction_2026_12
-#:cache #!factshift #!design #!operad #!physics #!menus #!prompt
+#:cache #!factshift #!design #!material #!typography #!physics
 #:operation #!prime
 #:fixity #!tending
 #:layer #!semantics
@@ -16,125 +15,236 @@
 @context_inertia: ~"./factshift-context-inertia-2026-12.spw"
 @particle_animism: ~"./particle-animism-dimensional-interface-2026-12.spw"
 @navigation_physics: ~"./factshift-navigation-and-physics-2026-11.spw"
-@material_cohesion: ~"./material-reference-cohesion-2026-12.spw"
-@conversational_flow: ~"./conversational-flow-2027-practice-2026-12.spw"
+@render_season: ~"./render-season-2026-12.spw"
+@asset_prompts: ~"./asset-prompts-2026-12.spw"
+@plan: ~"../../.agents/plans/factshift-center/PLAN.md"
 @factshift_anatomy: ~"../../workers/factshift-center/app/.spw/surfaces/anatomy.spw"
 @prompt_packet: ~"../../workers/factshift-center/app/src/ts/spw/prompt-packet.ts"
+@looks: ~"../../workers/factshift-center/app/src/ts/simulation/view/looks.ts"
+@tables: ~"../../workers/factshift-center/app/src/ts/simulation/view/tables.ts"
+@picture_book: ~"../../workers/factshift-center/app/src/ts/memory/picture-book.ts"
 @cluster_physics: ~"../../workers/factshift-center/app/src/ts/simulation/cluster-physics.ts"
 @factshift_version: ~"../../workers/factshift-center/version.json"
 
 operation = "prime"
 fixity = "tending"
+source = "creator direction in session, 2026-12-22 and 2026-12-23"
 
-expression = { #>seal ~ ^tray }.{ ~loom ~> .field & ^vessel }.{ @reticle & *rack & !cabinet } ~> ^prompt(still ~ operad)<cockpit>
+expression = table[material]{ word(film) & picture(caption) & frame(edge) }<reach>
+
+summary = `A line of Spw is laid on a table. The table is a surface with its own ink and light, a word is written on film the table shows through, and the window may end in a frame, which is what the table comes out of. Whatever a reader changes has a reach, says where it sits, and can be taken off again.`
 
 ^"thesis"{
+  claim #fs-design-002 {
+    layer = "semantic"
+    hypothesis = `A canvas teaches a language best when it looks like something made and laid on a table: few signs, type that lines up, and every setting saying how far it goes.`
+    expression = line[laid]{ table & film & mark & picture & frame }<reach>
+    *evidence = `App commits 67f4136 to 1ccdfdf, looked at in Chrome at desk and phone widths. On the five tables ink read 4.7:1 or better from painted pixels; the book face and loose words have not been measured that way yet. 361 tests pass at 1ccdfdf.`
+    spec_ref = ~"./factshift-abstract-design-direction-2026-12.spw"
+    impl_ref = @looks
+    probe_ref = `npm --prefix workers/factshift-center/app test`
+    falsification = `A reader cannot say what a setting will change before pressing it, a word on any table reads below 4.5:1, or a choice needs a route of its own.`
+    status = "active"
+  }
   claim #fs-design-001 {
     layer = "semantic"
-    hypothesis = `When a spatial canvas unifies its ground and corner chrome under one architectural material contract, scans menus natively in Spw sigils, clusters loose tokens by kinship without contesting authored slots, and formalizes every landmark as a composable Spw operad, the interface becomes both a tactile thinking table and a self-describing prompt instrument.`
-    expression = cockpit[architectural]{ { ground, chrome, menus, physics } & (operad ~> !stage ~ ^prompt) }<cohesion>
-    *evidence = `App commits d9d746a and 0784b57 (carried in 2212882ad, deployed live as 94488ed9) pass 277/277 tests with 0 parse issues across all 9 operads, 4 algebraic joins, anatomy.spw, and emitted .spw prompt blocks.`
-    spec_ref = ~"./factshift-abstract-design-direction-2026-12.spw"
+    hypothesis = `The cockpit of 2026-12-22: one architectural material for ground and chrome, menus that lead with a mark, kinship clusters that leave a line's seats alone, and landmarks written as expressions.`
+    expression = cockpit[architectural]{ ground & chrome & menus & physics }<cohesion>
+    *evidence = `App commits d9d746a and 0784b57, live from 2212882ad until the tables replaced its ground.`
+    spec_ref = ~"./factshift-abstract-design-direction-2026-12.spw#from_the_cockpit"
     impl_ref = @prompt_packet
-    probe_ref = `npm --prefix workers/factshift-center/app test && npm run check:workers`
-    falsification = `Chrome pieces diverge in material tokens, menus hide Spw sigils behind plain prose, kinship clustering moves anchored slots, or any component operad fails spw-reader parsing.`
-    status = "active"
+    status = "narrowed"
   }
 }
 
-^"architectural_axioms"{
-  a1_drafting_ground = .field[limestone]{ matte_midtone, dot_grid_28px, vignette } & (ink_dark ~ rim_brass) & (contrast_auto ~ contrast_high)
-  a2_housing_parity  = #>chrome[obsidian]{ translucent, hairline_brass, top_sheen } ~> { #>seal, ?aperture, ^tray, !cabinet, @reticle }
-  a3_sigil_scanning  = menus[spw_native]{ prefix_sigil ~> peripheral_recognition } & !refuse[all_caps_sigil_distortion]
-  a4_kinship_physics = %cluster[loose]{ (colorindex ~ lead_sigil) & (constellation_cohesion ~ gutter_separation) } & !refuse[contest_anchors & wall_ricochet]
-  a5_operadic_organs = organ[self_describing]{ head[mode]{ body }<lens> } ~> { pivot(mode, lens), compose(morphism, coupling, duality, crawl), !stage, ^prompt }
+^"asked"{
+  .note: "the creator's direction, said plainly, in the order it came"
+  edge = `Let a reader choose whether the frame and the canvas differ. At times the edge says nodes in a box, at times it says what is behind it has left the scope, and at times it is noise.`
+  type = `Fewer icons. Let type and alignment carry what signs carried, with physics that respects both.`
+  film = `More translucence for what identifies a thing. A word beside its node is a thing of its own, and good for brainstorming.`
+  salience = `A way into and out of senses, and of how much a thing weighs.`
+  membranes = `Membranes, and a radius for each effect.`
+  matrix = `Physics driven by a matrix: how often operators are written together, read against a pinned frame.`
+  handles = `Apply a sequence of scripts to a local environment, then reset it or let it discharge step by step.`
+  layers = `Tunable layers of consequence: foreground and background, forms that look different, probes, measures, references.`
+  assets = `More palettes, more of the creator's own renders, and words that color the ground they lie on.`
+  design = `Explore type further, and make the canvas useful to a designer.`
+  picking = `Make the table and the frame easy to choose.`
+  state = `State kept by the word, the line or the canvas; color as a thinking tool with its reach; when a word should stand out; pictures on words.`
 }[reg=facet]
 
-^"cockpit_operads"{
-  ~#source: @factshift_anatomy
-  naming_seal      = #>seal[sovereign]{ identity & { obsidian, brass } ~> ^title(corner) }<anchor>
-  inquiry_aperture = ?aperture[open]{ question ~ silence ~> !prompt(threshold) }<inquiry>
-  drafting_field   = .field[gravitational]{ { limestone, grid, tokens } & (cohesion ~ separation) ~> %settle }<plane>
-  folded_vessels   = ^vessel[nested]{ { rim, lip, tab } & (well ~ card) ~> =depth(chamber) }<containment>
-  focusing_reticle = @reticle[compass]{ { cross, oxblood_nub } & (origin ~> window) ~> !aim(center) }<perspective>
-  instrument_rack  = *rack[clustered]{ { &spw, ^story, $debug, #>query }.{ .node, ?filter, ~map }.{ @color, !reflex } }<lenses>
-  register_tray    = ^tray[ledger]{ { line; thread; scale } & (compact ~ drawer) ~> carry(corner) }<specimen>
-  syntax_loom      = ~loom[weave]{ { sigil; slot; brace } ~> !parse(field) & (coral ~ sage ~ amber) }<notation>
-  verb_cabinet     = !cabinet[indexed]{ { cluster; row; verb } & (lateral ~ expanded) ~> *receipt(foot) }<dispatch>
+^"built"{
+  .note: "app commit first; live means carried and deployed by 2026-12-23, local means committed only"
+  paper = `67f4136, live. Words are slips, marks stand beside them, a container has the shape of its braces, a join wears its mark.`
+  film = `1fe2c00, live. The more a word weighs in its line, the less of the table shows through it.`
+  tables = `47568b3, live. Plaster, stage, threads, shell, husk. Each brings a ground, an ink, a light, and the words an image prompt says it in.`
+  edge = `aa50d57, live. Open, a wall, or a mat. What a line has lost lies behind the mat until a tap puts it back.`
+  empty = `443f801, live. An empty table offers a slip to write on, a few lines to pick up, and the tables.`
+  typeset = `12723a9, live. The line as a page of type: words share edges and baselines, marks hang in the margin, and a word dragged over the page opens its row and rewrites the line.`
+  loose = `e7022b0, live. Two taps on the table write a word that no line holds yet.`
+  look_tray = `0c108c6, local. Every table in every frame, as small pictures. Pointing tries one on, a press keeps it, and a link can say it.`
+  book_face = `c4d8370, local. Newsreader for words and mono for marks. Letter widths are read from the font files, and a test holds them there.`
+  pictures = `1ccdfdf, local. A picture makes its word a print, with the word as its caption. It is kept by the word, in this browser, and is never uploaded.`
 }[reg=facet]
 
-^"menu_topology"{
-  instrument_rack = { &spw, ^story, $debug, #>query }.{ .node, ?filter, ~map }.{ @color, !reflex }
-  node_panel      = { .make, @select, ?inspect }.{ ^prompt, ^arrange }.{ $store, ~feel, !move }
-  register_tray   = { @edit, ^prompt, ?inspect }
-  verb_cabinet    = moment_lead ~> contiguous_category_cluster ~> lateral_turn ~> *receipt(foot)
-  prompt_targets  = { *midjourney, *concept_art, .spw } & { !copy, !stage, ~refresh, @spw }
+^"reach"{
+  .note: "the one idea the next pieces share: where a setting sits"
+  word = `Kept by the word. It lasts through an edit, a reorder, another line that says the word, and a rename on the canvas. Pictures do this now; painted color is next.`
+  alike = `Every word like this one: the same word, the same mark, the same depth.`
+  held = `What a body holds, down to a wall that lets only a share through.`
+  line = `Kept with the line, as rules in its address.`
+  canvas = `The look: table, frame, face, layout, film or paper, marks. A link may carry it. What the line says never depends on it.`
+  device = `What a reader brings stays with them: pictures, a table of their own, the choices they keep.`
+  card = `A word's card says what the word wears and which of these it comes from, and takes each off there.`
+  shown_first = `Before a press, dashed rings show every word a change would take.`
 }[reg=facet]
 
-^"physics_regime"{
-  authored_sovereignty = { node_anchor, hand_pin, flight } ~> !refuse[cluster_pull]
-  kinship_key          = colorindex ~ lead_sigil
-  constellation_law    = (beyond_ideal ~> cohesion_inward) & (within_gutter ~> separation_outward)
-  wall_absorption      = edge_contact ~> velocity_scale(0.38) & !refuse[sharp_ricochet]
-  scene_coupling       = { field, parlour, hall, carnival, hush } ~> { %cohesion, %heat, =light }
+^"color"{
+  .note: "color answers a question, or it stays out of the way; not built"
+  asks = #{ mark: "what each word does", same_word: "where it comes back", depth: "how far in it lies", order: "which comes first", weight: "how much it holds", mine: "painted by hand" }
+  legend = `The swatches are the answers, with names and counts. Pressing one lets its words stand out while the rest step back. Pressing it again puts them back.`
+  when = #{ always: "a map", touched: "pointing at or picking a word lights its kind", in_turn: "stepped by hand, never by itself" }
+  drawn = `A highlighter behind the word, so it reads on film and on a page of type. No glow, and no ring around the page.`
+  kept = `Painted color belongs to its word, as a picture does.`
 }[reg=facet]
 
-^"next_horizon"{
-  ~#note: "Four abstract evolution tracks primed for subsequent passes once browser stills are reviewed."
+^"layers"{
+  order = #[ `word`, `body`, `line`, `frame`, `room` ]
+  membrane = `A pair of braces lets a share of an effect through. The frame is the outermost pair.`
+  radius = `Each mark reaches a distance of its own. Past it an effect is nothing, not merely small.`
+  front = `What is being read stands on paper. The rest stays on film. What has left the line lies behind the mat.`
+  forms = `A probe opens and changes nothing. A measure reads out a number. A reference points past the frame. Draw each as what it does.`
+}[reg=facet]
 
-  h1_material_grounds = .field[skin]{ limestone, vellum, slate, enamel } & (contrast_invariant ~> dark_node_ink)
-  h2_cluster_membranes = %cluster[loose] ~> ^halo[dashed]{ soft_contour ~ authored_well }
-  h3_still_choreography = { =labels[hidden]; tuck_chrome; aspect_frame } ~> ^seed(sref ~ iw) & *concept_art(sheet)
-  h4_live_operad_binding = !stage(organ[mode]{ body }<lens>) ~> (canvas_edit ~> live_ui_posture)
+^"matrix"{
+  .note: "proposed; written so it can be tested before it is felt"
+  cells = `Twelve marks by twelve. C(i, j) counts how often marks i and j stand together in the line or the file.`
+  zero = `T holds the pinned frame's own counts. With none pinned it is what chance gives: row times column over the total.`
+  pull = `P = log((C + s) / (T + s)), held between -1 and 1. Two marks written together more often than in the pinned frame draw together, and less often, they part.`
+  force = `For each pair: P, times the share left after every wall between them, times a fall-off that ends at the mark's radius.`
+  repeat = `One pure step on a fixed clock, from the line, the pinned frame and a seed. The same start ends in the same place, so a run can be replayed, checked and passed on.`
+  season = `A pinned frame can hold for a fortnight and be let go on the 13th or the 26th.`
+}[reg=facet]
+
+^"handles"{
+  .note: "proposed"
+  names = `A handle names a script, which is a short run of rules.`
+  apply = `Scripts go on in order, each with its reach.`
+  discharge = `Takes its changes off one at a time, last first, so each can be watched as it leaves.`
+  reset = `Takes everything off at once.`
+  carry = `The stack is itself a line of Spw, so a link can say it.`
+}[reg=facet]
+
+^"supports"{
+  .note: "pictures that do a job; how to ask for them is @asset_prompts, canvas_tables"
+  ground = `Works today: seen from above, even light, a quiet middle, clearly dark or clearly pale.`
+  frame = `Works today once it is cut into corners and sides.`
+  relief = `Not tried. Height in greys, so a heavy word can press a dent and one light can rake across it.`
+  light = `Not tried. Only light and its shadow, laid over any ground.`
+  bloom = `Not tried. The black shape a mark would leave on wet paper.`
+  surface = `Not tried. One drawn surface behind the words that takes a little color from what lies on it and dips under what is heavy, redrawn only when something moves, with today's picture as its fallback.`
+}[reg=facet]
+
+^"order"{
+  n1 = `Your own picture as the table: its ink chosen from how light it is, and the picture quieted only as far as the words need.`
+  n2 = `Color as a question, with its reach and when it shows.`
+  n3 = `What a word wears, said on its card.`
+  n4 = `The sheet saved as a picture in set shapes, then type sizes and line length as words.`
+  n5 = `The ground as one drawn surface.`
+  n6 = `Membranes, radii and the matrix, as a choice beside today's physics.`
+  n7 = `Handles: apply, discharge, reset.`
+  n8 = `Probes, measures and references drawn as what they do; then lamps, projections, and telling a line step by step.`
+}[reg=facet]
+
+^"rules"{
+  r1 = `Words first. A mark stands beside its word.`
+  r2 = `Nothing leans unless its mark says so.`
+  r3 = `No drawn line runs through a word.`
+  r4 = `Dashed means not settled: a trial, a preview, an empty place.`
+  r5 = `Pointing tries and pressing keeps, and what was there before can be put back.`
+  r6 = `A choice lives in the look, the feel card or the payload, never on a route of its own.`
+  r7 = `How a line is drawn never changes what it says.`
+  r8 = `Ink is measured from painted pixels, on every table.`
+  r9 = `The ground may be rendered. The figure is drawn by the creator.`
+}[reg=facet]
+
+^"from_the_cockpit"{
+  .note: "what of 2026-12-22 still holds; the nine interface expressions live in @factshift_anatomy"
+  ground = `The limestone field and its dot grid are gone. h1, material grounds, landed as the five tables.`
+  housing = `The page's own tools are still dark plates with a thin bright edge, on every table.`
+  menus = `A menu row still opens with its mark, and the mark is always followed by its word.`
+  kinship = `%cluster still gathers loose words that share a color or a mark, and never moves a seat a line gave.`
+  expressions = `The nine interface expressions still parse and still seed prompts. The field's now describes the table it is on.`
+  h2_cluster_membranes = `Open, and wider now: see layers and matrix.`
+  h3_still_choreography = `Open. Its plain form is n4, the sheet saved as a picture.`
+  h4_live_operad_binding = `Open.`
 }[reg=facet]
 
 ^"measures"{
-  %cockpit_operads {
+  %tables {
     kind = "objective"
-    source = "workers/factshift-center/app/src/ts/spw/prompt-packet.ts INTERFACE_ANATOMY"
-    value = 9
-    unit = "parse-verified operads"
+    source = "workers/factshift-center/app/src/ts/simulation/view/tables.ts TABLES"
+    value = 5
+    unit = "tables, each with a mat of its own"
   }
-  %composition_joins {
+  %look_choices {
     kind = "objective"
-    source = "workers/factshift-center/app/src/ts/spw/prompt-packet.ts CompositionJoin"
-    value = 4
-    unit = "algebraic joins (~>, &, ~, crawl)"
-  }
-  %wall_velocity_multiplier {
-    kind = "objective"
-    source = "workers/factshift-center/app/src/ts/simulation/forces.ts DEFAULT_BOUNDING_VELOCITY_MULTIPLIER"
-    value = 0.38
-    unit = "bounce retention ratio"
+    source = "workers/factshift-center/app/src/ts/simulation/view/looks.ts LOOK_CHOICES"
+    value = 6
+    unit = "choices one look names: table, frame, type, layout, slips, marks"
   }
   %app_unit_tests {
     kind = "objective"
-    source = "npm --prefix workers/factshift-center/app test (2026-12-22, rev 0784b57)"
-    value = 277
+    source = "npm --prefix workers/factshift-center/app test (2026-12-23, rev 1ccdfdf)"
+    value = 361
     unit = "passing tests"
   }
 }
 
+#>wonder_factshift_reach
+?["When a setting can sit on a word, a body, the line or the canvas, does a reader see where it sits before they are surprised by how far it went?"]{
+  #:depth #!cognitive ~#lens(comparison)
+  ~#with: @looks @picture_book
+  ~#taste: "Show the words a change would take, dashed, before it is made. Say where it sits in the same words everywhere."
+  ~#hypothesis: "Dashed rings before a press do more than any label after it."
+  ~#expect: "Today a color painted on a word is lost at the next edit, and nothing says so."
+  ~#tension: "A preview on every hover can become the noise the creator asked to remove."
+}
+
+#>wonder_factshift_color_question
+?["Which question do people ask of a line first: what does it do, where does it come back, how deep is it, or how much does it hold?"]{
+  #:depth #!cognitive ~#lens(inquiry)
+  ~#taste: "One question at a time, asked in words, answered in color."
+  ~#expect: "The color tool today offers thirteen swatches and counts, and does not say what a color means."
+}
+
+#>wonder_factshift_pinned_zero
+?["Which frame deserves to be the zero: the one a reader pins, a whole corpus, or chance?"]{
+  #:depth #!computational ~#lens(comparison)
+  ~#hypothesis: "A pinned frame makes the pull personal: the canvas leans where this line departs from that one."
+  ~#tension: "Counts from one short line are few, so s must be large enough that one pair does not look like a law."
+}
+
 #>wonder_factshift_cluster_membranes
-?["Should emergent %cluster constellations render faint dashed topographic halos around loose sibling tokens, or keep empty negative-space gutters so only authored braces carry drawn perimeters?"]{
+?["Should emergent %cluster constellations render faint dashed halos around loose sibling words, or keep empty space so only written braces carry drawn walls?"]{
   #:depth #!spatial ~#lens(comparison)
   ~#with: @cluster_physics @particle_animism @navigation_physics
-  ~#taste: "Reserve crisp recessed wells for authored braces; test whether subtle dashed kinship halos clarify color clusters or add visual noise."
-  ~#hypothesis: "A low-opacity halo that appears only while =contrast[high] or during @color selection keeps everyday drafting calm while making kinship boundaries inspectable on demand."
-  ~#expect: "Currently %cluster acts purely through velocity cohesion and gutter separation with 0 drawn SVG envelopes around loose clusters."
-  ~#tension: "Too many nested perimeters flatten the visual hierarchy between authored ^vessel chambers and emergent loose groups."
+  ~#taste: "Keep pressed wells for written braces. A halo is worth trying only while someone is asking about color."
+  ~#hypothesis: "A faint halo shown only while the color tool is open keeps everyday writing calm and makes kinship readable on demand."
+  ~#expect: "Today %cluster draws loose words together and apart and paints nothing around them."
+  ~#tension: "Too many nested outlines flatten the difference between a wall someone wrote and a group that happened."
   !probe{ "rg -n 'clusterForce|region-body' workers/factshift-center/app/src/" }
   $%[clusters.gutterLegibility, clusters.perimeterNoise, clusters.stillSeedClarity]
 }
 
 #>wonder_factshift_self_modifying_operads
-?["When an author stages a component operad onto the drafting field via !stage and edits its [mode] or <lens> node on the canvas, should that mutation live-bind back into the real interface component?"]{
+?["When an author stages an interface expression onto the canvas and edits its [mode] or <lens>, should that change reach back into the real interface?"]{
   #:depth #!computational ~#lens(inquiry)
   ~#with: @prompt_packet @factshift_anatomy @context_inertia
-  ~#taste: "Let the canvas inspect and reshape its own organs through the exact same grammar it uses for ideas, while keeping cancel/undo reversible."
-  ~#hypothesis: "Two-way binding on safe posture modes (e.g., ^vessel[folded] toggling brace folds, .field[still] toggling =labels[hidden], *rack[collapsed] collapsing the mode rail) turns the prompt workbench into a reflexive Spw cockpit."
-  ~#expect: "Currently !stage projects any pivoted or composed operad onto the simulation via setHeldLine() without mutating live UI posture back from node edits."
-  ~#tension: "Accidental live chrome mutation while brainstorming concept art could disorient the hand unless explicitly opted into via =bind[reflexive]."
+  ~#taste: "Let the canvas inspect and reshape its own parts through the grammar it uses for ideas, and keep undo close."
+  ~#hypothesis: "Binding only safe postures (a well folded, labels hidden, the rack collapsed) turns the prompt card into a mirror that can be pushed."
+  ~#expect: "Today !stage lays any pivoted or composed expression on the table through setHeldLine(), and nothing returns."
+  ~#tension: "Moving the interface by accident while brainstorming would lose the hand, so it would have to be opted into."
   !probe{ "rg -n 'stageBtn|setHeldLine' workers/factshift-center/app/src/js/ui/prompt-card.ts" }
   $%[operads.roundtripSafeModes, operads.accidentalChromeShifts, operads.pivotDiscovery]
 }

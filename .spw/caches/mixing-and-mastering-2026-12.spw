@@ -50,6 +50,13 @@ summary = `Mixing gives every layer one job. Mastering is a single pass over the
   order = `Take a layer away first. Add one only when the row above it is already doing its job.`
 }[reg=facet]
 
+^"applied"{
+  .note: "2026-12-23"
+  site = `Blur, resting rings, seam rails and gloss are gone. Depth is one lamp, one veil and one shadow, all from the place table.`
+  canvas = `On factshift.center film is the fader: the more a word weighs in its line, the less of the table comes through it. What is picked goes onto solid paper, and the rest dips.`
+  type_page = `On a page of type there is no paper at all. Size, weight and margin carry the level, which is mixing with type alone.`
+}[reg=facet]
+
 ^"probes"{
   #>wonder_mute
   ?["Mute one layer at a time. Which one does nobody miss?"]

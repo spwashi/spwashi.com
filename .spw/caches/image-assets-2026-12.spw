@@ -30,6 +30,7 @@ expression = ~drawer[2026_12]{ grounds & cutouts & scenes & strips }<page>
   grounds = `public/images/assets/grounds/ground-<name>.webp: 22 seamless tiles, one per section. The pairing is in public/css/tokens/surfaces.css. A page sets nothing but its data-spw-surface.`
   cutouts = `public/images/assets/cutouts/cutout-<name>-{thumb,display}.webp: 39 pieces of the creator's lettering and drawing, upright, on clear ground. Each sidecar holds the words on the paper, a branch, a door, and one draft question.`
   frames = `public/images/assets/motifs/regional-remix-<material>-<shape>.webp: the same materials as page furniture.`
+  tables = `workers/factshift-center/app/src/images/: five grounds and five mats for the canvas, with tables.spw saying what each was cut from.`
   tool = `scripts/cut-render.mjs cuts a tile, a growable frame, or stickers from a render.`
 }[reg=facet]
 
@@ -72,6 +73,7 @@ expression = ~drawer[2026_12]{ grounds & cutouts & scenes & strips }<page>
   fasteners = `Tape, thread, a brass brad, a pin, a stitch. Cutouts need something that holds them down.`
   night_grounds = `Lime plaster, raw silk, nacre and corn husk by lamplight. The pale tiles go muddy under a dark veil.`
   curtains = `The painted stage with its curtain closed, parted, and tied back, for the film room.`
+  canvas = `Frames with ornament in the corners only, light on a bare wall, quiet grounds seen from above. The prompts are in asset-prompts-2026-12.spw, canvas_tables.`
   brief = `Flat view, one soft light from above, no words, no people, one material per picture. Say in the sidecar who made it and with what.`
 }[reg=facet]
 

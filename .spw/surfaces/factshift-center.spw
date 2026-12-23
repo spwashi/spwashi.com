@@ -9,7 +9,7 @@ expression = factshift[center]{ground.tool.line.node.page}<examination>
 
 summary = #[
   `factshift.com is the prototype; factshift.center examines which concepts a particular set of physics can represent. A held line of Spw is the specimen.`,
-  `The screen keeps factshift.com's ground: a frame of work with chrome at its corners, each corner one job.`,
+  `The canvas is a table that runs to the window's edge, with chrome at its corners, each corner one job. The table's material and its frame are a reader's choice, and the line never depends on them.`,
   `A tool is a handle, a lens and a window. The nub steps through it in three levels: the tool menu, a tool's cards, a card's controls.`,
   `A behavior either primes a concept (names what would happen, the line unchanged) or actualizes it (writes the line, or a change the line or the address can say back).`,
   `A line lays out as it reads, top to bottom, its slots stacked in the order it writes them; ties say what applies to what and what refers to the whole reading.`,
@@ -42,6 +42,8 @@ contents = #[
   bottom_right = `what you hold: the held line, and on an entered page the way back up (↑ and the parent line).`
   edge_rails = `Carried in dbdb3364 (edge-scrub.ts): the page's left margin is the where rail (thread) and the right margin is the how rail (parts). Ending in the dead zone commits nothing.`
   frame = `the work: the canvas, and the open tool held by its handle.`
+  table = `Since 2026-12-23 the canvas fills the window and is one of five materials, each with its own ink and light (view/tables.ts). A word is written on film the table shows through, the less the more the word weighs; the line's own word and whatever is picked are on paper.`
+  edge = `open, none; box, a wall what is on it stays inside; mat, a border what has left the line lies behind (canvas-edge.ts). A link can say all of a look: ?look=husk.mat.book.typeset.`
 }[reg=facet]
 
 ^"tool"{
@@ -155,6 +157,11 @@ contents = #[
   d_2026_10_30_terms = `primed and actualized are the creator's terms for the two halves of a behavior`
   d_2026_11_09_labels = `"midjourney often interprets the empty braces as a malformed permutation, so the body label should be toggleable"`
   d_2026_11_09_body = `"{ } body should be replaced with something that doesn't use braces and uses stronger visual or material cues"; "label positioning and typography should be considered"`
+  d_2026_12_23_edge = `"it should be possible to choose whether there is frame/canvas differentiation"; "sometimes it can help convey the sense of nodes in a box, other times, it may be a helpful way to convey nodes that have exited scope but are behind the frame"`
+  d_2026_12_23_marks = `"accessible modes with less icon reliance in favor of typographically-considerate alignment physics"; "the icons currently feel visually noisy IMO, and I wonder about more translucence for identifiers"`
+  d_2026_12_23_look = `"it should be easier to configure the frame and canvas texture or theme"`
+  d_2026_12_23_design = `"I'm interested in exploring typography more, and I wonder about making factshift.center also useful for design"`
+  d_2026_12_23_state = `"token or expression local node and canvas state should be considered"; "cognitive tooling value of color mode and its associated spread of settings application"; "activation modes for element salience"; "consider UX around adding images to a node"`
 }[reg=facet]
 
 ^"readings"{
@@ -171,7 +178,7 @@ contents = #[
   join_wording = `The link card reads a@b as "the viewer situated at the subject", and the domain pages read ecestudent@ece.120 as a student situated in a course. The creator's reading is that a is the context regarding b. Which wording the canvas and the copy take is the creator's.`
   nested_order = `In a body that holds a nested expression, plain parts stack in a column and the nested box sits beside them, so written order breaks.`
   sizes = `A kept container's size and place are canvas pixels, not shares of the line's column, so a much narrower window can misplace it.`
-  loose_nodes = `A node added with ↑ is loose: it does not join the line by a drop, so an entered page with nothing inside has nothing to drag into an empty slot.`
+  loose_nodes = `Closed 2026-12-23: a loose word let go inside a body is written into the line (free-drop.ts), and on a page of type the row opens for it first.`
   second_reader = `line-anatomy.ts is a second reader beside the workbench. The plan's next cut draws the workbench reader's outline and keeps line-anatomy until that projection can say the line back.`
   global_heat = `2026-11-26 audit (@ecosystem_audit): the d3 simulation runs on one global alpha plus continuous entropyForce kicks, so waking one frame leaks motion into settled siblings. Target: port spw.quest/src/physics.js per-frame warm/cool clocks (P1).`
   horizontal_collisions = `2026-11-26 audit: body-gestures.ts 24px side-edge resize and #held-expressions horizontal swipe collide with horizontal rails and any brace-rim aperture. Target: corner-only resize and retire #held-expressions horizontal swipe (P0).`
@@ -183,6 +190,7 @@ contents = #[
 # About this file
 operation = "align"
 fixity = "tending"
+updated = "2026-12-23, against the app at 1ccdfdf: the table, its edge, the creator's December words, and the loose word that can now join"
 source = "creator, 2026-10-30: expand on the factshift ui model in the .spw tree related to these plans. Read against the app at 99c10e6 (gitignored here; its source paths are named in backticks, not cited)."
 
 # Handles, by role. Declared last.
@@ -204,3 +212,4 @@ source = "creator, 2026-10-30: expand on the factshift ui model in the .spw tree
 @aperture_cache: ~"../caches/factshift-aperture-rederivation-2026-11.spw"
 @roundtrip_cache: ~"../caches/ecosystem-roundtrip-architecture-2026-11.spw"
 @ecosystem_audit: ~"../audits/ecosystem-planes-pivots-ontologies-2026-11.spw"
+@design_direction: ~"../caches/factshift-abstract-design-direction-2026-12.spw"
