@@ -22,6 +22,7 @@
 @pnc_series: ~"../production/post-nut-clarity/series.spw"
 @pnc_dragon: ~"../production/post-nut-clarity/city-dragon.spw"
 @design_folios: ~"../../design/folios/index.html"
+@folio_composition: ~"./folio-lore-materials-2026-12.spw"
 @design_materials: ~"../../design/materials/index.html"
 @design_theme: ~"../../design/theme/index.html"
 @topics_craft: ~"../../topics/craft/index.html"
@@ -50,6 +51,7 @@ expression = (conversation)[open_turn]{ mark; light; table; carry } ~> ^pockets{
     honeycomb = .{ trope = pattern ; pie = baize   ; cut = empty_cell   ; heat = yields    }[reg=facet]
   }[reg=facet]
   pass_rule = every_pocket ~> { enter; try_one_move; keep_local | release }
+  ~#note: "Creator feedback on the literal Visual DJ framing is cached at @folio_composition. Carry the relationships between marks, cut, and light into the corridor. The public name and visual treatment remain a design question."
 }[reg=facet]
 
 ^"mindful_pockets"{
@@ -94,7 +96,7 @@ expression = (conversation)[open_turn]{ mark; light; table; carry } ~> ^pockets{
   #:depth #!pragmatics ~#lens(comparison)
   ~#with: @video_notes @healing_process @pnc_dragon @design_materials
   ~#hypothesis: "Distinct pockets linked by one shared material-and-turn loop let visitors enter at their own comfort level (reading, mixing light, playing a table turn, or hiring) without collapsing personal identity, fictional satire, and client craft."
-  ~#tension: "Separate pockets require clear cross-page doors (like living-edges -> Visual DJ -> RPG table) so the site still feels authored by one person."
+  ~#tension: "Separate pockets require clear cross-page doors (like living-edges -> folio composition -> RPG table) so the site still feels authored by one person."
   ~#expect: "Every living-material card on /design/materials/#living-edges, /topics/craft/#visual-dj, and /play/rpg-wednesday/#material-table links cleanly across the loop with zero broken anchors."
   ~#probe(read)
   !probe{ "Trace one material (resin) across design/materials/index.html#living-edges, topics/craft/index.html#visual-dj, play/rpg-wednesday/index.html#prop-resin, and play/pie/studio/#brief-ember." }

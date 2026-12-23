@@ -9,6 +9,9 @@ fixity = "tending"
 @seed: ~"../../public/images/assets/folios/folio-character-seed-lore-land.spw"
 @arrows: ~"../../public/images/assets/folios/folio-boon-land-arrows-teal-stripes.spw"
 @mixer: ~"../../public/images/assets/folios/folio-honk-mixing-board.spw"
+@craft: ~"../../topics/craft/index.html"
+@material_physics: ~"../conventions/material-physics.spw"
+@practice: ~"./conversational-flow-2027-practice-2026-12.spw"
 
 ^"reading"{
   status = `Interpretation from the scans, not a claim of lore.land canon.`
@@ -17,4 +20,26 @@ fixity = "tending"
   mixer = `Sigil sliders feed a drawn tower. Consider operators as adjustable influences on a scene: which voice rises, what stays in the background, and what a reader can return to.`
   room = `lore.land already has windows, rooms, gatherings and passages. Try these as scene questions using existing room signatures before inventing a new canon category.`
   probe = `Follow one character seed through a room, a shared object, and a passage; ask what changed and whether the next room can receive it without explanation.`
+}[reg=facet]
+
+#>folio_composition_preference
+^"creator_feedback"{
+  source = "Creator conversation, 2026-12-22"
+  quote = "the visual DJ concept feels a bit on-the-nose"
+  subject = @craft
+  status = "Open design judgment"
+  observation = `The craft bench grew out of a hand-drawn Honk mixing board. Its public title, deck labels, crossfader, and invitations repeat that reference. The underlying operations compose scanned art, cut geometry, generated grounds, and lighting.`
+  scope = `The creator expressed a preference about the concept and requested that it be cached. The precise naming, layout, and eventual disposition of the controls remain open.`
+}[reg=facet]
+
+^"composition_direction"{
+  expression = { @seed & @arrows & @mixer } ~> (composition){ crop; cut; light } ~> *print{ provenance, arrangement }
+  hypothesis = `The musical reference can guide the relationships between layers, intervals, repetition, and variation. Let each scan retain its own visual vocabulary and let the composition reveal the connection.`
+  first_read = `Give the composed image room to stand as artwork. Offer a few distinct source, cut, and light choices in a quieter apparatus.`
+  naming = `Consider studies, cuts, source sheets, illumination, and composition as descriptive labels. Derive the eventual name from the artwork and the purpose of the bench.`
+  practical_effect = `A seam makes a repair legible. A window can isolate a signature. Interleaving can change reading order. A repeated cell can expose an omission. Changes in light let a reader examine each effect.`
+  continuity = `Preserve scan source links, repeatable arrangements, local file handling, export, and the existing deep-link entry point when refining the presentation.`
+  cross_page = `Echo the chosen cut, shape, or light in other pages through relevant images and concrete interaction. The shared motif can operate without repeating the studio's name or turning every page into a mixing metaphor.`
+  probe = `Compare the current craft section and a quieter composition-first version at desktop and pocket widths. Ask whether the artwork attracts attention on its own, whether the controls explain their effect, and whether the relation to the original folios is still perceptible.`
+  ref = @material_physics
 }[reg=facet]
