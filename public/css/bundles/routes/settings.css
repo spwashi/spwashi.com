@@ -26,49 +26,20 @@
   --settings-pad-block: clamp(1.2rem, 3vw, 2rem);
   --settings-gap: var(--space-md, 1.25rem);
 
-  /* The "control" operator (action/pragma) colors dominate */
-  --settings-accent: var(--op-action-color, hsl(180 100% 22%));
-  --settings-accent-soft: var(--op-action-bg-soft, rgba(230, 248, 248, 0.72));
+  /* One set of values: the place already knows day from night. A control wears
+     the room's signal; an operator's own hue stays on its mark. */
+  --settings-accent: var(--place-signal);
   --active-op-color: var(--settings-accent);
-  --settings-panel-bg: color-mix(in srgb, var(--surface-panel-strong, rgba(255, 255, 255, 0.94)) 96%, var(--settings-accent-soft) 4%);
-  --settings-panel-bg-quiet: color-mix(in srgb, var(--surface-panel, rgba(255, 255, 255, 0.84)) 94%, transparent);
-  --settings-control-bg: color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.94)) 92%, var(--settings-accent-soft) 8%);
-  --settings-control-bg-active: color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.94)) 84%, var(--settings-accent) 16%);
-  --settings-control-line: color-mix(in srgb, var(--line-strong, rgba(0, 128, 128, 0.34)) 58%, var(--line, rgba(14, 18, 20, 0.14)) 42%);
-  --settings-control-line-soft: color-mix(in srgb, var(--settings-control-line) 64%, transparent);
-  --settings-ink-strong: var(--ink-strong, rgba(14, 18, 20, 0.96));
-  --settings-ink: var(--ink, rgba(14, 18, 20, 0.92));
-  --settings-ink-soft: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 84%, var(--settings-accent) 16%);
-  --settings-muted: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 78%, transparent);
-
-  /* Force the background to slightly distinguish from standard reading routes */
-}
-
-/* Dark theme specific background tint */
-:where(html[data-spw-color-mode="dark"] body[data-spw-surface="settings"]) {
-  --settings-panel-bg: color-mix(in srgb, var(--surface-panel-strong, rgba(30, 38, 44, 0.95)) 94%, var(--settings-accent) 6%);
-  --settings-panel-bg-quiet: color-mix(in srgb, var(--surface-panel, rgba(24, 31, 36, 0.9)) 94%, transparent);
-  --settings-control-bg: color-mix(in srgb, var(--surface-strong, rgba(25, 32, 37, 0.92)) 90%, var(--settings-accent) 10%);
-  --settings-control-bg-active: color-mix(in srgb, var(--surface-strong, rgba(25, 32, 37, 0.92)) 78%, var(--settings-accent) 22%);
-  --settings-control-line: color-mix(in srgb, var(--settings-accent) 44%, rgba(255, 255, 255, 0.18) 56%);
-  --settings-control-line-soft: color-mix(in srgb, var(--settings-control-line) 72%, transparent);
-  --settings-ink-soft: color-mix(in srgb, var(--ink, rgba(228, 235, 232, 0.92)) 78%, var(--settings-accent) 22%);
-  --settings-muted: color-mix(in srgb, var(--ink, rgba(228, 235, 232, 0.92)) 78%, transparent);
-  background: color-mix(in srgb, var(--bg, #1e2429) 85%, #000 15%);
-}
-
-@media (prefers-color-scheme: dark) {
-  :where(html[data-spw-color-mode="auto"] body[data-spw-surface="settings"]) {
-    --settings-panel-bg: color-mix(in srgb, var(--surface-panel-strong, rgba(30, 38, 44, 0.95)) 94%, var(--settings-accent) 6%);
-    --settings-panel-bg-quiet: color-mix(in srgb, var(--surface-panel, rgba(24, 31, 36, 0.9)) 94%, transparent);
-    --settings-control-bg: color-mix(in srgb, var(--surface-strong, rgba(25, 32, 37, 0.92)) 90%, var(--settings-accent) 10%);
-    --settings-control-bg-active: color-mix(in srgb, var(--surface-strong, rgba(25, 32, 37, 0.92)) 78%, var(--settings-accent) 22%);
-    --settings-control-line: color-mix(in srgb, var(--settings-accent) 44%, rgba(255, 255, 255, 0.18) 56%);
-    --settings-control-line-soft: color-mix(in srgb, var(--settings-control-line) 72%, transparent);
-    --settings-ink-soft: color-mix(in srgb, var(--ink, rgba(228, 235, 232, 0.92)) 78%, var(--settings-accent) 22%);
-    --settings-muted: color-mix(in srgb, var(--ink, rgba(228, 235, 232, 0.92)) 78%, transparent);
-    background: color-mix(in srgb, var(--bg, #1e2429) 85%, #000 15%);
-  }
+  --settings-panel-bg: var(--surface-panel-strong);
+  --settings-panel-bg-quiet: var(--surface-panel);
+  --settings-control-bg: color-mix(in oklab, var(--surface-strong) 95%, var(--settings-accent));
+  --settings-control-bg-active: color-mix(in oklab, var(--surface-strong) 84%, var(--settings-accent));
+  --settings-control-line: color-mix(in srgb, var(--line-strong) 58%, var(--line) 42%);
+  --settings-control-line-soft: color-mix(in srgb, var(--settings-control-line) 68%, transparent);
+  --settings-ink-strong: var(--ink-strong, var(--ink));
+  --settings-ink: var(--ink);
+  --settings-ink-soft: color-mix(in srgb, var(--ink) 84%, var(--settings-accent) 16%);
+  --settings-muted: color-mix(in srgb, var(--ink) 78%, transparent);
 }
 
 /* ==========================================================================

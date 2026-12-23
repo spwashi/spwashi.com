@@ -10,7 +10,8 @@
      deep     the material in shadow: header, footer, night
 
    A page names its section once, in body[data-spw-surface]; the values land on
-   the root so tokens computed there can see them. Night is the same material
+   the root so tokens computed there can see them. Math and film are topics with
+   rooms of their own, so they are found by data-spw-route-family. Night is the same material
    with the lamp turned down, so it is mixed here and never written twice. To
    try another material on a section, change its line and look at the page.
    Direction: .spw/caches/render-season-2026-12.spw. Tiles: images/assets/grounds.
@@ -97,7 +98,7 @@ html:root:where(:has(> body:is([data-spw-surface="software"]))) {
 }
 
 /* math: a line that branches and keeps its count */
-html:root:where(:has(> body:is([data-spw-surface="math"]))) {
+html:root:where(:has(> body:is([data-spw-surface="math"], [data-spw-route-family~="math"]))) {
   --place-tile: url("/public/images/assets/grounds/ground-violet-threads.webp");
   --place-tile-size: 34rem;
   --place-ground: #4b3558;
@@ -249,3 +250,22 @@ html:root:where(:has(> body:is([data-spw-surface="coordination"], [data-spw-surf
   --place-spark-day: #50643f;
   --place-sheet-day: #faf6eb;
 }
+
+/* film: warm, slow, and lit from behind */
+html:root:where(:has(> body:is([data-spw-route-family~="cinematic"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-amber-syrup.webp");
+  --place-tile-size: 38rem;
+  --place-ground: #8a5216;
+  --place-deep: #2b1406;
+  --place-signal-day: #84400c;
+  --place-spark-day: #34605c;
+  --place-sheet-day: #fbf3e2;
+}
+
+/* A visitor who picks a resonance in Settings picks the ink. The room keeps its
+   material, and the default, situate, leaves both to the room. */
+html:is([data-spw-palette-resonance="hand"], [data-spw-palette-resonance="craft"]) { --active-op-color: var(--op-object-color); }
+html:is([data-spw-palette-resonance="lattice"], [data-spw-palette-resonance="software"]) { --active-op-color: var(--op-ref-color); }
+html:is([data-spw-palette-resonance="inquiry"], [data-spw-palette-resonance="math"]) { --active-op-color: var(--op-probe-color); }
+html:is([data-spw-palette-resonance="ludic"], [data-spw-palette-resonance="play"]) { --active-op-color: var(--op-binding-color); }
+html:is([data-spw-palette-resonance="studio"], [data-spw-palette-resonance="author"]) { --active-op-color: var(--op-surface-color); }

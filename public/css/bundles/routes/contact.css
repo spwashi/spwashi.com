@@ -18,120 +18,44 @@
    ========================================================================== */
 
 [data-spw-surface="contact"] {
-  --contact-bg: hsl(42 40% 95%);
-  --contact-bg-deep: hsl(38 30% 89%);
-  --contact-bg-field: hsl(44 34% 97%);
+  /* One set of values. The place (tokens/surfaces.css) already knows day from
+     night; these names only say what each color is for on this page. */
+  --contact-bg: var(--bg);
+  --contact-bg-deep: var(--bg-deep);
+  --contact-bg-field: var(--bg-field);
 
-  --contact-surface: rgba(255, 252, 248, 0.84);
-  --contact-surface-strong: rgba(255, 253, 250, 0.95);
-  --contact-surface-soft: rgba(247, 242, 235, 0.74);
+  --contact-surface: var(--surface);
+  --contact-surface-strong: var(--surface-strong);
+  --contact-surface-soft: var(--surface-soft);
 
-  --contact-ink: rgba(28, 24, 22, 0.94);
-  --contact-ink-soft: rgba(28, 24, 22, 0.70);
-  --contact-ink-mid: rgba(28, 24, 22, 0.54);
-  --contact-ink-faint: rgba(28, 24, 22, 0.32);
+  --contact-ink: var(--ink);
+  --contact-ink-soft: var(--ink-soft);
+  --contact-ink-mid: var(--ink-mid);
+  --contact-ink-faint: var(--ink-faint);
 
-  --contact-line: rgba(56, 43, 35, 0.14);
-  --contact-line-strong: rgba(116, 82, 63, 0.26);
+  --contact-line: var(--line);
+  --contact-line-strong: var(--line-strong);
 
-  --contact-accent: var(--semantic-accent, hsl(186 34% 34%));
-  --contact-accent-2: hsl(330 28% 40%);
-  --contact-accent-3: hsl(40 56% 48%);
+  --contact-accent: var(--semantic-accent, var(--place-signal));
+  --contact-accent-2: var(--place-spark);
+  --contact-accent-3: color-mix(in oklab, var(--place-signal), var(--place-spark));
+  --contact-accent-soft: color-mix(in srgb, var(--contact-accent) 9%, transparent);
+  --contact-accent-2-soft: color-mix(in srgb, var(--contact-accent-2) 9%, transparent);
+  --contact-accent-3-soft: color-mix(in srgb, var(--contact-accent-3) 7%, transparent);
 
-  --contact-accent-soft: hsla(186, 34%, 34%, 0.08);
-  --contact-accent-2-soft: hsla(330, 28%, 40%, 0.08);
-  --contact-accent-3-soft: hsla(40, 56%, 48%, 0.10);
-
-  --contact-frame-shadow:
-    0 1px 3px rgba(39, 24, 15, 0.04),
-    0 10px 24px rgba(39, 24, 15, 0.05);
-  --contact-frame-shadow-hover:
-    0 0 0 1px color-mix(in srgb, var(--contact-accent) 10%, transparent),
-    0 14px 30px rgba(39, 24, 15, 0.08);
+  --contact-frame-shadow: var(--card-shadow);
+  --contact-frame-shadow-hover: var(--card-shadow-hover);
 
   --contact-panel-radius: 12px;
   --contact-panel-radius-loose: 16px;
+  --contact-priority-ring: 0 0 0 2px color-mix(in srgb, var(--contact-accent) 34%, transparent);
 
-  --contact-priority-ring:
-    0 0 0 1px color-mix(in srgb, var(--contact-accent) 16%, transparent),
-    0 0 0 5px color-mix(in srgb, var(--contact-accent) 6%, transparent);
-
-  --grain-panel-fill-local: color-mix(in srgb, var(--contact-surface-strong) 96%, #f3eadf 4%);
-  --grain-panel-shadow-local:
-    0 2px 4px rgba(49, 34, 24, 0.04),
-    0 14px 28px rgba(49, 34, 24, 0.06);
-  --grain-panel-glow-local:
-    0 0 0 1px rgba(116, 82, 63, 0.08),
-    0 0 18px rgba(116, 82, 63, 0.05);
-
-  --active-op-color: var(--contact-accent);
-  --active-op-border: color-mix(in srgb, var(--contact-accent) 30%, transparent);
-  --active-op-bg-soft: color-mix(in srgb, var(--contact-accent) 8%, transparent);
-
-  --objective-brace-color: color-mix(in srgb, var(--contact-accent) 84%, black 6%);
-  --subjective-brace-color: color-mix(in srgb, var(--contact-accent-2) 82%, black 6%);
+  --objective-brace-color: var(--contact-accent);
+  --subjective-brace-color: var(--contact-accent-3);
   --objective-brace-wash: color-mix(in srgb, var(--contact-accent) 10%, transparent);
-  --subjective-brace-wash: color-mix(in srgb, var(--contact-accent-2) 10%, transparent);
+  --subjective-brace-wash: color-mix(in srgb, var(--contact-accent-3) 8%, transparent);
 
   color: var(--contact-ink);
-}
-
-html[data-spw-color-mode="dark"] [data-spw-surface="contact"] {
-  --contact-bg: hsl(18 10% 11%);
-  --contact-bg-deep: hsl(18 12% 8%);
-  --contact-bg-field: hsl(26 10% 13%);
-
-  --contact-surface: rgba(255, 248, 239, 0.08);
-  --contact-surface-strong: rgba(255, 248, 239, 0.12);
-  --contact-surface-soft: rgba(255, 248, 239, 0.06);
-
-  --contact-ink: hsl(32 24% 91%);
-  --contact-ink-soft: hsl(30 12% 72%);
-  --contact-ink-mid: hsla(30, 12%, 72%, 0.72);
-  --contact-ink-faint: hsla(30, 12%, 72%, 0.40);
-
-  --contact-line: rgba(255, 240, 225, 0.12);
-  --contact-line-strong: rgba(209, 164, 134, 0.24);
-
-  --contact-accent: var(--semantic-accent, hsl(184 34% 66%));
-  --contact-accent-2: hsl(334 40% 70%);
-  --contact-accent-3: hsl(42 60% 66%);
-
-  --active-op-color: var(--contact-accent);
-  --active-op-border: color-mix(in srgb, var(--contact-accent) 32%, transparent);
-  --active-op-bg-soft: color-mix(in srgb, var(--contact-accent) 10%, transparent);
-
-  --grain-panel-fill-local: color-mix(in srgb, rgba(255,255,255,0.10) 88%, transparent);
-  --grain-panel-shadow-local:
-    0 2px 8px rgba(0, 0, 0, 0.22),
-    0 18px 36px rgba(0, 0, 0, 0.28);
-  --grain-panel-glow-local:
-    0 0 0 1px rgba(209, 164, 134, 0.10),
-    0 0 24px rgba(209, 164, 134, 0.08);
-}
-
-@media (prefers-color-scheme: dark) {
-  html[data-spw-color-mode="auto"] [data-spw-surface="contact"] {
-    --contact-bg: hsl(18 10% 11%);
-    --contact-bg-deep: hsl(18 12% 8%);
-    --contact-bg-field: hsl(26 10% 13%);
-
-    --contact-surface: rgba(255, 248, 239, 0.08);
-    --contact-surface-strong: rgba(255, 248, 239, 0.12);
-    --contact-surface-soft: rgba(255, 248, 239, 0.06);
-
-    --contact-ink: hsl(32 24% 91%);
-    --contact-ink-soft: hsl(30 12% 72%);
-    --contact-ink-mid: hsla(30, 12%, 72%, 0.72);
-    --contact-ink-faint: hsla(30, 12%, 72%, 0.40);
-
-    --contact-line: rgba(255, 240, 225, 0.12);
-    --contact-line-strong: rgba(209, 164, 134, 0.24);
-
-    --contact-accent: var(--semantic-accent, hsl(184 34% 66%));
-    --contact-accent-2: hsl(334 40% 70%);
-    --contact-accent-3: hsl(42 60% 66%);
-  }
 }
 
 /* ==========================================================================

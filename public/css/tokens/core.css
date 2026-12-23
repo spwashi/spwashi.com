@@ -194,13 +194,6 @@
   initial-value: 1;
 }
 
-/* Cauldron phase condensate perceptual tint */
-@property --spw-spell-perceptual-tint {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-
 /* Distribution entropy across a page or surface */
 @property --spw-field-entropy {
   syntax: "<number>";
@@ -1438,48 +1431,6 @@
 
   --active-op-color: var(--teal);
 
-  /* Easy artistic tuning via single data attr on body or container.
-     Combines with data-spw-color-mode + data-spw-theme-pack + data-spw-palette-resonance
-     for logical, learnable composability. Falls back gracefully. */
-  html[data-spw-component-motif="curriculum"] {
-    --pigment-context-boost: 1.15;
-    --active-op-color: var(--pigment-teal-electric);
-  }
-  html[data-spw-component-motif="lab"] {
-    --pigment-context-boost: 1.08;
-    --active-op-color: var(--pigment-lapis-soft);
-  }
-  html[data-spw-component-motif="artifact"] {
-    --pigment-context-boost: 0.95;
-    --active-op-color: var(--pigment-brass-warm);
-  }
-  html[data-spw-component-motif="minimal"] {
-    --pigment-context-boost: 0.7;
-    --active-op-color: var(--ink-mid, rgba(var(--charcoal-rgb), 0.68));
-  }
-
-  /* Palette resonance dimension modulation */
-  html:is([data-spw-palette-resonance="ludic"], [data-spw-palette-resonance="play"]) {
-    --pigment-context-boost: 1.12;
-    --active-op-color: var(--op-binding-color, hsl(24 48% 34%));
-  }
-  html:is([data-spw-palette-resonance="studio"], [data-spw-palette-resonance="author"]) {
-    --pigment-context-boost: 1.05;
-    --active-op-color: var(--pigment-brass-warm, hsl(38 64% 42%));
-  }
-  html:is([data-spw-palette-resonance="lattice"], [data-spw-palette-resonance="software"]) {
-    --pigment-context-boost: 1.10;
-    --active-op-color: var(--teal);
-  }
-  html:is([data-spw-palette-resonance="inquiry"], [data-spw-palette-resonance="math"]) {
-    --pigment-context-boost: 1.08;
-    --active-op-color: var(--op-probe-color, hsl(268 36% 42%));
-  }
-  html:is([data-spw-palette-resonance="hand"], [data-spw-palette-resonance="craft"]) {
-    --pigment-context-boost: 1.06;
-    --active-op-color: var(--op-object-color, hsl(36 62% 35%));
-  }
-
   --active-op-border: color-mix(in srgb, var(--active-op-color) 34%, transparent);
   --active-op-bg-soft: color-mix(in srgb, var(--active-op-color) 7%, transparent);
 
@@ -2295,58 +2246,6 @@ html[data-spw-color-mode="dark"] {
 /* Theme packs live in themes/packs.css, loaded on demand by
    kernel/theme-pack-loader.js — see that file's header. They are token
    overrides only, so the :root defaults above stand in until it arrives. */
-
-/* ==========================================================================
-   Motif + Lighting Balance (color + mind context composability)
-   --------------------------------------------------------------------------
-   Extends the pigment-context-boost + motif active-op overrides (defined earlier)
-   with explicit dark + auto-dark variants. This guarantees that artistically
-   chosen theme packs + lighting conditions + component motifs (curriculum for
-   mind/care, lab for technical depth, artifact for reflection) remain balanced,
-   readable, and distinct without per-page overrides.
-
-   "Mind context" here refers to developmental climate + pedagogical flavor
-   influencing the felt weight of operators/measures/ornament; the boost and
-   lifted dark colors keep visual weight aligned with cognitive stance across
-   the full combinatoric tree (motif × theme × color-mode × climate × measure-kind).
-
-   These rules are the minimal necessary to make tuning to theme packs logical
-   and learnable: change one data attr (or flavor preset) and the entire
-   operator/measure/accent system rebalances gracefully.
-   ========================================================================== */
-html[data-spw-color-mode="dark"][data-spw-component-motif="curriculum"] {
-  --pigment-context-boost: 1.12;
-  /* Lifted electric teal keeps curriculum "mind" (care, memory, boundary) emphasis
-     distinct and vibrant on dark ritual/electric/copper packs. */
-  --active-op-color: hsl(186 68% 58%);
-}
-
-html[data-spw-color-mode="dark"][data-spw-component-motif="lab"] {
-  --pigment-context-boost: 1.06;
-  --active-op-color: hsl(214 62% 62%); /* lifted lapis for technical clarity in dark */
-}
-
-html[data-spw-color-mode="dark"][data-spw-component-motif="artifact"] {
-  --pigment-context-boost: 0.98;
-  --active-op-color: hsl(40 52% 58%); /* lifted brass for reflective artifact weight */
-}
-
-@media (prefers-color-scheme: dark) {
-  html[data-spw-color-mode="auto"][data-spw-component-motif="curriculum"] {
-    --pigment-context-boost: 1.12;
-    --active-op-color: hsl(186 68% 58%);
-  }
-
-  html[data-spw-color-mode="auto"][data-spw-component-motif="lab"] {
-    --pigment-context-boost: 1.06;
-    --active-op-color: hsl(214 62% 62%);
-  }
-
-  html[data-spw-color-mode="auto"][data-spw-component-motif="artifact"] {
-    --pigment-context-boost: 0.98;
-    --active-op-color: hsl(40 52% 58%);
-  }
-}
 
 /* Semantic density */
 html[data-spw-semantic-density="minimal"] {

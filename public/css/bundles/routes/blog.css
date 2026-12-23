@@ -37,35 +37,35 @@
   --blog-transition-fast: var(--duration-fast, 120ms) var(--ease-mechanical, ease);
   --blog-transition-ui: var(--duration-base, 180ms) var(--ease-mechanical, ease);
 
-  /* semantic palette: light */
+  /* The ground, sheets and ink are the room's (tokens/surfaces.css). */
   --blog-bg: var(--bg);
   --blog-bg-deep: var(--bg-deep);
-  --blog-bg-card: rgba(255, 255, 255, 0.80);
-  --blog-bg-card-strong: rgba(255, 255, 255, 0.92);
-  --blog-field-bg: rgba(255, 255, 255, 0.84);
+  --blog-bg-card: var(--surface);
+  --blog-bg-card-strong: var(--surface-strong);
+  --blog-field-bg: var(--surface-strong);
+  --blog-ink: var(--ink);
+  --blog-ink-soft: var(--ink-soft);
+  --blog-line: var(--line);
+  --blog-line-strong: color-mix(in srgb, var(--blog-accent) 38%, transparent);
+  --blog-accent: var(--semantic-accent, var(--place-signal));
 
-  --blog-ink: hsl(178 16% 15%);
-  --blog-ink-soft: hsl(178 9% 38%);
-  --blog-line: rgba(18, 52, 50, 0.14);
-  --blog-line-strong: rgba(24, 123, 135, 0.34);
+  /* Five kinds of note keep a hue each, day and night, because the hue is how
+     a reader tells them apart. */
+  --blog-wonder: light-dark(hsl(342 58% 38%), hsl(342 66% 70%));
+  --blog-spw: light-dark(hsl(188 64% 28%), hsl(188 58% 66%));
+  --blog-draft: light-dark(hsl(150 54% 27%), hsl(150 48% 64%));
+  --blog-play: light-dark(hsl(271 46% 43%), hsl(271 52% 76%));
+  --blog-warn: light-dark(hsl(1 62% 42%), hsl(1 70% 74%));
+  --blog-wonder-bg: color-mix(in srgb, var(--blog-wonder) 11%, transparent);
+  --blog-spw-bg: color-mix(in srgb, var(--blog-spw) 11%, transparent);
+  --blog-draft-bg: color-mix(in srgb, var(--blog-draft) 11%, transparent);
+  --blog-warn-bg: color-mix(in srgb, var(--blog-warn) 11%, transparent);
+  --blog-objective-line: color-mix(in srgb, var(--blog-spw) 28%, transparent);
+  --blog-subjective-line: color-mix(in srgb, var(--blog-wonder) 24%, transparent);
 
-  --blog-accent: var(--semantic-accent, hsl(188 64% 32%));
-  --blog-wonder: hsl(342 58% 38%);
-  --blog-spw: hsl(188 64% 32%);
-  --blog-draft: hsl(150 54% 30%);
-  --blog-play: hsl(271 46% 43%);
-  --blog-warn: hsl(1 62% 46%);
-
-  --blog-focus-ring: rgba(24, 123, 135, 0.18);
+  --blog-focus-ring: color-mix(in srgb, var(--blog-accent) 22%, transparent);
   --blog-focus-outline: 2px solid var(--blog-accent);
 
-  --blog-wonder-bg: rgba(160, 42, 77, 0.10);
-  --blog-spw-bg: rgba(24, 123, 135, 0.10);
-  --blog-draft-bg: rgba(35, 118, 82, 0.10);
-  --blog-warn-bg: rgba(192, 48, 44, 0.10);
-
-  --blog-objective-line: rgba(24, 123, 135, 0.26);
-  --blog-subjective-line: rgba(160, 42, 77, 0.20);
   --spw-prompt-block-bg: var(--blog-bg-card-strong);
   --spw-prompt-block-line: color-mix(in srgb, var(--blog-accent) 24%, var(--blog-line));
   --spw-prompt-block-ink: var(--blog-ink);
@@ -75,68 +75,13 @@
   overflow-wrap: break-word;
 }
 
-/* Dark theme token override */
-:where(
-  html[data-spw-color-mode="dark"] body[data-spw-surface="blog"]:not([data-theme="atelier-light"]),
-  body[data-spw-surface="blog"][data-theme="atelier-dark"]
-) {
-  --blog-bg: hsl(178 14% 11%);
-  --blog-bg-deep: hsl(326 18% 14%);
-  --blog-bg-card: rgba(255, 255, 255, 0.07);
-  --blog-bg-card-strong: rgba(255, 255, 255, 0.10);
-  --blog-field-bg: rgba(255, 255, 255, 0.08);
-
-  --blog-ink: hsl(172 24% 88%);
-  --blog-ink-soft: hsl(168 13% 68%);
-  --blog-line: rgba(255, 255, 255, 0.14);
-  --blog-line-strong: rgba(103, 212, 222, 0.38);
-
-  --blog-accent: hsl(188 68% 62%);
-  --blog-wonder: hsl(342 66% 66%);
-  --blog-spw: hsl(188 68% 62%);
-  --blog-draft: hsl(150 58% 58%);
-  --blog-play: hsl(271 52% 70%);
-  --blog-warn: hsl(1 70% 68%);
-
-  --blog-focus-ring: rgba(103, 212, 222, 0.24);
-  --blog-wonder-bg: rgba(228, 108, 144, 0.13);
-  --blog-spw-bg: rgba(103, 212, 222, 0.13);
-  --blog-draft-bg: rgba(95, 213, 157, 0.13);
-  --blog-warn-bg: rgba(238, 112, 108, 0.13);
-
-  --blog-objective-line: rgba(103, 212, 222, 0.30);
-  --blog-subjective-line: rgba(228, 108, 144, 0.26);
+/* The two atelier themes hold one side of the light whatever the site does. */
+:where(body[data-spw-surface="blog"][data-theme="atelier-light"]) {
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :where(html[data-spw-color-mode="auto"] body[data-spw-surface="blog"]:not([data-theme="atelier-light"])) {
-    --blog-bg: hsl(178 14% 11%);
-    --blog-bg-deep: hsl(326 18% 14%);
-    --blog-bg-card: rgba(255, 255, 255, 0.07);
-    --blog-bg-card-strong: rgba(255, 255, 255, 0.10);
-    --blog-field-bg: rgba(255, 255, 255, 0.08);
-
-    --blog-ink: hsl(172 24% 88%);
-    --blog-ink-soft: hsl(168 13% 68%);
-    --blog-line: rgba(255, 255, 255, 0.14);
-    --blog-line-strong: rgba(103, 212, 222, 0.38);
-
-    --blog-accent: var(--semantic-accent, hsl(188 68% 62%));
-    --blog-wonder: hsl(342 66% 66%);
-    --blog-spw: hsl(188 68% 62%);
-    --blog-draft: hsl(150 58% 58%);
-    --blog-play: hsl(271 52% 70%);
-    --blog-warn: hsl(1 70% 68%);
-
-    --blog-focus-ring: rgba(103, 212, 222, 0.24);
-    --blog-wonder-bg: rgba(228, 108, 144, 0.13);
-    --blog-spw-bg: rgba(103, 212, 222, 0.13);
-    --blog-draft-bg: rgba(95, 213, 157, 0.13);
-    --blog-warn-bg: rgba(238, 112, 108, 0.13);
-
-    --blog-objective-line: rgba(103, 212, 222, 0.30);
-    --blog-subjective-line: rgba(228, 108, 144, 0.26);
-  }
+:where(body[data-spw-surface="blog"][data-theme="atelier-dark"]) {
+  color-scheme: dark;
 }
 
 :where(html[data-spw-high-contrast="on"] body[data-spw-surface="blog"]) {

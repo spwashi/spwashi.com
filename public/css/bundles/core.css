@@ -874,13 +874,6 @@ html[data-spw-reduce-motion="on"] *::after {
   initial-value: 1;
 }
 
-/* Cauldron phase condensate perceptual tint */
-@property --spw-spell-perceptual-tint {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-
 /* Distribution entropy across a page or surface */
 @property --spw-field-entropy {
   syntax: "<number>";
@@ -2118,48 +2111,6 @@ html[data-spw-reduce-motion="on"] *::after {
 
   --active-op-color: var(--teal);
 
-  /* Easy artistic tuning via single data attr on body or container.
-     Combines with data-spw-color-mode + data-spw-theme-pack + data-spw-palette-resonance
-     for logical, learnable composability. Falls back gracefully. */
-  html[data-spw-component-motif="curriculum"] {
-    --pigment-context-boost: 1.15;
-    --active-op-color: var(--pigment-teal-electric);
-  }
-  html[data-spw-component-motif="lab"] {
-    --pigment-context-boost: 1.08;
-    --active-op-color: var(--pigment-lapis-soft);
-  }
-  html[data-spw-component-motif="artifact"] {
-    --pigment-context-boost: 0.95;
-    --active-op-color: var(--pigment-brass-warm);
-  }
-  html[data-spw-component-motif="minimal"] {
-    --pigment-context-boost: 0.7;
-    --active-op-color: var(--ink-mid, rgba(var(--charcoal-rgb), 0.68));
-  }
-
-  /* Palette resonance dimension modulation */
-  html:is([data-spw-palette-resonance="ludic"], [data-spw-palette-resonance="play"]) {
-    --pigment-context-boost: 1.12;
-    --active-op-color: var(--op-binding-color, hsl(24 48% 34%));
-  }
-  html:is([data-spw-palette-resonance="studio"], [data-spw-palette-resonance="author"]) {
-    --pigment-context-boost: 1.05;
-    --active-op-color: var(--pigment-brass-warm, hsl(38 64% 42%));
-  }
-  html:is([data-spw-palette-resonance="lattice"], [data-spw-palette-resonance="software"]) {
-    --pigment-context-boost: 1.10;
-    --active-op-color: var(--teal);
-  }
-  html:is([data-spw-palette-resonance="inquiry"], [data-spw-palette-resonance="math"]) {
-    --pigment-context-boost: 1.08;
-    --active-op-color: var(--op-probe-color, hsl(268 36% 42%));
-  }
-  html:is([data-spw-palette-resonance="hand"], [data-spw-palette-resonance="craft"]) {
-    --pigment-context-boost: 1.06;
-    --active-op-color: var(--op-object-color, hsl(36 62% 35%));
-  }
-
   --active-op-border: color-mix(in srgb, var(--active-op-color) 34%, transparent);
   --active-op-bg-soft: color-mix(in srgb, var(--active-op-color) 7%, transparent);
 
@@ -2975,58 +2926,6 @@ html[data-spw-color-mode="dark"] {
 /* Theme packs live in themes/packs.css, loaded on demand by
    kernel/theme-pack-loader.js — see that file's header. They are token
    overrides only, so the :root defaults above stand in until it arrives. */
-
-/* ==========================================================================
-   Motif + Lighting Balance (color + mind context composability)
-   --------------------------------------------------------------------------
-   Extends the pigment-context-boost + motif active-op overrides (defined earlier)
-   with explicit dark + auto-dark variants. This guarantees that artistically
-   chosen theme packs + lighting conditions + component motifs (curriculum for
-   mind/care, lab for technical depth, artifact for reflection) remain balanced,
-   readable, and distinct without per-page overrides.
-
-   "Mind context" here refers to developmental climate + pedagogical flavor
-   influencing the felt weight of operators/measures/ornament; the boost and
-   lifted dark colors keep visual weight aligned with cognitive stance across
-   the full combinatoric tree (motif × theme × color-mode × climate × measure-kind).
-
-   These rules are the minimal necessary to make tuning to theme packs logical
-   and learnable: change one data attr (or flavor preset) and the entire
-   operator/measure/accent system rebalances gracefully.
-   ========================================================================== */
-html[data-spw-color-mode="dark"][data-spw-component-motif="curriculum"] {
-  --pigment-context-boost: 1.12;
-  /* Lifted electric teal keeps curriculum "mind" (care, memory, boundary) emphasis
-     distinct and vibrant on dark ritual/electric/copper packs. */
-  --active-op-color: hsl(186 68% 58%);
-}
-
-html[data-spw-color-mode="dark"][data-spw-component-motif="lab"] {
-  --pigment-context-boost: 1.06;
-  --active-op-color: hsl(214 62% 62%); /* lifted lapis for technical clarity in dark */
-}
-
-html[data-spw-color-mode="dark"][data-spw-component-motif="artifact"] {
-  --pigment-context-boost: 0.98;
-  --active-op-color: hsl(40 52% 58%); /* lifted brass for reflective artifact weight */
-}
-
-@media (prefers-color-scheme: dark) {
-  html[data-spw-color-mode="auto"][data-spw-component-motif="curriculum"] {
-    --pigment-context-boost: 1.12;
-    --active-op-color: hsl(186 68% 58%);
-  }
-
-  html[data-spw-color-mode="auto"][data-spw-component-motif="lab"] {
-    --pigment-context-boost: 1.06;
-    --active-op-color: hsl(214 62% 62%);
-  }
-
-  html[data-spw-color-mode="auto"][data-spw-component-motif="artifact"] {
-    --pigment-context-boost: 0.98;
-    --active-op-color: hsl(40 52% 58%);
-  }
-}
 
 /* Semantic density */
 html[data-spw-semantic-density="minimal"] {
@@ -3908,7 +3807,8 @@ html[data-spw-flourish="ready"] {
      deep     the material in shadow: header, footer, night
 
    A page names its section once, in body[data-spw-surface]; the values land on
-   the root so tokens computed there can see them. Night is the same material
+   the root so tokens computed there can see them. Math and film are topics with
+   rooms of their own, so they are found by data-spw-route-family. Night is the same material
    with the lamp turned down, so it is mixed here and never written twice. To
    try another material on a section, change its line and look at the page.
    Direction: .spw/caches/render-season-2026-12.spw. Tiles: images/assets/grounds.
@@ -3995,7 +3895,7 @@ html:root:where(:has(> body:is([data-spw-surface="software"]))) {
 }
 
 /* math: a line that branches and keeps its count */
-html:root:where(:has(> body:is([data-spw-surface="math"]))) {
+html:root:where(:has(> body:is([data-spw-surface="math"], [data-spw-route-family~="math"]))) {
   --place-tile: url("/public/images/assets/grounds/ground-violet-threads.webp");
   --place-tile-size: 34rem;
   --place-ground: #4b3558;
@@ -4147,6 +4047,25 @@ html:root:where(:has(> body:is([data-spw-surface="coordination"], [data-spw-surf
   --place-spark-day: #50643f;
   --place-sheet-day: #faf6eb;
 }
+
+/* film: warm, slow, and lit from behind */
+html:root:where(:has(> body:is([data-spw-route-family~="cinematic"]))) {
+  --place-tile: url("/public/images/assets/grounds/ground-amber-syrup.webp");
+  --place-tile-size: 38rem;
+  --place-ground: #8a5216;
+  --place-deep: #2b1406;
+  --place-signal-day: #84400c;
+  --place-spark-day: #34605c;
+  --place-sheet-day: #fbf3e2;
+}
+
+/* A visitor who picks a resonance in Settings picks the ink. The room keeps its
+   material, and the default, situate, leaves both to the room. */
+html:is([data-spw-palette-resonance="hand"], [data-spw-palette-resonance="craft"]) { --active-op-color: var(--op-object-color); }
+html:is([data-spw-palette-resonance="lattice"], [data-spw-palette-resonance="software"]) { --active-op-color: var(--op-ref-color); }
+html:is([data-spw-palette-resonance="inquiry"], [data-spw-palette-resonance="math"]) { --active-op-color: var(--op-probe-color); }
+html:is([data-spw-palette-resonance="ludic"], [data-spw-palette-resonance="play"]) { --active-op-color: var(--op-binding-color); }
+html:is([data-spw-palette-resonance="studio"], [data-spw-palette-resonance="author"]) { --active-op-color: var(--op-surface-color); }
 }
 
 /* /public/css/shell/layout.css */
@@ -35570,10 +35489,12 @@ html[data-spw-page-section-phase="idle"] {
     border-color var(--duration-fast, 140ms) var(--ease-mechanical, ease),
     background var(--duration-fast, 140ms) var(--ease-mechanical, ease),
     box-shadow var(--duration-base, 220ms) var(--ease-mechanical, ease);
-  --spw-palette-probe-1: var(--active-op-color, #008080);
-  --spw-palette-probe-2: var(--op-object-color, #c68a22);
-  --spw-palette-probe-3: var(--op-ref-color, #1d57a3);
-  --spw-palette-probe-4: var(--op-probe-color, #6a3fb8);
+  /* The palette a visitor sees is the room's: its signal, its spark, the
+     material in shadow, the material in light. */
+  --spw-palette-probe-1: var(--active-op-color, var(--place-signal));
+  --spw-palette-probe-2: var(--place-spark);
+  --spw-palette-probe-3: var(--place-deep);
+  --spw-palette-probe-4: var(--place-ground);
 }
 
 /* Anchor context authored at first paint so idle tuning-discovery does not flip positioning. */
@@ -36880,8 +36801,11 @@ html[data-spw-page-section-phase="idle"] {
 /* ==========================================================================
    surfaces/palette-depth.css
    --------------------------------------------------------------------------
-   Palette depth layers: shadow, wash, glow, and atmospheric probes that make
-   theme packs and resonance bias feel like layered metaphysical material.
+   The room's four colors, shown and tuned.
+
+   They come from the place (tokens/surfaces.css): signal, spark, deep, ground.
+   A visitor who picks a resonance or a theme pack re-mixes them here. Nothing
+   in this file names a hue of its own, and nothing in it glows.
    ========================================================================== */
 
 :root {
@@ -36918,53 +36842,14 @@ html[data-spw-page-section-phase="idle"] {
   );
 }
 
-/* ==========================================================================
-   Phase-Field Planes & Cauldron Spell Perceptual Bias
-   --------------------------------------------------------------------------
-   Semantic planes mapped to the thermodynamic / morphogenetic continuum:
-   - Ground Metric Plane (coordinate bounds, mass, invariant frame #>)
-   - Fluid Flux Plane (vector flow, transition potential ~)
-   - Plastic Morphogenetic Plane (adaptive matter, interaction commit @ !)
-   - Crystalline Lattice Plane (order parameter, discrete symmetry ^)
-   - Radiant Plasma Plane (entropy, probability density, wonder ?)
-   - Topological Membrane Plane (interfaces, semantic envelopes < >)
-   ========================================================================== */
-
-/* Cauldron Phase-Condensate Perceptual Tint on <html>: the element axis of
-   the cauldron-state bundle names the dominant plane of what is held. */
-html[data-spw-cauldron-state~="element:radiant"] {
-  --spw-spell-perceptual-tint: var(--op-probe-color, hsl(268 54% 44%));
-  --spw-regional-lighting-bias: 1.15;
-}
-html[data-spw-cauldron-state~="element:fluid"] {
-  --spw-spell-perceptual-tint: var(--op-ref-color, hsl(214 66% 40%));
-  --spw-regional-lighting-bias: 1.08;
-}
-html[data-spw-cauldron-state~="element:plastic"] {
-  --spw-spell-perceptual-tint: var(--op-action-color, hsl(176 74% 24%));
-  --spw-regional-lighting-bias: 1.12;
-}
-html[data-spw-cauldron-state~="element:lattice"] {
-  --spw-spell-perceptual-tint: var(--op-object-color, hsl(36 82% 38%));
-  --spw-regional-lighting-bias: 1.06;
-}
-html[data-spw-cauldron-state~="element:ground"] {
-  --spw-spell-perceptual-tint: var(--op-frame-color, hsl(180 74% 28%));
-  --spw-regional-lighting-bias: 1.04;
-}
-html[data-spw-cauldron-state~="element:membrane"] {
-  --spw-spell-perceptual-tint: var(--op-topic-color, hsl(168 62% 30%));
-  --spw-regional-lighting-bias: 1.10;
-}
-
-/* Regional Activation Atmosphere */
-:where(section[data-spw-region], [data-spw-kind="region"], .spw-frame):is(:focus-within, [data-state~="active"], [data-spw-active="true"]) {
-  background-image: radial-gradient(
-    circle at var(--mouse-x, 50%) var(--mouse-y, 30%),
-    color-mix(in srgb, var(--spw-spell-perceptual-tint, var(--active-op-color)) calc(9% * var(--spw-regional-lighting-bias, 1)), transparent) 0%,
-    transparent 72%
-  );
-}
+/* What the cauldron holds leans on the shadow of a primed card
+   (effects/material.css): a radiant hand lifts it most, a grounded one least. */
+html[data-spw-cauldron-state~="element:radiant"] { --spw-regional-lighting-bias: 1.15; }
+html[data-spw-cauldron-state~="element:fluid"] { --spw-regional-lighting-bias: 1.08; }
+html[data-spw-cauldron-state~="element:plastic"] { --spw-regional-lighting-bias: 1.12; }
+html[data-spw-cauldron-state~="element:lattice"] { --spw-regional-lighting-bias: 1.06; }
+html[data-spw-cauldron-state~="element:ground"] { --spw-regional-lighting-bias: 1.04; }
+html[data-spw-cauldron-state~="element:membrane"] { --spw-regional-lighting-bias: 1.10; }
 
 html[data-spw-color-tuner="soft"] {
   --palette-depth-strength: 0.72;
@@ -37023,22 +36908,10 @@ html[data-spw-theme-pack="glass-console"] {
   --spw-palette-depth-highlight: color-mix(in srgb, var(--spw-palette-probe-1) 18%, #fff 82%);
 }
 
-/* Apply depth to tuning surfaces and palette probes */
+/* A tuning panel is a sheet with an edge. It used to be a cloud. */
 :where(.vibe-widget, .palette-probe) {
-  background:
-    radial-gradient(circle at 84% 8%, var(--spw-palette-depth-glow), transparent 38%),
-    linear-gradient(
-      155deg,
-      var(--spw-palette-depth-wash),
-      transparent 48%,
-      color-mix(in srgb, var(--spw-palette-depth-field) 72%, transparent) 100%
-    ),
-    var(--spw-shell-panel-bg-strong, var(--surface-strong));
-  box-shadow:
-    inset 0 1px 0 var(--spw-palette-depth-highlight),
-    inset 0 -1px 0 color-mix(in srgb, var(--spw-palette-depth-shadow) 22%, transparent),
-    var(--card-highlight, none),
-    var(--card-shadow, none);
+  background: var(--place-sheet);
+  box-shadow: none;
 }
 
 :where(.palette-probe-chip--depth-shadow) {
@@ -37085,17 +36958,6 @@ html[data-spw-theme-pack="glass-console"] {
   position: relative;
 }
 
-:where(.palette-probe-swatches)::after {
-  content: "";
-  position: absolute;
-  inset: -0.18rem;
-  border-radius: 0.55rem;
-  background: radial-gradient(circle at 30% 20%, var(--spw-palette-depth-glow), transparent 62%);
-  opacity: 0.55;
-  pointer-events: none;
-  z-index: 0;
-}
-
 :where(.palette-probe-chip) {
   position: relative;
   z-index: 1;
@@ -37110,32 +36972,8 @@ html[data-spw-theme-pack="glass-console"] {
   transform: translateY(-1px) scale(1.04);
 }
 
-:where(.palette-probe-swatches:not(.palette-probe-swatches--depth) .palette-probe-chip:nth-child(1):is(:hover, :focus-visible)) {
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, #fff 28%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--spw-palette-probe-1) 28%, transparent),
-    0 0 10px color-mix(in srgb, var(--spw-palette-probe-1) 24%, transparent);
-}
-
-:where(.palette-probe-swatches:not(.palette-probe-swatches--depth) .palette-probe-chip:nth-child(2):is(:hover, :focus-visible)) {
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, #fff 28%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--spw-palette-probe-2) 28%, transparent),
-    0 0 10px color-mix(in srgb, var(--spw-palette-probe-2) 24%, transparent);
-}
-
-:where(.palette-probe-swatches:not(.palette-probe-swatches--depth) .palette-probe-chip:nth-child(3):is(:hover, :focus-visible)) {
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, #fff 28%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--spw-palette-probe-3) 28%, transparent),
-    0 0 10px color-mix(in srgb, var(--spw-palette-probe-3) 24%, transparent);
-}
-
-:where(.palette-probe-swatches:not(.palette-probe-swatches--depth) .palette-probe-chip:nth-child(4):is(:hover, :focus-visible)) {
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, #fff 28%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--spw-palette-probe-4) 28%, transparent),
-    0 0 10px color-mix(in srgb, var(--spw-palette-probe-4) 24%, transparent);
+:where(.palette-probe-swatches:not(.palette-probe-swatches--depth) .palette-probe-chip:is(:hover, :focus-visible)) {
+  box-shadow: 0 0 0 2px var(--place-sheet), 0 0 0 3px var(--ink-soft);
 }
 
 :where(.spw-shell-resonance-utility .palette-probe-chip--shell:is(:hover, :focus-visible)) {
@@ -37154,10 +36992,7 @@ html[data-spw-theme-pack="glass-console"] {
   padding: 0.1rem;
   border: 1px solid color-mix(in srgb, var(--spw-palette-probe-1) 14%, var(--spw-shell-line));
   border-radius: var(--radius-pill, 999px);
-  background:
-    linear-gradient(180deg, var(--spw-palette-depth-highlight), transparent 58%),
-    color-mix(in srgb, var(--surface-strong) 88%, var(--spw-palette-depth-wash) 12%);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--spw-palette-depth-highlight) 40%, transparent);
+  background: var(--place-sheet);
 }
 
 :where(.spw-shell-theme-utility .theme-pack-chip-btn) {
@@ -37183,10 +37018,7 @@ html[data-spw-theme-pack="glass-console"] {
   padding: 0.1rem 0.14rem;
   border: 1px solid color-mix(in srgb, var(--spw-palette-probe-1) 12%, var(--spw-shell-line));
   border-radius: var(--radius-pill, 999px);
-  background:
-    radial-gradient(circle at 80% 12%, var(--spw-palette-depth-glow), transparent 58%),
-    color-mix(in srgb, var(--surface-strong) 90%, var(--spw-palette-depth-wash) 10%);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--spw-palette-depth-highlight) 34%, transparent);
+  background: var(--place-sheet);
 }
 
 :where(.spw-shell-resonance-utility .palette-probe-chip--shell) {
@@ -37212,170 +37044,6 @@ html[data-spw-theme-pack="glass-console"] {
 
 :where(.spw-shell-resonance-utility .palette-probe-chip--shell:nth-child(4)) {
   background: var(--spw-palette-probe-4, var(--op-probe-color, #6a3fb8));
-}
-
-/* ==========================================================================
-   Micro-World Scale Perspective & Adventurous Per-Surface Themes
-   --------------------------------------------------------------------------
-   Environmental lighting as if the reader is 1-2rem in scale inside an
-   architectural world. Adds micro-lighting tokens, atmospheric horizons,
-   rim highlights, and curated oklch theme signatures per route surface.
-   ========================================================================== */
-
-:root {
-  --spw-reader-scale-perspective: 1.5rem;
-  --spw-color-mix-base-surface: var(--surface, #ffffff);
-  --spw-color-mix-base-ink: var(--ink, #161c1d);
-  --spw-color-mix-base-line: var(--line, rgba(14, 18, 20, 0.14));
-  --spw-theme-chroma-guard: 1;
-
-  --spw-micro-world-lighting: radial-gradient(
-    ellipse 80% 50% at 50% -10%,
-    color-mix(in oklab, var(--spw-palette-probe-1, var(--active-op-color, #008080)) calc(14% * var(--spw-theme-chroma-guard, 1)), transparent),
-    transparent 70%
-  );
-  --spw-horizon-caustics: linear-gradient(
-    180deg,
-    transparent 85%,
-    color-mix(in oklab, var(--spw-palette-probe-2, var(--op-object-color, #c2872b)) calc(8% * var(--spw-theme-chroma-guard, 1)), transparent)
-  );
-  --spw-monolith-rim-light: inset 0 1px 0 color-mix(in oklab, #fff 42%, transparent);
-}
-
-html[data-spw-color-mode="dark"] {
-  --spw-color-mix-base-surface: var(--surface-matte, #101618);
-  --spw-color-mix-base-ink: var(--ink, #eef4f6);
-  --spw-color-mix-base-line: var(--line-strong, rgba(255, 255, 255, 0.18));
-  --spw-theme-chroma-guard: 1.18;
-  --spw-monolith-rim-light: inset 0 1px 0 color-mix(in oklab, #fff 18%, transparent);
-}
-
-/* Micro-world atmospheric lighting layer.
-
-   Gated on the attribute that was stamped to request it. Previously this hung
-   off bare `body::before`, so the layer painted on all 594 routes while
-   `data-spw-micro-world` — the opt-in — selected nothing at all: the attribute
-   was inert and the effect it named was unconditional. Both halves of that are
-   fixed by the selector, and a route now gets this atmosphere because it asked. */
-body[data-spw-micro-world="true"]::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background: var(--spw-micro-world-lighting), var(--spw-horizon-caustics);
-  opacity: 0.85;
-  transition: opacity 300ms ease;
-}
-
-/* Monolith rim highlights for frames and cards from 1-2rem perspective */
-:where(.spw-frame, .frame-card, .software-card, .topic-photo-card, .media-card, .specimen-index-card) {
-  box-shadow:
-    var(--spw-monolith-rim-light),
-    var(--material-local-shadow, var(--shadow-base, 0 4px 12px rgba(0, 0, 0, 0.06))),
-    0 0 1px color-mix(in oklab, var(--active-op-color, #008080) 18%, transparent);
-}
-
-/* Horizon Variants */
-:where([data-spw-horizon="monolith"], body[data-spw-horizon="monolith"] .spw-frame) {
-  --spw-monolith-rim-light: inset 0 1.5px 0 color-mix(in oklab, #fff 52%, transparent);
-  box-shadow:
-    var(--spw-monolith-rim-light),
-    0 12px 32px color-mix(in oklab, var(--active-op-color, #008080) 12%, transparent);
-}
-
-:where([data-spw-horizon="caustics"], body[data-spw-horizon="caustics"] .spw-frame) {
-  --spw-monolith-rim-light: inset 0 1px 0 color-mix(in oklab, var(--spw-palette-probe-1, #008080) 36%, transparent);
-  box-shadow:
-    var(--spw-monolith-rim-light),
-    0 8px 24px color-mix(in oklab, var(--spw-palette-probe-2, #c2872b) 10%, transparent);
-}
-
-/* Adventurous Surface Themes (Harmonized with route topics and media) */
-
-/* Software Surface: Ocean Teal, Cyber Cyan, & Amber Horizon */
-:where(body[data-spw-surface="software"]) {
-  --active-op-color: oklch(0.52 0.15 195);
-  --spw-palette-probe-1: oklch(0.52 0.15 195);
-  --spw-palette-probe-2: oklch(0.76 0.16 75);
-  --spw-palette-probe-3: oklch(0.58 0.18 210);
-  --spw-palette-probe-4: oklch(0.68 0.20 145);
-}
-
-/* Topics Directory Surface: Emerald Forest & Amethyst Probe */
-:where(body[data-spw-surface="topics"], body[data-spw-route-family~="curriculum"]) {
-  --active-op-color: oklch(0.52 0.16 160);
-  --spw-palette-probe-1: oklch(0.52 0.16 160);
-  --spw-palette-probe-2: oklch(0.78 0.15 85);
-  --spw-palette-probe-3: oklch(0.56 0.18 290);
-  --spw-palette-probe-4: oklch(0.60 0.17 230);
-}
-
-/* Craft Surface: Terracotta, Copper, & Unbleached Linen Glow */
-:where(body[data-spw-surface="craft"], body[data-spw-route-family~="craft"]) {
-  --active-op-color: oklch(0.54 0.15 45);
-  --spw-palette-probe-1: oklch(0.54 0.15 45);
-  --spw-palette-probe-2: oklch(0.72 0.14 65);
-  --spw-palette-probe-3: oklch(0.48 0.12 25);
-  --spw-palette-probe-4: oklch(0.65 0.13 80);
-}
-
-/* Math Surface: Prismatic Spectral Violet & Gold Lattice */
-:where(body[data-spw-surface="math"], body[data-spw-route-family~="math"]) {
-  --active-op-color: oklch(0.48 0.22 300);
-  --spw-palette-probe-1: oklch(0.48 0.22 300);
-  --spw-palette-probe-2: oklch(0.82 0.18 85);
-  --spw-palette-probe-3: oklch(0.58 0.19 250);
-  --spw-palette-probe-4: oklch(0.66 0.21 340);
-}
-
-/* Services Surface: Architectural Indigo & Brass Trim */
-:where(body[data-spw-surface="services"], body[data-spw-route-family~="services"]) {
-  --active-op-color: oklch(0.42 0.16 265);
-  --spw-palette-probe-1: oklch(0.42 0.16 265);
-  --spw-palette-probe-2: oklch(0.74 0.17 80);
-  --spw-palette-probe-3: oklch(0.50 0.15 200);
-  --spw-palette-probe-4: oklch(0.62 0.16 130);
-}
-
-/* About Surface: Cedar Studio Warmth & Paper Crease Matte */
-:where(body[data-spw-surface="about"], body[data-spw-route-family~="editorial"]) {
-  --active-op-color: oklch(0.46 0.12 50);
-  --spw-palette-probe-1: oklch(0.46 0.12 50);
-  --spw-palette-probe-2: oklch(0.80 0.11 80);
-  --spw-palette-probe-3: oklch(0.42 0.10 210);
-  --spw-palette-probe-4: oklch(0.58 0.14 170);
-}
-
-/* Play Surface: Bioluminescent Magenta & Neon Sea-Green */
-:where(body[data-spw-surface="play"], body[data-spw-route-family~="demos"]) {
-  --active-op-color: oklch(0.56 0.24 330);
-  --spw-palette-probe-1: oklch(0.56 0.24 330);
-  --spw-palette-probe-2: oklch(0.62 0.19 180);
-  --spw-palette-probe-3: oklch(0.52 0.22 280);
-  --spw-palette-probe-4: oklch(0.78 0.20 90);
-}
-
-/* Now Surface: Solar Gold & Twilight Blue Current */
-:where(body[data-spw-surface="now"]) {
-  --active-op-color: oklch(0.76 0.19 80);
-  /* This gold is the one pale accent, so words written in it need more ink:
-     at the usual mix a chip read 3.3:1 and a held one 2.3:1. */
-  --operator-chip-ink-intent: color-mix(in oklab, var(--active-op-color) 48%, var(--ink));
-  --operator-chip-active-ink-intent: var(--operator-chip-ink-intent);
-  --spw-palette-probe-1: oklch(0.76 0.19 80);
-  --spw-palette-probe-2: oklch(0.38 0.15 250);
-  --spw-palette-probe-3: oklch(0.58 0.17 190);
-  --spw-palette-probe-4: oklch(0.68 0.18 35);
-}
-
-/* Design Surface: Spectral Prism & Mint Glass */
-:where(body[data-spw-surface="design"], body[data-spw-route-family~="lab"]) {
-  --active-op-color: oklch(0.55 0.17 175);
-  --spw-palette-probe-1: oklch(0.55 0.17 175);
-  --spw-palette-probe-2: oklch(0.72 0.18 60);
-  --spw-palette-probe-3: oklch(0.50 0.20 270);
-  --spw-palette-probe-4: oklch(0.64 0.22 320);
 }
 }
 

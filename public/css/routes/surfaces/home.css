@@ -19,11 +19,12 @@
   --spw-debug-layer-owner: "routes";
   --spw-debug-layer-color: #a67c00;
 
-  --home-accent-primary: color-mix(in oklab, var(--teal, #0f7f7d) 86%, #f2c46d 14%);
-  --home-accent-secondary: color-mix(in oklab, var(--home-accent-primary) 42%, var(--amber, #c79a3b));
+  /* The room's two colors and their mixtures; night is the place's to know. */
+  --home-accent-primary: var(--place-signal);
+  --home-accent-secondary: color-mix(in oklab, var(--place-signal) 42%, var(--place-spark));
   --home-accent-tertiary: color-mix(in oklab, var(--home-accent-primary) 24%, transparent);
-  --home-accent-ember: color-mix(in oklab, var(--amber, #c79a3b) 72%, #ff6f4f 28%);
-  --home-accent-blue: color-mix(in oklab, var(--home-accent-primary) 54%, #6aa3ff 46%);
+  --home-accent-ember: var(--place-spark);
+  --home-accent-blue: color-mix(in oklab, var(--place-signal) 72%, var(--place-deep));
 
   --home-accent-ink: color-mix(in oklab, var(--ink, #1b1f23) 82%, var(--home-accent-primary) 18%);
   --home-accent-line: color-mix(in oklab, var(--home-accent-primary) 24%, var(--line, rgba(15, 127, 125, 0.14)));
@@ -38,15 +39,9 @@
   --home-surface-border: 1px solid var(--home-accent-line);
   --home-surface-border-strong: 1px solid var(--home-accent-line-strong);
 
-  --home-shadow:
-      0 1px 2px color-mix(in oklab, var(--ink, #14181a) 6%, transparent),
-      0 16px 40px color-mix(in oklab, var(--ink, #14181a) 9%, transparent);
-  --home-shadow-active:
-      0 22px 52px color-mix(in oklab, var(--home-accent-primary) 14%, transparent),
-      0 12px 30px color-mix(in oklab, var(--ink, #14181a) 11%, transparent);
-  --home-shadow-quiet:
-      0 1px 2px color-mix(in oklab, var(--ink, #14181a) 4%, transparent),
-      0 8px 20px color-mix(in oklab, var(--ink, #14181a) 7%, transparent);
+  --home-shadow: var(--card-shadow);
+  --home-shadow-active: var(--card-shadow-hover);
+  --home-shadow-quiet: var(--shadow-base);
 
   --home-gap-xs: 0.38rem;
   --home-gap-sm: 0.62rem;
@@ -74,34 +69,6 @@
   --spw-main-padding-block-start: clamp(0.8rem, 1.8vw, 1.4rem);
   --spw-main-gap: var(--home-gap-xl);
 }
-
-@media (prefers-color-scheme: dark) {
-  :where(html[data-spw-color-mode="auto"] body[data-spw-surface="home"]) {
-    --surface-panel: rgba(39, 31, 25, 0.92);
-    --surface-panel-strong: rgba(52, 41, 32, 0.96);
-    --amber: hsl(38 82% 64%);
-    --violet: hsl(270 54% 72%);
-    --ink-strong: rgba(255, 247, 235, 0.98);
-    --ink: rgba(246, 238, 226, 0.94);
-    --ink-soft: rgba(220, 204, 185, 0.84);
-    --ink-mid: rgba(220, 204, 185, 0.68);
-    --line: rgba(247, 226, 198, 0.15);
-    --line-strong: rgba(121, 220, 214, 0.36);
-    --home-accent-primary: color-mix(in oklab, var(--teal) 80%, var(--amber) 20%);
-    --home-accent-line-strong: color-mix(in oklab, var(--home-accent-primary) 46%, var(--line));
-    --home-shadow: 0 20px 52px color-mix(in oklab, #000 80%, transparent);
-    --home-shadow-active:
-        0 24px 62px color-mix(in oklab, var(--home-accent-primary) 16%, transparent),
-        0 18px 42px color-mix(in oklab, #000 78%, transparent);
-  }
-}
-
-html[data-spw-color-mode="dark"] body[data-spw-surface="home"] {
-  --home-accent-primary: color-mix(in oklab, var(--teal, hsl(180 64% 61%)) 80%, var(--amber, hsl(38 82% 64%)) 20%);
-  --home-accent-line-strong: color-mix(in oklab, var(--home-accent-primary) 46%, var(--line));
-  --home-shadow: 0 20px 52px color-mix(in oklab, #000 80%, transparent);
-}
-
 
 /* ==========================================================================
    2. Home page scoping

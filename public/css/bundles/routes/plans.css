@@ -20,152 +20,66 @@
    ========================================================================== */
 
 [data-spw-surface="plans"] {
-  --plans-bg: hsl(42 34% 95%);
-  --plans-bg-deep: hsl(38 24% 89%);
-  --plans-bg-field: hsl(44 28% 97%);
+  /* One set of values. The place (tokens/surfaces.css) already knows day from
+     night; these names only say what each color is for on this page. */
+  --plans-bg: var(--bg);
+  --plans-bg-deep: var(--bg-deep);
+  --plans-bg-field: var(--bg-field);
 
-  --plans-surface: rgba(255, 252, 248, 0.92);
-  --plans-surface-strong: rgba(255, 253, 250, 0.98);
-  --plans-surface-soft: rgba(247, 242, 235, 0.84);
-  --plans-surface-matte: rgba(248, 245, 239, 0.98);
+  --plans-surface: var(--surface);
+  --plans-surface-strong: var(--surface-strong);
+  --plans-surface-soft: var(--surface-soft);
+  --plans-surface-matte: var(--surface-matte);
 
-  --plans-ink: rgba(24, 22, 20, 0.96);
-  --plans-ink-soft: rgba(24, 22, 20, 0.82);
-  --plans-ink-mid: rgba(24, 22, 20, 0.68);
-  --plans-ink-faint: rgba(24, 22, 20, 0.48);
+  --plans-ink: var(--ink);
+  --plans-ink-soft: var(--ink-soft);
+  --plans-ink-mid: var(--ink-mid);
+  --plans-ink-faint: var(--ink-faint);
 
-  --plans-line: rgba(56, 43, 35, 0.14);
-  --plans-line-strong: rgba(98, 76, 64, 0.24);
-  --plans-line-accent: rgba(24, 123, 135, 0.20);
+  --plans-line: var(--line);
+  --plans-line-strong: var(--line-strong);
+  --plans-line-accent: color-mix(in srgb, var(--place-signal) 22%, transparent);
 
-  --plans-accent: hsl(186 34% 34%);
-  --plans-accent-2: hsl(28 46% 40%);
-  --plans-accent-3: hsl(334 22% 40%);
-  --plans-accent-4: hsl(40 56% 48%);
-
-  --plans-accent-soft: hsla(186, 34%, 34%, 0.08);
-  --plans-accent-2-soft: hsla(28, 46%, 40%, 0.08);
-  --plans-accent-3-soft: hsla(334, 22%, 40%, 0.06);
-  --plans-accent-4-soft: hsla(40, 56%, 48%, 0.10);
+  --plans-accent: var(--semantic-accent, var(--place-signal));
+  --plans-accent-2: var(--place-spark);
+  --plans-accent-3: color-mix(in oklab, var(--place-signal), var(--place-spark));
+  --plans-accent-4: color-mix(in oklab, var(--place-spark) 62%, var(--ink-soft));
+  --plans-accent-soft: color-mix(in srgb, var(--plans-accent) 9%, transparent);
+  --plans-accent-2-soft: color-mix(in srgb, var(--plans-accent-2) 9%, transparent);
+  --plans-accent-3-soft: color-mix(in srgb, var(--plans-accent-3) 7%, transparent);
+  --plans-accent-4-soft: color-mix(in srgb, var(--plans-accent-4) 10%, transparent);
 
   --measure-reading: 72ch;
   --measure-panel: 58ch;
 
-  --plans-frame-shadow:
-    0 1px 3px rgba(39, 24, 15, 0.04),
-    0 10px 22px rgba(39, 24, 15, 0.05);
-  --plans-frame-shadow-hover:
-    0 0 0 1px color-mix(in srgb, var(--plans-accent) 10%, transparent),
-    0 14px 28px rgba(39, 24, 15, 0.08);
-
+  --plans-frame-shadow: var(--card-shadow);
+  --plans-frame-shadow-hover: var(--card-shadow-hover);
   --plans-panel-radius: 12px;
   --plans-panel-radius-loose: 16px;
 
-  --plans-stage-foundation-bg: rgba(212, 237, 218, 0.7);
-  --plans-stage-foundation-ink: rgb(21, 87, 36);
-  --plans-stage-active-bg: rgba(209, 236, 241, 0.72);
-  --plans-stage-active-ink: rgb(12, 84, 96);
-  --plans-stage-planning-bg: rgba(255, 243, 205, 0.75);
-  --plans-stage-planning-ink: rgb(133, 100, 4);
+  /* Three stages and eight verbs keep a hue each: here the color is the word. */
+  --plans-stage-foundation-ink: light-dark(rgb(21, 87, 36), rgb(197, 231, 203));
+  --plans-stage-foundation-bg: color-mix(in srgb, var(--plans-stage-foundation-ink) 13%, transparent);
+  --plans-stage-active-ink: light-dark(rgb(12, 84, 96), rgb(196, 230, 237));
+  --plans-stage-active-bg: color-mix(in srgb, var(--plans-stage-active-ink) 13%, transparent);
+  --plans-stage-planning-ink: light-dark(rgb(110, 82, 3), rgb(249, 233, 173));
+  --plans-stage-planning-bg: color-mix(in srgb, var(--plans-stage-planning-ink) 13%, transparent);
 
-  --plans-verb-refine: hsl(186 34% 34%);
-  --plans-verb-build: hsl(28 46% 40%);
-  --plans-verb-map: hsl(334 22% 40%);
-  --plans-verb-integrate: hsl(212 34% 40%);
-  --plans-verb-teach: hsl(40 56% 44%);
-  --plans-verb-stage: hsl(270 24% 42%);
-  --plans-verb-publish: hsl(152 34% 34%);
-  --plans-verb-adapt: hsl(8 42% 42%);
+  --plans-verb-refine: light-dark(hsl(186 34% 32%), hsl(186 34% 68%));
+  --plans-verb-build: light-dark(hsl(28 46% 38%), hsl(28 50% 70%));
+  --plans-verb-map: light-dark(hsl(334 22% 40%), hsl(334 32% 74%));
+  --plans-verb-integrate: light-dark(hsl(212 34% 40%), hsl(212 44% 74%));
+  --plans-verb-teach: light-dark(hsl(40 58% 34%), hsl(40 56% 68%));
+  --plans-verb-stage: light-dark(hsl(270 24% 42%), hsl(270 36% 76%));
+  --plans-verb-publish: light-dark(hsl(152 34% 31%), hsl(152 32% 68%));
+  --plans-verb-adapt: light-dark(hsl(8 42% 42%), hsl(8 52% 74%));
 
-  --grain-panel-fill-local: color-mix(in srgb, var(--plans-surface-strong) 96%, #f3eadf 4%);
-  --grain-panel-shadow-local:
-    0 2px 4px rgba(49, 34, 24, 0.04),
-    0 14px 28px rgba(49, 34, 24, 0.06);
-  --grain-panel-glow-local:
-    0 0 0 1px rgba(98, 76, 64, 0.08),
-    0 0 18px rgba(98, 76, 64, 0.04);
-
-  --active-op-color: var(--plans-accent);
-  --active-op-border: color-mix(in srgb, var(--plans-accent) 30%, transparent);
-  --active-op-bg-soft: color-mix(in srgb, var(--plans-accent) 8%, transparent);
-
-  --objective-brace-color: color-mix(in srgb, var(--plans-accent) 84%, black 6%);
-  --subjective-brace-color: color-mix(in srgb, var(--plans-accent-3) 82%, black 6%);
+  --objective-brace-color: var(--plans-accent);
+  --subjective-brace-color: var(--plans-accent-3);
   --objective-brace-wash: color-mix(in srgb, var(--plans-accent) 10%, transparent);
   --subjective-brace-wash: color-mix(in srgb, var(--plans-accent-3) 8%, transparent);
 
   color: var(--plans-ink);
-}
-
-html[data-spw-color-mode="dark"] [data-spw-surface="plans"] {
-  --plans-bg: hsl(18 10% 11%);
-  --plans-bg-deep: hsl(18 12% 8%);
-  --plans-bg-field: hsl(24 10% 13%);
-
-  --plans-surface: rgba(255, 248, 239, 0.08);
-  --plans-surface-strong: rgba(255, 248, 239, 0.12);
-  --plans-surface-soft: rgba(255, 248, 239, 0.06);
-  --plans-surface-matte: rgba(255, 248, 239, 0.08);
-
-  --plans-ink: hsl(32 22% 91%);
-  --plans-ink-soft: hsl(30 12% 72%);
-  --plans-ink-mid: hsla(30, 12%, 72%, 0.72);
-  --plans-ink-faint: hsla(30, 12%, 72%, 0.40);
-
-  --plans-line: rgba(255, 240, 225, 0.12);
-  --plans-line-strong: rgba(209, 164, 134, 0.22);
-  --plans-line-accent: rgba(132, 204, 212, 0.18);
-
-  --plans-accent: hsl(184 34% 66%);
-  --plans-accent-2: hsl(32 54% 68%);
-  --plans-accent-3: hsl(336 28% 68%);
-  --plans-accent-4: hsl(44 62% 68%);
-
-  --plans-stage-foundation-bg: rgba(36, 74, 46, 0.5);
-  --plans-stage-foundation-ink: rgb(197, 231, 203);
-  --plans-stage-active-bg: rgba(27, 71, 80, 0.5);
-  --plans-stage-active-ink: rgb(196, 230, 237);
-  --plans-stage-planning-bg: rgba(87, 68, 18, 0.5);
-  --plans-stage-planning-ink: rgb(249, 233, 173);
-
-  --grain-panel-fill-local: color-mix(in srgb, rgba(255,255,255,0.10) 88%, transparent);
-  --grain-panel-shadow-local:
-    0 2px 8px rgba(0, 0, 0, 0.22),
-    0 18px 36px rgba(0, 0, 0, 0.28);
-  --grain-panel-glow-local:
-    0 0 0 1px rgba(209, 164, 134, 0.10),
-    0 0 24px rgba(209, 164, 134, 0.08);
-
-  --active-op-color: var(--plans-accent);
-  --active-op-border: color-mix(in srgb, var(--plans-accent) 32%, transparent);
-  --active-op-bg-soft: color-mix(in srgb, var(--plans-accent) 10%, transparent);
-}
-
-@media (prefers-color-scheme: dark) {
-  html[data-spw-color-mode="auto"] [data-spw-surface="plans"] {
-    --plans-bg: hsl(18 10% 11%);
-    --plans-bg-deep: hsl(18 12% 8%);
-    --plans-bg-field: hsl(24 10% 13%);
-
-    --plans-surface: rgba(255, 248, 239, 0.08);
-    --plans-surface-strong: rgba(255, 248, 239, 0.12);
-    --plans-surface-soft: rgba(255, 248, 239, 0.06);
-    --plans-surface-matte: rgba(255, 248, 239, 0.08);
-
-    --plans-ink: hsl(32 22% 91%);
-    --plans-ink-soft: hsl(30 12% 72%);
-    --plans-ink-mid: hsla(30, 12%, 72%, 0.72);
-    --plans-ink-faint: hsla(30, 12%, 72%, 0.40);
-
-    --plans-line: rgba(255, 240, 225, 0.12);
-    --plans-line-strong: rgba(209, 164, 134, 0.22);
-    --plans-line-accent: rgba(132, 204, 212, 0.18);
-
-    --plans-accent: hsl(184 34% 66%);
-    --plans-accent-2: hsl(32 54% 68%);
-    --plans-accent-3: hsl(336 28% 68%);
-    --plans-accent-4: hsl(44 62% 68%);
-  }
 }
 
 /* ==========================================================================

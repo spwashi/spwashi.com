@@ -744,37 +744,6 @@ body[data-spw-surface="home"] .spw-frame > .frame-actions:has(> .spw-delimiter:o
 
 
 /* ==========================================================================
-   13. Dark mode
-   ========================================================================== */
-
-html[data-spw-color-mode="dark"] body[data-spw-surface="home"] {
-  --home-accent-ink: color-mix(in oklab, white 84%, var(--home-accent-primary) 16%);
-  --home-surface-bg-muted: color-mix(in oklab, rgba(42, 34, 28, 0.97) 88%, var(--home-accent-ember) 5%);
-  --home-surface-border: 1px solid color-mix(in oklab, var(--home-accent-primary) 26%, rgba(255, 236, 210, 0.11));
-  --home-surface-border-strong: 1px solid color-mix(in oklab, var(--home-accent-primary) 46%, rgba(255, 236, 210, 0.16));
-  --home-shadow: 0 18px 48px rgba(0, 0, 0, 0.34);
-  --home-shadow-active:
-      0 22px 58px color-mix(in oklab, var(--home-accent-primary) 12%, transparent),
-      0 18px 44px rgba(0, 0, 0, 0.38);
-  --home-shadow-quiet: 0 9px 24px rgba(0, 0, 0, 0.24);
-}
-
-@media (prefers-color-scheme: dark) {
-  html:not([data-spw-color-mode="light"]) body[data-spw-surface="home"] {
-    --home-accent-ink: color-mix(in oklab, white 84%, var(--home-accent-primary) 16%);
-    --home-surface-bg-muted: color-mix(in oklab, rgba(42, 34, 28, 0.97) 88%, var(--home-accent-ember) 5%);
-    --home-surface-border: 1px solid color-mix(in oklab, var(--home-accent-primary) 26%, rgba(255, 236, 210, 0.11));
-    --home-surface-border-strong: 1px solid color-mix(in oklab, var(--home-accent-primary) 46%, rgba(255, 236, 210, 0.16));
-    --home-shadow: 0 18px 48px rgba(0, 0, 0, 0.34);
-    --home-shadow-active:
-        0 22px 58px color-mix(in oklab, var(--home-accent-primary) 12%, transparent),
-        0 18px 44px rgba(0, 0, 0, 0.38);
-    --home-shadow-quiet: 0 9px 24px rgba(0, 0, 0, 0.24);
-  }
-}
-
-
-/* ==========================================================================
    14. Reduced motion
    ========================================================================== */
 

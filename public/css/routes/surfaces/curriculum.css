@@ -11,47 +11,15 @@
   --spw-debug-layer-owner: "routes";
   --spw-debug-layer-color: #2c6b61;
 
-  --curriculum-accent: var(--semantic-accent, #245c56);
-  --curriculum-warm: #a25b2a;
-  --curriculum-surface-card: color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.88)) 94%, hsl(42 26% 94%));
-  --curriculum-surface-inset: color-mix(in srgb, var(--surface, rgba(255, 255, 255, 0.68)) 92%, hsl(40 20% 91%));
-  --curriculum-border: color-mix(in srgb, var(--curriculum-accent) 20%, var(--line, rgba(14, 18, 20, 0.14)));
-  --curriculum-border-strong: color-mix(in srgb, var(--curriculum-accent) 44%, var(--line, rgba(14, 18, 20, 0.18)));
-  --curriculum-checked-bg: color-mix(in srgb, var(--curriculum-accent) 11%, var(--curriculum-surface-card));
-  --curriculum-code-bg: color-mix(in srgb, var(--ink, #141a1d) 5%, var(--curriculum-surface-inset));
-
-}
-
-:where(html[data-spw-color-mode="dark"] body[data-spw-surface="curriculum"]) {
-  --curriculum-accent: #7fc3b8;
-  --curriculum-warm: #d9a471;
-  --curriculum-surface-card: rgba(24, 30, 33, 0.92);
-  --curriculum-surface-inset: rgba(17, 22, 25, 0.9);
-  --curriculum-border: color-mix(in srgb, var(--curriculum-accent) 22%, rgba(226, 234, 231, 0.12));
-  --curriculum-border-strong: color-mix(in srgb, var(--curriculum-accent) 52%, rgba(226, 234, 231, 0.16));
-  --curriculum-checked-bg: color-mix(in srgb, var(--curriculum-accent) 16%, rgba(24, 30, 33, 0.95));
-  --curriculum-code-bg: rgba(11, 15, 18, 0.92);
-
-  background:
-    radial-gradient(ellipse 85% 32% at 50% 0%, color-mix(in srgb, var(--curriculum-accent) 9%, transparent), transparent 72%),
-    linear-gradient(180deg, rgba(13, 17, 20, 0.99), rgba(10, 13, 16, 0.99));
-}
-
-@media (prefers-color-scheme: dark) {
-  :where(html[data-spw-color-mode="auto"] body[data-spw-surface="curriculum"]) {
-    --curriculum-accent: #7fc3b8;
-    --curriculum-warm: #d9a471;
-    --curriculum-surface-card: rgba(24, 30, 33, 0.92);
-    --curriculum-surface-inset: rgba(17, 22, 25, 0.9);
-    --curriculum-border: color-mix(in srgb, var(--curriculum-accent) 22%, rgba(226, 234, 231, 0.12));
-    --curriculum-border-strong: color-mix(in srgb, var(--curriculum-accent) 52%, rgba(226, 234, 231, 0.16));
-    --curriculum-checked-bg: color-mix(in srgb, var(--curriculum-accent) 16%, rgba(24, 30, 33, 0.95));
-    --curriculum-code-bg: rgba(11, 15, 18, 0.92);
-
-    background:
-      radial-gradient(ellipse 85% 32% at 50% 0%, color-mix(in srgb, var(--curriculum-accent) 9%, transparent), transparent 72%),
-      linear-gradient(180deg, rgba(13, 17, 20, 0.99), rgba(10, 13, 16, 0.99));
-  }
+  /* One set of values: the place already knows day from night. */
+  --curriculum-accent: var(--semantic-accent, var(--place-signal));
+  --curriculum-warm: var(--place-spark);
+  --curriculum-surface-card: var(--surface-strong);
+  --curriculum-surface-inset: var(--surface-soft);
+  --curriculum-border: color-mix(in srgb, var(--curriculum-accent) 20%, var(--line));
+  --curriculum-border-strong: color-mix(in srgb, var(--curriculum-accent) 46%, var(--line));
+  --curriculum-checked-bg: color-mix(in srgb, var(--curriculum-accent) 12%, var(--curriculum-surface-card));
+  --curriculum-code-bg: color-mix(in srgb, var(--ink) 6%, var(--curriculum-surface-inset));
 }
 
 /* Cluster stack rhythm: clear visual breathing room between sections */

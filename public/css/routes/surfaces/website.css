@@ -14,50 +14,27 @@
   --spw-debug-layer-owner: "routes";
   --spw-debug-layer-color: #a67c00;
 
-  --website-accent: var(--semantic-accent, color-mix(in srgb, var(--teal, #008080) 76%, var(--amber, #c58b2a) 24%));
+  /* One set of values. The place (tokens/surfaces.css) already knows day from
+     night; these names only say what each color is for on this page. */
+  --website-accent: var(--semantic-accent, var(--place-signal));
   --website-accent-soft: color-mix(in srgb, var(--website-accent) 14%, transparent);
   --website-accent-quiet: color-mix(in srgb, var(--website-accent) 8%, transparent);
-
-  --website-ink: rgba(14, 18, 20, 0.92);
-  --website-ink-soft: rgba(14, 18, 20, 0.68);
+  --website-ink: var(--ink);
+  --website-ink-soft: var(--ink-soft);
   --website-surface: var(--surface);
   --website-surface-strong: var(--surface-strong);
   --website-surface-soft: var(--surface-soft);
-  --website-surface-panel: rgba(255, 255, 255, 0.82);
-  --website-surface-panel-strong: rgba(255, 255, 255, 0.9);
-  --website-line: color-mix(in srgb, var(--website-accent) 22%, rgba(14, 18, 20, 0.1));
+  --website-surface-panel: var(--surface-panel);
+  --website-surface-panel-strong: var(--surface-panel-strong);
+  --website-line:
+    color-mix(in srgb, var(--website-accent) 20%, light-dark(rgba(14, 18, 20, 0.1), rgba(226, 234, 231, 0.1)));
   --website-line-strong: color-mix(in srgb, var(--website-accent) 40%, transparent);
-  --website-sheen: rgba(255, 255, 255, 0.18);
-  --website-sheen-soft: rgba(255, 255, 255, 0.12);
-
   --website-paper: var(--surface-strong);
-
-  --website-panel:
-    linear-gradient(
-      180deg,
-      var(--website-surface-panel-strong),
-      color-mix(in srgb, var(--website-surface-panel) 96%, hsl(38 22% 94%))
-    );
-  --website-panel-strong:
-    linear-gradient(
-      180deg,
-      var(--website-surface-panel-strong),
-      color-mix(in srgb, var(--website-surface-panel) 94%, hsl(36 18% 93%))
-    );
-  --website-chip-bg:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--website-accent) 7%, var(--website-surface-strong)),
-      color-mix(in srgb, var(--website-surface) 92%, transparent)
-    );
-
-  --website-shadow:
-    0 10px 26px rgba(0, 0, 0, 0.06),
-    0 2px 8px rgba(0, 0, 0, 0.03);
-
-  --website-shadow-active:
-    0 16px 36px rgba(0, 0, 0, 0.09),
-    0 4px 14px rgba(0, 0, 0, 0.05);
+  --website-panel: var(--surface-panel);
+  --website-panel-strong: var(--surface-panel-strong);
+  --website-chip-bg: color-mix(in oklab, var(--website-surface-strong) 94%, var(--website-accent));
+  --website-shadow: var(--card-shadow);
+  --website-shadow-active: var(--card-shadow-hover);
 
   --spw-prompt-block-bg: var(--website-panel);
   --spw-prompt-block-line: color-mix(in srgb, var(--website-accent) 24%, var(--website-line));
@@ -67,84 +44,12 @@
   --website-radius-md: var(--shape-component, 6px);
   --website-radius-sm: var(--shape-element, 4px);
 
-  --ink: var(--website-ink);
-  --ink-soft: var(--website-ink-soft);
   --line: var(--website-line);
   --line-strong: var(--website-line-strong);
-  --surface-panel: var(--website-surface-panel);
-  --surface-panel-strong: var(--website-surface-panel-strong);
-  --card-shadow: 0 8px 18px rgba(0, 0, 0, 0.04);
-  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+
   --spw-philosophy-panel: var(--website-panel);
   --spw-philosophy-paper: var(--website-paper);
   --spw-philosophy-line: var(--website-line);
-  color: var(--website-ink);
-}
-
-html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
-  --website-accent: hsl(182 38% 66%);
-  --website-accent-soft: color-mix(in srgb, var(--website-accent) 16%, transparent);
-  --website-accent-quiet: color-mix(in srgb, var(--website-accent) 10%, transparent);
-  --website-ink: rgba(235, 241, 240, 0.94);
-  --website-ink-soft: rgba(205, 214, 212, 0.76);
-  --website-surface-panel: rgba(24, 30, 33, 0.92);
-  --website-surface-panel-strong: rgba(31, 38, 41, 0.96);
-  --website-line: color-mix(in srgb, var(--website-accent) 18%, rgba(226, 234, 231, 0.1));
-  --website-line-strong: color-mix(in srgb, var(--website-accent) 28%, rgba(226, 234, 231, 0.16));
-  --website-sheen: rgba(255, 255, 255, 0.06);
-  --website-sheen-soft: rgba(255, 255, 255, 0.04);
-  --website-panel:
-    linear-gradient(180deg, rgba(30, 37, 40, 0.96), rgba(20, 25, 28, 0.98));
-  --website-panel-strong:
-    linear-gradient(180deg, rgba(33, 40, 43, 0.98), rgba(21, 26, 29, 0.99));
-  --website-chip-bg:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--website-accent) 10%, rgba(30, 37, 40, 0.96)),
-      rgba(20, 25, 28, 0.98)
-    );
-  --website-shadow:
-    0 14px 34px rgba(0, 0, 0, 0.28),
-    0 4px 12px rgba(0, 0, 0, 0.18);
-  --website-shadow-active:
-    0 18px 40px rgba(0, 0, 0, 0.34),
-    0 6px 18px rgba(0, 0, 0, 0.2);
-  --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-@media (prefers-color-scheme: dark) {
-  html[data-spw-color-mode="auto"] :where(body[data-spw-surface="website"]) {
-    --website-accent: var(--semantic-accent, hsl(182 38% 66%));
-    --website-accent-soft: color-mix(in srgb, var(--website-accent) 16%, transparent);
-    --website-accent-quiet: color-mix(in srgb, var(--website-accent) 10%, transparent);
-    --website-ink: rgba(235, 241, 240, 0.94);
-    --website-ink-soft: rgba(205, 214, 212, 0.76);
-    --website-surface-panel: rgba(24, 30, 33, 0.92);
-    --website-surface-panel-strong: rgba(31, 38, 41, 0.96);
-    --website-line: color-mix(in srgb, var(--website-accent) 18%, rgba(226, 234, 231, 0.1));
-    --website-line-strong: color-mix(in srgb, var(--website-accent) 28%, rgba(226, 234, 231, 0.16));
-    --website-sheen: rgba(255, 255, 255, 0.06);
-    --website-sheen-soft: rgba(255, 255, 255, 0.04);
-    --website-panel:
-      linear-gradient(180deg, rgba(30, 37, 40, 0.96), rgba(20, 25, 28, 0.98));
-    --website-panel-strong:
-      linear-gradient(180deg, rgba(33, 40, 43, 0.98), rgba(21, 26, 29, 0.99));
-    --website-chip-bg:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--website-accent) 10%, rgba(30, 37, 40, 0.96)),
-        rgba(20, 25, 28, 0.98)
-      );
-    --website-shadow:
-      0 14px 34px rgba(0, 0, 0, 0.28),
-      0 4px 12px rgba(0, 0, 0, 0.18);
-    --website-shadow-active:
-      0 18px 40px rgba(0, 0, 0, 0.34),
-      0 6px 18px rgba(0, 0, 0, 0.2);
-    --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-    --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  }
 }
 
 /* ==========================================================================

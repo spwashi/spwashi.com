@@ -29,19 +29,10 @@
   --play-card-readable-width: min(100%, var(--spw-preset-card-readable-width, 34rem));
   --measure-code: var(--spw-preset-code-readable-width, 48rem);
 
-  /* Overriding Global Material/Semantic Tokens for the Play Route */
-
-
-  --ink: var(--site-ink, #1f2423);
-  --ink-soft: var(--site-ink-soft, rgba(28, 34, 33, 0.68));
-
-  --line: rgba(20, 41, 40, 0.16);
-  --line-strong: color-mix(in srgb, var(--active-op-border, #1a9999) 34%, var(--line));
-
-  /* Local Palette Overrides */
-  --play-accent: var(--semantic-accent, var(--active-op-color, #1a9999));
+  /* Ink, lines and sheets are the room's (tokens/surfaces.css). */
+  --play-accent: var(--semantic-accent, var(--place-signal));
   --play-accent-soft: color-mix(in srgb, var(--play-accent) 8%, transparent);
-  --play-wonder: color-mix(in srgb, #a02a4d 88%, #5c2437);
+  --play-wonder: var(--place-spark);
   --play-wonder-soft: color-mix(in srgb, var(--play-wonder) 12%, transparent);
 
   /* Measured Heights */
@@ -64,24 +55,6 @@
   --play-pretext-line-gap-projecting: 0.24rem;
   --play-pretext-line-gap-contact: 0.2rem;
 
-}
-
-/* Keep the warm Play palette on the same side of the light/dark switch as
-   the site's inherited heading and control ink. */
-html[data-spw-color-mode="dark"] :where(body[data-spw-surface="play"]) {
-  --ink: rgba(238, 241, 237, 0.96);
-  --ink-soft: rgba(219, 227, 221, 0.88);
-  --line: rgba(231, 238, 232, 0.2);
-  --play-wonder: #f0a0b8;
-}
-
-@media (prefers-color-scheme: dark) {
-  html[data-spw-color-mode="auto"] :where(body[data-spw-surface="play"]) {
-    --ink: rgba(238, 241, 237, 0.96);
-    --ink-soft: rgba(219, 227, 221, 0.88);
-    --line: rgba(231, 238, 232, 0.2);
-    --play-wonder: #f0a0b8;
-  }
 }
 
 /* ==========================================================================

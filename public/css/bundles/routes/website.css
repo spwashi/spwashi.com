@@ -17,50 +17,27 @@
   --spw-debug-layer-owner: "routes";
   --spw-debug-layer-color: #a67c00;
 
-  --website-accent: var(--semantic-accent, color-mix(in srgb, var(--teal, #008080) 76%, var(--amber, #c58b2a) 24%));
+  /* One set of values. The place (tokens/surfaces.css) already knows day from
+     night; these names only say what each color is for on this page. */
+  --website-accent: var(--semantic-accent, var(--place-signal));
   --website-accent-soft: color-mix(in srgb, var(--website-accent) 14%, transparent);
   --website-accent-quiet: color-mix(in srgb, var(--website-accent) 8%, transparent);
-
-  --website-ink: rgba(14, 18, 20, 0.92);
-  --website-ink-soft: rgba(14, 18, 20, 0.68);
+  --website-ink: var(--ink);
+  --website-ink-soft: var(--ink-soft);
   --website-surface: var(--surface);
   --website-surface-strong: var(--surface-strong);
   --website-surface-soft: var(--surface-soft);
-  --website-surface-panel: rgba(255, 255, 255, 0.82);
-  --website-surface-panel-strong: rgba(255, 255, 255, 0.9);
-  --website-line: color-mix(in srgb, var(--website-accent) 22%, rgba(14, 18, 20, 0.1));
+  --website-surface-panel: var(--surface-panel);
+  --website-surface-panel-strong: var(--surface-panel-strong);
+  --website-line:
+    color-mix(in srgb, var(--website-accent) 20%, light-dark(rgba(14, 18, 20, 0.1), rgba(226, 234, 231, 0.1)));
   --website-line-strong: color-mix(in srgb, var(--website-accent) 40%, transparent);
-  --website-sheen: rgba(255, 255, 255, 0.18);
-  --website-sheen-soft: rgba(255, 255, 255, 0.12);
-
   --website-paper: var(--surface-strong);
-
-  --website-panel:
-    linear-gradient(
-      180deg,
-      var(--website-surface-panel-strong),
-      color-mix(in srgb, var(--website-surface-panel) 96%, hsl(38 22% 94%))
-    );
-  --website-panel-strong:
-    linear-gradient(
-      180deg,
-      var(--website-surface-panel-strong),
-      color-mix(in srgb, var(--website-surface-panel) 94%, hsl(36 18% 93%))
-    );
-  --website-chip-bg:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--website-accent) 7%, var(--website-surface-strong)),
-      color-mix(in srgb, var(--website-surface) 92%, transparent)
-    );
-
-  --website-shadow:
-    0 10px 26px rgba(0, 0, 0, 0.06),
-    0 2px 8px rgba(0, 0, 0, 0.03);
-
-  --website-shadow-active:
-    0 16px 36px rgba(0, 0, 0, 0.09),
-    0 4px 14px rgba(0, 0, 0, 0.05);
+  --website-panel: var(--surface-panel);
+  --website-panel-strong: var(--surface-panel-strong);
+  --website-chip-bg: color-mix(in oklab, var(--website-surface-strong) 94%, var(--website-accent));
+  --website-shadow: var(--card-shadow);
+  --website-shadow-active: var(--card-shadow-hover);
 
   --spw-prompt-block-bg: var(--website-panel);
   --spw-prompt-block-line: color-mix(in srgb, var(--website-accent) 24%, var(--website-line));
@@ -70,84 +47,12 @@
   --website-radius-md: var(--shape-component, 6px);
   --website-radius-sm: var(--shape-element, 4px);
 
-  --ink: var(--website-ink);
-  --ink-soft: var(--website-ink-soft);
   --line: var(--website-line);
   --line-strong: var(--website-line-strong);
-  --surface-panel: var(--website-surface-panel);
-  --surface-panel-strong: var(--website-surface-panel-strong);
-  --card-shadow: 0 8px 18px rgba(0, 0, 0, 0.04);
-  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+
   --spw-philosophy-panel: var(--website-panel);
   --spw-philosophy-paper: var(--website-paper);
   --spw-philosophy-line: var(--website-line);
-  color: var(--website-ink);
-}
-
-html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
-  --website-accent: hsl(182 38% 66%);
-  --website-accent-soft: color-mix(in srgb, var(--website-accent) 16%, transparent);
-  --website-accent-quiet: color-mix(in srgb, var(--website-accent) 10%, transparent);
-  --website-ink: rgba(235, 241, 240, 0.94);
-  --website-ink-soft: rgba(205, 214, 212, 0.76);
-  --website-surface-panel: rgba(24, 30, 33, 0.92);
-  --website-surface-panel-strong: rgba(31, 38, 41, 0.96);
-  --website-line: color-mix(in srgb, var(--website-accent) 18%, rgba(226, 234, 231, 0.1));
-  --website-line-strong: color-mix(in srgb, var(--website-accent) 28%, rgba(226, 234, 231, 0.16));
-  --website-sheen: rgba(255, 255, 255, 0.06);
-  --website-sheen-soft: rgba(255, 255, 255, 0.04);
-  --website-panel:
-    linear-gradient(180deg, rgba(30, 37, 40, 0.96), rgba(20, 25, 28, 0.98));
-  --website-panel-strong:
-    linear-gradient(180deg, rgba(33, 40, 43, 0.98), rgba(21, 26, 29, 0.99));
-  --website-chip-bg:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--website-accent) 10%, rgba(30, 37, 40, 0.96)),
-      rgba(20, 25, 28, 0.98)
-    );
-  --website-shadow:
-    0 14px 34px rgba(0, 0, 0, 0.28),
-    0 4px 12px rgba(0, 0, 0, 0.18);
-  --website-shadow-active:
-    0 18px 40px rgba(0, 0, 0, 0.34),
-    0 6px 18px rgba(0, 0, 0, 0.2);
-  --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-  --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-@media (prefers-color-scheme: dark) {
-  html[data-spw-color-mode="auto"] :where(body[data-spw-surface="website"]) {
-    --website-accent: var(--semantic-accent, hsl(182 38% 66%));
-    --website-accent-soft: color-mix(in srgb, var(--website-accent) 16%, transparent);
-    --website-accent-quiet: color-mix(in srgb, var(--website-accent) 10%, transparent);
-    --website-ink: rgba(235, 241, 240, 0.94);
-    --website-ink-soft: rgba(205, 214, 212, 0.76);
-    --website-surface-panel: rgba(24, 30, 33, 0.92);
-    --website-surface-panel-strong: rgba(31, 38, 41, 0.96);
-    --website-line: color-mix(in srgb, var(--website-accent) 18%, rgba(226, 234, 231, 0.1));
-    --website-line-strong: color-mix(in srgb, var(--website-accent) 28%, rgba(226, 234, 231, 0.16));
-    --website-sheen: rgba(255, 255, 255, 0.06);
-    --website-sheen-soft: rgba(255, 255, 255, 0.04);
-    --website-panel:
-      linear-gradient(180deg, rgba(30, 37, 40, 0.96), rgba(20, 25, 28, 0.98));
-    --website-panel-strong:
-      linear-gradient(180deg, rgba(33, 40, 43, 0.98), rgba(21, 26, 29, 0.99));
-    --website-chip-bg:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--website-accent) 10%, rgba(30, 37, 40, 0.96)),
-        rgba(20, 25, 28, 0.98)
-      );
-    --website-shadow:
-      0 14px 34px rgba(0, 0, 0, 0.28),
-      0 4px 12px rgba(0, 0, 0, 0.18);
-    --website-shadow-active:
-      0 18px 40px rgba(0, 0, 0, 0.34),
-      0 6px 18px rgba(0, 0, 0, 0.2);
-    --card-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
-    --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  }
 }
 
 /* ==========================================================================
@@ -829,115 +734,50 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-surface="website"]) {
    ========================================================================== */
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) {
-  --design-surface-accent: var(--semantic-accent, color-mix(in srgb, var(--teal, #008080) 62%, var(--amber, #c58b2a) 38%));
-  --design-surface-accent-strong: color-mix(in srgb, var(--design-surface-accent) 82%, #214e76 18%);
-  --design-surface-accent-warm: color-mix(in srgb, var(--design-surface-accent) 72%, #8e5e2c 28%);
-  --design-surface-ink: rgba(14, 18, 20, 0.94);
-  --design-surface-ink-soft: rgba(14, 18, 20, 0.74);
-  --design-surface-ink-mid: rgba(14, 18, 20, 0.58);
-  /* New clear-contrast matte utilities for design hub (semantic + theming depth) */
-  --design-surface-ink-on-matte: var(--ink-on-matte-strong, rgba(14, 18, 20, 0.98));
-  --design-surface-ink-on-matte-soft: var(--ink-on-matte-soft, rgba(14, 18, 20, 0.78));
-  --design-surface-line: color-mix(in srgb, var(--design-surface-accent) 30%, rgba(14, 18, 20, 0.12));
-  --design-surface-line-strong: color-mix(in srgb, var(--design-surface-accent-strong) 48%, rgba(14, 18, 20, 0.16));
+  /* One set of values. The place (tokens/surfaces.css) already knows day from
+     night; these names only say what each color is for on this page. */
+  --design-surface-accent: var(--semantic-accent, var(--place-signal));
+  --design-surface-accent-strong: color-mix(in oklab, var(--design-surface-accent) 84%, var(--ink));
+  --design-surface-accent-warm: color-mix(in oklab, var(--design-surface-accent) 62%, var(--place-spark));
+  --design-surface-ink-on-matte: var(--ink-on-matte-strong, var(--ink-strong));
+  --design-surface-ink-on-matte-soft: var(--ink-on-matte-soft, var(--ink-soft));
+  --design-surface-line:
+    color-mix(in srgb, var(--design-surface-accent) 26%, light-dark(rgba(14, 18, 20, 0.12), rgba(226, 234, 231, 0.12)));
+  --design-surface-line-strong:
+    color-mix(in srgb, var(--design-surface-accent-strong) 46%, light-dark(rgba(14, 18, 20, 0.16), rgba(226, 234, 231, 0.16)));
   --design-surface-base: var(--surface);
   --design-surface-base-strong: var(--surface-strong);
   --design-surface-base-soft: var(--surface-soft);
-  --design-surface-matte: var(--surface-matte, rgba(247, 244, 238, 0.96));
-  --design-surface-matte-strong: var(--surface-matte-strong, rgba(252, 249, 243, 0.98));
-  --design-surface-contrast: var(--surface-contrast, rgba(255, 253, 248, 0.99));
-  --design-surface-panel: rgba(255, 255, 255, 0.84);
-  --design-surface-panel-strong: rgba(255, 255, 255, 0.92);
-  --design-surface-link: color-mix(in srgb, var(--design-surface-accent-strong) 84%, var(--design-surface-ink) 16%);
-  --design-surface-shell-line: color-mix(in srgb, var(--design-surface-accent) 32%, rgba(14, 18, 20, 0.14));
-  --design-surface-paper:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--design-surface-accent) 4%, var(--design-surface-base-strong)),
-      color-mix(in srgb, var(--design-surface-base-strong) 96%, hsl(42 24% 96%)) 38%,
-      color-mix(in srgb, var(--design-surface-panel-strong) 96%, hsl(36 28% 95%))
-    );
-  --design-surface-panel-bg:
-    linear-gradient(
-      180deg,
-      var(--design-surface-panel-strong),
-      color-mix(in srgb, var(--design-surface-panel) 96%, hsl(38 22% 94%))
-    );
-  --design-surface-panel-bg-strong:
-    linear-gradient(
-      180deg,
-      var(--design-surface-panel-strong),
-      color-mix(in srgb, var(--design-surface-panel) 94%, hsl(36 18% 93%))
-    );
+  --design-surface-link: var(--design-surface-accent-strong);
+  --design-surface-shell-line: var(--design-surface-line);
+  --design-surface-paper: var(--surface-strong);
+  --design-surface-panel-bg: var(--surface-panel);
+  --design-surface-panel-bg-strong: var(--surface-panel-strong);
 
   --website-accent: var(--design-surface-accent);
-  --website-ink: var(--design-surface-ink);
-  --website-ink-soft: var(--design-surface-ink-soft);
+  --website-ink: var(--ink);
+  --website-ink-soft: var(--ink-soft);
   --website-line: var(--design-surface-line);
   --website-line-strong: var(--design-surface-line-strong);
   --website-surface: var(--design-surface-base);
   --website-surface-strong: var(--design-surface-base-strong);
   --website-surface-soft: var(--design-surface-base-soft);
-  --website-surface-panel: var(--design-surface-panel);
-  --website-surface-panel-strong: var(--design-surface-panel-strong);
   --website-paper: var(--design-surface-paper);
   --website-panel: var(--design-surface-panel-bg);
   --website-panel-strong: var(--design-surface-panel-bg-strong);
 
-  --ink: var(--design-surface-ink);
-  --ink-soft: var(--design-surface-ink-soft);
-  --ink-mid: var(--design-surface-ink-mid);
   --line: var(--design-surface-line);
   --line-strong: var(--design-surface-line-strong);
-  --surface-matte: var(--design-surface-matte);
-  --surface-matte-strong: var(--design-surface-matte-strong);
-  --surface-contrast: var(--design-surface-contrast);
-  --surface-panel: var(--design-surface-panel);
-  --surface-panel-strong: var(--design-surface-panel-strong);
   --grammar-surface: var(--design-surface-paper);
   --grammar-surface-strong: var(--design-surface-panel-bg-strong);
   --grammar-surface-soft: var(--design-surface-base-soft);
   --grammar-line: var(--design-surface-line);
-  --grammar-ink: var(--design-surface-ink);
-  --grammar-ink-soft: var(--design-surface-ink-soft);
+  --grammar-ink: var(--ink);
+  --grammar-ink-soft: var(--ink-soft);
   --spw-shell-chrome-accent: var(--design-surface-link);
   --spw-shell-chrome-line: var(--design-surface-shell-line);
-
-  color: var(--design-surface-ink);
 }
 
-html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_design_hub"]) {
-  --design-surface-ink: var(--ink-strong, rgba(246, 250, 248, 0.97));
-  --design-surface-ink-soft: var(--ink-soft, rgba(220, 230, 226, 0.84));
-  --design-surface-ink-mid: var(--ink-mid, rgba(202, 214, 210, 0.68));
-  /* Dark clear-contrast matte utilities */
-  --design-surface-ink-on-matte: var(--ink-on-matte-strong, rgba(255, 255, 255, 0.98));
-  --design-surface-ink-on-matte-soft: var(--ink-on-matte-soft, rgba(220, 230, 226, 0.84));
-  --design-surface-line: color-mix(in srgb, var(--active-op-color, #60d2d2) 24%, var(--line, rgba(246, 250, 248, 0.18)));
-  --design-surface-line-strong: color-mix(in srgb, var(--active-op-color, #60d2d2) 44%, var(--line, rgba(246, 250, 248, 0.22)));
-  --design-surface-matte: var(--surface-matte, rgba(28, 36, 42, 0.96));
-  --design-surface-matte-strong: var(--surface-matte-strong, rgba(34, 43, 50, 0.98));
-  --design-surface-contrast: var(--surface-contrast, rgba(38, 48, 56, 0.98));
-  --design-surface-panel: var(--surface-panel, rgba(24, 31, 36, 0.9));
-  --design-surface-panel-strong: var(--surface-panel-strong, rgba(30, 38, 44, 0.95));
-}
-
-@media (prefers-color-scheme: dark) {
-  html[data-spw-color-mode="auto"] :where(body[data-spw-page-seed="page_design_design_hub"]) {
-    --design-surface-ink: var(--ink-strong, rgba(246, 250, 248, 0.97));
-    --design-surface-ink-soft: var(--ink-soft, rgba(220, 230, 226, 0.84));
-    --design-surface-ink-mid: var(--ink-mid, rgba(202, 214, 210, 0.68));
-    --design-surface-ink-on-matte: var(--ink-on-matte-strong, rgba(255, 255, 255, 0.98));
-    --design-surface-ink-on-matte-soft: var(--ink-on-matte-soft, rgba(220, 230, 226, 0.84));
-    --design-surface-line: color-mix(in srgb, var(--active-op-color, #60d2d2) 24%, var(--line, rgba(246, 250, 248, 0.18)));
-    --design-surface-line-strong: color-mix(in srgb, var(--active-op-color, #60d2d2) 44%, var(--line, rgba(246, 250, 248, 0.22)));
-    --design-surface-matte: var(--surface-matte, rgba(28, 36, 42, 0.96));
-    --design-surface-matte-strong: var(--surface-matte-strong, rgba(34, 43, 50, 0.98));
-    --design-surface-contrast: var(--surface-contrast, rgba(38, 48, 56, 0.98));
-    --design-surface-panel: var(--surface-panel, rgba(24, 31, 36, 0.9));
-    --design-surface-panel-strong: var(--surface-panel-strong, rgba(30, 38, 44, 0.95));
-  }
-}
 
 /* Reference / screenshot-friendly tightening for sync-specimen cards on palettes and similar surfaces.
    Makes token reference sections denser and more legible when screenshotted for docs, Notion, or shared notes. */
@@ -958,8 +798,8 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   font-size: 0.78rem;
   padding: 0.12rem 0.45rem;
   border-radius: 3px;
-  background: color-mix(in srgb, var(--design-surface-ink) 14%, var(--design-surface-base-strong));
-  color: var(--design-surface-ink);
+  background: color-mix(in srgb, var(--ink) 14%, var(--design-surface-base-strong));
+  color: var(--ink);
   border: 1px solid color-mix(in srgb, var(--design-surface-line) 65%, transparent);
   font-family: var(--font-family-mono);
   font-weight: 600;
@@ -969,7 +809,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 :where(body[data-spw-page-seed^="page_design_"]) .sync-specimen [data-spw-textual-role="note"] {
   font-size: 0.72rem;
   line-height: 1.35;
-  color: var(--design-surface-ink-mid);
+  color: var(--ink-mid);
   margin: 0;
 }
 
@@ -1031,7 +871,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
     linear-gradient(180deg,
       color-mix(in srgb, var(--design-surface-base-strong) 84%, var(--design-surface-accent) 16%),
       color-mix(in srgb, var(--design-surface-base) 86%, var(--design-surface-accent-warm) 14%));
-  color: var(--design-surface-ink);
+  color: var(--ink);
   box-shadow:
     0 8px 20px rgba(8, 18, 24, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.48);
@@ -1043,7 +883,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
     linear-gradient(180deg,
       color-mix(in srgb, var(--design-surface-base-strong) 72%, var(--design-surface-accent-strong) 28%),
       color-mix(in srgb, var(--design-surface-base) 76%, var(--design-surface-accent-warm) 24%));
-  color: var(--design-surface-ink);
+  color: var(--ink);
   box-shadow:
     0 12px 26px rgba(8, 18, 24, 0.1),
     0 0 0 1px color-mix(in srgb, var(--design-surface-accent-strong) 26%, transparent),
@@ -1055,22 +895,22 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   border-radius: calc(var(--shape-surface, 10px) + 2px);
   background:
     radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--design-surface-accent) 14%, transparent), transparent 42%),
-    linear-gradient(180deg, color-mix(in srgb, var(--design-surface-panel-strong) 98%, transparent), color-mix(in srgb, var(--design-surface-panel) 94%, transparent));
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-panel-strong) 98%, transparent), color-mix(in srgb, var(--surface-panel) 94%, transparent));
   box-shadow:
     0 14px 30px rgba(8, 18, 24, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.44);
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.spw-settings-cluster__header .eyebrow) {
-  color: color-mix(in srgb, var(--design-surface-accent-strong) 62%, var(--design-surface-ink-mid) 38%);
+  color: color-mix(in srgb, var(--design-surface-accent-strong) 62%, var(--ink-mid) 38%);
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.spw-settings-cluster__title) {
-  color: var(--design-surface-ink);
+  color: var(--ink);
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.spw-settings-cluster__copy) {
-  color: var(--design-surface-ink-soft);
+  color: var(--ink-soft);
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.spw-settings-cluster__actions .spw-chip) {
@@ -1079,7 +919,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
     linear-gradient(180deg,
       color-mix(in srgb, var(--design-surface-base-strong) 84%, var(--design-surface-accent) 16%),
       color-mix(in srgb, var(--design-surface-base) 88%, var(--design-surface-accent-warm) 12%));
-  color: var(--design-surface-ink);
+  color: var(--ink);
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.spw-settings-cluster__actions .spw-chip:is(:hover, :focus-visible)) {
@@ -1088,23 +928,23 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
     linear-gradient(180deg,
       color-mix(in srgb, var(--design-surface-base-strong) 76%, var(--design-surface-accent-strong) 24%),
       color-mix(in srgb, var(--design-surface-base) 78%, var(--design-surface-accent-warm) 22%));
-  color: var(--design-surface-ink);
+  color: var(--ink);
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(article > .spw-frame) {
-  color: var(--design-surface-ink);
+  color: var(--ink);
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(
   article > .spw-frame :is(p, li, figcaption, [data-spw-textual-role="note"], .spec-kicker, .spec-pill)
 ) {
-  color: var(--design-surface-ink-soft);
+  color: var(--ink-soft);
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(
   article > .spw-frame :is(h1, h2, h3, h4, strong)
 ) {
-  color: var(--design-surface-ink);
+  color: var(--ink);
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(article > .spw-frame a:not(.spw-chip)) {
@@ -1127,7 +967,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   padding: 1rem 1.05rem 1.1rem;
   border-radius: calc(var(--shape-surface, 10px) + 1px);
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--design-surface-panel-strong) 98%, transparent), color-mix(in srgb, var(--design-surface-panel) 96%, transparent));
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-panel-strong) 98%, transparent), color-mix(in srgb, var(--surface-panel) 96%, transparent));
   box-shadow:
     0 10px 24px rgba(10, 18, 24, 0.07),
     inset 0 1px 0 rgba(255, 255, 255, 0.34);
@@ -1155,12 +995,12 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-qa-card--reset) {
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 18%, var(--design-surface-line) 82%);
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--design-surface-panel-strong) 98%, transparent), color-mix(in srgb, var(--design-surface-base) 96%, transparent));
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-panel-strong) 98%, transparent), color-mix(in srgb, var(--design-surface-base) 96%, transparent));
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-qa-card h3) {
   margin: 0;
-  color: var(--design-surface-ink);
+  color: var(--ink);
   font-size: clamp(1rem, 0.96rem + 0.25vw, 1.18rem);
   line-height: 1.18;
 }
@@ -1182,7 +1022,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-qa-state-list dt) {
-  color: var(--design-surface-ink-mid);
+  color: var(--ink-mid);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -1191,13 +1031,13 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-qa-state-list dd) {
   margin: 0;
-  color: var(--design-surface-ink);
+  color: var(--ink);
   font-size: 0.92rem;
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-qa-status, .design-qa-copy) {
   margin: 0;
-  color: var(--design-surface-ink-soft);
+  color: var(--ink-soft);
   font-size: 0.84rem;
   line-height: 1.45;
 }
@@ -1225,7 +1065,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   border: 1px solid color-mix(in srgb, var(--design-surface-accent-strong) 34%, var(--design-surface-line) 66%);
   background:
     radial-gradient(circle at 95% 0%, color-mix(in srgb, var(--design-surface-accent) 12%, transparent), transparent 36%),
-    linear-gradient(180deg, var(--design-surface-panel-strong), color-mix(in srgb, var(--design-surface-panel) 96%, transparent));
+    linear-gradient(180deg, var(--surface-panel-strong), color-mix(in srgb, var(--surface-panel) 96%, transparent));
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-material-bench) {
@@ -1241,8 +1081,8 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-material-controls .spw-chip[aria-pressed="true"]) {
   --operator-chip-active-border-intent: color-mix(in srgb, var(--design-surface-accent-strong) 70%, var(--design-surface-line) 30%);
-  --operator-chip-active-bg-intent: color-mix(in srgb, var(--design-surface-accent) 16%, var(--design-surface-matte-strong));
-  --operator-chip-active-ink-intent: var(--design-surface-ink);
+  --operator-chip-active-bg-intent: color-mix(in srgb, var(--design-surface-accent) 16%, var(--surface-matte-strong));
+  --operator-chip-active-ink-intent: var(--ink);
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-material-stage) {
@@ -1269,7 +1109,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   opacity: 1;
   transform: translateY(-2px);
   box-shadow:
-    0 12px 28px color-mix(in srgb, var(--design-surface-ink) 10%, transparent),
+    0 12px 28px color-mix(in srgb, var(--ink) 10%, transparent),
     0 0 0 2px color-mix(in srgb, var(--design-surface-accent-strong) 28%, transparent);
 }
 
@@ -1282,7 +1122,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   display: grid;
   gap: 0.35rem;
   margin: 0;
-  color: var(--design-surface-ink-soft);
+  color: var(--ink-soft);
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-material-readout div) {
@@ -1293,7 +1133,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   padding: 0.45rem 0.55rem;
   border: 1px solid color-mix(in srgb, var(--design-surface-line) 84%, transparent);
   border-radius: var(--shape-component, 6px);
-  background: color-mix(in srgb, var(--design-surface-matte-strong) 92%, transparent);
+  background: color-mix(in srgb, var(--surface-matte-strong) 92%, transparent);
 }
 
 /* Promo specimen inside material bench: scaled notice preview for live style
@@ -1312,20 +1152,20 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 :where(body[data-spw-page-seed="page_design_design_hub"]) .design-promo-specimen .spw-discovery-notice__label {
   font-size: 0.85em;
   letter-spacing: 0.1em;
-  color: var(--design-surface-ink-mid, var(--ink-mid));
+  color: var(--ink-mid);
   margin: 0;
 }
 :where(body[data-spw-page-seed="page_design_design_hub"]) .design-promo-specimen .spw-discovery-notice__title {
   font-size: 1em;
   font-weight: 600;
   line-height: 1.2;
-  color: var(--design-surface-ink, var(--ink-on-matte));
+  color: var(--ink);
   margin: 0;
 }
 :where(body[data-spw-page-seed="page_design_design_hub"]) .design-promo-specimen .spw-discovery-notice__summary,
 :where(body[data-spw-page-seed="page_design_design_hub"]) .design-promo-specimen .spw-discovery-notice__offer {
   font-size: 0.95em;
-  color: var(--design-surface-ink-soft, var(--ink-on-matte-soft));
+  color: var(--ink-soft);
   margin: 0;
 }
 :where(body[data-spw-page-seed="page_design_design_hub"]) .design-promo-specimen .spw-discovery-notice__handles {
@@ -1372,7 +1212,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   padding: 0.62rem 0.68rem;
   border: 1px solid color-mix(in srgb, var(--design-surface-accent) 18%, var(--design-surface-line) 82%);
   border-radius: 8px;
-  background: color-mix(in srgb, var(--design-surface-matte-strong) 91%, var(--design-surface-accent) 4%);
+  background: color-mix(in srgb, var(--surface-matte-strong) 91%, var(--design-surface-accent) 4%);
   transition:
     border-color 140ms var(--ease-mechanical, ease),
     background-color 140ms var(--ease-mechanical, ease),
@@ -1381,26 +1221,26 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-method > div:is(:hover, :focus-within)) {
   border-color: color-mix(in srgb, var(--design-surface-accent) 34%, var(--design-surface-line) 66%);
-  background: color-mix(in srgb, var(--design-surface-matte-strong) 88%, var(--design-surface-accent) 8%);
+  background: color-mix(in srgb, var(--surface-matte-strong) 88%, var(--design-surface-accent) 8%);
   transform: translateY(-1px);
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-method strong) {
-  color: var(--design-surface-ink);
+  color: var(--ink);
   font-size: 0.78rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-method span) {
-  color: var(--design-surface-ink-soft);
+  color: var(--ink-soft);
   font-size: 0.84rem;
   line-height: 1.42;
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-specimen) {
   --design-ecology-accent: var(--design-surface-accent-strong);
-  --design-ecology-bubble-fill: color-mix(in srgb, var(--design-surface-panel-strong) 92%, var(--design-ecology-accent) 8%);
+  --design-ecology-bubble-fill: color-mix(in srgb, var(--surface-panel-strong) 92%, var(--design-ecology-accent) 8%);
   --design-ecology-bubble-line: color-mix(in srgb, var(--design-ecology-accent) 28%, var(--design-surface-line) 72%);
   --design-ecology-bubble-radius: 1.2rem;
   --design-ecology-settle-y: 0px;
@@ -1415,7 +1255,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   border-radius: calc(var(--shape-surface, 10px) + 4px);
   background:
     radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--design-ecology-accent) 12%, transparent), transparent 38%),
-    linear-gradient(180deg, color-mix(in srgb, var(--design-surface-panel-strong) 98%, transparent), color-mix(in srgb, var(--design-surface-panel) 96%, transparent));
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-panel-strong) 98%, transparent), color-mix(in srgb, var(--surface-panel) 96%, transparent));
   box-shadow:
     0 18px 40px color-mix(in srgb, var(--design-ecology-accent) 9%, transparent),
     inset 0 1px 0 color-mix(in srgb, white 34%, transparent);
@@ -1504,7 +1344,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   padding: 0.62rem 0.68rem;
   border: 1px solid color-mix(in srgb, var(--design-ecology-accent) 18%, var(--design-surface-line) 82%);
   border-radius: var(--shape-component, 0.65rem);
-  background: color-mix(in srgb, var(--design-surface-matte-strong) 90%, var(--design-ecology-accent) 5%);
+  background: color-mix(in srgb, var(--surface-matte-strong) 90%, var(--design-ecology-accent) 5%);
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-control-group h3, .design-ecology-readout h3) {
@@ -1526,7 +1366,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-control-row .spw-chip[aria-pressed="true"]) {
   --operator-chip-active-border-intent: color-mix(in srgb, var(--design-ecology-accent) 66%, var(--design-surface-line) 34%);
-  --operator-chip-active-bg-intent: color-mix(in srgb, var(--design-ecology-accent) 18%, var(--design-surface-matte-strong));
+  --operator-chip-active-bg-intent: color-mix(in srgb, var(--design-ecology-accent) 18%, var(--surface-matte-strong));
   --operator-chip-active-shadow-intent:
     0 0 0 1px color-mix(in srgb, var(--design-ecology-accent) 26%, transparent),
     inset 0 1px 0 color-mix(in srgb, white 38%, transparent);
@@ -1543,7 +1383,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   border-radius: calc(var(--shape-surface, 10px) + 2px);
   background:
     radial-gradient(circle at 18% 18%, color-mix(in srgb, var(--design-ecology-accent) var(--design-ecology-resonance-ambient, 11%), transparent), transparent 36%),
-    linear-gradient(135deg, color-mix(in srgb, var(--design-surface-base-strong) 88%, var(--design-ecology-accent) 8%), color-mix(in srgb, var(--design-surface-matte) 94%, transparent));
+    linear-gradient(135deg, color-mix(in srgb, var(--design-surface-base-strong) 88%, var(--design-ecology-accent) 8%), color-mix(in srgb, var(--surface-matte) 94%, transparent));
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-specimen[data-spw-settle-state="settling"] .design-ecology-stage) {
@@ -1588,7 +1428,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-chat-bubble[data-design-ecology-variant="ledger"]) {
   --design-ecology-bubble-radius: 0.58rem;
   --design-ecology-bubble-fill:
-    linear-gradient(180deg, color-mix(in srgb, var(--design-surface-matte-strong) 92%, transparent), color-mix(in srgb, var(--design-surface-panel) 94%, transparent));
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-matte-strong) 92%, transparent), color-mix(in srgb, var(--surface-panel) 94%, transparent));
   font-family: var(--site-mono-font, monospace);
 }
 
@@ -1608,7 +1448,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-chat-bubble__tag) {
-  color: color-mix(in srgb, var(--design-ecology-accent) 62%, var(--design-surface-ink-mid) 38%);
+  color: color-mix(in srgb, var(--design-ecology-accent) 62%, var(--ink-mid) 38%);
   font-family: var(--site-mono-font, monospace);
   font-size: 0.66rem;
   font-weight: 800;
@@ -1621,12 +1461,12 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-chat-bubble p) {
-  color: var(--design-surface-ink);
+  color: var(--ink);
   line-height: 1.42;
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-chat-bubble small) {
-  color: var(--design-surface-ink-soft);
+  color: var(--ink-soft);
   font-size: 0.76rem;
 }
 
@@ -1638,7 +1478,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   padding: 0.72rem 0.78rem;
   border: 1px solid color-mix(in srgb, var(--design-ecology-accent) 24%, var(--design-surface-line) 76%);
   border-radius: var(--shape-surface, 10px);
-  background: color-mix(in srgb, var(--design-surface-matte-strong) 92%, var(--design-ecology-accent) 5%);
+  background: color-mix(in srgb, var(--surface-matte-strong) 92%, var(--design-ecology-accent) 5%);
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-readout dl) {
@@ -1658,7 +1498,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-readout dt) {
-  color: var(--design-surface-ink-mid);
+  color: var(--ink-mid);
   font-size: 0.68rem;
   font-weight: 750;
   letter-spacing: 0.06em;
@@ -1674,7 +1514,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-readout code) {
   display: inline-block;
   max-inline-size: 28ch;
-  color: color-mix(in srgb, var(--design-surface-ink) 74%, var(--design-ecology-accent) 26%);
+  color: color-mix(in srgb, var(--ink) 74%, var(--design-ecology-accent) 26%);
   font-size: 0.76rem;
   overflow-wrap: anywhere;
   white-space: normal;
@@ -1697,7 +1537,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
   border-color: color-mix(in srgb, var(--design-ecology-accent, var(--design-surface-accent)) 22%, var(--design-surface-line) 78%);
   background:
     linear-gradient(135deg, color-mix(in srgb, var(--design-surface-accent) 7%, transparent), transparent 48%),
-    color-mix(in srgb, var(--design-surface-panel) 96%, transparent);
+    color-mix(in srgb, var(--surface-panel) 96%, transparent);
 }
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-meter) {
@@ -1728,7 +1568,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-meter span) {
   position: relative;
   z-index: 1;
-  color: var(--design-surface-ink);
+  color: var(--ink);
   font-family: var(--site-mono-font, monospace);
   font-size: 0.68rem;
   font-weight: 800;
@@ -1738,7 +1578,7 @@ html[data-spw-color-mode="dark"] :where(body[data-spw-page-seed="page_design_des
 
 :where(body[data-spw-page-seed="page_design_design_hub"]) :where(.design-ecology-status) {
   margin: 0;
-  color: var(--design-surface-ink-soft);
+  color: var(--ink-soft);
   font-size: 0.78rem;
   line-height: 1.4;
 }

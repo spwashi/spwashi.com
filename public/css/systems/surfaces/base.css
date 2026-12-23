@@ -39,10 +39,12 @@
     border-color var(--duration-fast, 140ms) var(--ease-mechanical, ease),
     background var(--duration-fast, 140ms) var(--ease-mechanical, ease),
     box-shadow var(--duration-base, 220ms) var(--ease-mechanical, ease);
-  --spw-palette-probe-1: var(--active-op-color, #008080);
-  --spw-palette-probe-2: var(--op-object-color, #c68a22);
-  --spw-palette-probe-3: var(--op-ref-color, #1d57a3);
-  --spw-palette-probe-4: var(--op-probe-color, #6a3fb8);
+  /* The palette a visitor sees is the room's: its signal, its spark, the
+     material in shadow, the material in light. */
+  --spw-palette-probe-1: var(--active-op-color, var(--place-signal));
+  --spw-palette-probe-2: var(--place-spark);
+  --spw-palette-probe-3: var(--place-deep);
+  --spw-palette-probe-4: var(--place-ground);
 }
 
 /* Anchor context authored at first paint so idle tuning-discovery does not flip positioning. */
