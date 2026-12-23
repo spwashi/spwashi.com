@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "dregg-study-creatures"
+  title: "Sleeping forms"
+  description: "Coiled green and copper animal forms lie in the maze arrangement on paper."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  source: "turn_this_into_three_sleeping_dragons_seen_from_above_one_lar_13ed97cf-e942-4e68-becc-4720a42eac0a_1.png"
+  collection: "seed - Dregg logo studies.zip"
+  initial_mark: "Dregg X profile picture, origin supplied by the creator"
+  status: "Exploratory design studies"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "logo-study"
+  route: ~"../../../../design/logos/dregg/index.html"
+  alt_text: "Coiled green and copper animal forms lie in the maze arrangement on paper."
+  dimensions: { width: 640, height: 630 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "640x630", formats: ["webp"] }]
+}

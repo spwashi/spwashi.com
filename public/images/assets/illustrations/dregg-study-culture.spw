@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "dregg-study-culture"
+  title: "Culture dish"
+  description: "Cream, green and orange growth in a round laboratory dish follows the maze."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  source: "turn_this_into_a_strange_culture_growing_in_a_round_glass_dis_ffa6a30c-3169-49d1-96e0-26b2d7a3665d_0.png"
+  collection: "seed - Dregg logo studies.zip"
+  initial_mark: "Dregg X profile picture, origin supplied by the creator"
+  status: "Exploratory design studies"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "logo-study"
+  route: ~"../../../../design/logos/dregg/index.html"
+  alt_text: "Cream, green and orange growth in a round laboratory dish follows the maze."
+  dimensions: { width: 640, height: 630 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "640x630", formats: ["webp"] }]
+}

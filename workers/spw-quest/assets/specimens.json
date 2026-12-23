@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1259,
+  "count": 1262,
   "specimens": [
     {
       "id": "h-capsule",
@@ -1671,6 +1671,11 @@
       "line": "components[specimen]{invitation;operator;handoff}(threshold)<prose>"
     },
     {
+      "id": "r-1997a105",
+      "source": "routes",
+      "line": "edges[study]{material;ratio}"
+    },
+    {
       "id": "r-7b9d2acf",
       "source": "routes",
       "line": "emulsion[component]{bind{unlike}}"
@@ -2004,6 +2009,16 @@
       "id": "r-0c5bab5c",
       "source": "routes",
       "line": "directions[compare]{option,suggests,recognize}"
+    },
+    {
+      "id": "r-31b4a7d1",
+      "source": "routes",
+      "line": "dregg[study]{mark;material;scene}"
+    },
+    {
+      "id": "r-34d4c31c",
+      "source": "routes",
+      "line": "dregg[study]{mark;material}"
     },
     {
       "id": "r-9846a621",

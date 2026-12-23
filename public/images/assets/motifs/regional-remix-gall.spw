@@ -1,0 +1,38 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "regional-remix-gall"
+  title: "Gall chambers"
+  description: "Staggered circular cavities gather toward the corners."
+}
+
+^"provenance"{
+  generator: "Midjourney, algorithmic remix"
+  source: "seamless_macro_texture_of_oak_galls_round_growths_an_oak_make_9ade1cd1-9a66-4111-a55d-a587043dbd35_1.png"
+  collection: "seed - Living materials.zip"
+  method: "Seam-cut texture, edge coordinates, analytic material mask, directional light"
+  script: ~"../../../../scripts/remix-region-frames.mjs"
+  imported_on: "2026-12-22"
+}
+
+^"usage"{
+  surface: "motifs"
+  role: "regional-frame-edge"
+  region: "RPG Wednesday, consequences"
+  atlas: ~"../../../../design/components/index.html"
+  slice: 72
+  pigments: "oklch(0.383 0.063 62) · oklch(0.480 0.059 90) · oklch(0.267 0.064 41) · oklch(0.680 0.083 91)"
+  files: #["regional-remix-gall-pocket", "regional-remix-gall-fold", "regional-remix-gall-broadsheet", "regional-remix-gall-ribbon", "regional-remix-gall-opening", "regional-remix-gall-closing"][reg=set]
+}
+
+^"optimization"{
+  variants: [
+    { tier: "pocket", size: "480x600", format: "webp", bytes: 19706 },
+    { tier: "fold", size: "640x480", format: "webp", bytes: 20102 },
+    { tier: "broadsheet", size: "960x540", format: "webp", bytes: 28708 },
+    { tier: "ribbon", size: "960x320", format: "webp", bytes: 22908 },
+    { tier: "opening", size: "192x192", format: "webp", bytes: 3948 },
+    { tier: "closing", size: "192x192", format: "webp", bytes: 3484 }
+  ]
+}

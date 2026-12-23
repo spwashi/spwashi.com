@@ -1,0 +1,19 @@
+#>asset_metadata
+#:layer #!design
+^"spirit"{
+  name: "dregg-study-social"
+  title: "Dregg form studies"
+  description: "Three material explorations on a nacre-edged field."
+}
+^"provenance"{
+  generator: "Midjourney, algorithmic composition"
+  source: "dregg-study-woven-display.webp, dregg-study-circuit-display.webp, dregg-study-nacre-display.webp, regional-remix-nacre-broadsheet.webp"
+  initial_mark: "Dregg X profile picture, origin supplied by the creator"
+}
+^"usage"{
+  surface: "illustrations"
+  role: "social-preview"
+  route: ~"../../../../design/logos/dregg/index.html"
+  alt_text: "Woven cord, illuminated circuit, and nacre studies of the Dregg mark."
+  dimensions: { width: 1200, height: 630 }
+}

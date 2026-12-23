@@ -1,0 +1,38 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "regional-remix-nacre"
+  title: "Nacre laminae"
+  description: "Curved layers with alternating bands of pearly light."
+}
+
+^"provenance"{
+  generator: "Midjourney, algorithmic remix"
+  source: "seamless_macro_texture_of_blister_pearls_and_nacre_inside_an__e33b7d88-7242-47f8-abb8-1395eeee8cbc_1.png"
+  collection: "seed - Living materials.zip"
+  method: "Seam-cut texture, edge coordinates, analytic material mask, directional light"
+  script: ~"../../../../scripts/remix-region-frames.mjs"
+  imported_on: "2026-12-22"
+}
+
+^"usage"{
+  surface: "motifs"
+  role: "regional-frame-edge"
+  region: "design, composition"
+  atlas: ~"../../../../design/components/index.html"
+  slice: 72
+  pigments: "oklch(0.817 0.034 97) · oklch(0.751 0.037 90) · oklch(0.883 0.030 92) · oklch(0.726 0.035 148)"
+  files: #["regional-remix-nacre-pocket", "regional-remix-nacre-fold", "regional-remix-nacre-broadsheet", "regional-remix-nacre-ribbon", "regional-remix-nacre-opening", "regional-remix-nacre-closing"][reg=set]
+}
+
+^"optimization"{
+  variants: [
+    { tier: "pocket", size: "480x600", format: "webp", bytes: 13582 },
+    { tier: "fold", size: "640x480", format: "webp", bytes: 13742 },
+    { tier: "broadsheet", size: "960x540", format: "webp", bytes: 18480 },
+    { tier: "ribbon", size: "960x320", format: "webp", bytes: 15084 },
+    { tier: "opening", size: "192x192", format: "webp", bytes: 2738 },
+    { tier: "closing", size: "192x192", format: "webp", bytes: 2448 }
+  ]
+}

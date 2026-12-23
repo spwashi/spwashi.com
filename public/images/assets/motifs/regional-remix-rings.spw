@@ -1,0 +1,38 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "regional-remix-rings"
+  title: "Precipitate rings"
+  description: "Concentric arcs with gold breaks at a turn."
+}
+
+^"provenance"{
+  generator: "Midjourney, algorithmic remix"
+  source: "macro_of_precipitate_rings_growing_outward_through_clear_gel__12371d3f-2691-4dcb-bfdb-c8dc0497d530_2.png"
+  collection: "seed - What settles.zip"
+  method: "Seam-cut texture, edge coordinates, analytic material mask, directional light"
+  script: ~"../../../../scripts/remix-region-frames.mjs"
+  imported_on: "2026-12-22"
+}
+
+^"usage"{
+  surface: "motifs"
+  role: "regional-frame-edge"
+  region: "home, return"
+  atlas: ~"../../../../design/components/index.html"
+  slice: 72
+  pigments: "oklch(0.599 0.068 67) · oklch(0.494 0.118 40) · oklch(0.620 0.120 50) · oklch(0.761 0.099 63)"
+  files: #["regional-remix-rings-pocket", "regional-remix-rings-fold", "regional-remix-rings-broadsheet", "regional-remix-rings-ribbon", "regional-remix-rings-opening", "regional-remix-rings-closing"][reg=set]
+}
+
+^"optimization"{
+  variants: [
+    { tier: "pocket", size: "480x600", format: "webp", bytes: 18962 },
+    { tier: "fold", size: "640x480", format: "webp", bytes: 19016 },
+    { tier: "broadsheet", size: "960x540", format: "webp", bytes: 26466 },
+    { tier: "ribbon", size: "960x320", format: "webp", bytes: 21538 },
+    { tier: "opening", size: "192x192", format: "webp", bytes: 3796 },
+    { tier: "closing", size: "192x192", format: "webp", bytes: 3246 }
+  ]
+}

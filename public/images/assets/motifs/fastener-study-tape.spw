@@ -1,0 +1,19 @@
+#>asset_metadata
+#:layer #!design
+^"spirit"{
+  name: "fastener-study-tape"
+  description: "Torn amber tape."
+}
+^"provenance"{
+  generator: "OpenAI image generation"
+  source: "December 2026 fastener atlas, cell 1, based on the Midjourney material and sticker sheets"
+  created: "2026-12-23"
+  reference: ~"../illustrations/fastener-study-atlas.spw"
+  composition: "Crop; remap alpha from 90–96% to 0–100% to remove the cloudy generated backing."
+}
+^"usage"{
+  surface: "motifs"
+  role: "attachment-study"
+  dimensions: { width: 256, height: 256 }
+  alt_text: "Torn amber tape."
+}

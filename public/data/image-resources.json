@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-23T11:57:47.289Z",
+  "generatedAt": "2026-12-23T15:30:04.368Z",
   "sourceRoot": "/public/images/",
-  "count": 2181,
+  "count": 2247,
   "concepts": [
     "about",
     "algorithm",
@@ -7912,6 +7912,50 @@
       "swapHint": "Use /public/images/assets/grounds/ground-new-year-paper.webp when a image visual needs a stable tracked asset."
     },
     {
+      "id": "ground-night-study-corn-husk",
+      "title": "Ground Night Study Corn Husk",
+      "path": "/public/images/assets/grounds/ground-night-study-corn-husk.webp",
+      "directory": "public/images/assets/grounds",
+      "format": "webp",
+      "bytes": 33522,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/grounds/ground-night-study-corn-husk.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "ground-night-study-lime-plaster",
+      "title": "Ground Night Study Lime Plaster",
+      "path": "/public/images/assets/grounds/ground-night-study-lime-plaster.webp",
+      "directory": "public/images/assets/grounds",
+      "format": "webp",
+      "bytes": 23296,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/grounds/ground-night-study-lime-plaster.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "ground-night-study-nacre",
+      "title": "Ground Night Study Nacre",
+      "path": "/public/images/assets/grounds/ground-night-study-nacre.webp",
+      "directory": "public/images/assets/grounds",
+      "format": "webp",
+      "bytes": 11310,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/grounds/ground-night-study-nacre.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "ground-night-study-raw-silk",
+      "title": "Ground Night Study Raw Silk",
+      "path": "/public/images/assets/grounds/ground-night-study-raw-silk.webp",
+      "directory": "public/images/assets/grounds",
+      "format": "webp",
+      "bytes": 31910,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/grounds/ground-night-study-raw-silk.webp when a image visual needs a stable tracked asset."
+    },
+    {
       "id": "ground-oak-gall",
       "title": "Ground Oak Gall",
       "path": "/public/images/assets/grounds/ground-oak-gall.webp",
@@ -8807,6 +8851,138 @@
       "swapHint": "Use /public/images/assets/illustrations/design-papergami-layout-machine-thumb.webp when a style-reference / surface / design visual needs a stable tracked asset."
     },
     {
+      "id": "dregg-study-ceramic",
+      "title": "Dregg Study Ceramic",
+      "path": "/public/images/assets/illustrations/dregg-study-ceramic-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 60460,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/dregg-study-ceramic-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "dregg-study-circuit",
+      "title": "Dregg Study Circuit",
+      "path": "/public/images/assets/illustrations/dregg-study-circuit-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 38134,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/dregg-study-circuit-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "dregg-study-creatures",
+      "title": "Dregg Study Creatures",
+      "path": "/public/images/assets/illustrations/dregg-study-creatures-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 63574,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/dregg-study-creatures-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "dregg-study-culture",
+      "title": "Dregg Study Culture",
+      "path": "/public/images/assets/illustrations/dregg-study-culture-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 56852,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/dregg-study-culture-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "dregg-study-fracture",
+      "title": "Dregg Study Fracture",
+      "path": "/public/images/assets/illustrations/dregg-study-fracture-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 31748,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/dregg-study-fracture-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "dregg-study-garden",
+      "title": "Dregg Study Garden",
+      "path": "/public/images/assets/illustrations/dregg-study-garden-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 62266,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/dregg-study-garden-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "dregg-study-habitat",
+      "title": "Dregg Study Habitat",
+      "path": "/public/images/assets/illustrations/dregg-study-habitat-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 56258,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/dregg-study-habitat-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "dregg-study-murmuration",
+      "title": "Dregg Study Murmuration",
+      "path": "/public/images/assets/illustrations/dregg-study-murmuration-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 42520,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/dregg-study-murmuration-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "dregg-study-nacre",
+      "title": "Dregg Study Nacre",
+      "path": "/public/images/assets/illustrations/dregg-study-nacre-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 48556,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/dregg-study-nacre-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "dregg-study-social",
+      "title": "Dregg Study Social",
+      "path": "/public/images/assets/illustrations/dregg-study-social.jpg",
+      "directory": "public/images/assets/illustrations",
+      "format": "jpg",
+      "bytes": 135659,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/dregg-study-social.jpg when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "dregg-study-soil",
+      "title": "Dregg Study Soil",
+      "path": "/public/images/assets/illustrations/dregg-study-soil-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 59064,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/dregg-study-soil-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "dregg-study-woven",
+      "title": "Dregg Study Woven",
+      "path": "/public/images/assets/illustrations/dregg-study-woven-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 79784,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/dregg-study-woven-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
       "id": "factshift-relation-lantern-pwa-study",
       "title": "Factshift Relation Lantern Pwa Study",
       "path": "/public/images/assets/illustrations/factshift-relation-lantern-pwa-study.webp",
@@ -8816,6 +8992,20 @@
       "role": "image",
       "concepts": [],
       "swapHint": "Use /public/images/assets/illustrations/factshift-relation-lantern-pwa-study.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "fastener-study-atlas",
+      "title": "Fastener Study Atlas",
+      "path": "/public/images/assets/illustrations/fastener-study-atlas.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 79202,
+      "role": "image",
+      "concepts": [
+        "site-design",
+        "route-architecture"
+      ],
+      "swapHint": "Use /public/images/assets/illustrations/fastener-study-atlas.webp when a site-design / route-architecture visual needs a stable tracked asset."
     },
     {
       "id": "garden-bed-atlas",
@@ -8900,6 +9090,20 @@
         "route-architecture"
       ],
       "swapHint": "Use /public/images/assets/illustrations/garden-bed-atlas-thumb.webp when a site-design / route-architecture visual needs a stable tracked asset."
+    },
+    {
+      "id": "ground-night-study-atlas",
+      "title": "Ground Night Study Atlas",
+      "path": "/public/images/assets/illustrations/ground-night-study-atlas.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 110956,
+      "role": "image",
+      "concepts": [
+        "site-design",
+        "route-architecture"
+      ],
+      "swapHint": "Use /public/images/assets/illustrations/ground-night-study-atlas.webp when a site-design / route-architecture visual needs a stable tracked asset."
     },
     {
       "id": "home-og-card",
@@ -10053,6 +10257,138 @@
       "swapHint": "Use /public/images/assets/illustrations/texture-ink-strata-pwa-study.webp when a image visual needs a stable tracked asset."
     },
     {
+      "id": "fastener-study-acorn",
+      "title": "Fastener Study Acorn",
+      "path": "/public/images/assets/motifs/fastener-study-acorn.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 7996,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/fastener-study-acorn.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "fastener-study-amber",
+      "title": "Fastener Study Amber",
+      "path": "/public/images/assets/motifs/fastener-study-amber.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 6186,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/fastener-study-amber.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "fastener-study-bead",
+      "title": "Fastener Study Bead",
+      "path": "/public/images/assets/motifs/fastener-study-bead.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 4118,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/fastener-study-bead.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "fastener-study-brad",
+      "title": "Fastener Study Brad",
+      "path": "/public/images/assets/motifs/fastener-study-brad.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 7048,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/fastener-study-brad.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "fastener-study-fold",
+      "title": "Fastener Study Fold",
+      "path": "/public/images/assets/motifs/fastener-study-fold.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 6664,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/fastener-study-fold.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "fastener-study-nacre",
+      "title": "Fastener Study Nacre",
+      "path": "/public/images/assets/motifs/fastener-study-nacre.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 8184,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/fastener-study-nacre.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "fastener-study-paper-dot",
+      "title": "Fastener Study Paper Dot",
+      "path": "/public/images/assets/motifs/fastener-study-paper-dot.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 6964,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/fastener-study-paper-dot.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "fastener-study-pin",
+      "title": "Fastener Study Pin",
+      "path": "/public/images/assets/motifs/fastener-study-pin.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 3906,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/fastener-study-pin.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "fastener-study-pollen",
+      "title": "Fastener Study Pollen",
+      "path": "/public/images/assets/motifs/fastener-study-pollen.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 12536,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/fastener-study-pollen.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "fastener-study-stitch",
+      "title": "Fastener Study Stitch",
+      "path": "/public/images/assets/motifs/fastener-study-stitch.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 9368,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/fastener-study-stitch.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "fastener-study-tape",
+      "title": "Fastener Study Tape",
+      "path": "/public/images/assets/motifs/fastener-study-tape.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 8092,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/fastener-study-tape.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "fastener-study-thread",
+      "title": "Fastener Study Thread",
+      "path": "/public/images/assets/motifs/fastener-study-thread.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 10004,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/fastener-study-thread.webp when a image visual needs a stable tracked asset."
+    },
+    {
       "id": "ornament-scaffold-bone",
       "title": "Ornament Scaffold Bone",
       "path": "/public/images/assets/motifs/ornament-scaffold-bone-display.avif",
@@ -10125,6 +10461,402 @@
         "architecture"
       ],
       "swapHint": "Use /public/images/assets/motifs/ornament-scaffold-lattice-display.webp when a software / algorithm / architecture visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-cells-broadsheet",
+      "title": "Regional Remix Cells Broadsheet",
+      "path": "/public/images/assets/motifs/regional-remix-cells-broadsheet.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 19908,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-cells-broadsheet.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-cells-closing",
+      "title": "Regional Remix Cells Closing",
+      "path": "/public/images/assets/motifs/regional-remix-cells-closing.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 2588,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-cells-closing.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-cells-fold",
+      "title": "Regional Remix Cells Fold",
+      "path": "/public/images/assets/motifs/regional-remix-cells-fold.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 15056,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-cells-fold.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-cells-opening",
+      "title": "Regional Remix Cells Opening",
+      "path": "/public/images/assets/motifs/regional-remix-cells-opening.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 3294,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-cells-opening.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-cells-pocket",
+      "title": "Regional Remix Cells Pocket",
+      "path": "/public/images/assets/motifs/regional-remix-cells-pocket.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 15152,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-cells-pocket.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-cells-ribbon",
+      "title": "Regional Remix Cells Ribbon",
+      "path": "/public/images/assets/motifs/regional-remix-cells-ribbon.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 16304,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-cells-ribbon.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-gall-broadsheet",
+      "title": "Regional Remix Gall Broadsheet",
+      "path": "/public/images/assets/motifs/regional-remix-gall-broadsheet.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 28708,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-gall-broadsheet.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-gall-closing",
+      "title": "Regional Remix Gall Closing",
+      "path": "/public/images/assets/motifs/regional-remix-gall-closing.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 3484,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-gall-closing.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-gall-fold",
+      "title": "Regional Remix Gall Fold",
+      "path": "/public/images/assets/motifs/regional-remix-gall-fold.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 20102,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-gall-fold.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-gall-opening",
+      "title": "Regional Remix Gall Opening",
+      "path": "/public/images/assets/motifs/regional-remix-gall-opening.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 3948,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-gall-opening.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-gall-pocket",
+      "title": "Regional Remix Gall Pocket",
+      "path": "/public/images/assets/motifs/regional-remix-gall-pocket.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 19706,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-gall-pocket.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-gall-ribbon",
+      "title": "Regional Remix Gall Ribbon",
+      "path": "/public/images/assets/motifs/regional-remix-gall-ribbon.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 22908,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-gall-ribbon.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-husk-broadsheet",
+      "title": "Regional Remix Husk Broadsheet",
+      "path": "/public/images/assets/motifs/regional-remix-husk-broadsheet.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 30260,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-husk-broadsheet.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-husk-closing",
+      "title": "Regional Remix Husk Closing",
+      "path": "/public/images/assets/motifs/regional-remix-husk-closing.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 3654,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-husk-closing.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-husk-fold",
+      "title": "Regional Remix Husk Fold",
+      "path": "/public/images/assets/motifs/regional-remix-husk-fold.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 21910,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-husk-fold.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-husk-opening",
+      "title": "Regional Remix Husk Opening",
+      "path": "/public/images/assets/motifs/regional-remix-husk-opening.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 4168,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-husk-opening.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-husk-pocket",
+      "title": "Regional Remix Husk Pocket",
+      "path": "/public/images/assets/motifs/regional-remix-husk-pocket.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 21004,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-husk-pocket.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-husk-ribbon",
+      "title": "Regional Remix Husk Ribbon",
+      "path": "/public/images/assets/motifs/regional-remix-husk-ribbon.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 24532,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-husk-ribbon.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-nacre-broadsheet",
+      "title": "Regional Remix Nacre Broadsheet",
+      "path": "/public/images/assets/motifs/regional-remix-nacre-broadsheet.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 18480,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-nacre-broadsheet.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-nacre-closing",
+      "title": "Regional Remix Nacre Closing",
+      "path": "/public/images/assets/motifs/regional-remix-nacre-closing.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 2448,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-nacre-closing.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-nacre-fold",
+      "title": "Regional Remix Nacre Fold",
+      "path": "/public/images/assets/motifs/regional-remix-nacre-fold.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 13742,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-nacre-fold.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-nacre-opening",
+      "title": "Regional Remix Nacre Opening",
+      "path": "/public/images/assets/motifs/regional-remix-nacre-opening.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 2738,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-nacre-opening.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-nacre-pocket",
+      "title": "Regional Remix Nacre Pocket",
+      "path": "/public/images/assets/motifs/regional-remix-nacre-pocket.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 13582,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-nacre-pocket.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-nacre-ribbon",
+      "title": "Regional Remix Nacre Ribbon",
+      "path": "/public/images/assets/motifs/regional-remix-nacre-ribbon.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 15084,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-nacre-ribbon.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-rings-broadsheet",
+      "title": "Regional Remix Rings Broadsheet",
+      "path": "/public/images/assets/motifs/regional-remix-rings-broadsheet.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 26466,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-rings-broadsheet.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-rings-closing",
+      "title": "Regional Remix Rings Closing",
+      "path": "/public/images/assets/motifs/regional-remix-rings-closing.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 3246,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-rings-closing.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-rings-fold",
+      "title": "Regional Remix Rings Fold",
+      "path": "/public/images/assets/motifs/regional-remix-rings-fold.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 19016,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-rings-fold.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-rings-opening",
+      "title": "Regional Remix Rings Opening",
+      "path": "/public/images/assets/motifs/regional-remix-rings-opening.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 3796,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-rings-opening.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-rings-pocket",
+      "title": "Regional Remix Rings Pocket",
+      "path": "/public/images/assets/motifs/regional-remix-rings-pocket.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 18962,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-rings-pocket.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-rings-ribbon",
+      "title": "Regional Remix Rings Ribbon",
+      "path": "/public/images/assets/motifs/regional-remix-rings-ribbon.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 21538,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-rings-ribbon.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-wing-broadsheet",
+      "title": "Regional Remix Wing Broadsheet",
+      "path": "/public/images/assets/motifs/regional-remix-wing-broadsheet.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 26618,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-wing-broadsheet.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-wing-closing",
+      "title": "Regional Remix Wing Closing",
+      "path": "/public/images/assets/motifs/regional-remix-wing-closing.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 3520,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-wing-closing.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-wing-fold",
+      "title": "Regional Remix Wing Fold",
+      "path": "/public/images/assets/motifs/regional-remix-wing-fold.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 20664,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-wing-fold.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-wing-opening",
+      "title": "Regional Remix Wing Opening",
+      "path": "/public/images/assets/motifs/regional-remix-wing-opening.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 3912,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-wing-opening.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-wing-pocket",
+      "title": "Regional Remix Wing Pocket",
+      "path": "/public/images/assets/motifs/regional-remix-wing-pocket.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 20524,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-wing-pocket.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "regional-remix-wing-ribbon",
+      "title": "Regional Remix Wing Ribbon",
+      "path": "/public/images/assets/motifs/regional-remix-wing-ribbon.webp",
+      "directory": "public/images/assets/motifs",
+      "format": "webp",
+      "bytes": 21936,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/motifs/regional-remix-wing-ribbon.webp when a image visual needs a stable tracked asset."
     },
     {
       "id": "spwashi-alchemy-token",

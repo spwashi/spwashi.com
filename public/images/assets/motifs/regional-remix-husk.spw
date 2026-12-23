@@ -1,0 +1,38 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "regional-remix-husk"
+  title: "Husk folds"
+  description: "Mirrored diagonal ribs form a succession of folds."
+}
+
+^"provenance"{
+  generator: "Midjourney, algorithmic remix"
+  source: "abstract_close_up_of_overlapping_corn_husks_lit_from_behind_l_3a5655b6-05a5-4081-8fd2-8b01c367a128_0.png"
+  collection: "seed - Trades and wraps.zip"
+  method: "Seam-cut texture, edge coordinates, analytic material mask, directional light"
+  script: ~"../../../../scripts/remix-region-frames.mjs"
+  imported_on: "2026-12-22"
+}
+
+^"usage"{
+  surface: "motifs"
+  role: "regional-frame-edge"
+  region: "recipes, ordered practice"
+  atlas: ~"../../../../design/components/index.html"
+  slice: 72
+  pigments: "oklch(0.580 0.069 93) · oklch(0.827 0.051 92) · oklch(0.458 0.066 84) · oklch(0.715 0.066 90)"
+  files: #["regional-remix-husk-pocket", "regional-remix-husk-fold", "regional-remix-husk-broadsheet", "regional-remix-husk-ribbon", "regional-remix-husk-opening", "regional-remix-husk-closing"][reg=set]
+}
+
+^"optimization"{
+  variants: [
+    { tier: "pocket", size: "480x600", format: "webp", bytes: 21004 },
+    { tier: "fold", size: "640x480", format: "webp", bytes: 21910 },
+    { tier: "broadsheet", size: "960x540", format: "webp", bytes: 30260 },
+    { tier: "ribbon", size: "960x320", format: "webp", bytes: 24532 },
+    { tier: "opening", size: "192x192", format: "webp", bytes: 4168 },
+    { tier: "closing", size: "192x192", format: "webp", bytes: 3654 }
+  ]
+}

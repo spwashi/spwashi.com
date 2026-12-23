@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "dregg-study-soil"
+  title: "Buried light"
+  description: "Fibrous earth and small blue-green glints within the recessed mark."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  source: "keep_the_exact_shape_and_layout_of_the_three_maze_bars_change_66a7da12-c48a-4cfb-9166-831ed563a40a_3.png"
+  collection: "seed - Dregg logo studies.zip"
+  initial_mark: "Dregg X profile picture, origin supplied by the creator"
+  status: "Exploratory design studies"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "logo-study"
+  route: ~"../../../../design/logos/dregg/index.html"
+  alt_text: "Fibrous earth and small blue-green glints within the recessed mark."
+  dimensions: { width: 640, height: 630 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "640x630", formats: ["webp"] }]
+}

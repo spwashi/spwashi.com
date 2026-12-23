@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "dregg-study-garden"
+  title: "Garden paths"
+  description: "Green planted strips and warm lights trace a rectangular maze."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  source: "keep_the_exact_shape_and_layout_of_the_three_maze_bars_change_f9f1406d-19a2-4a14-adac-1dc67e9841c7_1.png"
+  collection: "seed - Dregg logo studies.zip"
+  initial_mark: "Dregg X profile picture, origin supplied by the creator"
+  status: "Exploratory design studies"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "logo-study"
+  route: ~"../../../../design/logos/dregg/index.html"
+  alt_text: "Green planted strips and warm lights trace a rectangular maze."
+  dimensions: { width: 640, height: 630 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "640x630", formats: ["webp"] }]
+}

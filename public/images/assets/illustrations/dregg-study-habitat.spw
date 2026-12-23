@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "dregg-study-habitat"
+  title: "Habitat"
+  description: "Warm windows and branching roots fill a building shaped like the maze."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  source: "turn_this_into_a_creature_that_is_also_a_building_the_bars_ar_6101eff0-6241-48ce-a883-694abcf6861c_1.png"
+  collection: "seed - Dregg logo studies.zip"
+  initial_mark: "Dregg X profile picture, origin supplied by the creator"
+  status: "Exploratory design studies"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "logo-study"
+  route: ~"../../../../design/logos/dregg/index.html"
+  alt_text: "Warm windows and branching roots fill a building shaped like the maze."
+  dimensions: { width: 640, height: 630 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "640x630", formats: ["webp"] }]
+}

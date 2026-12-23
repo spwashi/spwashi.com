@@ -1,6 +1,6 @@
 {
  "about": "Scans and renders a prompt can point at, each with an address an image model accepts. Written by scripts/generate-reference-shelf.mjs.",
- "count": 363,
+ "count": 393,
  "pieces": [
   {
    "id": "cutout-alphabet",
@@ -62,7 +62,7 @@
    "width": 720,
    "height": 585,
    "words": "{ } [ ] ( ) < > @ over Experiences, Memories, Interests, Ideas",
-   "home": "/tools/spw-parser/"
+   "home": "/design/components/#what-holds-paper"
   },
   {
    "id": "cutout-brain-play",
@@ -4023,6 +4023,46 @@
    "home": "/tools/midjourney/#reference-packets"
   },
   {
+   "id": "ground-night-study-corn-husk",
+   "kind": "render",
+   "label": "Night study corn husk",
+   "file": "/public/images/assets/grounds/ground-night-study-corn-husk.webp",
+   "thumb": "/public/images/assets/grounds/ground-night-study-corn-husk.webp",
+   "width": 477,
+   "height": 477,
+   "words": "Decorative study of corn husk in low light."
+  },
+  {
+   "id": "ground-night-study-lime-plaster",
+   "kind": "render",
+   "label": "Night study lime plaster",
+   "file": "/public/images/assets/grounds/ground-night-study-lime-plaster.webp",
+   "thumb": "/public/images/assets/grounds/ground-night-study-lime-plaster.webp",
+   "width": 477,
+   "height": 477,
+   "words": "Decorative study of lime plaster in low light."
+  },
+  {
+   "id": "ground-night-study-nacre",
+   "kind": "render",
+   "label": "Night study nacre",
+   "file": "/public/images/assets/grounds/ground-night-study-nacre.webp",
+   "thumb": "/public/images/assets/grounds/ground-night-study-nacre.webp",
+   "width": 477,
+   "height": 477,
+   "words": "Decorative study of nacre in low light."
+  },
+  {
+   "id": "ground-night-study-raw-silk",
+   "kind": "render",
+   "label": "Night study raw silk",
+   "file": "/public/images/assets/grounds/ground-night-study-raw-silk.webp",
+   "thumb": "/public/images/assets/grounds/ground-night-study-raw-silk.webp",
+   "width": 477,
+   "height": 477,
+   "words": "Decorative study of raw silk in low light."
+  },
+  {
    "id": "ground-oak-gall",
    "kind": "render",
    "label": "Oak gall",
@@ -4184,6 +4224,26 @@
    "home": "/design/affordance/#design-affordance-lede-runtime"
   },
   {
+   "id": "dregg-study-soil",
+   "kind": "render",
+   "label": "Buried light",
+   "file": "/public/images/assets/illustrations/dregg-study-soil-display.webp",
+   "thumb": "/public/images/assets/illustrations/dregg-study-soil-display.webp",
+   "width": 640,
+   "height": 630,
+   "words": "Fibrous earth and small blue-green glints within the recessed mark."
+  },
+  {
+   "id": "dregg-study-ceramic",
+   "kind": "render",
+   "label": "Ceramic inlay",
+   "file": "/public/images/assets/illustrations/dregg-study-ceramic-display.webp",
+   "thumb": "/public/images/assets/illustrations/dregg-study-ceramic-display.webp",
+   "width": 640,
+   "height": 630,
+   "words": "Pale cracked ceramic in a dark green recess with copper accents."
+  },
+  {
    "id": "charge-wall",
    "kind": "render",
    "label": "Charge wall",
@@ -4201,6 +4261,16 @@
     "electrostatics",
     "reference"
    ]
+  },
+  {
+   "id": "dregg-study-circuit",
+   "kind": "render",
+   "label": "Circuit channels",
+   "file": "/public/images/assets/illustrations/dregg-study-circuit-display.webp",
+   "thumb": "/public/images/assets/illustrations/dregg-study-circuit-display.webp",
+   "width": 640,
+   "height": 630,
+   "words": "Dark copper channels with amber and teal illuminated contacts."
   },
   {
    "id": "craft-biofilm-papyrus-substrate",
@@ -4222,6 +4292,16 @@
    "home": "/design/materials/#material-paper"
   },
   {
+   "id": "dregg-study-culture",
+   "kind": "render",
+   "label": "Culture dish",
+   "file": "/public/images/assets/illustrations/dregg-study-culture-display.webp",
+   "thumb": "/public/images/assets/illustrations/dregg-study-culture-display.webp",
+   "width": 640,
+   "height": 630,
+   "words": "Cream, green and orange growth in a round laboratory dish follows the maze."
+  },
+  {
    "id": "design-papergami-layout-machine",
    "kind": "render",
    "label": "Design papergami layout machine",
@@ -4239,6 +4319,26 @@
     "cognitive"
    ],
    "home": "/design/slots/#design-slots-lede-anatomy"
+  },
+  {
+   "id": "dregg-study-social",
+   "kind": "render",
+   "label": "Dregg form studies",
+   "file": "/public/images/assets/illustrations/dregg-study-social.jpg",
+   "thumb": "/public/images/assets/illustrations/dregg-study-social.jpg",
+   "width": 1200,
+   "height": 630,
+   "words": "Woven cord, illuminated circuit, and nacre studies of the Dregg mark."
+  },
+  {
+   "id": "fastener-study-atlas",
+   "kind": "render",
+   "label": "Fastener study atlas",
+   "file": "/public/images/assets/illustrations/fastener-study-atlas.webp",
+   "thumb": "/public/images/assets/illustrations/fastener-study-atlas.webp",
+   "width": 960,
+   "height": 720,
+   "words": "Twelve material attachments and particles for paper compositions."
   },
   {
    "id": "math-vector-field-flux-fold",
@@ -4263,6 +4363,16 @@
    "home": "/tools/midjourney/#dismiss-pending-vision"
   },
   {
+   "id": "dregg-study-fracture",
+   "kind": "render",
+   "label": "Fracture",
+   "file": "/public/images/assets/illustrations/dregg-study-fracture-display.webp",
+   "thumb": "/public/images/assets/illustrations/dregg-study-fracture-display.webp",
+   "width": 640,
+   "height": 630,
+   "words": "Brilliant blue-white light shines through cracks in a dark surface."
+  },
+  {
    "id": "garden-bed-atlas",
    "kind": "render",
    "label": "Garden bed atlas",
@@ -4282,6 +4392,26 @@
     "sprout",
     "living-concepts"
    ]
+  },
+  {
+   "id": "dregg-study-garden",
+   "kind": "render",
+   "label": "Garden paths",
+   "file": "/public/images/assets/illustrations/dregg-study-garden-display.webp",
+   "thumb": "/public/images/assets/illustrations/dregg-study-garden-display.webp",
+   "width": 640,
+   "height": 630,
+   "words": "Green planted strips and warm lights trace a rectangular maze."
+  },
+  {
+   "id": "dregg-study-habitat",
+   "kind": "render",
+   "label": "Habitat",
+   "file": "/public/images/assets/illustrations/dregg-study-habitat-display.webp",
+   "thumb": "/public/images/assets/illustrations/dregg-study-habitat-display.webp",
+   "width": 640,
+   "height": 630,
+   "words": "Warm windows and branching roots fill a building shaped like the maze."
   },
   {
    "id": "research-question-horizon",
@@ -4363,6 +4493,36 @@
    "height": 1024,
    "words": "A close woven membrane bends into teal, amber, and coral ridges with visible local texture.",
    "home": "/topics/math/#math-studies"
+  },
+  {
+   "id": "dregg-study-murmuration",
+   "kind": "render",
+   "label": "Murmuration",
+   "file": "/public/images/assets/illustrations/dregg-study-murmuration-display.webp",
+   "thumb": "/public/images/assets/illustrations/dregg-study-murmuration-display.webp",
+   "width": 640,
+   "height": 630,
+   "words": "Clusters of small luminous points hang above a dark blue horizon."
+  },
+  {
+   "id": "dregg-study-nacre",
+   "kind": "render",
+   "label": "Nacre and teal",
+   "file": "/public/images/assets/illustrations/dregg-study-nacre-display.webp",
+   "thumb": "/public/images/assets/illustrations/dregg-study-nacre-display.webp",
+   "width": 640,
+   "height": 630,
+   "words": "Pearlescent rectangular bars edged in copper on a turquoise plate."
+  },
+  {
+   "id": "ground-night-study-atlas",
+   "kind": "render",
+   "label": "Night study atlas",
+   "file": "/public/images/assets/illustrations/ground-night-study-atlas.webp",
+   "thumb": "/public/images/assets/illustrations/ground-night-study-atlas.webp",
+   "width": 768,
+   "height": 768,
+   "words": "Lime plaster, raw silk, nacre and corn husk under lamplight."
   },
   {
    "id": "boon-crown-splash",
@@ -4475,6 +4635,26 @@
    "words": "A sunny block of five small buildings wrapped like parcels: brown paper, patchwork, banana leaf, planks and corn husk. An elevated train runs behind them.",
    "recipe": "a street of small buildings that are wrapped like parcels, one in corn husk, one in banana leaf, one in quilt, one in brown paper, tied with rope, warm windows showing through the wrapping, elevated train passing behind, sunny, storybook gouache, quaint and…",
    "home": "/services/#services-description"
+  },
+  {
+   "id": "dregg-study-creatures",
+   "kind": "render",
+   "label": "Sleeping forms",
+   "file": "/public/images/assets/illustrations/dregg-study-creatures-display.webp",
+   "thumb": "/public/images/assets/illustrations/dregg-study-creatures-display.webp",
+   "width": 640,
+   "height": 630,
+   "words": "Coiled green and copper animal forms lie in the maze arrangement on paper."
+  },
+  {
+   "id": "dregg-study-woven",
+   "kind": "render",
+   "label": "Woven cord",
+   "file": "/public/images/assets/illustrations/dregg-study-woven-display.webp",
+   "thumb": "/public/images/assets/illustrations/dregg-study-woven-display.webp",
+   "width": 640,
+   "height": 630,
+   "words": "Plum and teal cord joined by gold thread on a woven backing."
   },
   {
    "id": "scrap-may-17-22-open-curve",
@@ -4706,6 +4886,126 @@
     "teal"
    ],
    "home": "/design/folios/october-2026/#panel-1022-00"
+  },
+  {
+   "id": "fastener-study-acorn",
+   "kind": "render",
+   "label": "Fastener study acorn",
+   "file": "/public/images/assets/motifs/fastener-study-acorn.webp",
+   "thumb": "/public/images/assets/motifs/fastener-study-acorn.webp",
+   "width": 256,
+   "height": 256,
+   "words": "Russet acorn."
+  },
+  {
+   "id": "fastener-study-amber",
+   "kind": "render",
+   "label": "Fastener study amber",
+   "file": "/public/images/assets/motifs/fastener-study-amber.webp",
+   "thumb": "/public/images/assets/motifs/fastener-study-amber.webp",
+   "width": 256,
+   "height": 256,
+   "words": "Amber droplet."
+  },
+  {
+   "id": "fastener-study-bead",
+   "kind": "render",
+   "label": "Fastener study bead",
+   "file": "/public/images/assets/motifs/fastener-study-bead.webp",
+   "thumb": "/public/images/assets/motifs/fastener-study-bead.webp",
+   "width": 256,
+   "height": 256,
+   "words": "Blue seed bead."
+  },
+  {
+   "id": "fastener-study-brad",
+   "kind": "render",
+   "label": "Fastener study brad",
+   "file": "/public/images/assets/motifs/fastener-study-brad.webp",
+   "thumb": "/public/images/assets/motifs/fastener-study-brad.webp",
+   "width": 256,
+   "height": 256,
+   "words": "Tarnished brass brad."
+  },
+  {
+   "id": "fastener-study-fold",
+   "kind": "render",
+   "label": "Fastener study fold",
+   "file": "/public/images/assets/motifs/fastener-study-fold.webp",
+   "thumb": "/public/images/assets/motifs/fastener-study-fold.webp",
+   "width": 256,
+   "height": 256,
+   "words": "Folded green paper corner."
+  },
+  {
+   "id": "fastener-study-nacre",
+   "kind": "render",
+   "label": "Fastener study nacre",
+   "file": "/public/images/assets/motifs/fastener-study-nacre.webp",
+   "thumb": "/public/images/assets/motifs/fastener-study-nacre.webp",
+   "width": 256,
+   "height": 256,
+   "words": "Shard of nacre."
+  },
+  {
+   "id": "fastener-study-paper-dot",
+   "kind": "render",
+   "label": "Fastener study paper dot",
+   "file": "/public/images/assets/motifs/fastener-study-paper-dot.webp",
+   "thumb": "/public/images/assets/motifs/fastener-study-paper-dot.webp",
+   "width": 256,
+   "height": 256,
+   "words": "Frayed paper dot."
+  },
+  {
+   "id": "fastener-study-pin",
+   "kind": "render",
+   "label": "Fastener study pin",
+   "file": "/public/images/assets/motifs/fastener-study-pin.webp",
+   "thumb": "/public/images/assets/motifs/fastener-study-pin.webp",
+   "width": 256,
+   "height": 256,
+   "words": "Bent copper pin."
+  },
+  {
+   "id": "fastener-study-pollen",
+   "kind": "render",
+   "label": "Fastener study pollen",
+   "file": "/public/images/assets/motifs/fastener-study-pollen.webp",
+   "thumb": "/public/images/assets/motifs/fastener-study-pollen.webp",
+   "width": 256,
+   "height": 256,
+   "words": "Ochre pollen sprig."
+  },
+  {
+   "id": "fastener-study-stitch",
+   "kind": "render",
+   "label": "Fastener study stitch",
+   "file": "/public/images/assets/motifs/fastener-study-stitch.webp",
+   "thumb": "/public/images/assets/motifs/fastener-study-stitch.webp",
+   "width": 256,
+   "height": 256,
+   "words": "Linen cross stitch."
+  },
+  {
+   "id": "fastener-study-tape",
+   "kind": "render",
+   "label": "Fastener study tape",
+   "file": "/public/images/assets/motifs/fastener-study-tape.webp",
+   "thumb": "/public/images/assets/motifs/fastener-study-tape.webp",
+   "width": 256,
+   "height": 256,
+   "words": "Torn amber tape."
+  },
+  {
+   "id": "fastener-study-thread",
+   "kind": "render",
+   "label": "Fastener study thread",
+   "file": "/public/images/assets/motifs/fastener-study-thread.webp",
+   "thumb": "/public/images/assets/motifs/fastener-study-thread.webp",
+   "width": 256,
+   "height": 256,
+   "words": "Needle with teal thread."
   },
   {
    "id": "fermentation-bubble-choir",

@@ -14,11 +14,11 @@
   },
   {
    "src": "/public/images/assets/cutouts/cutout-braces-thumb.webp",
-   "width": 320,
-   "height": 260,
-   "label": "Four pairs of braces, for experiences, memories, interests and ideas",
+   "width": 720,
+   "height": 585,
+   "label": "Spwashi's scanned drawing of brace forms and the words Experiences, Mem…",
    "kind": "scan",
-   "href": "/tools/spw-parser/",
+   "href": "/design/components/#what-holds-paper",
    "added": "2026-12-23"
   },
   {

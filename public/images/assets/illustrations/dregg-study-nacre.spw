@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "dregg-study-nacre"
+  title: "Nacre and teal"
+  description: "Pearlescent rectangular bars edged in copper on a turquoise plate."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  source: "keep_the_exact_shape_and_layout_of_the_three_maze_bars_change_2aecf58d-a17a-4c92-9bd7-8d8b9eea89e3_1.png"
+  collection: "seed - Dregg logo studies.zip"
+  initial_mark: "Dregg X profile picture, origin supplied by the creator"
+  status: "Exploratory design studies"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "logo-study"
+  route: ~"../../../../design/logos/dregg/index.html"
+  alt_text: "Pearlescent rectangular bars edged in copper on a turquoise plate."
+  dimensions: { width: 640, height: 630 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "640x630", formats: ["webp"] }]
+}

@@ -107,3 +107,17 @@ dispatch: .{
  primitive_research = @metaphor_primitive_research_branching
  consequential_editorial = @consequential_editorial
 }[reg=facet]
+
+^"regional_projection_2026_12"{
+  principle = "The reading seat determines the editorial question, the visible form answers it, and the module may extend the answer. Treat the region as a place that a reader can leave and find again."
+  hook = "Name the subject and offer one concrete invitation. An opening corner can make entry legible."
+  hub = "Give comparable choices and a reason to take each one. A repeated grain makes neighbors recognizable."
+  cluster = "Keep a shared premise visible while specimens vary in one significant dimension. Captions state what changed."
+  path = "Name the next move and its consequence. Preserve the return address and a receipt when an action changes state."
+  read = "Carry the voice in sentences with a legible measure. Let the evidence and optional detail follow the claim."
+  wide = "Give comparisons a common scale, a clear caption, and room to inspect differences."
+  projection = "Keep the same stable copy key, anchors, claims, and action in pocket, fold, and wide arrangements. Reflow is a rendering operation. Condensation that omits authored meaning needs an explicit reading choice and a return to the full form."
+  runtime = "The module should justify its place by helping someone read, compare, inspect, choose, or return. The first reading is complete in HTML. Authored expressions name relationships already present in the words or links."
+  mark = "A signature identifies authorship. A specimen of another mark can support a comparison of geometry and material. Attribute the origin, and keep operational interpretations situated in the page."
+  evidence = ~"../caches/region-ecology-materials.spw"
+}[reg=facet]

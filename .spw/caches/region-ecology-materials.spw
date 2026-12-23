@@ -134,6 +134,108 @@ fixity = "tending"
   probe = `Compare the mark at small and card scale on the four display plates, in light, dark and high-contrast modes. Read the heading, figure, description and action with imagery disabled. If the tiles obscure the silhouette or make an action look like decoration, tune the material field before changing the mark.`
 }[reg=facet]
 
+#>regional_edge_remixes
+^"regional_edge_remixes"{
+  source = "Creator conversation 2026-12-22: algorithmic Midjourney edges and corners, distinctive proportions, regional resonance, editorial value of runtime."
+  instrument = ~"../../scripts/remix-region-frames.mjs"
+  gallery = ~"../../design/components/index.html#remix-edges"
+  styles = ~"../../public/css/routes/regional-remixes.css"
+  geometry = "Six source families, four aspect ratios, two tapered corners per family. The transparent interior is the reading field. The same material survives a change of contour through deterministic samples, mirrored seams, pigment, and directional light."
+  ratios = #[`pocket 480x600`, `fold 640x480`, `broadsheet 960x540`, `ribbon 960x320`, `opening and closing 192x192 each`][reg=set]
+  seats = #[`rings | Home and Now | entry, return, accretion`, `cells | Topics | neighboring subjects`, `wing | Software | joint and separation`, `husk | Recipes | transformation through handling`, `gall | RPG Wednesday | living seams and repair`, `nacre | Components | layered specimens`][reg=set]
+  spend = "One responsive rim per framed region or two small corner cuts. Each gallery picture chooses its proportion by viewport. The ribbon is available as an export for long regions. No animation or runtime image synthesis. Forced colors restores a system boundary."
+  test = ~"../../scripts/tests/region-remix.test.mjs"
+}[reg=facet]
+
+^"comparison_of_marks"{
+  study = ~"../../design/logos/dregg/index.html"
+  provenance = "Dregg X profile picture, as supplied by the creator. Midjourney study archive seed - Dregg logo studies.zip."
+  dregg = "Explore parallel bars, channel, turn, passage and enclosure. Preserve attribution as the surface changes from woven cord to circuit, planted paths, clay, soil and nacre. Habitat, murmuration, cultured material, fracture and sleeping forms explore the limits of recognizability."
+  spwashi = "Explore the author's return arc and downward stroke. The live signature gives preview, charge, emission and settlement a visible sequence."
+  editorial = "A mark can inspire region geometry and frame light. Compare the invariant shape and the changed material, then inspect what the page controls actually do. These are attributed design readings."
+}[reg=facet]
+
+^"workbench_projection"{
+  contour = ~"../_workbench/docs/theory/spw/form-contours.spw"
+  topography = ~"../_workbench/docs/theory/spw/operational-topography.spw"
+  parser_evidence = "spw-workbench 15701305 restores the cursor after a failed slot and reports OpenHole.met even inside a larger structure. An unfinished expression can keep its name and evidence of its missing part."
+  effects_evidence = "spw-workbench c089a96c distinguishes measured effects at f0fb9695 from proposed glyph readings. In those measurements, tilde holds, bang releases one hold without writing, star releases and writes. Neighboring marks retain their separate effects. Application order matters."
+  policy = "The form-contours theory records omissions and exact restoration for intentional reduction. Operational topography preserves tokens, AST and effects through orientation. For regional copy distinguish layout projection, authored reduction, and a committed action."
+  direction = "spw-workbench b4d539f0 and current plans: mark-effects proposes a shared measured table for CLI and teaching views; form-geometry-editor proposes a thin client over evidence and geometry; symmetry-explorer-instrument plans pure D4 and Z4 tests before a visual surface. Respawn 2027 calls for judged wonder, fixtures and migration evidence. Treat these plans as direction."
+  probe = "A pocket arrangement, a wide print and a returned view share a copy key and links. Inspect the same expression before and after. When combining effects, measure their order instead of inferring it from visual adjacency."
+}[reg=facet]
+
+^"editorial_runtime_value"{
+  catalog = ~"../../public/js/runtime/catalog/enhancement.js"
+  page_region_rail = "Visible frame index; active region and relations give the reader a way to orient and return. Stable frame ids and meaningful headings are its editorial input."
+  expression_resonance = "Idle reinforcement of subjects, modes and parts parsed into the expression manifest at build time. Give a relation a human-readable counterpart and a stable destination."
+  image_interaction = "Visible image-study gesture contract. Make inspection meaningful with captions and native links to the image. Dregg plates use this existing selector."
+  image_provenance = "Idle origin marks for renders, folios, panels, primes and pads. Dregg illustrations and edge prints carry explicit page provenance and sidecars; the current automatic selector covers those other collections."
+  image_discovery_rewards = "Invited discovery on marked images. Reserve it for an actual detail someone can discover and revisit."
+  lens_intent = "A held mode-switch operator can carry into another page. The offered reading context is a choice; the page's subject and voice remain present."
+  outcome = "A useful module improves orientation, comparison, provenance, inspection or return. Prefer native links, captions and disclosures where they already answer the question. Support repeatable light and material using authored assets and CSS."
+}[reg=facet]
+
+^"image_drawer_riffs"{
+  source = ~"./image-assets-2026-12.spw"
+  prompt_owner = ~"./asset-prompts-2026-12.spw"
+  status = "The first general attachment sheet and four night-ground studies from the c205bc49b prompt order are available. The regional grain sets, stage curtain, and share lettering remain open."
+  preview = ~"../../design/components/index.html#what-holds-paper"
+  generated = "OpenAI image generation, 2026-12-23. Two reference-guided atlases, using the existing Midjourney grounds, strips, lights and stickers as aesthetic context."
+  masters = "public/images/renders/_raw/season-2026-12/codex-riffs/{fasteners,night-grounds}.png"
+  fasteners = "public/images/assets/motifs/fastener-study-{tape,brad,thread,stitch,acorn,amber,nacre,bead,paper-dot,pollen,pin,fold}.webp. Each is 256x256. The generated backing carried partial opacity, so map the source alpha interval 90–96% to 0–100% to clear it; the raw atlas retains its original alpha."
+  night_grounds = "public/images/assets/grounds/ground-night-study-{lime-plaster,raw-silk,nacre,corn-husk}.webp. Four crop tiles joined with scripts/cut-render.mjs and light retention 0.35."
+  atlases = "public/images/assets/illustrations/fastener-study-atlas.webp and ground-night-study-atlas.webp."
+  author_art = ~"../../public/images/assets/cutouts/cutout-braces.spw"
+  arrangement = "The actual hand-drawn cutout floats in a 3:2 dark nacre field with tape, a brad, a bead and thread. CSS locates them as percentages so pocket and wide screens retain the same composition. The caption names the origin. No animation."
+  svg_handoff = "For Claude: keep the cutout and rendered support pieces as raster image references inside an SVG viewBox. Let the SVG own relative anchors and paths, clip and mask geometry, print scales, and optional tracing. Use the artwork's source dimensions and preserve transparency. Compare the same layout in the four grounds using the one-light principle. A trace that carries an operation should have a consequence that can be named in the prose."
+  page_promotion = "The component library contains one native composition and the two atlas previews. The night tiles are candidates for regional night palettes; a page's reading ground should still protect running text. Use a still to judge each pairing before promoting."
+}[reg=facet]
+
+^"composition_recipe"{
+  # A repeatable art arrangement can travel as a compact receipt.
+  # The artifact and its receipt give a collaborator a place to start a variation.
+  name = "What holds the paper?"
+  seed = "source + material family + contour + placement + lamp + return address"
+  version = "2026-12-23"
+  sources = "source image sidecar, Midjourney or generated material sidecar, and the source cutout's own file"
+  frame = ~"../../scripts/remix-region-frames.mjs"
+  cuts = ~"../../scripts/lib/render-cuts.mjs"
+  html = ~"../../design/components/index.html#what-holds-paper"
+  css = ~"../../public/css/routes/regional-remixes.css"
+  derivation = #[
+    `Orient and scale the named original. For a frame sample it as sRGB at up to 384px; remove the slow light with even(pic, .55), then join both seams with tile(pic, .18).`
+    `For each perimeter pixel calculate d, the distance to the nearest side; s, the distance along that side; turn, the distance to the nearer corner; and face, its side index. The same four coordinates work at all aspect ratios.`
+    `Map (s,d,turn,face) through the material: ring radius, staggered hexagonal cell, layered nacre phase, alternating husk fold, gall radius, wing rib angle. Each mapping returns the texture coordinates, edge variation and ridge highlight.`
+    `Bilinearly sample the seamless source using those coordinates. Add a little of the material's chosen ink along the ridges. modulate the pigment by L = clamp(1 - .72*x/w - .64*y/h). This is one shared upper-left lamp.`
+    `Keep pixels with d < 72, taper the inner edge and round the exterior slightly. Corners get a thicker trace. Everything deeper in the print is clear. For the corner cuts take 192 pixels from the corresponding fold corner and fade the arms between 47% and the end.`
+    `Keep the hand-cut paper's silhouette and its ink. For the generated attachment atlas use 12 grid cells of 362 square, correct the cloudy backing by remapping alpha 90% to 96% across the full alpha interval, downsample to 256 square. For night materials cut 627px quadrants and run cut-render tile --size=512 --keep=0.35 --quality=76, resulting in 477px seamless tiles.`
+  ][reg=set]
+  normalized_layout = ^"folio"{
+    contour = "3:2"
+    ground = "ground-night-study-nacre"
+    figure = { asset: "cutout-braces-display", x: 0.23, y: 0.14, width: 0.51, angle: -4 }
+    tape = { asset: "fastener-study-tape", x: 0.14, y: 0.03, width: 0.19, angle: -15 }
+    brad = { asset: "fastener-study-brad", right: 0.25, y: 0.13, width: 0.09 }
+    bead = { asset: "fastener-study-bead", right: 0.15, bottom: 0.12, width: 0.08 }
+    thread = { asset: "fastener-study-thread", right: 0.05, bottom: 0.03, width: 0.23, angle: -10 }
+    z = `ground -> human cutout -> attachments and particles; caption and destination outside the picture`
+    note = "Positions denote CSS box offsets relative to the composition; transparent margins in each sprite remain part of the box."
+  }
+  authoring_example = "In SVG, begin with viewBox 0 0 1200 800. Use a 1200 by 800 ground; place the cutout at x=276, y=112, width=612, height=497.3 with a rotation about its center. Project each remaining image box from the same normalized layout. Preserve aspect ratios. Use clipPath to adapt the arrangement to the contour. The image sidecars and caption travel with the result."
+  extension = "Hold the source drawing and perimeter mapping fixed while replacing a ground; hold the ground fixed while replacing the contour; hold both while replacing one attachment and its placement. A new seed may vary a phase or placement by an explicitly seeded hash once that parameter is implemented. The frame instrument currently uses deterministic named families and fixed phases."
+  variation = "Count: recognizable recurrence of one geometry, one source figure, one placement. Break: a seam, extra cell, missing grain, changed material at a meaningful threshold. Answer: another person can choose the next change. Debt: identify who drew the figure and how each rendered source was made. This borrows the creator's proposed genre structure as an art-making rule."
+  meme = "A reusable picture carries a small invitation. One panel offers the arrangement, the next repeats it with a single material or angle changed, and the third leaves the answer open. Someone can remix the source by changing one named field and keep the original's link. The source path and dimensional recipe fit in the caption or the attached .spw receipt."
+  examples = #[
+    `Return: the same scanned mark in mineral rings, then one gold ring breaks at a corner.`
+    `Warmth: paper sealed by amber on a cool night ground, then the resin softens and the paper can move.`
+    `Phase: a repeating pattern of two rows of cells set against three beads; the meeting is a position someone can find.`
+    `Connection: tape lets paper lift, a brad holds a pivot, thread links two pieces. Treat a move as a story only when the underlying interaction actually supports the named consequence.`
+  ][reg=set]
+  receipt = "Record the specific source files, material mapping or seed, contour, normalized positions, lamp, implementation revision, attribution, and resulting image dimensions. Share the URL and recipe together so the next person can reconstruct the arrangement."
+  probes = "Transparent center, deterministic pixels, tapered corners, all aspect variants, readable native HTML, visible image links. Check a changed field against the previous still; judge whether the common shape is still recognizable and the difference is meaningful."
+}[reg=facet]
+
 #>scan_titles
 ^"lettering_from_the_cutouts"{
   source = "Creator references, 2026-12-23. Use the hierarchy on the cut sheets to decide which words deserve ink."

@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "dregg-study-ceramic"
+  title: "Ceramic inlay"
+  description: "Pale cracked ceramic in a dark green recess with copper accents."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  source: "keep_the_exact_shape_and_layout_of_the_three_maze_bars_change_cf6f3ad5-fb53-4ed7-9492-63a69a38f548_0.png"
+  collection: "seed - Dregg logo studies.zip"
+  initial_mark: "Dregg X profile picture, origin supplied by the creator"
+  status: "Exploratory design studies"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "logo-study"
+  route: ~"../../../../design/logos/dregg/index.html"
+  alt_text: "Pale cracked ceramic in a dark green recess with copper accents."
+  dimensions: { width: 640, height: 630 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "640x630", formats: ["webp"] }]
+}

@@ -23,6 +23,7 @@
 <html lang="en">
 <head>
     <spw-site-head></spw-site-head>
+    <link rel="stylesheet" href="/public/css/routes/regional-remixes.css">
     <style>@import url("/public/css/effects/texture-slice.css") layer(effects);</style>
     <link rel="stylesheet" href="/public/css/routes/region-library.css">
 </head>
@@ -468,7 +469,7 @@
                 </div>
             </section>
 
-            <section class="spw-frame" id="regional-component-library" data-spw-kind="frame" data-spw-region="wide" data-spw-role="reference" aria-labelledby="regional-library-title">
+            <section class="spw-frame remix-nacre remix-frame" id="regional-component-library" data-spw-kind="frame" data-spw-region="wide" data-spw-role="reference" aria-labelledby="regional-library-title">
                 <header class="frame-heading" data-spw-slot="header">
                     <a class="frame-sigil" href="#regional-component-library" data-spw-operator="frame">#&gt;regional_library</a>
                     <h2 id="regional-library-title">Regions and material</h2>
@@ -579,7 +580,175 @@
                         <li>Check the named region at pocket and broadsheet widths, including the state with imagery absent.</li>
                     </ol>
                 </details>
-                <p><a href="/design/materials/#living-edges">Living materials</a> · <a href="#component-recipes-capture">Capture recipes</a> · <a href="/design/catalog/">Design catalog</a></p>
+                <p><a href="#remix-edges">Edge and corner studies</a> · <a href="/design/materials/#living-edges">Living materials</a> · <a href="#component-recipes-capture">Capture recipes</a> · <a href="/design/catalog/">Design catalog</a></p>
+            </section>
+
+            <section class="spw-frame" id="remix-edges" data-spw-kind="frame" data-spw-region="wide" data-spw-role="reference" aria-labelledby="remix-edges-title">
+                <header class="frame-heading">
+                    <a class="frame-sigil" href="#remix-edges" data-spw-operator="frame">#&gt;edges</a>
+                    <h2 id="remix-edges-title">At the margin</h2>
+                </header>
+                <p data-spw-copy-unit="design.components.edges.lede" data-spw-semantic-expression="edges[study]{material;ratio}">Six material studies cut to leave the middle open. Follow one into a page or open its different proportions.</p>
+                <div class="edge-studies">
+                    <article class="spw-panel edge-study" id="edge-study-rings">
+                        <figure class="edge-study-print remix-rings">
+                            <picture>
+                                <source media="(min-width: 1200px)" srcset="/public/images/assets/motifs/regional-remix-rings-broadsheet.webp" width="960" height="540">
+                                <source media="(min-width: 640px)" srcset="/public/images/assets/motifs/regional-remix-rings-fold.webp" width="640" height="480">
+                                <img src="/public/images/assets/motifs/regional-remix-rings-pocket.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+                            </picture>
+                            <figcaption><strong>Rings in mineral</strong><span>A return leaves a wider trace.</span></figcaption>
+                        </figure>
+                        <p><a href="/#home-frame">See Home</a> <small>· entry and return</small></p>
+                        <details class="spw-inline-disclosure">
+                            <summary>Prints and corners</summary>
+                            <div class="edge-ratio-links">
+                                <a href="/public/images/assets/motifs/regional-remix-rings-pocket.webp">4:5</a>
+                                <a href="/public/images/assets/motifs/regional-remix-rings-fold.webp">4:3</a>
+                                <a href="/public/images/assets/motifs/regional-remix-rings-broadsheet.webp">16:9</a>
+                                <a href="/public/images/assets/motifs/regional-remix-rings-ribbon.webp">3:1</a>
+                                <a href="/public/images/assets/motifs/regional-remix-rings-opening.webp">Opening</a>
+                                <a href="/public/images/assets/motifs/regional-remix-rings-closing.webp">Closing</a>
+                            </div>
+                        </details>
+                    </article>
+                    <article class="spw-panel edge-study" id="edge-study-cells">
+                        <figure class="edge-study-print remix-cells">
+                            <picture>
+                                <source media="(min-width: 1200px)" srcset="/public/images/assets/motifs/regional-remix-cells-broadsheet.webp" width="960" height="540">
+                                <source media="(min-width: 640px)" srcset="/public/images/assets/motifs/regional-remix-cells-fold.webp" width="640" height="480">
+                                <img src="/public/images/assets/motifs/regional-remix-cells-pocket.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+                            </picture>
+                            <figcaption><strong>Cells in amber light</strong><span>Each cell opens onto a separate subject.</span></figcaption>
+                        </figure>
+                        <p><a href="/topics/#topics-register">See Topics</a> <small>· comparison</small></p>
+                        <details class="spw-inline-disclosure">
+                            <summary>Prints and corners</summary>
+                            <div class="edge-ratio-links">
+                                <a href="/public/images/assets/motifs/regional-remix-cells-pocket.webp">4:5</a>
+                                <a href="/public/images/assets/motifs/regional-remix-cells-fold.webp">4:3</a>
+                                <a href="/public/images/assets/motifs/regional-remix-cells-broadsheet.webp">16:9</a>
+                                <a href="/public/images/assets/motifs/regional-remix-cells-ribbon.webp">3:1</a>
+                                <a href="/public/images/assets/motifs/regional-remix-cells-opening.webp">Opening</a>
+                                <a href="/public/images/assets/motifs/regional-remix-cells-closing.webp">Closing</a>
+                            </div>
+                        </details>
+                    </article>
+                    <article class="spw-panel edge-study" id="edge-study-nacre">
+                        <figure class="edge-study-print remix-nacre">
+                            <picture>
+                                <source media="(min-width: 1200px)" srcset="/public/images/assets/motifs/regional-remix-nacre-broadsheet.webp" width="960" height="540">
+                                <source media="(min-width: 640px)" srcset="/public/images/assets/motifs/regional-remix-nacre-fold.webp" width="640" height="480">
+                                <img src="/public/images/assets/motifs/regional-remix-nacre-pocket.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+                            </picture>
+                            <figcaption><strong>Layers of nacre</strong><span>A layer catches light along its cut.</span></figcaption>
+                        </figure>
+                        <p><a href="/design/components/#regional-component-library">See Components</a> <small>· composition</small></p>
+                        <details class="spw-inline-disclosure">
+                            <summary>Prints and corners</summary>
+                            <div class="edge-ratio-links">
+                                <a href="/public/images/assets/motifs/regional-remix-nacre-pocket.webp">4:5</a>
+                                <a href="/public/images/assets/motifs/regional-remix-nacre-fold.webp">4:3</a>
+                                <a href="/public/images/assets/motifs/regional-remix-nacre-broadsheet.webp">16:9</a>
+                                <a href="/public/images/assets/motifs/regional-remix-nacre-ribbon.webp">3:1</a>
+                                <a href="/public/images/assets/motifs/regional-remix-nacre-opening.webp">Opening</a>
+                                <a href="/public/images/assets/motifs/regional-remix-nacre-closing.webp">Closing</a>
+                            </div>
+                        </details>
+                    </article>
+                    <article class="spw-panel edge-study" id="edge-study-husk">
+                        <figure class="edge-study-print remix-husk">
+                            <picture>
+                                <source media="(min-width: 1200px)" srcset="/public/images/assets/motifs/regional-remix-husk-broadsheet.webp" width="960" height="540">
+                                <source media="(min-width: 640px)" srcset="/public/images/assets/motifs/regional-remix-husk-fold.webp" width="640" height="480">
+                                <img src="/public/images/assets/motifs/regional-remix-husk-pocket.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+                            </picture>
+                            <figcaption><strong>Folded husk</strong><span>A fold carries the one before it.</span></figcaption>
+                        </figure>
+                        <p><a href="/recipes/#recipe-field">See Recipes</a> <small>· sequence</small></p>
+                        <details class="spw-inline-disclosure">
+                            <summary>Prints and corners</summary>
+                            <div class="edge-ratio-links">
+                                <a href="/public/images/assets/motifs/regional-remix-husk-pocket.webp">4:5</a>
+                                <a href="/public/images/assets/motifs/regional-remix-husk-fold.webp">4:3</a>
+                                <a href="/public/images/assets/motifs/regional-remix-husk-broadsheet.webp">16:9</a>
+                                <a href="/public/images/assets/motifs/regional-remix-husk-ribbon.webp">3:1</a>
+                                <a href="/public/images/assets/motifs/regional-remix-husk-opening.webp">Opening</a>
+                                <a href="/public/images/assets/motifs/regional-remix-husk-closing.webp">Closing</a>
+                            </div>
+                        </details>
+                    </article>
+                    <article class="spw-panel edge-study" id="edge-study-gall">
+                        <figure class="edge-study-print remix-gall">
+                            <picture>
+                                <source media="(min-width: 1200px)" srcset="/public/images/assets/motifs/regional-remix-gall-broadsheet.webp" width="960" height="540">
+                                <source media="(min-width: 640px)" srcset="/public/images/assets/motifs/regional-remix-gall-fold.webp" width="640" height="480">
+                                <img src="/public/images/assets/motifs/regional-remix-gall-pocket.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+                            </picture>
+                            <figcaption><strong>Chambers in oak</strong><span>Keep a little space for what grows next.</span></figcaption>
+                        </figure>
+                        <p><a href="/play/rpg-wednesday/#material-table">See RPG Wednesday</a> <small>· consequence</small></p>
+                        <details class="spw-inline-disclosure">
+                            <summary>Prints and corners</summary>
+                            <div class="edge-ratio-links">
+                                <a href="/public/images/assets/motifs/regional-remix-gall-pocket.webp">4:5</a>
+                                <a href="/public/images/assets/motifs/regional-remix-gall-fold.webp">4:3</a>
+                                <a href="/public/images/assets/motifs/regional-remix-gall-broadsheet.webp">16:9</a>
+                                <a href="/public/images/assets/motifs/regional-remix-gall-ribbon.webp">3:1</a>
+                                <a href="/public/images/assets/motifs/regional-remix-gall-opening.webp">Opening</a>
+                                <a href="/public/images/assets/motifs/regional-remix-gall-closing.webp">Closing</a>
+                            </div>
+                        </details>
+                    </article>
+                    <article class="spw-panel edge-study" id="edge-study-wing">
+                        <figure class="edge-study-print remix-wing">
+                            <picture>
+                                <source media="(min-width: 1200px)" srcset="/public/images/assets/motifs/regional-remix-wing-broadsheet.webp" width="960" height="540">
+                                <source media="(min-width: 640px)" srcset="/public/images/assets/motifs/regional-remix-wing-fold.webp" width="640" height="480">
+                                <img src="/public/images/assets/motifs/regional-remix-wing-pocket.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+                            </picture>
+                            <figcaption><strong>Wing veins</strong><span>Look for the smallest connection that carries the whole.</span></figcaption>
+                        </figure>
+                        <p><a href="/topics/software/#software-surface">See Software</a> <small>· inspection</small></p>
+                        <details class="spw-inline-disclosure">
+                            <summary>Prints and corners</summary>
+                            <div class="edge-ratio-links">
+                                <a href="/public/images/assets/motifs/regional-remix-wing-pocket.webp">4:5</a>
+                                <a href="/public/images/assets/motifs/regional-remix-wing-fold.webp">4:3</a>
+                                <a href="/public/images/assets/motifs/regional-remix-wing-broadsheet.webp">16:9</a>
+                                <a href="/public/images/assets/motifs/regional-remix-wing-ribbon.webp">3:1</a>
+                                <a href="/public/images/assets/motifs/regional-remix-wing-opening.webp">Opening</a>
+                                <a href="/public/images/assets/motifs/regional-remix-wing-closing.webp">Closing</a>
+                            </div>
+                        </details>
+                    </article>
+                </div>
+                <div class="remix-supports" id="what-holds-paper">
+                    <h3>What holds the paper?</h3>
+                    <figure class="fastener-composition image-study">
+                        <div class="fastener-scene">
+                            <img class="fastener-drawing" src="/public/images/assets/cutouts/cutout-braces-display.webp" alt="Spwashi's scanned drawing of brace forms and the words Experiences, Memories, Interests and Ideas." width="720" height="585" loading="lazy">
+                            <img class="fastener-tape" src="/public/images/assets/motifs/fastener-study-tape.webp" alt="" width="256" height="256" loading="lazy">
+                            <img class="fastener-brad" src="/public/images/assets/motifs/fastener-study-brad.webp" alt="" width="256" height="256" loading="lazy">
+                            <img class="fastener-bead" src="/public/images/assets/motifs/fastener-study-bead.webp" alt="" width="256" height="256" loading="lazy">
+                            <img class="fastener-thread" src="/public/images/assets/motifs/fastener-study-thread.webp" alt="" width="256" height="256" loading="lazy">
+                        </div>
+                        <figcaption>An original October cutout on nacre under lamplight. Tape, a brad, thread and a bead bring different kinds of connection into the composition.</figcaption>
+                    </figure>
+                    <div class="frame-grid frame-grid--2up">
+                        <article class="spw-panel edge-study">
+                            <h4>Attachments and particles</h4>
+                            <a href="/public/images/assets/illustrations/fastener-study-atlas.webp"><img src="/public/images/assets/illustrations/fastener-study-atlas.webp" alt="Twelve individual objects, including tape, a pin, thread, a seed, amber and folded paper." width="960" height="720" loading="lazy" decoding="async"></a>
+                            <p>Generated supports for original paper figures, arranged with one light from above.</p>
+                        </article>
+                        <article class="spw-panel edge-study">
+                            <h4>When the light changes</h4>
+                            <a href="/public/images/assets/illustrations/ground-night-study-atlas.webp"><img src="/public/images/assets/illustrations/ground-night-study-atlas.webp" alt="Four dark swatches: teal plaster, plum silk, translucent nacre, ochre and green husk." width="768" height="768" loading="lazy" decoding="async"></a>
+                            <p>Four night equivalents of daytime grounds. Use a region's material to carry the changing light.</p>
+                        </article>
+                    </div>
+                </div>
+                <p><a href="/design/logos/dregg/">Compare the Dregg form studies</a> · <a href="/design/logos/#signature-materials">The Spwashi signature in four materials</a></p>
             </section>
 
             <section class="spw-frame" id="disclosure-sponsor-specimens" aria-labelledby="disclosure-sponsor-specimens-title" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-liminality="threshold" data-spw-region="disclosure">

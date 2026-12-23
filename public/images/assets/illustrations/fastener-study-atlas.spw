@@ -1,0 +1,20 @@
+#>asset_metadata
+#:layer #!design
+^"spirit"{
+  name: "fastener-study-atlas"
+  description: "Twelve material attachments and particles for paper compositions."
+}
+^"provenance"{
+  generator: "OpenAI image generation"
+  created: "2026-12-23"
+  source: "December 2026 fastener atlas, with Midjourney sticker and ground sheets as reference"
+}
+^"usage"{
+  role: "study-atlas"
+  dimensions: { width: 960, height: 720 }
+}
+^"prompt"{
+  request: `Create a NEW high fidelity sprite sheet of tangible tiny objects that physically fasten art paper, and small natural particles that can trail from one piece of paper to another. Use references only as aesthetic language: Chicago artist's material folio, painterly photographic tactile realism, teal, plum, copper, ochre, organic fibers, fine grain, one soft light from above. Transparent background, absolutely no backing sheet or colored canvas, no headings or typography. Exactly 12 individual complete components in a regular 4-column by 3-row atlas, each separated by large transparent margins, no touching; each item has short subtle integrated shadow only. Row 1: curled translucent amber artist tape tab with torn ends; small tarnished brass circular paper brad; curved deep teal sewing thread and needle, short; thumb-sized ivory linen stitched X. Row 2: single russet acorn seed; one translucent amber droplet with a little dust inside; small fragment of iridescent nacre; single dark blue seed bead. Row 3: tiny frayed paper dot; one delicate pollen cluster ochre; a narrow bent copper pin; little green folded paper corner tab. Objects should be materially distinct and realistic, arranged with compositional restraint, no fake words, no generic interface icons. Flat overhead orientation, edges carefully maintained, transparent alpha all around their silhouettes. These are support assets for compositing with actual human drawn cutouts.`
+  reference: "stickers.jpg and grounds.jpg from the December Midjourney drawer"
+}
+?["Can the placement of one fastener express the kind of relation the region offers?"]

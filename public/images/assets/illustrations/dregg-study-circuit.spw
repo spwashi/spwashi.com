@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "dregg-study-circuit"
+  title: "Circuit channels"
+  description: "Dark copper channels with amber and teal illuminated contacts."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  source: "keep_the_exact_shape_and_layout_of_the_three_maze_bars_change_2f523e3d-0e4e-4697-94dc-92f779724410_1.png"
+  collection: "seed - Dregg logo studies.zip"
+  initial_mark: "Dregg X profile picture, origin supplied by the creator"
+  status: "Exploratory design studies"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "logo-study"
+  route: ~"../../../../design/logos/dregg/index.html"
+  alt_text: "Dark copper channels with amber and teal illuminated contacts."
+  dimensions: { width: 640, height: 630 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "640x630", formats: ["webp"] }]
+}

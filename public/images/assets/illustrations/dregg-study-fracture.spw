@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "dregg-study-fracture"
+  title: "Fracture"
+  description: "Brilliant blue-white light shines through cracks in a dark surface."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  source: "turn_this_into_the_crack_pattern_of_a_hatching_dragon_egg_the_c7105fbc-7816-4277-9df0-e50e13ae17b0_0.png"
+  collection: "seed - Dregg logo studies.zip"
+  initial_mark: "Dregg X profile picture, origin supplied by the creator"
+  status: "Exploratory design studies"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "logo-study"
+  route: ~"../../../../design/logos/dregg/index.html"
+  alt_text: "Brilliant blue-white light shines through cracks in a dark surface."
+  dimensions: { width: 640, height: 630 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "640x630", formats: ["webp"] }]
+}

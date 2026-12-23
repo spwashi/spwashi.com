@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "dregg-study-murmuration"
+  title: "Murmuration"
+  description: "Clusters of small luminous points hang above a dark blue horizon."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  source: "turn_this_into_a_murmuration_of_thousands_of_small_glowing_bi_82244e93-e001-4a84-8c72-f75be7a54c96_2.png"
+  collection: "seed - Dregg logo studies.zip"
+  initial_mark: "Dregg X profile picture, origin supplied by the creator"
+  status: "Exploratory design studies"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "logo-study"
+  route: ~"../../../../design/logos/dregg/index.html"
+  alt_text: "Clusters of small luminous points hang above a dark blue horizon."
+  dimensions: { width: 640, height: 630 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "640x630", formats: ["webp"] }]
+}

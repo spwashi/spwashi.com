@@ -1,0 +1,20 @@
+#>asset_metadata
+#:layer #!design
+^"spirit"{
+  name: "ground-night-study-atlas"
+  description: "Lime plaster, raw silk, nacre and corn husk under lamplight."
+}
+^"provenance"{
+  generator: "OpenAI image generation"
+  created: "2026-12-23"
+  source: "December 2026 night ground atlas, with the Midjourney ground and light sheets as reference"
+}
+^"usage"{
+  role: "study-atlas"
+  dimensions: { width: 768, height: 768 }
+}
+^"prompt"{
+  request: `Generate a NEW sophisticated four-panel material index for a website's night-ground compositions, a single 2x2 square grid of four seamless-looking material swatches with zero margins, no gutters, no frames, no lettering or objects. The reference sheets establish vocabulary; create new nocturnal versions, vivid materially rich and subdued in brightness, never murky. Top left: dark blue-green (petrol) lime plaster with fine mineral pinholes and small mica grains, soft lamplight glancing down from above, restrained. Top right: deep aubergine raw silk with faint crimson, copper and blue iridescent warp and weft, no large folds and no hard highlights. Bottom left: charcoal-teal nacre translucent shell whose sheets curl softly, delicate subtle luminous accents at seams from a single amber lamp above. Bottom right: smoked ochre olive and blue-green corn husk fibers, interlaced subtle vertical veins and restrained amber glow; dark but legible. Four coherent materials at same close-up scale and soft top light, realistic tactile high material detail. Each quadrant uniform enough to crop and create a repeat tile without conspicuous seams. The four quadrants must meet exactly at the center, perfectly square. Strong distinct regional character, sophisticated museum textile and material archive, tangible not abstract gradient.`
+  reference: "grounds.jpg and strips-and-lights.jpg from the December Midjourney drawer"
+}
+?["How does a region keep the same material identity after its light falls?"]

@@ -1,0 +1,38 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "regional-remix-cells"
+  title: "Cellular light"
+  description: "Staggered hexagonal seams across a dark cellular ground."
+}
+
+^"provenance"{
+  generator: "Midjourney, algorithmic remix"
+  source: "a_sheet_of_living_cells_passing_drops_of_gold_light_between_t_d5aa640d-d0ab-464c-a261-21137c236068_2.png"
+  collection: "seed - What settles.zip"
+  method: "Seam-cut texture, edge coordinates, analytic material mask, directional light"
+  script: ~"../../../../scripts/remix-region-frames.mjs"
+  imported_on: "2026-12-22"
+}
+
+^"usage"{
+  surface: "motifs"
+  role: "regional-frame-edge"
+  region: "topic hubs, comparison"
+  atlas: ~"../../../../design/components/index.html"
+  slice: 72
+  pigments: "oklch(0.238 0.027 271) · oklch(0.313 0.026 216) · oklch(0.439 0.033 63) · oklch(0.697 0.086 66)"
+  files: #["regional-remix-cells-pocket", "regional-remix-cells-fold", "regional-remix-cells-broadsheet", "regional-remix-cells-ribbon", "regional-remix-cells-opening", "regional-remix-cells-closing"][reg=set]
+}
+
+^"optimization"{
+  variants: [
+    { tier: "pocket", size: "480x600", format: "webp", bytes: 15152 },
+    { tier: "fold", size: "640x480", format: "webp", bytes: 15056 },
+    { tier: "broadsheet", size: "960x540", format: "webp", bytes: 19908 },
+    { tier: "ribbon", size: "960x320", format: "webp", bytes: 16304 },
+    { tier: "opening", size: "192x192", format: "webp", bytes: 3294 },
+    { tier: "closing", size: "192x192", format: "webp", bytes: 2588 }
+  ]
+}

@@ -1,0 +1,20 @@
+#>asset_metadata
+#:layer #!design
+^"spirit"{
+  name: "ground-night-study-corn-husk"
+  description: "Corn husk under lamplight."
+}
+^"provenance"{
+  generator: "OpenAI image generation"
+  source: "December 2026 night grounds, quadrant 4, based on Midjourney ground and light sheets"
+  created: "2026-12-23"
+  reference: ~"../illustrations/ground-night-study-atlas.spw"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+^"usage"{
+  surface: "grounds"
+  role: "night-ground-study"
+  dimensions: { width: 477, height: 477 }
+  purpose: "Seamless experimental ground behind paper or figures."
+  alt_text: "Decorative study of corn husk in low light."
+}

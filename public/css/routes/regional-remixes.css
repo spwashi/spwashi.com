@@ -1,0 +1,241 @@
+/* regional-remixes.css
+ * Scope: opt-in material rims on significant authored regions, edge library,
+ * and Dregg form studies. No runtime state or layout-dependent redraw.
+ */
+@layer routes {
+    .remix-rings {
+        --remix-pocket: url('/public/images/assets/motifs/regional-remix-rings-pocket.webp');
+        --remix-fold: url('/public/images/assets/motifs/regional-remix-rings-fold.webp');
+        --remix-wide: url('/public/images/assets/motifs/regional-remix-rings-broadsheet.webp');
+        --remix-opening: url('/public/images/assets/motifs/regional-remix-rings-opening.webp');
+        --remix-closing: url('/public/images/assets/motifs/regional-remix-rings-closing.webp');
+        --remix-paper: #eedbc1;
+    }
+    .remix-cells {
+        --remix-pocket: url('/public/images/assets/motifs/regional-remix-cells-pocket.webp');
+        --remix-fold: url('/public/images/assets/motifs/regional-remix-cells-fold.webp');
+        --remix-wide: url('/public/images/assets/motifs/regional-remix-cells-broadsheet.webp');
+        --remix-opening: url('/public/images/assets/motifs/regional-remix-cells-opening.webp');
+        --remix-closing: url('/public/images/assets/motifs/regional-remix-cells-closing.webp');
+        --remix-paper: #cddcd7;
+    }
+    .remix-nacre {
+        --remix-pocket: url('/public/images/assets/motifs/regional-remix-nacre-pocket.webp');
+        --remix-fold: url('/public/images/assets/motifs/regional-remix-nacre-fold.webp');
+        --remix-wide: url('/public/images/assets/motifs/regional-remix-nacre-broadsheet.webp');
+        --remix-opening: url('/public/images/assets/motifs/regional-remix-nacre-opening.webp');
+        --remix-closing: url('/public/images/assets/motifs/regional-remix-nacre-closing.webp');
+        --remix-paper: #ddd7e4;
+    }
+    .remix-husk {
+        --remix-pocket: url('/public/images/assets/motifs/regional-remix-husk-pocket.webp');
+        --remix-fold: url('/public/images/assets/motifs/regional-remix-husk-fold.webp');
+        --remix-wide: url('/public/images/assets/motifs/regional-remix-husk-broadsheet.webp');
+        --remix-opening: url('/public/images/assets/motifs/regional-remix-husk-opening.webp');
+        --remix-closing: url('/public/images/assets/motifs/regional-remix-husk-closing.webp');
+        --remix-paper: #ece0b9;
+    }
+    .remix-gall {
+        --remix-pocket: url('/public/images/assets/motifs/regional-remix-gall-pocket.webp');
+        --remix-fold: url('/public/images/assets/motifs/regional-remix-gall-fold.webp');
+        --remix-wide: url('/public/images/assets/motifs/regional-remix-gall-broadsheet.webp');
+        --remix-opening: url('/public/images/assets/motifs/regional-remix-gall-opening.webp');
+        --remix-closing: url('/public/images/assets/motifs/regional-remix-gall-closing.webp');
+        --remix-paper: #e4cda8;
+    }
+    .remix-wing {
+        --remix-pocket: url('/public/images/assets/motifs/regional-remix-wing-pocket.webp');
+        --remix-fold: url('/public/images/assets/motifs/regional-remix-wing-fold.webp');
+        --remix-wide: url('/public/images/assets/motifs/regional-remix-wing-broadsheet.webp');
+        --remix-opening: url('/public/images/assets/motifs/regional-remix-wing-opening.webp');
+        --remix-closing: url('/public/images/assets/motifs/regional-remix-wing-closing.webp');
+        --remix-paper: #d6e4d4;
+    }
+
+    /* 72 source pixels always contain the edge. Border image paints into the
+       existing frame without changing its size or its pointer target. */
+    .spw-frame.remix-frame {
+        border-image-source: var(--remix-pocket);
+        border-image-slice: 72;
+        border-image-width: clamp(9px, 1.5vw, 22px);
+        border-image-repeat: round;
+    }
+    @media (min-width: 640px) {
+        .spw-frame.remix-frame { border-image-source: var(--remix-fold); }
+    }
+    @media (min-width: 1200px) {
+        .spw-frame.remix-frame { border-image-source: var(--remix-wide); }
+    }
+
+    /* The open and close are independently tapering images. These seats may
+       live beside another region, and they keep their original reading ground. */
+    .spw-frame.remix-corners {
+        background-image: var(--remix-opening), var(--remix-closing);
+        background-position: left top, right bottom;
+        background-repeat: no-repeat;
+        background-size: clamp(3rem, 8vw, 6rem) auto;
+    }
+
+    #remix-edges, #dregg-materials, #dregg-worlds, #dregg-reading {
+        container-type: inline-size;
+        inline-size: 100%;
+        max-inline-size: none;
+    }
+
+    .edge-studies, .dregg-studies {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: .85rem;
+        inline-size: 100%;
+        max-inline-size: none;
+    }
+
+    @container (min-width: 33rem) {
+        :is(.edge-studies, .dregg-studies) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @container (min-width: 58rem) {
+        :is(.edge-studies, .dregg-studies) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    .edge-study, .dregg-study {
+        display: grid;
+        gap: .65rem;
+        align-content: start;
+        min-inline-size: 0;
+        min-block-size: 0;
+    }
+
+    .edge-study-print {
+        display: grid;
+        align-items: center;
+        justify-items: center;
+        position: relative;
+        isolation: isolate;
+        margin: 0;
+        min-inline-size: 0;
+        inline-size: 100%;
+        background: var(--remix-paper);
+        color: #252522;
+    }
+    .edge-study-print picture, .edge-study-print figcaption {
+        grid-area: 1 / 1;
+    }
+    .edge-study-print picture { display: block; width: 100%; }
+    .edge-study-print img { display: block; width: 100%; height: auto; aspect-ratio: auto; }
+    .edge-study-print figcaption {
+        display: grid;
+        gap: .4rem;
+        align-content: center;
+        justify-items: center;
+        inline-size: 70%;
+        max-inline-size: 17rem;
+        text-align: center;
+        padding: .4rem;
+        line-height: 1.32;
+        color: #252522;
+    }
+    .edge-study-print figcaption strong {
+        font: 600 clamp(1rem, 3cqi, 1.35rem)/1.2 var(--site-editorial-font, Georgia, serif);
+        color: #252522;
+    }
+    .edge-study-print figcaption span { font-size: var(--text-size-sm, .9rem); }
+    .edge-study > p { margin: 0; }
+    .edge-ratio-links { display: flex; flex-wrap: wrap; gap: .55rem; }
+    .edge-ratio-links a { display: inline-flex; align-items: center; min-block-size: var(--touch-target-min, 44px); }
+
+    #dregg-study {
+        inline-size: 100%;
+        max-inline-size: none;
+        padding-inline: clamp(1rem, 3vw, 2rem);
+    }
+    #dregg-study :is(h1, p) { max-inline-size: 66ch; }
+    .dregg-study h3 { margin: 0; }
+    .dregg-study figure { margin: 0; min-inline-size: 0; inline-size: 100%; }
+    .dregg-study figure a { display: block; }
+    .dregg-study img {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        aspect-ratio: auto;
+        object-fit: contain;
+    }
+    .dregg-study figcaption { margin-block: .35rem 0; }
+
+    .remix-supports {
+        display: grid;
+        gap: 1rem;
+        margin-block: 2rem;
+    }
+    .fastener-composition { margin-inline: 0; }
+    .fastener-scene {
+        position: relative;
+        isolation: isolate;
+        aspect-ratio: 3 / 2;
+        background: #293c38 url('/public/images/assets/grounds/ground-night-study-nacre.webp') center / cover;
+        overflow: hidden;
+    }
+    .fastener-scene img { position: absolute; display: block; block-size: auto; }
+    .fastener-scene .fastener-drawing {
+        inline-size: 51%;
+        inset: 14% auto auto 23%;
+        filter: drop-shadow(0 .4rem .25rem #10191a6b);
+        transform: rotate(-4deg);
+    }
+    .fastener-scene .fastener-tape {
+        inline-size: 19%;
+        inset: 3% auto auto 14%;
+        transform: rotate(-15deg);
+    }
+    .fastener-scene .fastener-brad {
+        inline-size: 9%;
+        inset: 13% 25% auto auto;
+    }
+    .fastener-scene .fastener-bead {
+        inline-size: 8%;
+        inset: auto 15% 12% auto;
+    }
+    .fastener-scene .fastener-thread {
+        inline-size: 23%;
+        inset: auto 5% 3% auto;
+        transform: rotate(-10deg);
+    }
+    .fastener-composition figcaption { margin-block: .5rem 0; }
+
+    .mark-comparison-plate {
+        display: grid;
+        justify-items: center;
+        gap: .45rem;
+        margin: 0;
+    }
+    .mark-comparison-plate img {
+        display: block;
+        inline-size: min(100%, 16rem);
+        aspect-ratio: 1;
+        block-size: auto;
+        object-fit: contain;
+        background: #e4ddca;
+    }
+    .signature-comparison img {
+        box-sizing: border-box;
+        padding: clamp(2.5rem, 6vw, 4rem);
+    }
+    .mark-comparison-plate figcaption { text-align: center; }
+
+    html[data-spw-high-contrast="on"] :is(.remix-frame, .remix-corners) {
+        border-image-source: none;
+        background-image: none;
+    }
+    html[data-spw-high-contrast="on"] .edge-study-print {
+        background: Canvas;
+        color: CanvasText;
+    }
+    html[data-spw-high-contrast="on"] .edge-study-print :is(figcaption, strong) { color: CanvasText; }
+    @media (forced-colors: active) {
+        :is(.remix-frame, .remix-corners) { border-image-source: none; background-image: none; }
+    }
+}
