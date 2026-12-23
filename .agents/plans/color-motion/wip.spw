@@ -1,4 +1,4 @@
-# Review 2026-11-06 — hot notes for the five slices (badge band, card motion, focus ring, role not element, operator pairs); the patches, seeds and validation stay in PLAN.md.
+# Review 2026-12-23 — a room's color has one owner now (tokens/surfaces.css); CM1 to CM7 in PLAN.md are what is left, mostly motion; patches 1 to 9 are whole in HISTORY.md.
 # wip — color-motion
 #
 #>plan_color_motion_wip
@@ -29,6 +29,7 @@ fixity = "tending"
  >>[2026-11-06 12:28] probe — wonder_color_motion_card_timing_owner: whimsy.css sets transition at 10 sites and names no --spw-time-* band; material.css has 7 transition lines, cards.css 36. The ~#expect held.
  >>[2026-11-06 12:30] plan — Collapsed landed Patches 4 and 5 into Landed lines and folded the restating sub-patches 1A/1B, 2A/2B and 3A/3B into one slice line each; PLAN.md 868 -> 696 lines. Added one creative proposal under Patch 3: a palette plate that captions each close operator pair with its interaction lines from operator-detection.js, judged in the browser.
  >>[2026-11-10 11:14] note — lore-land-plans.spw#value: a typed glide narrates, and a role change stays a step. Beside PLAN.D's glide, unread past the Firefox track. The badge band stays next.
+ >>[2026-12-23 10:49] align — The creator: update caches and plans for design direction. Room color landed outside this plan and settles its oldest question: e463e059e stands every section on one material (public/css/tokens/surfaces.css), 03d414e44 retires the nine palettes that lay over the rooms, 1cb6f32e9 deepens eight operator inks by day and keeps them on handles, 40e5258aa and 71edeefc7 keep a sheet's paper under a pointer. PLAN.md went from about 700 lines to 50, seven rows CM1 to CM7; the rest moved whole to HISTORY.md.
 }
 
 ^"open"{
@@ -36,14 +37,14 @@ fixity = "tending"
  card_timing_owner = ~"./index.spw#wonder_color_motion_card_timing_owner"
  focus_ring = ~"./index.spw#wonder_color_motion_focus_ring"
  defining_interaction = "Which interaction defines the site's feel: operator chips, cards or mode switches? The creator's call."
- delight_strength = "Are delight and resonance effects too frequent, too slow or too strong? The creator's call, before Patch 7."
- theme_pack_role = "Are theme packs reader-facing modes or internal tuning presets? The creator's call, before Patch 8."
+ delight_strength = "Are delight and resonance effects too frequent, too slow or too strong? The creator's call, before CM4."
+ theme_pack_role = "Are theme packs reader-facing modes or internal tuning presets? The creator's call, before CM5: six packs were made before rooms had materials."
 }
 
 ^"cache"{
  ~#status: "implementing"
- ~#next_commit: ".[css] Time the expression badge from the control band, the last chip still naming a raw duration"
- ~#files_hot: "public/css/handles/operators/sigils-and-chips.css, public/css/tokens/core.css, public/css/effects/material.css, public/css/ornament/whimsy.css, public/css/components/cards.css"
- ~#gate: "nothing for the badge; the card motion repair, the focus ring and Patch 6 end at a browser demo for the creator, and Patch 6 also waits on css-cascade-stratification Phase 1"
- ~#last_stream: "2026-11-10"
+ ~#next_commit: "=[focus] Draw one focus ring everywhere (CM1), shown to the creator first"
+ ~#files_hot: "public/css/tokens/surfaces.css, public/css/reset/base.css, public/css/ornament/whimsy.css, public/css/effects/material.css, public/css/components/cards.css"
+ ~#gate: "CM1 to CM4 are looks or motion and end at something the creator can see; CM5 is the creator's call; nothing for CM6 and CM7"
+ ~#last_stream: "2026-12-23"
 }

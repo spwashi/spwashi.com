@@ -455,7 +455,7 @@ In the app: `npm run typecheck`, then a browser pass at 390 and 1366. Paste a sh
 
 ## Multi-touch: frame or canvas
 
-The creator asked to consider multi-touch gestures on a frame against the canvas. PLAN.md's gesture grammar already reads one rule per target (handle, lens, node, empty stage). This adds the count of fingers and the difference between where they land: on the canvas, the fingers move the view and the field; on a frame, meaning a region, a container, or an entered node's page, the same fingers act on that frame.
+The creator asked to consider multi-touch gestures on a frame against the canvas. HISTORY.md's gesture grammar already reads one rule per target (handle, lens, node, empty stage). This adds the count of fingers and the difference between where they land: on the canvas, the fingers move the view and the field; on a frame, meaning a region, a container, or an entered node's page, the same fingers act on that frame.
 
 | fingers | on the canvas | on a frame |
 |---|---|---|

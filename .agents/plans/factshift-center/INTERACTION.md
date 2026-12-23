@@ -21,7 +21,7 @@ A surface chooses its own acts. Four things stay the same from one surface to th
 
 ## Behaviors
 
-The gesture table in PLAN.md is the grammar. This is what each family does.
+The gesture table in [HISTORY.md](./HISTORY.md#gesture-grammar) is the grammar, and *What a hand does now* in PLAN.md is what changed on 2026-12-23. This is what each family does.
 
 | behavior | primes | actualizes |
 | --- | --- | --- |

@@ -366,9 +366,9 @@ dispatch: .{
   ~#with: @tools @plan
   ~#hypothesis: "One word per thing: tools are the column, and what is held is a hand; the palette becomes the hand's tray."
   ~#tension: "The code calls them superpowers (superpower=hyperlink in stories), the plan calls them the tool in hand, and the palette file is tool-palette.ts."
-  ~#expect: "Both senses use the word tool in PLAN.md's interaction contract and in ui/tool-palette.ts."
+  ~#expect: "Both senses use the word tool in HISTORY.md's interaction contract and in ui/tool-palette.ts."
   ~#probe(read)
-  !probe{ "rg -n 'superpower|tool in hand' .agents/plans/factshift-center/PLAN.md workers/factshift-center/app/src/js/ui/tool-palette.ts" }
+  !probe{ "rg -n 'superpower|tool in hand' .agents/plans/factshift-center/HISTORY.md workers/factshift-center/app/src/js/ui/tool-palette.ts" }
   $%[held.hand, held.superpower, held.tool_in_hand]
 }
 

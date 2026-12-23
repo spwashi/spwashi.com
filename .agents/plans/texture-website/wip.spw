@@ -1,4 +1,4 @@
-# Review 2026-12-22 — December jazz-pool, social presets, radial seed geometry, and living-material slices landed (a68435887, 599312c57, 6159750e2); TW1-TW4 interleaved in Lane C.
+# Review 2026-12-23 — the table is designed and comes next (TB1 to TB4 in PLAN.md): what is selected takes the material. TW1 to TW4 follow it.
 # wip — texture-website
 #
 #>plan_texture_website_wip
@@ -24,6 +24,7 @@ fixity = "tending"
 ^"stream"{
  >>[2026-11-17 13:37] align — Created sibling wip notebook beside PLAN.md and refined collectible syntax affordances after reviewing attention.productions/src/compose.js and the active dirty worker patterns (unmodified here). Today texture.website emits ~material[light, wear, process]{~layer} in spwLayersNode while (scene) and <format> live only in external ladders, lacking compose.js's <a class="slot"> inline scrubbers and MARK_OP/BRACKET_OP data-op parity. Next slice extends T1-T5 with T6: full four-slot Spw cards (~material[...]{layer}(scene)<format>), script-off slot links + drag scrubbers, #spw64= round-trip with spw.quest/pivot and factshift.center, and rational/modular tile geometry parameters.
  >>[2026-12-22 16:45] land — Recorded December texture.website landings (a68435887 shared radial symmetry geometry, 599312c57 typography/mode-tempo/social-framing/UI jazz pool, 6159750e2 distinct living-material slice cuts) and added interleaved Lane C commits TW1-TW4 in PLAN.md (T1-T2 scripts-off pivots, T6 four-slot handles, laws.json/vocabulary.json bridge to factshift FS5, and T4 V8.2 --sref hue-bias session).
+ >>[2026-12-23 10:51] plan — The creator, over four pictures: the social design of texture.website, composition and layering culture, frames that can be sliced, materials as the ground of bubbles, hearts and smiles. Written as The table in PLAN.md, four commits TB1 to TB4, nothing built. The rule it teaches: what is selected takes the material.
 }
 
 ^"open"{
@@ -32,8 +33,8 @@ fixity = "tending"
 
 ^"cache"{
  ~#status: "implementing"
- ~#next_commit: "TW1 — ~[texture] Add tile and exclude pivots as scripts-off curriculum links (W1 · Lane C)"
- ~#files_hot: "workers/texture-website/src/vocabulary.js, workers/texture-website/carry.mjs, workers/texture-website/assets/texture.js"
- ~#gate: "nothing for TW1 or TW3; TW2 needs browser preview; TW4 waits on creator V8.2 session (wonder_texture_hue_bias)"
- ~#last_stream: "2026-12-22"
+ ~#next_commit: "TB1 — ^[table] Let what is selected take the material"
+ ~#files_hot: "workers/texture-website/assets/texture.js, workers/texture-website/carry.mjs, workers/texture-website/src/vocabulary.js; the table brings its own folder"
+ ~#gate: "nothing for TB1 to TB4 beyond a look in the browser; the front door and any deploy are the creator's; TW4 waits on the creator's session"
+ ~#last_stream: "2026-12-23"
 }

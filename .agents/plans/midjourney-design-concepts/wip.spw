@@ -1,4 +1,4 @@
-# Review 2026-12-22 — December material/jazz-pool work landed (a68435887, 599312c57, 6159750e2, 4cd3763a8, eae0be8a1, 26c13200b); interleaved Lane D commits MJ1-MJ6 queued in PLAN.md.
+# Review 2026-12-23 — ground from the render, figure from the hand is in the pages; MJ4 and MJ8 landed; the cutter wants tests (MJ7) and the canvas wants its own set (MJ10). The older plan text is whole in HISTORY.md.
 # wip — midjourney-design-concepts
 #
 #>plan_midjourney_design_concepts_wip
@@ -46,6 +46,7 @@ fixity = "tending"
  >>[2026-11-06 17:32] land — Home opens no rendered image in its body now: eight placements took laminated folios matched by lettering or subject. Occasion threshold → octvember-novel-under-test; microcosm canopy → components-domains-landing-features ("# widget Components"); honeycomb resonance → header-rod-menu-frame (HEADER, ROD, MENU, FRAME arrowing to operator boxes); algorithm labs → pink-hash-stack; nutrition → how-pomegranate-external-internal; recipe atlas → we-need-better-plating; texture → rust-yellow-blocks-weathered; the cauldron figure → how-to-make-honk (its caption no longer calls the picture a Midjourney study). Captions that described the renders now describe the folios; alt text is each sidecar's. Still a render: the social card in the head (routes/home-workbench-atlas-og.jpg), which is not on the page.
  >>[2026-12-22 16:45] align — Recorded December material/seed landings (a68435887, 599312c57, 6159750e2, 4cd3763a8, eae0be8a1, 26c13200b), linked multimodal-midjourney-svg-spw-theory-2026-12.spw (tri-modal Spw + SVG + Midjourney V8.2 division of labor), and added interleaved Lane D commits MJ1-MJ6 in PLAN.md (Patch 1B README, Slice 1 manifest provenance, Slice 2 Spw sensor, tools/midjourney V8.2 jazz pool, design/experiments/svg semantic layers & clean-plate export, and Slice 5 scan clarify default + tri-modal roundtrip with factshift FS3).
  >>[2026-12-22 18:22] align — Integrated render-season-2026-12.spw (2b1d6d856: 205 prompts, 194 V9 / 11 V8.2, 454 jobs: ground from renders, figure from hand, no flat washes, strip --p/--m codes) and figure-plates (835899943: 12 sampled operator materials on 45 routes) into a 5-channel Digital Integration Architecture in PLAN.md, expanding Lane D commits to MJ1-MJ9 (adding MJ7 cut-render tests & privacy scrubber, MJ8 section material grounds & retiring services teal house, and MJ9 V8.2->V9 theory & legacy render refresh).
+ >>[2026-12-23 10:50] align — The creator: update caches and plans for design direction. Landed since the last note: 145e7ab8d the render cutter, 9d8da994a twenty-two grounds and the creator's words cut loose, e463e059e a ground under every section, 24c895b96 the scans' lost ink, 7a73ea22a the reference tray (MJ4), 9dea5d755 the street that replaced the teal house (MJ8), 0320a518d rims cut from each room's material. New rows MJ10 (the canvas set) and MJ11 (cutouts that ask). PLAN.md went from 680 lines to under 90; the rest is in HISTORY.md.
 }
 
 ^"architecture"{
@@ -87,8 +88,8 @@ fixity = "tending"
 
 ^"cache"{
  ~#status: "implementing"
- ~#next_commit: "MJ1 — .[images] Point image README at renders.studies, staging rules, and provenance, then MJ2 — =[images] Unify manifest provenance via classifyImageSource and drop _raw entries (W1 · Lane D)"
- ~#files_hot: "public/images/README.md, scripts/image-resource-manifest.mjs, tools/midjourney/index.html, design/experiments/svg/index.html, public/js/media/image-metaphysics.js"
- ~#gate: "nothing for MJ1-MJ5 or MJ7; creator day/night look for MJ6, MJ8 (#wonder_ground_or_figure, #wonder_grey), and MJ9"
- ~#last_stream: "2026-12-22"
+ ~#next_commit: "MJ7 — +[images] Hold the render cutter to tests; then MJ10 when the creator has canvas renders"
+ ~#files_hot: "scripts/cut-render.mjs, scripts/lib/render-cuts.mjs, scripts/module-tests.mjs, public/images/README.md"
+ ~#gate: "nothing for MJ1, MJ2, MJ3, MJ5 or MJ7; MJ10 waits on renders; the creator reads the questions of MJ11, picks per route for MJ9 and looks at MJ6"
+ ~#last_stream: "2026-12-23"
 }

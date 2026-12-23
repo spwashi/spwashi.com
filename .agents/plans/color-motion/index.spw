@@ -143,7 +143,8 @@ dispatch: .{
   ~#hypothesis: "Patches 1-3 (inventory, role tokens, operator hues) have not started, and the timing bands already landed. Operator distinction serves learnability: a sigil teaches its operator once and keeps meaning it. Surface warmth serves the reading room. Whichever goes first sets the role tokens that Patch 2 and css-architecture-readability Patch 3 will name."
   ~#tension: "Sharper operator hues can make a calm page feel busy. Warmer surfaces can blur hues that already sit close together. This first change is likely the one a returning reader notices."
   ~#expect: "Two chips from Patch 3's check matrix blur first in dark at phone width; $, % and pragma do not, since 8611520e lifted them to 7.7-9.4:1."
-  ~#unblocks: "Patch 3A's first hue change, and which role tokens Patch 2 names first"
+  ~#unblocks: "CM6, the specimen that sets close marks side by side. Patches 2 and 3 are in HISTORY.md."
+  ~#probed(2026-12-23): "Both went, in one season. Warmth has an owner: a room's sheet, signal and spark come from its material (tokens/surfaces.css, e463e059e). Eight operator inks were then deepened by day until they read on every sheet (1cb6f32e9), and they ink handles only. What is left of the question is which close pairs still blur, which CM6 can show."
   ~#probe(read)
   !probe{ "open /design/palettes/ at phone width in light and dark, and name the two operator chips that blur first" }
   $%[palette.operatorDistinction, palette.surfaceWarmth, tokens.role]
@@ -158,7 +159,7 @@ dispatch: .{
   ~#hypothesis: "Three sheets set card transitions. whimsy.css:98-103 gives .plan-card, .frame-card and .media-focus-card a colour-only fold transition from the ornament layer, so it wins where it matches; the hyperphysics block in cards.css drops its own transition through an invalid calc(); material.css's lift timing loses to whimsy on the cards both name. Material owning surface timing, with whimsy keeping only paper paint, puts motion where PLAN.md's Current Baseline already says it lives."
   ~#tension: "Whimsy's fold timing is part of the paper feel; handing it to material may flatten it. Cards owning its own motion keeps the mass-weighted tilt but splits surface timing across two files."
   ~#expect: "transition declarations on card selectors in all three files, and none in whimsy.css naming a --spw-time-* band"
-  ~#unblocks: "slice 4 and Patch 6"
+  ~#unblocks: "CM2 and CM3"
   ~#probe(run)
   !probe{ "rg -n 'transition|--spw-time-' public/css/ornament/whimsy.css public/css/effects/material.css public/css/components/cards.css" }
   $%[timing.material, timing.cards, timing.whimsy]
@@ -173,7 +174,8 @@ dispatch: .{
   ~#hypothesis: "Two rings coexist: an outline from --focus-ring-color (reset/base.css) and a box-shadow --focus-ring that seven files read, while 71 focus-visible rules drop the outline. One ring makes focus predictable. Drawn in --active-op-color, it would also teach which operator a control carries each time the keyboard lands on it."
   ~#tension: "Changing the ring changes every focused control, so it is a look. A box-shadow ring vanishes under forced-colors: active. An operator-tinted ring must still clear 3:1 against each surface it sits on (WCAG 1.4.11), and the pale operators may not."
   ~#expect: "eight files outside bundles/, as on 2026-11-06, one of them (shell/chrome/adaptive.css) only in a comment; more means a family took up the shadow ring before slice 3 chose one"
-  ~#unblocks: "slice 3 of PLAN.md, one family per commit, chips first"
+  ~#unblocks: "CM1 of PLAN.md, one family per commit, chips first"
+  ~#noted(2026-12-23): "The shadow ring takes the color of the room now (--focus-ring in tokens/surfaces.css), so a tinted ring already exists; the outline does not follow it."
   ~#probe(run)
   !probe{ "rg -l -g '!public/css/bundles/**' 'var\\(--focus-ring[,)]' public/css" }
   $%[focus.outline, focus.shadowRing, focus.operatorTinted]

@@ -1,4 +1,4 @@
-# Review 2026-12-22 — eae0be8a1 (logo + fresh scans) and 89154751f (-650L hub trim across Home/Topics/About) landed; interleaved Lane B commits LV1-LV5 queued in PLAN.md.
+# Review 2026-12-23 — home, services, craft and the new year page have openings that do a job; LV5 landed with parcel B; LV2 is next, LV6 waits for the creator to read the questions.
 # wip — landing-visual-hierarchy
 #
 #>plan_landing_visual_hierarchy_wip
@@ -31,6 +31,7 @@ fixity = "tending"
  >>[2026-11-06 12:28] probe — wonder_landing_visual_hierarchy_settings_aisles: eight section.settings-shelf__aisle, each with an id and aria-labelledby; zero data-spw-cluster. Parcel C's open question moved from ^"open" into this wonder.
  >>[2026-11-27 07:25] align — creator endorsed the Beet Stain Rule (copy-accessor.spw#voice_register), apparatus inversion in default reading posture, route-family physical genres, active multi-lens CMS sections, rotating Home dispatches, and an attention.productions theater endpoint frame (spw-cms-mirrors-cauldron-2026-11.spw). Preserving all viewport-still and component-contract anchors (#home-frame, #home-hook, #recipe-field, #weekly-practice).
  >>[2026-12-22 16:45] land — Recorded eae0be8a1 (Home masthead SVG logo, fresh scans, live routes retiring downed lore.land prominence) and 89154751f (-650L hub cut: index.html 1,990L, topics/index.html 1,002L, about/index.html 1,950L), measured remaining long routes (settings/index.html 3,643L, recipes/index.html 1,900L, services/index.html 1,139L), linked social-editorial-media-precipitation-2026-12.spw, and added interleaved Lane B commits LV1-LV5 in PLAN.md.
+ >>[2026-12-23 10:51] align — The creator: update caches and plans for design direction. b9f09b507 home opens on a tree of the creator's cut paper, 9dea5d755 services on a street that is its menu (parcel B done: #three-paths and #pricing before #services-tuning; the teal house unused), 94abe1ed9 craft on the open book, 2cb625882 the new year page on a branch. First pictures read again in source order on eleven pages; /design/ is the one still opening on an unsigned render.
 }
 
 ^"open"{
@@ -43,8 +44,8 @@ fixity = "tending"
 
 ^"cache"{
  ~#status: "implementing"
- ~#next_commit: "LV1 — ![capture] Capture services-opening before-still, then LV2 — -[recipes] Trim recipes/index.html boilerplate into a stained-card hub (W1 · Lane B)"
+ ~#next_commit: "LV2 — -[recipes] Trim recipes/index.html boilerplate into a stained-card hub, then LV1 as a record of the new services opening"
  ~#files_hot: "recipes/index.html, services/index.html, settings/index.html, index.html, topics/index.html, about/index.html, play/index.html"
- ~#gate: "nothing for LV1 or LV2; LV3 waits on calm feedback link wording; LV4 and LV5 wait on creator calls (settings_aisles, services_tuning_seat, services_first_piece)"
- ~#last_stream: "2026-12-22"
+ ~#gate: "nothing for LV1 or LV2; LV3 waits on the wording of the feedback link; LV4 on settings_aisles; LV6 on the creator reading the questions"
+ ~#last_stream: "2026-12-23"
 }

@@ -5,8 +5,8 @@ This directory holds the stable, reviewable plan tracks for the site.
 ## Canonical Tracks
 
 - `css-architecture-readability/PLAN.md` - literate CSS ownership, debug labels, and UX behavior traceability.
-- `color-motion/PLAN.md` - behavior/personality audit, palette tuning, operator distinction, and microinteraction timing.
-- `midjourney-design-concepts/PLAN.md` - UX concept studies, animation references, inspiration workflow, and asset promotion rules.
+- `color-motion/PLAN.md` - what each color is for, who owns it, and what is left to do about motion and focus.
+- `midjourney-design-concepts/PLAN.md` - ground from the render, figure from the hand: the image rule, asset promotion, and what to render next.
 - `reference-assignment-template/PLAN.md` - intern-sized reference briefs for component improvements and experiments.
 
 Use these plans as the canonical starting point instead of the `tmp-plan*.md` scratch files at the repo root.
@@ -40,8 +40,8 @@ Every live folder, once, by area. Open a plan's `index.spw` for its disposition 
 
 - `spw-metaphysical-language/` — the language itself: four passes from copy to depth, then codex, sigil alignment, drift ledger; holds the codex shell from `spw-architecture-ecology`.
 - `spw-inquiry-loop/` — the loop a question runs (probe, Spw update, refactor, test), the capability ledger, `plans:twinkle`, and the parser's arrival in the site. Was `spw-language-v04` until 2026-10-27.
-- `spw-quest/` — spw.quest, the guide and the install: a first reward before installing, and a plan surface agents review.
-- `factshift-center/` — factshift.center on factshift.com's ground: a held line of Spw laid out as its anatomy, the app's snapshot, and what the canvas shows about the language.
+- `spw-quest/` — spw.quest, the guide and the install: a mark put on an acorn is the first reward, before anything is installed.
+- `factshift-center/` — factshift.center: a line of Spw laid on a table you choose, how the app ships, and what the canvas shows about the language.
 - `neuroplasticity-topic/` — a topic on plasticity as factshift's question asked of the learner: four ideas, each with a figure and an interactive on factshift.center's canvas; claims wait on their sources.
 - `brace-semantics/` — what each brace pair means, labels the parser checks, one serializer for page, region and component, and the `< & >` instrument; five decisions go to the creator first.
 - `operator-resonance-alignment/` — sigils as handles across routes, chips and capture; holds craft guard 3 from `operator-semantics-refinement`.
@@ -117,6 +117,16 @@ Every live folder, once, by area. Open a plan's `index.spw` for its disposition 
 - `agent-optimization/` — the agent gate.
 - `agentic-dev-contracts/` — one validation entrypoint and one manifest.
 - `history-reflow/` — commit grammar and the reflow method.
+
+## Maintenance Snapshot - 2026-12-23
+
+The creator: "update caches and plans for design direction". The direction itself lives in caches; a plan holds the order of work, the pins and the gates.
+
+- **Read first, by surface.** The site: [render-season](../../.spw/caches/render-season-2026-12.spw) and [mixing-and-mastering](../../.spw/caches/mixing-and-mastering-2026-12.spw). The canvas: [factshift-abstract-design-direction](../../.spw/caches/factshift-abstract-design-direction-2026-12.spw). Pictures to make: [asset-prompts](../../.spw/caches/asset-prompts-2026-12.spw). Pictures that exist: [image-assets](../../.spw/caches/image-assets-2026-12.spw).
+- **Four plans fit on a sitting's read again.** [factshift-center](./factshift-center/PLAN.md) went from 394 lines to 160, [midjourney-design-concepts](./midjourney-design-concepts/PLAN.md) from 680 to 60, [color-motion](./color-motion/PLAN.md) from 696 to 50, [spw-quest](./spw-quest/PLAN.md) from 229 to 79. What left each one is whole in the HISTORY.md beside it.
+- **Two learned something new.** [texture-website](./texture-website/PLAN.md) now opens with the table, where what is selected takes the material (`TB1` to `TB4`). [landing-visual-hierarchy](./landing-visual-hierarchy/PLAN.md) records the openings that stand on home, services, craft and the new year page (`LV5` done, `LV6` new).
+- **Next across them:** factshift `FS7` (your own picture as the table) and `FS8` (color as a question), quest `SQ5`, the cutter's tests `MJ7`, one focus ring `CM1`.
+- The interleaved waves below still hold for lanes A and B. In lanes C and D, the rows above come first.
 
 ## Maintenance Snapshot - 2026-12-22
 

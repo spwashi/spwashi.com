@@ -2,7 +2,37 @@
 
 **Asked (2026-11-11).** The creator: make texture.website useful for lore.land's assets; clonable realm packs per account, spwashi first, the folios as textures; textures updated and edited algorithmically; shaders and frames as a product surface with unlockables, collectibles and drops; a more extensible URL; a set of creative textures and a set of broad, simple ones; intricate neogenres; Spw expressions as navigation across the ecosystem. Not a fan of the first seven textures or of /tomorrow as a route: the page should feel like an academic graphic-design slide whose dimensions are tuned in a minimal, geometric interface, days ahead or behind among them. Discovery partly by guessing, later read through autonomous.feedback. Packs that theme other sites, carried on a Spw card. A test bench for components, designs and shaders. A tour of HTML features and tropes, documented on trope.wiki. An architecture other domains can repeat.
 
-**Status 2026-12-22.** `workers/texture-website` is files only (`cluster.json` tier files), live at texture.website since 2026-11-11 (`01ce47b2`). **Landed December 2026:** shared radial symmetry seed geometry with `mutex.buzz` (`a68435887`), typography/mode-tempo/social-framing-preset overhaul and UI jazz reference pool (`599312c57`), and distinct living-material slice cuts across the site (`6159750e2`), alongside the December 3 reference-to-material and craft passes. `src/vocabulary.js` holds the classes, materials, ladders, techniques, pivots, and views; `src/raster.js` draws each tile; `carry.mjs` writes the readings; `assets/texture.js` reads the address in the browser. Direction caches: `.spw/caches/texture-website-redesign-2026-11.spw`, `.spw/caches/ecosystem-direction-2026-11.spw`, `.spw/caches/material-reference-cohesion-2026-12.spw`, and `.spw/caches/multimodal-midjourney-svg-spw-theory-2026-12.spw`. Next interleaved commits (Lane C, W1–W4): **TW1** (T1–T2 scripts-off `tile` & `exclude` pivots), **TW2** (T6 four-slot collectible `~material[...]{layer}(scene)<format>` handles with `MARK_OP`/`BRACKET_OP` parity), **TW3** (`vocabulary.json` fill bridge to `factshift.center`), and **TW4** (Midjourney V8.2 `--sref` jazz-pool session & hue-bias settlement).
+**Status 2026-12-23.** Next is **the table**, designed on 2026-12-23 and not built: a page where whatever is selected takes the material (*The table*, below). `workers/texture-website` is files only (`cluster.json` tier files), live at texture.website since 2026-11-11 (`01ce47b2`). **Landed December 2026:** shared radial symmetry seed geometry with `mutex.buzz` (`a68435887`), typography/mode-tempo/social-framing-preset overhaul and UI jazz reference pool (`599312c57`), and distinct living-material slice cuts across the site (`6159750e2`), alongside the December 3 reference-to-material and craft passes. `src/vocabulary.js` holds the classes, materials, ladders, techniques, pivots, and views; `src/raster.js` draws each tile; `carry.mjs` writes the readings; `assets/texture.js` reads the address in the browser. Direction caches: `.spw/caches/texture-website-redesign-2026-11.spw`, `.spw/caches/ecosystem-direction-2026-11.spw`, `.spw/caches/material-reference-cohesion-2026-12.spw`, and `.spw/caches/multimodal-midjourney-svg-spw-theory-2026-12.spw`. Next interleaved commits (Lane C, W1–W4): **TW1** (T1–T2 scripts-off `tile` & `exclude` pivots), **TW2** (T6 four-slot collectible `~material[...]{layer}(scene)<format>` handles with `MARK_OP`/`BRACKET_OP` parity), **TW3** (`vocabulary.json` fill bridge to `factshift.center`), and **TW4** (Midjourney V8.2 `--sref` jazz-pool session & hue-bias settlement).
+
+## The table (designed 2026-12-23, nothing built)
+
+The creator, over four pictures: "I'd like to enhance the social design of texture.website"; it "should be more useful for more compelling composition, visual editing, interesting layouts, perhaps sticker and layering culture"; an ornamental page frame "could be sliced or algorithmically composed"; and "images like these as backgrounds for common shapes like speech bubbles, hearts, smiley faces, etc".
+
+operation: align (a site about surfaces with something a person can make on one)
+
+**One rule, taught once: what is selected takes the material.** Pick a shape, a word or the ground, then press a material, and it is cut from that. The same press does the same thing to anything on the table.
+
+- **Pieces.** Shapes everyone knows (a speech bubble, a heart, a smile, a star, a tag, a torn strip), the creator's own cutouts first among the figures, and words set on any of them. A picture of your own can be a piece. Each has a die-cut border, as a sticker does.
+- **What a hand does.** Drag, size, turn, flip, send behind, see through, copy, take away, undo. Every one of these also has a key and a button, and a strip of layers names what is on the table in order.
+- **Layouts a press can lay out:** pile, fan, quilt, ring, drift, garland. Each shows where the pieces would land before it is kept.
+- **Light:** even, window, dusk, lamp, water. One light for the whole piece.
+- **Frames:** none, paper, painted stage, stamp edge. A frame is sliced, so it grows with the piece and its corners stay whole.
+- **Shapes of the sheet:** 1:1, 4:5, 9:16, 16:9, saved as a picture.
+- **Listening.** A piece can be played as a score, left to right, height as pitch, material as voice.
+- **Passing it on.** The address is the piece, so a link opens it on another table. The line that goes with it: "Add one piece and pass it on." A picture of your own never leaves the browser, and a link says so where one was.
+
+Learned on factshift.center the same day and carried here: pointing at a choice tries it and a press keeps it; a dashed shape shows where a dropped picture will go; ink is chosen from how light the material under it is.
+
+| ID | Proposed subject | What it holds |
+|---|---|---|
+| **TB1** | `^[table] Let what is selected take the material` | `/table/`: the ground, shapes, cutouts, words, the material rail, light, undo, save as a picture. Reads and works from the address. |
+| **TB2** | `+[table] Lay the pieces out, and put a frame around them` | Six layouts, four frames, four sheet shapes. |
+| **TB3** | `+[table] Pass a piece on` | Copy the link, add one piece, own pictures held back, the line to share. |
+| **TB4** | `~[table] Play a piece as a score` | Sound, started by a press and never on arrival. |
+
+Files, all planned: `workers/texture-website/assets/table/` with `data.js`, `shapes.js`, `piece.js`, `paint.js`, `listen.js`, `table.js`, `table.css`, and folders `m/` materials, `s/` figures, `f/` frames, `l/` lights; the page's HTML from `workers/texture-website/src/table-page.js`; `workers/texture-website/test/table.test.mjs`. Two things to mind: the page's policy allows no inline styles and no `blob:` pictures, so positions are set from script and own pictures are drawn on a canvas; and the page needs a key of its own in the offline worker.
+
+Gate: each piece is looked at in Chrome before it is committed. Whether the table becomes the site's front door, and any deploy, are the creator's.
 
 ## The page: a slide with dimensions
 
@@ -100,7 +130,7 @@ Validation: `node --test workers/texture-website/test`, `npm run check:workers`,
 
 ## Proposed Commits (Interleaved · Lane C)
 
-Coordinated in [ecosystem-architecture](../ecosystem-architecture/PLAN.md#interleaved-implementation-matrix-2026-12---2027-q1). Disjoint from Lanes A, B, and D.
+These follow the table. Coordinated in [ecosystem-architecture](../ecosystem-architecture/PLAN.md#interleaved-implementation-matrix-2026-12---2027-q1). Disjoint from Lanes A, B, and D.
 
 | ID | Wave | Proposed subject | Touch & gate | Verify |
 |---|---|---|---|---|

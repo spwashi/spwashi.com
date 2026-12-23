@@ -192,6 +192,7 @@ dispatch: .{
   ~#tension: "The services photo is the first pocket frame's one extra dense object under Wave 5, so a scan replaces it rather than joining it; and a business reader may read a hand-made piece as less finished unless it names the service, the way a4d43637 matched scans to pages by their own lettering."
   ~#expect: "The first img under each of the eight PUBLIC_NAV_ITEMS routes is a public/images/assets/folios/ scan on six, studio-house-hero.webp on services, and none on settings."
   ~#unblocks: "PLAN.md next slice 3, and component-region-personality's H4 cards on the same hero"
+  ~#probed(2026-12-23): "The teal house is gone (9dea5d755). Services opens on a street of wrapped buildings, a render used as a ground, and the creator's own cut paper stands on each roof as the sign. So the answer was both: a rendered ground with a drawn figure on it. Six of the eight open on the creator's work alone, services on the pair, settings on nothing. /design/, outside the eight, still opens on an unsigned swirl."
   ~#probe(run)
   !probe{ "for f in index.html about/index.html topics/index.html play/index.html design/folios/index.html services/index.html now/index.html settings/index.html; do rg -n -o '<img[^>]*src=\"[^\"]+' $f | head -1; done" }
   $%[services.scan, services.render_kept, services.no_figure]
