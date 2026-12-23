@@ -30,6 +30,7 @@
 @episodic_history_2027_2026_12: ~"./episodic-commit-history-2027-2026-12.spw"
 @social_editorial_media_2026_12: ~"./social-editorial-media-precipitation-2026-12.spw"
 @multimodal_theory_2026_12: ~"./multimodal-midjourney-svg-spw-theory-2026-12.spw"
+@render_season_2026_12: ~"./render-season-2026-12.spw"
 
 # Cold July 2026 lineage (superseded by conventions and live sensors)
 @feature_wiring: ~"./feature-wiring-timing-2026-07.spw"
@@ -44,7 +45,7 @@ expression = { @cluster_language_workbench }.{ @cluster_factshift_physics }.{ @c
 ^"thesis"{
   claim #caches-index-001 {
     layer = "pragmatic"
-    hypothesis = `Routing 213 insight caches through six semantic cluster sub-indexes keeps caches/index.spw concise and scannable under 150 lines while preserving 100% path stability for existing citations.`
+    hypothesis = `Routing 214 insight caches through six semantic cluster sub-indexes keeps caches/index.spw concise and scannable under 150 lines while preserving 100% path stability for existing citations.`
     expression = index[clustered]{ six_domains & flat_path_stability }<scalable>
     spec_ref = ~"./index.spw"
     impl_ref = ~"./clusters/language-and-workbench.spw"
@@ -70,6 +71,7 @@ expression = { @cluster_language_workbench }.{ @cluster_factshift_physics }.{ @c
   episodic_history_2027      = @episodic_history_2027_2026_12
   social_editorial_media     = @social_editorial_media_2026_12
   multimodal_theory_2027     = @multimodal_theory_2026_12
+  render_season             = @render_season_2026_12
 }[reg=facet]
 
 ^"cold"{
@@ -83,8 +85,8 @@ expression = { @cluster_language_workbench }.{ @cluster_factshift_physics }.{ @c
   %indexed_caches {
     kind = "objective"
     source = ".spw/caches/clusters/*.spw + ^cold (2026-12-22)"
-    value = 213
-    unit = "caches (210 clustered + 3 cold)"
+    value = 214
+    unit = "caches (211 clustered + 3 cold)"
   }
   %semantic_clusters {
     kind = "objective"

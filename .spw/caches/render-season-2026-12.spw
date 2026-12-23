@@ -1,0 +1,154 @@
+# The render season, closed 2026-12-22
+#
+# operation: cache | fixity: tending
+# What the December renders and the creator's scans say together, and what to build from them.
+# Direction only. No page, stylesheet or worker has changed from this file yet.
+
+#>render_season_2026_12
+#:cache #!season #!direction
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@material_reference: ~"./material-reference-cohesion-2026-12.spw"
+@multimodal_theory: ~"./multimodal-midjourney-svg-spw-theory-2026-12.spw"
+@october_lettering: ~"./october-lettering-2026-10.spw"
+@asset_management: ~"../conventions/asset-management.spw"
+@model_guided_refinement: ~"../conventions/model-guided-refinement.spw"
+@show_ground: ~"./post-nut-clarity-2026-09.spw"
+@producer_movie: ~"../production/movie-2027.spw"
+
+operation = "cache"
+fixity = "tending"
+source = "creator direction in session, 2026-12-22; 454 render jobs downloaded that day; 67 October cutout sheets already on the site"
+
+expression = ^season[2026_12]{ ground(render) & figure(hand) & light(one) }<folio>
+
+^"thesis"{
+  claim = `A page should look like one of the creator's folios: a made ground, cut paper laid on it, words in their own lettering, and one light. The render is the ground. The hand is the figure.`
+  rejected = `Flat pastel washes behind sections. The creator called them lazy.`
+  prefer = `Abstract materials, and Chicago and cultural scenes that have usable structure in them.`
+  first = `Art that is obviously the creator's leads every page. A render never stands in for it.`
+}[reg=facet]
+
+^"census"{
+  scope = `205 distinct prompts: 194 in Midjourney v9, 11 in v8.2`
+  themes = #{
+    room_left_for_words = 90
+    a_line_that_records = 85
+    table_and_kitchen = 76
+    neighbors_at_work = 69
+    wrap_or_fold = 68
+    light_stored_or_passed = 63
+    city_and_street = 55
+    straight_faced_comedy = 22
+  }
+  reading = `One prompt can hold several themes, so these do not sum. The season keeps returning to lines that record what happened (rings, veins, threads, branches) and to things wrapped for someone else.`
+}[reg=facet]
+
+^"roles"{
+  ground = `a render, tiled, darker lower on the page`
+  figure = `the creator's cutouts and scans, never boxed in a white card`
+  sheet = `paper that hugs its own lines, so the edge steps with the words`
+  letter = `Spwashi Hand for display, Newsreader for reading, mono for marks`
+  light = `one lamp per page, from the top`
+  floor = `soil threads under the footer, the section's street standing on it`
+  square = `the small picture unit, from squares painted in Chicago bars; borrow the shape, credit no square to the creator unless it plainly is theirs, since some are the community's`
+  particle = `grain, seed, spore and bubble as the thing that carries relation between pieces; still first, and any motion is shown to the creator before it lands`
+}[reg=facet]
+
+^"section_materials"{
+  .note: "draft pairing, one material and one reason each; judge in the browser in day and night"
+  home = `mineral rings: each ring farther out by one ratio`
+  about = `stone ferns: each branch repeats the whole`
+  topics = `leaf skin: cells that lock`
+  software = `wing scales or living cells: color from structure`
+  math = `violet threads, the sand mandala leading`
+  craft = `lacquer: sanded back through its layers`
+  recipes = `corn husk: the wrapping is half the recipe`
+  play = `seaweed sheets or lens tile`
+  rpg_wednesday = `oak gall or leaf mold`
+  services = `glazed tile`
+  design = `nacre`
+  tools = `cicada wing`
+  now = `pine resin: moves first, hardens later`
+  care = `raw silk: not yet woven`
+  membership = `honeycomb`
+  curriculum = `living cells or a spiral shell`
+  town = `new year paper`
+  coordination = `mycelium board: binds scraps into one board`
+}[reg=facet]
+
+^"creator_notes_2026_12_22"{
+  services_picture = `Bored of the teal studio house. Retire it as hero, stylesheet background and share image. Lead candidate: the wrapped street, five shops packed as parcels under the elevated train.`
+  craft_opening = `Spacing needs work: the lens, pills and tag fight for the top line and the heading floats below an empty band.`
+  home_opening = `Packing needs work: the logo card leaves a hole beneath it and two thumbnails float.`
+  lens_buttons = `Should feel native to Spw across pages. Draw the switch as one line, craft[.tactile ^fragments ~svg @collaboration], marks in their own hue, words at reading size, no grey boxes, no feedback chip. Owner: handles/operators/state-semantics.css.`
+  particles = `Wanted as a more salient design element.`
+  cutouts = `Could be interesting prompts across the site if turned upright and sorted into a tree with care.`
+  texture_site = `Should serve composition, visual editing, layouts, stickers and layering; materials as fills for bubbles, hearts and smiles; the ornamental frame sliced so it can grow.`
+  acoustic = `The black strips are scores for the acoustic model: left to right is time, bottom to top is pitch.`
+}[reg=facet]
+
+^"cutout_tree"{
+  .note: "39 whole pieces recut from the masters; branches are draft, the words on each piece are verbatim, any added question is the creator's to approve"
+  root = `signature, every-day, practice`
+  read = #[ `read-some`, `applied`, `fifty-thousand`, `brain-play`, `dimension` ]
+  make = #[ `web-apis`, `faucet`, `app-ecology`, `lens`, `braces`, `operators`, `alphabet`, `modern-audiences` ]
+  feel = #[ `opposite`, `daydreaming`, `feedback`, `i-love-you`, `healing` ]
+  play = #[ `rpg-wednesday`, `lore-land`, `horn`, `music`, `ambience`, `dominoes`, `something` ]
+  gather = #[ `hundreds`, `companies`, `product-engineering`, `match-pace`, `making-stuff`, `over-to-about` ]
+  keep_time = #[ `weekdays`, `lantern`, `holiday-hand`, `boat`, `sauce` ]
+  turn = `Clockwise a quarter: lantern, brain-play, fifty-thousand, making-stuff, music. About forty degrees: read-some. A few degrees back: braces, sauce, companies. Look at each before it ships.`
+}[reg=facet]
+
+^"scan_motifs"{
+  edge = `paper cut close around the words; echo contours drawn round a label, kin to rings and dendrites`
+  frame = `a double rule with a tab at the top right and a number box at the bottom left`
+  joints = `hatched beams, striped arrows, bone-ended labels, tape, sticky notes`
+  letterings = `Boon in script adds. BANE. in capitals subtracts. bone between bone ends grounds. BONK jolts from inside. HONK in outline jolts from outside.`
+}[reg=facet]
+
+^"story_2027"{
+  film = `A feature to produce through 2027, a sequel to a play the creator wrote and directed. Generally lore.land's story, readable in one place made for it. A genrebender with satire. Love may be there: outward, optional, present.`
+  show = `Post-Nut Clarity began as a way to encourage reflection, with a name that is a joke first. It stays the show inside the producer's film.`
+  place = `Candidate: a reading room inside /topics/film/, framed by the painted stage that grows with the page, the play as act one already performed.`
+  open = #[ `the play's title and how it ended`, `whether this film is the one named on /cards/`, `how it sits with movie-2027.spw, which keeps the producer film apart` ]
+  new_year = `Look back on 2026 and celebrate January 1 while nodding to the lunar new year, which falls on February 6 in 2027: thirty-six days, one branch. The working text is Two New Years, in the creator's lore kit.`
+  care = `Name whose tradition a detail belongs to. Ask people before a character draws on them, and credit lines they wrote.`
+}[reg=facet]
+
+^"why_the_site_reads_flat"{
+  .note: "read in code 2026-12-22, not yet changed"
+  f1 = `--semantic-accent always resolves, so route accents written as fallbacks never show`
+  f2 = `palette-depth.css sets depth on :root while surfaces set their probes on body`
+  f3 = `one rule there gives 185 of 218 pages the same cedar palette`
+  f4 = `the settings engine writes the probe colors inline on html, default situate`
+  f5 = `core.css nests html[...] inside :root, which matches nothing`
+  f6 = `grounds and panels are literals in the route sheets, most with a separate dark copy`
+  measure = `twelve first screens at 1280 in day: mean chroma 0.010, 92 percent grey`
+  patch = `Section values belong on the root in a new tokens/surfaces.css as light-dark() pairs; then align the route sheets to them.`
+}[reg=facet]
+
+^"kept_pieces"{
+  where = `public/images/renders/_raw/season-2026-12, local and untracked: 28 seamless tiles, 6 frame parts, 68 die-cut figures of which about half are clean, 39 cutouts, the job list and the cutting tools`
+  cutter = `scripts/cut-render.mjs with scripts/lib/render-cuts.mjs: written, untracked, no tests yet`
+  provenance = `Every image that ships gets a sidecar naming its generator. Profile and moodboard codes stay out of public files.`
+}[reg=facet]
+
+^"queue"{
+  q1 = `Openings on home, craft and services, with the lens as a line of Spw and the teal house retired`
+  q2 = `Section materials, one light, hand lettering for display; contrast read from painted pixels at 390 and 1280, day and night`
+  q3 = `Cutouts turned upright, placed as figures, then the prompt tree with particles as its connective material`
+  q4 = `The new year page, then the film's reading room`
+  q5 = `texture.website/table: whatever is selected takes the material; the address holds the whole piece; pass it on`
+  q6 = `factshift.center: a view is light, projection and frame; the line itself never changes`
+  q7 = `Refresh older Midjourney pictures from the season; bring multimodal theory from v8.2 to v9`
+}[reg=facet]
+
+^"probes"{
+  #>wonder_ground_or_figure
+  ?["Cover the creator's piece: does the page still look like anyone's?"]
+  #>wonder_grey
+  ?["In a greyscale capture, can you still tell which sheet is nearest the lamp?"]
+}
