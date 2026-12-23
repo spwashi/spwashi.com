@@ -198,7 +198,7 @@ test('the installed face: the app\'s name, colors and icons, with the site\'s de
   // A carried manifest carries again unchanged; the app's own fields pass through.
   assert.deepEqual(siteManifest(manifest), manifest);
   assert.equal(manifest.name, 'factshift');
-  assert.equal(manifest.theme_color, '#4c1d1d');
+  assert.equal(manifest.theme_color, '#101917', 'the plaster table; the canvas tints the bar when another is chosen');
   assert.deepEqual(manifest.icons.map(({ sizes, purpose }) => [sizes, purpose]), [
     ['32x32', 'any'], ['96x96', 'any'], ['192x192', 'any'], ['512x512', 'any'], ['512x512', 'maskable'],
   ]);
@@ -232,19 +232,19 @@ test('the canvas head gains a bar color, an iOS icon and a preview, once', async
   const html = await (await get('/')).text();
   const head = html.slice(0, html.indexOf('</head>'));
   assert.equal(head.split('data-factshift-site-head').length - 1, 1);
-  assert.match(head, /<meta name="theme-color" content="#4c1d1d">/);
+  assert.match(head, /<meta name="theme-color" content="#101917">/);
   assert.match(head, /<meta name="mobile-web-app-capable" content="yes">/);
   assert.match(head, /<meta name="apple-mobile-web-app-capable" content="yes">/);
   assert.match(head, /<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">/);
   assert.match(head, /<link rel="apple-touch-icon" sizes="180x180" href="\/branding\/icon-180\.png">/);
   assert.equal(head.split('rel="icon"').length - 1, 1);
   assert.match(head, /rel="icon"[^>]+href="\/branding\/icon-32\.png"/);
-  assert.match(head, /property="og:image" content="https:\/\/factshift\.center\/branding\/share\.png\?v=\d{4}-\d{2}-\d{2}"/);
+  assert.match(head, /property="og:image" content="https:\/\/factshift\.center\/branding\/share\.jpg\?v=\d{4}-\d{2}-\d{2}"/);
   assert.match(head, /name="twitter:card" content="summary_large_image"/);
-  const share = readFileSync(new URL('assets/branding/share.png', root));
-  assert.equal(share.readUInt32BE(16), 1200);
-  assert.equal(share.readUInt32BE(20), 630);
-  assert.ok(!SNAPSHOT_FILES.includes('/branding/share.png'));
+  const share = readFileSync(new URL('assets/branding/share.jpg', root));
+  const frame = share.findIndex((byte, at) => byte === 0xff && [0xc0, 0xc2].includes(share[at + 1]));
+  assert.deepEqual([share.readUInt16BE(frame + 7), share.readUInt16BE(frame + 5)], [1200, 630]);
+  for (const file of ['share.jpg', 'share.png']) assert.ok(!SNAPSHOT_FILES.includes(`/branding/${file}`), 'a preview is fetched by whoever shows it, not kept for offline');
   assert.match(head, /<meta property="og:description" content="Lay out an idea as nodes to move, link, and rewrite\."/);
   assert.equal(withSiteHead(withSiteHead('<head></head>', 'x'), 'x').split('data-factshift-site-head').length - 1, 1);
   // A block carried before is replaced, so new lines reach a carried snapshot.

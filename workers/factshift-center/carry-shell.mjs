@@ -18,7 +18,7 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { ROBOTS, SOCIAL_IMAGE, headLines, siteManifest, sitemap } from "./src/manifest.js";
+import { EARLIER_SOCIAL_IMAGE, ROBOTS, SOCIAL_IMAGE, headLines, siteManifest, sitemap } from "./src/manifest.js";
 import { shellScript, withShell, withSiteHead } from "./src/shell.js";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -27,7 +27,7 @@ const ARTWORK = path.join(ROOT, "artwork");
 const LIST = path.join(ROOT, "src", "snapshot-files.js");
 
 /** Files the site writes into assets/; the shell does not keep them. */
-const SITE_FILES = new Set(["/sw.js", "/_headers", "/.assetsignore", "/robots.txt", "/sitemap.xml", SOCIAL_IMAGE]);
+const SITE_FILES = new Set(["/sw.js", "/_headers", "/.assetsignore", "/robots.txt", "/sitemap.xml", SOCIAL_IMAGE, EARLIER_SOCIAL_IMAGE]);
 
 export const HEADERS = `# Written by workers/factshift-center/carry-shell.mjs; the worker no longer serves these files.
 /
@@ -78,7 +78,7 @@ export async function snapshotFiles(assets = ASSETS, artwork = []) {
 export async function carry() {
   const version = JSON.parse(await readFile(path.join(ROOT, "version.json"), "utf8"));
   const snapshot = { revision: version.revision, snapshot: version.snapshot };
-  const artwork = (await readdir(ARTWORK)).filter((file) => file.endsWith(".png"));
+  const artwork = (await readdir(ARTWORK)).filter((file) => /\.(?:png|jpg)$/.test(file));
   const files = await snapshotFiles(ASSETS, artwork.map((file) => `/branding/${file}`));
   const manifest = siteManifest(JSON.parse(await readFile(path.join(ASSETS, "manifest.json"), "utf8")));
   const outputs = {

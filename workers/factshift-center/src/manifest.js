@@ -26,7 +26,10 @@ export function markPalette() {
 export const DESCRIPTION = "Lay out an idea as nodes to move, link, and rewrite.";
 
 const ARTWORK = "/branding";
-export const SOCIAL_IMAGE = `${ARTWORK}/share.png`;
+/** The canvas itself, on the painted stage. */
+export const SOCIAL_IMAGE = `${ARTWORK}/share.jpg`;
+/** The drawing earlier previews were made with. Served still, since those previews name it. */
+export const EARLIER_SOCIAL_IMAGE = `${ARTWORK}/share.png`;
 
 function icon(size, purpose = "any") {
   const name = purpose === "maskable" ? "maskable" : "icon";
@@ -98,7 +101,7 @@ export const INDEXED = Object.freeze(["/"]);
  */
 export function headLines(manifest = {}, document = "/") {
   return [
-    `<meta name="theme-color" content="${manifest.theme_color || "#4c1d1d"}">`,
+    `<meta name="theme-color" content="${manifest.theme_color || "#101917"}">`,
     `<meta name="mobile-web-app-capable" content="yes">`,
     `<meta name="apple-mobile-web-app-capable" content="yes">`,
     `<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">`,
@@ -111,10 +114,10 @@ export function headLines(manifest = {}, document = "/") {
     `<meta property="og:description" content="${DESCRIPTION}">`,
     `<meta property="og:url" content="${ORIGIN}${document}">`,
     `<meta property="og:image" content="${socialImage(`${ORIGIN}${SOCIAL_IMAGE}`)}">`,
-    `<meta property="og:image:type" content="image/png">`,
+    `<meta property="og:image:type" content="image/jpeg">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
-    `<meta property="og:image:alt" content="Factshift’s maroon frame surrounds a gray canvas with a highlighted focal square and linked nodes.">`,
+    `<meta property="og:image:alt" content="A line on a dark painted stage: the word idea, and inside its braces move, link and rewrite. Curtains, roots and four small lamps frame it.">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<link rel="canonical" href="${ORIGIN}${document}">`,
     `<meta name="robots" content="${INDEXED.includes(document) ? "index, follow" : "noindex, follow"}">`,
