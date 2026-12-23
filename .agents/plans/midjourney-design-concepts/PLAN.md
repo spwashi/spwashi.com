@@ -33,6 +33,7 @@ Raw exports stay in the gitignored `public/images/renders/_raw/`. Grounds live i
 |---|---|---|
 | **MJ7** | `+[images] Hold the render cutter to tests` | The cutter landed (`145e7ab8d`): seamless tiles, frames that grow, die-cut pieces. No test reads it. Add `scripts/tests/render-cuts.test.mjs` (planned) for alpha bounds, slice corners and stripped codes. |
 | **MJ10** | `+[images] Take in the canvas set` | Tables, frames, light and relief for factshift.center. Prompts and sizes are in asset-prompts, `canvas_tables`. Waits on the creator's renders; FS7 in [factshift-center](../factshift-center/PLAN.md) lets each be tried with no build. |
+| **MJ12** | `+[images] Take in thirteen from the tree` | Prompts written from lines the `.spw` files already hold: asset-prompts, `tree_prompts`. The four braces finish the acorn set on spw.quest; the scenes become pictures to read there. Waits on the creator's renders. |
 | **MJ11** | `^[hubs] Let a cutout ask the question a hub answers` | Queue item 3 of the season: cutouts oriented upright on hub pages, grains leading to the door each one asks about. The questions are drafts for the creator. |
 | **MJ9** | `^[caches] Bring the multimodal theory to v9 and list the renders to replace` | Open. The creator picks per route; nine routes still open on a render. |
 | **MJ1** | `.[images] Point the image README at its registry and rules` | Open, no gate: `renders.studies` in `.spw/assets.spw`, `.spw/conventions/asset-management.spw`, the 2026-09 review log. The README also still names the retired `studio-house-hero`. |

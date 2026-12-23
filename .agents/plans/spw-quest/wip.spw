@@ -238,8 +238,8 @@ fixity = "tending"
 
 ^"cache"{
  ~#status: "implementing"
- ~#next_commit: "SQ5 — ![quest] Let the Bench link be read by day"
- ~#files_hot: "workers/spw-quest/src/page.js, workers/spw-quest/src/acorn.js, workers/spw-quest/src/paper.js, workers/lib/mark-figures.js"
- ~#gate: "nothing for SQ5, SQ6 or SQ1; SQ7 is looked at room by room; SQ8 ends at the creator's push; SQ2 to SQ4 keep the gates in PLAN.md; P and Q wait on brace-semantics"
+ ~#next_commit: "SQ6 — ~[quest] Answer a bare /build and /read as files"
+ ~#files_hot: "workers/spw-quest/src/pictures.js, workers/spw-quest/src/acorn.js, workers/spw-quest/src/paper.js, workers/lib/mark-figures.js"
+ ~#gate: "nothing for SQ6 or SQ1; SQ9 waits on renders; SQ7 is looked at room by room; SQ8 ends at the creator's push; SQ2 to SQ4 keep the gates in PLAN.md; P and Q wait on brace-semantics"
  ~#last_stream: "2026-12-23"
 }

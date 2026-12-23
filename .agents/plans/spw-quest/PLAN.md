@@ -1,6 +1,6 @@
 # Plan: spw-quest
 
-**Status 2026-12-23.** Live. The guide opens on an acorn: twelve keys under four pictures, and each key shows what its mark does to the word, with the line of Spw as the caption. Learn is seven drawn panels. Every room lies on one plaster table under one light, by day and by night, and it works before any script runs (`b92bd0497`). Text was read from painted pixels: 2,404 of 2,406 pieces clear the line, and the two that do not are one link (SQ5). What this plan held before is whole in [HISTORY.md](./HISTORY.md).
+**Status 2026-12-23.** Live. The guide opens on an acorn: twelve keys under four pictures, and each key shows what its mark does to the word, with the line of Spw as the caption. Below it a picture can be read: ten renders, two lines each, and pressing a word lights its place (`14b28d6eb`). Learn is seven drawn panels. Every room lies on one plaster table under one light, by day and by night, and it works before any script runs (`b92bd0497`). Text was read from painted pixels: 2,404 of 2,406 pieces cleared the line, and the two that did not were one link, since darkened (SQ5). What this plan held before is whole in [HISTORY.md](./HISTORY.md).
 
 **Related:** [note and shell design](./note-shell-design.md) · [expression-first](./expression-first.md) · [expert rooms](./expert-rooms.spw) · [factshift-center](../factshift-center/PLAN.md) (the same line, laid on a table) · [texture-website](../texture-website/PLAN.md) · [ecosystem-architecture](../ecosystem-architecture/PLAN.md) · direction in [render-season-2026-12](../../../.spw/caches/render-season-2026-12.spw)
 
@@ -10,6 +10,7 @@ operation: align (what a mark is said to do with something you can watch it do)
 
 - **One stage, one table.** The stage is dark and holds pictures; everything else lies on plaster, lit from the upper left. Nothing jumps, glows or lifts under a pointer.
 - **A picture per mark, and the caption is Spw.** The strips are the creator's renders: an acorn, what happens to it, that alone, a place built on the same shape. The twelve figures are drawn from the third picture of each strip (`workers/lib/mark-figures.js`).
+- **A picture is read twice.** Two who stand in different places write a line about the same picture. `workers/spw-quest/src/pictures.js` holds the pictures, their lines and a plain polygon per word. A line follows what the picture was asked to be, so read its prompt before writing one. A word that opens with `?` has no place yet.
 - **Marks are taught one at a time.** The mark cards stay as they are, by the creator's word.
 - **Files first.** `/`, `/learn`, `/install`, the shelf and the parser list are files; a visitor's own word is carried in the browser.
 
@@ -17,7 +18,7 @@ operation: align (what a mark is said to do with something you can watch it do)
 
 | ID | Proposed subject | Touch and gate |
 |---|---|---|
-| **SQ5** | `![quest] Let the Bench link be read by day` | `workers/spw-quest/src/page.js`: the workshop links rest at 75% and read 4.13:1 on `/pivot`; about 82% clears it. No gate. |
+| **SQ9** | `+[quest] Finish the acorns with the four braces, and add pictures as they come` | Thirteen prompts wait in [asset-prompts](../../../.spw/caches/asset-prompts-2026-12.spw), `tree_prompts`. The four braces go beside the twelve marks; a scene becomes a picture to read. Waits on the creator's renders. |
 | **SQ6** | `~[quest] Answer a bare /build and /read as files` | Both still wake the worker for an empty form, so they are the first rooms to go quiet on a busy day. Serve the empty room as a file and keep the worker for a line that was sent. No gate. |
 | **SQ7** | `^[quest] Give the shelf's rooms the table` | Shelf, specimens, constructs and pivot keep November's layout on the new plaster. One room at a time, looked at in Chrome. |
 | **SQ8** | `~[quest] Refresh the carried edition` | The public copy of this site in its own repository. Check that its Learn page and the carried word do not double up. The push is the creator's. |
@@ -26,7 +27,7 @@ operation: align (what a mark is said to do with something you can watch it do)
 | **SQ3** | W3 | `^[quest] Carry spw-highlight through build:peer-kit for one paint across site and quest` | `scripts/build-peer-kit.mjs`, `workers/spw-quest/src/file-reader.js` (S4a; preserves character-for-character source offset parity for `hand`). Gate: `wonder_site_starter_first_portable`. | `npm run build:peer-kit -- --check && npm run check:workers` |
 | **SQ4** | W4 | `+[quest] Ship Slice H two-release Motion diff comparing 2026.10.13 and 2026.11.13` | `workers/spw-quest/src/specimens.js`, `workers/spw-quest/src/parser-releases.js`, `workers/spw-quest/test/parser-releases.test.mjs` (pairs carried releases on one specimen). Gate: creator look. | `npm run check:workers` |
 
-The first four are new and come first; SQ1 to SQ4 keep the numbers they were given in [ecosystem-architecture](../ecosystem-architecture/PLAN.md#interleaved-implementation-matrix-2026-12---2027-q1), so their rows still name a wave.
+SQ5 is done. The first four rows are the newest and come first; SQ1 to SQ4 keep the numbers they were given in [ecosystem-architecture](../ecosystem-architecture/PLAN.md#interleaved-implementation-matrix-2026-12---2027-q1), so their rows still name a wave.
 
 ## Slices still open
 
