@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "set-western"
+  description: "A board that wood type has been printed on."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "db0c22dd-4556-47ac-9c7d-ad0bcf108e46"
+  prompt: "seamless macro texture of white mycelium binding chopped straw, corn husk and wood chips into one solid board, soft velvet surface, cream and straw, bright even light"
+  imported_on: "2026-12-23"
+  composed: "Cropped."
+}
+
+^"usage"{
+  surface: "sets"
+  place: "film"
+  role: "ground"
+  purpose: "The set behind a title card played as western."
+  alt_text: "none, a set is decorative"
+  dimensions: { width: 960, height: 540 }
+}
+
+#>wonder_set_western
+?["With the title taken away, does the set still name its genre?"]

@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "set-nature"
+  description: "A picture that does the work, with room for a caption low down."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "ffd3b1a5-fa07-4402-b4c3-efb422923570"
+  prompt: "abstract leaf skin under a microscope, interlocking jigsaw cells and tiny paired pores in lime, mint and hot pink stain, crisp thin cell walls, flat bright light, even density, no objects"
+  imported_on: "2026-12-23"
+  composed: "Cropped."
+}
+
+^"usage"{
+  surface: "sets"
+  place: "film"
+  role: "ground"
+  purpose: "The set behind a title card played as nature."
+  alt_text: "none, a set is decorative"
+  dimensions: { width: 960, height: 540 }
+}
+
+#>wonder_set_nature
+?["With the title taken away, does the set still name its genre?"]

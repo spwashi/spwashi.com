@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "set-home"
+  description: "Light that got into the camera."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "aea4a7d1-a106-4528-bc4a-a3a1c6677fec"
+  prompt: "abstract glowing amber syrup seen from above, slow bright caustic lines and a few trapped bubbles, honey gold to deep orange, flat even field, macro, no objects"
+  imported_on: "2026-12-23"
+  composed: "Cropped."
+}
+
+^"usage"{
+  surface: "sets"
+  place: "film"
+  role: "ground"
+  purpose: "The set behind a title card played as home."
+  alt_text: "none, a set is decorative"
+  dimensions: { width: 960, height: 540 }
+}
+
+#>wonder_set_home
+?["With the title taken away, does the set still name its genre?"]

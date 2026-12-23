@@ -20,7 +20,7 @@
     features="operators navigator console"
     related_routes="/|/topics/|/topics/pedagogy/|/topics/craft/|/topics/site-design/|/design/|/blog/|/about/|/services/|/play/rpg-wednesday/|/topics/software/spw/operators/scene/|/topics/software/schedulers/"
     stylesheet_mode="scoped"
-    extra_styles="/public/css/effects/cinematic.css"
+    extra_styles="/public/css/effects/cinematic.css|/public/css/components/title-cards.css"
 ></spw-page>
 <!DOCTYPE html>
 <html lang="en">
@@ -77,6 +77,22 @@
                     <p class="study-summary__move"><span class="spw-effect-verb">swipe</span> toward rhythm or surface when the cut map matters more than blocking. <span class="spw-effect-verb">hold</span> to ask what the viewer should understand before the next beat lands.</p>
                 </figcaption>
             </figure>
+        </section>
+
+        <section class="spw-frame" id="treatment" data-spw-kind="frame" data-spw-role="routing" aria-labelledby="treatment-title">
+            <header class="frame-heading" data-spw-slot="header">
+                <a class="frame-sigil" href="/topics/film/treatment/" data-spw-operator="scene">(treatment)</a>
+                <h2 id="treatment-title"><a href="/topics/film/treatment/">Lore.land, <span class="small-words">a</span> film treatment</a></h2>
+            </header>
+            <p>Twenty-six chapters set as title cards, in thirteen genres. Pick one, then play it as something else.</p>
+            <div class="title-card-row">
+                <!-- title-cards: scripts/generate-film-treatment.mjs -->
+                <a class="title-card" data-genre="western" data-visit="returned" data-chapter="15" data-title="Pupil, Parcel, or Door" data-stamp="JUL 16 2027" style="--words: 4; --letters: 22" href="/topics/film/treatment/?chapter=15#screen"><span class="title-card__title">Pupil, Parcel, or Door</span><svg class="title-card__poster" viewBox="0 0 160 90" aria-hidden="true"><text x="10" y="36.70" font-size="41.00" textLength="140" lengthAdjust="spacingAndGlyphs" class="ink">PUPIL, PARCEL,</text><path d="M10 42.90H72.2M87.8 42.90H150"></path><text x="80" y="45.70" font-size="8.89" text-anchor="middle" class="catch">or</text><text x="10" y="77.00" font-size="41.00" textLength="140" lengthAdjust="spacingAndGlyphs" class="red">DOOR</text></svg><span class="title-card__line">In which one stranger is written down three ways, and all three are right.</span></a>
+                <a class="title-card" data-genre="noir" data-visit="returned" data-chapter="14" data-title="The Thursday Nobody Kept" data-stamp="JUL 2 2027" style="--words: 4; --letters: 24" href="/topics/film/treatment/?chapter=14#screen"><span class="title-card__title"><span class="word" style="--i: 0">The</span> <span class="word" style="--i: 1">Thursday</span> <span class="word" style="--i: 2">Nobody</span> <span class="word" style="--i: 3">Kept</span></span><span class="title-card__line">In which a day goes missing from the week, and the field keeps it anyway.</span></a>
+                <a class="title-card" data-genre="mystery" data-visit="sampled" data-chapter="9" data-title="Eight Honks and a Turnip" data-stamp="APR 23 2027" style="--words: 5; --letters: 24" href="/topics/film/treatment/?chapter=9#screen"><span class="title-card__title"><span class="word" style="--i: 0">Eight</span> <span class="word" style="--i: 1">Honks</span> <span class="word" style="--i: 2">and</span> <span class="word" style="--i: 3">a</span> <span class="word" style="--i: 4">Turnip</span></span><span class="title-card__line">In which the ninth honk is missing, and warms.</span></a>
+                <a class="title-card" data-genre="horror" data-visit="returned" data-chapter="25" data-title="The Clowns Wait Politely" data-stamp="DEC 3 2027" style="--words: 4; --letters: 24" href="/topics/film/treatment/?chapter=25#screen"><span class="title-card__title"><span class="word" style="--i: 0">The</span> <span class="word" style="--i: 1">Clowns</span> <span class="word" style="--i: 2">Wait</span> <span class="word" style="--i: 3">Politely</span></span><span class="title-card__line">In which every unfinished ingredient from the season simmers under one bakehouse vault while hungry clowns wait politely outside.</span></a>
+                <!-- /title-cards -->
+            </div>
         </section>
 
         <section class="spw-frame" id="film-capacities" data-spw-kind="frame" data-spw-role="directory" data-spw-feature="film-topical-paths">

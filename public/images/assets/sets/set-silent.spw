@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "set-silent"
+  description: "What shows around the edge of a card."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "a9fb0bfa-9ca9-4d56-9535-1d82b1795b65"
+  prompt: "seamless dark background pattern of branching fungus threads through rich soil, sparse and very low contrast, moss green threads with occasional tiny amber junctions, near-black green ground, hand-inked, flat, no focal point, quiet background texture"
+  imported_on: "2026-12-23"
+  composed: "Cropped."
+}
+
+^"usage"{
+  surface: "sets"
+  place: "film"
+  role: "ground"
+  purpose: "The set behind a title card played as silent."
+  alt_text: "none, a set is decorative"
+  dimensions: { width: 960, height: 540 }
+}
+
+#>wonder_set_silent
+?["With the title taken away, does the set still name its genre?"]

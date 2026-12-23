@@ -1,0 +1,40 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "film-sets"
+  description: "Thirteen sets on one strip, so a wall of cards asks for one picture."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  imported_on: "2026-12-23"
+  cut_from: [
+    ~"set-nature.spw"
+    ~"set-musical.spw"
+    ~"set-western.spw"
+    ~"set-heist.spw"
+    ~"set-courtroom.spw"
+    ~"set-romance.spw"
+    ~"set-noir.spw"
+    ~"set-horror.spw"
+    ~"set-mystery.spw"
+    ~"set-silent.spw"
+    ~"set-epic.spw"
+    ~"set-home.spw"
+    ~"set-science.spw"
+  ]
+}
+
+^"usage"{
+  surface: "sets"
+  place: "film"
+  role: "ground"
+  purpose: "One strip, 270 pixels a set, in the order of GENRES in js/semantic/title-cards.js."
+  alt_text: "none, a set is decorative"
+  dimensions: { width: 480, height: 3510 }
+}
+
+#>wonder_film_sets
+?["Which set do people point at first?"]

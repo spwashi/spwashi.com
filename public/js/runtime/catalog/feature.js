@@ -201,6 +201,23 @@ export const FEATURE_DEFS = [
     load: () => import('../../modules/seasonal/year-branch.js'),
   },
   {
+    id: 'film-treatment',
+    layer: MODULE_LAYERS.FEATURE,
+    when: MOUNT_WHEN.IMMEDIATE,
+    selector: '[data-film-treatment]',
+    rootMode: 'single',
+    describes: 'film[genre]{chapter} hang a chapter on the stage, set its title as another kind of film, and pass the card on by address',
+    updates: [
+      'structural:data-film-state',
+      'structural:data-on-screen',
+      'structural:property:childList',
+    ],
+    evaluates: ['surface'],
+    timingArc: 'visible-feature',
+    effectScope: ['local-dom', 'element-state', 'listeners'],
+    load: () => import('../../modules/film/treatment.js'),
+  },
+  {
     id: 'reference-tray',
     layer: MODULE_LAYERS.FEATURE,
     when: MOUNT_WHEN.VISIBLE,

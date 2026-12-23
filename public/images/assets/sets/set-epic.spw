@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "set-epic"
+  description: "A floor for an army to stand on."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "833d8048-713a-4ca0-adb5-5a416688d383"
+  prompt: "millions of colored sand grains settled into a fourfold fractal, nested triangles inside squares inside circles, perfectly symmetric, teal, ochre, plum and cream, seen from above, macro mineral texture"
+  imported_on: "2026-12-23"
+  composed: "Cropped."
+}
+
+^"usage"{
+  surface: "sets"
+  place: "film"
+  role: "ground"
+  purpose: "The set behind a title card played as epic."
+  alt_text: "none, a set is decorative"
+  dimensions: { width: 960, height: 540 }
+}
+
+#>wonder_set_epic
+?["With the title taken away, does the set still name its genre?"]

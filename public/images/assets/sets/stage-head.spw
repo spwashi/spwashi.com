@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "stage-head"
+  description: "Curtains, and a lamp in each corner."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "121725b1-02b7-40ca-a829-8e43077a3df2"
+  prompt: "an empty ornamental page frame viewed straight on, perfectly symmetrical, thin border made of theater curtain folds at the top corners, roots and fungus threads along the sides, a mossy stage edge at the bottom, small amber lamps in the four corners, the entire center is a plain empty flat dark teal rectangle, ink and gouache"
+  imported_on: "2026-12-23"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+
+^"usage"{
+  surface: "sets"
+  place: "film"
+  role: "ground"
+  purpose: "The head of a painted stage: head, a middle that repeats, foot."
+  alt_text: "none, a set is decorative"
+  dimensions: { width: 1232, height: 300 }
+}
+
+#>wonder_stage_head
+?["What hangs on this stage that a plain frame could not hold?"]

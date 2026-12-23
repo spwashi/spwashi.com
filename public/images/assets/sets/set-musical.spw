@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "set-musical"
+  description: "A sequined curtain with the house lights going down."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "3d94c98c-fc9e-4d6f-99f9-b39b523362dc"
+  prompt: "seamless macro texture of blue butterfly wing scales in neat rows, color shifting from violet to green with the angle of light, shimmering, bright"
+  imported_on: "2026-12-23"
+  composed: "Cropped, then darkened from the top."
+}
+
+^"usage"{
+  surface: "sets"
+  place: "film"
+  role: "ground"
+  purpose: "The set behind a title card played as musical."
+  alt_text: "none, a set is decorative"
+  dimensions: { width: 960, height: 540 }
+}
+
+#>wonder_set_musical
+?["With the title taken away, does the set still name its genre?"]

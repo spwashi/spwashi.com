@@ -1,0 +1,203 @@
+/* ==========================================================================
+   routes/surfaces/film-treatment.css
+   --------------------------------------------------------------------------
+   A small theater, and every card that will play in it.
+
+     .film-opening         the stage on one side, what is being read on the other
+       .painted-stage      three pieces of one render: head, a middle that
+                           repeats, foot. The screen hangs in front of its back wall
+       .film-reading       the chapter on the screen, as words
+       .film-shot          where its camera stands and what lights it
+     .film-wall            thirteen chapters to a book. On a desk the first takes four
+                           places, so a book is a square of sixteen; a phone reads
+                           them down one reel
+       .film-wall__over    a fortnight is a card wide; the day left over is a
+                           fourteenth of one
+
+   The cards are components/title-cards.css.
+   ========================================================================== */
+
+@layer routes {
+  .film-treatment { container: film-treatment / inline-size; }
+
+  .film-opening {
+    display: grid;
+    gap: var(--space-md, 1rem) clamp(1.25rem, 3cqi, 2.5rem);
+  }
+
+  .film-opening__words { max-inline-size: var(--measure-line, 46ch); }
+  .film-opening__words h1 { margin-block: 0 0.35em; }
+  .film-opening__words p { margin-block: 0 0.8em; }
+
+  /* ------------------------------------------------------------- the stage */
+
+  .painted-stage {
+    container: painted-stage / inline-size;
+    scroll-margin-block-start: 5.5rem;
+  }
+
+  .painted-stage__house {
+    padding: 8.2cqi 11.6cqi 10.4cqi;
+    border-radius: 0.35rem;
+    background:
+      url("/public/images/assets/sets/stage-head.webp") top / 100% auto no-repeat,
+      url("/public/images/assets/sets/stage-foot.webp") bottom / 100% auto no-repeat,
+      url("/public/images/assets/sets/stage-middle.webp") top / 100% auto repeat-y,
+      #1d3f42;
+  }
+
+  .painted-stage__screen { box-shadow: 0 0 0 0.45cqi #0c1719, 0 1.6cqi 2.2cqi -0.6cqi rgb(4 12 14 / 0.7); }
+
+  /* The one card on the stage brings its own set, larger than the wall's strip. */
+  .painted-stage [data-genre="nature"] { --set: url("/public/images/assets/sets/set-nature.webp"); }
+  .painted-stage [data-genre="musical"] { --set: url("/public/images/assets/sets/set-musical.webp"); }
+  .painted-stage [data-genre="western"] { --set: url("/public/images/assets/sets/set-western.webp"); }
+  .painted-stage [data-genre="heist"] { --set: url("/public/images/assets/sets/set-heist.webp"); }
+  .painted-stage [data-genre="courtroom"] { --set: url("/public/images/assets/sets/set-courtroom.webp"); }
+  .painted-stage [data-genre="romance"] { --set: url("/public/images/assets/sets/set-romance.webp"); }
+  .painted-stage [data-genre="noir"] { --set: url("/public/images/assets/sets/set-noir.webp"); }
+  .painted-stage [data-genre="horror"] { --set: url("/public/images/assets/sets/set-horror.webp"); }
+  .painted-stage [data-genre="mystery"] { --set: url("/public/images/assets/sets/set-mystery.webp"); }
+  .painted-stage [data-genre="silent"] { --set: url("/public/images/assets/sets/set-silent.webp"); }
+  .painted-stage [data-genre="epic"] { --set: url("/public/images/assets/sets/set-epic.webp"); }
+  .painted-stage [data-genre="home"] { --set: url("/public/images/assets/sets/set-home.webp"); }
+  .painted-stage [data-genre="science"] { --set: url("/public/images/assets/sets/set-science.webp"); }
+
+  .film-opening__controls {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+  }
+
+  .film-steps { display: flex; gap: 0.5rem; margin: 0; }
+  .film-opening__controls .mode-switch { justify-content: center; }
+
+  /* Its place is kept while the page wakes, so nothing below it moves. */
+  .film-opening__controls[hidden] { display: grid; visibility: hidden; }
+
+  /* ----------------------------------------------------------- the reading */
+
+  .film-reading { max-inline-size: var(--measure-line, 46ch); }
+  .film-reading > * { margin-block: 0 0.7em; }
+
+  .film-reading__title {
+    font-size: clamp(1.35rem, 1.1rem + 1cqi, 1.75rem);
+    line-height: 1.1;
+  }
+
+  .film-reading__when,
+  .film-wall__when {
+    font-family: var(--site-display-font, Georgia, serif);
+    font-style: italic;
+    color: var(--place-signal, currentColor);
+  }
+
+  .film-reading > .film-reading__when { margin-block-end: 0.4em; }
+
+  /* How the chapter opens: where the camera is, and what lights it. */
+  .film-shot { display: grid; gap: 0.6rem 1.5rem; margin: 0; }
+  .film-shot > div { margin: 0; }
+  .film-shot dt { font-family: var(--site-mono-font, monospace); font-size: 0.8em; color: var(--place-signal, currentColor); }
+  .film-shot dd { margin: 0; line-height: 1.42; }
+
+  .film-reading [data-film-ask][hidden] { display: inline-flex; visibility: hidden; }
+
+  /* ----------------------------------------------------------- the wall */
+
+  .film-wall {
+    display: grid;
+    gap: clamp(1.5rem, 2.6cqi, 2rem) clamp(0.9rem, 1.8cqi, 1.4rem);
+    max-inline-size: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .film-wall__chapter { min-inline-size: 0; margin: 0; }
+  .film-wall__chapter h3 { margin: 0; font: inherit; }
+
+  .film-wall .title-card {
+    border-radius: 0.2rem;
+    transition: box-shadow 160ms ease;
+  }
+
+  .film-wall .title-card:is(:hover, :focus-visible) { box-shadow: 0 0 0 3px var(--place-sheet, #fff), 0 0 0 5px var(--place-signal, currentColor); }
+  .film-wall [data-on-screen] .title-card { box-shadow: 0 0 0 3px var(--place-sheet, #fff), 0 0 0 6px var(--place-signal, currentColor); }
+
+  .film-wall__when {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.6em;
+    margin: 0.55rem 0 0.15rem;
+  }
+
+  .film-wall__when span {
+    font-family: var(--site-mono-font, monospace);
+    font-size: 0.78em;
+    font-style: normal;
+    color: var(--ink-soft, currentColor);
+  }
+
+  .film-wall__when span::before { content: "["; }
+  .film-wall__when span::after { content: "]"; }
+  .film-wall__when b { font-style: normal; font-weight: 640; }
+
+  .film-wall__story { margin: 0; line-height: 1.42; }
+
+  /* The last fortnight, and the slice that spills. */
+  .film-wall__chapter:last-child h3:has(.film-wall__over) { display: flex; gap: 0.3rem; }
+  .film-wall__chapter:last-child h3:has(.film-wall__over) .title-card { flex: 14 1 0; }
+
+  .film-wall__over {
+    display: grid;
+    flex: 1 0 1.05rem;
+    place-items: center;
+    background: linear-gradient(#5d1f3f, #35122f);
+    border-top: 2px solid #f0b24a;
+    color: #f5ecd8;
+    font-family: var(--site-display-font, Georgia, serif);
+    font-size: 0.8rem;
+    line-height: 1;
+    rotate: 7deg;
+    translate: 0.35rem 0.9rem;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+  }
+
+  @container film-treatment (min-width: 34rem) {
+    .film-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .film-wall__chapter:first-child { grid-column: 1 / -1; }
+    .film-reading__happens { display: none; }
+    .film-shot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @container film-treatment (min-width: 56rem) {
+    .film-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .film-wall__chapter:first-child { grid-area: span 2 / span 2; }
+
+    /* A book opens large: its first card, and its first sentence. */
+    .film-wall__chapter:first-child .film-wall__story {
+      margin-block-start: 0.35rem;
+      font-family: var(--site-display-font, Georgia, serif);
+      font-size: 1.55em;
+      line-height: 1.24;
+      text-wrap: pretty;
+    }
+
+    .film-opening {
+      grid-template:
+        "stage words" auto
+        "stage reading" auto
+        "controls reading" auto
+        "shot reading" 1fr
+        / minmax(0, 1.72fr) minmax(0, 1fr);
+    }
+
+    .film-opening__words { grid-area: words; }
+    .painted-stage { grid-area: stage; }
+    .film-opening__controls { grid-area: controls; align-content: start; }
+    .film-reading { grid-area: reading; }
+    .film-shot { grid-area: shot; align-content: start; }
+  }
+}

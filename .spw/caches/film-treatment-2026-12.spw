@@ -1,0 +1,55 @@
+# Film treatment, 2026-12
+#
+# What lore.land's two books hold that a film can use, and a first casting of
+# them. The page is /topics/film/treatment/. The casting is a draft by a model:
+# the creator changes it, and nothing here says which film is scheduled.
+
+#>film_treatment_2026_12
+#:cache #!lore #!film
+#:operation #!cache
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@cards: ~"../../public/js/semantic/title-cards.js"
+@page: ~"../../topics/film/treatment/index.html"
+@genre_bender: ~"../production/movie-2027.spw"
+
+operation = "cache"
+fixity = "experimental"
+
+expression = lore.land[treatment]{ sample; change; return }<2027>
+
+^"found"{
+  calendar = `Twenty-six chapters are twenty-six fortnights, 364 days. January 1, 2027 to December 30, and one day over. Chapter 26 is The Feast of the Uneven Slice.`
+  middle = `Chapter 13 ends on July 1. Chapter 14 opens on July 2, the middle day of the year: the Thursday nobody kept.`
+  rule = `Chapter 13's epigraph is the genre rule: every trope you sample must be returned changed, with interest. So thirteen genres, each cast once in Book One and once in Book Two.`
+  camera = `Every chapter opens at a dog's height, fourteen inches off the cobblestones. That is a camera rule for the whole film.`
+}[reg=facet]
+
+^"cast"{
+  ~#note: "Edit CAST in @cards, then run npm run film:treatment. Book One, then the chapter that returns it."
+  nature = `1 The Maps That Look Away, an animal at work at dawn. 19 The Snails Who Ate the Prices.`
+  musical = `2 The Grove Answers a Beat Late, a refrain. 26 The Feast of the Uneven Slice, the finale.`
+  western = `3 two roads and a stranger with an offer. 15 a stranger at the gate in a storm.`
+  heist = `4 The Largest Key Ever Cut. 22 The Chute That Delivers Descriptions.`
+  courtroom = `5 two claims on one egg. 24 Four Windows in One Wall, four testimonies.`
+  romance = `6 the one question she cannot answer yet. 20 a lock that teaches two waters to take turns.`
+  noir = `7 The Shadow Price, an oath at a market. 14 a missing day, and someone standing under a hat.`
+  horror = `8 The Well That Brings Up Faces. 25 The Clowns Wait Politely.`
+  mystery = `9 one honk is missing. 21 a crime read from fourteen inches up.`
+  silent = `10 a frame that answers by sound. 18 flour that muffles a bell.`
+  epic = `11 an empire, hollow as a rented crown. 16 one supper wearing the city's title.`
+  home = `12 one furrow kept open. 23 grown-ups learning at night.`
+  science = `13 the wish leaves a shell for whoever comes. 17 a pavilion that answers before anyone asks.`
+}[reg=facet]
+
+^"set"{
+  claim = `A genre is one convention of lettering, played straight: a lower third, a flight of stairs, wood type, a floor plan, a numbered page. Any title can be set as any genre, and the address carries it.`
+  returned = `In Book Two the same set is seen from the other side.`
+  satire = `The convention is sincere. The joke is only the substitution, as @genre_bender has it.`
+}[reg=facet]
+
+^"open"{
+  next = `Which genres are the creator's? The love in it goes outward, is optional, and is present: which chapters carry it?`
+  test = `Read one chapter's camera and light aloud as a shot. If a person can draw it, the treatment is doing its work.`
+}[reg=facet]

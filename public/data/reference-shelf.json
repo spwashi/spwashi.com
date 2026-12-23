@@ -1,6 +1,6 @@
 {
  "about": "Scans and renders a prompt can point at, each with an address an image model accepts. Written by scripts/generate-reference-shelf.mjs.",
- "count": 346,
+ "count": 363,
  "pieces": [
   {
    "id": "cutout-alphabet",
@@ -4728,6 +4728,16 @@
    ]
   },
   {
+   "id": "film-sets",
+   "kind": "render",
+   "label": "Film sets",
+   "file": "/public/images/assets/sets/film-sets.webp",
+   "thumb": "/public/images/assets/sets/film-sets.webp",
+   "width": 480,
+   "height": 3510,
+   "words": "Thirteen sets on one strip, so a wall of cards asks for one picture."
+  },
+  {
    "id": "panel-five-columns-beads-boxes",
    "kind": "scan",
    "label": "Five columns, beads, boxes",
@@ -5251,6 +5261,148 @@
    "home": "/design/folios/#panel-faces-backs"
   },
   {
+   "id": "set-courtroom",
+   "kind": "render",
+   "label": "Set courtroom",
+   "file": "/public/images/assets/sets/set-courtroom.webp",
+   "thumb": "/public/images/assets/sets/set-courtroom.webp",
+   "width": 960,
+   "height": 540,
+   "words": "A page with nothing on it yet.",
+   "recipe": "very quiet pale ground of fine lime plaster with tiny crushed shell flecks, warm off white with the faintest pink and blue glints, low contrast, almost empty, even, meant to sit behind text, no objects"
+  },
+  {
+   "id": "set-epic",
+   "kind": "render",
+   "label": "Set epic",
+   "file": "/public/images/assets/sets/set-epic.webp",
+   "thumb": "/public/images/assets/sets/set-epic.webp",
+   "width": 960,
+   "height": 540,
+   "words": "A floor for an army to stand on.",
+   "recipe": "millions of colored sand grains settled into a fourfold fractal, nested triangles inside squares inside circles, perfectly symmetric, teal, ochre, plum and cream, seen from above, macro mineral texture"
+  },
+  {
+   "id": "set-heist",
+   "kind": "render",
+   "label": "Set heist",
+   "file": "/public/images/assets/sets/set-heist.webp",
+   "thumb": "/public/images/assets/sets/set-heist.webp",
+   "width": 960,
+   "height": 540,
+   "words": "A floor plan on blue paper, every wall with a door in it.",
+   "recipe": "very quiet pale ground of fine lime plaster with tiny crushed shell flecks, warm off white with the faintest pink and blue glints, low contrast, almost empty, even, meant to sit behind text, no objects"
+  },
+  {
+   "id": "set-home",
+   "kind": "render",
+   "label": "Set home",
+   "file": "/public/images/assets/sets/set-home.webp",
+   "thumb": "/public/images/assets/sets/set-home.webp",
+   "width": 960,
+   "height": 540,
+   "words": "Light that got into the camera.",
+   "recipe": "abstract glowing amber syrup seen from above, slow bright caustic lines and a few trapped bubbles, honey gold to deep orange, flat even field, macro, no objects"
+  },
+  {
+   "id": "set-horror",
+   "kind": "picture",
+   "label": "Set horror",
+   "file": "/public/images/assets/sets/set-horror.webp",
+   "thumb": "/public/images/assets/sets/set-horror.webp",
+   "width": 960,
+   "height": 540,
+   "words": "A lit floor under a door, and someone standing outside it."
+  },
+  {
+   "id": "set-musical",
+   "kind": "render",
+   "label": "Set musical",
+   "file": "/public/images/assets/sets/set-musical.webp",
+   "thumb": "/public/images/assets/sets/set-musical.webp",
+   "width": 960,
+   "height": 540,
+   "words": "A sequined curtain with the house lights going down.",
+   "recipe": "seamless macro texture of blue butterfly wing scales in neat rows, color shifting from violet to green with the angle of light, shimmering, bright"
+  },
+  {
+   "id": "set-mystery",
+   "kind": "render",
+   "label": "Set mystery",
+   "file": "/public/images/assets/sets/set-mystery.webp",
+   "thumb": "/public/images/assets/sets/set-mystery.webp",
+   "width": 960,
+   "height": 540,
+   "words": "More detail than anyone needs, until it matters.",
+   "recipe": "seamless macro texture of overlapping cicada wings and shed shells, clear membranes with fine branching veins, faint teal and copper, bright even light, delicate rhythm"
+  },
+  {
+   "id": "set-nature",
+   "kind": "render",
+   "label": "Set nature",
+   "file": "/public/images/assets/sets/set-nature.webp",
+   "thumb": "/public/images/assets/sets/set-nature.webp",
+   "width": 960,
+   "height": 540,
+   "words": "A picture that does the work, with room for a caption low down.",
+   "recipe": "abstract leaf skin under a microscope, interlocking jigsaw cells and tiny paired pores in lime, mint and hot pink stain, crisp thin cell walls, flat bright light, even density, no objects"
+  },
+  {
+   "id": "set-noir",
+   "kind": "render",
+   "label": "Set noir",
+   "file": "/public/images/assets/sets/set-noir.webp",
+   "thumb": "/public/images/assets/sets/set-noir.webp",
+   "width": 960,
+   "height": 540,
+   "words": "A wall at night, and a window somewhere outside the picture.",
+   "recipe": "very quiet pale ground of fine lime plaster with tiny crushed shell flecks, warm off white with the faintest pink and blue glints, low contrast, almost empty, even, meant to sit behind text, no objects"
+  },
+  {
+   "id": "set-romance",
+   "kind": "render",
+   "label": "Set romance",
+   "file": "/public/images/assets/sets/set-romance.webp",
+   "thumb": "/public/images/assets/sets/set-romance.webp",
+   "width": 960,
+   "height": 540,
+   "words": "Silk that is not woven yet.",
+   "recipe": "seamless macro texture of raw silk unwinding from cocoons, loose pale threads floating and not yet woven, cream and faint gold, bright even light, airy"
+  },
+  {
+   "id": "set-science",
+   "kind": "render",
+   "label": "Set science",
+   "file": "/public/images/assets/sets/set-science.webp",
+   "thumb": "/public/images/assets/sets/set-science.webp",
+   "width": 960,
+   "height": 540,
+   "words": "A world made of rings, and a sky with a gap left for letters.",
+   "recipe": "macro of precipitate rings growing outward through clear gel, each ring farther from the last by the same ratio, copper red and pale teal mineral bands, tiny crystals along every edge, luminous, seen from directly above"
+  },
+  {
+   "id": "set-silent",
+   "kind": "render",
+   "label": "Set silent",
+   "file": "/public/images/assets/sets/set-silent.webp",
+   "thumb": "/public/images/assets/sets/set-silent.webp",
+   "width": 960,
+   "height": 540,
+   "words": "What shows around the edge of a card.",
+   "recipe": "seamless dark background pattern of branching fungus threads through rich soil, sparse and very low contrast, moss green threads with occasional tiny amber junctions, near-black green ground, hand-inked, flat, no focal point, quiet background texture"
+  },
+  {
+   "id": "set-western",
+   "kind": "render",
+   "label": "Set western",
+   "file": "/public/images/assets/sets/set-western.webp",
+   "thumb": "/public/images/assets/sets/set-western.webp",
+   "width": 960,
+   "height": 540,
+   "words": "A board that wood type has been printed on.",
+   "recipe": "seamless macro texture of white mycelium binding chopped straw, corn husk and wood chips into one solid board, soft velvet surface, cream and straw, bright even light"
+  },
+  {
    "id": "spwashi",
    "kind": "picture",
    "label": "Spwashi",
@@ -5301,6 +5453,39 @@
     "threshold",
     "frame"
    ]
+  },
+  {
+   "id": "stage-foot",
+   "kind": "render",
+   "label": "Stage foot",
+   "file": "/public/images/assets/sets/stage-foot.webp",
+   "thumb": "/public/images/assets/sets/stage-foot.webp",
+   "width": 1232,
+   "height": 328,
+   "words": "The mossy front edge of the stage.",
+   "recipe": "an empty ornamental page frame viewed straight on, perfectly symmetrical, thin border made of theater curtain folds at the top corners, roots and fungus threads along the sides, a mossy stage edge at the bottom, small amber lamps in the four corners, the…"
+  },
+  {
+   "id": "stage-head",
+   "kind": "render",
+   "label": "Stage head",
+   "file": "/public/images/assets/sets/stage-head.webp",
+   "thumb": "/public/images/assets/sets/stage-head.webp",
+   "width": 1232,
+   "height": 300,
+   "words": "Curtains, and a lamp in each corner.",
+   "recipe": "an empty ornamental page frame viewed straight on, perfectly symmetrical, thin border made of theater curtain folds at the top corners, roots and fungus threads along the sides, a mossy stage edge at the bottom, small amber lamps in the four corners, the…"
+  },
+  {
+   "id": "stage-middle",
+   "kind": "render",
+   "label": "Stage middle",
+   "file": "/public/images/assets/sets/stage-middle.webp",
+   "thumb": "/public/images/assets/sets/stage-middle.webp",
+   "width": 1232,
+   "height": 300,
+   "words": "Roots up both sides. It repeats, so the stage can stand any height.",
+   "recipe": "an empty ornamental page frame viewed straight on, perfectly symmetrical, thin border made of theater curtain folds at the top corners, roots and fungus threads along the sides, a mossy stage edge at the bottom, small amber lamps in the four corners, the…"
   },
   {
    "id": "scrap-stick-figure-great-circle",

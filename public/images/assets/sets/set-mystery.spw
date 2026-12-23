@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "set-mystery"
+  description: "More detail than anyone needs, until it matters."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "d2597cb6-8a65-4aad-b211-ef24dc53a47c"
+  prompt: "seamless macro texture of overlapping cicada wings and shed shells, clear membranes with fine branching veins, faint teal and copper, bright even light, delicate rhythm"
+  imported_on: "2026-12-23"
+  composed: "Cropped."
+}
+
+^"usage"{
+  surface: "sets"
+  place: "film"
+  role: "ground"
+  purpose: "The set behind a title card played as mystery."
+  alt_text: "none, a set is decorative"
+  dimensions: { width: 960, height: 540 }
+}
+
+#>wonder_set_mystery
+?["With the title taken away, does the set still name its genre?"]

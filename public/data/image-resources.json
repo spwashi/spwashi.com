@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-23T11:35:08.914Z",
+  "generatedAt": "2026-12-23T11:57:47.289Z",
   "sourceRoot": "/public/images/",
-  "count": 2163,
+  "count": 2181,
   "concepts": [
     "about",
     "algorithm",
@@ -19923,6 +19923,195 @@
       "swapHint": "Use /public/images/assets/scraps/scrap-teal-spiral-blot-thumb.webp when a thumbnail visual needs a stable tracked asset."
     },
     {
+      "id": "film-sets",
+      "title": "Film Sets",
+      "path": "/public/images/assets/sets/film-sets.webp",
+      "directory": "public/images/assets/sets",
+      "format": "webp",
+      "bytes": 150812,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/sets/film-sets.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "set-courtroom",
+      "title": "Set Courtroom",
+      "path": "/public/images/assets/sets/set-courtroom.webp",
+      "directory": "public/images/assets/sets",
+      "format": "webp",
+      "bytes": 18688,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/sets/set-courtroom.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "set-epic",
+      "title": "Set Epic",
+      "path": "/public/images/assets/sets/set-epic.webp",
+      "directory": "public/images/assets/sets",
+      "format": "webp",
+      "bytes": 44502,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/sets/set-epic.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "set-heist",
+      "title": "Set Heist",
+      "path": "/public/images/assets/sets/set-heist.webp",
+      "directory": "public/images/assets/sets",
+      "format": "webp",
+      "bytes": 5066,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/sets/set-heist.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "set-home",
+      "title": "Set Home",
+      "path": "/public/images/assets/sets/set-home.webp",
+      "directory": "public/images/assets/sets",
+      "format": "webp",
+      "bytes": 26628,
+      "role": "image",
+      "concepts": [
+        "home"
+      ],
+      "swapHint": "Use /public/images/assets/sets/set-home.webp when a home visual needs a stable tracked asset."
+    },
+    {
+      "id": "set-horror",
+      "title": "Set Horror",
+      "path": "/public/images/assets/sets/set-horror.webp",
+      "directory": "public/images/assets/sets",
+      "format": "webp",
+      "bytes": 1952,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/sets/set-horror.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "set-musical",
+      "title": "Set Musical",
+      "path": "/public/images/assets/sets/set-musical.webp",
+      "directory": "public/images/assets/sets",
+      "format": "webp",
+      "bytes": 38184,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/sets/set-musical.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "set-mystery",
+      "title": "Set Mystery",
+      "path": "/public/images/assets/sets/set-mystery.webp",
+      "directory": "public/images/assets/sets",
+      "format": "webp",
+      "bytes": 100498,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/sets/set-mystery.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "set-nature",
+      "title": "Set Nature",
+      "path": "/public/images/assets/sets/set-nature.webp",
+      "directory": "public/images/assets/sets",
+      "format": "webp",
+      "bytes": 104030,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/sets/set-nature.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "set-noir",
+      "title": "Set Noir",
+      "path": "/public/images/assets/sets/set-noir.webp",
+      "directory": "public/images/assets/sets",
+      "format": "webp",
+      "bytes": 6046,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/sets/set-noir.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "set-romance",
+      "title": "Set Romance",
+      "path": "/public/images/assets/sets/set-romance.webp",
+      "directory": "public/images/assets/sets",
+      "format": "webp",
+      "bytes": 29024,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/sets/set-romance.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "set-science",
+      "title": "Set Science",
+      "path": "/public/images/assets/sets/set-science.webp",
+      "directory": "public/images/assets/sets",
+      "format": "webp",
+      "bytes": 10194,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/sets/set-science.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "set-silent",
+      "title": "Set Silent",
+      "path": "/public/images/assets/sets/set-silent.webp",
+      "directory": "public/images/assets/sets",
+      "format": "webp",
+      "bytes": 33646,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/sets/set-silent.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "set-western",
+      "title": "Set Western",
+      "path": "/public/images/assets/sets/set-western.webp",
+      "directory": "public/images/assets/sets",
+      "format": "webp",
+      "bytes": 97106,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/sets/set-western.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "stage-foot",
+      "title": "Stage Foot",
+      "path": "/public/images/assets/sets/stage-foot.webp",
+      "directory": "public/images/assets/sets",
+      "format": "webp",
+      "bytes": 35278,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/sets/stage-foot.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "stage-head",
+      "title": "Stage Head",
+      "path": "/public/images/assets/sets/stage-head.webp",
+      "directory": "public/images/assets/sets",
+      "format": "webp",
+      "bytes": 45588,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/sets/stage-head.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "stage-middle",
+      "title": "Stage Middle",
+      "path": "/public/images/assets/sets/stage-middle.webp",
+      "directory": "public/images/assets/sets",
+      "format": "webp",
+      "bytes": 22382,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/sets/stage-middle.webp when a image visual needs a stable tracked asset."
+    },
+    {
       "id": "worktable-folio-on-plan",
       "title": "Worktable Folio On Plan",
       "path": "/public/images/assets/worktable/worktable-folio-on-plan-display.avif",
@@ -24708,6 +24897,17 @@
       "role": "social-card",
       "concepts": [],
       "swapHint": "Use /public/images/routes/film-optics-workbench-og.jpg when a social-card visual needs a stable tracked asset."
+    },
+    {
+      "id": "film-treatment",
+      "title": "Film Treatment",
+      "path": "/public/images/routes/film-treatment-og.jpg",
+      "directory": "public/images/routes",
+      "format": "jpg",
+      "bytes": 228442,
+      "role": "social-card",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/film-treatment-og.jpg when a social-card visual needs a stable tracked asset."
     },
     {
       "id": "folio-mix-resin",

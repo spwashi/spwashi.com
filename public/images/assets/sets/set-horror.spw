@@ -1,0 +1,26 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "set-horror"
+  description: "A lit floor under a door, and someone standing outside it."
+}
+
+^"provenance"{
+  medium: "drawn"
+  tool: "ImageMagick"
+  made_on: "2026-12-23"
+  composed: "Drawn in ImageMagick. No render in it."
+}
+
+^"usage"{
+  surface: "sets"
+  place: "film"
+  role: "ground"
+  purpose: "The set behind a title card played as horror."
+  alt_text: "none, a set is decorative"
+  dimensions: { width: 960, height: 540 }
+}
+
+#>wonder_set_horror
+?["With the title taken away, does the set still name its genre?"]

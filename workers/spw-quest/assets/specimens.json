@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1258,
+  "count": 1259,
   "specimens": [
     {
       "id": "h-capsule",
@@ -4959,6 +4959,11 @@
       "id": "r-5e760d03",
       "source": "routes",
       "line": "reduction[wide]{sit[open]}"
+    },
+    {
+      "id": "r-6c675bd3",
+      "source": "routes",
+      "line": "lore.land[treatment]{ sample; change; return }<2027>"
     },
     {
       "id": "r-6267e1a4",

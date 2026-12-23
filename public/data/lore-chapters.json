@@ -1,0 +1,253 @@
+{
+ "note": "Carried from the published book at lore.land, which owns these words. Refresh with npm run film:treatment -- --from=<checkout>.",
+ "books": [
+  {
+   "number": 1,
+   "title": "Boof and the Boonberry Fool",
+   "first": 1,
+   "last": 13
+  },
+  {
+   "number": 2,
+   "title": "Wonder About Pi(e)",
+   "first": 14,
+   "last": 26
+  }
+ ],
+ "chapters": [
+  {
+   "number": 1,
+   "title": "The Maps That Look Away",
+   "happens": "In which a dog finds an egg the maps will not admit.",
+   "story": "At dawn, Boof digs a warm egg out of a frozen furrow — an unspent wish, humming like a held breath, that every map in Boon.land refuses to write down.",
+   "camera": "dog-height at the bottom of a dug furrow, nose a breath from the shell",
+   "light": "first grey dawn over a frost-white field; the only warm light leaks up out of the hole",
+   "href": "/book/chapter/01/"
+  },
+  {
+   "number": 2,
+   "title": "The Grove Answers a Beat Late",
+   "happens": "In which the grove answers a beat late, and will not swear to it.",
+   "story": "The grove repeats the egg a beat late — the wish rehearsing futures it has not decided to grant.",
+   "camera": "belly-low in old leaves at the clearing's rim, ears up, one paw lifted mid-step",
+   "light": "green noon strained through canopy; brighter rings where the air itself is rehearsing",
+   "href": "/book/chapter/02/"
+  },
+  {
+   "number": 3,
+   "title": "A Discount Genie on the Salt-Whale Roads",
+   "happens": "In which two roads claim the same step.",
+   "story": "Where two old routes want to be one turn, Boof digs up a Discount Genie who can grant anything — except see what she wants.",
+   "camera": "nose an inch off the ground where the flats begin, one print deep in the crust",
+   "light": "last level amber; every ridge of sand throws a long teal shadow; faint answering glow under the grains",
+   "href": "/book/chapter/03/"
+  },
+  {
+   "number": 4,
+   "title": "The Largest Key Ever Cut",
+   "happens": "In which keys are filed smaller, and none of them fit.",
+   "story": "No law on the hill covers the egg — a wish is the largest key ever cut, and Mr. BaneWAP wants it filed, appraised, and auctioned to himself.",
+   "camera": "under the council table on the windy hilltop, looking between muddy delegate boots and the Genie's neatly folded travel slippers",
+   "light": "split sky overhead — warm gold sunbreak dawnward, cold teal squall rushing from the far ridge; the table straddles the seam",
+   "href": "/book/chapter/04/"
+  },
+  {
+   "number": 5,
+   "title": "The Crickets Who Hush at a Lie",
+   "happens": "In which two slips try to be one harvest.",
+   "story": "Two claims pull at one warm egg until the floor itself parts — and the crack beneath the hall is still singing the price of a grand wish granted centuries ago.",
+   "camera": "on a counting-room stool's crossbar, chin at cedar desk height, where the vellum spread fills the field of view",
+   "light": "wide calm afternoon sunlight through clean arched windows; on the sunlit page, one hairline of pure dark that light refuses to cross",
+   "href": "/book/chapter/05/"
+  },
+  {
+   "number": 6,
+   "title": "Forgiven into Glass",
+   "happens": "In which glass shows a light it does not own.",
+   "story": "In a labyrinth of lantern-light, Mr. BoonWAP — a warm pie who serves himself and is never smaller — asks Boof the one question she cannot answer yet.",
+   "camera": "at the curb of a crooked street-corner, shoulder leaning against a bronze lamp post that is warm where it was once dented",
+   "light": "deep blue dusk; every lantern along the winding alleys glows from a pane of old-impact glass; long gold reflections across wet stones",
+   "href": "/book/chapter/06/"
+  },
+  {
+   "number": 7,
+   "title": "The Shadow Price",
+   "happens": "In which an oath is paid in fruit.",
+   "story": "At the market stone Boof swears the only oath a wish allows: to spend it when the want is true — and learns the shadow price, that every spent wish owes a coincidence to a stranger.",
+   "camera": "pressed in among market-day knees, rough wool skirts, and wicker baskets, eye-level with the oath stone's worn top",
+   "light": "hard honest noon on the open square; the pressed paw and crushed fruit in bright focus, while an unnatural long shadow reaches into an alley",
+   "href": "/book/chapter/07/"
+  },
+  {
+   "number": 8,
+   "title": "The Well That Brings Up Faces",
+   "happens": "In which water keeps a face without stealing it.",
+   "story": "At a tavern leaning over a well that folds every face it has held, the Genie prices wishes for locals — and Boof's small asks come back unpriceable.",
+   "camera": "front paws propped on the mossy granite well-coping under the tavern's leaning floorboards, nose a breath from still black water",
+   "light": "tavern lamplight spilling through gaps in the floor above; the water reflects not tonight's lamps but earlier lamps, and under them, layered faces from other years",
+   "href": "/book/chapter/08/"
+  },
+  {
+   "number": 9,
+   "title": "Eight Honks and a Turnip",
+   "happens": "In which the ninth honk is missing, and warms.",
+   "story": "On the ridge, eight honks lie out as shards of sound — and the pieces assemble into a shape with one hole, exactly egg-sized.",
+   "camera": "crouched on a high roof-ridge beside a cold stone chimney, paws gripping the slate, watching the Fool lay out glowing shards in a crescent",
+   "light": "deep violet evening; eight curved shards glow gold on the slate, each humming a different old story",
+   "href": "/book/chapter/09/"
+  },
+  {
+   "number": 10,
+   "title": "Nothing Painted, Nothing Glued",
+   "happens": "In which a hall tells the truth with its weight.",
+   "story": "In Bone.land's timber hall, a pie of clean-boiled honesty sets the Egg on the great frame and listens to what it will bear — and the answer, rung through every beam, ends BaneWAP's patience: the smallest wishes have the longest arcs.",
+   "camera": "at the foot of the monumental great frame between two massive limestone anchor stones, looking up along a rising truss chord",
+   "light": "clean white-gold morning sun behind the structure; a veil of fine sawdust shaking off the high beams in backlit sheets; the bone-timbers themselves matte, honest, and calm",
+   "href": "/book/chapter/10/"
+  },
+  {
+   "number": 11,
+   "title": "The Crown Was Wasps",
+   "happens": "In which a garden blooms before its seed arrives.",
+   "story": "BaneWAP seizes the egg and wishes huge — and the wish grants at once, minimum-viable, an empire hollow as a rented crown.",
+   "camera": "dog-height on the road out of Bone.land, the feed-sack sling suddenly light, BaneWAP's banker-crust silhouette only a few paces off, the egg in his tin lockbox",
+   "light": "clean morning light going strange at the edges, as if the sky were being rented",
+   "href": "/book/chapter/11/"
+  },
+  {
+   "number": 12,
+   "title": "One Furrow Kept Open",
+   "happens": "In which rivers meet and remember their names.",
+   "story": "Boof finally knows her wish, and it is small: one warm furrow kept open, always, for whatever arrives next without a receipt.",
+   "camera": "on the low timber plank bridge spanning the meeting of waters, muzzle rested over the rail, the warm egg in its feed-sack sling between her paws",
+   "light": "late afternoon gold; the joined river runs two-toned past the piers — deep berry-purple water and pale chalk-white water sharing a single bed, the seam dancing with golden spray without blending into mud",
+   "href": "/book/chapter/12/"
+  },
+  {
+   "number": 13,
+   "title": "The Blank Last Line",
+   "happens": "In which the last door is shaped like a shell, and stays open.",
+   "story": "The spent wish sounds as the ninth honk; the maps take the ink at last, and the empty shell waits beside a blank last line — for the next wish, and for whoever is coming to make it.",
+   "camera": "standing at the threshold of the circular archive rotunda, looking down a wide central aisle toward a single desk in a shaft of starlight, the egg's song swelling in the sling",
+   "light": "night interior with high arched windows; one clean lane of starlight falls through the roof oculus onto the center desk, while the far door shines with golden dawn from within",
+   "href": "/book/chapter/13/"
+  },
+  {
+   "number": 14,
+   "title": "The Thursday Nobody Kept",
+   "happens": "In which a day goes missing from the week, and the field keeps it anyway.",
+   "story": "The Genie's price comes due: a Thursday goes missing from every person's week but not from the field — and on the day nobody kept, Boof finds someone standing under the hat.",
+   "camera": "nose-height at the foot of a farmhouse kitchen door in deep frost, the yard behind empty",
+   "light": "flat blue pre-dawn; no lamp in any window, no smoke from any chimney",
+   "href": "/book/chapter/14/"
+  },
+  {
+   "number": 15,
+   "title": "Pupil, Parcel, or Door",
+   "happens": "In which one stranger is written down three ways, and all three are right.",
+   "story": "A straight line across Boon.land comes out at Bonk City's parcel gate, where a porter holds off a storm for a stranger — and by morning three honest records disagree about what came through.",
+   "camera": "a dog's height in a curving back lane of Bonk City at dusk, the low parcel gate ahead in the old wall",
+   "light": "storm dusk, green-black sky; lamplight in leaning panes; one bronze post standing bolt upright among the leaning ones",
+   "href": "/book/chapter/15/"
+  },
+  {
+   "number": 16,
+   "title": "Behind the Baize Curtain",
+   "happens": "In which Boof wears the chosen title for one supper, and the figure dries plates behind the curtain beside the unnamed washer-up.",
+   "story": "Boof wears the city's chosen title for one supper at Mr. BoonWAP's long table, while behind the baize curtain the unnamed figure dries plates beside the washer-up nobody has asked the name of.",
+   "camera": "chin resting on the edge of a long trestle table spread with coarse linen, a heavy brass marker gleaming beside a clean saucer",
+   "light": "late afternoon winter light pouring through plaza lanterns onto warm crust and polished brass",
+   "href": "/book/chapter/16/"
+  },
+  {
+   "number": 17,
+   "title": "Payable on Arrival",
+   "happens": "In which clerks file answers before anyone asks a question, and an unspent coincidence turns up as a form nobody owns.",
+   "story": "In the checkered inquiry pavilion, clerks file every answer before anyone poses a question, and an unspent coincidence from the market stone turns up in a tray nobody owns.",
+   "camera": "across a checkered black-and-white stone pavilion floor swept by hilltop cross-breeze dust",
+   "light": "bright cool winter morning slanting between open timber pillars onto stacked blotter pads",
+   "href": "/book/chapter/17/"
+  },
+  {
+   "number": 18,
+   "title": "Flour in the Bell-Tower",
+   "happens": "In which one misplaced step fills the belfry with flour, and the city’s loudest bell strikes in white silence.",
+   "story": "Up steep wooden stairs dusted in feast flour, one misplaced step lifts a white cloud that muffles Bonk City's loudest bell into an irreversible hush.",
+   "camera": "looking up a steep spiraling oak stairway dusted white with bakery flour toward slatted belfry louvres",
+   "light": "sharp shafts of low amber afternoon sun slicing through suspended flour dust",
+   "href": "/book/chapter/18/"
+  },
+  {
+   "number": 19,
+   "title": "The Snails Who Ate the Prices",
+   "happens": "In which glaziers chalk rising tariffs onto every pane while pane-snails slowly graze the prices back to clear glass.",
+   "story": "In Bonk City's glaziers' alley, chalk tariffs tick upward for every unbroken hour a pane survives — until an apprentice risks his thumb on a clouded sash and pane-snails graze the rest back into clear glass.",
+   "camera": "looking down a narrow curving alley lined with wooden easels holding framed panes of reclaimed Bonk glass",
+   "light": "late afternoon lantern glow catching beveled edges and splintering slightly at chalked corners",
+   "href": "/book/chapter/19/"
+  },
+  {
+   "number": 20,
+   "title": "Every Third Chime",
+   "happens": "In which two canal gates share a swollen sill by taking turns every third chime, while Mr. BaneWAP tastes bitter jam.",
+   "story": "At a swollen canal lock where sweetened brine meets bitter orchard runoff, the gates learn to share one chamber by taking turns every third chime — while a dry-bank mime and a re-sweetened Mr. BaneWAP test where courtesy ends.",
+   "camera": "waterline beside a stone canal lock chamber where two differently coloured streams press against swollen oak gates",
+   "light": "late afternoon winter amber skimming across berry-dark brine on one side and pale bitter runoff on the other",
+   "href": "/book/chapter/20/"
+  },
+  {
+   "number": 21,
+   "title": "Fourteen Inches Off the Cobbles",
+   "happens": "In which the whole city is read from fourteen inches above the cobblestones, where crumbs tell what tall tables hide.",
+   "story": "Read strictly from fourteen inches off the cobblestones, Bonk City's warm wet rings, dropped berry crumbs, boot polish, and grate steam tell the whole civic plot tall tables hide.",
+   "camera": "fourteen inches above wet cobblestones looking down a busy adult guild lane of boots, wheel-rims, iron grates, and sky-bright puddles",
+   "light": "low winter sun glancing across wet paving slabs and rising warm mist from cellar grates",
+   "href": "/book/chapter/21/"
+  },
+  {
+   "number": 22,
+   "title": "The Chute That Delivers Descriptions",
+   "happens": "In which parcels slide down a copper chute as descriptions of someone else’s bundle while receipts blow up the return duct.",
+   "story": "Behind the guild basements, a sloped copper parcel chute turns every bundle into a description of what someone else packed — so the Boonberry Fool shares a word with Boof and the porter carries the warm tin by hand.",
+   "camera": "inside a low stone cellar beside a wide sloped copper chute riveted behind the bakehouse kitchens",
+   "light": "warm copper reflections from a hanging tallow lamp, static sparks tiny along sliding parcel twine",
+   "href": "/book/chapter/22/"
+  },
+  {
+   "number": 23,
+   "title": "Pi at the Night School",
+   "happens": "In which grown-ups gather by tallow light to measure a circle with string and dividers that refuses to close evenly.",
+   "story": "After the day's work, grown-up porters, lamplighters, and laundresses gather by tallow light to measure a pie tin with string and dividers — refusing to fudge the stubborn sliver while hallway rumours of Gravy Davis steady their hands.",
+   "camera": "inside a warm lantern-lit adult night-school room after dark, looking down a long oak bench crowded with workers' elbows, pies, chalk, and wooden rulers",
+   "light": "amber tallow lamps hanging low over a dark slate board, dust motes and rosin drifting in warm gold air",
+   "href": "/book/chapter/23/"
+  },
+  {
+   "number": 24,
+   "title": "Four Windows in One Wall",
+   "happens": "In which four masking shutters prove four opposite laws until two open at once and show the unbroken courtyard.",
+   "story": "Four judges peer through four masking shutters cut in the same wall and prove four cleanly opposite laws — until a hesitating clerk and Boof's shoulder open two shutters at once.",
+   "camera": "inside a wooden judging gallery divided into four narrow booths overlooking one sunlit winter courtyard through four small masking shutters",
+   "light": "bright sharp winter sun sliced into four distinct squares on the booth floor",
+   "href": "/book/chapter/24/"
+  },
+  {
+   "number": 25,
+   "title": "The Clowns Wait Politely",
+   "happens": "In which every unfinished ingredient from the season simmers under one bakehouse vault while hungry clowns wait politely outside.",
+   "story": "Inside Bonk City's crowded bakehouse vault, every unfinished ingredient from Book Two simmers under one brick arch while hungry clowns wait with startling politeness outside the doors.",
+   "camera": "inside a crowded domed brick bakehouse vault glowing with twin oak-fired hearth arches",
+   "light": "rich orange-gold ember light pouring off brick domes through thick amber berry steam",
+   "href": "/book/chapter/25/"
+  },
+  {
+   "number": 26,
+   "title": "The Feast of the Uneven Slice",
+   "happens": "In which Bonk City’s Great Table gathers every voice, exactly one slice spills, and the ring closes whole without resetting.",
+   "story": "At the Turning of the Year, Bonk City's Great Table spans plaza, gate, and river mist — and asks for exactly one spill so an unclosed circle can turn onward without resetting.",
+   "camera": "looking along Bonk City's Great Table stretched end-to-end from the plaza past the parcel gate out into the twilight river mist",
+   "light": "hundreds of amber lanterns warming deep teal winter dusk; confetti of voided paper slips glinting in the breeze",
+   "href": "/book/chapter/26/"
+  }
+ ]
+}

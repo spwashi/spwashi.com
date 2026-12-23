@@ -140,6 +140,7 @@
     "icons:pwa:check": "node scripts/generate-pwa-icons.mjs --check",
     "images:manifest": "node scripts/image-resource-manifest.mjs",
     "newyear:branch": "node scripts/generate-year-branch.mjs",
+    "film:treatment": "node scripts/generate-film-treatment.mjs",
     "image:shelf": "node scripts/generate-reference-shelf.mjs",
     "images:provenance": "node scripts/image-provenance-index.mjs",
     "manifest": "node scripts/generate-route-runtime-manifest.mjs && node scripts/generate-site-search-index.mjs && npm run manifest:expressions",

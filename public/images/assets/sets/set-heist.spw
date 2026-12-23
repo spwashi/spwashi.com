@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "set-heist"
+  description: "A floor plan on blue paper, every wall with a door in it."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "3d2e5044-f867-4e1e-ace4-ee22ca863b8f"
+  prompt: "very quiet pale ground of fine lime plaster with tiny crushed shell flecks, warm off white with the faintest pink and blue glints, low contrast, almost empty, even, meant to sit behind text, no objects"
+  imported_on: "2026-12-23"
+  composed: "Plaster tinted blue; the grid and the walls are drawn over it in ImageMagick."
+}
+
+^"usage"{
+  surface: "sets"
+  place: "film"
+  role: "ground"
+  purpose: "The set behind a title card played as heist."
+  alt_text: "none, a set is decorative"
+  dimensions: { width: 960, height: 540 }
+}
+
+#>wonder_set_heist
+?["With the title taken away, does the set still name its genre?"]

@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "set-science"
+  description: "A world made of rings, and a sky with a gap left for letters."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "12371d3f-2691-4dcb-bfdb-c8dc0497d530"
+  prompt: "macro of precipitate rings growing outward through clear gel, each ring farther from the last by the same ratio, copper red and pale teal mineral bands, tiny crystals along every edge, luminous, seen from directly above"
+  imported_on: "2026-12-23"
+  composed: "The rings are wrapped on a disc and lit from one side; the stars are placed in ImageMagick."
+}
+
+^"usage"{
+  surface: "sets"
+  place: "film"
+  role: "ground"
+  purpose: "The set behind a title card played as science."
+  alt_text: "none, a set is decorative"
+  dimensions: { width: 960, height: 540 }
+}
+
+#>wonder_set_science
+?["With the title taken away, does the set still name its genre?"]

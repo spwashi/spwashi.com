@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "set-romance"
+  description: "Silk that is not woven yet."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "abe58bae-33a5-4132-b11b-e91ad3b7ae30"
+  prompt: "seamless macro texture of raw silk unwinding from cocoons, loose pale threads floating and not yet woven, cream and faint gold, bright even light, airy"
+  imported_on: "2026-12-23"
+  composed: "Cropped."
+}
+
+^"usage"{
+  surface: "sets"
+  place: "film"
+  role: "ground"
+  purpose: "The set behind a title card played as romance."
+  alt_text: "none, a set is decorative"
+  dimensions: { width: 960, height: 540 }
+}
+
+#>wonder_set_romance
+?["With the title taken away, does the set still name its genre?"]

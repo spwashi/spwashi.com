@@ -1,0 +1,566 @@
+/* ==========================================================================
+   components/title-cards.css
+   --------------------------------------------------------------------------
+   One title and one line, set the way thirteen kinds of film would set them.
+
+     .title-card[data-genre]     16 by 9; everything inside is in cqi
+       ::before                  the set: a material, cropped and lit
+       .title-card__title        the title, a span for each word
+       .title-card__line         what happens, in a line; only on a big card
+     .title-card-row             a few cards side by side
+
+   The words never change, only the way they are set. A genre is known by one
+   convention, played straight: a lower third, a flight of stairs, wood type, a
+   floor plan, a numbered page. data-visit="returned" is the genre's second
+   turn, in Book Two: the same set seen from the other side.
+
+   Which chapter is cast as what lives in js/semantic/title-cards.js.
+   ========================================================================== */
+
+@layer components {
+  .title-card {
+    --ink: #f5ecd8;
+    --low: 5cqi;
+    container: title-card / inline-size;
+    position: relative;
+    isolation: isolate;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: clip;
+    background: #0b0d10;
+    color: var(--ink);
+    font-family: var(--site-display-font, Georgia, serif);
+    font-optical-sizing: auto;
+    text-decoration: none;
+  }
+
+  /* The set. A wall of cards reads thirteen of them from one strip; a card that
+     is alone brings its own, larger, in --set. */
+  .title-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      var(--set, none) center / cover,
+      url("/public/images/assets/sets/film-sets.webp") 0 calc(var(--frame, 0) * 100% / 12) / 100% auto;
+  }
+
+  .title-card[data-visit="returned"]::before { scale: -1 1; }
+
+  /* Cards standing in a row, as outside a theater. */
+  .title-card-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: clamp(0.6rem, 1.6vw, 1rem);
+  }
+
+  .title-card-row .title-card { border-radius: 0.2rem; }
+
+  .title-card__title,
+  .title-card__line {
+    position: absolute;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .title-card__title { line-height: 0.96; }
+  .title-card__line { font-size: 3cqi; line-height: 1.3; }
+
+  @container title-card (max-width: 24rem) {
+    .title-card__line { display: none; }
+  }
+
+  .title-card[data-genre="nature"] { --frame: 0; }
+  .title-card[data-genre="musical"] { --frame: 1; }
+  .title-card[data-genre="western"] { --frame: 2; }
+  .title-card[data-genre="heist"] { --frame: 3; }
+  .title-card[data-genre="courtroom"] { --frame: 4; }
+  .title-card[data-genre="romance"] { --frame: 5; }
+  .title-card[data-genre="noir"] { --frame: 6; }
+  .title-card[data-genre="horror"] { --frame: 7; }
+  .title-card[data-genre="mystery"] { --frame: 8; }
+  .title-card[data-genre="silent"] { --frame: 9; }
+  .title-card[data-genre="epic"] { --frame: 10; }
+  .title-card[data-genre="home"] { --frame: 11; }
+  .title-card[data-genre="science"] { --frame: 12; }
+
+  /* nature film: the picture does the work, and a caption keeps low */
+  .title-card[data-genre="nature"] {
+    & .title-card__title {
+      inset: auto auto 11.4cqi 0;
+      max-inline-size: 84cqi;
+      white-space: nowrap;
+      padding: 1.5cqi 3.4cqi 1.7cqi var(--low);
+      background: #12332a;
+      font-size: 5.2cqi;
+      font-weight: 480;
+    }
+
+    & .title-card__line {
+      inset: calc(100% - 11.4cqi) auto auto 0;
+      max-inline-size: 66cqi;
+      padding: 1cqi 3.4cqi 1.1cqi var(--low);
+      background: #f2ead2;
+      color: #1d2a22;
+      font-size: 2.6cqi;
+      font-style: italic;
+      line-height: 1.25;
+    }
+
+    &[data-visit="returned"] .title-card__title { inset-inline: auto 0; padding-inline: 3.4cqi var(--low); }
+    &[data-visit="returned"] .title-card__line { inset-inline: auto 0; padding-inline: 3.4cqi var(--low); }
+
+    @container title-card (max-width: 24rem) {
+      & .title-card__title { inset-block-end: 6cqi; max-inline-size: 97cqi; font-size: min(6.6cqi, 156cqi / var(--letters)); }
+    }
+  }
+
+  /* musical: every word stands on its own stair */
+  .title-card[data-genre="musical"] {
+    & .title-card__title {
+      inset: auto 0 0;
+      display: flex;
+      align-items: flex-end;
+      font-size: calc(33cqi / (var(--words) + 0.6));
+      font-weight: 720;
+      line-height: 1;
+    }
+
+    & .word {
+      flex: 1 1 auto;
+      box-sizing: border-box;
+      block-size: calc(11cqi + var(--i) * 30cqi / var(--words));
+      padding: 1.6cqi 1.1cqi 0;
+      border-block-start: 0.7cqi solid #f0b24a;
+      background: linear-gradient(#4a1838, #2a0e2a);
+      text-align: center;
+    }
+
+    & .word:nth-child(even) { background: linear-gradient(#5d1f3f, #35122f); }
+
+    & .title-card__line {
+      inset: 5cqi auto auto var(--low);
+      max-inline-size: 44cqi;
+      font-style: italic;
+    }
+
+    &[data-visit="returned"] .word { block-size: calc(11cqi + (var(--words) - 1 - var(--i)) * 30cqi / var(--words)); }
+    &[data-visit="returned"] .title-card__line { inset-inline: auto var(--low); text-align: end; }
+  }
+
+  /* western: wood type, cut to fill the measure */
+  .title-card[data-genre="western"] {
+    --ink: #38190b;
+
+    & .title-card__title { inset: 0; overflow: hidden; clip-path: inset(50%); }
+
+    & .title-card__poster {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      font-family: inherit;
+      font-weight: 800;
+    }
+
+    & .title-card__poster text { fill: var(--ink); }
+    & .title-card__poster .red { fill: #97260f; }
+    & .title-card__poster .catch { font-weight: 640; font-style: italic; }
+    & .title-card__poster path { fill: none; stroke: var(--ink); stroke-width: 0.7; }
+
+    & .title-card__line {
+      inset: auto var(--low) 1.9cqi;
+      font-size: 2.3cqi;
+      font-weight: 640;
+      text-align: center;
+    }
+  }
+
+  /* heist: the plan. Dashed, because nobody has done it yet */
+  .title-card[data-genre="heist"] {
+    font-family: var(--site-mono-font, monospace);
+
+    & .title-card__route {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+    }
+
+    & .title-card__route path {
+      fill: none;
+      stroke: #f3e7a6;
+      stroke-width: 0.8;
+      stroke-dasharray: 2.4 1.9;
+    }
+
+    & .title-card__title { inset: 0; counter-reset: stop; line-height: 1; }
+
+    & .stop {
+      position: absolute;
+      inset: calc(var(--y) * 1%) auto auto calc(var(--x) * 1%);
+      display: flex;
+      align-items: center;
+      gap: 1.2cqi;
+      padding-inline-end: 1.2cqi;
+      background: #1c4a80;
+      font-size: 4.7cqi;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    & .stop::before {
+      counter-increment: stop;
+      content: counter(stop);
+      display: grid;
+      place-items: center;
+      inline-size: 1.45em;
+      block-size: 1.45em;
+      border-radius: 50%;
+      background: #f3e7a6;
+      color: #143a68;
+      font-size: 0.8em;
+    }
+
+    & .title-card__line {
+      inset: auto 0 0;
+      padding: 1cqi var(--low) 1.2cqi;
+      background: #143a68;
+      font-size: 2.2cqi;
+    }
+  }
+
+  /* courtroom: a numbered page, and the chapter goes in as an exhibit */
+  .title-card[data-genre="courtroom"] {
+    --ink: #22252b;
+    --rule: 5cqi;
+    font-family: var(--site-mono-font, monospace);
+
+    & .title-card__title,
+    & .title-card__line {
+      inset-inline: 15cqi 5cqi;
+      font-size: 3.6cqi;
+      line-height: var(--rule);
+      text-wrap: wrap;
+    }
+
+    & .title-card__title {
+      inset-block-start: calc(2.4cqi + var(--rule) * 2);
+      font-size: 4.2cqi;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+
+    & .title-card__line { inset-block-start: calc(2.4cqi + var(--rule) * 5); font-size: 2.9cqi; }
+
+    /* The margin: ten numbers and a double line. */
+    & .title-card__title::before {
+      content: "1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 10";
+      position: absolute;
+      inset: calc(var(--rule) * -2) auto auto -13cqi;
+      inline-size: 8cqi;
+      border-inline-end: 0.9cqi double #b5573f;
+      padding-inline-end: 1.6cqi;
+      color: #5b5c60;
+      font-size: 2.7cqi;
+      font-weight: 400;
+      line-height: var(--rule);
+      text-align: end;
+      white-space: pre;
+    }
+
+    &::after {
+      content: "Exhibit " attr(data-chapter);
+      position: absolute;
+      inset: auto 6cqi 5cqi auto;
+      padding: 1cqi 2.4cqi;
+      border: 0.6cqi solid #9c2b1a;
+      border-radius: 0.8cqi;
+      color: #9c2b1a;
+      font-size: 4.2cqi;
+      font-weight: 700;
+      line-height: 1.1;
+      text-transform: uppercase;
+      rotate: -4deg;
+    }
+
+    &[data-visit="returned"]::after { rotate: 3deg; }
+  }
+
+  /* romance: two halves, each leaning toward the other */
+  .title-card[data-genre="romance"] {
+    --ink: #6b1830;
+
+    & .title-card__title {
+      inset: 0;
+      font-size: 10.6cqi;
+      font-style: italic;
+      font-weight: 420;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    & .half { position: absolute; white-space: nowrap; }
+    & .half:first-child { inset: 14cqi auto auto 7cqi; }
+    & .half:last-child { inset: 25.5cqi 7cqi auto auto; }
+
+    &[data-visit="returned"] .half:first-child { inset-inline: auto 7cqi; }
+    &[data-visit="returned"] .half:last-child { inset-inline: 7cqi auto; }
+
+    & .title-card__line {
+      inset: auto 0 5cqi;
+      font-size: 3.1cqi;
+      text-align: center;
+    }
+  }
+
+  /* noir: the title keeps out of the light */
+  .title-card[data-genre="noir"] {
+    & .title-card__title {
+      inset: auto auto 12.5cqi var(--low);
+      max-inline-size: 54cqi;
+      font-size: 11.4cqi;
+      font-style: italic;
+      font-weight: 640;
+      letter-spacing: -0.03em;
+      line-height: 0.84;
+    }
+
+    & .title-card__line {
+      inset: auto auto 4cqi var(--low);
+      max-inline-size: 56cqi;
+      font-family: var(--site-mono-font, monospace);
+      font-size: 2.2cqi;
+    }
+
+    &[data-visit="returned"] .title-card__title { inset-inline: auto var(--low); text-align: end; }
+    &[data-visit="returned"] .title-card__line { inset-inline: auto var(--low); text-align: end; }
+
+    @container title-card (max-width: 24rem) {
+      & .title-card__title { inset-block-end: 5cqi; font-size: 12cqi; }
+    }
+  }
+
+  /* horror: nearly nothing, and someone outside the door */
+  .title-card[data-genre="horror"] {
+    --ink: #d8ccb6;
+
+    & .title-card__title {
+      inset: 17cqi 0 auto;
+      padding-inline-start: 0.5em;
+      font-size: max(3cqi, 0.72rem);
+      letter-spacing: 0.5em;
+      line-height: 1.7;
+      text-align: center;
+      text-transform: lowercase;
+    }
+
+    & .title-card__line {
+      inset: 27cqi 0 auto;
+      font-size: 2.3cqi;
+      font-style: italic;
+      text-align: center;
+    }
+
+    @container title-card (max-width: 24rem) {
+      & .title-card__title { inset-block-start: 11cqi; padding-inline: calc(9cqi + 0.4em) 9cqi; letter-spacing: 0.4em; }
+    }
+  }
+
+  /* mystery: a small label, and a glass held over part of it */
+  .title-card[data-genre="mystery"] {
+    --ink: #241a12;
+
+    & .title-card__title {
+      inset: 7cqi auto auto var(--low);
+      box-sizing: border-box;
+      max-inline-size: 41cqi;
+      padding: 1.8cqi 2.4cqi 2cqi;
+      border-inline-start: 0.8cqi solid #8c2f1b;
+      background: #f6efdc;
+      font-size: 5cqi;
+      font-weight: 560;
+      line-height: 1.05;
+    }
+
+    & .title-card__line {
+      inset: auto auto 6cqi var(--low);
+      box-sizing: border-box;
+      max-inline-size: 38cqi;
+      padding: 1.4cqi 2.4cqi;
+      background: #f6efdc;
+      font-size: 2.6cqi;
+    }
+
+    &::after {
+      content: attr(data-title);
+      position: absolute;
+      inset: 5.6cqi 4cqi auto auto;
+      box-sizing: border-box;
+      inline-size: 45cqi;
+      block-size: 45cqi;
+      padding-block-start: 10cqi;
+      overflow: clip;
+      border: 2cqi solid #2a1a10;
+      border-radius: 50%;
+      background: #f6efdc;
+      font-size: 24cqi;
+      font-weight: 560;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      text-indent: -0.62em;
+      white-space: nowrap;
+    }
+
+    &[data-visit="returned"] .title-card__title,
+    &[data-visit="returned"] .title-card__line { inset-inline: auto var(--low); }
+    &[data-visit="returned"]::after { inset-inline: 4cqi auto; text-indent: -2.1em; }
+
+    @container title-card (max-width: 24rem) {
+      & .title-card__title { font-size: 6cqi; }
+    }
+  }
+
+  /* silent film: a card between two pictures */
+  .title-card[data-genre="silent"] {
+    --panel: #0f1512;
+
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 4cqi;
+      border: 1cqi double var(--ink);
+      background: var(--panel);
+      outline: 0.35cqi solid var(--ink);
+      outline-offset: -2.6cqi;
+    }
+
+    & .title-card__title {
+      inset: 0 13cqi;
+      display: grid;
+      align-content: center;
+      justify-content: center;
+      font-size: 7.4cqi;
+      font-style: italic;
+      font-weight: 460;
+      line-height: 1.12;
+      text-align: center;
+    }
+
+    & .word { display: contents; }
+    & .title-card__title { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.26em; }
+
+    & .title-card__line {
+      inset: auto 13cqi 10cqi;
+      font-size: 2.7cqi;
+      text-align: center;
+    }
+
+    /* Book Two sets it in flour: the same card, white. */
+    &[data-visit="returned"] { --ink: #2b2a24; --panel: #f4efe3; }
+  }
+
+  /* epic: cut in stone, with room on both sides for the army */
+  .title-card[data-genre="epic"] {
+    --ink: #4a3520;
+
+    & .title-card__title {
+      inset: 13cqi 0 auto;
+      box-sizing: border-box;
+      min-block-size: 23cqi;
+      display: grid;
+      place-content: center;
+      padding: 2.4cqi 10cqi 2cqi;
+      border-block: 0.9cqi solid #a98f68;
+      background: linear-gradient(#e6dabd, #cdbb95);
+      font-size: 8cqi;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      line-height: 1.02;
+      text-align: center;
+      text-shadow: 0 0.16cqi 0 #fff7e0;
+      text-transform: uppercase;
+    }
+
+    & .word { display: inline; }
+    & .title-card__title { display: block; }
+
+    & .title-card__line {
+      inset: auto 0 3.4cqi;
+      inline-size: fit-content;
+      max-inline-size: 76cqi;
+      margin-inline: auto;
+      padding: 0.9cqi 2.6cqi;
+      background: #e6dabd;
+      font-size: 2.6cqi;
+      text-align: center;
+    }
+  }
+
+  /* home movie: a square picture and the date in the corner. Captions carry their
+     own black, so the picture can be any brightness */
+  .title-card[data-genre="home"] {
+    font-family: var(--site-mono-font, monospace);
+
+    /* Three quarters as wide as the card, so its strip is drawn a third larger. */
+    &::before { inset-inline: 12.5cqi; border-radius: 3cqi; background-position: center, 50% calc(var(--frame) * 100% / 12); background-size: cover, 133.34% auto; }
+
+    & .title-card__title {
+      inset: auto auto 11.5cqi 16.4cqi;
+      max-inline-size: 58cqi;
+      padding: 0.7cqi 1.4cqi;
+      background: #0b0d10;
+      font-size: 5cqi;
+      font-weight: 700;
+      line-height: 1.24;
+      text-transform: uppercase;
+    }
+
+    & .title-card__line {
+      inset: 5cqi auto auto 16.4cqi;
+      max-inline-size: 58cqi;
+      padding: 0.9cqi 1.4cqi;
+      background: #0b0d10;
+      font-size: 2.2cqi;
+      line-height: 1.5;
+    }
+
+    &::after {
+      content: attr(data-stamp);
+      position: absolute;
+      inset: auto 16cqi 4cqi auto;
+      padding: 0.4cqi 1cqi;
+      background: #0b0d10;
+      color: #ffb347;
+      font-size: 3.4cqi;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+  }
+
+  /* science fiction: letters set far apart, over a very large thing */
+  .title-card[data-genre="science"] {
+    & .title-card__title {
+      inset: 9cqi 0 auto;
+      padding-inline: 8cqi calc(8cqi - 0.62em);
+      font-size: 5.8cqi;
+      font-weight: 260;
+      letter-spacing: 0.62em;
+      line-height: 1.56;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    & .title-card__line {
+      inset: auto auto 5cqi var(--low);
+      max-inline-size: 28cqi;
+      font-size: 2.4cqi;
+    }
+
+    &[data-visit="returned"] .title-card__line { inset-inline: auto var(--low); text-align: end; }
+  }
+}
