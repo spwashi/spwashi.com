@@ -31,6 +31,16 @@ App commits land in the app's own repository first, one piece at a time, each lo
 
 Smaller things seen and not done: about sixty tool rules still name the browser's own monospace and not the page's; a kept settings document that names a table wins over the tray at the next load; at 320 by 640 the open tray covers most of the line; the tray, the faces and the pictures have not been looked at in Safari, in Firefox or on a real phone; the book face and loose words have no painted-contrast reading yet.
 
+## FS7, worked out (2026-12-23, nothing written yet)
+
+- **The word is `yours`.** `TABLES` stays the five drawn ones, which tests hold to their files; the look's choice becomes those plus `yours`.
+- **Ways in:** let a picture go on the table button or the open tray; a sixth column in the tray, dashed with a plus until there is one; paste while the tray is open. Let go on the canvas, a picture still goes to a word.
+- **Graded, not washed.** Its brightness is squeezed into the band the measured tables sit in (relative luminance at most .048 under pale ink, at least .58 under dark), whichever is nearer. Hue is kept and contrast is never stretched, so a quiet picture passes through unchanged.
+- **The mat is the same picture at full strength, and the table is it quieted.** So a render with a decorated edge works as a frame with no build.
+- **One that was made to repeat, repeats:** opposite edges are compared, and one press in the tray changes it.
+- **Kept in this browser** as two files, as given and as graded, with a few colors beside them for the first paint. A link says `yours`: whoever opens it sees a picture of their own, or plaster.
+- **Styles:** one attribute on the body for a pale table replaces the list of pale ones in `tables.scss` and the tray.
+
 ## What a hand does now
 
 Changed on 2026-12-23. The rest of the grammar is as [HISTORY.md](./HISTORY.md#gesture-grammar) has it.

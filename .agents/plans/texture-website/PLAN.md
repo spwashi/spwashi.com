@@ -14,6 +14,7 @@ operation: align (a site about surfaces with something a person can make on one)
 
 - **Pieces.** Shapes everyone knows (a speech bubble, a heart, a smile, a star, a tag, a torn strip), the creator's own cutouts first among the figures, and words set on any of them. A picture of your own can be a piece. Each has a die-cut border, as a sticker does.
 - **What a hand does.** Drag, size, turn, flip, send behind, see through, copy, take away, undo. Every one of these also has a key and a button, and a strip of layers names what is on the table in order.
+- **Hot spots.** A calm picture can carry a few closed shapes that take a texture when reached: the same rule at a place in a picture (asset-prompts, `hot_spots`).
 - **Layouts a press can lay out:** pile, fan, quilt, ring, drift, garland. Each shows where the pieces would land before it is kept.
 - **Light:** even, window, dusk, lamp, water. One light for the whole piece.
 - **Frames:** none, paper, painted stage, stamp edge. A frame is sliced, so it grows with the piece and its corners stay whole.

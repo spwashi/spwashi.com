@@ -128,6 +128,22 @@ expression = ~asset[ letter | place | page | table ]{ reference & material & lam
   q4 = `Which surfaces hold words well because nobody looks at them twice?`
 }[reg=facet]
 
+^"render_intake"{
+  asked = `"creative asset integration strategies for downloading a bunch of recent renders and selectively generating a few more" (the creator, 2026-12-23)`
+  pile = `Download freely, then sort by job: a ground (even, quiet, may repeat), an edge (decorated border, empty middle), a light (a shape falling on a bare wall), a prop (one thing on a plain ground), a hot spot (small, strong, strange). One render can be cut for two jobs.`
+  gaps = `See which jobs the pile leaves empty and generate only those. The best render of the pile is the style reference, and one thing changes per prompt.`
+  place = `Put one in its place and look at it there before asking for the next.`
+}[reg=facet]
+
+^"hot_spots"{
+  asked = `"there were some pretty interesting texture experiments and I wonder about using those like hot spots in an image" (the creator, 2026-12-23)`
+  idea = `A calm picture with a few closed shapes in it: a door, a pane, a leaf, a stone. Reach one and it takes a texture, says one word, and leads somewhere. The picture is rendered once; the textures are the ones already made, cut to the shape.`
+  same_rule = `texture.website's table teaches that what is selected takes the material. A hot spot is that rule at a place in a picture.`
+  first = `The wrapped street on Services: its five doors are links already, and most are wrapped in something there is a ground for.`
+  base_prompt = `a calm scene with five clearly separate closed shapes, each a plain flat surface facing us, even light, room around every shape, no words`
+  holds = `Each spot is a real link with a name, reached by keys. With no script it is the picture and its links. Its motion is shown to the creator before it lands.`
+}[reg=facet]
+
 ^"one_set_done"{
   recipe = `One place is finished when it has a ground, a night ground, a strip of six, twelve grains, and one share picture. That is four generations.`
   sidecar = `Next to each file: generator, version, date, the prompt as sent, what it is for, and one question it raises. No account codes.`
