@@ -710,3 +710,520 @@
    once, in effects/material.css ("Static Glyph Contract"), merged with the
    equivalent rules for services-configurator and boonhonk-mixer. */
 }
+
+/* /public/css/routes/surfaces/newyear.css */
+@layer routes {
+/* ==========================================================================
+   routes/surfaces/newyear.css
+   --------------------------------------------------------------------------
+   One line of grains. It goes round once for the year that is ending, leaves
+   the ring on January 1 as a branch with a flower for every day until Lunar
+   New Year, and comes to a second ring: the sun that day, behind the moon.
+
+     .year-branch            the container; everything inside is measured in cqi
+       .year-branch__plot    --day: how many flowers are open
+         svg.year-branch__drawing      drawn by scripts/generate-year-branch.mjs
+         .year-branch__piece, __mark, __tie     placed on the drawing's own grid
+         .year-branch__turn            the bead: a range input laid on the branch
+         .year-branch__words, __steps, __reading, __aside
+       .year-branch__ties    the cut words that can be tied to a day
+
+   One rule for the whole figure: what has happened is a window cut in the page,
+   and what has not is a dashed line. The windows are cut where they stand in
+   one sheet, so the holiday paper behind them is one paper, and a lamp from
+   above darkens the top edge of every cut. Dates are set in italic.
+
+   On a wide page time runs to the right. On a narrow one the same drawing is
+   turned a quarter, so time runs down the page with the reader. --x and --y
+   place a thing on the drawing's grid (100 by 40) and are turned with it.
+   ========================================================================== */
+
+.year-branch {
+  container: year-branch / inline-size;
+  margin-block: 0 var(--space-md, 1rem);
+}
+
+.year-branch__plot {
+  --unit: 1cqi;
+  --thumb: 1.6rem;
+  --cut: light-dark(var(--place-deep, #163a39), var(--place-sheet-day, #fcf4de));
+  position: relative;
+  display: grid;
+  grid-template:
+    ".    .     ." calc(22.6 * var(--unit))
+    "ring words reading" minmax(12.8rem, auto)
+    "ring steps aside" minmax(6rem, 1fr)
+    / calc(27 * var(--unit)) minmax(0, 1fr) minmax(15rem, calc(27 * var(--unit)));
+  column-gap: calc(2 * var(--unit));
+  min-block-size: calc(39 * var(--unit));
+  margin-block-start: calc(-3 * var(--unit));
+}
+
+.year-branch__drawing {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: calc(100 * var(--unit));
+  block-size: calc(40 * var(--unit));
+  max-inline-size: none;
+  overflow: visible;
+}
+
+.year-branch__drawing path { fill: none; }
+
+.year-branch__grains {
+  stroke: var(--cut);
+  stroke-linecap: round;
+  stroke-width: 0.5;
+}
+
+.year-branch__grains ~ .year-branch__grains { stroke-width: 0.34; }
+.year-branch__grains ~ .year-branch__grains ~ .year-branch__grains { stroke-width: 0.2; }
+
+.year-branch__drawing path.year-branch__year { fill: url("#year-branch-paper"); }
+
+/* The days this year still has: a thin slice, uncut until the thirty-first. */
+.year-branch__left {
+  stroke: var(--cut);
+  stroke-dasharray: 0.55 0.4;
+  stroke-opacity: 0.62;
+  stroke-width: 0.15;
+}
+
+.year-branch__drawing path.year-branch__day {
+  --open: clamp(0, calc(var(--day, 0) - var(--i) + 1), 1);
+  fill: url("#year-branch-paper");
+  fill-opacity: var(--open);
+  stroke: var(--cut);
+  stroke-dasharray: calc(0.55 + 90 * var(--open)) calc(0.4 - 0.4 * var(--open));
+  stroke-opacity: calc(0.62 + 0.38 * var(--open));
+  stroke-width: 0.15;
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: calc(0.93 + 0.07 * var(--open));
+  cursor: pointer;
+  transition:
+    fill-opacity 260ms var(--ease-settle, ease),
+    scale 420ms var(--ease-settle, ease);
+}
+
+/* The moon's edge on the sun: dots until the day, then a ring. */
+.year-branch__sun {
+  --open: clamp(0, calc(var(--day, 0) - var(--i) + 1), 1);
+  stroke: color-mix(in oklab, var(--cut), light-dark(#c2740c, #f2b445) calc(100% * var(--open)));
+  stroke-linecap: round;
+  stroke-dasharray: calc(0.001 + 96 * var(--open)) calc(2 - 2 * var(--open));
+  stroke-width: calc(0.2 + 0.36 * var(--open));
+}
+
+/* What stands on the drawing's grid. */
+:is(.year-branch__piece, .year-branch__mark, .year-branch__tie) {
+  position: absolute;
+  inset-inline-start: calc(var(--x) * var(--unit));
+  inset-block-start: calc(var(--y) * var(--unit));
+  translate: -50% -50%;
+}
+
+.year-branch__piece {
+  inline-size: calc(14.6 * var(--unit));
+}
+
+/* Its lettering starts at the top corner, so the mark stands at the other one. */
+.year-branch__piece .spw-provenance-mark {
+  inset-inline: auto calc(anchor(right) + 0.2rem);
+}
+
+.year-branch__mark {
+  margin: 0;
+  font-family: var(--site-display-font, Georgia, serif);
+  font-size: clamp(1rem, 1.6cqi, 1.2rem);
+  font-style: italic;
+  line-height: 1.05;
+  color: var(--ink-soft);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.year-branch__mark--before { translate: -100% -50%; }
+.year-branch__mark > span { display: block; }
+
+/* The bead lies on the branch and moves along it, one day at a time. */
+.year-branch__turn {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: calc(21.8 * var(--unit) - var(--thumb) / 2);
+  inset-block-start: calc(var(--rise, 13) * var(--unit));
+  inline-size: calc(67.6 * var(--unit) + var(--thumb));
+  block-size: var(--thumb);
+  margin: 0;
+  translate: 0 -50%;
+  appearance: none;
+  background: none;
+  cursor: grab;
+}
+
+.year-branch__turn:active { cursor: grabbing; }
+
+.year-branch__turn::-webkit-slider-runnable-track {
+  block-size: 2px;
+  background: var(--track, none);
+}
+
+.year-branch__turn::-moz-range-track {
+  block-size: 2px;
+  background: var(--track, none);
+}
+
+.year-branch__turn::-webkit-slider-thumb {
+  appearance: none;
+  box-sizing: border-box;
+  inline-size: var(--thumb);
+  block-size: var(--thumb);
+  margin-block-start: calc(1px - var(--thumb) / 2);
+  border: 3px solid var(--place-sheet, #fff);
+  border-radius: 50%;
+  background: var(--place-signal, currentColor);
+}
+
+.year-branch__turn::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: var(--thumb);
+  block-size: var(--thumb);
+  border: 3px solid var(--place-sheet, #fff);
+  border-radius: 50%;
+  background: var(--place-signal, currentColor);
+}
+
+/* The ring goes round the bead. Round the whole input it drew two lines along
+   the branch. */
+.year-branch__turn:is(:focus, :focus-visible) { outline: none; box-shadow: none; }
+
+.year-branch__turn:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--focus-ring-color, var(--ink));
+  outline-offset: 1px;
+}
+
+.year-branch__turn:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--focus-ring-color, var(--ink));
+  outline-offset: 1px;
+}
+
+/* A knot: the word itself once its day has come, a folded slip before that. */
+.year-branch__tie {
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  inline-size: max(calc(8 * var(--unit)), 4rem);
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  scroll-margin-block: 7rem;
+}
+
+.year-branch__tie[hidden] { display: none; }
+
+.year-branch__tie[data-folded] {
+  inline-size: 2.75rem;
+}
+
+.year-branch__tie[data-folded] > span {
+  padding: 0.45em 0.55em 0.5em;
+  background: linear-gradient(100deg, #fffdf6 0 48%, #e9e2cf 49% 52%, #f7f1e1 53% 100%);
+  color: #23201a;
+  font-family: var(--site-display-font, Georgia, serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1;
+  rotate: -5deg;
+  box-shadow: 0 0 0 1px rgb(35 32 26 / 0.45), 0 0.25rem 0.35rem rgb(20 24 20 / 0.34);
+}
+
+.year-branch__words {
+  grid-area: words;
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.year-branch__words > * { margin-block: 0; }
+
+.year-branch__reading { grid-area: reading; }
+
+.year-branch__reading output {
+  display: grid;
+  gap: 0.3rem;
+  font-family: var(--site-body-font, Georgia, serif);
+}
+
+.year-branch__reading output > b {
+  font-family: var(--site-display-font, Georgia, serif);
+  font-size: clamp(1.9rem, 3.5cqi, 2.6rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.year-branch__steps {
+  grid-area: steps;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-self: start;
+  margin-block: 1.1rem 0;
+}
+
+/* Their place is kept from the start, so nothing moves when they arrive. */
+.year-branch:not([data-year-branch-state]) :is(.year-branch__turn, .year-branch__steps, .year-branch__hint) {
+  visibility: hidden;
+}
+
+.year-branch__aside {
+  grid-area: aside;
+  margin-block: 1.1rem 0;
+}
+
+/* The cut words. They lie on the sheet the right way up, and one is picked. */
+.year-branch__ties {
+  min-inline-size: 0;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--site-body-font, Georgia, serif);
+}
+
+.year-branch__ties > legend {
+  padding: 0 0 0.5rem;
+  font-family: var(--site-display-font, Georgia, serif);
+  font-size: 1.3rem;
+}
+
+.year-branch__pieces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.4rem, 1fr));
+  gap: 0.6rem 0.9rem;
+  align-items: center;
+}
+
+.year-branch__pieces label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  block-size: 6.2rem;
+}
+
+.year-branch__pieces input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.year-branch__pieces .cutout {
+  inline-size: auto;
+  max-block-size: 5.6rem;
+  transition: translate 160ms var(--ease-settle, ease);
+}
+
+.year-branch__pieces input:hover ~ .cutout { translate: 0 -0.2rem; }
+
+/* The chosen one is outlined along its cut edge. */
+.year-branch__pieces input:checked ~ .cutout {
+  --edge: var(--place-signal, currentColor);
+  filter: drop-shadow(1.5px 0 0 var(--edge)) drop-shadow(-1.5px 0 0 var(--edge)) drop-shadow(0 1.5px 0 var(--edge)) drop-shadow(0 -1.5px 0 var(--edge));
+}
+
+.year-branch__pieces input:focus-visible ~ .cutout {
+  outline: 3px solid var(--focus-ring-color, currentColor);
+  outline-offset: 6px;
+}
+
+.year-branch__hint { margin-block: 0.7rem 0; }
+
+.year-branch__knot:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block: 0.6rem 0;
+}
+
+.year-branch__knot > code {
+  flex-basis: 100%;
+  padding: 0;
+  background: none;
+  color: var(--ink-soft);
+}
+
+/* Less room: the day is read under its ring, the way a dial is. */
+@container year-branch (max-width: 60rem) {
+  .year-branch__plot {
+    grid-template:
+      ".       ." calc(22.6 * var(--unit))
+      "ring    words" calc(17.6 * var(--unit))
+      "reading words" auto
+      "reading steps" minmax(10.5rem, 1fr)
+      "aside   aside" auto
+      / calc(27 * var(--unit)) minmax(0, 1fr);
+  }
+}
+
+/* A quarter turn: time runs down the page, and the words stand beside it. */
+@container year-branch (max-width: 46rem) {
+  .year-branch__plot {
+    --unit: 2.5cqi;
+    --thumb: 1.9rem;
+    grid-template:
+      ".       ." calc(26 * var(--unit))
+      "words   ." auto
+      "turn    ." auto
+      "steps   ." auto
+      "reading ." minmax(15.6rem, 1fr)
+      "aside   aside" auto
+      / calc(20.8 * var(--unit)) minmax(0, 1fr);
+    column-gap: 0;
+    margin-block-start: 0;
+  }
+
+  .year-branch__plot::before {
+    content: "";
+    grid-area: 1 / 2 / 6 / 3;
+    block-size: calc(104 * var(--unit));
+  }
+
+  .year-branch__words > h1 {
+    font-size: calc(5.7 * var(--unit));
+    line-height: 0.98;
+    text-wrap: wrap;
+  }
+
+  .year-branch__steps {
+    flex-wrap: nowrap;
+    inline-size: max-content;
+    margin-block: 0.2rem 0.6rem;
+  }
+
+  .year-branch__drawing {
+    inset-inline-start: calc(40.8 * var(--unit));
+    transform: rotate(90deg);
+    transform-origin: 0 0;
+  }
+
+  :is(.year-branch__piece, .year-branch__mark, .year-branch__tie) {
+    inset-inline-start: calc((40.8 - var(--down-y, var(--y))) * var(--unit));
+    inset-block-start: calc(var(--down-x, var(--x)) * var(--unit));
+  }
+
+  .year-branch__mark--before { translate: -50% -50%; }
+  .year-branch__mark > span { display: inline; }
+
+  /* A bead on the branch would catch the thumb that scrolls the page, so here
+     it runs on its own line, under what the day says. */
+  .year-branch__turn {
+    --track: color-mix(in oklab, var(--ink) 40%, transparent);
+    position: static;
+    grid-area: turn;
+    inline-size: calc(100% - 0.75rem);
+    block-size: 2.75rem;
+    translate: none;
+  }
+
+  .year-branch__pieces {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .year-branch__drawing path.year-branch__day,
+  .year-branch__pieces .cutout {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   The year, room by room. The same rule as the ring: a month that has been is a
+   window, here onto the ground of a room that opened in it, and one of the
+   creator's cut pieces lies in it. One strip holds all nine grounds.
+   -------------------------------------------------------------------------- */
+
+.year-rooms {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 1.6rem 1.1rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.year-rooms > li {
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+  margin: 0;
+}
+
+.year-rooms p { margin: 0; }
+
+.year-rooms i {
+  display: block;
+  font-family: var(--site-display-font, Georgia, serif);
+  font-size: 1.24em;
+  line-height: 1.2;
+}
+
+.year-rooms__window {
+  display: grid;
+  place-items: center;
+  inline-size: 8.6rem;
+  block-size: 8.6rem;
+  border: 0;
+  border-radius: 50%;
+  background: url("/public/images/assets/grounds/windows-2026.webp") calc(var(--month) * 12.5%) 0 / 900% 100%;
+  box-shadow:
+    inset 0 0.34rem 0.34rem -0.1rem color-mix(in oklab, var(--place-deep, #163a39) 62%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--place-deep, #163a39) 55%, transparent);
+}
+
+.year-rooms__window .cutout {
+  inline-size: auto;
+  max-inline-size: 6.4rem;
+  max-block-size: 6.2rem;
+  transition: translate 160ms var(--ease-settle, ease);
+}
+
+.year-rooms__window:hover .cutout { translate: 0 -0.2rem; }
+
+.year-rooms__window:focus-visible {
+  outline: 3px solid var(--focus-ring-color, currentColor);
+  outline-offset: 3px;
+}
+
+@container (max-width: 26rem) {
+  .year-rooms { grid-template-columns: minmax(0, 1fr); }
+
+  .year-rooms > li {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .year-rooms__window {
+    inline-size: 6.4rem;
+    block-size: 6.4rem;
+  }
+
+  .year-rooms__window .cutout {
+    max-inline-size: 4.9rem;
+    max-block-size: 4.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .year-rooms__window .cutout { transition: none; }
+}
+}

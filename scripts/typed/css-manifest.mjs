@@ -75,7 +75,7 @@ export const ROUTE_SCOPES = Object.freeze({
         '/public/css/components/spw-cms.css',
     ],
     membership: [],
-    newyear: ['/public/css/components/cards/seed-card.css'],
+    newyear: ['/public/css/components/cards/seed-card.css', '/public/css/routes/surfaces/newyear.css'],
     now: [
         '/public/css/components/folio-day.css',
         '/public/css/components/folio-strip.css',

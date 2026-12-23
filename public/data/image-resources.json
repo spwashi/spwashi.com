@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-23T08:06:30.412Z",
+  "generatedAt": "2026-12-23T11:35:08.914Z",
   "sourceRoot": "/public/images/",
-  "count": 2161,
+  "count": 2163,
   "concepts": [
     "about",
     "algorithm",
@@ -8009,6 +8009,17 @@
       "role": "image",
       "concepts": [],
       "swapHint": "Use /public/images/assets/grounds/ground-wing-scales.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "windows-2026",
+      "title": "Windows 2026",
+      "path": "/public/images/assets/grounds/windows-2026.webp",
+      "directory": "public/images/assets/grounds",
+      "format": "webp",
+      "bytes": 69820,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/grounds/windows-2026.webp when a image visual needs a stable tracked asset."
     },
     {
       "id": "bane",
@@ -21154,6 +21165,17 @@
       "role": "image",
       "concepts": [],
       "swapHint": "Use /public/images/logo/spwashi.logo-concept.premium.png when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "newyear-branch-share",
+      "title": "Newyear Branch Share",
+      "path": "/public/images/newyear/newyear-branch-share.jpg",
+      "directory": "public/images/newyear",
+      "format": "jpg",
+      "bytes": 132437,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/newyear/newyear-branch-share.jpg when a image visual needs a stable tracked asset."
     },
     {
       "id": "operators",

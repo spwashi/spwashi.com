@@ -1,0 +1,36 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "windows-2026"
+  description: "Nine months, nine windows: one crop from the ground of a room that opened in each."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  imported_on: "2026-12-23"
+  cut_from: [
+    ~"ground-oak-gall.spw"
+    ~"ground-living-cells.spw"
+    ~"ground-amber-syrup.spw"
+    ~"ground-cicada-wing.spw"
+    ~"ground-wing-scales.spw"
+    ~"ground-nacre.spw"
+    ~"ground-pine-resin.spw"
+    ~"ground-stone-ferns.spw"
+    ~"ground-sand-mandala.spw"
+  ]
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "newyear"
+  role: "ground"
+  purpose: "One strip, April to December, 224 pixels a month. A page shows a month by moving the strip along."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 2016, height: 224 }
+}
+
+#>wonder_windows_2026
+?["Which month does a window still name with its lettering taken away?"]

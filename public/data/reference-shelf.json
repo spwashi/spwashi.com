@@ -1,6 +1,6 @@
 {
  "about": "Scans and renders a prompt can point at, each with an address an image model accepts. Written by scripts/generate-reference-shelf.mjs.",
- "count": 344,
+ "count": 346,
  "pieces": [
   {
    "id": "cutout-alphabet",
@@ -30,7 +30,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-app-ecology-thumb.webp",
    "width": 590,
    "height": 720,
-   "words": "Build an app ecology, Spwashi"
+   "words": "Build an app ecology, Spwashi",
+   "home": "/newyear/#year-days"
   },
   {
    "id": "cutout-applied",
@@ -60,7 +61,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-braces-thumb.webp",
    "width": 720,
    "height": 585,
-   "words": "{ } [ ] ( ) < > @ over Experiences, Memories, Interests, Ideas"
+   "words": "{ } [ ] ( ) < > @ over Experiences, Memories, Interests, Ideas",
+   "home": "/tools/spw-parser/"
   },
   {
    "id": "cutout-brain-play",
@@ -70,7 +72,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-brain-play-thumb.webp",
    "width": 554,
    "height": 720,
-   "words": "Public home school and public brain play"
+   "words": "Public home school and public brain play",
+   "home": "/curriculum/"
   },
   {
    "id": "cutout-companies",
@@ -90,7 +93,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-daydreaming-thumb.webp",
    "width": 529,
    "height": 720,
-   "words": "I feel less stress daydreaming since i gotta work anyway; reality is impactful though the future may be bright"
+   "words": "I feel less stress daydreaming since i gotta work anyway; reality is impactful though the future may be bright",
+   "home": "/newyear/#newyear-title"
   },
   {
    "id": "cutout-dimension",
@@ -120,7 +124,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-every-day-thumb.webp",
    "width": 720,
    "height": 622,
-   "words": "Do something every day, post about it sometimes, Spwashi.com"
+   "words": "Do something every day, post about it sometimes, Spwashi.com",
+   "home": "/newyear/#year-branch-paper"
   },
   {
    "id": "cutout-faucet",
@@ -140,7 +145,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-feedback-thumb.webp",
    "width": 612,
    "height": 720,
-   "words": "Receive feedback, love intentionally"
+   "words": "Receive feedback, love intentionally",
+   "home": "/newyear/#newyear-title"
   },
   {
    "id": "cutout-fifty-thousand",
@@ -150,7 +156,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-fifty-thousand-thumb.webp",
    "width": 700,
    "height": 691,
-   "words": "Books (novels) are 1 reason to do 50,000 things in order: practice reading, practice writing"
+   "words": "Books (novels) are 1 reason to do 50,000 things in order: practice reading, practice writing",
+   "home": "/newyear/#newyear-title"
   },
   {
    "id": "cutout-healing",
@@ -160,7 +167,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-healing-thumb.webp",
    "width": 720,
    "height": 702,
-   "words": "Healing journey: 1. professional listener 2. practice 3. pragmatics specialists 4. community 5. TikTok"
+   "words": "Healing journey: 1. professional listener 2. practice 3. pragmatics specialists 4. community 5. TikTok",
+   "home": "/newyear/#newyear-title"
   },
   {
    "id": "cutout-holiday-hand",
@@ -170,7 +178,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-holiday-hand-thumb.webp",
    "width": 641,
    "height": 720,
-   "words": "Holiday bundle: Boon, BANE., bone, BONK, HONK; romance, adventure, sci-fi, witchy, DIY"
+   "words": "Holiday bundle: Boon, BANE., bone, BONK, HONK; romance, adventure, sci-fi, witchy, DIY",
+   "home": "/design/logos/#logo-signature"
   },
   {
    "id": "cutout-horn",
@@ -190,7 +199,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-hundreds-thumb.webp",
    "width": 720,
    "height": 588,
-   "words": "1. Meet hundreds of people 2. Sharpen visible skills 3. Produce sustainable records"
+   "words": "1. Meet hundreds of people 2. Sharpen visible skills 3. Produce sustainable records",
+   "home": "/newyear/#newyear-title"
   },
   {
    "id": "cutout-i-love-you",
@@ -200,7 +210,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-i-love-you-thumb.webp",
    "width": 454,
    "height": 720,
-   "words": "i love you, on arrow legs"
+   "words": "i love you, on arrow legs",
+   "home": "/newyear/#newyear-title"
   },
   {
    "id": "cutout-lantern",
@@ -210,7 +221,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-lantern-thumb.webp",
    "width": 380,
    "height": 720,
-   "words": "Autumn, over a small stage with its curtains tied back"
+   "words": "Autumn, over a small stage with its curtains tied back",
+   "home": "/design/folios/october-2026/"
   },
   {
    "id": "cutout-lens",
@@ -230,7 +242,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-lore-land-thumb.webp",
    "width": 720,
    "height": 369,
-   "words": "Lore.Land"
+   "words": "Lore.Land",
+   "home": "/about/domains/lore.land/"
   },
   {
    "id": "cutout-making-stuff",
@@ -240,7 +253,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-making-stuff-thumb.webp",
    "width": 349,
    "height": 720,
-   "words": "Making stuff is fun; learning can be engaging; work is a physics concept; roles are not jobs"
+   "words": "Making stuff is fun; learning can be engaging; work is a physics concept; roles are not jobs",
+   "home": "/newyear/#newyear-title"
   },
   {
    "id": "cutout-match-pace",
@@ -250,7 +264,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-match-pace-thumb.webp",
    "width": 720,
    "height": 570,
-   "words": "Growing as a community: why. Match pace, synchronize understanding"
+   "words": "Growing as a community: why. Match pace, synchronize understanding",
+   "home": "/newyear/#newyear-title"
   },
   {
    "id": "cutout-modern-audiences",
@@ -260,7 +275,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-modern-audiences-thumb.webp",
    "width": 685,
    "height": 720,
-   "words": "Writing for modern audiences"
+   "words": "Writing for modern audiences",
+   "home": "/topics/film/"
   },
   {
    "id": "cutout-music",
@@ -270,7 +286,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-music-thumb.webp",
    "width": 522,
    "height": 720,
-   "words": "Music, over a pile of drawn instruments"
+   "words": "Music, over a pile of drawn instruments",
+   "home": "/newyear/#newyear-title"
   },
   {
    "id": "cutout-operators",
@@ -280,7 +297,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-operators-thumb.webp",
    "width": 578,
    "height": 720,
-   "words": "Action, Value, Subject, Perspective, Concept, Scene, Mode, Structure, Integration"
+   "words": "Action, Value, Subject, Perspective, Concept, Scene, Mode, Structure, Integration",
+   "home": "/about/domains/spw.quest/"
   },
   {
    "id": "cutout-opposite",
@@ -310,7 +328,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-practice-thumb.webp",
    "width": 720,
    "height": 625,
-   "words": "1. Practice 2. Operationalize 3. Boon HONK"
+   "words": "1. Practice 2. Operationalize 3. Boon HONK",
+   "home": "/newyear/#newyear-title"
   },
   {
    "id": "cutout-product-engineering",
@@ -320,7 +339,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-product-engineering-thumb.webp",
    "width": 720,
    "height": 496,
-   "words": "TikTok for product engineering, creators series, media enthusiasts, produce compelling media"
+   "words": "TikTok for product engineering, creators series, media enthusiasts, produce compelling media",
+   "home": "/services/#services-description"
   },
   {
    "id": "cutout-read-some",
@@ -330,7 +350,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-read-some-thumb.webp",
    "width": 503,
    "height": 720,
-   "words": "Read some: vocab, calculus, org strategy, web design, chemistry, Spwashi"
+   "words": "Read some: vocab, calculus, org strategy, web design, chemistry, Spwashi",
+   "home": "/newyear/#newyear-title"
   },
   {
    "id": "cutout-rpg-wednesday",
@@ -340,7 +361,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-rpg-wednesday-thumb.webp",
    "width": 720,
    "height": 692,
-   "words": "RPG Wednesday, October 29 2025"
+   "words": "RPG Wednesday, October 29 2025",
+   "home": "/play/rpg-wednesday/"
   },
   {
    "id": "cutout-sauce",
@@ -360,7 +382,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-signature-thumb.webp",
    "width": 720,
    "height": 576,
-   "words": "A → B, i study algorithms, illustration, Spwashi"
+   "words": "A → B, i study algorithms, illustration, Spwashi",
+   "home": "/about/"
   },
   {
    "id": "cutout-something",
@@ -4089,6 +4112,16 @@
    "recipe": "very quiet dark violet ground with extremely fine pale fungus threads branching sparsely, low contrast, soft, almost empty, even, meant to sit behind text, no objects"
   },
   {
+   "id": "windows-2026",
+   "kind": "render",
+   "label": "Windows 2026",
+   "file": "/public/images/assets/grounds/windows-2026.webp",
+   "thumb": "/public/images/assets/grounds/windows-2026.webp",
+   "width": 2016,
+   "height": 224,
+   "words": "Nine months, nine windows: one crop from the ground of a room that opened in each."
+  },
+  {
    "id": "ground-wing-scales",
    "kind": "render",
    "label": "Wing scales",
@@ -4430,6 +4463,18 @@
    "height": 1200,
    "words": "A hanging teal seed pod splits to show a cluster of warm lights inside a dark interior.",
    "home": "/about/domains/lore.land/#signal-studies"
+  },
+  {
+   "id": "services-wrapped-street",
+   "kind": "render",
+   "label": "Services wrapped street",
+   "file": "/public/images/assets/illustrations/services-wrapped-street-hero.webp",
+   "thumb": "/public/images/assets/illustrations/services-wrapped-street-display.webp",
+   "width": 1680,
+   "height": 720,
+   "words": "A sunny block of five small buildings wrapped like parcels: brown paper, patchwork, banana leaf, planks and corn husk. An elevated train runs behind them.",
+   "recipe": "a street of small buildings that are wrapped like parcels, one in corn husk, one in banana leaf, one in quilt, one in brown paper, tied with rope, warm windows showing through the wrapping, elevated train passing behind, sunny, storybook gouache, quaint and…",
+   "home": "/services/#services-description"
   },
   {
    "id": "scrap-may-17-22-open-curve",

@@ -1,33 +1,78 @@
 {
  "about": "Pictures the public pages show, newest first, each with the page that keeps it. Written by scripts/generate-image-tour.mjs.",
  "recentDays": 21,
- "count": 307,
+ "count": 321,
  "pieces": [
   {
    "src": "/public/images/assets/cutouts/cutout-app-ecology-thumb.webp",
-   "width": 590,
-   "height": 720,
-   "label": "Build an app ecology",
+   "width": 262,
+   "height": 320,
+   "label": "Build an app ecology, signed Spwashi",
    "kind": "scan",
-   "href": "/services/systems/",
+   "href": "/newyear/#year-days",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-braces-thumb.webp",
+   "width": 320,
+   "height": 260,
+   "label": "Four pairs of braces, for experiences, memories, interests and ideas",
+   "kind": "scan",
+   "href": "/tools/spw-parser/",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-brain-play-thumb.webp",
+   "width": 246,
+   "height": 320,
+   "label": "Public home school and public brain play, lettered over a stack of books",
+   "kind": "scan",
+   "href": "/curriculum/",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-daydreaming-thumb.webp",
+   "width": 235,
+   "height": 320,
+   "label": "I feel less stress daydreaming since I gotta work anyway; reality is im…",
+   "kind": "scan",
+   "href": "/newyear/#newyear-title",
    "added": "2026-12-23"
   },
   {
    "src": "/public/images/assets/cutouts/cutout-every-day-thumb.webp",
    "width": 720,
    "height": 622,
-   "label": "Do something every day, post about it sometimes, with the mark drawn la…",
+   "label": "Do something every day, post about it sometimes. Spwashi.com, in the cr…",
    "kind": "scan",
-   "href": "/design/logos/#logo-signature",
+   "href": "/newyear/#year-branch-paper",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-feedback-thumb.webp",
+   "width": 272,
+   "height": 320,
+   "label": "Receive feedback, LOVE intentionally",
+   "kind": "scan",
+   "href": "/newyear/#newyear-title",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-fifty-thousand-thumb.webp",
+   "width": 320,
+   "height": 316,
+   "label": "Books (novels) are 1 reason to do 50,000 things in order: practice read…",
+   "kind": "scan",
+   "href": "/newyear/#newyear-title",
    "added": "2026-12-23"
   },
   {
    "src": "/public/images/assets/cutouts/cutout-healing-thumb.webp",
-   "width": 720,
-   "height": 702,
+   "width": 320,
+   "height": 312,
    "label": "Healing journey: professional listener, practice, pragmatics specialist…",
    "kind": "scan",
-   "href": "/services/care/",
+   "href": "/newyear/#newyear-title",
    "added": "2026-12-23"
   },
   {
@@ -41,20 +86,92 @@
   },
   {
    "src": "/public/images/assets/cutouts/cutout-hundreds-thumb.webp",
-   "width": 720,
-   "height": 588,
-   "label": "Meet hundreds of people. Sharpen visible skills. Produce sustainable re…",
+   "width": 320,
+   "height": 261,
+   "label": "1. Meet hundreds of people, 2. sharpen visible skills, 3. produce susta…",
    "kind": "scan",
-   "href": "/services/ecosystem/",
+   "href": "/newyear/#newyear-title",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-i-love-you-thumb.webp",
+   "width": 202,
+   "height": 320,
+   "label": "I love you, down the side of a speech bubble",
+   "kind": "scan",
+   "href": "/newyear/#newyear-title",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-lantern-thumb.webp",
+   "width": 169,
+   "height": 320,
+   "label": "Autumn, over a small stage with its curtains tied back",
+   "kind": "scan",
+   "href": "/design/folios/october-2026/",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-lore-land-thumb.webp",
+   "width": 320,
+   "height": 164,
+   "label": "Lore.Land, lettered on a hill",
+   "kind": "scan",
+   "href": "/about/domains/lore.land/",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-making-stuff-thumb.webp",
+   "width": 155,
+   "height": 320,
+   "label": "Making stuff is fun, learning can be engaging, work is a physics concep…",
+   "kind": "scan",
+   "href": "/newyear/#newyear-title",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-match-pace-thumb.webp",
+   "width": 320,
+   "height": 253,
+   "label": "Growing as a community: match pace, synchronize understanding",
+   "kind": "scan",
+   "href": "/newyear/#newyear-title",
    "added": "2026-12-23"
   },
   {
    "src": "/public/images/assets/cutouts/cutout-modern-audiences-thumb.webp",
-   "width": 685,
-   "height": 720,
-   "label": "Writing for modern audiences",
+   "width": 304,
+   "height": 320,
+   "label": "Writing for modern audiences, lettered in plum",
    "kind": "scan",
-   "href": "/services/creator/",
+   "href": "/topics/film/",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-music-thumb.webp",
+   "width": 232,
+   "height": 320,
+   "label": "MUSIC, lettered over horns, drums and notes",
+   "kind": "scan",
+   "href": "/newyear/#newyear-title",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-operators-thumb.webp",
+   "width": 257,
+   "height": 320,
+   "label": "The marks and their names, action to integration",
+   "kind": "scan",
+   "href": "/about/domains/spw.quest/",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-practice-thumb.webp",
+   "width": 320,
+   "height": 278,
+   "label": "1. Practice, 2. Operationalize, 3. Boon HONK",
+   "kind": "scan",
+   "href": "/newyear/#newyear-title",
    "added": "2026-12-23"
   },
   {
@@ -68,20 +185,29 @@
   },
   {
    "src": "/public/images/assets/cutouts/cutout-read-some-thumb.webp",
-   "width": 503,
-   "height": 720,
-   "label": "Read some: vocab, calculus, org strategy, web design, chemistry, with t…",
+   "width": 224,
+   "height": 320,
+   "label": "Read some: vocab, calculus, org strategy, web design, chemistry",
    "kind": "scan",
-   "href": "/design/logos/#logo-signature",
+   "href": "/newyear/#newyear-title",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-rpg-wednesday-thumb.webp",
+   "width": 320,
+   "height": 308,
+   "label": "RPG Wednesday, lettered on a cut burst",
+   "kind": "scan",
+   "href": "/play/rpg-wednesday/",
    "added": "2026-12-23"
   },
   {
    "src": "/public/images/assets/cutouts/cutout-signature-thumb.webp",
-   "width": 720,
-   "height": 576,
-   "label": "Cut paper lettered A to B, illustration, i study algorithms, over the S…",
+   "width": 320,
+   "height": 256,
+   "label": "A to B, illustration, i study algorithms, Spwashi",
    "kind": "scan",
-   "href": "/design/logos/#logo-signature",
+   "href": "/about/",
    "added": "2026-12-23"
   },
   {

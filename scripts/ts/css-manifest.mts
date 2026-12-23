@@ -93,7 +93,7 @@ export const ROUTE_SCOPES: Readonly<Record<string, readonly string[]>> = Object.
     '/public/css/components/spw-cms.css',
   ],
   membership: [],
-  newyear: ['/public/css/components/cards/seed-card.css'],
+  newyear: ['/public/css/components/cards/seed-card.css', '/public/css/routes/surfaces/newyear.css'],
   now: [
     '/public/css/components/folio-day.css',
     '/public/css/components/folio-strip.css',

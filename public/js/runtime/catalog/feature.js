@@ -186,6 +186,21 @@ export const FEATURE_DEFS = [
     load: () => import('../../modules/tools/theme-expression.js'),
   },
   {
+    id: 'year-branch',
+    layer: MODULE_LAYERS.FEATURE,
+    when: MOUNT_WHEN.VISIBLE,
+    selector: '[data-year-branch]',
+    rootMode: 'single',
+    describes: 'year[day]{word} open a flower for each day from January 1 to Lunar New Year, move a bead along the branch, and tie a cut word to a day in an address someone else can open',
+    updates: [
+      'structural:data-year-branch-state',
+    ],
+    evaluates: ['surface'],
+    timingArc: 'visible-feature',
+    effectScope: ['local-dom', 'element-state', 'listeners'],
+    load: () => import('../../modules/seasonal/year-branch.js'),
+  },
+  {
     id: 'reference-tray',
     layer: MODULE_LAYERS.FEATURE,
     when: MOUNT_WHEN.VISIBLE,

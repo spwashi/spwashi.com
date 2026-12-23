@@ -53,6 +53,7 @@ export const MODULE_TEST_FILES = Object.freeze([
   'scripts/tests/page-copy-audit.test.mjs',
   'scripts/tests/set-small-words.test.mjs',
   'scripts/tests/reference-packet.test.mjs',
+  'scripts/tests/year-branch.test.mjs',
   'scripts/tests/scan-lid-key.test.mjs',
   'scripts/tests/page-anchors.test.mjs',
   'scripts/tests/site-search-units.test.mjs',

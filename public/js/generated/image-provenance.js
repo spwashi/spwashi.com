@@ -31,6 +31,7 @@ export const IMAGE_PROVENANCE_RECORDS = Object.freeze([
   Object.freeze({"stem":"/public/images/assets/grounds/ground-stone-ferns","kind":"generated","tool":"Midjourney"}),
   Object.freeze({"stem":"/public/images/assets/grounds/ground-violet-threads","kind":"generated","tool":"Midjourney"}),
   Object.freeze({"stem":"/public/images/assets/grounds/ground-wing-scales","kind":"generated","tool":"Midjourney"}),
+  Object.freeze({"stem":"/public/images/assets/grounds/windows-2026","kind":"generated","tool":"Midjourney"}),
   Object.freeze({"stem":"/public/images/assets/illustrations/artifact-ovoid-monolith-study","kind":"generated","tool":null}),
   Object.freeze({"stem":"/public/images/assets/illustrations/boon-crown-splash","kind":"generated","tool":"Midjourney"}),
   Object.freeze({"stem":"/public/images/assets/illustrations/boon-dough-pearl-skin","kind":"generated","tool":"Midjourney"}),

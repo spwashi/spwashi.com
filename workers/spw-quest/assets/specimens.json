@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1257,
+  "count": 1258,
   "specimens": [
     {
       "id": "h-capsule",
@@ -2224,6 +2224,11 @@
       "id": "r-73989fe6",
       "source": "routes",
       "line": "year(threshold){keep, release}"
+    },
+    {
+      "id": "r-03b07471",
+      "source": "routes",
+      "line": "year[2026]{ april; june; september; december }<rooms>"
     },
     {
       "id": "r-98d7b59a",
