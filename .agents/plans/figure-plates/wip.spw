@@ -1,0 +1,46 @@
+# Review 2026-12-22 — 45 routes migrated onto 12 Midjourney-sampled operator plates (835899943); FP1-FP3 queued in PLAN.md.
+# wip — figure-plates
+#
+#>plan_figure_plates_wip
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@plan: ~"./PLAN.md"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@plates_css: ~"../../../public/css/systems/figure-plates.css"
+@operators_svg: ~"../../../public/images/plates/operators.svg"
+@voices_svg: ~"../../../public/images/plates/voices.svg"
+@math_plates: ~"../../../public/js/modules/math/plates.js"
+@render_season: ~"../../../.spw/caches/render-season-2026-12.spw"
+
+operation = "cache"
+fixity = "tending"
+
+^"stream"{
+ >>[2026-12-22 16:59] land — Shipped 835899943 across 45 routes: systems/figure-plates.css (12 KiB feature-scoped bundle), operators.svg (14 marks redrawn from panel 3 of creator Midjourney operator strips without shipping Midjourney pixels), voices.svg, math/plates.js + math-plates.mjs + math-plates.test.mjs; words moved to HTML beside SVG (>=10.5px at 390px, >=4.5:1 contrast on 195 plate words, 766 math states matched).
+ >>[2026-12-22 18:22] align — Added sibling wip.spw, fenced external Midjourney job IDs in PLAN.md (clearing 13 audit:plans warnings), linked render-season-2026-12.spw, and queued interleaved commits FP1 (automated 10.5px/4.5:1 plate sensor), FP2 (brace-pair plate grounds), and FP3 (creator-selected legacy diagram migrations).
+}
+
+^"open"{
+ brace_grounds = ~"./wip.spw#wonder_figure_plates_brace_grounds"
+}
+
+^"cache"{
+ ~#status: "implementing"
+ ~#next_commit: "FP1 — +[figures] Add 390px 10.5px label-floor and 4.5:1 plate-contrast guard to visual:checks (W2 · Lane A)"
+ ~#files_hot: "scripts/tests/math-plates.test.mjs, scripts/lib/snapshots/measure.mjs, public/css/systems/figure-plates.css"
+ ~#gate: "nothing for FP1; FP2 waits on wonder_figure_plates_brace_grounds; FP3 waits on creator render picks"
+ ~#last_stream: "2026-12-22"
+}
+
+#>wonder_figure_plates_brace_grounds
+?["Should the four container brace pairs ([ ] mode, { } body, ( ) scene, < > concept) take distinct mineral/paper grounds in figure-plates.css, or keep structural border/elevation differences over the active operator's ground?"]{
+  #:depth #!visual ~#lens(comparison)
+  ~#with: @plan @plates_css @render_season
+  ~#taste: "One key to learn: twelve operator marks already own twelve color grounds; adding four more hues risks muddying mark recognition unless braces distinguish themselves by material relief (collar, well, sleeve, rim) rather than hue."
+  ~#hypothesis: "Differentiating braces by cut-paper relief and stroke rhythm while inheriting the leading operator's hue preserves the 12-mark color key and aligns with factshift.center's P2 slot materials."
+  ~#expect: "figure-plates.css currently defines twelve operator palettes plus neutral slate grounds and zero brace-specific hues."
+  !probe{ "rg -n 'palette|ground|brace' public/css/systems/figure-plates.css" }
+  $%[plates.colorKeyClarity, plates.braceDistinction, plates.factshiftParity]
+}

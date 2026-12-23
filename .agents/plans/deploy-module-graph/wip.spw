@@ -1,4 +1,4 @@
-# Review 2026-11-06 — hot notes for D1 (paste's seed-card import) and D2 (the console's knowledge map); the packs, measurements and boundaries stay in PLAN.md.
+# Review 2026-12-22 — queued interleaved Lane A commits DMG1-DMG4 (spw-paste lazy seed-card, smart-console knowledge-map leaf, timing-inversion ledger, and kin-edge manifest benchmark).
 # wip — deploy-module-graph
 #
 #>plan_deploy_module_graph_wip
@@ -24,14 +24,17 @@ fixity = "tending"
  >>[2026-11-06 12:44] probe — read the 2026-10-27 pack ledger (dist/asset-manifest.json modulePacks): visible-smart-console 4,066 B / 1,759 gzip imports spw-idle-lab (137,247 / 40,287); idle-default (image-provenance, spw-paste) imports visible-seed-cards (19,928 / 6,645) through spw-paste.js:24; idle-residue (attention children, experiential, expression-resonance, navigation-spells, spells, effect-ledger) imports visible-region-menu (22,804 / 7,320) through breadcrumb-spell.js:28. chunkCycles is empty.
  >>[2026-11-06 12:47] decide — re-ordered the pulls by payoff. #spw-smart-console is hosted only by settings/index.html, and cognition (no selector, timingChunk idle-lab) loads idle-lab at idle on every page, so the console move changes /settings/ timing, not bytes. About 55 authored HTML files carry a render, folio, panel, prime or pad image (image-provenance's selector) while 4 host [data-seed-card] and 1 [data-paste-open], so the seed-card pull is the one with a byte payoff. region-menu mounts at visible on any .spw-chip page under arrival arming, so its pull is free until engage arming is the default.
  >>[2026-11-06 12:49] probe — wonder_deploy_module_graph_manifest_split: gzip -9 of public/js/generated/spw-expressions.js is 31,211 B, under idle-lab's 40,287 B at gzip.
+ >>[2026-12-22 18:20] align — Refreshed Status after the 89154751f hub trim (216 routes) and turned D1, D2, the timing-inversion ledger, and the manifest-split probe into interleaved Lane A commits DMG1-DMG4 in PLAN.md.
 }
 
-^"open"{ }
+^"open"{
+ manifest_split = ~"./index.spw#wonder_deploy_module_graph_manifest_split"
+}
 
 ^"cache"{
  ~#status: "implementing"
- ~#next_commit: "![runtime] Let paste load the seed card when a paste opens, so a provenance image stops bringing it"
- ~#files_hot: "public/js/modules/tools/spw-paste.js, public/js/modules/cards/seed-card.js; then public/js/interface/smart-console.js, public/js/runtime/memory/cognitive-core.js for D2"
- ~#gate: "nothing; npm run check:built and the pack ledger in dist/asset-manifest.json prove the move"
- ~#last_stream: "2026-11-06"
+ ~#next_commit: "DMG1 — =[build] Lazy-load seed-card.js on paste-open so provenance pages drop 6.6 KiB gzip, then DMG2 — =[build] Move getKnowledgeMap to a leaf (W1 · Lane A)"
+ ~#files_hot: "public/js/modules/tools/spw-paste.js, public/js/modules/cards/seed-card.js, public/js/interface/smart-console.js, public/js/runtime/memory/cognitive-core.js"
+ ~#gate: "nothing for DMG1-DMG3 (proven by npm run check:built and dist/asset-manifest.json); DMG4 lands only on a measured idle gzip drop"
+ ~#last_stream: "2026-12-22"
 }

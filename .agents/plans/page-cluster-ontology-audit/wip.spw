@@ -1,4 +1,4 @@
-# Review 2026-12-06 — active wip notebook; ten atomic commits queued starting with P1.1.
+# Review 2026-12-22 — active wip notebook; integrated 18 section-material habitats (render-season-2026-12.spw) and 216-route conversational hub topology (89154751f); P1.1 starts in W1 Lane D.
 # wip — page-cluster-ontology-audit
 #>plan_page_cluster_ontology_audit_wip
 #:operation #!audit
@@ -9,6 +9,8 @@
 @index: ~"./index.spw"
 @component_audit: ~"../component-cluster-biology-audit/PLAN.md"
 @bundles: ~"../../../.spw/surfaces/ecosystem-marketing-bundles.spw"
+@render_season: ~"../../../.spw/caches/render-season-2026-12.spw"
+@workbench_topo: ~"../../../.spw/caches/workbench-memory-topography-2026-12.spw"
 
 operation = "audit"
 fixity = "experimental"
@@ -16,6 +18,7 @@ fixity = "experimental"
 ^"stream"{
   >>[2026-12-06 07:55] observe — Opened page-cluster-ontology-audit as a standalone audit plan strictly separated from component-cluster-biology-audit. Anchored on the five public ecosystem bundles, seral page biology, diachronic Spw grammar evolution, and three workbench/LSP/Vite plugin wonders.
   >>[2026-12-06 07:57] revise — Split P1-P4 into 10 atomic planned commits (P1.1-P1.3, P2.1-P2.3, P3.1-P3.2, P4.1-P4.2), enforcing one Spw operation, one seam, and one sensor gate per commit.
+  >>[2026-12-22 18:24] align — Linked 18 draft section-material habitats and 2027 /newyear/ + /topics/film/ rooms from render-season-2026-12.spw (2b1d6d856) plus topological probes from workbench-memory-topography-2026-12.spw (26c13200b) across 216 routes; promoted P1.1 and P1.2 into Wave 1 Lane D.
 }
 
 ^"open"{
@@ -25,9 +28,9 @@ fixity = "experimental"
 }
 
 ^"cache"{
-  ~#status: "planned — 10 atomic commits queued (P1.1 next)"
-  ~#next_commit: "P1.1 — ?[pages] Measure route structure, seats, and link graph"
-  ~#files_hot: ".agents/plans/page-cluster-ontology-audit/PLAN.md, .spw/surfaces/ecosystem-marketing-bundles.spw"
-  ~#gate: "run P1.1 sensors (page-structure, region-seats, route-links, spw:routes) before P1.2"
-  ~#last_stream: "2026-12-06 07:57"
+  ~#status: "implementing"
+  ~#next_commit: "P1.1 — ?[pages] Measure route structure, seats, and link graph (W1 · Lane D)"
+  ~#files_hot: ".agents/plans/page-cluster-ontology-audit/PLAN.md, .spw/surfaces/ecosystem-marketing-bundles.spw, .spw/caches/render-season-2026-12.spw"
+  ~#gate: "nothing for P1.1-P1.3 read-only sensors; run P1.1 before P2 ontology authoring"
+  ~#last_stream: "2026-12-22"
 }

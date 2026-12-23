@@ -1,4 +1,4 @@
-# Review 2026-11-06 — hot notes for B1 (the operator-geometry flip), B2 and B3; the receipts live in each landing commit and the audit, the slices in PLAN.md.
+# Review 2026-12-22 — recorded December CSS/DOM/figure-plate cuts (59eb0ec42, 89154751f, 835899943) and queued interleaved Lane A commits RBP1-RBP5 in PLAN.md.
 # wip — runtime-bootstrap-performance
 #
 #>plan_runtime_bootstrap_performance_wip
@@ -27,14 +27,17 @@ fixity = "tending"
  >>[2026-11-06 12:18] probe — wonder_runtime_bootstrap_performance_idle_pulse: four source sheets key on data-spw-beat-prime or data-spw-freshness-pulse (systems/interaction-progression.css, systems/palette-treat.css, routes/surfaces/blog-frames.css, ornament/ornament.css), every rule anchored on html; interaction-progression.css:344 names every chip, syntax token, operator, interaction contract, module and image reward as consumers. So narrowing means a shorter consumer list, not moving one rule.
  >>[2026-11-17 09:24] align — Re-verified B1 at navigation-spells.js:390-397 (applyNavigationSpellRecord writes data-spw-operator-geometry and shellReader deletes it immediately) and aligned Phase 2/3 with motion-and-marks-2026-11.spw (first-paint CLS stability) and modern-web-guidance INP/CRP standards (50ms task slicing with scheduler.yield(), progressive live paste-door sync on edit).
  >>[2026-11-17 09:38] land — B1 shipped in navigation-spells.js + link-copy.js (operatorGeometry=false option avoids writing/deleting spwOperatorGeometry on shellReader nav links), frame-size-memory.js stops warming frames above the viewport or forcing layout inside expired/active frames, and semantic-chrome.js scroll/resize listeners are passive; unit tests in change-only-writes.test.mjs pass.
+ >>[2026-12-22 18:20] align — Linked December CSS/DOM performance cuts (59eb0ec42 -28.5 KiB core + @layer handles + folio containment, 89154751f -650L hub DOM trim, 835899943 feature-scoped figure-plates.css) and structured remaining runtime slices as interleaved Lane A commits RBP1-RBP5 in PLAN.md (B3 unread context weights, --gesture scroll root-write sensor, K4a .header-sigil boot rotation removal, B2 hash-link single writer, and B4 idle pulse consumer narrowing).
 }
 
-^"open"{ }
+^"open"{
+ idle_pulse = ~"./index.spw#wonder_runtime_bootstrap_performance_idle_pulse"
+}
 
 ^"cache"{
  ~#status: "implementing"
- ~#next_commit: "^[interface] Guard unconsumed --spw-context-* panel writes in contextual-ui.js (B3), gated on browser verification"
- ~#files_hot: "public/js/interface/contextual-ui.js, scripts/tests/change-only-writes.test.mjs"
-  ~#gate: "the /about/ pocket scroll receipt before and after (interleaved CDP Fetch run)"
- ~#last_stream: "2026-11-17"
+ ~#next_commit: "RBP1 — =[perf] Drop six unread --spw-context-* host writes in contextual-ui.js, then RBP2 — +[sense] Add --gesture scroll mode to root-write-census.mjs (W1 · Lane A)"
+ ~#files_hot: "public/js/interface/contextual-ui.js, scripts/root-write-census.mjs, public/js/runtime/arrival/module-effects.js, scripts/tests/change-only-writes.test.mjs"
+ ~#gate: "nothing for RBP1, RBP2, or RBP4; 390/1280 arrival check for RBP3; creator sensation demo for RBP5 (wonder_runtime_bootstrap_performance_idle_pulse)"
+ ~#last_stream: "2026-12-22"
 }

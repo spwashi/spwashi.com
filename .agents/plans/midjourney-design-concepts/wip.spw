@@ -24,6 +24,8 @@
 @image_provenance: ~"../../../public/js/runtime/expression/image-provenance.js"
 @provenance_index: ~"../../../public/js/generated/image-provenance.js"
 @trimodal_theory: ~"../../../.spw/caches/multimodal-midjourney-svg-spw-theory-2026-12.spw"
+@render_season: ~"../../../.spw/caches/render-season-2026-12.spw"
+@figure_plates: ~"../figure-plates/PLAN.md"
 
 operation = "cache"
 fixity = "tending"
@@ -43,6 +45,7 @@ fixity = "tending"
  >>[2026-11-06 12:58] probe — provenance already has a reader: @image_provenance (first landed 2873ba53, 2026-09-27; pads joined in 9e501960) marks * original for folios, panels, worktable, scraps, primes and pads and ~ generated for renders, and @provenance_index holds 29 sidecar stems, all generated. Its catalog selector names five folders and leaves out worktable and scraps, which is latent because no tracked page shows only those two. Slice 1 now builds on it in the site's own words (original and generated) instead of adding a made field; slice 5 asks classifyImageSource too.
  >>[2026-11-06 17:32] land — Home opens no rendered image in its body now: eight placements took laminated folios matched by lettering or subject. Occasion threshold → octvember-novel-under-test; microcosm canopy → components-domains-landing-features ("# widget Components"); honeycomb resonance → header-rod-menu-frame (HEADER, ROD, MENU, FRAME arrowing to operator boxes); algorithm labs → pink-hash-stack; nutrition → how-pomegranate-external-internal; recipe atlas → we-need-better-plating; texture → rust-yellow-blocks-weathered; the cauldron figure → how-to-make-honk (its caption no longer calls the picture a Midjourney study). Captions that described the renders now describe the folios; alt text is each sidecar's. Still a render: the social card in the head (routes/home-workbench-atlas-og.jpg), which is not on the page.
  >>[2026-12-22 16:45] align — Recorded December material/seed landings (a68435887, 599312c57, 6159750e2, 4cd3763a8, eae0be8a1, 26c13200b), linked multimodal-midjourney-svg-spw-theory-2026-12.spw (tri-modal Spw + SVG + Midjourney V8.2 division of labor), and added interleaved Lane D commits MJ1-MJ6 in PLAN.md (Patch 1B README, Slice 1 manifest provenance, Slice 2 Spw sensor, tools/midjourney V8.2 jazz pool, design/experiments/svg semantic layers & clean-plate export, and Slice 5 scan clarify default + tri-modal roundtrip with factshift FS3).
+ >>[2026-12-22 18:22] align — Integrated render-season-2026-12.spw (2b1d6d856: 205 prompts, 194 V9 / 11 V8.2, 454 jobs: ground from renders, figure from hand, no flat washes, strip --p/--m codes) and figure-plates (835899943: 12 sampled operator materials on 45 routes) into a 5-channel Digital Integration Architecture in PLAN.md, expanding Lane D commits to MJ1-MJ9 (adding MJ7 cut-render tests & privacy scrubber, MJ8 section material grounds & retiring services teal house, and MJ9 V8.2->V9 theory & legacy render refresh).
 }
 
 ^"architecture"{
@@ -78,12 +81,14 @@ fixity = "tending"
  cauldron = ~"./index.spw#wonder_midjourney_design_concepts_cauldron"
  reading_of_a_scan = ~"./index.spw#wonder_midjourney_design_concepts_reading_of_a_scan"
  trimodal_roundtrip = ~"../../../.spw/caches/multimodal-midjourney-svg-spw-theory-2026-12.spw#wonder_trimodal_roundtrip"
+ ground_or_figure = ~"../../../.spw/caches/render-season-2026-12.spw#wonder_ground_or_figure"
+ grey_lamp = ~"../../../.spw/caches/render-season-2026-12.spw#wonder_grey"
 }
 
 ^"cache"{
  ~#status: "implementing"
  ~#next_commit: "MJ1 — .[images] Point image README at renders.studies, staging rules, and provenance, then MJ2 — =[images] Unify manifest provenance via classifyImageSource and drop _raw entries (W1 · Lane D)"
  ~#files_hot: "public/images/README.md, scripts/image-resource-manifest.mjs, tools/midjourney/index.html, design/experiments/svg/index.html, public/js/media/image-metaphysics.js"
- ~#gate: "nothing for MJ1-MJ5; creator look for MJ6 (scan clarify default and tri-modal roundtrip with factshift FS3) and routes/home provenance (#>wonder_midjourney_design_concepts_whose_hand)"
+ ~#gate: "nothing for MJ1-MJ5 or MJ7; creator day/night look for MJ6, MJ8 (#wonder_ground_or_figure, #wonder_grey), and MJ9"
  ~#last_stream: "2026-12-22"
 }

@@ -1,4 +1,4 @@
-# Review 2026-12-06 — active wip notebook; ten atomic commits queued starting with C1.1.
+# Review 2026-12-22 — coupled biological organ review to visual:germs Foil/chroma receipts, figure-plates (835899943), and CSS soil defects f1-f6 (render-season-2026-12.spw); C1.1 starts in W1.
 # wip — component-cluster-biology-audit
 #>plan_component_cluster_biology_audit_wip
 #:operation #!audit
@@ -9,6 +9,8 @@
 @index: ~"./index.spw"
 @page_audit: ~"../page-cluster-ontology-audit/PLAN.md"
 @biome: ~"../../../.spw/conventions/component-biome.spw"
+@germ_factory: ~"../germ-factory-development/PLAN.md"
+@render_season: ~"../../../.spw/caches/render-season-2026-12.spw"
 
 operation = "audit"
 fixity = "experimental"
@@ -16,6 +18,7 @@ fixity = "experimental"
 ^"stream"{
   >>[2026-12-06 07:55] observe — Opened component-cluster-biology-audit as a standalone audit plan strictly separated from page-cluster-ontology-audit. Models components as biological guilds (soil, canopy, brace/chip charge metabolism, glyph-room, decomposers) with three workbench/compiler/LSP plugin wonders.
   >>[2026-12-06 07:57] revise — Split C1-C4 into 10 atomic planned commits (C1.1-C1.3, C2.1-C2.3, C3.1-C3.2, C4.1-C4.2), enforcing one Spw operation, one seam, and one sensor gate per commit.
+  >>[2026-12-22 18:26] align — Coupled component-biology review with germ-factory-development visual:germs receipts, figure-plates.css 12 operator materials (835899943), Spw-line lens switches (state-semantics.css), and CSS soil defects f1-f6 (:root html[...] nesting and 0.010 mean chroma in render-season-2026-12.spw); promoted C1.1 and C1.2 into Wave 1.
 }
 
 ^"open"{
@@ -25,9 +28,9 @@ fixity = "experimental"
 }
 
 ^"cache"{
-  ~#status: "planned — 10 atomic commits queued (C1.1 next)"
-  ~#next_commit: "C1.1 — ?[components] Measure selector depth, writers, and locality"
-  ~#files_hot: ".agents/plans/component-cluster-biology-audit/PLAN.md, .spw/conventions/component-biome.spw"
-  ~#gate: "run C1.1 sensors (module-selectors, module-writers, root-writes, check:observation) before C1.2"
-  ~#last_stream: "2026-12-06 07:57"
+  ~#status: "implementing"
+  ~#next_commit: "C1.1 — ?[components] Measure selector depth, writers, and locality (W1 · Lane D)"
+  ~#files_hot: ".agents/plans/component-cluster-biology-audit/PLAN.md, .spw/conventions/component-biome.spw, public/css/tokens/core.css, public/css/handles/operators/state-semantics.css"
+  ~#gate: "nothing for C1.1-C1.3 read-only sensors; pair C2 specimens with visual:germs receipts"
+  ~#last_stream: "2026-12-22"
 }

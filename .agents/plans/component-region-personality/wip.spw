@@ -1,4 +1,4 @@
-# Review 2026-11-06 — hot notes for the Wave 3 hero cards and the harmony slices H1-H4; the shape-token census is read below, and waves, risks and validation stay in PLAN.md.
+# Review 2026-12-22 — integrated 656-germ containment pass and render-season-2026-12.spw (Spw-line lens switch in state-semantics.css, Home/Craft opening packing, 18 section materials); queued CRP1-CRP6.
 # wip — component-region-personality
 #
 #>plan_component_region_personality_wip
@@ -22,6 +22,8 @@
 @chips_css: ~"../../../public/css/handles/operators/sigils-and-chips.css"
 @whimsy_css: ~"../../../public/css/ornament/whimsy.css"
 @image_resources: ~"../../../public/data/image-resources.json"
+@render_season: ~"../../../.spw/caches/render-season-2026-12.spw"
+@state_semantics_css: ~"../../../public/css/handles/operators/state-semantics.css"
 
 operation = "cache"
 fixity = "tending"
@@ -59,12 +61,13 @@ fixity = "tending"
  >>[2026-11-10 09:18] plan — the ask card is not the professional form. A constrained character, goal and limit, is cached at character-constraint-onboarding-2026-11.spw. H1 stays next. The door is wonder_component_region_character_door. An uncommitted paint of the current ask line is not that abstraction.
  >>[2026-11-10 11:14] note — lore-land-plans.spw#value: weather crosses, furniture stops, and a shape stays tellable with motion off. Beside PLAN.C. The shape tokens stay next. The character sheet stays a consult, not a copy.
  >>[2026-12-06 12:03] prime — added N6 (Spw Card convergence across atom ~> line ~> card + atomic slot premise-tightener) bridged to .spw/caches/card-trajectory-fruit-2026-12.spw and .spw/conventions/expression-card.spw.
+ >>[2026-12-22 18:24] align — Integrated 2026-12-18 656-germ containment observations and render-season-2026-12.spw (2b1d6d856: Spw-native lens switch craft[.tactile ^fragments ~svg @collaboration] in state-semantics.css, Home logo hole & Craft top-band packing fixes, and unboxed hand cutouts over 18 section materials); structured interleaved commits CRP1-CRP6 in PLAN.md.
 }
 
 ^"cache"{
- ~#status: "waiting"
- ~#next_commit: "~[tokens] Define --shape-small and --shape-medium at the values their fallbacks already agree on"
- ~#files_hot: "public/css/tokens/core.css, public/css/ornament/whimsy.css, public/css/shell/chrome/adaptive.css, services/index.html, recipes/index.html"
- ~#gate: "a pocket still of /play/rpg-wednesday/ for H1; the creator's look for H2 and H3 (#>wonder_component_region_role_not_element); the creator's pick of children per hero for H4 (#>wonder_component_region_hero_children)"
- ~#last_stream: "2026-12-06"
+ ~#status: "implementing"
+ ~#next_commit: "CRP1 — +[components] Add typed fixtures for home seat line and <spw-expression>, then CRP2 — ~[tokens] Define --shape-small and --shape-medium (W1 · Lane A)"
+ ~#files_hot: "public/ts/component-fixtures.ts, public/css/tokens/core.css, public/css/handles/operators/state-semantics.css, index.html, topics/craft/index.html"
+ ~#gate: "nothing for CRP1; pocket still of /play/rpg-wednesday/ for CRP2; creator look for CRP3-CRP6"
+ ~#last_stream: "2026-12-22"
 }

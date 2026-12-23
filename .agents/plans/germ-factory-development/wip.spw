@@ -10,6 +10,7 @@
 @experiential_audit: ~"../experiential-audit/PLAN.md"
 @metamaterials_germs: ~"../../../.spw/caches/metamaterials-charge-germs-2026-12.spw"
 @germs_meme_ecology: ~"../../../.spw/caches/germs-meme-gaming-ecology-2026-12.spw"
+@render_season: ~"../../../.spw/caches/render-season-2026-12.spw"
 
 operation = "prime"
 fixity = "experimental"
@@ -19,6 +20,7 @@ fixity = "experimental"
   >>[2026-12-06 17:13] align — Split component-snapshots.mjs into scripts/lib/snapshots/{cli,measure,outputs,prepare}.mjs (02895aeb9) and landed G1.1 (gr_004, navigationRouteForJob drops visual:plan --profile germs from 136 to 116 navs) + G1.3 (ca_007, isLineScaleClip allows 36x16 compact/linguistics component clips) in 4de97e455. Verified 71/71 in visual-capture-plan + wander-batch tests.
   >>[2026-12-06 17:22] align — Landed G1.2 (settleBeyondViewportCompositor in scripts/lib/snapshots/prepare.mjs) and G2.1 (canonicalOperatorType backed by operator-detection.js in visual-capture-germs.mjs, all 39 aliases tested) in 24ef995a9, and extracted scripts/lib/snapshots/{geometry,nightly}.mjs in b6090868a (95/95 tests pass).
   >>[2026-12-22 16:45] align — Linked germs-meme-gaming-ecology-2026-12.spw (26c13200b) and expanded PLAN.md with interleaved Lane A slices G2.4 (authored data-spw-semantic-expression germ seeds), G3.3 (paired Germ Foil proof-card memes in cards/index.html), and G3.4 (score-free orphan-rescue drafts and Town prop cards); G2.2 (%honesty_delta + ownMaterial clearing 128/129 gr_006 nulls) stays first in W1.
+  >>[2026-12-22 18:26] align — Added four-stratum Germ Design Anatomy and four-stage Germ Review Protocol (Plan -> Capture & Measure -> Triage & Foil Critique -> Keep or Route) to PLAN.md, plus commits G2.5 (painted pixel chroma, >=10.5px/4.5:1 label floor, and #wonder_grey greyscale lamp order from render-season-2026-12.spw) and G3.5 (decomposed 57-60px resize-vs-move settle attribution and triaged visual:review digest).
 }
 
 ^"open"{

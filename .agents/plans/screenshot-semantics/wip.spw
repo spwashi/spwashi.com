@@ -1,4 +1,4 @@
-# Review 2026-12-06 — slice 1 landed (4de97e455, viewport-midpoint Spw-line fallback in scripts/lib/snapshots/measure.mjs); slice 2 waits on the journey question.
+# Review 2026-12-22 — integrated 835899943 10.5px/4.5:1 figure plates and render-season-2026-12.spw (#wonder_grey, #wonder_ground_or_figure); queued SS1-SS5 in PLAN.md with ungated SS1 first.
 # wip — screenshot-semantics
 #
 #>plan_screenshot_semantics_wip
@@ -93,6 +93,7 @@ fixity = "tending"
  >>[2026-11-10 11:14] note — lore-land-plans.spw#value: a still carries the page's own line, a face someone can share and still say. Beside lore.land's L11. Slice 1 stays next. The journey question stays gated.
  >>[2026-11-29 20:40] implement — Slice 1 as germs (named apart from the wander's random seed): every page, region and component still writes a germ (scripts/lib/visual-capture-germs.mjs) carrying the site's own line (the subject's data-spw-semantic-expression, else the region's around it, else the first inside; not the middle of the screen), a generated line ~subject[flow]{what it holds}<realities that may re-stage it>, what holds it and what it holds, kin by operator, seat and region voice, what it leans on, and restage, connect and vary prompts. npm run visual:germs; --rebuild-germs rebuilds a pack's germs without Chrome. Audit: .spw/caches/component-assumptions-and-germs-2026-11.spw.
  >>[2026-12-06 17:12] implement — Landed slice 1 in 4de97e455 after splitting component-snapshots.mjs into scripts/lib/snapshots/ (02895aeb9): measureSelector() in scripts/lib/snapshots/measure.mjs mirrors state-inspector.js readPageLine() when the target has no data-spw-semantic-expression and writes componentExpressionSource ('target' | 'page-line' | null) into capture manifests. Verified by visual-capture-plan.test.mjs (71/71 pass).
+ >>[2026-12-22 18:26] align — Connected 835899943 (12 operator-material figure plates, >=10.5px 390px label floor, >=4.5:1 plate contrast), render-season-2026-12.spw (#wonder_grey greyscale lamp hierarchy and #wonder_ground_or_figure), and paired Germ Foil review cards into interleaved Lane A commits SS1-SS5 in PLAN.md, opening ungated SS1 ahead of journey-gated SS2.
 }
 
 ^["open"]{
@@ -113,14 +114,14 @@ fixity = "tending"
 }
 
 ^["cache"]{
- ~#status: "waiting"
+ ~#status: "implementing"
  ~#hygiene_split: "none"
- ~#files_hot: "scripts/lib/snapshots/measure.mjs, scripts/lib/viewport-still-recipes.mjs, public/js/interface/state-inspector.js, public/css/modes/capture.css"
- ~#next_commit: "slice 2 — one frame still on /topics/software/ after wonder_screenshot_semantics_journey"
- ~#gate: "slice 1 landed (4de97e455); slice 2 waits on the creator's answer to index.spw#wonder_screenshot_semantics_journey"
+ ~#files_hot: "scripts/lib/snapshots/measure.mjs, scripts/lib/viewport-still-recipes.mjs, public/css/modes/capture.css, public/js/semantic/component-semantics.js"
+ ~#next_commit: "SS1 — +[capture] Add greyscale lamp-order and pocket type-floor checks to still recipes (W1 · Lane A)"
+ ~#gate: "nothing for SS1; SS2 waits on index.spw#wonder_screenshot_semantics_journey; SS5 waits on wonder_screenshot_semantics_og_share_card"
  ~#open_count: "10"
- ~#last_stream: "2026-12-06"
- ~#taste_debt: "Priming is the underrepresented axis — make it legible without making it loud. Journey tokens should feel earned and sparse, not tracked and comprehensive. Log the visual form decision as a taste choice at slice 3 (the old commit 2)."
+ ~#last_stream: "2026-12-22"
+ ~#taste_debt: "Priming is the underrepresented axis — make it legible without making it loud. Journey tokens should feel earned and sparse, not tracked and comprehensive. Log the visual form decision as a taste choice at SS3."
 }
 
 ^["done"]{

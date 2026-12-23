@@ -1,4 +1,4 @@
-# Review 2026-11-06 — hot notes for the first cast card, the style packet's missing half and the Inktober frame after October; the card model and the route's guards stay in PLAN.md.
+# Review 2026-12-22 — recorded 2026-12-16 19-trope deck + character lab entry, formalized four non-collapsing identity/world pockets, and queued PCC1-PCC5 in PLAN.md.
 # wip — profile-character-card-development
 #
 #>plan_profile_character_card_development_wip
@@ -23,6 +23,7 @@ fixity = "tending"
  >>[2026-11-06 12:44] probe — wonder_profile_character_card_development_style_packet: rg 'style-packet' finds only the consumer (tools/midjourney/index.html:623-658).
  >>[2026-11-06 12:46] probe — wonder_profile_character_card_development_after_october: #inktober-31's lede still invites October drawing (play/rpg-wednesday/index.html:566).
  >>[2026-11-06 12:47] hygiene — the first_cast wonder's ~#with named four refs the index never defined; it now names @plan, @cast, the session-notes plan and the builder.
+ >>[2026-12-22 18:24] align — Recorded 2026-12-16 19-trope deck + character lab entry on /play/rpg-wednesday/, added four non-collapsing identity/world pockets (studio profile, goal-and-limit B-side, campaign world history with Starlock/Post-Nut Clarity separation and cultural-tradition attribution, brainstorm.monster collaborator seed), and queued interleaved Lane B commits PCC1-PCC5 in PLAN.md.
 }
 
 ^"open"{
@@ -32,9 +33,9 @@ fixity = "tending"
 }
 
 ^"cache"{
- ~#status: "waiting"
- ~#next_commit: "+[play] Give the cast page its first card, promoted from one session note"
- ~#files_hot: "play/rpg-wednesday/cast/index.html, play/rpg-wednesday/index.html, tools/character-sheet/index.html, tools/midjourney/index.html"
- ~#gate: "the creator picks the figure and the session; the style packet and the Inktober frame are the creator's too"
- ~#last_stream: "2026-11-06"
+ ~#status: "implementing"
+ ~#next_commit: "PCC1 — =[tools] Audit and align ?style-packet= producer-consumer contract across character-sheet and midjourney (W1 · Lane B)"
+ ~#files_hot: "tools/character-sheet/index.html, tools/midjourney/index.html, play/rpg-wednesday/cast/index.html, play/rpg-wednesday/index.html"
+ ~#gate: "creator calls gate UI choices on PCC1 (style_packet), PCC2 (first_cast), PCC3 (after_october), and PCC4 (character_door)"
+ ~#last_stream: "2026-12-22"
 }

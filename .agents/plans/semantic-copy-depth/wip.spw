@@ -1,4 +1,4 @@
-# Review 2026-11-06 — hot notes for C1 and C2; the copy-depth contract, the trace rules and the absorbed plans stay in PLAN.md.
+# Review 2026-12-22 — integrated 89154751f hub folds and render-season-2026-12.spw story_2027 (Two New Years + /topics/film/ reading room); queued SCD1-SCD6 in PLAN.md.
 # wip — semantic-copy-depth
 #
 #>plan_semantic_copy_depth_wip
@@ -12,6 +12,8 @@
 @slop: ~"../../../topics/slop/index.html"
 @math: ~"../../../topics/math/index.html"
 @ai_writing_smells: ~"../../../.spw/caches/ai-writing-smells-2026-09.spw"
+@conversational_flow: ~"../../../.spw/caches/conversational-flow-2027-practice-2026-12.spw"
+@render_season: ~"../../../.spw/caches/render-season-2026-12.spw"
 
 operation = "cache"
 fixity = "tending"
@@ -31,6 +33,7 @@ fixity = "tending"
  >>[2026-11-10 11:14] note — lore-land-plans.spw#value: variant zero is the citable sentence, and the market sentence is the one a reader can say back. Beside PLAN.E's canonical prose. R3 stays next.
  >>[2026-11-10 11:25] revise — The academic sentence is the competency: leave the weighted sentence in the HTML, where other readers can stand on it. Citation stays with library and information sciences. R3 stays next.
  >>[2026-12-06 12:03] prime — added shareable og_description utterance + Spw Card premise-tightening (wonder_semantic_copy_depth_shareable_summary), paired with shelved OG studies at public/images/renders/2026-12-06-og-preview-study/.
+ >>[2026-12-22 18:24] align — Recorded 89154751f (-650L conversational hub trim across /, /topics/, /about/), integrated render-season-2026-12.spw#story_2027 (Two New Years 36-day Jan 1 -> Feb 6 branch, 2027 /topics/film/ reading room, Starlock vs Post-Nut Clarity boundary, and cultural-tradition credit care), and queued interleaved Lane B commits SCD1-SCD6 in PLAN.md.
 }
 
 ^"open"{
@@ -39,9 +42,9 @@ fixity = "tending"
 }
 
 ^"cache"{
- ~#status: "tending"
- ~#next_commit: "~[copy] R1 and R2 landed 2026-11-08. Next word pass is R3, the topics gesture, after one chip is watched. C2 landed 2026-11-12; C4 (software.hook.lede) stays ungated."
- ~#files_hot: "topics/index.html, index.html, .agents/plans/semantic-copy-depth/copy-review-2026-11.spw"
- ~#gate: "R3 waits on a watched chip; C1 still waits on the creator's call on #feeling; shareable OG rewrites wait on wonder_semantic_copy_depth_shareable_summary"
- ~#last_stream: "2026-12-06"
+ ~#status: "implementing"
+ ~#next_commit: "SCD1 — +[copy] Add software.hook.lede and curriculum.dream.lede to clear remaining flat-only units, then SCD2 — +[sense] Add advisory read-aloud sensor (W1 · Lane B)"
+ ~#files_hot: "topics/software/index.html, curriculum/index.html, public/css/grammar/syntax.css, topics/slop/index.html, topics/film/index.html"
+ ~#gate: "nothing for SCD1 or SCD2; creator calls gate SCD3 ({ }/( ) spoken names), SCD4 (Two New Years excerpt), SCD5 (#feeling), and SCD6 (story_2027.open)"
+ ~#last_stream: "2026-12-22"
 }
