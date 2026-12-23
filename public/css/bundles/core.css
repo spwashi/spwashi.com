@@ -16317,10 +16317,11 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
 
 /* ─── Interactive Brace Actions ({ entry, } projection) ─────────────────── */
 
+/* Floats in the frame's own margin, clear of the sigil and the question. */
 .spw-brace-actions {
   position: absolute;
-  inset-inline: 0.4rem;
-  inset-block-start: 0.4rem;
+  inset-inline: 0.15rem;
+  inset-block-start: 0.15rem;
   display: flex;
   justify-content: space-between;
   pointer-events: none;
@@ -16337,8 +16338,8 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 1.6rem;
-  block-size: 1.6rem;
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
   border-radius: var(--shape-element, 4px);
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 32%, var(--line, rgba(14, 18, 20, 0.14)));
   background: color-mix(in srgb, var(--surface-strong, #fff) 92%, transparent);
@@ -17019,7 +17020,7 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
     .compare-card,
     .spec-column,
     .ref-card
-  ) > :not([data-spw-floating-chrome="true"], .skip-link, .spw-section-handle, .spw-section-handle-shell)
+  ) > :not([data-spw-floating-chrome="true"], [data-spw-overlay], .skip-link, .spw-section-handle, .spw-section-handle-shell)
 ) {
   position: relative;
   z-index: 1;
@@ -18388,13 +18389,6 @@ html[data-spw-color-mode="dark"] :where(
 )[data-spw-route-state="branching"]:not([data-spw-kind="slot"]) {
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--component-route-accent) 12%, transparent),
   var(--component-shadow);
-}
-
-:where(
-  [data-spw-kind]:not(body):not(main)
-)[data-spw-route-state="branching"] :where(.card-sub-links, .frame-operators, [data-spw-slot="actions"]) {
-  padding-top: 0.14rem;
-  border-top: 1px dashed color-mix(in srgb, var(--component-route-accent) 18%, transparent);
 }
 
 :where(
@@ -40286,6 +40280,16 @@ html[data-spw-show-semantic-metadata="on"] :where(.frame-operators > *, .spec-st
   justify-self: center;
 }
 
+/* It arrives after the page does, and stands taller than the sigil beside it.
+   The difference hangs over the row, so the row keeps the height it had. */
+:is(.frame-topline, .frame-heading) > .spw-region-question {
+  margin-block: calc((1.62rem - var(--question-size, var(--touch-target-compact, 2.15rem))) / 2);
+}
+
+@media (pointer: coarse) {
+  .spw-region-question { --question-size: var(--touch-target-min, 2.75rem); }
+}
+
 /* Infix restyles a border the host already draws; it never draws one.
    sigil-annotation.js stamps infix on any semantic-expression host, and a
    paragraph with no authored width resolved `medium` (3px) dashed boxes.
@@ -42169,7 +42173,7 @@ html[data-spw-brace-gesture="primed"][data-spw-brace-gesture] [data-spw-cauldron
   background: var(--spw-operator-bg-soft, transparent);
 }
 
-:where([data-spw-features~="operators"] :where(main, footer) [data-spw-operator]:is(:hover, :focus-visible)) {
+:where([data-spw-features~="operators"] :where(main, footer) [data-spw-operator]:not(:is(p, li, section, article, aside, figure, blockquote, div)):is(:hover, :focus-visible)) {
   filter: brightness(1.04);
 }
 
@@ -45849,8 +45853,10 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
     position: relative;
 }
 
-:where(.frame-sigil:hover, .frame-sigil:focus-visible,
-       [data-spw-operator]:hover, [data-spw-operator]:focus-visible) {
+/* A handle answers with a wash and its own ink. A section or a card that names
+   an operator is a sheet: under a pointer it keeps its paper, and its words
+   their ink. */
+:where(:is(.frame-sigil, [data-spw-operator]:not(p, li, section, article, aside, figure, blockquote, div, nav, header, footer, .frame-card, .media-card, .spw-panel)):is(:hover, :focus-visible)) {
     background: var(--spw-paper-wash);
     color: var(--active-op-color, #008080);
 }

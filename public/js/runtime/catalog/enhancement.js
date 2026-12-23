@@ -1925,6 +1925,7 @@ export const ENHANCEMENT_DEFS = [
       'structural:data-spw-brace-actions',
       'structural:data-spw-brace-actions-mounted',
       'structural:data-spw-brace-edge',
+      'flourish:data-spw-overlay',
     ],
     evaluates: ['semantics', 'interaction'],
     timingArc: 'visible-gesture',

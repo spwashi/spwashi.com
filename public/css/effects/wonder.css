@@ -318,12 +318,16 @@ html[data-spw-interaction-wonder="architecture"] {
 ):is(:hover, :focus-within, :focus-visible) {
   border-color:
     color-mix(in srgb, var(--spw-reward-color, var(--wonder-accent-color)) 34%, var(--line, transparent));
-  background-color:
-    color-mix(in srgb, var(--spw-reward-color, var(--wonder-accent-color)) 9%, transparent);
   box-shadow:
     var(--spw-local-shadow, none),
-    0 0 0 1px color-mix(in srgb, var(--spw-reward-color, var(--wonder-accent-color)) 18%, transparent),
-    0 10px 24px color-mix(in srgb, var(--spw-reward-color, var(--wonder-accent-color)) 9%, transparent);
+    0 0 0 1px color-mix(in srgb, var(--spw-reward-color, var(--wonder-accent-color)) 18%, transparent);
+}
+
+/* Only a handle is tinted. A sheet that answers keeps its paper: tinted, it let
+   the ground through and the words on it could not be read. */
+:where(.spw-chip, .frame-sigil, .spw-component-tag, .spw-guide-chip):is(:hover, :focus-within, :focus-visible) {
+  background-color:
+    color-mix(in srgb, var(--spw-reward-color, var(--wonder-accent-color)) 9%, transparent);
 }
 
 :where(

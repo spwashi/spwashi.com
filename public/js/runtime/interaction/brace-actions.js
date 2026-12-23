@@ -136,6 +136,8 @@ function mountBraceActions(target) {
 
     const controls = document.createElement('div');
     controls.className = 'spw-brace-actions';
+    // An accent host puts everything it holds in flow except its overlays; in flow, this row is an empty band.
+    controls.dataset.spwOverlay = 'brace-actions';
 
     const entry = document.createElement('button');
     entry.type = 'button';

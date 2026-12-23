@@ -223,7 +223,7 @@ body[data-spw-surface="about"] {
     var(--about-surface-strong);
 }
 
-[data-spw-surface="about"] #about-frame > * {
+[data-spw-surface="about"] #about-frame > :not([data-spw-overlay]) {
   position: relative;
   z-index: 1;
 }
@@ -580,10 +580,6 @@ body[data-spw-surface="about"] {
       grid-row: 3;
       align-self: start;
       margin-block-start: 0;
-    }
-
-    [data-spw-surface="about"] #about-frame > .spw-brace-actions {
-      grid-column: 1 / -1;
     }
   }
 }

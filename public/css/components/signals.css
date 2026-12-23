@@ -103,13 +103,6 @@
 
 :where(
   [data-spw-kind]:not(body):not(main)
-)[data-spw-route-state="branching"] :where(.card-sub-links, .frame-operators, [data-spw-slot="actions"]) {
-  padding-top: 0.14rem;
-  border-top: 1px dashed color-mix(in srgb, var(--component-route-accent) 18%, transparent);
-}
-
-:where(
-  [data-spw-kind]:not(body):not(main)
 )[data-spw-route-state]:not([data-spw-route-state="none"]):not(.media-focus-card):not(.plan-card):is(:hover, :focus-within)::before,
 :where(.media-focus-card, .plan-card)[data-spw-route-state]:not([data-spw-route-state="none"]):is(:hover, :focus-within)::after {
   border-color: color-mix(in srgb, var(--component-route-accent) 28%, transparent);

@@ -30,7 +30,7 @@
   background: var(--spw-operator-bg-soft, transparent);
 }
 
-:where([data-spw-features~="operators"] :where(main, footer) [data-spw-operator]:is(:hover, :focus-visible)) {
+:where([data-spw-features~="operators"] :where(main, footer) [data-spw-operator]:not(:is(p, li, section, article, aside, figure, blockquote, div)):is(:hover, :focus-visible)) {
   filter: brightness(1.04);
 }
 

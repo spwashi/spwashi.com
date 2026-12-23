@@ -160,6 +160,16 @@
   justify-self: center;
 }
 
+/* It arrives after the page does, and stands taller than the sigil beside it.
+   The difference hangs over the row, so the row keeps the height it had. */
+:is(.frame-topline, .frame-heading) > .spw-region-question {
+  margin-block: calc((1.62rem - var(--question-size, var(--touch-target-compact, 2.15rem))) / 2);
+}
+
+@media (pointer: coarse) {
+  .spw-region-question { --question-size: var(--touch-target-min, 2.75rem); }
+}
+
 /* Infix restyles a border the host already draws; it never draws one.
    sigil-annotation.js stamps infix on any semantic-expression host, and a
    paragraph with no authored width resolved `medium` (3px) dashed boxes.

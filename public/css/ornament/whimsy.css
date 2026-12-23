@@ -45,8 +45,10 @@
     position: relative;
 }
 
-:where(.frame-sigil:hover, .frame-sigil:focus-visible,
-       [data-spw-operator]:hover, [data-spw-operator]:focus-visible) {
+/* A handle answers with a wash and its own ink. A section or a card that names
+   an operator is a sheet: under a pointer it keeps its paper, and its words
+   their ink. */
+:where(:is(.frame-sigil, [data-spw-operator]:not(p, li, section, article, aside, figure, blockquote, div, nav, header, footer, .frame-card, .media-card, .spw-panel)):is(:hover, :focus-visible)) {
     background: var(--spw-paper-wash);
     color: var(--active-op-color, #008080);
 }

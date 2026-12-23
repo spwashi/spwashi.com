@@ -9,7 +9,7 @@
  * the page.
  */
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 
 const css = (file) => readFileSync(new URL(`../../public/css/${file}`, import.meta.url), 'utf8');
@@ -134,4 +134,21 @@ test('what the runtime guesses never picks an ink', () => {
       if (/(^|[\s;])(color|opacity):/.test(body)) assert.match(selector, /span\[data-spw-stance/, `${file}: ${selector.trim()}`);
     }
   }
+});
+
+test('under a pointer, a sheet keeps its paper', () => {
+  // A hover rule written for handles once matched whole sections as well, and
+  // swapped 97% paper for a 9% tint: the ground came through behind the words.
+  const answers = /:hover|:focus-within|:focus-visible/;
+  const paints = /(^|[\s;])background(-color)?:/;
+  const anySheet = /\[data-spw-region-role\]|\[data-spw-component-kind\]|\[data-spw-operator\](?!:not\((:is\()?p, li, section)/;
+  const handle = /(\.spw-chip|\.frame-sigil|\.spw-operand|\ba|button|summary)(:not\([^)]*\))*\[data-spw-operator\]|:where\(a, button,[^)]*\):where\(/;
+  const found = [];
+  for (const file of readdirSync(new URL('../../public/css/', import.meta.url), { recursive: true })) {
+    if (!file.endsWith('.css') || file.startsWith('bundles/')) continue;
+    for (const [, selector, body] of css(file).replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+      if (answers.test(selector) && paints.test(body) && anySheet.test(selector) && !handle.test(selector)) found.push(`${file}: ${selector.trim().replace(/\s+/g, ' ').slice(0, 120)}`);
+    }
+  }
+  assert.deepEqual(found, []);
 });

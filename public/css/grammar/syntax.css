@@ -2502,10 +2502,11 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
 
 /* ─── Interactive Brace Actions ({ entry, } projection) ─────────────────── */
 
+/* Floats in the frame's own margin, clear of the sigil and the question. */
 .spw-brace-actions {
   position: absolute;
-  inset-inline: 0.4rem;
-  inset-block-start: 0.4rem;
+  inset-inline: 0.15rem;
+  inset-block-start: 0.15rem;
   display: flex;
   justify-content: space-between;
   pointer-events: none;
@@ -2522,8 +2523,8 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 1.6rem;
-  block-size: 1.6rem;
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
   border-radius: var(--shape-element, 4px);
   border: 1px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 32%, var(--line, rgba(14, 18, 20, 0.14)));
   background: color-mix(in srgb, var(--surface-strong, #fff) 92%, transparent);
