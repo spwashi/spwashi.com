@@ -188,6 +188,97 @@ html[data-spw-high-contrast="on"] [data-spw-surface="craft"] {
 }
 
 /* --------------------------------------------------------------------------
+   The opening: the words, and beside them the book they are about, lying on the
+   room's lacquer. Under both, the exercise and five sheets that answer it.
+   -------------------------------------------------------------------------- */
+
+[data-spw-surface="craft"] #author-craft > .frame-body {
+  display: grid;
+  gap: clamp(1.2rem, 2.6vw, 2.2rem);
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+[data-spw-surface="craft"] #author-craft > .frame-topline {
+  justify-content: flex-start;
+}
+
+[data-spw-surface="craft"] .craft-words {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  min-inline-size: 0;
+}
+
+[data-spw-surface="craft"] .craft-words h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+  line-height: 1;
+}
+
+[data-spw-surface="craft"] .craft-words .hook-call {
+  margin: 0;
+  padding: 0;
+}
+
+[data-spw-surface="craft"] #author-craft > .frame-body > .image-study {
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+[data-spw-surface="craft"] #author-craft > .frame-body > .image-study > picture {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.2rem, 4vw, 2.6rem);
+  border-radius: 0.5rem 0.35rem 0.55rem 0.3rem;
+  background:
+    linear-gradient(var(--place-veil, transparent), var(--place-veil, transparent)),
+    var(--place-ground) var(--place-tile, none) 30% 60% / var(--place-tile-size, 30rem);
+  box-shadow: inset 0 0.12rem 0.5rem color-mix(in oklab, var(--place-deep, #1a1a1a) 62%, transparent);
+}
+
+[data-spw-surface="craft"] .craft-recurring {
+  margin: 0;
+}
+
+[data-spw-surface="craft"] .craft-recurring > .paper-tree {
+  display: block;
+}
+
+[data-spw-surface="craft"] .craft-recurring > figcaption {
+  margin-block-start: 0.6rem;
+  color: var(--ink-soft);
+}
+
+@media (min-width: 61.25rem) {
+  [data-spw-surface="craft"] #author-craft > .frame-body {
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  [data-spw-surface="craft"] #author-craft .craft-prompt-card {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    grid-template-rows: auto auto 1fr auto;
+    align-items: start;
+    justify-items: start;
+    column-gap: clamp(1.4rem, 3vw, 2.6rem);
+  }
+
+  [data-spw-surface="craft"] #author-craft .craft-recurring {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    justify-self: stretch;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Prompt / chapter card
    -------------------------------------------------------------------------- */
 
@@ -518,9 +609,7 @@ html[data-spw-high-contrast="on"] [data-spw-surface="craft"] {
   border: 1px solid color-mix(in srgb, var(--craft-fold-edge) 20%, transparent);
   border-radius: var(--radius-pill, 999px);
   padding: 0.2rem 0.7rem;
-  background:
-    linear-gradient(180deg, rgba(255,255,255,0.3), transparent 56%),
-    rgba(255, 255, 255, 0.66);
+  background: color-mix(in oklab, var(--place-sheet) 90%, var(--ink));
   color: var(--ink-soft);
   font-family: var(--craft-sans);
   font-size: 0.78rem;

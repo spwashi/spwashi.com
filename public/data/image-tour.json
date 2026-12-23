@@ -1,7 +1,7 @@
 {
  "about": "Pictures the public pages show, newest first, each with the page that keeps it. Written by scripts/generate-image-tour.mjs.",
  "recentDays": 21,
- "count": 302,
+ "count": 307,
  "pieces": [
   {
    "src": "/public/images/assets/cutouts/cutout-app-ecology-thumb.webp",
@@ -13,12 +13,30 @@
    "added": "2026-12-23"
   },
   {
+   "src": "/public/images/assets/cutouts/cutout-every-day-thumb.webp",
+   "width": 720,
+   "height": 622,
+   "label": "Do something every day, post about it sometimes, with the mark drawn la…",
+   "kind": "scan",
+   "href": "/design/logos/#logo-signature",
+   "added": "2026-12-23"
+  },
+  {
    "src": "/public/images/assets/cutouts/cutout-healing-thumb.webp",
    "width": 720,
    "height": 702,
    "label": "Healing journey: professional listener, practice, pragmatics specialist…",
    "kind": "scan",
    "href": "/services/care/",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-holiday-hand-thumb.webp",
+   "width": 641,
+   "height": 720,
+   "label": "Holiday bundle, a drawn hand beside a small tag that carries the mark",
+   "kind": "scan",
+   "href": "/design/logos/#logo-signature",
    "added": "2026-12-23"
   },
   {
@@ -49,6 +67,24 @@
    "added": "2026-12-23"
   },
   {
+   "src": "/public/images/assets/cutouts/cutout-read-some-thumb.webp",
+   "width": 503,
+   "height": 720,
+   "label": "Read some: vocab, calculus, org strategy, web design, chemistry, with t…",
+   "kind": "scan",
+   "href": "/design/logos/#logo-signature",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-signature-thumb.webp",
+   "width": 720,
+   "height": 576,
+   "label": "Cut paper lettered A to B, illustration, i study algorithms, over the S…",
+   "kind": "scan",
+   "href": "/design/logos/#logo-signature",
+   "added": "2026-12-23"
+  },
+  {
    "src": "/public/images/assets/grounds/ground-amber-syrup.webp",
    "width": 640,
    "height": 640,
@@ -73,6 +109,15 @@
    "label": "Thin overlapping sheets of seaweed",
    "kind": "render",
    "href": "/tools/midjourney/#reference-packets",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/illustrations/services-wrapped-street-hero.webp",
+   "width": 1680,
+   "height": 720,
+   "label": "A sunny block of five small buildings wrapped like parcels: brown paper…",
+   "kind": "render",
+   "href": "/services/#services-description",
    "added": "2026-12-23"
   },
   {
