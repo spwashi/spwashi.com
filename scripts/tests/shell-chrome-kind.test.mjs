@@ -27,3 +27,14 @@ test('the kind mirror never stamps a component kind inside chrome', () => {
   assert.equal(syncComponentKindMirror(actions), false);
   assert.equal(actions.dataset.spwComponentKind, undefined);
 });
+
+test('the mirror runs one way: a guessed component kind never becomes the layout attribute', () => {
+  const guessed = element({ insideChrome: false });
+  guessed.dataset = { spwComponentKind: 'component' };
+  assert.equal(syncComponentKindMirror(guessed), false);
+  assert.equal(guessed.dataset.spwKind, undefined);
+
+  const authored = element({ insideChrome: false, kind: 'panel' });
+  assert.equal(syncComponentKindMirror(authored), true);
+  assert.equal(authored.dataset.spwComponentKind, 'panel');
+});

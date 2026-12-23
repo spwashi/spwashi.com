@@ -1573,7 +1573,9 @@ export function syncComponentKindMirror(el, options = {}) {
 
   const { missingOnly = true } = options;
   if (isInsideShellChrome(el)) return false;
-  const kind = normalizeTopographyToken(el.dataset.spwKind || el.dataset.spwComponentKind || '');
+  // One way only: an authored kind is mirrored out. Copied back, the runtime's
+  // guess became the layout attribute and boxed whatever carried it.
+  const kind = normalizeTopographyToken(el.dataset.spwKind || '');
   if (!kind) return false;
 
   const writer = missingOnly ? writeDatasetValueIfMissing : writeDatasetValue;

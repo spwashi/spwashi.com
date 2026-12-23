@@ -58,11 +58,10 @@
   .media-card,
   .operator-card,
   :is(.spw-panel, .frame-panel),
-  /* Anatomy seams are not lifted cards. Figure slots that are already surfaces still match kind.
-     A slot is a seam too: semantic chrome writes component-kind="slot" on body, header and
-     footer slots after load, and as a card each grew a border, a fill and a consequence-colored
-     edge its text sat flush against (2026-11-28). The region profiler never writes kind="slot". */
-  [data-spw-component-kind]:not(body):not(main):not(.mode-switch):not(.mode-panel):not([data-spw-kind="hook"]):not(.frame-topline):not(.frame-heading):not([data-spw-component-kind="slot"]),
+  /* A card is what the page says is a card: a class, or a kind written in the HTML.
+     The runtime's guess rides in data-spw-component-kind and never counts here. While
+     it did, slots, lens panels and plain groups of words grew a border, a fill and two
+     shadows seconds after first paint (2026-11-28, 2026-12-23). */
   [data-spw-kind]:not(body):not(main):not(.mode-switch):not(.mode-panel):not([data-spw-kind="hook"]):not(.frame-topline):not(.frame-heading):not([data-spw-kind="slot"]),
   .design-promo-specimen
 ) {

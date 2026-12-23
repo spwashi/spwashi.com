@@ -69,6 +69,8 @@ function markImage(img, marks) {
   const mark = document.createElement('span');
   mark.className = `spw-provenance-mark spw-provenance-mark--${rule.kind}`;
   mark.setAttribute('aria-hidden', 'true');
+  // An accent host puts everything it holds in flow except its overlays.
+  mark.dataset.spwOverlay = 'provenance';
   mark.style.setProperty('position-anchor', anchor);
   const sigil = document.createElement('span');
   sigil.className = 'spw-provenance-mark__sigil';

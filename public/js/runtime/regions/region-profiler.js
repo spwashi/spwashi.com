@@ -426,7 +426,10 @@ export function describeRegionProfile(profile) {
 }
 
 export function applyRegionProfile(el, profile) {
-  if (profile.kind !== 'slot' && !el.matches?.('.frame-topline, .frame-heading') && !isInsideShellChrome(el)) {
+  // `component` is what inference says when it has no idea. The kind attribute
+  // drives borders and containment, so that filler turned a plain group of
+  // words into a card seconds after first paint.
+  if (profile.kind !== 'slot' && profile.kind !== 'component' && !el.matches?.('.frame-topline, .frame-heading') && !isInsideShellChrome(el)) {
     writeDatasetValueIfMissing(el, 'spwKind', profile.kind);
   }
   writeDatasetValueIfMissing(el, 'spwRole', profile.role);

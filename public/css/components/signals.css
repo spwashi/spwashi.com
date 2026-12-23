@@ -96,7 +96,7 @@
 
 :where(
   [data-spw-kind]:not(body):not(main)
-)[data-spw-route-state="branching"] {
+)[data-spw-route-state="branching"]:not([data-spw-kind="slot"]) {
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--component-route-accent) 12%, transparent),
   var(--component-shadow);
 }

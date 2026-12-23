@@ -1071,7 +1071,7 @@ html[data-spw-site-rhythm-authority="runtime"] {
       color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) calc(18% * var(--spw-ecology-readiness-ring-strength, 0)), transparent),
     0 0 calc(8px * var(--spw-ecology-twinkle, 0) * var(--spw-ecology-readiness-ring-strength, 0))
       color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 8%, transparent);
-  box-shadow: var(--spw-runtime-readiness-ring), var(--spw-local-shadow, var(--component-shadow, none));
+  box-shadow: var(--spw-runtime-readiness-ring), var(--spw-local-shadow, none);
 }
 
 :where(html[data-spw-loading-ecology-dimensions~="personalize"]) {

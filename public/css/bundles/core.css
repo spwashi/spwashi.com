@@ -13366,7 +13366,6 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
   --type-weight-range: 200;
   --type-tracking-base: 0.06em;
   --type-tracking-range: 0.04em;
-  font-variant-caps: small-caps;
 }
 
 :where([data-spw-operator='baseline'], [data-spw-operator='ground']) {
@@ -13398,6 +13397,11 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
   --type-weight-range: 120;
   --type-tracking-base: 0.06em;
   --type-tracking-range: -0.02em;
+}
+
+/* A mark may stand in small capitals. A button may not: the mono face has none
+   of its own, so one label in a row of them came out shrunken. */
+:where([data-spw-operator='layer'], [data-spw-operator='mode']):not(.spw-chip) {
   font-variant-caps: small-caps;
 }
 
@@ -18512,7 +18516,7 @@ html[data-spw-color-mode="dark"] :where(
 
 :where(
   [data-spw-kind]:not(body):not(main)
-)[data-spw-route-state="branching"] {
+)[data-spw-route-state="branching"]:not([data-spw-kind="slot"]) {
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--component-route-accent) 12%, transparent),
   var(--component-shadow);
 }
@@ -28731,7 +28735,7 @@ html[data-spw-site-rhythm-authority="runtime"] {
       color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) calc(18% * var(--spw-ecology-readiness-ring-strength, 0)), transparent),
     0 0 calc(8px * var(--spw-ecology-twinkle, 0) * var(--spw-ecology-readiness-ring-strength, 0))
       color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 8%, transparent);
-  box-shadow: var(--spw-runtime-readiness-ring), var(--spw-local-shadow, var(--component-shadow, none));
+  box-shadow: var(--spw-runtime-readiness-ring), var(--spw-local-shadow, none);
 }
 
 :where(html[data-spw-loading-ecology-dimensions~="personalize"]) {
@@ -30019,7 +30023,8 @@ html[data-spw-image-provenance="off"] .spw-provenance-mark {
 
 /* A tree or a street of cut paper is one picture. Its root or its ground wears
    the mark; on every piece, the marks sat on the lettering. */
-:is(.paper-tree, .paper-street) li .spw-provenance-mark {
+:is(.paper-tree, .paper-street) li .spw-provenance-mark,
+.paper-tree > .cutout ~ .cutout + .spw-provenance-mark {
   display: none;
 }
 
@@ -41966,10 +41971,15 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   isolation: isolate;
 }
 
+/* The brackets are the lens's own marks. A module's margin rail is drawn on the
+   same ::after, and squeezed the closing one to 3px at a third of its ink. */
 .mode-switch::before,
 .mode-switch::after {
   position: static;
   flex: 0 0 auto;
+  width: auto;
+  background: none;
+  opacity: 1;
   color: var(--spw-lens-bracket);
   font-family: var(--site-mono-font, monospace);
   font-size: 1.05rem;
@@ -45335,11 +45345,10 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   .media-card,
   .operator-card,
   :is(.spw-panel, .frame-panel),
-  /* Anatomy seams are not lifted cards. Figure slots that are already surfaces still match kind.
-     A slot is a seam too: semantic chrome writes component-kind="slot" on body, header and
-     footer slots after load, and as a card each grew a border, a fill and a consequence-colored
-     edge its text sat flush against (2026-11-28). The region profiler never writes kind="slot". */
-  [data-spw-component-kind]:not(body):not(main):not(.mode-switch):not(.mode-panel):not([data-spw-kind="hook"]):not(.frame-topline):not(.frame-heading):not([data-spw-component-kind="slot"]),
+  /* A card is what the page says is a card: a class, or a kind written in the HTML.
+     The runtime's guess rides in data-spw-component-kind and never counts here. While
+     it did, slots, lens panels and plain groups of words grew a border, a fill and two
+     shadows seconds after first paint (2026-11-28, 2026-12-23). */
   [data-spw-kind]:not(body):not(main):not(.mode-switch):not(.mode-panel):not([data-spw-kind="hook"]):not(.frame-topline):not(.frame-heading):not([data-spw-kind="slot"]),
   .design-promo-specimen
 ) {

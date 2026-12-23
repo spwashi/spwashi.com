@@ -175,10 +175,15 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   isolation: isolate;
 }
 
+/* The brackets are the lens's own marks. A module's margin rail is drawn on the
+   same ::after, and squeezed the closing one to 3px at a third of its ink. */
 .mode-switch::before,
 .mode-switch::after {
   position: static;
   flex: 0 0 auto;
+  width: auto;
+  background: none;
+  opacity: 1;
   color: var(--spw-lens-bracket);
   font-family: var(--site-mono-font, monospace);
   font-size: 1.05rem;

@@ -725,7 +725,6 @@
   --type-weight-range: 200;
   --type-tracking-base: 0.06em;
   --type-tracking-range: 0.04em;
-  font-variant-caps: small-caps;
 }
 
 :where([data-spw-operator='baseline'], [data-spw-operator='ground']) {
@@ -757,6 +756,11 @@
   --type-weight-range: 120;
   --type-tracking-base: 0.06em;
   --type-tracking-range: -0.02em;
+}
+
+/* A mark may stand in small capitals. A button may not: the mono face has none
+   of its own, so one label in a row of them came out shrunken. */
+:where([data-spw-operator='layer'], [data-spw-operator='mode']):not(.spw-chip) {
   font-variant-caps: small-caps;
 }
 
