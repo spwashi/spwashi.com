@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-soil-threads"
+  description: "What every page stands on."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "a9fb0bfa-9ca9-4d56-9535-1d82b1795b65"
+  prompt: "seamless dark background pattern of branching fungus threads through rich soil, sparse and very low contrast, moss green threads with occasional tiny amber junctions, near-black green ground, hand-inked, flat, no focal point, quiet background texture"
+  imported_on: "2026-12-22"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "footer"
+  role: "ground"
+  purpose: "A seamless tile behind paper. It never sits under running text."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 640, height: 640 }
+}
+
+#>wonder_ground_soil_threads
+?["Does the page still say footer if the tile is swapped for another?"]

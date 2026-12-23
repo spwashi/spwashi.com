@@ -1,0 +1,35 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-boat"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-10-18-09"
+  sheet: ~"../primes/prime-daydreaming-boat-over-about.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "A boat with one flag, drawn on lined paper"
+  alt_text: "A boat with one flag, drawn on lined paper"
+  tiers: {
+    thumb: { width: 309, height: 320, webp_kib: 7 }
+    display: { width: 677, height: 700, webp_kib: 25 }
+  }
+}
+
+^"tree"{
+  branch: "time"
+  door: "/newyear/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_boat
+?["Where would a paper boat go from here?"]

@@ -1,0 +1,36 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-sauce"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-10-18-02"
+  sheet: ~"../primes/prime-alfredo-sauce-rpg-wednesday.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  turned: "-3 degrees clockwise from the scan"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "Alfredo sauce: butter, heavy whipping cream, garlic, Italian seasoning, salt, pepper, grated parmesan"
+  alt_text: "Alfredo sauce: butter, heavy whipping cream, garlic, Italian seasoning, salt, pepper, grated parmesan"
+  tiers: {
+    thumb: { width: 320, height: 194, webp_kib: 11 }
+    display: { width: 720, height: 437, webp_kib: 31 }
+  }
+}
+
+^"tree"{
+  branch: "time"
+  door: "/recipes/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_sauce
+?["Make it tonight. Which line would you change?"]

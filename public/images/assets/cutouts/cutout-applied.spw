@@ -1,0 +1,35 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-applied"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-10-21-09"
+  sheet: ~"../primes/prime-public-home-school-brain-play.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "Software is applied math applied to hardware, which is applied physics; design is applied linguistics; data science is linguistic physics"
+  alt_text: "Software is applied math applied to hardware, which is applied physics; design is applied linguistics; data science is linguistic physics"
+  tiers: {
+    thumb: { width: 320, height: 266, webp_kib: 14 }
+    display: { width: 720, height: 597, webp_kib: 41 }
+  }
+}
+
+^"tree"{
+  branch: "read"
+  door: "/topics/software/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_applied
+?["Finish one yourself: blank is applied blank."]

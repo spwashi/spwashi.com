@@ -1,0 +1,35 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-operators"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-09-28-01"
+  sheet: ~"../primes/prime-year-one-two-three-logo-play.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "Action, Value, Subject, Perspective, Concept, Scene, Mode, Structure, Integration"
+  alt_text: "Action, Value, Subject, Perspective, Concept, Scene, Mode, Structure, Integration"
+  tiers: {
+    thumb: { width: 257, height: 320, webp_kib: 13 }
+    display: { width: 578, height: 720, webp_kib: 35 }
+  }
+}
+
+^"tree"{
+  branch: "make"
+  door: "/topics/software/spw/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_operators
+?["Which of these marks do you already use without thinking?"]

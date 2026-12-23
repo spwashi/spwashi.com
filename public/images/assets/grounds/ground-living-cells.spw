@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-living-cells"
+  description: "Every cell that brightens has a neighbor that dims."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "d5aa640d-d0ab-464c-a261-21137c236068"
+  prompt: "a sheet of living cells passing drops of gold light between them, every cell that brightens has a neighbor that dims by the same amount, microscope view, thin membranes, teal and amber, abstract, no center"
+  imported_on: "2026-12-22"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "curriculum"
+  role: "ground"
+  purpose: "A seamless tile behind paper. It never sits under running text."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 640, height: 359 }
+}
+
+#>wonder_ground_living_cells
+?["Does the page still say curriculum if the tile is swapped for another?"]

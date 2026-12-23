@@ -1,0 +1,35 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-faucet"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-10-22-04"
+  sheet: ~"../primes/prime-big-o-notation-faucet.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "Faucet, with one drop leaving it"
+  alt_text: "Faucet, with one drop leaving it"
+  tiers: {
+    thumb: { width: 218, height: 320, webp_kib: 8 }
+    display: { width: 436, height: 640, webp_kib: 22 }
+  }
+}
+
+^"tree"{
+  branch: "make"
+  door: "/topics/software/schedulers/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_faucet
+?["What in your day drips when it could pour?"]

@@ -14,6 +14,7 @@ test('path rules mark renders generated and folio scans original', () => {
   assert.equal(classifyImageSource('/public/images/renders/papergami/papergami-kinetic.webp')?.kind, 'generated');
   assert.equal(classifyImageSource('/public/images/assets/folios/folio-bone-box-launch-display.webp')?.kind, 'original');
   assert.equal(classifyImageSource('/public/images/assets/pads/pad-example-display.webp')?.kind, 'original');
+  assert.equal(classifyImageSource('/public/images/assets/cutouts/cutout-companies-thumb.webp')?.kind, 'original');
 });
 
 test('a sidecar record marks a picture kept outside the path-ruled folders', () => {
@@ -39,4 +40,10 @@ test('sidecar reading names the tool only when the record does', () => {
 test('the generated index matches the sidecars', () => {
   const expected = renderProvenanceModule(collectProvenanceRecords());
   assert.equal(readFileSync(PROVENANCE_MODULE, 'utf8'), expected, 'run npm run images:provenance');
+});
+
+test('the public picture list names nothing from the local working folder', () => {
+  const { images } = JSON.parse(readFileSync(new URL('../../public/data/image-resources.json', import.meta.url), 'utf8'));
+  assert.ok(images.length > 1000);
+  assert.deepEqual(images.filter((image) => image.path.includes('/_raw/')).map((image) => image.path), []);
 });

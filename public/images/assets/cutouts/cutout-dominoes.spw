@@ -1,0 +1,35 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-dominoes"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-10-21-06"
+  sheet: ~"../primes/prime-music-dominoes-due-date.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "Four dominoes in a frame, braced to 1600"
+  alt_text: "Four dominoes in a frame, braced to 1600"
+  tiers: {
+    thumb: { width: 303, height: 320, webp_kib: 10 }
+    display: { width: 661, height: 699, webp_kib: 30 }
+  }
+}
+
+^"tree"{
+  branch: "play"
+  door: "/play/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_dominoes
+?["What does the first one knock over?"]

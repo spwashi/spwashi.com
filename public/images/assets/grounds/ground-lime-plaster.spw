@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-lime-plaster"
+  description: "A wall that takes the light and waits for words."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "3d2e5044-f867-4e1e-ace4-ee22ca863b8f"
+  prompt: "very quiet pale ground of fine lime plaster with tiny crushed shell flecks, warm off white with the faintest pink and blue glints, low contrast, almost empty, even, meant to sit behind text, no objects"
+  imported_on: "2026-12-22"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "blog"
+  role: "ground"
+  purpose: "A seamless tile behind paper. It never sits under running text."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 640, height: 640 }
+}
+
+#>wonder_ground_lime_plaster
+?["Does the page still say blog if the tile is swapped for another?"]

@@ -1,0 +1,35 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-signature"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-09-28-08"
+  sheet: ~"../primes/prime-code-journey-2011-2015.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "A → B, i study algorithms, illustration, Spwashi"
+  alt_text: "A → B, i study algorithms, illustration, Spwashi"
+  tiers: {
+    thumb: { width: 320, height: 256, webp_kib: 7 }
+    display: { width: 720, height: 576, webp_kib: 19 }
+  }
+}
+
+^"tree"{
+  branch: "root"
+  door: "/design/logos/#logo-signature"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_signature
+?["What do you study, and what does it turn into?"]

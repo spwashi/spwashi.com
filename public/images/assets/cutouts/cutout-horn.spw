@@ -1,0 +1,35 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-horn"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-09-28-17"
+  sheet: ~"../primes/prime-boon-pi-bane-bone-board.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "A kraft paper clown horn"
+  alt_text: "A kraft paper clown horn"
+  tiers: {
+    thumb: { width: 320, height: 224, webp_kib: 8 }
+    display: { width: 720, height: 504, webp_kib: 26 }
+  }
+}
+
+^"tree"{
+  branch: "play"
+  door: "/play/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_horn
+?["What deserves a honk today?"]

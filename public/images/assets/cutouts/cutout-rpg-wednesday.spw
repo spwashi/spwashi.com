@@ -1,0 +1,35 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-rpg-wednesday"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-10-21-16"
+  sheet: ~"../primes/prime-once-weekly-app-ecology.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "RPG Wednesday, October 29 2025"
+  alt_text: "RPG Wednesday, October 29 2025"
+  tiers: {
+    thumb: { width: 320, height: 308, webp_kib: 13 }
+    display: { width: 720, height: 692, webp_kib: 37 }
+  }
+}
+
+^"tree"{
+  branch: "play"
+  door: "/play/rpg-wednesday/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_rpg_wednesday
+?["What does your character set on the table first?"]

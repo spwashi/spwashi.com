@@ -1,0 +1,36 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-fifty-thousand"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-10-21-07"
+  sheet: ~"../primes/prime-meet-hundreds-sharpen-visible.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  turned: "90 degrees clockwise from the scan"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "Books (novels) are 1 reason to do 50,000 things in order: practice reading, practice writing"
+  alt_text: "Books (novels) are 1 reason to do 50,000 things in order: practice reading, practice writing"
+  tiers: {
+    thumb: { width: 320, height: 316, webp_kib: 14 }
+    display: { width: 700, height: 691, webp_kib: 41 }
+  }
+}
+
+^"tree"{
+  branch: "read"
+  door: "/topics/pedagogy/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_fifty_thousand
+?["What would you do fifty thousand times if the order mattered?"]

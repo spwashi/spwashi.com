@@ -5,6 +5,9 @@ import process from 'node:process';
 const ROOT = process.cwd();
 const IMAGE_ROOT = path.join(ROOT, 'public/images');
 const OUT_PATH = path.join(ROOT, 'public/data/image-resources.json');
+// Working scans and renders sit here, outside git. The list is public, so naming
+// them gave away files that never ship.
+const LOCAL_ONLY = path.join(IMAGE_ROOT, 'renders/_raw');
 const EXTENSIONS = new Set(['.avif', '.webp', '.png', '.jpg', '.jpeg', '.svg']);
 const DERIVATIVE_RE = /-(thumb|display|hero|icon|large|square|og)$/;
 
@@ -97,7 +100,7 @@ async function collectImages(dir = IMAGE_ROOT) {
   for (const entry of entries) {
     const fullPath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      images.push(...await collectImages(fullPath));
+      if (fullPath !== LOCAL_ONLY) images.push(...await collectImages(fullPath));
       continue;
     }
 

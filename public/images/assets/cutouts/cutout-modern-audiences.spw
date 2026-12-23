@@ -1,0 +1,35 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-modern-audiences"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-10-22-03"
+  sheet: ~"../primes/prime-operator-tree-boon-to-honk.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "Writing for modern audiences"
+  alt_text: "Writing for modern audiences"
+  tiers: {
+    thumb: { width: 304, height: 320, webp_kib: 12 }
+    display: { width: 685, height: 720, webp_kib: 33 }
+  }
+}
+
+^"tree"{
+  branch: "make"
+  door: "/topics/craft/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_modern_audiences
+?["Who are you writing to, and what is in their other hand?"]

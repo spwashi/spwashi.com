@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-nacre"
+  description: "A hurt made smooth, one thin coat at a time."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "e33b7d88-7242-47f8-abb8-1395eeee8cbc"
+  prompt: "seamless macro texture of blister pearls and nacre inside an oyster shell, layered iridescence, soft pink, silver and pale green, bright even light, precious"
+  imported_on: "2026-12-22"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "design"
+  role: "ground"
+  purpose: "A seamless tile behind paper. It never sits under running text."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 640, height: 640 }
+}
+
+#>wonder_ground_nacre
+?["Does the page still say design if the tile is swapped for another?"]

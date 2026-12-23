@@ -1,0 +1,36 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-brain-play"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-10-21-09"
+  sheet: ~"../primes/prime-public-home-school-brain-play.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  turned: "90 degrees clockwise from the scan"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "Public home school and public brain play"
+  alt_text: "Public home school and public brain play"
+  tiers: {
+    thumb: { width: 246, height: 320, webp_kib: 11 }
+    display: { width: 554, height: 720, webp_kib: 32 }
+  }
+}
+
+^"tree"{
+  branch: "read"
+  door: "/curriculum/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_brain_play
+?["What would you teach at a table in the park?"]

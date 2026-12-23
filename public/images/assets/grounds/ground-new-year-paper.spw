@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-new-year-paper"
+  description: "Wrapping for a year with two beginnings."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "41c573a6-13b1-4048-9ea0-16363423f8bc"
+  prompt: "seamless festive pattern of red envelopes, golden carp, square leaf-wrapped rice cakes tied with string, kumquats, peach blossoms and yellow apricot blossoms, no writing, flat bold 1970s geometric shapes, screenprint, vermilion, gold, jade, blush and deep blue on warm cream"
+  imported_on: "2026-12-22"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "town"
+  role: "ground"
+  purpose: "A seamless tile behind paper. It never sits under running text."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 640, height: 640 }
+}
+
+#>wonder_ground_new_year_paper
+?["Does the page still say town if the tile is swapped for another?"]

@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-stone-ferns"
+  description: "Each branch repeats the shape of the whole."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "e8b5ba0d-6754-4677-8c4b-04d536e33009"
+  prompt: "black mineral dendrites branching through pale limestone like a fern that was never alive, each branch repeating the shape of the whole, a seam of gold along the oldest stem, macro"
+  imported_on: "2026-12-22"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "about"
+  role: "ground"
+  purpose: "A seamless tile behind paper. It never sits under running text."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 640, height: 359 }
+}
+
+#>wonder_ground_stone_ferns
+?["Does the page still say about if the tile is swapped for another?"]

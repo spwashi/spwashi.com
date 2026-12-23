@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-oak-gall"
+  description: "A tree answers a visitor by building it a room."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "9ade1cd1-9a66-4111-a55d-a587043dbd35"
+  prompt: "seamless macro texture of oak galls, round growths an oak makes around a wasp egg, some with one small exit hole, rose, green and tan spheres on bark, bright even light, curious"
+  imported_on: "2026-12-22"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "rpg-wednesday"
+  role: "ground"
+  purpose: "A seamless tile behind paper. It never sits under running text."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 640, height: 640 }
+}
+
+#>wonder_ground_oak_gall
+?["Does the page still say rpg-wednesday if the tile is swapped for another?"]

@@ -1,0 +1,36 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-read-some"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-09-28-24"
+  sheet: ~"../primes/prime-read-some-teal-squares.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  turned: "40 degrees clockwise from the scan"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "Read some: vocab, calculus, org strategy, web design, chemistry, Spwashi"
+  alt_text: "Read some: vocab, calculus, org strategy, web design, chemistry, Spwashi"
+  tiers: {
+    thumb: { width: 224, height: 320, webp_kib: 10 }
+    display: { width: 503, height: 720, webp_kib: 27 }
+  }
+}
+
+^"tree"{
+  branch: "read"
+  door: "/topics/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_read_some
+?["Which of these five would you open tonight?"]

@@ -1,0 +1,35 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-weekdays"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-10-18-03"
+  sheet: ~"../primes/prime-operator-years-valence-lands.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "Sunday through Saturday, capitals in black, the rest in teal"
+  alt_text: "Sunday through Saturday, capitals in black, the rest in teal"
+  tiers: {
+    thumb: { width: 216, height: 320, webp_kib: 12 }
+    display: { width: 486, height: 720, webp_kib: 32 }
+  }
+}
+
+^"tree"{
+  branch: "time"
+  door: "/now/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_weekdays
+?["Which day already has a color?"]

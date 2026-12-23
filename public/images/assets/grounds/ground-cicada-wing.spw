@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-cicada-wing"
+  description: "A wing is mostly the lines that hold it."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "d2597cb6-8a65-4aad-b211-ef24dc53a47c"
+  prompt: "seamless macro texture of overlapping cicada wings and shed shells, clear membranes with fine branching veins, faint teal and copper, bright even light, delicate rhythm"
+  imported_on: "2026-12-22"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "tools"
+  role: "ground"
+  purpose: "A seamless tile behind paper. It never sits under running text."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 640, height: 640 }
+}
+
+#>wonder_ground_cicada_wing
+?["Does the page still say tools if the tile is swapped for another?"]

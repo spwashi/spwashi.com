@@ -1,0 +1,35 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-lore-land"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-09-28-06"
+  sheet: ~"../primes/prime-new-friends-old-friends-lore-land.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "Lore.Land"
+  alt_text: "Lore.Land"
+  tiers: {
+    thumb: { width: 320, height: 164, webp_kib: 8 }
+    display: { width: 720, height: 369, webp_kib: 22 }
+  }
+}
+
+^"tree"{
+  branch: "play"
+  door: "/about/domains/lore.land/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_lore_land
+?["What would a map refuse to draw?"]

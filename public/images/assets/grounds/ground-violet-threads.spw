@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-violet-threads"
+  description: "A line that branches and keeps its count."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "19aaa602-fc7a-4312-b542-daddada37b50"
+  prompt: "very quiet dark violet ground with extremely fine pale fungus threads branching sparsely, low contrast, soft, almost empty, even, meant to sit behind text, no objects"
+  imported_on: "2026-12-22"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "math"
+  role: "ground"
+  purpose: "A seamless tile behind paper. It never sits under running text."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 640, height: 640 }
+}
+
+#>wonder_ground_violet_threads
+?["Does the page still say math if the tile is swapped for another?"]

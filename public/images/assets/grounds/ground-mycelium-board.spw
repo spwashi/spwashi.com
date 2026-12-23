@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-mycelium-board"
+  description: "Binds scraps into one board."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "db0c22dd-4556-47ac-9c7d-ad0bcf108e46"
+  prompt: "seamless macro texture of white mycelium binding chopped straw, corn husk and wood chips into one solid board, soft velvet surface, cream and straw, bright even light"
+  imported_on: "2026-12-22"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "coordination"
+  role: "ground"
+  purpose: "A seamless tile behind paper. It never sits under running text."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 640, height: 640 }
+}
+
+#>wonder_ground_mycelium_board
+?["Does the page still say coordination if the tile is swapped for another?"]

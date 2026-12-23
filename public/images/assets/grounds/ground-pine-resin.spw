@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-pine-resin"
+  description: "Moves first, hardens later."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "ff9d183f-34e9-48b7-91a8-fc0400ffddbe"
+  prompt: "seamless macro texture of fresh pine resin running and hardening over a wound, glossy amber drips caught mid flow, sharp highlights, orange and honey, bright light"
+  imported_on: "2026-12-22"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "now"
+  role: "ground"
+  purpose: "A seamless tile behind paper. It never sits under running text."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 640, height: 640 }
+}
+
+#>wonder_ground_pine_resin
+?["Does the page still say now if the tile is swapped for another?"]

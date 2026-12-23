@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-wing-scales"
+  description: "Color that comes from structure, not dye."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "3d94c98c-fc9e-4d6f-99f9-b39b523362dc"
+  prompt: "seamless macro texture of blue butterfly wing scales in neat rows, color shifting from violet to green with the angle of light, shimmering, bright"
+  imported_on: "2026-12-22"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "software"
+  role: "ground"
+  purpose: "A seamless tile behind paper. It never sits under running text."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 640, height: 640 }
+}
+
+#>wonder_ground_wing_scales
+?["Does the page still say software if the tile is swapped for another?"]

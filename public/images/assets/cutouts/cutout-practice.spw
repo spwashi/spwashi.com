@@ -1,0 +1,35 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-practice"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-09-28-13"
+  sheet: ~"../primes/prime-do-something-every-day.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "1. Practice 2. Operationalize 3. Boon HONK"
+  alt_text: "1. Practice 2. Operationalize 3. Boon HONK"
+  tiers: {
+    thumb: { width: 320, height: 278, webp_kib: 12 }
+    display: { width: 720, height: 625, webp_kib: 32 }
+  }
+}
+
+^"tree"{
+  branch: "root"
+  door: "/curriculum/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_practice
+?["Which of the three are you on?"]

@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-sand-mandala"
+  description: "Placed grain by grain, then given back."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "833d8048-713a-4ca0-adb5-5a416688d383"
+  prompt: "millions of colored sand grains settled into a fourfold fractal, nested triangles inside squares inside circles, perfectly symmetric, teal, ochre, plum and cream, seen from above, macro mineral texture"
+  imported_on: "2026-12-22"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "math"
+  role: "ground"
+  purpose: "A seamless tile behind paper. It never sits under running text."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 640, height: 640 }
+}
+
+#>wonder_ground_sand_mandala
+?["Does the page still say math if the tile is swapped for another?"]

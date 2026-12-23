@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-raw-silk"
+  description: "Not yet woven."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "abe58bae-33a5-4132-b11b-e91ad3b7ae30"
+  prompt: "seamless macro texture of raw silk unwinding from cocoons, loose pale threads floating and not yet woven, cream and faint gold, bright even light, airy"
+  imported_on: "2026-12-22"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "care"
+  role: "ground"
+  purpose: "A seamless tile behind paper. It never sits under running text."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 640, height: 640 }
+}
+
+#>wonder_ground_raw_silk
+?["Does the page still say care if the tile is swapped for another?"]

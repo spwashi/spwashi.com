@@ -1,0 +1,35 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-holiday-hand"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-10-22-02"
+  sheet: ~"../primes/prime-writing-for-modern-audiences.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "Holiday bundle: Boon, BANE., bone, BONK, HONK; romance, adventure, sci-fi, witchy, DIY"
+  alt_text: "Holiday bundle: Boon, BANE., bone, BONK, HONK; romance, adventure, sci-fi, witchy, DIY"
+  tiers: {
+    thumb: { width: 285, height: 320, webp_kib: 17 }
+    display: { width: 641, height: 720, webp_kib: 46 }
+  }
+}
+
+^"tree"{
+  branch: "time"
+  door: "/holidays/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_holiday_hand
+?["What goes in the bundle?"]

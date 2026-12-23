@@ -1,0 +1,36 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-companies"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-10-21-15"
+  sheet: ~"../primes/prime-ten-year-career-organized-people.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  turned: "-4 degrees clockwise from the scan"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "Companies are what we call organized people who direct economies by redistributing income; you can pay friends to party with you"
+  alt_text: "Companies are what we call organized people who direct economies by redistributing income; you can pay friends to party with you"
+  tiers: {
+    thumb: { width: 320, height: 255, webp_kib: 12 }
+    display: { width: 720, height: 575, webp_kib: 37 }
+  }
+}
+
+^"tree"{
+  branch: "gather"
+  door: "/services/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_companies
+?["Who would you pay to party with?"]

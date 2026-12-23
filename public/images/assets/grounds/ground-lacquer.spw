@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-lacquer"
+  description: "Layers laid down, then sanded back until they show."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "f3edfbe7-a6d3-40d6-9987-63becd771936"
+  prompt: "abstract lacquer surface sanded back through dozens of thin layers, contour islands of vermilion, black, gold leaf, eggshell mosaic and deep green revealed like a map, glossy, flat even light, macro, no objects"
+  imported_on: "2026-12-22"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "craft"
+  role: "ground"
+  purpose: "A seamless tile behind paper. It never sits under running text."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 640, height: 640 }
+}
+
+#>wonder_ground_lacquer
+?["Does the page still say craft if the tile is swapped for another?"]

@@ -1,0 +1,36 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-lantern"
+  description: "One piece cut out of an October 2026 sheet, on its own and right side up."
+}
+
+^"source"{
+  id: "prime-2026-10-18-11"
+  sheet: ~"../primes/prime-autumn-lantern.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  turned: "90 degrees clockwise from the scan"
+  edge: "thin notches left by keying were opened and the outline smoothed; the ink is untouched"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "Autumn, over a small stage with its curtains tied back"
+  alt_text: "Autumn, over a small stage with its curtains tied back"
+  tiers: {
+    thumb: { width: 169, height: 320, webp_kib: 10 }
+    display: { width: 380, height: 720, webp_kib: 27 }
+  }
+}
+
+^"tree"{
+  branch: "time"
+  door: "/topics/film/"
+  status: "draft question, the creator develops it"
+}
+
+#>wonder_cutout_lantern
+?["Who walks out first?"]

@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-seaweed-sheets"
+  description: "Thin sheets that overlap into new colors."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "0be31ec3-f9b2-4ded-b87a-90e3bcf8fbfe"
+  prompt: "overlapping translucent sheets of seaweed plastic, lime, hibiscus pink, sky blue and butter yellow, light passing through and making new colors where they cross, soft wrinkles at the edges, abstract, bright white behind, no objects"
+  imported_on: "2026-12-22"
+  tool: ~"../../../../scripts/cut-render.mjs"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "play"
+  role: "ground"
+  purpose: "A seamless tile behind paper. It never sits under running text."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 640, height: 359 }
+}
+
+#>wonder_ground_seaweed_sheets
+?["Does the page still say play if the tile is swapped for another?"]
