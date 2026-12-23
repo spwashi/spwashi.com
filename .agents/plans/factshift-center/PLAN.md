@@ -1,6 +1,6 @@
 # factshift.center
 
-**Status 2026-12-23.** The canvas is a table now. A line of Spw lies on one of five materials, a word is written on film the table shows through, and the window may end in a frame. That much is live. Three more app commits are finished and wait for the creator's word to ship: the look tray at the corner, the book face, and pictures on words. Next in the app is a picture of your own as the table, then color as a question (*Order of work*).
+**Status 2026-12-23.** The canvas is a table now. A line of Spw lies on one of five materials, a word is written on film the table shows through, and the window may end in a frame. The look tray at the corner, the book face and pictures on words went live the same day. Four more app commits are finished and wait for the creator's word to ship: a quilt under the words, its cloths by hand, the paper pattern it is cut from, and lines raked around the words. The third also mends a line that stops the page: an empty list, as in `#[ ][reg=list]`, still does live. Next in the app is a picture of your own as the table, then color as a question (*Order of work*).
 
 **Direction:** [factshift-abstract-design-direction-2026-12](../../../.spw/caches/factshift-abstract-design-direction-2026-12.spw) owns it: what the creator asked for, the one idea the next pieces share (a reach for every setting), the rules learned, and the matrix, membrane and handle proposals. Pictures to render for it are in [asset-prompts-2026-12](../../../.spw/caches/asset-prompts-2026-12.spw), `canvas_tables`. This plan holds the order, the pins and how it ships. What was here before 2026-12-23 is whole in [HISTORY.md](./HISTORY.md).
 
@@ -17,10 +17,10 @@ App commits land in the app's own repository first, one piece at a time, each lo
 | ID | Proposed subject | What it does | State |
 |---|---|---|---|
 | **FS7** | `^[look] Let a picture of your own be the table` | Drop a picture on the table button. Its ink is chosen from how light it is, and it is quieted only as far as the words need. Kept in the browser. Lets a new render be tried under a line with no build. | next |
-| **FS8** | `^[color] Ask a line a question in color` | Mark, same word, depth, order, weight, or painted by hand. The swatches answer with names and counts. Painted color belongs to its word and outlasts an edit. | then |
+| **FS8** | `^[color] Ask a line a question in color` | Mark, same word, depth, order, weight, or painted by hand. The swatches answer with names and counts. The same question can choose a quilt's cloth, which today is asked of the braces, or of the marks through `?shader=swatches`. Painted color belongs to its word and outlasts an edit. | then |
 | **FS9** | `^[card] Say what a word wears, and take it off there` | One place that names a word's picture, color and rules, and where each comes from: the word, the line or the canvas. | with FS8 |
 | **FS10** | `^[sheet] Save the table as a picture` | Ground, line and frame in set shapes (window, 1:1, 4:5, 9:16, 16:9). Type sizes and line length as words. Takes in FS3, the clean still. | open |
-| **FS11** | `^[ground] Draw the ground as one surface` | Takes a little color from the words, dips under heavy ones, is lit by its own relief. Today's picture stays as the fallback. Try it as a sketch before promising it. | open |
+| **FS11** | `^[ground] Draw the ground as one surface` | Takes a little color from the words, dips under heavy ones, is lit by its own relief. `view/rake.ts` already works out a height for every place on the table and draws its level lines; this would light the same surface. Today's picture stays as the fallback. Try it as a sketch before promising it. | open |
 | **FS12** | `^[physics] Let braces hold an effect in, and give each mark a radius` | Membranes and radii, off until chosen. Takes in FS4, the halos. | open |
 | **FS13** | `^[physics] Pull marks by how often they are written together` | The matrix read against a pinned frame. Pure, seeded, fixed steps, with tests that replay a run. | open |
 | **FS14** | `^[handles] Lay scripts on, then discharge or reset them` | A local environment as a stack a link can say. | open |
@@ -56,6 +56,8 @@ Changed on 2026-12-23. The rest of the grammar is as [HISTORY.md](./HISTORY.md#g
 | grow, shrink, on a word with a picture | sizes the picture, and the line makes room |
 | a tap on a body's tab | folds it to one slip, as written |
 | a tap on what lies behind the mat | puts it back where it was in the line |
+| drag a word on a quilt or a raked table | its patch is cut again and the lines part around it as it goes |
+| pick a cloth on a word's card | the word, its body or every word like it is sewn from that cloth |
 | point at a table in the tray | the canvas tries it on; a press keeps it |
 
 ## Where things are, in the app
@@ -69,7 +71,8 @@ Changed on 2026-12-23. The rest of the grammar is as [HISTORY.md](./HISTORY.md#g
 | the frame, and what is behind it | `src/js/ui/canvas-edge.ts`, `src/ts/simulation/stage.ts` |
 | what the browser keeps by a word | `src/ts/memory/picture-book.ts`, `src/js/modes/spw/identity-pins.ts` |
 | rules a line can carry (`?rules=`) | `src/ts/simulation/physics-shader.ts` |
-| where the pictures came from | `src/images/tables.spw`, `src/fonts/fonts.spw` |
+| what is between the table and the line | the quilt in `view/patchwork.ts`, `cloth.ts` and `src/js/simulation/quilt.ts`; the raked lines in `view/rake.ts` and `src/js/simulation/raked.ts` |
+| where the pictures came from | `src/images/tables.spw`, `src/images/cloth.spw`, `src/fonts/fonts.spw` |
 
 ## Ground and center
 
@@ -78,11 +81,14 @@ Changed on 2026-12-23. The rest of the grammar is as [HISTORY.md](./HISTORY.md#g
 
 ```text
 pins 2026-12-23 (app hashes resolve in workers/factshift-center/app; HISTORY.md has the earlier ones)
-live, carried  e7022b0  loose words; with it since 0784b57: paper 67f4136, film 1fe2c00, tables 47568b3,
-                        edge aa50d57, empty table 443f801, typeset 12723a9
-local only     0c108c6  the look tray and ?look=
-               c4d8370  the book face
-               1ccdfdf  pictures on words
+live, carried  1ccdfdf  pictures on words; with it since 0784b57: paper 67f4136, film 1fe2c00, tables 47568b3,
+                        edge aa50d57, empty table 443f801, typeset 12723a9, loose words e7022b0,
+                        the look tray and ?look= 0c108c6, the book face c4d8370
+local only     8b7d019  reading fixes
+               88e0f06  the quilt
+               cc7bc46  cloth on a word's card, and a rule's reach
+               555f0d0  the paper pattern; long lines kept apart; no line stops the page
+               3c634b2  raked lines
 app reader     src/js/vendor/spw-reader, release 2026.12.17
 ```
 

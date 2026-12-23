@@ -39,7 +39,7 @@ summary = `A line of Spw is laid on a table. The table is a surface with its own
     layer = "semantic"
     hypothesis = `A canvas teaches a language best when it looks like something made and laid on a table: few signs, type that lines up, and every setting saying how far it goes.`
     expression = line[laid]{ table & film & mark & picture & frame }<reach>
-    *evidence = `App commits 67f4136 to 1ccdfdf, looked at in Chrome at desk and phone widths. On the five tables ink read 4.7:1 or better from painted pixels; the book face and loose words have not been measured that way yet. 361 tests pass at 1ccdfdf.`
+    *evidence = `App commits 67f4136 to 3c634b2, looked at in Chrome at desk and phone widths. Ink read 4.7:1 or better from painted pixels on the five tables, and 4.6:1 or better on the twelve cloths; the book face and loose words have not been measured that way yet. 397 tests pass at 3c634b2.`
     spec_ref = ~"./factshift-abstract-design-direction-2026-12.spw"
     impl_ref = @looks
     probe_ref = `npm --prefix workers/factshift-center/app test`
@@ -71,6 +71,9 @@ summary = `A line of Spw is laid on a table. The table is a surface with its own
   design = `Explore type further, and make the canvas useful to a designer.`
   picking = `Make the table and the frame easy to choose.`
   state = `State kept by the word, the line or the canvas; color as a thinking tool with its reach; when a word should stand out; pictures on words.`
+  patchwork = `Plain shapes and polygons are welcome for a patchwork feel on the canvas, and so is a way from them into abstraction and shaders.`
+  waves = `The jagged seams were interesting; wavier lines along a vector field are worth a look too.`
+  abstractions = `Use the abstract renders more creatively, across the sites and not only as grounds.`
 }[reg=facet]
 
 ^"built"{
@@ -82,9 +85,13 @@ summary = `A line of Spw is laid on a table. The table is a surface with its own
   empty = `443f801, live. An empty table offers a slip to write on, a few lines to pick up, and the tables.`
   typeset = `12723a9, live. The line as a page of type: words share edges and baselines, marks hang in the margin, and a word dragged over the page opens its row and rewrites the line.`
   loose = `e7022b0, live. Two taps on the table write a word that no line holds yet.`
-  look_tray = `0c108c6, local. Every table in every frame, as small pictures. Pointing tries one on, a press keeps it, and a link can say it.`
-  book_face = `c4d8370, local. Newsreader for words and mono for marks. Letter widths are read from the font files, and a test holds them there.`
-  pictures = `1ccdfdf, local. A picture makes its word a print, with the word as its caption. It is kept by the word, in this browser, and is never uploaded.`
+  look_tray = `0c108c6, live. Every table in every frame, as small pictures. Pointing tries one on, a press keeps it, and a link can say it.`
+  book_face = `c4d8370, live. Newsreader for words and mono for marks. Letter widths are read from the font files, and a test holds them there.`
+  pictures = `1ccdfdf, live. A picture makes its word a print, with the word as its caption. It is kept by the word, in this browser, and is never uploaded.`
+  quilt = `88e0f06, local. Every word stands on a patch cut to the space nearest it, and every seam is straight. A pair of braces is a cloth of its own, so a quilt is read the way its line is.`
+  cloths = `cc7bc46, local. A word's card has a row of cloths. A pick is a rule on the line, so it has a reach and a link can say it.`
+  pattern = `555f0d0, local. The paper a quilt would be cut from: every piece outlined, numbered, and noted with what its word does.`
+  raked = `3c634b2, local. The table raked like sand, or a quilt sewn through. Lines run straight and part around every word, and each mark bends them its own way, so where a line bends, a mark is bending it.`
 }[reg=facet]
 
 ^"reach"{
@@ -142,6 +149,7 @@ summary = `A line of Spw is laid on a table. The table is a surface with its own
   relief = `Not tried. Height in greys, so a heavy word can press a dent and one light can rake across it.`
   light = `Not tried. Only light and its shadow, laid over any ground.`
   bloom = `Not tried. The black shape a mark would leave on wet paper.`
+  grain = `Not tried. Every abstract render runs somewhere: veins across a husk, threads through soil. Raked lines could start from that direction instead of from level, so a table is raked the way its picture grows.`
   surface = `Not tried. One drawn surface behind the words that takes a little color from what lies on it and dips under what is heavy, redrawn only when something moves, with today's picture as its fallback.`
 }[reg=facet]
 
@@ -150,7 +158,7 @@ summary = `A line of Spw is laid on a table. The table is a surface with its own
   n2 = `Color as a question, with its reach and when it shows.`
   n3 = `What a word wears, said on its card.`
   n4 = `The sheet saved as a picture in set shapes, then type sizes and line length as words.`
-  n5 = `The ground as one drawn surface.`
+  n5 = `The ground as one drawn surface. The raked lines already work out its height at every place, flat at a word and sloped by the marks; this would light it.`
   n6 = `Membranes, radii and the matrix, as a choice beside today's physics.`
   n7 = `Handles: apply, discharge, reset.`
   n8 = `Probes, measures and references drawn as what they do; then lamps, projections, and telling a line step by step.`
@@ -166,6 +174,7 @@ summary = `A line of Spw is laid on a table. The table is a surface with its own
   r7 = `How a line is drawn never changes what it says.`
   r8 = `Ink is measured from painted pixels, on every table.`
   r9 = `The ground may be rendered. The figure is drawn by the creator.`
+  r10 = `An ornament says something about the line, or it stays a choice that is off until asked for. A seam says which words are neighbors, a cloth says what holds them, a bend says which mark is at work.`
 }[reg=facet]
 
 ^"from_the_cockpit"{
@@ -190,13 +199,13 @@ summary = `A line of Spw is laid on a table. The table is a surface with its own
   %look_choices {
     kind = "objective"
     source = "workers/factshift-center/app/src/ts/simulation/view/looks.ts LOOK_CHOICES"
-    value = 6
-    unit = "choices one look names: table, frame, type, layout, slips, marks"
+    value = 8
+    unit = "choices one look names: table, frame, patchwork, lines, type, layout, slips, marks"
   }
   %app_unit_tests {
     kind = "objective"
-    source = "npm --prefix workers/factshift-center/app test (2026-12-23, rev 1ccdfdf)"
-    value = 361
+    source = "npm --prefix workers/factshift-center/app test (2026-12-23, rev 3c634b2)"
+    value = 397
     unit = "passing tests"
   }
 }
@@ -223,6 +232,16 @@ summary = `A line of Spw is laid on a table. The table is a surface with its own
   #:depth #!computational ~#lens(comparison)
   ~#hypothesis: "A pinned frame makes the pull personal: the canvas leans where this line departs from that one."
   ~#tension: "Counts from one short line are few, so s must be large enough that one pair does not look like a law."
+}
+
+#>wonder_factshift_render_grain
+?["If the lines on a table followed the grain of the picture under it, would a reader still see which bends the marks made?"]{
+  #:depth #!spatial ~#lens(comparison)
+  ~#with: @looks @render_season
+  ~#taste: "A mark's bend must stay the strongest thing in the field. The picture only sets where the lines were going before a word was laid down."
+  ~#hypothesis: "One direction for each picture is enough. A field that turns with every vein would hide what the marks do."
+  ~#expect: "Today every table is raked level, and a bend always means a mark or a word."
+  ~#tension: "The most beautiful grain is the one that turns the most."
 }
 
 #>wonder_factshift_cluster_membranes
