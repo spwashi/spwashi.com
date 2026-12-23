@@ -1,0 +1,100 @@
+# Asset prompts, 2026-12-23
+#
+# operation: cache | fixity: tending
+# Prompts that turn the site's lettering and its section materials into pictures.
+# A prompt here asks for a whole sheet, so one generation gives many pieces.
+
+#>asset_prompts_2026_12
+#:cache #!prompts #!direction
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@image_assets: ~"./image-assets-2026-12.spw"
+@render_season: ~"./render-season-2026-12.spw"
+@asset_management: ~"../conventions/asset-management.spw"
+@places: ~"../../public/css/tokens/surfaces.css"
+
+operation = "cache"
+fixity = "tending"
+
+expression = ~asset[ letter | place | page ]{ reference & material & lamp }<sheet>
+
+^"spend"{
+  first = `Look at one sheet in the picture drawer before generating. The piece may exist.`
+  sheet = `Ask for twelve pieces, well apart on plain grey paper. scripts/cut-render.mjs sticker parts them.`
+  live = `A word on a page stays text. To make it out of a material, set the section's tile behind the letters with background-clip: text. That costs nothing and can still be read aloud, copied and searched.`
+  picture = `Generate letters only where depth matters: a share picture, a sticker, a folio cover, a poster.`
+  order = #[ `fasteners, one sheet for the whole site`, `grains for home, topics and recipes`, `night grounds for the four pale tiles`, `the stage curtain in three states`, `lettering for the share pictures` ]
+}[reg=facet]
+
+^"references"{
+  folder = "public/images/renders/_raw/season-2026-12/type/"
+  words = `words.png: touch, Spwashi, build, make, art, read, feel, play, gather, alive, wrap, home, in the creator's hand`
+  capitals = `capitals.png and capitals-outline.png: A to Z, filled and open`
+  marks = `marks.png: the twelve Spw marks in the same hand`
+  fresh = `Any other word: set it in public/fonts/spwashi-hand.woff2, black on white, and capture it.`
+}[reg=facet]
+
+^"every_prompt_ends_with"{
+  close = `Seen straight from above. One soft lamp above, shadows short and falling down. Nothing glows. No people, no extra words, no frame.`
+}[reg=facet]
+
+^"letters"{
+  .note: "give the plate as the reference picture; the generator changes the material and never the drawing"
+  kept = `The words in the reference picture, stroke for stroke, in the same places and the same wobble, made of {material}. Do not add, fix or straighten a letter. Plain warm grey paper behind them.`
+  cut = `The same words cut out of {material} with scissors, each on its own scrap that follows the letters closely, a little space between scraps.`
+  pressed = `The same words pressed into {material} as if by a thumb, edges soft, the ground otherwise untouched.`
+  grown = `The same words where {material} has grown thicker, so they read as part of the ground and only the light shows them.`
+  marks = `The twelve marks in the reference picture, each made of a different ordinary thing that behaves like it: a question mark that is a hook, an arrow that is a thorn, braces that are two hands of bark. Same drawing, well apart.`
+  check = `Lay the plate over the result. If a letter moved, it is a different hand. Leave it out.`
+}[reg=facet]
+
+^"places"{
+  .note: "material | grain, the small thing that travels | joint, the thing that holds | change, for a strip of six"
+  home = `sliced agate with thin rings | a ring lifted out of the slice | a brass brad | one ring becomes many`
+  about = `pale limestone with fern-shaped mineral stains | one small stone fern | linen thread | a stain branches until it is a tree`
+  topics = `the skin of a leaf, close | a single leaf cell | a leaf stem used as a pin | a leaf dries to its veins`
+  software = `overlapping wing scales, blue to green | one scale | a tiny wire hinge | loose scales close into a wing`
+  math = `violet threads on a loom, colored sand | a grain of colored sand | a knot | a thread becomes a knot becomes a net`
+  craft = `lacquer sanded back through red, black and gold | a gold fleck | a strip of paper tape | a surface sanded back six times`
+  recipes = `dried corn husk | a corn kernel | a husk strip tied in a bow | a husk folds into a parcel`
+  play = `pressed seaweed sheets | a sesame seed | a paper clip | a flat square folds into a fan`
+  rpg_wednesday = `oak gall and iron ink on rough paper | an oak gall | a wax seal | a gall becomes ink becomes a line`
+  services = `glazed tile in warm green and cream | a chip of tile | a luggage tag on string | a box is wrapped, tied and addressed`
+  design = `nacre | a shell button | a round-headed pin | a shell opens`
+  tools = `cicada wing, clear with dark veins | one clear cell of wing | a small hex nut | a folding tool opens`
+  now = `pine resin over bark | an amber drop | a resin seal | a drop runs, slows and sets`
+  care = `raw silk | a cocoon | a loop of silk | a cocoon unwinds into thread`
+  membership = `honeycomb | one wax cell | a dab of beeswax | a comb fills cell by cell`
+  curriculum = `living cells under a slide | one round cell | a cover glass | one cell divides`
+  new_year = `block-printed holiday paper, red, pink and gold | a paper petal | a gold paper seal | a bare branch comes into flower`
+  coordination = `board grown from mycelium | a small spore cap | a cork pin | scraps are bound into one sheet`
+  footer = `dark soil held by pale roots | a seed | a root hair | a seed sends down a root`
+  quiet_rooms = `lime plaster | a plaster crumb | a small nail | a crack is filled and dries`
+}[reg=facet]
+
+^"place_prompts"{
+  grains = `Twelve of {grain}, each a little different, three rows of four, well apart and not touching, on plain warm grey paper.`
+  joints = `Twelve small fasteners, three rows of four, well apart, on plain warm grey paper: {joint}, and eleven cousins that would hold a scrap of paper to {material}.`
+  scraps = `Six torn and cut scraps of {material}: one round, one long, one folded over at a corner, one torn on two sides, one notched, one nearly square. Room inside each for a few words.`
+  strip = `Six panels in one row, seven times as wide as it is tall. The same thing in each at the same size: {change}. Level feet, one quiet ground, no gaps that look like frames.`
+  night = `{material} at night by one lamp, flat and even across the whole picture, so it can repeat. Middle values, no black holes, no shine, no single object.`
+  share = `A quiet table covered in {material}. Three {grain} and one {joint} at the lower right. The upper left two thirds stay empty for words. Twice as wide as it is tall.`
+}[reg=facet]
+
+^"page_prompts"{
+  .note: "for direction, never to ship: the reference is a capture of the page itself"
+  folio = `This page rebuilt as a paper object on a table: every block is a real scrap, the title is printed, one word in it is handwritten, the ground is {material}. Keep the arrangement and the order. Change only what things are made of.`
+  lamp = `The same page lit by one lamp above the title. What is nearest the lamp is lightest. Nothing else changes.`
+  read_back = `Name three things in the result that CSS can do with what the page already has: an edge, a shadow, an overlap. Build those. Leave the rest as a picture.`
+}[reg=facet]
+
+^"one_set_done"{
+  recipe = `One place is finished when it has a ground, a night ground, a strip of six, twelve grains, and one share picture. That is four generations.`
+  sidecar = `Next to each file: generator, version, date, the prompt as sent, what it is for, and one question it raises. No account codes.`
+}[reg=facet]
+
+?["Which material would still be recognizable from one grain of it?"]
+?["Can a reader follow a trail of grains from the title to the right door without being told?"]
+?["When the same word is cut from husk and pressed into plaster, does it mean the same thing?"]

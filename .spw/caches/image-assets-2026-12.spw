@@ -1,0 +1,71 @@
+# The picture drawer, 2026-12-23
+#
+# operation: cache | fixity: tending
+# What has been cut, what has not, where each piece lives, and what is still wanted.
+# Open the sheets first: five pictures show all of it. Then read only the row you need.
+
+#>image_assets_2026_12
+#:cache #!images #!handoff
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@render_season: ~"./render-season-2026-12.spw"
+@asset_management: ~"../conventions/asset-management.spw"
+@region_materials: ~"./region-ecology-materials.spw"
+
+operation = "cache"
+fixity = "tending"
+
+expression = ~drawer[2026_12]{ grounds & cutouts & scenes & strips }<page>
+
+^"sheets"{
+  folder = "public/images/renders/_raw/season-2026-12/sheets/"
+  look = #{ grounds.jpg, cutouts.jpg, scenes.jpg, stickers.jpg, strips_and_lights.jpg }
+  local = `The folder is gitignored and lives on the creator's machine. Full pictures sit beside the sheets, under the same names.`
+  spend = `One sheet is one look. Pick by name from it before opening a full picture.`
+}[reg=facet]
+
+^"ready"{
+  grounds = `public/images/assets/grounds/ground-<name>.webp: 22 seamless tiles, one per section. The pairing is in public/css/tokens/surfaces.css. A page sets nothing but its data-spw-surface.`
+  cutouts = `public/images/assets/cutouts/cutout-<name>-{thumb,display}.webp: 39 pieces of the creator's lettering and drawing, upright, on clear ground. Each sidecar holds the words on the paper, a branch, a door, and one draft question.`
+  frames = `public/images/assets/motifs/regional-remix-<material>-<shape>.webp: the same materials as page furniture.`
+  tool = `scripts/cut-render.mjs cuts a tile, a growable frame, or stickers from a render.`
+}[reg=facet]
+
+^"scenes_not_placed"{
+  city = #{ chicago_1: "neon corner in the rain", chicago_2: "prairie house in fall", chicago_3: "painted alley stair", chicago_4: "kitchen, open window, bread", chicago_5: "raccoon and goose at a taco counter", chicago_6: "pigeons play records under the L", chicago_7: "river and corncob towers in bloom", chicago_8: "back porch stairs, painted risers" }
+  room_for_words = #{ services_blank_sign, services_blank_banner, services_blank_label, frame_painted_stage }
+  dividers_seven_to_one = #{ about_dormitory: "one long facade, day to night", play_striped_shirts: "stripes in motion, no faces", recipes_five_pots, curriculum_squirrel, craft_scarf_leaf: "a leaf becomes a scarf becomes a moth", craft_banknote: "one sheet folded six ways", rpg_clay_dwarf: "seven states of one clay figure" }
+  one_night = #{ home_lakefront, about_greystone: "a house with its roots showing", town_tree_circle, software_waterworks }
+  new_year = #{ newyear_carp, newyear_ao_dai_line: "nine garments on a line, for Tet", now_bud_to_blossom: "one branch, bare to open", topics_acorns: "winter to spring over one root" }
+  whole_page = #{ page_length_descent: "sunset down to deep water, one by four" }
+}[reg=facet]
+
+^"what_the_spreads_teach"{
+  strip = `Four to six panels, one object, one property changing each time. It reads left to right without a caption. Use it where a section explains a change.`
+  case = `Nine equal cells with unequal things in them (contact_1, design_tray). The grid stays quiet so the contents can differ. Use it for a menu of doors.`
+  plates = `Six plates in three sizes on a dark ground, one of them upright in the middle (folios_playbills). Use it for a cluster of links that are not equal.`
+  one_shape = `One speech bubble in eight materials (contact_3). Hold the shape still and the material does the talking.`
+  descent = `Light falls as the page goes down (page_length_descent). Depth is brightness before it is hue.`
+}[reg=facet]
+
+^"rules"{
+  figure = `The creator's own art leads. A render is the ground or the scene, never the hand.`
+  type = `Newsreader carries titles and reading. The creator's lettering is for emphasis: living concepts first, then one word in a title.`
+  light = `One lamp, above. Shadows fall down and stay short. Nothing glows past its edge.`
+  words = `A tile never sits under running text. No line runs through a word.`
+  leave = `Files named held-* wait for their release. Some of the painted squares are the community's: feature the ones that are plainly the creator's. Keep Midjourney account codes out of every file.`
+}[reg=facet]
+
+^"wanted"{
+  particles = `Single small things on a plain ground, to be cut: a crumb, a seed, a pollen grain, a spark, a sequin, a paper dot. One for each Spw mark, so a trail of them can lead from a title to its first door.`
+  fasteners = `Tape, thread, a brass brad, a pin, a stitch. Cutouts need something that holds them down.`
+  night_grounds = `Lime plaster, raw silk, nacre and corn husk by lamplight. The pale tiles go muddy under a dark veil.`
+  curtains = `The painted stage with its curtain closed, parted, and tied back, for the film room.`
+  brief = `Flat view, one soft light from above, no words, no people, one material per picture. Say in the sidecar who made it and with what.`
+}[reg=facet]
+
+?["Which two pictures in the drawer are the same place on different days?"]
+?["What would a page look like if its only decoration were one strip of six panels?"]
+?["Which cutout asks a question that its door does not answer yet?"]

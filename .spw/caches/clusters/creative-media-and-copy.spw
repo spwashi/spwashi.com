@@ -42,6 +42,8 @@
 @prompt_seeds_2026_09: ~"../prompt-seeds-2026-09.spw"  # cache: Midjourney prompts kept as seeds; pages load images from promoted seeds only
 @read_aloud_typography_2026_11: ~"../read-aloud-typography-2026-11.spw"  # cache: copy read out loud: spoken twins for Spw built from operator and slot names, stress carried by em and end focus, mono that reads as t
 @render_season_2026_12: ~"../render-season-2026-12.spw"  # cache: December renders as grounds, the creator's cutouts as figures, one light; section materials, cutout tree, 2027 story notes, queue
+@image_assets_2026_12: ~"../image-assets-2026-12.spw"  # cache: the picture drawer; five sheets show every cut and uncut picture, what the spreads teach, what is still wanted
+@asset_prompts_2026_12: ~"../asset-prompts-2026-12.spw"  # cache: prompts that make letters and section materials into sheets of pieces, with plates of the creator's hand
 @set_marks_render_brief_2026_11: ~"../set-marks-render-brief-2026-11.spw"  # prime: the set's marks and share pictures as a brief an image model can render: one silhouette per site, one material per site, one light fr
 @situation_print_set_2026_08: ~"../situation-print-set-2026-08.spw"
 @social_editorial_media_precipitation_2026_12: ~"../social-editorial-media-precipitation-2026-12.spw"  # prime: local-first social interactive affordances across components, five bounded editorial input channels, and four-stage media precipitati
@@ -60,7 +62,7 @@ expression = ^cluster[creative]{ voice & folios & materials & social & precipita
   %cluster_entries {
     kind = "objective"
     source = ".spw/caches/clusters/creative-media-and-copy.spw"
-    value = 40
+    value = 42
     unit = "caches"
   }
 }
