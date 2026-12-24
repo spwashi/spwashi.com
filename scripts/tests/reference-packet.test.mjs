@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
+import { doorAddress, readPicture } from '../../public/js/modules/tools/picture-door.js';
 import { SEATS } from '../../public/js/modules/tools/reference-tray.js';
 import {
   MOST_PICTURES, emptyPacket, findPieces, midjourneyLine, packetExpression, packetSearch,
@@ -136,4 +137,40 @@ test('a note becomes an entry only when something beside it can be addressed', (
   assert.equal(labelFrom('a/ground-leaf-skin'), 'Leaf skin');
   assert.equal(colorWord('#c86d2c'), 'burnt orange');
   assert.equal(carryCast({ characters: [{ id: 'x', name: 'X', line: 'A lamp.', palette: { a: '#1b1b20' } }] }).cast[0].colors[0], 'ink black');
+});
+
+test('every picture that offers a way into a packet is on the shelf', () => {
+  assert.deepEqual(readPicture('/public/images/assets/cutouts/cutout-boat-display.webp?v=2'), { id: 'cutout-boat', seat: 'like' });
+  assert.deepEqual(readPicture('/public/images/assets/grounds/ground-lacquer.webp'), { id: 'ground-lacquer', seat: 'of' });
+  assert.equal(readPicture('/public/images/renders/unsorted-curation/algorithm-lattice-0.webp'), null);
+  const pages = execFileSync('git', ['ls-files', '*index.html'], { encoding: 'utf8', cwd: new URL('../../', import.meta.url) })
+    .split('\n').filter((page) => page && !/^(?:workers|public|scripts|\.)/.test(page));
+  const missing = [];
+  let offered = 0;
+  for (const page of pages) {
+    for (const [figure] of read(page).matchAll(/<figure[\s\S]*?<\/figure>/g)) {
+      for (const [, src] of figure.matchAll(/<img[^>]*?\ssrc="([^"]+)"/g)) {
+        const picture = readPicture(src);
+        if (!picture) continue;
+        offered += 1;
+        const packet = readPacket(new URL(doorAddress(picture), SITE).search, book);
+        if (!packet[picture.seat].includes(picture.id)) missing.push(`${page}: ${picture.id}`);
+      }
+    }
+  }
+  assert.ok(offered > 80, `only ${offered} pictures offered`);
+  assert.deepEqual(missing, []);
+});
+
+test('a packet written on the bench fills every box it names', () => {
+  const written = [...read('tools/midjourney/index.html').matchAll(/href="([^"]+)" data-packet-start/g)].map(([, href]) => new URL(href.replaceAll('&amp;', '&'), SITE));
+  assert.ok(written.length >= 4);
+  for (const { search } of written) {
+    const asked = new URLSearchParams(search);
+    const packet = readPacket(search, book);
+    assert.equal(packet.scene, asked.get('scene'));
+    assert.equal(packet.who.join(','), asked.get('who') || '');
+    assert.deepEqual([packet.like.join(','), packet.of.join(',')], [asked.get('like'), asked.get('of')]);
+    assert.equal(packet.shape, (asked.get('shape') || '4x5').replace('x', ':'));
+  }
 });

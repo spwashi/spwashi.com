@@ -1431,6 +1431,23 @@ export const ENHANCEMENT_DEFS = [
     load: () => import('../../semantic/image-interaction.js'),
   },
   {
+    id: 'picture-door',
+    layer: MODULE_LAYERS.ENHANCEMENT,
+    when: MOUNT_WHEN.INTERACTION,
+    selector: 'figure:has(img[src*="/images/assets/folios/"], img[src*="/images/assets/primes/"], img[src*="/images/assets/pads/"], img[src*="/images/assets/cutouts/"], img[src*="/images/assets/panels/"], img[src*="/images/assets/grounds/"], img[src*="/images/assets/scraps/"])',
+    rootMode: 'single',
+    describes: 'picture[scan|ground]{offer}<packet> one tag that carries a picture into a packet',
+    updates: [
+      'structural:class:.picture-door',
+    ],
+    // Nothing loads until someone dwells on, taps or focuses a picture; the mount answers that one.
+    engages: [ENGAGE_KIND.HOVER, ENGAGE_KIND.PRESS, ENGAGE_KIND.FOCUS],
+    evaluates: ['visual', 'interaction'],
+    timingArc: 'visible-media',
+    effectScope: ['local-dom', 'listeners'],
+    load: () => import('../../modules/tools/picture-door.js'),
+  },
+  {
     id: 'effect-interpretation',
     layer: MODULE_LAYERS.ENHANCEMENT,
     when: MOUNT_WHEN.VISIBLE,

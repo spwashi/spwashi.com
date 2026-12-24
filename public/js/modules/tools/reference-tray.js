@@ -13,6 +13,7 @@
  */
 
 import { copyWithFallback } from '../../kernel/copy.js';
+import { prefersReducedMotion } from '../../kernel/dom-contracts.js';
 import {
   SHAPES, emptyPacket, findPieces, midjourneyLine, midjourneyParts, packetExpression, packetSearch,
   place, putBack, readPacket, sheetCells, sheetOrder, sheetWords, toggleWho, withoutAddress,
@@ -339,6 +340,15 @@ function mountTray(host, book) {
   drawOut();
   plant(readSeed());
 
+  // A packet written on the page fills the boxes in place; without this it is still a link that opens the same packet.
+  host.parentElement?.addEventListener('click', (event) => {
+    const start = event.target.closest?.('a[data-packet-start]');
+    if (!start || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    change(readPacket(new URL(start.href).search, book), `${start.querySelector('strong')?.textContent || 'The packet'}. Change any box.`);
+    openSeat(packet.who.length ? 'like' : 'who');
+    host.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }, { signal });
   document.addEventListener('spw:packet-seed', () => plant(readSeed()), { signal });
   host.addEventListener('dragover', (event) => { if (event.dataTransfer?.types.includes('Files')) event.preventDefault(); }, { signal });
   host.addEventListener('drop', (event) => {

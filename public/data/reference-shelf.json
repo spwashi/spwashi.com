@@ -1,6 +1,6 @@
 {
  "about": "Scans and renders a prompt can point at, each with an address an image model accepts. Written by scripts/generate-reference-shelf.mjs.",
- "count": 393,
+ "count": 398,
  "pieces": [
   {
    "id": "cutout-alphabet",
@@ -190,6 +190,16 @@
    "width": 720,
    "height": 504,
    "words": "A kraft paper clown horn"
+  },
+  {
+   "id": "cutout-how-water-works",
+   "kind": "scan",
+   "label": "How water works",
+   "file": "/public/images/assets/cutouts/cutout-how-water-works-display.webp",
+   "thumb": "/public/images/assets/cutouts/cutout-how-water-works-thumb.webp",
+   "width": 1080,
+   "height": 405,
+   "words": "I MEAN... IT WOULDN'T HURT TO LEARN [HOW WATER WORKS]"
   },
   {
    "id": "cutout-hundreds",
@@ -396,6 +406,16 @@
    "words": "Something something some things? sometimes some times"
   },
   {
+   "id": "cutout-three-blanks",
+   "kind": "scan",
+   "label": "Three blanks",
+   "file": "/public/images/assets/cutouts/cutout-three-blanks-display.webp",
+   "thumb": "/public/images/assets/cutouts/cutout-three-blanks-display.webp",
+   "width": 318,
+   "height": 234,
+   "words": "Three empty boxes, each behind its own hash mark, one above another."
+  },
+  {
    "id": "cutout-web-apis",
    "kind": "scan",
    "label": "Web apis",
@@ -414,6 +434,16 @@
    "width": 486,
    "height": 720,
    "words": "Sunday through Saturday, capitals in black, the rest in teal"
+  },
+  {
+   "id": "cutout-which-roots",
+   "kind": "scan",
+   "label": "Which roots",
+   "file": "/public/images/assets/cutouts/cutout-which-roots-display.webp",
+   "thumb": "/public/images/assets/cutouts/cutout-which-roots-thumb.webp",
+   "width": 960,
+   "height": 1116,
+   "words": "WHICH ROOTS DO I TRY TO WATER?..."
   },
   {
    "id": "folio-acceptance-ritual-checklist",
@@ -3888,6 +3918,28 @@
    "words": "Light slowed down until it can be kept.",
    "recipe": "abstract glowing amber syrup seen from above, slow bright caustic lines and a few trapped bubbles, honey gold to deep orange, flat even field, macro, no objects",
    "home": "/tools/midjourney/#reference-packets"
+  },
+  {
+   "id": "ground-cell-rain",
+   "kind": "render",
+   "label": "Cell rain",
+   "file": "/public/images/assets/grounds/ground-cell-rain.webp",
+   "thumb": "/public/images/assets/grounds/ground-cell-rain.webp",
+   "width": 754,
+   "height": 816,
+   "words": "The same cells from further off, with the light falling through them in lines.",
+   "recipe": "a sheet of living cells passing drops of gold light between them, every cell that brightens has a neighbor that dims by the same amount, microscope view, thin membranes, teal and amber, abstract, no center"
+  },
+  {
+   "id": "ground-cell-veins",
+   "kind": "render",
+   "label": "Cell veins",
+   "file": "/public/images/assets/grounds/ground-cell-veins.webp",
+   "thumb": "/public/images/assets/grounds/ground-cell-veins.webp",
+   "width": 816,
+   "height": 1292,
+   "words": "Walls between cells, bright enough for a root to follow.",
+   "recipe": "a sheet of living cells passing drops of gold light between them, every cell that brightens has a neighbor that dims by the same amount, microscope view, thin membranes, teal and amber, abstract, no center"
   },
   {
    "id": "ground-cicada-wing",

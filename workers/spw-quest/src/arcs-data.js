@@ -1,16 +1,16 @@
 // Written by workers/spw-quest/carry-arcs.mjs from the site's history; do not edit by hand.
 // Refresh it by running the carry; the page in assets/arcs/ is rendered from it (src/arcs.js).
 export const ARCS = Object.freeze({
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-24",
   "windows": [
     7,
     30,
     90
   ],
   "total": [
-    65,
-    903,
-    1147
+    66,
+    904,
+    1146
   ],
   "lenses": [
     {
@@ -117,7 +117,7 @@ export const ARCS = Object.freeze({
       "counts": [
         0,
         7,
-        11
+        10
       ],
       "example": "film[release]{bind{circulation}}",
       "route": "/topics/film/release-rhythm/",
@@ -387,7 +387,7 @@ export const ARCS = Object.freeze({
       "counts": [
         0,
         22,
-        41
+        40
       ],
       "example": "#>folio[scan]{hold{season}}",
       "route": "/projects/",
@@ -466,7 +466,7 @@ export const ARCS = Object.freeze({
       "counts": [
         22,
         377,
-        457
+        455
       ],
       "example": "picture[someone]{scan + render}",
       "route": "/about/domains/lore.land/",
@@ -475,9 +475,9 @@ export const ARCS = Object.freeze({
     {
       "key": "word[lens]{body}<point>",
       "counts": [
-        24,
-        232,
-        301
+        25,
+        233,
+        302
       ],
       "example": "packet[who]{like}<of>",
       "route": "/tools/midjourney/",

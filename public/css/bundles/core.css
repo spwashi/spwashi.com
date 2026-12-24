@@ -30306,7 +30306,7 @@ html[data-spw-reduce-motion="on"] {
 }
 
 /* A tag over a picture's corner: carry this scan or render into a packet.
-   Placed and removed by public/js/interface/picture-door.js; never in the flow. */
+   Placed and removed by public/js/modules/tools/picture-door.js; never in the flow. */
 .picture-door {
   position: absolute;
   z-index: 3;

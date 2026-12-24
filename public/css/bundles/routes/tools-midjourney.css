@@ -17,7 +17,7 @@
    ========================================================================== */
 
 /* The bench lays its sections two to a row; the packet needs the whole row. */
-[data-spw-surface="tools-midjourney"] main > article > :is(#reference-packets, .spw-wonder-block) {
+[data-spw-surface="tools-midjourney"] main > article > :is(#midjourney-bench, #reference-packets, .spw-wonder-block) {
   flex: 1 1 100%;
 }
 
@@ -66,6 +66,75 @@
 .packet__begin img {
   block-size: 7rem;
   inline-size: auto;
+}
+
+/* Packets already filled in: the drawing lying on what it is made of. */
+.packet-starts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--space-md);
+  max-inline-size: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.packet-start {
+  display: grid;
+  gap: var(--space-2xs);
+  block-size: 100%;
+  align-content: start;
+  color: var(--ink-soft);
+  font-size: var(--text-size-sm);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.packet-start strong {
+  color: var(--ink-strong);
+  font: 600 var(--text-size-base) / 1.25 var(--site-editorial-font, "Newsreader", Georgia, serif);
+  text-wrap: balance;
+}
+
+.packet-start__made {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.packet-start__of {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.packet-start__like {
+  position: relative;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: 70%;
+  max-block-size: 78%;
+}
+
+.packet-start:is(:hover, :focus-visible) strong {
+  text-decoration: underline 1px;
+  text-underline-offset: .2em;
+}
+
+.packet-start:focus-visible {
+  outline: 2px solid var(--place-signal, var(--teal));
+  outline-offset: 4px;
+}
+
+@media (max-width: 47.99rem) {
+  .packet-starts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .packet__line {
