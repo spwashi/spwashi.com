@@ -187,7 +187,7 @@ function ensureHud() {
         </a>
       </li>
       <li data-hud-dimension="3">
-        <a href="/topics/software/#semantic-fields">
+        <a href="/topics/software/codebase/#semantic-fields">
           <span class="spw-expression-hud__order">3D</span>
           <strong>Field</strong>
           <small data-hud-dimension-status>host context</small>

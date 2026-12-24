@@ -14,7 +14,7 @@ import { getSiteSettings } from '/public/js/kernel/site-settings.js';
 const SCAFFOLD_MAP = {
     'software:Schedulers': ['pretext-probe-frame', 'browser-frame'],
     'software:Compression': ['lattices-frame', 'parsers-frame'],
-    'software:Spw': ['spw-syntax-surface', 'spw-grammar-surface'],
+    'software:Spw': ['software-rooms', 'spw-syntax-surface', 'spw-grammar-surface'],
     'about:Land Cluster': ['flow-magic', 'concept-register'],
 };
 

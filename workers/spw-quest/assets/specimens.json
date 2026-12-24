@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1292,
+  "count": 1295,
   "specimens": [
     {
       "id": "h-capsule",
@@ -4146,6 +4146,61 @@
       "line": "spw[changes]{ask ~> try ~> settle}"
     },
     {
+      "id": "r-17b9c259",
+      "source": "routes",
+      "line": "component[behavior]{register}"
+    },
+    {
+      "id": "r-ffec7d82",
+      "source": "routes",
+      "line": "component[host]{semantic}"
+    },
+    {
+      "id": "r-bd53782f",
+      "source": "routes",
+      "line": "component[safety]{no-op}"
+    },
+    {
+      "id": "r-ccf96ba3",
+      "source": "routes",
+      "line": "component[structure]{blocks}"
+    },
+    {
+      "id": "r-add3c6b3",
+      "source": "routes",
+      "line": "component[symmetry]{intent, target}"
+    },
+    {
+      "id": "r-aae7ac93",
+      "source": "routes",
+      "line": "grammar[operators]{sit[open]}"
+    },
+    {
+      "id": "r-6f314e92",
+      "source": "routes",
+      "line": "interactive[markdown]{sit[open]}"
+    },
+    {
+      "id": "r-5fb4c15d",
+      "source": "routes",
+      "line": "software[pipeline]{transformation}"
+    },
+    {
+      "id": "r-3c5de3cf",
+      "source": "routes",
+      "line": "spw[forms]{source ~> syntax ~> page}<lens>"
+    },
+    {
+      "id": "r-79c9b653",
+      "source": "routes",
+      "line": "syntax[reference]{model}<atlas>"
+    },
+    {
+      "id": "r-2e1a52a9",
+      "source": "routes",
+      "line": "syntax[source]{sit[open]}"
+    },
+    {
       "id": "r-655f5a28",
       "source": "routes",
       "line": "medium[living]{page, parser, sidecar}"
@@ -4209,6 +4264,91 @@
       "id": "r-27f1fbe8",
       "source": "routes",
       "line": "voice[workshop]{source; revise}"
+    },
+    {
+      "id": "r-7afa8e17",
+      "source": "routes",
+      "line": "design[literate-ui]{syntax}"
+    },
+    {
+      "id": "r-6a1af19c",
+      "source": "routes",
+      "line": "design[ocean-ux]{familiarity}"
+    },
+    {
+      "id": "r-bb36c194",
+      "source": "routes",
+      "line": "design[style]{reproducible}"
+    },
+    {
+      "id": "r-5d68693e",
+      "source": "routes",
+      "line": "design[symmetry]{physics}"
+    },
+    {
+      "id": "r-e0fcb4d1",
+      "source": "routes",
+      "line": "editing[clients]{projections}"
+    },
+    {
+      "id": "r-4e51d07c",
+      "source": "routes",
+      "line": "editing[codeblocks]{interactive}"
+    },
+    {
+      "id": "r-7be18759",
+      "source": "routes",
+      "line": "editing[curricula]{literate}"
+    },
+    {
+      "id": "r-2b7ce3de",
+      "source": "routes",
+      "line": "editing[files]{plain-text}"
+    },
+    {
+      "id": "r-fec57ac9",
+      "source": "routes",
+      "line": "editing[sections]{frames}"
+    },
+    {
+      "id": "r-540c7b0f",
+      "source": "routes",
+      "line": "editing[semantics]{lsp}"
+    },
+    {
+      "id": "r-cfbe8f9f",
+      "source": "routes",
+      "line": "map[shared]{convergence}"
+    },
+    {
+      "id": "r-2e528c96",
+      "source": "routes",
+      "line": "name[handle]{addressable}"
+    },
+    {
+      "id": "r-30ce3c44",
+      "source": "routes",
+      "line": "operator[intent]{topology}"
+    },
+    {
+      "id": "r-ab429e74",
+      "source": "routes",
+      "line": "projection[deterministic]{manifestation}"
+    },
+    {
+      "id": "r-bb1dcafa",
+      "source": "routes",
+      "line": "source[readable]{artifact}"
+    },
+    {
+      "id": "r-12a78f52",
+      "source": "routes",
+      "line": "spw[why]{keep; borrow; carry}<reason>"
+    },
+    {
+      "id": "r-c000f860",
+      "source": "routes",
+      "line": "tooling[authorship]{continuity}"
     },
     {
       "id": "r-616759f0",
@@ -5841,64 +5981,9 @@
       "line": "#>expression[dimension]{handle, vector, form, field, path}<channel>"
     },
     {
-      "id": "r-20423916",
-      "source": "routes",
-      "line": "codebase[components]{rationale}"
-    },
-    {
-      "id": "r-daf9641a",
-      "source": "routes",
-      "line": "codebase[events]{vocabulary}"
-    },
-    {
-      "id": "r-88b367df",
-      "source": "routes",
-      "line": "codebase[memory]{queues, buffers}"
-    },
-    {
-      "id": "r-400621ed",
-      "source": "routes",
-      "line": "codebase[pages]{data}"
-    },
-    {
-      "id": "r-7a9ea301",
-      "source": "routes",
-      "line": "codebase[types]{seams}"
-    },
-    {
-      "id": "r-2465e9a2",
-      "source": "routes",
-      "line": "codebase[video]{frames, budgets}"
-    },
-    {
-      "id": "r-17b9c259",
-      "source": "routes",
-      "line": "component[behavior]{register}"
-    },
-    {
-      "id": "r-ffec7d82",
-      "source": "routes",
-      "line": "component[host]{semantic}"
-    },
-    {
       "id": "r-fb7f5bcb",
       "source": "routes",
       "line": "component[machine]{attention} ~ copy[hook]{wrap}"
-    },
-    {
-      "id": "r-bd53782f",
-      "source": "routes",
-      "line": "component[safety]{no-op}"
-    },
-    {
-      "id": "r-ccf96ba3",
-      "source": "routes",
-      "line": "component[structure]{blocks}"
-    },
-    {
-      "id": "r-add3c6b3",
-      "source": "routes",
-      "line": "component[symmetry]{intent, target}"
     },
     {
       "id": "r-c846d9d8",
@@ -5906,89 +5991,9 @@
       "line": "cookbook[theory]{practice[study](adult)}"
     },
     {
-      "id": "r-7afa8e17",
-      "source": "routes",
-      "line": "design[literate-ui]{syntax}"
-    },
-    {
-      "id": "r-6a1af19c",
-      "source": "routes",
-      "line": "design[ocean-ux]{familiarity}"
-    },
-    {
-      "id": "r-bb36c194",
-      "source": "routes",
-      "line": "design[style]{reproducible}"
-    },
-    {
-      "id": "r-5d68693e",
-      "source": "routes",
-      "line": "design[symmetry]{physics}"
-    },
-    {
-      "id": "r-e0fcb4d1",
-      "source": "routes",
-      "line": "editing[clients]{projections}"
-    },
-    {
-      "id": "r-4e51d07c",
-      "source": "routes",
-      "line": "editing[codeblocks]{interactive}"
-    },
-    {
-      "id": "r-7be18759",
-      "source": "routes",
-      "line": "editing[curricula]{literate}"
-    },
-    {
-      "id": "r-2b7ce3de",
-      "source": "routes",
-      "line": "editing[files]{plain-text}"
-    },
-    {
-      "id": "r-fec57ac9",
-      "source": "routes",
-      "line": "editing[sections]{frames}"
-    },
-    {
-      "id": "r-540c7b0f",
-      "source": "routes",
-      "line": "editing[semantics]{lsp}"
-    },
-    {
-      "id": "r-aae7ac93",
-      "source": "routes",
-      "line": "grammar[operators]{sit[open]}"
-    },
-    {
-      "id": "r-6f314e92",
-      "source": "routes",
-      "line": "interactive[markdown]{sit[open]}"
-    },
-    {
-      "id": "r-cfbe8f9f",
-      "source": "routes",
-      "line": "map[shared]{convergence}"
-    },
-    {
-      "id": "r-2e528c96",
-      "source": "routes",
-      "line": "name[handle]{addressable}"
-    },
-    {
-      "id": "r-30ce3c44",
-      "source": "routes",
-      "line": "operator[intent]{topology}"
-    },
-    {
       "id": "r-84d595c2",
       "source": "routes",
       "line": "probe[fit]{rationale} ~ copy[hook]{wrap, align}"
-    },
-    {
-      "id": "r-ab429e74",
-      "source": "routes",
-      "line": "projection[deterministic]{manifestation}"
     },
     {
       "id": "r-68bdbef0",
@@ -6031,31 +6036,6 @@
       "line": "software[model]{constraint, resource, projection}"
     },
     {
-      "id": "r-5fb4c15d",
-      "source": "routes",
-      "line": "software[pipeline]{transformation}"
-    },
-    {
-      "id": "r-bb1dcafa",
-      "source": "routes",
-      "line": "source[readable]{artifact}"
-    },
-    {
-      "id": "r-79c9b653",
-      "source": "routes",
-      "line": "syntax[reference]{model}<atlas>"
-    },
-    {
-      "id": "r-2e1a52a9",
-      "source": "routes",
-      "line": "syntax[source]{sit[open]}"
-    },
-    {
-      "id": "r-c000f860",
-      "source": "routes",
-      "line": "tooling[authorship]{continuity}"
-    },
-    {
       "id": "r-c3cbc84c",
       "source": "routes",
       "line": "*procedure(invariant)[budget]{ input ~> frontier ~> output }"
@@ -6064,6 +6044,41 @@
       "id": "r-7932862e",
       "source": "routes",
       "line": "#>algorithm_visualization{ search, rank, graph, compress }"
+    },
+    {
+      "id": "r-20423916",
+      "source": "routes",
+      "line": "codebase[components]{rationale}"
+    },
+    {
+      "id": "r-daf9641a",
+      "source": "routes",
+      "line": "codebase[events]{vocabulary}"
+    },
+    {
+      "id": "r-88b367df",
+      "source": "routes",
+      "line": "codebase[memory]{queues, buffers}"
+    },
+    {
+      "id": "r-400621ed",
+      "source": "routes",
+      "line": "codebase[pages]{data}"
+    },
+    {
+      "id": "r-8297f795",
+      "source": "routes",
+      "line": "codebase[teach]{name; read; hand_on}<curriculum>"
+    },
+    {
+      "id": "r-7a9ea301",
+      "source": "routes",
+      "line": "codebase[types]{seams}"
+    },
+    {
+      "id": "r-2465e9a2",
+      "source": "routes",
+      "line": "codebase[video]{frames, budgets}"
     },
     {
       "id": "r-3d063ba5",

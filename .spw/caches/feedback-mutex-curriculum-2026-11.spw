@@ -30,7 +30,7 @@ do_not = `Do not implement from this file. Do not deploy either worker. Do not f
 
 summary = #[
   `autonomous.feedback is creatively useful when a person can name what happened in one kind and leave with a card that says that. mutex.buzz is creatively useful when the frame shows one holder and says when it lets go.`,
-  `Curricularize, as /services/systems/#curricularize and /topics/software/#curricular-codebase already say it: the next year of engineering is a sequence through the files that teach those promises. A new seam waits until the file before it can explain the public page.`,
+  `Curricularize, as /services/systems/#curricularize and /topics/software/codebase/#curricular-codebase already say it: the next year of engineering is a sequence through the files that teach those promises. A new seam waits until the file before it can explain the public page.`,
 ][reg=set]
 
 ^"utility"{
