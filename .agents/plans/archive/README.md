@@ -21,6 +21,8 @@ Archived notes:
 
 Archived plan folders (moved here in ref-safe passes):
 
+- `november-dispatch/` - Landed 2026-11-27 in `1d08fde0d`.
+- `workbench-glyph-consumers/` - Landed 2026-12-05 in `ffffe4857`; the reader's pin is owned by `spw-inquiry-loop`.
 - `spw-css-architecture/` - Landed 2026-07-02: the modular `public/css/` tree, layer-order kernel in `style-core.css`, and operator/brace handle contracts realize this plan's end state.
 - `css-semantic-modules/` - Landed 2026-07-02: the file-split architecture is the tree's reality; the `src/styles/entries/` pipeline owns its first proofs, and further conversions are per-touch decisions.
 - `css-progressive-ornaments/` - Archived 2026-08-18: absorbed by `css-architecture-readability`; live ornament delivery is `core-css-spend-cut`.

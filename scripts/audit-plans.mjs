@@ -115,6 +115,9 @@ const cited = new Map();
 const add = (slug, file, line, level, message) => findings.push({ slug, file: rel(file), line, level, message });
 
 const statusAges = [];
+/* A Status line points; past this length it is a list of what landed. */
+const LEDGER_CHARS = 900;
+const ledgers = [];
 
 for (const slug of plans) {
   const dir = path.join(PLANS, slug);
@@ -132,6 +135,8 @@ for (const slug of plans) {
   } else {
     const days = Math.round((today - new Date(`${status[1]}T00:00:00Z`)) / 86400000);
     statusAges.push([slug, days]);
+    const line = docText.slice(status.index).split('\n', 1)[0];
+    if (line.length > LEDGER_CHARS) ledgers.push([slug, line.length]);
     if (days > staleDays) add(slug, doc, docText.slice(0, status.index).split('\n').length, 'warn', `Status is ${days} days old (${status[1]})`);
   }
 
@@ -231,6 +236,7 @@ if (flag('json')) {
     console.log('');
   }
   const age = oldest ? ` · oldest Status ${oldest[1]}d (${oldest[0]})` : '';
+  if (ledgers.length) console.log(`${ledgers.length} Status lines read as ledgers (over ${LEDGER_CHARS} characters): say where the plan points. Longest: ${ledgers.sort((a, b) => b[1] - a[1]).slice(0, 5).map(([slug]) => slug).join(', ')}`);
   console.log(`[audit:plans] ${plans.length} plans · ${hard.length} hard · ${warn.length} warn${age}`);
 }
 
