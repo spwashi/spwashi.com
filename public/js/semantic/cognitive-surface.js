@@ -317,7 +317,7 @@ export function initCognitiveSurface() {
         renderCognitiveSurface(mount);
     });
 
-    document.addEventListener('spw:settings-change', () => {
+    document.addEventListener('spw:settings:changed', () => {
         renderCognitiveSurface(mount);
     });
 

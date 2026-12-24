@@ -109,7 +109,6 @@ export function initCauldron() {
   const cleanupLens = setupCompositionLens();
   bindCauldronPanelToggle();
   document.addEventListener('spw:settings:changed', syncCauldronState, { passive: true });
-  document.addEventListener('spw:settings-change', syncCauldronState, { passive: true });
 
   sitCauldronVessel(readStoredCauldronVessel(), { persist: false });
   syncCauldronState();
@@ -124,7 +123,6 @@ export function initCauldron() {
     document.body.removeEventListener('click', handleIngredientRemoval, true);
     document.body.removeEventListener('click', handleIngredientInspect, true);
     document.removeEventListener('spw:settings:changed', syncCauldronState);
-    document.removeEventListener('spw:settings-change', syncCauldronState);
     initialized = false;
     cleanupHandle = null;
   };

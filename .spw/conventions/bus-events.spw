@@ -1,0 +1,115 @@
+# Bus Events
+#
+# How a module says something to modules it does not know. The name carries a
+# family and a mood, and the mood tells the listener what to do with it.
+
+#>bus_events
+#:convention #!runtime #!events #!vocabulary
+#:operation #!contract
+#:fixity #!tending
+#:layer #!pragmatics
+
+@bus: ~"../../public/ts/bus.ts"
+@census: ~"../../scripts/bus-census.mjs"
+@check: ~"../../scripts/tests/bus-events.test.mjs"
+@word_sets: ~"./word-sets.spw"
+@module_load: ~"./module-load-contract.spw"
+@recalc_audit: ~"../audits/runtime-recalc-cost-2026-09.spw"
+
+expression = family[mood]{ !ask & ^done & @holds & %reading } ~> listener<knows_what_to_do>
+
+summary = #[
+  `A name is family:form. The family is the thing it is about; the form is the mood.`,
+  `Four moods: a request, a thing done, a state that holds, a reading. Each asks something different of whoever hears it.`,
+  `Read with bus.hear: it hands over the detail itself, and tells a late listener what a state says now.`,
+  `A name waited for and never said is a broken promise. The census lists them and the check keeps the list from growing.`,
+][reg=set]
+
+contents = #[
+  ~"./bus-events.spw#moods",
+  ~"./bus-events.spw#name",
+  ~"./bus-events.spw#hearing",
+  ~"./bus-events.spw#claim",
+  ~"./bus-events.spw#next",
+][reg=set]
+
+^"moods"{
+  ~#note: "The operator is the one whose physics the mood shares. It names the row; it is never written into the event name."
+
+  ask = !request{ family:verb } ~> one_owner{ answers }
+  done = ^settled{ family:past_participle } ~> any{ hears_once }
+  holds = @state{ family:noun } ~> latecomer{ told_at_once }
+  reading = %measure{ family:measured } ~> whoever_is_counting
+
+  examples = .{
+    ask = #[`settings:request`, `cauldron:offer`, `state-inspector:summon`][reg=set]
+    done = #[`brace:pinned`, `spell:cast`, `guide-badge:collected`][reg=set]
+    holds = #[`settings:changed`, `page-attention-state`, `collection-updated`, `regions-profiled`][reg=set]
+    reading = #[`presets:measured`, `pretext-measurement`][reg=set]
+  }[reg=facet]
+
+  consequence = .{
+    ask = `An ask with no owner is a dead letter. Name the owner beside the emit.`
+    done = `Past, and past only: a module that mounts later has missed it, and that is right.`
+    holds = `Only the newest matters. HELD_EVENTS in @bus keeps one of each; the word may be a participle when an older name already is.`
+    reading = `Said often. Never drive a page-root write from one without a guard (@recalc_audit).`
+  }[reg=facet]
+}[reg=facet]
+
+^"name"{
+  form = { family; mood } ~> one_spelling
+  family = `One lowercase noun, hyphen inside if it needs two words: guide-badge, region-menu. The family is the owner's word for its own subject, not the file name.`
+  prefix = `spw: is added by the bus. Write it only where the DOM is listened to directly.`
+  grandfathered = `Names with no family, such as page-hydrated, stay until their owner is open for another reason. The check holds their number and lets it fall.`
+  refused = #[
+    `a second spelling of a name that exists`,
+    `an event said in both a hyphen and a colon form`,
+    `a mood spelled as an operator inside the name`,
+  ][reg=set]
+}[reg=facet]
+
+^"hearing"{
+  use = hear(name){ detail & event } ~> handler
+  before = `bus.on hands over the DOM event. Five listeners had read the event as if it were the detail, so every field came back undefined; loading-ecology, the module that senses how a page settles, was one of them.`
+  held = `bus.hear on a state tells the newest value at once, with a null event. Pass { held: false } to hear only changes. bus.latest(name) reads it without listening.`
+  history = `bus.recent is for people at a console. It holds 100 events and one page's module traffic is more than that, so nothing may depend on finding its state there.`
+}[reg=facet]
+
+^"claim"{
+  claim #bus-events-001 {
+    layer = "pragmatic"
+    hypothesis = `When a name carries its family and its mood, a module can listen to a stranger correctly without opening the stranger's file.`
+    expression = stranger[name]{ family & mood } ~> listener<correct_without_reading>
+    *evidence = `2026-12-24: one settings change was said under two names; thirteen modules listened to both and did the work twice, and the effect ledger waited for two names nobody said while achievement-unlocked went by.`
+    spec_ref = ~"./bus-events.spw"
+    impl_ref = @bus
+    probe_ref = `npm run audit:bus`
+    falsification = `A name is waited for and never said outside the list in @check, or a handler given to bus.on names its argument detail.`
+    status = "active"
+  }
+
+  %events {
+    kind = "objective"
+    source = "npm run audit:bus (2026-12-24)"
+    value = 207
+    unit = "names"
+  }
+  %without_family {
+    kind = "objective"
+    source = "npm run audit:bus -- --json (2026-12-24)"
+    value = 86
+    unit = "names with no colon"
+  }
+  %said_to_nobody {
+    kind = "objective"
+    source = "npm run audit:bus (2026-12-24)"
+    value = 88
+    unit = "names no module hears; a console or another site may"
+  }
+}[reg=facet]
+
+^"next"{
+  twins = `Six events are said in both forms, and no module hears either: key-potentiated, sigil-transition, scene-lane-focus, page-anatomy-focus, page-anatomy-parallel, density-changed. Keep the colon form.`
+  rhythm = `Seven rhythm names are waited for in pretext-physics and nothing keeps time under that family; pulse-beat-tuner says freshness-pulse. Join them or retire the listeners. Joining changes how text moves, so it ends at a demo.`
+  pages = `design/index.html and design/palettes/index.html read the event as the detail, so a credit line and a highlight written for a settings change have never shown. Turning them on is the creator's call.`
+}[reg=facet]

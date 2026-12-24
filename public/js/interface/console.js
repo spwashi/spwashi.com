@@ -695,7 +695,7 @@ const initSpwConsole = () => {
         wake();
     });
 
-    listen('spw:settings-change', (event) => {
+    listen('spw:settings:changed', (event) => {
         const display = event.detail?.consoleDisplay;
         if (display === 'expanded') applyCollapsed(false, true);
         if (display === 'collapsed' || display === 'hidden') applyCollapsed(true, true);

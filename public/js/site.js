@@ -442,6 +442,12 @@ function createBus() {
     on(type, handler, options = {}) {
       return sharedBus.on(normalizeBusEventName(type), handler, options);
     },
+    hear(type, handler, options = {}) {
+      return sharedBus.hear(normalizeBusEventName(type), handler, options);
+    },
+    latest(type) {
+      return sharedBus.latest(type);
+    },
     onAny(handler) {
       return sharedBus.onAny(handler);
     },

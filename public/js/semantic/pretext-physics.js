@@ -465,9 +465,7 @@ function attachTypographySettingsListener() {
 
   const busUnsub = bus.on?.('settings:changed', handler);
   const domUnsub = () => {
-    document.removeEventListener('spw:settings-change', handler);
   };
-  document.addEventListener('spw:settings-change', handler, { passive: true });
 
   RUNTIME.typographySettingsUnsub = () => {
     try { busUnsub?.(); } catch {}

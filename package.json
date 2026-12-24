@@ -100,6 +100,7 @@
     "audit:portable": "node scripts/portable-audit.mjs",
     "audit:js-tree:json": "node scripts/js-tree-value.mjs --json",
     "audit:module-writers": "node --import ./scripts/lib/register-public-imports.mjs scripts/module-writer-audit.mjs",
+    "audit:bus": "node scripts/bus-census.mjs",
     "audit:undeclared-writes": "node --import ./scripts/lib/register-public-imports.mjs scripts/undeclared-write-census.mjs",
     "audit:arrival-geometry": "node --import ./scripts/lib/register-public-imports.mjs scripts/audit-arrival-geometry.mjs",
     "audit:root-writes": "node scripts/root-write-census.mjs",

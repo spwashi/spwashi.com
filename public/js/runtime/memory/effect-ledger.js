@@ -45,8 +45,7 @@ export const EFFECT_LEDGER_CONTRACT = Object.freeze({
     cast: 'spell:cast',
     decomposed: 'spell:decomposed',
     discharged: 'charge:discharged',
-    collection: 'spw:collection-achievement',
-    rewardUi: 'spw:reward-unlocked',
+    collection: 'spw:achievement-unlocked',
   }),
   attributes: Object.freeze({
     /* G1 bundle on <html>: data-spw-effects="count:12 last:spell-cast" */
@@ -283,8 +282,7 @@ export function initEffectLedger() {
     { silent: true },
   )));
 
-  // Optional flourish sources — no-op when no producer emits them.
-  unsubs.push(bus.on('spw:collection-achievement', guardCall(
+  unsubs.push(bus.on(EFFECT_LEDGER_CONTRACT.sources.collection, guardCall(
     (event) => record(
       normalizeKindFromDetail('collection-achievement', event?.detail || {}),
       {
@@ -294,15 +292,6 @@ export function initEffectLedger() {
       },
     ),
     'effect-ledger:collection',
-    { silent: true },
-  )));
-
-  unsubs.push(bus.on('spw:reward-unlocked', guardCall(
-    (event) => record(
-      normalizeKindFromDetail('reward-unlocked', event?.detail || {}),
-      event?.detail || {},
-    ),
-    'effect-ledger:reward-ui',
     { silent: true },
   )));
 

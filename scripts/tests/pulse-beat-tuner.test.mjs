@@ -31,7 +31,7 @@ test('beat cycle keeps its phase through settings gestures and rests while hidde
     firstTick.fn();
     assert.equal(html.dataset.spwBeat, '3');
 
-    ['spw:settings-change', 'spw:settings:changed', 'spw:settings-momentum', 'spell:momentum']
+    ['spw:settings:changed', 'spw:settings-momentum', 'spell:momentum']
       .forEach((type) => globalThis.document.dispatchEvent(new CustomEvent(type, { detail: {} })));
     await flushMicrotasks();
     assert.equal(started, 1, 'an unchanged interval keeps the running cycle');
@@ -56,7 +56,7 @@ test('beat cycle keeps its phase through settings gestures and rests while hidde
     globalThis.document.dispatchEvent(new CustomEvent('spw:interaction-phase', { detail: { phase: 'charge' } }));
     assert.equal(html.dataset.spwFreshnessPulse, 'phase-charge');
     html.dataset.spwReduceMotion = 'on';
-    globalThis.document.dispatchEvent(new CustomEvent('spw:settings-change'));
+    globalThis.document.dispatchEvent(new CustomEvent('spw:settings:changed'));
     await flushMicrotasks();
     assert.equal(intervals.size, 0, 'motion preference stops the beat');
     assert.equal(html.dataset.spwFreshnessPulse, undefined, 'motion preference clears the current pulse');

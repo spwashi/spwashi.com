@@ -27,7 +27,7 @@ const REFRESH_EVENTS = [
     'spw:core:knowledge',
     'spw:spell:grounded',
     'spw:spell:ungrounded',
-    'spw:settings-change',
+    'spw:settings:changed',
     'spw:component-semantics-ready',
 ];
 

@@ -333,7 +333,7 @@ export function initObservationBeats(ctx = {}) {
   initialized = true;
 
   // Allow external triggers (e.g. from gestures or QA UI)
-  bus.on('spw:beat:request', (detail) => {
+  bus.hear('spw:beat:request', (detail) => {
     if (!isDebugQAEnabled()) return;
     createBeatWindow(detail?.windowMs, detail);
   });

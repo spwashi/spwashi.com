@@ -11,8 +11,7 @@ import { writeDatasetValue } from '/public/js/kernel/dom-contracts.js';
 /* The pulse duration is projected inline on <html> by the settings engine
    during the same save that triggers this pulse, so the inline value is
    current. A computed-style read here ran right after the save's root style
-   changes and forced a full-page style recalculation, twice per change
-   (settings-change and settings:changed both pulse). */
+   changes and forced a full-page style recalculation. */
 function readMomentumMs(html) {
   const inline = html?.style?.getPropertyValue?.('--spw-microinteraction-pulse-duration').trim();
   if (!inline && typeof getComputedStyle !== 'function') return 640;
@@ -78,11 +77,9 @@ export function initSettingsMomentum(ctx) {
     }
   };
 
-  document.addEventListener('spw:settings-change', onSettingsChange, { passive: true });
   document.addEventListener('spw:settings:changed', onSettingsChange, { passive: true });
 
   return () => {
-    document.removeEventListener('spw:settings-change', onSettingsChange);
     document.removeEventListener('spw:settings:changed', onSettingsChange);
     if (momentumTimer) window.clearTimeout(momentumTimer);
     momentumTimer = 0;

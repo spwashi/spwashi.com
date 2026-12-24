@@ -138,7 +138,6 @@ export async function initTypographyMeasurementPreview(ctx, root) {
     if (event.target?.matches?.('[data-typography-measure-width]')) queueRefresh();
   }, { passive: true });
 
-  document.addEventListener('spw:settings-change', onSettingsChange, { passive: true });
   document.addEventListener('spw:settings:changed', onSettingsChange, { passive: true });
   document.addEventListener(PRETEXT_MEASUREMENT_EVENT, onBusMeasurement);
 
@@ -154,7 +153,6 @@ export async function initTypographyMeasurementPreview(ctx, root) {
   queueRefresh();
 
   cleanup = () => {
-    document.removeEventListener('spw:settings-change', onSettingsChange);
     document.removeEventListener('spw:settings:changed', onSettingsChange);
     document.removeEventListener(PRETEXT_MEASUREMENT_EVENT, onBusMeasurement);
     resizeObserver?.disconnect();

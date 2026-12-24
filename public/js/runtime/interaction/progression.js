@@ -428,7 +428,6 @@ export function initInteractionProgression(root = document) {
   document.addEventListener('spw:loading-ecology', onEcology, { signal });
   document.addEventListener('spw:variant-selected', onVariantSelected, { signal });
   document.addEventListener('spw:settings:changed', onSettingsLayoutSelection, { signal });
-  document.addEventListener('spw:settings-change', onSettingsLayoutSelection, { signal });
   // A touch that starts a scroll is not a press: touch replays its down at
   // pointerup (kernel/touch-intent.js), mouse and pen press at once.
   listenForPress(document, onPointerDown, { signal });

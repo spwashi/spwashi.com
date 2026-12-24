@@ -8,6 +8,8 @@
  * 4. Charge model: automatically tracks and writes --charge onto elements.
  * 5. Introspection: bus.recent() exposes event history for console/debugging.
  * 6. Low coupling: callers can use DOM events, bus.on(), or bus.onAny().
+ * 7. A name says how to listen: family:form, by the four moods in
+ *    .spw/conventions/bus-events.spw. A state is held for whoever mounts late.
  *
  * Canonical event families:
  * brace:*       gesture / projection / activation
@@ -76,7 +78,6 @@ const LEGACY = Object.freeze({
     'development:shifted': 'spw:development-shifted',
     'spirit:shifted': 'spw:phase-change',
 
-    'settings:changed': 'spw:settings-change',
 
     'spell:reset': 'spw:haptics:reset',
     'spell:checkpoint': 'spw:haptics:checkpoint',
@@ -89,6 +90,20 @@ const LEGACY = Object.freeze({
     'rhythm:pulse': 'stream:pulse',
     'rhythm:phase': 'stream:phase',
 });
+
+/* States: only the newest matters, and a module that mounts late needs it as
+   much as one that was here. The bus keeps the last of each; history cannot
+   serve for this, since one page's module traffic pushes it out. */
+const HELD_EVENTS: ReadonlySet<string> = new Set([
+    'settings:changed',
+    'collection-updated',
+    'page-attention-state',
+    'page-transition-state',
+    'regions-primed',
+    'regions-profiled',
+    'runtime-connection',
+    'runtime-tokens-updated',
+]);
 
 const CHARGE_STATE = Object.freeze([
     { max: 0, label: null },
@@ -125,6 +140,7 @@ type SpwAnyPacket = Readonly<{
 
 type SpwAnyHandler = (packet: SpwAnyPacket) => void;
 type SpwEventHandler = EventListener;
+type SpwDetailHandler = (detail: SpwEnrichedDetail, event: CustomEvent<SpwEnrichedDetail> | null) => void;
 
 type SpwEnrichedDetail = Readonly<SpwEventDetail & {
     _name: string;
@@ -227,6 +243,7 @@ class SpwBus {
     #chargeMap = new WeakMap<ChargeElement, number>();
     #mirrorToConsole = false;
     #anyListeners = new Set<SpwAnyHandler>();
+    #held = new Map<string, SpwEnrichedDetail>();
 
     constructor() {
         this.on('settings:changed', (event: Event) => {
@@ -281,6 +298,10 @@ class SpwBus {
 
         if (record) {
             this.#record(normalizedName, enriched, ts);
+        }
+
+        if (HELD_EVENTS.has(normalizedName)) {
+            this.#held.set(normalizedName, enriched);
         }
 
         this.#notifyAny(normalizedName, enriched, ts, target);
@@ -349,6 +370,33 @@ class SpwBus {
         target.addEventListener(eventName, handler, listenerOptions);
 
         return () => target.removeEventListener(eventName, handler, listenerOptions);
+    }
+
+    /**
+     * Hear what an event says. The handler gets the detail itself, then the
+     * DOM event. For a held state the newest value, if there is one, is told
+     * at once, with a null event; pass { held: false } to hear only changes.
+     */
+    hear(name: SpwEventName, handler: SpwDetailHandler, options: SpwListenerOptions & { held?: boolean } = {}): Unsubscribe {
+        if (typeof handler !== 'function') return () => {};
+
+        const { held = true, ...listenerOptions } = options;
+        const last = held ? this.latest(name) : null;
+        const off = this.on(name, ((event: CustomEvent<SpwEnrichedDetail>) => {
+            handler(event.detail, event);
+        }) as unknown as SpwEventHandler, listenerOptions);
+
+        if (last && !listenerOptions.signal?.aborted) {
+            handler(last, null);
+            if (listenerOptions.once) off();
+        }
+
+        return off;
+    }
+
+    /** What a held state says now, or null when it has not been said. */
+    latest(name: SpwEventName): SpwEnrichedDetail | null {
+        return this.#held.get(normalizeEventName(name)) ?? null;
     }
 
     /**
@@ -563,6 +611,7 @@ const bus = new SpwBus();
 export {
     CHARGE_BY_EVENT,
     DEFAULT_HISTORY_LIMIT,
+    HELD_EVENTS,
     LEGACY,
     bus,
 };

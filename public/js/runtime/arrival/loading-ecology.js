@@ -424,15 +424,15 @@ export function initLoadingEcology(ctx) {
 
   syncEcology(ctx, 'init');
 
-  if (ctx?.bus?.on) {
+  if (ctx?.bus?.hear) {
     cleanupFns.push(
-      ctx.bus.on('spw:page-attention-state', (detail) => onPageAttention(detail, ctx)),
-      ctx.bus.on('spw:page-transition-state', (detail) => onPageAttention(detail, ctx)),
-      ctx.bus.on('spw:runtime-resources-profiled', (detail) => onResourcesProfiled(detail, ctx)),
-      ctx.bus.on('spw:runtime-connection', (detail) => onRuntimeConnection(detail, ctx)),
-      ctx.bus.on('spw:regions-profiled', (detail) => onRegionsProfiled(detail, ctx)),
-      ctx.bus.on('spw:module-mounted', (detail) => onModuleMounted(detail, ctx)),
-      ctx.bus.on('spw:layout-shift', (detail) => onLayoutShift(detail, ctx)),
+      ctx.bus.hear('spw:page-attention-state', (detail) => onPageAttention(detail, ctx)),
+      ctx.bus.hear('spw:page-transition-state', (detail) => onPageAttention(detail, ctx)),
+      ctx.bus.hear('spw:runtime-resources-profiled', (detail) => onResourcesProfiled(detail, ctx)),
+      ctx.bus.hear('spw:runtime-connection', (detail) => onRuntimeConnection(detail, ctx)),
+      ctx.bus.hear('spw:regions-profiled', (detail) => onRegionsProfiled(detail, ctx)),
+      ctx.bus.hear('spw:module-mounted', (detail) => onModuleMounted(detail, ctx)),
+      ctx.bus.hear('spw:layout-shift', (detail) => onLayoutShift(detail, ctx)),
     );
   }
 
@@ -443,11 +443,9 @@ export function initLoadingEcology(ctx) {
     onSettingsUpdated(ctx);
   };
   document.addEventListener('spw:pretext-measurement', handlePretextMeasurement, { passive: true });
-  document.addEventListener('spw:settings-change', handleSettingsChange, { passive: true });
   document.addEventListener('spw:settings:changed', handleSettingsChange, { passive: true });
   cleanupFns.push(() => {
     document.removeEventListener('spw:pretext-measurement', handlePretextMeasurement);
-    document.removeEventListener('spw:settings-change', handleSettingsChange);
     document.removeEventListener('spw:settings:changed', handleSettingsChange);
   });
 

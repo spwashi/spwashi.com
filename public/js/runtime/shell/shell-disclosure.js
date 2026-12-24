@@ -1199,7 +1199,6 @@ export function initSpwShellDisclosure(options = {}) {
   window.addEventListener('hashchange', handleHashChange);
   // Listen to both canonical (from bus dispatch) and legacy for robust settings wiring.
   document.addEventListener('spw:settings:changed', handleSettingsChanged);
-  document.addEventListener('spw:settings-change', handleSettingsChanged);
   document.addEventListener('spw:frame-change', handleSettingsChanged);
   const handleTuningSurfacesUpdated = () => syncUtilityRow(utilityRow);
   document.addEventListener(TUNING_SURFACES_EVENT, handleTuningSurfacesUpdated);
@@ -1242,7 +1241,6 @@ export function initSpwShellDisclosure(options = {}) {
       window.removeEventListener('load', handleLoad);
       window.removeEventListener('hashchange', handleHashChange);
       document.removeEventListener('spw:settings:changed', handleSettingsChanged);
-      document.removeEventListener('spw:settings-change', handleSettingsChanged);
       document.removeEventListener(TUNING_SURFACES_EVENT, handleTuningSurfacesUpdated);
       document.removeEventListener('spw:frame-change', handleSettingsChanged);
       navObserver.disconnect();

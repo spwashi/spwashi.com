@@ -70,7 +70,6 @@ let handleRegisterChange = null;
 /* Settings and runtime-token writes can redefine the medium tokens without
    touching the device or route attributes, so they invalidate too. */
 const TOKEN_INVALIDATION_EVENTS = Object.freeze([
-  'spw:settings-change',
   'spw:settings:changed',
   'spw:settings-momentum',
   'spw:runtime-tokens-updated',

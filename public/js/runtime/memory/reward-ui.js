@@ -449,7 +449,6 @@ export function initRewardUI(ctx = {}) {
 
   // ─── Wire events ───────────────────────────────────────────────────────────
   if (bus?.on) {
-    unsubs.push(bus.on('collection-updated', (e) => ingestCollection(e?.detail || {})));
     unsubs.push(bus.on('achievement-unlocked', (e) => onUnlock(e?.detail || {})));
     unsubs.push(bus.on('spw:page-hydrated', markSettled));
     // Track the attentional arc so easter-egg salience follows the reader.
@@ -458,7 +457,7 @@ export function initRewardUI(ctx = {}) {
       attentionPhase = d.phase || d.arrival || attentionPhase;
     }));
   }
-  document.addEventListener('spw:settings-change', applyDisplay);
+  document.addEventListener('spw:settings:changed', applyDisplay);
 
   // If the page is already past hydration when we mount (IDLE), treat as settled.
   const PAST_HYDRATION = new Set([
@@ -488,17 +487,13 @@ export function initRewardUI(ctx = {}) {
     }
   }
 
-  // Replay the most recent collection snapshot so a late mount still paints.
-  if (bus?.recent) {
-    const history = bus.recent('collection-updated');
-    const last = history[history.length - 1];
-    if (last?.detail) ingestCollection(last.detail);
-  }
+  // The collection is a held state, so a late mount is told the newest at once.
+  if (bus?.hear) unsubs.push(bus.hear('collection-updated', ingestCollection));
   renderSettingsPanels();
 
   const cleanup = () => {
     unsubs.forEach((off) => { try { off(); } catch {} });
-    document.removeEventListener('spw:settings-change', applyDisplay);
+    document.removeEventListener('spw:settings:changed', applyDisplay);
     timers.forEach((t) => window.clearTimeout(t));
     timers.clear();
     removeDock();

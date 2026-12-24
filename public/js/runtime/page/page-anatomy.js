@@ -1180,7 +1180,6 @@ export function initPageAnatomy(ctx, root) {
   document.addEventListener('click', onClick, true);
   document.addEventListener('pointerdown', onPointerDown, true);
   document.addEventListener('keydown', onKeyDown, true);
-  document.addEventListener('spw:settings-change', onSettingsChanged);
   document.addEventListener('spw:settings:changed', onSettingsChanged);
 
   return () => {
@@ -1193,7 +1192,6 @@ export function initPageAnatomy(ctx, root) {
     document.removeEventListener('click', onClick, true);
     document.removeEventListener('pointerdown', onPointerDown, true);
     document.removeEventListener('keydown', onKeyDown, true);
-    document.removeEventListener('spw:settings-change', onSettingsChanged);
     document.removeEventListener('spw:settings:changed', onSettingsChanged);
     document.getElementById(PARALLEL_NAV_ID)?.remove();
     clearActiveState({ clearPinned: true });

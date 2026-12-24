@@ -517,7 +517,7 @@ export function initSpwLayoutShiftAudit(ctx = {}) {
   // that arrive well after the 5s debug window has closed.
   let ringCleanup = null;
   if (ctx?.bus && typeof ctx.bus.on === 'function') {
-    const off = ctx.bus.on('spw:module-mounted', (detail) => rememberMountFromEvent(detail || {}));
+    const off = ctx.bus.hear('spw:module-mounted', (detail) => rememberMountFromEvent(detail));
     ringCleanup = () => { try { off && off(); } catch {} };
   } else {
     const handler = (ev) => rememberMountFromEvent(ev && ev.detail ? ev.detail : {});

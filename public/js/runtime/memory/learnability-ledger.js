@@ -202,7 +202,6 @@ export function initLearnabilityLedger(ctx = null) {
 
   const onSettingsPulse = () => pulseLearnabilityResonance('settings');
   document.addEventListener('spw:settings:changed', onSettingsPulse);
-  document.addEventListener('spw:settings-change', onSettingsPulse);
 
   const bus = ctx?.bus || window.__SPW_SITE__?.bus || window.bus;
   const busUnsubs = [];
@@ -216,7 +215,6 @@ export function initLearnabilityLedger(ctx = null) {
     unregisterMirror();
     unregister();
     document.removeEventListener('spw:settings:changed', onSettingsPulse);
-    document.removeEventListener('spw:settings-change', onSettingsPulse);
     busUnsubs.forEach((off) => off());
     window.clearTimeout(pulseTimer);
   };

@@ -231,11 +231,8 @@ export function initComponentCollection(ctx = {}) {
   // Paint whatever we already know immediately, then replay the boot-time
   // regions event this module may have mounted too late to hear live.
   writeTokens();
-  if (bus?.recent) {
-    const history = bus.recent('regions');
-    const last = history[history.length - 1];
-    if (last?.detail) ingest(last.detail, 'replay');
-  }
+  const known = bus?.latest?.('regions-profiled') || bus?.latest?.('regions-primed');
+  if (known) ingest(known, 'replay');
 
   const unsubs = [];
   if (bus?.on) {

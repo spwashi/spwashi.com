@@ -1158,7 +1158,6 @@ export async function initSpwDiscoveryNotices(ctx = {}) {
   const cleanupEventApi = () => {
     document.removeEventListener(DISCOVERY_REWARD_EVENT, handleDiscoveryReward);
     document.removeEventListener('spw:module-mounted', handleFeatureLearningToast);
-    document.removeEventListener('spw:settings-change', adoptGlobalMaterial);
     cleanupBus();
     materialObserver?.disconnect();
     materialObserver = null;
@@ -1216,7 +1215,6 @@ export async function initSpwDiscoveryNotices(ctx = {}) {
   // ink for legible text. Complements creation-time propagation.
   const sharedBus = await getSharedBus();
   cleanupBus = sharedBus?.on?.('settings:changed', adoptGlobalMaterial) || (() => {});
-  document.addEventListener('spw:settings-change', adoptGlobalMaterial, { passive: true });
 
   materialObserver = new MutationObserver((muts) => {
     for (const m of muts) {

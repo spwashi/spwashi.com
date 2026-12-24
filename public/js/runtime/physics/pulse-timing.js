@@ -31,7 +31,7 @@ export function invalidateTimingCache() {
 function bindTimingInvalidation() {
   if (invalidationBound || typeof document === 'undefined') return;
   invalidationBound = true;
-  ['spw:settings-change', 'spw:settings:changed', 'spw:settings-momentum', 'spw:runtime-tokens-updated']
+  ['spw:settings:changed', 'spw:settings-momentum', 'spw:runtime-tokens-updated']
     .forEach((type) => document.addEventListener(type, invalidateTimingCache));
 }
 

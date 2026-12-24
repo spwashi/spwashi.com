@@ -143,8 +143,8 @@ export function initPulseBeatTuner(root = document) {
   const controller = new AbortController();
   const { signal } = controller;
 
-  /* One settings gesture arrives as settings-change, settings:changed, and two
-     momentum events in the same task; they share one reschedule. */
+  /* One settings gesture arrives as settings:changed and two momentum events
+     in the same task; they share one reschedule. */
   let refreshQueued = false;
   const refreshRhythm = () => {
     invalidateTimingCache();
@@ -188,7 +188,6 @@ export function initPulseBeatTuner(root = document) {
   document.addEventListener('spw:component-lifecycle', onComponentLifecycle, { signal });
   document.addEventListener('spw:settings-momentum', onSettingsMomentum, { signal });
   document.addEventListener('spell:momentum', onSettingsMomentum, { signal });
-  document.addEventListener('spw:settings-change', refreshRhythm, { signal });
   document.addEventListener('spw:settings:changed', refreshRhythm, { signal });
   document.addEventListener('spw:runtime-tokens-updated', onRuntimeTokens, { signal });
   document.addEventListener('visibilitychange', () => scheduleBeatCycle(html), { signal });

@@ -125,6 +125,7 @@
 @runtime_medium_ecology: ~"./runtime-medium-ecology.spw"
 @js_architecture_cognition: ~"./js-architecture-cognition.spw"
 @metaphor_dimensional_lexicon: ~"./metaphor-dimensional-lexicon.spw"
+@bus_events: ~"./bus-events.spw"  # family:form and four moods; read with bus.hear, check with npm run audit:bus
 @word_sets: ~"./word-sets.spw"  # ordered words per coordinate; change the words here first
 @js_architecture_aerodynamics: ~"./js-architecture-aerodynamics.spw"  # archive stub
 @module_export_contract: ~"./module-export-contract.spw"

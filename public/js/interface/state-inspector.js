@@ -1439,7 +1439,6 @@ export function initStateInspector() {
     syncControls(root);
   };
   document.addEventListener('spw:settings:changed', reapply, { passive: true });
-  bus?.on?.('settings:changed', reapply);
   const mo = new MutationObserver(reapply);
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-spw-base-metamaterial','data-spw-metamaterial','data-spw-attention','data-spw-wonder-state','data-spw-physics-reason','data-spw-high-contrast'] });
 

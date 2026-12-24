@@ -148,7 +148,7 @@ function installPivotAffordance(wall, settingKey, labelMap) {
     }, { signal });
 
     // Listen for external settings changes (e.g. from settings page)
-    const unsub = bus.on('settings:changed', (payload) => {
+    const unsub = bus.hear('settings:changed', (payload) => {
         const nextValue = payload?.key === settingKey ? payload.value : payload?.[settingKey];
         if (nextValue) updateLabel(nextValue);
     });

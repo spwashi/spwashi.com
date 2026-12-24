@@ -35,12 +35,6 @@ export function initSpwPersonas(ctx, root) {
     bus.on('spell:probe', handlePersonaHover);
     bus.on('spell:grounded', handlePersonaAction);
     bus.on('brace:discharged', hideScribeTooltip);
-
-    bus.on('spirit:peak', () => {
-        if (Math.random() > 0.8) {
-            logger.info('spirit peak suggests doodler');
-        }
-    });
 }
 
 function handlePersonaHover(event) {

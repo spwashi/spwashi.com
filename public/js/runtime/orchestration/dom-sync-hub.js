@@ -129,10 +129,8 @@ function bindSettingsRefresh() {
   settingsBound = true;
   const onSettings = () => scheduleDomSync('all');
   document.addEventListener('spw:settings:changed', onSettings);
-  document.addEventListener('spw:settings-change', onSettings);
   settingsCleanup = () => {
     document.removeEventListener('spw:settings:changed', onSettings);
-    document.removeEventListener('spw:settings-change', onSettings);
     settingsBound = false;
     settingsCleanup = null;
   };

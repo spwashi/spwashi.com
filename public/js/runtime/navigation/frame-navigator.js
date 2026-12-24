@@ -398,7 +398,7 @@ class SpwFrameNavigator {
 
         // Initial frames will be observed after first refresh
         this.listen(document, 'spw:mode-change', () => this.refresh());
-        this.listen(document, 'spw:settings-change', (e) => {
+        this.listen(document, 'spw:settings:changed', (e) => {
             if (e.detail?.navigatorDisplay === 'hidden') this.close();
         });
     }

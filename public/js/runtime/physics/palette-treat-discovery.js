@@ -483,7 +483,6 @@ export function initPaletteTreatDiscovery(root = document) {
   root.addEventListener('spw:freshness-pulse', onFreshnessPulse, { signal });
   root.addEventListener('spw:discovery-reward', onDiscoveryReward, { signal });
   root.addEventListener('spw:interaction-phase', onInteractionPhase, { signal });
-  root.addEventListener('spw:settings-change', onSettingsChange, { signal });
   root.addEventListener('spw:settings:changed', onSettingsChange, { signal });
 
   controller.signal.addEventListener('abort', () => {

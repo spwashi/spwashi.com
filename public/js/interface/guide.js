@@ -150,7 +150,7 @@ export function initSpwGuide() {
         bus.on('spell:reset', updateScaffolding),
     ];
 
-    document.addEventListener('spw:settings-change', updateScaffolding, { signal: abortController.signal });
+    document.addEventListener('spw:settings:changed', updateScaffolding, { signal: abortController.signal });
     document.addEventListener('spw:component-semantics-ready', updateScaffolding, { signal: abortController.signal });
 
     updateScaffolding();
