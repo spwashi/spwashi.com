@@ -37,6 +37,7 @@ import {
   shouldExcludeBuildPath,
   shouldIgnoreValidationPath,
   shouldIgnoreViteEntry,
+  SITE_ROOT_FILES,
 } from '../typed/shared/build-topology.mjs';
 import {
   isPublicSpecifier,
@@ -1008,4 +1009,8 @@ test('settings apply stays off the UI module graph', async () => {
   assert.match(ui, /SPW_MODULE_EXPORT/);
   assert.match(engine, /import\('\/public\/js\/interface\/site-settings-ui\.js'\)/);
   assert.match(engine, /function scheduleSettingsUiBindings/);
+});
+
+test('a missing address gets the site\'s own page, so 404.html ships', () => {
+  assert.ok(SITE_ROOT_FILES.includes('404.html'));
 });

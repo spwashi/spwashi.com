@@ -1,4 +1,5 @@
 export const SITE_ROOT_FILES = [
+    '404.html',
     'CNAME',
     'favicon.ico',
     'index.html',
