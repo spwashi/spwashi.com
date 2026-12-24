@@ -53,6 +53,7 @@
 @timing_bands_handoff_2026_09: ~"../timing-bands-handoff-2026-09.spw"  # bands landed (patches 4–5); patches 6–7 open: material, cards, wonder, ornament still read raw --duration-* (2026-09-22)
 @touch_control_class_2026_09: ~"../touch-control-class-2026-09.spw"
 @wonder_chrome_retune_2026_09: ~"../wonder-chrome-retune-2026-09.spw"  # the 2026-09-19 retune request as sixteen owned lines; wr-001 is the settings register squeeze, landed
+@design_threads_2026_12: ~"../design-threads-2026-12.spw"  # cache: every open piece of design work, the file to begin in, what would judge it, the traps, and what waits on the creator
 
 operation = "align"
 fixity = "tending"
@@ -63,7 +64,7 @@ expression = ^cluster[components]{ germs & materials & electrostatics & chrome }
   %cluster_entries {
     kind = "objective"
     source = ".spw/caches/clusters/components-germs-and-chrome.spw"
-    value = 43
+    value = 44
     unit = "caches"
   }
 }

@@ -151,6 +151,9 @@ expression = ^season[2026_12]{ ground(render) & figure(hand) & light(one) }<foli
   acorn = `spw.quest opens on one acorn under one light, and twelve marks to put on it. Each mark changes the picture.`
   tables = `factshift.center lays a line on one of five materials from the season, with a mat for each. The frame is what the table comes out of.`
   type_page = `The canvas can set a line as a page of type, in Newsreader, with the marks kept in mono.`
+  quilt = `factshift.center can lay a line on a quilt of five prints, or twelve cloths by hand, all cut from the season's renders. The table can be raked, and each mark bends the lines.`
+  doors = `Nine pages open on a question and a scan, three a day from one deck of forty. The scan is chosen for what is drawn on it.`
+  tray = `The reference packets draw from the shelf of scans and renders on the page itself. The built site first showed them on 2026-12-24; before that the shelf's address was wrong.`
   retired = `Nine stored palettes and the full-screen wash. A room's color now comes from the place table alone.`
 }[reg=facet]
 
@@ -161,6 +164,7 @@ expression = ^season[2026_12]{ ground(render) & figure(hand) & light(one) }<foli
   q4 = `Done 2026-12-23: the new year page and the film's reading room. The film's lines, its cast of genres and its open questions wait for the creator.`
   q5 = `Next for texture.website: the table, where whatever is selected takes the material. Designed in .agents/plans/texture-website/PLAN.md; nothing built.`
   q6 = `Under way on factshift.center. The direction moved to factshift-abstract-design-direction-2026-12.spw: a table, words on film, and a reach for every setting.`
+  q6_threads = `Where every open piece stands, with a file to begin in: design-threads-2026-12.spw.`
   q7 = `Refresh older Midjourney pictures from the season; bring multimodal theory from v8.2 to v9`
 }[reg=facet]
 

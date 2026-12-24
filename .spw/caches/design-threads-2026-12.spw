@@ -1,0 +1,142 @@
+# Design threads, open for other hands (2026-12-24)
+#
+# operation: cache | fixity: tending
+# One entry for each piece of design work that is under way: where it stands,
+# the file to open first, what would show it worked, and what waits on the
+# creator. Take one thread. Leave its entry truer than you found it.
+
+#>design_threads_2026_12
+#:cache #!design #!threads #!handoff
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@wonder: ~"../conventions/wonder-architecture.spw"
+@page_length: ~"../conventions/page-length.spw"
+@word_sets: ~"../conventions/word-sets.spw"
+@typography_packing: ~"../conventions/typography-packing.spw"
+@capture_pipeline: ~"../conventions/component-capture-pipeline.spw"
+@season: ~"./render-season-2026-12.spw"
+@mixing: ~"./mixing-and-mastering-2026-12.spw"
+@asset_prompts: ~"./asset-prompts-2026-12.spw"
+@cauldron_theory: ~"./cauldron-design-theory-2026-11.spw"
+@collectible_theory: ~"./collectible-chip-typographic-ecology-2026-12.spw"
+@factshift_direction: ~"./factshift-abstract-design-direction-2026-12.spw"
+@texture_plan: ~"../../.agents/plans/texture-website/PLAN.md"
+@day_seed: ~"../../public/js/kernel/day-seed.js"
+@door_turn: ~"../../public/js/modules/home/door-turn.js"
+@door_deck: ~"../../scripts/generate-wonder-doors.mjs"
+@specimens: ~"../../scripts/specimens.mjs"
+@surfaces: ~"../../public/css/tokens/surfaces.css"
+@site_build: ~"../../scripts/ts/build/index.mts"
+
+operation = "cache"
+fixity = "tending"
+source = "creator direction in session, 2026-12-22 to 2026-12-24"
+
+expression = threads[open]{ doors & rooms & cauldron & words & settings & specimens & canvas & table }<hands>
+
+summary = `A page is a made ground with cut paper on it, under one light. It opens with something to do, keeps the long parts in rooms with names worth remembering, and changes a little each day without ever moving under a reader.`
+
+contents = #[
+  ~"./design-threads-2026-12.spw#ideas",
+  ~"./design-threads-2026-12.spw#threads",
+  ~"./design-threads-2026-12.spw#traps",
+  ~"./design-threads-2026-12.spw#asks_first",
+][reg=set]
+
+^"ideas"{
+  .note: "what the threads share; each has been tried on a live page"
+  ground = `The render is the ground and the creator's hand is the figure. One light, from the top. (@season)`
+  room = `A long page is a hub that has not been split yet. Move passages whole, keep every old address, and give the room a name someone could say from memory. (@page_length)`
+  guess = `A question someone can guess at opens a page better than a description. The question may be new. The answer is a line already in the room it opens. (@wonder)`
+  deal = `What changes by day is dealt from one deck, the same for every reader, each item once before any returns. A row turns only out of sight or when asked, and says what comes next. (@day_seed)`
+  held_room = `Anything that arrives after the page holds its height before it arrives.`
+  reach = `Before a setting is pressed, a reader can see how far it goes. (@factshift_direction)`
+  role = `Vary by a rule a reader can learn once: a mark, a room, a depth. Never by chance.`
+}[reg=facet]
+
+^"threads"{
+  doors_and_rotation = {
+    state = `Built 2026-12-24. Nine pages, forty doors, three a day.`
+    open_first = @door_turn
+    extend = `Write a door in the page's own HTML, in the row or in its template; name the rooms it may open in data-doors-to; then npm run wonder:doors.`
+    judge = `scripts/tests/wonder-doors.test.mjs reads every answer in its room`
+    next = `Craft, Math, RPG Wednesday and the blog have no doors yet. Other strips that could be dealt instead of fixed: the living terms, the reference packets, the specimens.`
+    waits = `the creator's eye on sixteen questions written on 2026-12-24`
+  }
+  rooms = {
+    state = `Twenty-two rooms opened on 2026-12-24, Software and Recipes last. The counts are kept in the convention.`
+    open_first = @page_length
+    next = #[ `/settings/`, `/design/components/`, `/services/ (its long page is the buying page: take care)`, `/play/rpg-wednesday/`, `/design/`, `/`, `/play/pie/`, `/curriculum/` ]
+    judge = `Compare the old page's words and ids with the new rooms together. Nothing may be missing.`
+  }
+  cauldron = {
+    state = `The line at the top reads well. The list under it says the same thing again, worse.`
+    open_first = @cauldron_theory
+    next = `Read its since facet: findings of 2026-12-24 and the order to build in.`
+  }
+  collectibles = {
+    state = `Three stores that do not know each other: spw-cauldron (what was gathered), spw-sigil-collection (marks met), spw-component-collection (kinds of component met, with eleven awards nobody sees).`
+    open_first = @collectible_theory
+    direction = `A collectible is a small thing worth keeping: a word, a line, a picture, with where it came from. It is not a point and not a badge.`
+    waits = `whether the awards wake up or retire (@word_sets)`
+  }
+  word_effects = {
+    state = `Not started as a set. Three exist alone: .inlay fills a name with the room's material (services only), one word of a title in the creator's hand (eight pages), living terms that can be gathered.`
+    direction = `Whimsy played straight: a word does what it says. A small set, each tied to a meaning, still at rest, and readable when copied or read aloud.`
+    never = `an effect that hides letters, changes a line's height, glows, or repeats by itself`
+    judge = `The page reads the same with styles off, with motion reduced and in a screen reader. No line moves when an effect plays. (@typography_packing glyph_room)`
+  }
+  settings_page = {
+    state = `Next in line. About 5,700 words, the longest page left.`
+    direction = `Settings grouped by where they sit: this word, this page, this device. Each says what it will change before it is pressed.`
+  }
+  design_and_germs = {
+    state = `/design/specimens/ keeps one living example of twelve kinds; npm run audit:specimens counts nineteen kinds across the site and lists the odd ones out.`
+    open_first = @specimens
+    next = `Point at a specimen when asking for more like it, in a prompt or in a review. Bring the odd ones out back to their siblings. /design/ itself is long and should become a hub of rooms.`
+  }
+  canvas = {
+    state = `factshift.center lays a line on a table. Its own cache holds the order and, since 2026-12-24, a place to begin for each piece.`
+    open_first = @factshift_direction
+  }
+  sticker_table = {
+    state = `texture.website, designed and not built: whatever is picked up takes the material.`
+    open_first = @texture_plan
+  }
+}[reg=facet]
+
+^"traps"{
+  .note: "each of these cost someone an afternoon"
+  built_is_not_source = `Look at the built site, not only the source: npm run build:site -- --out .tmp/look. From 2026-11-17 to 2026-12-24 as many as eight data and style addresses were right in the source and wrong in the build. Modules went quiet instead of failing, so the daily pictures and the reference tray stood still and every check passed.`
+  late_arrival = `A module in the idle group may take eight to twelve seconds to mount in a headless browser. Wait before calling it broken.`
+  bundles_after_every_edit = `One more change to a stylesheet after the bundles are built makes them stale. Build both, core and routes, last.`
+  layer_order = `The systems layer sets image height, so a component that needs its own must say so in routes.`
+  hidden_by_depth = `data-spw-copy-depth can hide a passage from most readers. Several good ones had never been seen.`
+  place_wins = `A room's color comes from one table (@surfaces). Before adding a rule, find out which one is winning.`
+  flex_not_grid = `Some page bodies are a wrapped row and not a grid, so grid-column does nothing there. A wide section needs flex: 1 0 100%.`
+}[reg=facet]
+
+^"asks_first"{
+  .note: "the creator's to decide; bring a demo, not a landing"
+  a1 = `How something feels in motion.`
+  a2 = `Any line that is the creator's voice, and any price.`
+  a3 = `Naming a person or a partner in public.`
+  a4 = `A push or a deploy.`
+}[reg=facet]
+
+#>wonder_dealt_or_found
+?["Does a page that is different tomorrow bring someone back, or does it make them doubt they are in the same place?"]{
+  #:depth #!experiential ~#lens(comparison)
+  ~#with: @day_seed @wonder
+  ~#hypothesis: "Small dealt rows on a page whose bones never move read as a place someone lives in."
+  ~#tension: "A door seen yesterday cannot be found today, except by turning."
+}
+
+#>wonder_word_that_does_it
+?["If a word does what it says, how many such words can a page hold before the page is about the words?"]{
+  #:depth #!cognitive ~#lens(inquiry)
+  ~#with: @word_sets
+  ~#hypothesis: "One to a paragraph, and none in a paragraph that explains something."
+}

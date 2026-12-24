@@ -24,6 +24,7 @@
 @cluster_agents_history: ~"./clusters/agents-history-and-planning.spw"
 
 # December 2026 scholarly direction highlights
+@design_threads_2026_12: ~"./design-threads-2026-12.spw"
 @factshift_abstract_design_2026_12: ~"./factshift-abstract-design-direction-2026-12.spw"
 @workbench_memory_topography_2026_12: ~"./workbench-memory-topography-2026-12.spw"
 @germs_meme_gaming_2026_12: ~"./germs-meme-gaming-ecology-2026-12.spw"
@@ -47,7 +48,7 @@ expression = { @cluster_language_workbench }.{ @cluster_factshift_physics }.{ @c
 ^"thesis"{
   claim #caches-index-001 {
     layer = "pragmatic"
-    hypothesis = `Routing 218 insight caches through six semantic cluster sub-indexes keeps caches/index.spw concise and scannable under 150 lines while preserving 100% path stability for existing citations.`
+    hypothesis = `Routing 219 insight caches through six semantic cluster sub-indexes keeps caches/index.spw concise and scannable under 150 lines while preserving 100% path stability for existing citations.`
     expression = index[clustered]{ six_domains & flat_path_stability }<scalable>
     spec_ref = ~"./index.spw"
     impl_ref = ~"./clusters/language-and-workbench.spw"
@@ -67,6 +68,7 @@ expression = { @cluster_language_workbench }.{ @cluster_factshift_physics }.{ @c
 }[reg=facet]
 
 ^"recent_2026_12"{
+  design_threads            = @design_threads_2026_12
   factshift_design_direction = @factshift_abstract_design_2026_12
   workbench_memory_topography = @workbench_memory_topography_2026_12
   germs_meme_gaming_ecology  = @germs_meme_gaming_2026_12
@@ -89,8 +91,8 @@ expression = { @cluster_language_workbench }.{ @cluster_factshift_physics }.{ @c
   %indexed_caches {
     kind = "objective"
     source = ".spw/caches/clusters/*.spw + ^cold (2026-12-23)"
-    value = 218
-    unit = "caches (215 clustered + 3 cold)"
+    value = 219
+    unit = "caches (216 clustered + 3 cold)"
   }
   %semantic_clusters {
     kind = "objective"

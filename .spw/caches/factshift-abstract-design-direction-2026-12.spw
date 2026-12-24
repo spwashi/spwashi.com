@@ -1,4 +1,4 @@
-# FactShift Abstract Design Direction (2026-12-22, turned 2026-12-23)
+# FactShift Abstract Design Direction (2026-12-22, turned 2026-12-23, opened to other hands 2026-12-24)
 #
 # operation: prime | fixity: tending
 # Where the canvas is going, and the order it is being built in.
@@ -175,6 +175,34 @@ summary = `A line of Spw is laid on a table. The table is a surface with its own
   r8 = `Ink is measured from painted pixels, on every table.`
   r9 = `The ground may be rendered. The figure is drawn by the creator.`
   r10 = `An ornament says something about the line, or it stays a choice that is off until asked for. A seam says which words are neighbors, a cloth says what holds them, a bend says which mark is at work.`
+}[reg=facet]
+
+^"theory"{
+  .note: "what building it taught; each holds in code today, and the next pieces can lean on it"
+  one_surface = `The table is a height at every place: flat at a word, sloped by each mark, straight where nothing is. The raked lines are its level lines. Relief, light and dents are more ways to draw the same surface, so there should never be a second one.`
+  reach_is_a_rule = `"And everyone like it" is a selector. Each step outward from a word is one a rule can say, so dressing a word and writing a rule are the same act, and a link can carry either.`
+  held_by = `What holds a word decides how it looks: its cloth, its share of an effect. So a reader who learns five cloths can tell a scene from a concept across the room.`
+  thing_shape_making = `One subject has three rungs: the thing (print), its shape (plain), how it is made (pattern). Any new way of drawing can be asked for all three.`
+  two_readers = `A person reads the table and an image model reads its description. canvasMaterial says every look in words, so a look that cannot be said is not finished.`
+  weight_is_ink = `What a word weighs shows as how little of the table comes through it, not as size or glow.`
+  room_first = `Nothing is drawn until every word has room. A line too tall is shown from its top, and never squeezed until its rows meet.`
+}[reg=facet]
+
+^"hands"{
+  .note: "where to begin on each piece. Paths are from workers/factshift-center/app/src. The full order, with states, is @plan"
+  a_look = `A new choice: LOOK_CHOICES and LOOK_SAYS in ts/simulation/view/looks.ts, its style in stylesheets/aspects/, its words for a prompt in view/tables.ts. The tray, a link and a settings line learn it from there. Test beside looks.test.mjs.`
+  a_table = `A drawn table: TABLES and TABLE_WORDS in view/tables.ts, its ground in images/, its ink in aspects/tables.scss. Measure the ink from painted pixels.`
+  a_rule_term = `A new thing a rule can set: ts/simulation/physics-shader.ts reads it, ts/simulation/reach.ts says who it takes, js/ui/dress.ts puts it on the card. cloth is the one to copy.`
+  n1_own_table = `Worked out in @plan, FS7; not written. Begin with a pure function that grades a picture into the measured band of brightness, and test it on numbers before any picture is dropped.`
+  n2_color_question = `Begin with the answer, not the swatch: a pure function from a line and a question to named groups with counts. view/cloth.ts already answers one of them, what holds a word.`
+  n3_card = `runtime-card.ts draws the card. List what a word wears with where each comes from: word, rule, look.`
+  n4_sheet = `ts/stage/frame.ts writes the stage out as a picture now. Add set shapes, then sizes as words.`
+  n5_surface = `view/rake.ts has the heights. Sketch the light on a canvas behind the lines, off by default, and time a drag: lines alone take about 10 ms a frame.`
+  n6_membranes = `REACH and SHARE at the top of view/rake.ts are already a radius and a membrane, for lines. Give the forces the same two numbers before inventing more.`
+  n7_handles = `A run of rules exists. What is missing is taking them off one at a time, last first.`
+  judge = `npm test, npm run typecheck, npm run build, git diff --check, then a look in Chrome at 1180 and 390 wide on all five tables.`
+  sweep = `test/canvas.mjs loads the canvas in Node. Lay out our own statements with it before trusting a layout change: 51,227 of them ran clean on 2026-12-23.`
+  leave = `src/js/vendor and .spw/_workbench. Commit in the app's own repository first, then carry it here.`
 }[reg=facet]
 
 ^"from_the_cockpit"{

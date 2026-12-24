@@ -161,6 +161,24 @@ contents = #[
   step_5 = `the closing-brace fill replaces the cassette; the cast discharges into its receipt`
 }[reg=facet]
 
+^"since"{
+  ~#note: "Read again on 2026-12-24 with three things from /recipes/box/ held, on the built site at 1440 wide, and the satchel at 390."
+  landed = `The line reads its parts whole, from two it is ready, its form is a choice (Connect {a, b} and its kin), and the page offers things to gather above it.`
+  cd_010 = `The list under the line repeats it, worse: recipes[… and batch[ba… are cut off while the line above shows them whole.`
+  cd_011 = `Every held thing still wears a cassette that says new tape (cd_007), four boxes deep: section, issue, card, address.`
+  cd_012 = `Addresses run out of their cards, and a held picture showed as a broken image.`
+  cd_013 = `Schema words are still there: EXTENSION DRAFT, SPELL-READY, THIS ISSUE, Page context (cd_006).`
+  cd_014 = `The satchel, the one door on every page, opens on developer tools: Inspect seams, Show mounts, Show tags, Learning toasts. Gathering is two small dashed buttons at the top.`
+  cd_015 = `/spw/cauldron/ explains a cauldron and does not show one.`
+  order = #[
+    `held things become cards worth keeping: whole line, picture, where it came from, one way to take it out`,
+    `the satchel opens on what is held; its tools fold behind one word`,
+    `/spw/cauldron/ opens with a cauldron to put something in`,
+    `returns fill the closing brace, and the cassette goes`,
+    `a demo of cast and its receipt, for the creator's eye on how it moves`,
+  ][reg=list]
+}[reg=facet]
+
 #>wonder_prefix_or_handles
 ?["Is the prefix only the state, or also the button that performs the next move?"]{
   #:depth #!experiential ~#lens(choice)
@@ -198,6 +216,7 @@ contents = #[
 
 ^"stream"{
  >>[2026-11-28 19:35] prime — read the cauldron's contracts, plans and runtime, took stills with three fragments held at 390 and 1280, and consolidated four proposals into one line whose slots are the controls; proposed an answer to the operator-moves wonder from the canon tables.
+ >>[2026-12-24] audit — held three things on the built site and opened the satchel; six findings and an order in ^"since".
  >>[2026-11-28 21:10] align — step_1 and step_2 landed in @live_expression: held expressions sit whole in the braces, joined with commas, and the carried line holds every part; ready (*) from two, as the copy says. Seen at 390 with two held: *cauldron{#>home_frame{ software, art, spw }<atlas>, nav[section]{scope}}. The status sentence keeps its leading (inline links), and the force note has its space.
 }
 
