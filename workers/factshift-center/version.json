@@ -4,7 +4,7 @@
   "script": "factshift-center",
   "host": "factshift.center",
   "snapshot": "2026-12-23",
-  "revision": "e7022b0",
+  "revision": "3c634b2",
   "checkout": "workers/factshift-center/app",
   "reader": {
     "release": "2026.12.17",
@@ -36,6 +36,7 @@
     "linkPull",
     "linkStrength",
     "linkStyle",
+    "look",
     "mode",
     "names",
     "nodeCount",

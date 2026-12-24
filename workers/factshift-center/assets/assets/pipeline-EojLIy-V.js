@@ -1,0 +1,8 @@
+import{A as p,n as o,B as s,C as l,D as _,E as m,F as E,_ as c}from"./index-QChLGZWM.js";function R(e){for(const t of e)t.calc(t)}function w(e){for(const t of e){const n=t.z??0,a=E(t.layer),i=n===0?1:Math.max(.15,1-Math.abs(n)*.1);t.private??(t.private={}),t.private._zOpacity=i*a,t.private._zScale=n===0?1:Math.max(.3,1-Math.abs(n)*.08)}}function f(e){return t=>{R(t.rects),w(t.nodes),p(t.nodes),e.node.updateNodes(o.wrapper,t.nodes),e.edge.updateLinks(o.wrapper,t.edges),e.rect.updateRects(o.wrapper,t.rects);const n=s().regions??[];l(o.wrapper,n,t.nodes),_(),m()}}async function g(){const[{NODE_MANAGER:e},{EDGE_MANAGER:t},{RECT_MANAGER:n}]=await Promise.all([c(()=>import("./nodes-i04EUdrB.js"),__vite__mapDeps([0,1,2])),c(()=>import("./index-QChLGZWM.js").then(a=>a.ch),__vite__mapDeps([1,2])),c(()=>import("./rects-WuNbKOkO.js"),__vite__mapDeps([]))]);return{node:e,edge:t,rect:n}}function u(e=s().simulationState.instance){if(!e)throw new Error("window.spwashi.simulation is not initialized");return e}async function y(){const e=await g(),t=f(e);return{createScene(n=s()){const a=e.node.initNodes(n.nodes),i=e.edge.initLinks(a),r=e.rect.initRects(n.rects);return{nodes:a,edges:i,rects:r}},bindScene(n,a){u(a).nodes(n.nodes)},createTicker(n,a){const i=u(a),r=()=>{const d=s();d.simulationState.counter=(d.simulationState.counter??0)+1,t(n)};return{tick:()=>{i.tick(1),r()},internalTicker:r}},renderFrame:t}}export{y as createSimulationRenderPipeline};
+//# sourceMappingURL=pipeline-EojLIy-V.js.map
+function __vite__mapDeps(indexes) {
+  if (!__vite__mapDeps.viteFileDeps) {
+    __vite__mapDeps.viteFileDeps = ["assets/nodes-i04EUdrB.js","assets/index-QChLGZWM.js","assets/index-41_ShIZC.css"]
+  }
+  return indexes.map((i) => __vite__mapDeps.viteFileDeps[i])
+}

@@ -70,6 +70,17 @@ test('the canvas is static: carried once with its lines, its shell and their hea
   assert.match(headers, /^\/manifest\.json\n  Content-Type: application\/manifest\+json; charset=UTF-8$/m);
 });
 
+test('a file the build names by its bytes is kept for a year, and only such a file', () => {
+  const yearly = [...HEADERS.matchAll(/^\/assets\/\*\.(\w+)\n  Cache-Control: public, max-age=31536000, immutable$/gm)].map((match) => match[1]);
+  assert.equal(HEADERS.split('immutable').length - 1, yearly.length);
+  const built = SNAPSHOT_FILES.filter((file) => /^\/assets\/[^/]+$/.test(file));
+  assert.ok(built.length > 20);
+  for (const file of built) {
+    assert.match(file, /-[\w-]{8}\.\w+$/, `${file} says which bytes it is`);
+    assert.ok(yearly.includes(file.split('.').pop()), `${file} is kept`);
+  }
+});
+
 /** One shell in a vm, with a network the test controls. */
 function loadShell(network, waitMs = 30) {
   const listeners = {};

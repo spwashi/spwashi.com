@@ -43,6 +43,12 @@ export const HEADERS = `# Written by workers/factshift-center/carry-shell.mjs; t
 /assets/*.css
   Cache-Control: public, max-age=31536000, immutable
 
+/assets/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
 /manifest.json
   Content-Type: application/manifest+json; charset=UTF-8
   Cache-Control: public, max-age=300
