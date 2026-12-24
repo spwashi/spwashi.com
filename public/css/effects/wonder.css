@@ -79,7 +79,7 @@
   .spw-guide-chip,
   [data-spw-operator],
   [data-spw-sigil]
-) {
+):not(.mode-switch) {
   contain: layout paint style;
 }
 

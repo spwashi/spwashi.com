@@ -64,7 +64,8 @@
   position: absolute;
   inset-block-start: calc(anchor(top) + 0.35rem);
   inset-inline-start: calc(anchor(left) + 0.35rem);
-  z-index: 1;
+  /* Over the picture and its laminate, which lift to 1 on a phone. */
+  z-index: 2;
   display: inline-flex;
   align-items: baseline;
   gap: 0.25rem;

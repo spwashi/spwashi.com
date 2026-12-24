@@ -157,6 +157,9 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
 
 /* The line. It wraps where a line of code would, mark and word together. */
 .mode-switch {
+  /* Not paint: the held button lifts a pixel, and would lose its top edge
+     (effects/wonder.css leaves the switch out for the same reason). */
+  contain: layout style;
   --spw-lens-cascade-color: var(--op-mode-color, var(--op-probe-color, #4a2180));
   --spw-lens-bracket: color-mix(in oklab, var(--spw-lens-cascade-color) 44%, var(--ink, #14181b));
   display: flex;
