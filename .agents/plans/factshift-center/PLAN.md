@@ -1,6 +1,6 @@
 # factshift.center
 
-**Status 2026-12-23.** The canvas is a table now. A line of Spw lies on one of five materials, a word is written on film the table shows through, and the window may end in a frame. The look tray at the corner, the book face and pictures on words went live the same day. Four more app commits are finished and wait for the creator's word to ship: a quilt under the words, its cloths by hand, the paper pattern it is cut from, and lines raked around the words. The third also mends a line that stops the page: an empty list, as in `#[ ][reg=list]`, still does live. Next in the app is a picture of your own as the table, then color as a question (*Order of work*).
+**Status 2026-12-23.** The canvas is a table now. A line of Spw lies on one of five materials, a word is written on film the table shows through, and the window may end in a frame. The look tray at the corner, the book face and pictures on words went live on 2026-12-23. So did a quilt under the words, its cloths by hand, the paper pattern it is cut from, and lines raked around the words. An empty list, as in `#[ ][reg=list]`, no longer stops the page. Next in the app is a picture of your own as the table, then color as a question (*Order of work*).
 
 **Direction:** [factshift-abstract-design-direction-2026-12](../../../.spw/caches/factshift-abstract-design-direction-2026-12.spw) owns it: what the creator asked for, the one idea the next pieces share (a reach for every setting), the rules learned, and the matrix, membrane and handle proposals. Pictures to render for it are in [asset-prompts-2026-12](../../../.spw/caches/asset-prompts-2026-12.spw), `canvas_tables`. This plan holds the order, the pins and how it ships. What was here before 2026-12-23 is whole in [HISTORY.md](./HISTORY.md).
 
@@ -81,14 +81,12 @@ Changed on 2026-12-23. The rest of the grammar is as [HISTORY.md](./HISTORY.md#g
 
 ```text
 pins 2026-12-23 (app hashes resolve in workers/factshift-center/app; HISTORY.md has the earlier ones)
-live, carried  1ccdfdf  pictures on words; with it since 0784b57: paper 67f4136, film 1fe2c00, tables 47568b3,
+live, carried  3c634b2  raked lines; with it since 1ccdfdf: reading fixes 8b7d019, the quilt 88e0f06,
+                        cloth on a word's card and a rule's reach cc7bc46, the paper pattern 555f0d0
+before it      1ccdfdf  pictures on words; with it since 0784b57: paper 67f4136, film 1fe2c00, tables 47568b3,
                         edge aa50d57, empty table 443f801, typeset 12723a9, loose words e7022b0,
                         the look tray and ?look= 0c108c6, the book face c4d8370
-local only     8b7d019  reading fixes
-               88e0f06  the quilt
-               cc7bc46  cloth on a word's card, and a rule's reach
-               555f0d0  the paper pattern; long lines kept apart; no line stops the page
-               3c634b2  raked lines
+local only     nothing
 app reader     src/js/vendor/spw-reader, release 2026.12.17
 ```
 
@@ -102,7 +100,7 @@ app reader     src/js/vendor/spw-reader, release 2026.12.17
 4. `node workers/factshift-center/carry-shell.mjs` carries the site's layer onto the snapshot: the shell's kept list (`src/snapshot-files.js`), the head lines, the merged `manifest.json`, `sw.js` and `_headers`. Every address is a file; the worker answers only when no file does. A snapshot carried without this step has no shell and no installed face. `check:workers` runs it with `--check`.
 5. `npm run check:workers`. Stage the snapshot and run `npm run manifest:staged`, since its pages stamp the expression manifest; then commit in this repository when the creator asks.
 
-**Before the next carry:** the app now ships fonts and pictures, and the kept headers cover only scripts and styles. Add the same long cache for `/assets/*.woff2` and `/assets/*.webp` in `workers/factshift-center/src/manifest.js`. Then look at the built page, not only the dev server: a build leaves relative stylesheet addresses as they are written, and once carried a page with no pictures.
+**After a carry:** fonts and pictures now have the same long cache as scripts and styles, set in `workers/factshift-center/carry-shell.mjs`. Look at the built page, not only the dev server: a build leaves relative stylesheet addresses as they are written, and once carried a page with no pictures.
 
 **The shell (2026-11-08).** The canvas opens offline. The snapshot's own service worker registers at `/v0.0.2-alpha/` with no scope, so it never controlled `/`. The site now serves `/sw.js` (`src/shell.js`) and adds one registration line to the canvas's HTML as it serves it. The app repository is untouched.
 - **Install** keeps every file the snapshot ships.

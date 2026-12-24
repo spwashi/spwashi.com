@@ -88,10 +88,10 @@ summary = `A line of Spw is laid on a table. The table is a surface with its own
   look_tray = `0c108c6, live. Every table in every frame, as small pictures. Pointing tries one on, a press keeps it, and a link can say it.`
   book_face = `c4d8370, live. Newsreader for words and mono for marks. Letter widths are read from the font files, and a test holds them there.`
   pictures = `1ccdfdf, live. A picture makes its word a print, with the word as its caption. It is kept by the word, in this browser, and is never uploaded.`
-  quilt = `88e0f06, local. Every word stands on a patch cut to the space nearest it, and every seam is straight. A pair of braces is a cloth of its own, so a quilt is read the way its line is.`
-  cloths = `cc7bc46, local. A word's card has a row of cloths. A pick is a rule on the line, so it has a reach and a link can say it.`
-  pattern = `555f0d0, local. The paper a quilt would be cut from: every piece outlined, numbered, and noted with what its word does.`
-  raked = `3c634b2, local. The table raked like sand, or a quilt sewn through. Lines run straight and part around every word, and each mark bends them its own way, so where a line bends, a mark is bending it.`
+  quilt = `88e0f06, live. Every word stands on a patch cut to the space nearest it, and every seam is straight. A pair of braces is a cloth of its own, so a quilt is read the way its line is.`
+  cloths = `cc7bc46, live. A word's card has a row of cloths. A pick is a rule on the line, so it has a reach and a link can say it.`
+  pattern = `555f0d0, live. The paper a quilt would be cut from: every piece outlined, numbered, and noted with what its word does.`
+  raked = `3c634b2, live. The table raked like sand, or a quilt sewn through. Lines run straight and part around every word, and each mark bends them its own way, so where a line bends, a mark is bending it.`
 }[reg=facet]
 
 ^"reach"{
