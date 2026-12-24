@@ -10,6 +10,8 @@
 
 export const IMAGE_PROVENANCE_RECORDS = Object.freeze([
   Object.freeze({"stem":"/public/images/assets/grounds/ground-amber-syrup","kind":"generated","tool":"Midjourney"}),
+  Object.freeze({"stem":"/public/images/assets/grounds/ground-cell-rain","kind":"generated","tool":"Midjourney"}),
+  Object.freeze({"stem":"/public/images/assets/grounds/ground-cell-veins","kind":"generated","tool":"Midjourney"}),
   Object.freeze({"stem":"/public/images/assets/grounds/ground-cicada-wing","kind":"generated","tool":"Midjourney"}),
   Object.freeze({"stem":"/public/images/assets/grounds/ground-corn-husk","kind":"generated","tool":"Midjourney"}),
   Object.freeze({"stem":"/public/images/assets/grounds/ground-glazed-tile","kind":"generated","tool":"Midjourney"}),

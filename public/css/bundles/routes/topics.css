@@ -836,6 +836,25 @@ body[data-spw-surface="topics"] #topics-register > .topic-photo-card img {
   }
 }
 
+/* In one column the question stands right under the opening lines. The copy lets
+   its children into the register's own flow, and the rest of it follows. */
+@container (max-width: 59.99rem) {
+  body[data-spw-surface="topics"] #topics-register > .topic-hero-copy {
+    display: contents;
+  }
+
+  body[data-spw-surface="topics"] #topics-register > .grown {
+    order: 1;
+    grid-row: auto;
+    width: min(100%, 26rem);
+  }
+
+  body[data-spw-surface="topics"] #topics-register > :not(.frame-topline, .topic-hero-copy, .grown),
+  body[data-spw-surface="topics"] #topics-register > .topic-hero-copy > :not(.spec-kicker, h1, #topics-hook) {
+    order: 2;
+  }
+}
+
 /* Illustrated topic routes. /topics/ never sets data-spw-image-hero, so it
    takes the shared hero split (frames.css), not the rules above. The
    board shrink-wrapped to its heading (~230px) and a viewport query then forced

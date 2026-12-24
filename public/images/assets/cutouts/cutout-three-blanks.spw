@@ -1,0 +1,32 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-three-blanks"
+  description: "Three empty boxes, each behind its own hash mark, one above another."
+}
+
+^"source"{
+  id: "prime-2026-10-22-01"
+  sheet: ~"../primes/prime-which-roots-to-water.spw"
+  hand: "the creator's own drawing, scanned"
+  edge: "three strips of one width, so a page can show one at a time"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "label"
+  ground: "its own paper"
+  words: "none; they were left blank for an answer"
+  alt_text: "none; the page writes a word in each"
+  tiers: { display: { width: 318, height: 234, webp_kib: 4 } }
+}
+
+^"tree"{
+  branch: "practice"
+  door: "/topics/"
+  status: "live on the topics page as the ends of three roots"
+}
+
+#>wonder_cutout_three_blanks
+?["What was going to be written here?"]

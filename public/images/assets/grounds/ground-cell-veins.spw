@@ -1,0 +1,29 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-cell-veins"
+  description: "Walls between cells, bright enough for a root to follow."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "d5aa640d-d0ab-464c-a261-21137c236068"
+  prompt: "a sheet of living cells passing drops of gold light between them, every cell that brightens has a neighbor that dims by the same amount, microscope view, thin membranes, teal and amber, abstract, no center"
+  imported_on: "2026-12-23"
+  turned: "90 degrees, then cut to the sheet's shape"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "/topics/, under the roots"
+  role: "ground"
+  purpose: "The picture the lines are grown along. Swap it and the lines have to be grown again."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 816, height: 1292 }
+  lines: { tool: ~"../../../../scripts/grow-lines.mjs", plan: "scripts/grown/which-roots.json" }
+}
+
+#>wonder_ground_cell_veins
+?["If the walls carry the light, what are the rooms for?"]

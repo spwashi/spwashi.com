@@ -1,0 +1,28 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "ground-cell-rain"
+  description: "The same cells from further off, with the light falling through them in lines."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "d5aa640d-d0ab-464c-a261-21137c236068"
+  prompt: "a sheet of living cells passing drops of gold light between them, every cell that brightens has a neighbor that dims by the same amount, microscope view, thin membranes, teal and amber, abstract, no center"
+  imported_on: "2026-12-23"
+}
+
+^"usage"{
+  surface: "grounds"
+  place: "404.html, under the water"
+  role: "ground"
+  purpose: "The picture the lines are grown along. Swap it and the lines have to be grown again."
+  alt_text: "none, a ground is decorative"
+  dimensions: { width: 754, height: 816 }
+  lines: { tool: ~"../../../../scripts/grow-lines.mjs", plan: "scripts/grown/how-water-works.json" }
+}
+
+#>wonder_ground_cell_rain
+?["Does light look more like water when it falls?"]

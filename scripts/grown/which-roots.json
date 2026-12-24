@@ -1,0 +1,10 @@
+{
+  "ground": "public/images/assets/grounds/ground-cell-veins.webp",
+  "over": "public/images/assets/cutouts/cutout-which-roots-display.webp",
+  "overAt": [0, 0, 1200],
+  "box": [1200, 1900],
+  "starts": [[540, 1250], [600, 1385], [725, 1325]],
+  "ends": [[200, 1590], [600, 1705], [1065, 1610]],
+  "small": 110,
+  "apart": 70
+}

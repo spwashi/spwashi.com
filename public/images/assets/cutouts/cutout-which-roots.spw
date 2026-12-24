@@ -1,0 +1,35 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-which-roots"
+  description: "The question on its own, with the cord that runs from the spoon to the drop."
+}
+
+^"source"{
+  id: "prime-2026-10-22-01"
+  sheet: ~"../primes/prime-which-roots-to-water.spw"
+  hand: "the creator's own lettering and scissors, scanned"
+  edge: "the lid keyed away at full size; the three blanks under the question were cut off and stand on their own as cutout-three-blanks; the right side ends where the scan ends"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "WHICH ROOTS DO I TRY TO WATER?..."
+  alt_text: "WHICH ROOTS DO I TRY TO WATER?..., a cord running from a spoon down to a drop"
+  tiers: {
+    thumb: { width: 220, height: 256, webp_kib: 10 }
+    display: { width: 960, height: 1116, webp_kib: 60 }
+  }
+}
+
+^"tree"{
+  branch: "practice"
+  door: "/topics/"
+  status: "live on the topics page, where three roots grow out of the drop"
+}
+
+#>wonder_cutout_which_roots
+?["Which one have you been watering without looking?"]
