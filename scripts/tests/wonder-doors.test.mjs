@@ -9,6 +9,8 @@ import { doorsForPage } from '../../public/js/modules/home/door-turn.js';
 
 const level = (text) => text.replace(/[’']/g, "'");
 const doors = DOOR_PAGES.flatMap(readDoors);
+/* The list of published pictures, not the files: the pre-push checkout leaves most of the files out. */
+const pictures = new Set(JSON.parse(readFileSync('public/data/image-resources.json', 'utf8')).images.map((image) => image.path));
 
 test('every page with doors shows three, and says where else its row may go', () => {
   for (const page of DOOR_PAGES) {
@@ -29,7 +31,7 @@ test('a door answers with a line the room really says', () => {
     assert.ok(answer && level(plain(room)).includes(level(answer)), `${page} "${question}" says a line ${href} does not have`);
     if (id) assert.ok(room.includes(`id="${id}"`), `${href} has no such place`);
     assert.ok(name, `${page} "${question}" does not name its room`);
-    assert.ok(existsSync(`public/images/assets/${picture.base}-display.webp`), `${page} "${question}" has no picture`);
+    assert.ok(pictures.has(`/public/images/assets/${picture.base}-display.webp`), `${page} "${question}" has no picture`);
   }
 });
 
