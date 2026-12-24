@@ -89,6 +89,13 @@
   if (on.length) document.documentElement.dataset.flags = on.join(" ");
   else delete document.documentElement.dataset.flags;
 })("spw.quest.flags/1", ["hear"], true);</script>
+  <script>(function readAddress() {
+  if (!/[?&](?:line|s)=[^&]/.test(location.search)) return;
+  const root = document.documentElement;
+  root.dataset.reading = "line";
+  const done = () => { delete root.dataset.reading; };
+  import("/pivot.js").then(({ mount }) => mount()).then(done, done);
+})();</script>
   <script>
     // esbuild names serialized functions with __name; define it before any inline script in the body runs.
     var __defProp = (target, prop, desc) => Object.defineProperty(target, prop, desc);
@@ -195,6 +202,7 @@
     .join-choice { display: flex; align-items: center; gap: .55rem; min-height: 44px; }
     .join-choice code { min-width: 2.5ch; font: 700 1rem/1 var(--mono); font-variant-ligatures: none; color: var(--accent); }
     @media (pointer: coarse) { .starts a, .families-list a { min-height: 44px; } }
+    html[data-reading] .lens-scope { visibility: hidden; }
     .lens-bar { display: grid; gap: .45rem; margin: 2.2rem 0 0; padding: .8rem 0 0; border-top: 1px solid var(--line); }
     .lens-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .75rem; }
     .lens-status { margin: 0; font-size: .88rem; color: var(--fg); line-height: 1.4; }

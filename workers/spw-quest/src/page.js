@@ -20,6 +20,8 @@ export const QUEST_HEAD = `${PAPER_HEAD}\n  ${APP_HEAD}\n  ${DISPLAY_HEAD}\n  ${
  */
 export const PAGE_CSP = BASE_SECURITY["Content-Security-Policy"].replace("style-src 'unsafe-inline';", "style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self';");
 /** Pages that read as you type load the parser by URL (/parser.js, or the guide's pinned reader, same origin), and the guide asks /parser/index.json whether a newer release is out. */
+/** A page that loads one script of ours and asks for nothing else. */
+export const SCRIPT_CSP = PAGE_CSP.replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline'");
 export const LIVE_CSP = `${PAGE_CSP.replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline'")}; connect-src 'self'`;
 
 /**

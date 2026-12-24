@@ -285,6 +285,8 @@ async function main() {
     ['--import', './scripts/tests/register-public-imports.mjs', 'workers/spw-quest/carry-guide.mjs', '--check'],
     // /pivot, /specimens, /physics and /constructs, against the no-query page.
     ['--import', './scripts/tests/register-public-imports.mjs', 'workers/spw-quest/carry-rooms.mjs', '--check'],
+    // /pivot.js, the browser's half of /pivot, against the sources it is bundled from.
+    ['workers/spw-quest/carry-pivot.mjs', '--check'],
     ['workers/factshift-center/carry-shell.mjs', '--check'],
     // wap.mom's printed pages, against what its worker prints.
     ['workers/wap-mom/carry-pages.mjs', '--check'],

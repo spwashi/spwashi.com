@@ -296,6 +296,8 @@ const scriptJson = (value) => JSON.stringify(value).replace(/</g, "\\u003c").rep
 /** The way back to a reader's own collection: spwashi.com offers the line, and they put it in. */
 const cauldronHref = (line) => `https://spwashi.com/spw/cauldron/?line=${encodeURIComponent(line)}#try-one`;
 
+export const pivotTitle = (state) => (state.line ? `spw.quest — pivot ${state.line.slice(0, 60)}` : "spw.quest — pivot a line");
+
 /** This page's own address: the same line, the same way back, plus what is asked. */
 function selfHref(state, extra = {}) {
   const params = new URLSearchParams({ line: state.line });
@@ -526,7 +528,7 @@ export function pivotBody(state, lens = null, lensBar = "") {
  * handles prime on a tap, actualize on a second tap or a swipe, and drop on a
  * pinch; keys do the same. Everything it does is also a link or a form without it.
  */
-function instrument() {
+export function instrument() {
   const go = (href) => { if (href) window.location.href = href; };
   const field = document.querySelector("[data-op-field]");
   if (field) {
@@ -772,15 +774,32 @@ How to answer in Spw: ${origin}/llms.txt
 `;
 }
 
+/**
+ * /pivot is a file, so an address that carries a line reaches no renderer but
+ * the reader's own browser. This small script asks for one (/pivot.js, bundled
+ * from src/pivot-live.js by carry-pivot.mjs), and holds the starting list back
+ * until the line stands in its place. If the file never comes, the room opens
+ * as it always has.
+ */
+function readAddress() {
+  if (!/[?&](?:line|s)=[^&]/.test(location.search)) return;
+  const root = document.documentElement;
+  root.dataset.reading = "line";
+  const done = () => { delete root.dataset.reading; };
+  import("/pivot.js").then(({ mount }) => mount()).then(done, done);
+}
+
 export function renderPivot(state, lens = null) {
   const scopeAttr = lens ? ` data-server-lens="true" ${lensHtmlAttrs(lens)}` : "";
   const lensScript = `(${clientLensInit.toString()})(${JSON.stringify(clientLensPayload())});`;
   return questLayout({
-    title: state.line ? `spw.quest — pivot ${state.line.slice(0, 60)}` : "spw.quest — pivot a line",
+    title: pivotTitle(state),
     description: "One line of Spw and the lines one change away from it, each shown before you go, with the way back kept.",
     canonical: "https://spw.quest/pivot",
-    head: QUEST_HEAD,
+    head: state.line ? QUEST_HEAD : `${QUEST_HEAD}
+  <script>(${readAddress.toString()})();</script>`,
     themeCss: `${PIVOT_CSS}
+    html[data-reading] .lens-scope { visibility: hidden; }
     ${lensCss()}`,
     script: [state.line ? `(${instrument.toString()})();` : "", lensScript].filter(Boolean).join("\n"),
     body: `${masthead("/pivot")}

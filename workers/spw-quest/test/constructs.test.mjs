@@ -1,6 +1,7 @@
 // /constructs and /pivot: the shapes a line takes, as cards you can walk
 // between, and the lines one change away from any line. Both read with
 // scripts off, keep their state in the address, and leave the guide alone.
+import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../src/index.js';
@@ -14,6 +15,7 @@ import { SPW_PARSER_BUILD, formatSpw, parse, parseExpression, partTable } from '
 const get = (path, options) => worker.fetch(new Request(`https://spw.quest${path}`, options));
 const text = async (path) => (await get(path)).text();
 const PAGE_CSP = BASE_SECURITY['Content-Security-Policy'].replace("style-src 'unsafe-inline';", "style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self';");
+const SCRIPT_CSP = PAGE_CSP.replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline'");
 
 /** Every element this page opens is closed, in order (void elements aside). */
 function assertBalanced(html) {
@@ -127,7 +129,7 @@ test('each brace pair names its slot wherever it sits, and a pivot keeps the ord
 test('the pivot page reads with scripts off, keeps the way back, and reflects nothing it should not', async () => {
   const empty = await get('/pivot');
   assert.equal(empty.status, 200);
-  assert.equal(empty.headers.get('content-security-policy'), PAGE_CSP);
+  assert.equal(empty.headers.get('content-security-policy'), SCRIPT_CSP);
   const start = await empty.text();
   assertBalanced(start);
   assert.match(start, /<h2 id="starts-title">Start from one of these<\/h2>/);
@@ -249,4 +251,13 @@ test('workbench f0fb9695 reader keeps glued arrows, hyphenated boolean names, EO
     assert.equal(res.success, true, chain);
   }
   assert.equal(formatSpw('remember{rain}?', 'remember{rain} ?'), 'remember{rain}?');
+});
+
+test('a line in the address of the served pivot page is read in the browser', async () => {
+  const bare = await (await get('/pivot')).text();
+  assert.match(bare, /import\("\/pivot\.js"\)/, 'the page served as a file asks for its reader');
+  const asked = await (await get('/pivot?line=batch%5Bbase%5D%7Bportion%7D')).text();
+  assert.doesNotMatch(asked, /import\("\/pivot\.js"\)/, 'a page the worker rendered is already read');
+  const run = spawnSync(process.execPath, [new URL('../carry-pivot.mjs', import.meta.url).pathname, '--check'], { encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
 });

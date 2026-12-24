@@ -15,7 +15,7 @@ import { noteBootScript } from "./note.js";
 import { PANEL_CSS, QUEST_WORD, carriedWord, stepSurface, withWord } from "./panel.js";
 import { BUILD_CSS, BUILD_DEFAULTS, MAX_SCRIPT, assemble, scriptAddress, buildFrom, buildSurface, factshiftScriptHref, focusLines, focusSlots, formatScript, readSpw64, safeName, toolActions } from "./build.js";
 import { PAPER_THEME } from "./paper.js";
-import { LIVE_CSP, masthead, page, pickRow, QUEST_HEAD, QUEST_SHEET, QUEST_SHEET_CSS, QUEST_SHEET_PATH, questLayout } from "./page.js";
+import { LIVE_CSP, SCRIPT_CSP, masthead, page, pickRow, QUEST_HEAD, QUEST_SHEET, QUEST_SHEET_CSS, QUEST_SHEET_PATH, questLayout } from "./page.js";
 import { displayMenu, displayScript } from "./display.js";
 import { handleParser, isParserPath } from "./parser-releases.js";
 import { SWITCH_CSS, parserSwitch, switchBanner, switchLoader, switchModulePath } from "./parser-switch.js";
@@ -1249,7 +1249,7 @@ async function handleQuest(request, url) {
   } else if (url.pathname === "/constructs") {
     response = page(renderConstructs(), { cache: "public, max-age=300" });
   } else if (url.pathname === "/pivot") {
-    response = page(renderPivot(pivotState(url.searchParams), lens), { cache: "public, max-age=300" });
+    response = page(renderPivot(pivotState(url.searchParams), lens), { cache: "public, max-age=300" }, SCRIPT_CSP);
   } else if (url.pathname === "/pivot.txt" || url.pathname === "/specimens.txt") {
     // The two rooms that compute from the shelf, as text for an assistant fetching for someone. The rooms
     // themselves are files that open the same page for every query; these addresses read theirs.

@@ -103,7 +103,7 @@ export const STATIC_PATTERNS = Object.freeze([
   // Rooms that answer one page with no query (carry-rooms.mjs). A query on
   // these paths opens the same file. /build stays off this list: Read and
   // Format post to it, and an existing asset answers POST with 405.
-  "/learn", "/install", "/parser/", "/pivot", "/specimens", "/physics", "/constructs",
+  "/learn", "/install", "/parser/", "/pivot", "/pivot.js", "/specimens", "/physics", "/constructs",
   // The card other pages frame (embed.js); its line rides in the fragment, so one file serves every line.
   "/embed",
   // The shelf's pages, carried as the worker serves them (shelf.js shelfPages, carry-arcs.mjs).
