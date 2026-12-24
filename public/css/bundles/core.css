@@ -40179,7 +40179,9 @@ html[data-spw-show-semantic-metadata="on"] :where(.frame-operators > *, .spec-st
   min-width: 0;
   min-inline-size: 0;
   contain: none;
-  overflow: hidden;
+  /* clip, not hidden: a hidden box claims no height, and a card in a shared row
+     would set its title on top of this label. */
+  overflow: clip;
   overflow-wrap: normal;
   text-overflow: ellipsis;
   white-space: nowrap;
