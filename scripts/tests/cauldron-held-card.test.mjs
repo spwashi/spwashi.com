@@ -70,6 +70,7 @@ test('a held picture says its name, how it was made and since when', () => {
 test('one picture, three modes: its line, a caption, a prompt', () => {
   assert.equal(heldSnippet(bone, 'line', rows), 'bone[box]{launch}');
   assert.equal(heldSnippet(bone, 'caption', rows), '“Bone box launch”, original, scanned. spwashi.com/recipes/box/');
+  assert.equal(heldSnippet(bone, 'caption', new Map()), 'A bone box, opened, original, scanned. spwashi.com/recipes/box/');
   assert.equal(heldSnippet(bone, 'prompt', rows), 'A bone box, opened. bone[box]{launch}');
 });
 

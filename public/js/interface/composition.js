@@ -78,7 +78,7 @@ import {
   syncGardenHealth,
   syncOperatorResonance,
 } from './cauldron/resonance.js';
-import { canUndo, clearUndoStack, popUndoSnapshot, pushUndoSnapshot } from './cauldron/undo.js';
+import { canUndo, popUndoSnapshot, pushUndoSnapshot } from './cauldron/undo.js';
 import { landOn } from '/public/js/kernel/landing.js';
 
 let initialized = false;
@@ -1209,8 +1209,8 @@ export function mixIngredients() {
 export const refreshCauldronState = guardCall(syncCauldronState, 'cauldron:refresh');
 
 export function clearCauldron() {
+  // Undo can bring it all back, so the snapshot this save takes is kept.
   saveCauldron([]);
-  clearUndoStack();
   bus.emit('cauldron:cleared', { count: 0 });
 }
 

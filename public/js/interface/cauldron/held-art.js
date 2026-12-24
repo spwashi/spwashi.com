@@ -61,8 +61,8 @@ export function heldSnippet(item = {}, mode = 'line', rows = list) {
   const shows = (art?.alt || art?.name || line).replace(/[.\s]+$/, '');
   if (mode === 'prompt') return shows === line ? line : `${shows}. ${line}`;
   const where = item.provenance?.href || item.deepLink || '';
-  const facts = [art?.name && `“${art.name}”`, art?.how].filter(Boolean).join(', ');
-  return [facts || shows, where && `spwashi.com${where.split('#')[0]}`].filter(Boolean).join('. ');
+  const facts = [art?.name ? `“${art.name}”` : shows, art?.how].filter(Boolean).join(', ');
+  return [facts, where && `spwashi.com${where.split('#')[0]}`].filter(Boolean).join('. ');
 }
 
 /**
