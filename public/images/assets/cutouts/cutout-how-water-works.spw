@@ -1,0 +1,36 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "cutout-how-water-works"
+  description: "One thought off a painted folio, turned level so it can be read."
+}
+
+^"source"{
+  id: "folio-2026-10-18-06"
+  sheet: ~"../folios/folio-how-water-works-agua.spw"
+  hand: "the creator's own lettering, tape and paint, scanned"
+  turned: "half around from the scan, then 27 degrees more to level the line"
+  edge: "a straight cut round the two strips; what was painted under them is left at the rim"
+}
+
+^"usage"{
+  surface: "cutouts"
+  role: "prompt"
+  ground: "clear, so a page gives the piece its material"
+  words: "I MEAN... IT WOULDN'T HURT TO LEARN [HOW WATER WORKS]"
+  alt_text: "I mean... it wouldn't hurt to learn [how water works], lettered on painted paper"
+  tiers: {
+    thumb: { width: 320, height: 120, webp_kib: 7 }
+    display: { width: 1080, height: 405, webp_kib: 35 }
+  }
+}
+
+^"tree"{
+  branch: "wonder"
+  door: "/"
+  status: "live on the page for a missing address, where water runs from it to three that exist"
+}
+
+#>wonder_cutout_how_water_works
+?["What else would it not hurt to learn, now that you are lost anyway?"]

@@ -1,0 +1,10 @@
+{
+  "ground": "public/images/assets/grounds/ground-cell-rain.webp",
+  "over": "public/images/assets/cutouts/cutout-how-water-works-display.webp",
+  "overAt": [60,90,1080],
+  "box": [1200,1300],
+  "starts": [[385,485],[575,490],[910,485]],
+  "ends": [[200,1110],[665,1215],[980,1030]],
+  "small": 70,
+  "apart": 90
+}
