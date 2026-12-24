@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1263,
+  "count": 1265,
   "specimens": [
     {
       "id": "h-capsule",
@@ -491,9 +491,9 @@
       "line": "~prompt{ inspect; prime; rehearse }<workbench>"
     },
     {
-      "id": "r-f1dfe4e7",
+      "id": "r-5e96c4aa",
       "source": "routes",
-      "line": "adult[study]{practice}"
+      "line": "adult[study]{practice & ordinary_life}"
     },
     {
       "id": "r-ae35e69f",
@@ -581,14 +581,14 @@
       "line": "home[hook]{wash}<entry>"
     },
     {
-      "id": "r-65e3fc2c",
+      "id": "r-116c0df2",
       "source": "routes",
-      "line": "home[learning.surface]{route-bridge}"
+      "line": "home[learning.surface]{tool; ingredients; story_seed}"
     },
     {
-      "id": "r-e1a3c0e3",
+      "id": "r-2a4014ff",
       "source": "routes",
-      "line": "home[reader]{patron}"
+      "line": "home[reader]{method, study, proof}"
     },
     {
       "id": "r-085bbcfe",
@@ -596,14 +596,14 @@
       "line": "home[reading]{sit[open]}"
     },
     {
-      "id": "r-1c7f2ab7",
+      "id": "r-c1076c83",
       "source": "routes",
-      "line": "home[takeaway]{handle}"
+      "line": "home[takeaway]{card, folio, study, pattern}"
     },
     {
-      "id": "r-93ab177a",
+      "id": "r-f6793308",
       "source": "routes",
-      "line": "home[why]{notice}"
+      "line": "home[why]{folios & engines & campaigns}"
     },
     {
       "id": "r-a6a58e6e",
@@ -641,9 +641,9 @@
       "line": "navigation[resonance]{paths[parallel]}"
     },
     {
-      "id": "r-d3a90b25",
+      "id": "r-6756052f",
       "source": "routes",
-      "line": "notice[circulate]{handle}"
+      "line": "notice[circulate]{noticed; contained}"
     },
     {
       "id": "r-77f9a404",
@@ -676,19 +676,19 @@
       "line": "proof[card]{claim, evidence, action}"
     },
     {
-      "id": "r-9e2a0ef7",
+      "id": "r-19a86622",
       "source": "routes",
-      "line": "resonance[ground]{stable}"
+      "line": "resonance[ground]{read; texture}"
     },
     {
-      "id": "r-343ad185",
+      "id": "r-030b1b7f",
       "source": "routes",
-      "line": "resonance[precision]{tune}"
+      "line": "resonance[precision]{inspect ~> machinery}"
     },
     {
-      "id": "r-f13c7a7f",
+      "id": "r-be28aae8",
       "source": "routes",
-      "line": "resonance[projection]{practice}"
+      "line": "resonance[projection]{card ~> prompt, soup ~> metaphor, session ~> recap}"
     },
     {
       "id": "r-b6d13ca5",
@@ -726,9 +726,9 @@
       "line": "table[open_turn]{guest; trope; pass}"
     },
     {
-      "id": "r-89d5be31",
+      "id": "r-8e157aba",
       "source": "routes",
-      "line": "technique[list]{inventory}"
+      "line": "technique[list]{bloom; temper; deglaze; reduce}"
     },
     {
       "id": "r-87c742b5",
@@ -736,9 +736,9 @@
       "line": "town[atlas]{place, rule, guide}"
     },
     {
-      "id": "r-b769ca35",
+      "id": "r-47ab906b",
       "source": "routes",
-      "line": "website[practice]{semantic}"
+      "line": "website[practice]{typography & semantics}"
     },
     {
       "id": "r-392d7a52",
@@ -821,49 +821,49 @@
       "line": "about[wrap]{rail}"
     },
     {
-      "id": "r-4da10cbb",
+      "id": "r-75b25a26",
       "source": "routes",
-      "line": "architecture[contract]{public}"
+      "line": "architecture[contract]{reader, collaborator, model}"
     },
     {
-      "id": "r-b6e948b8",
+      "id": "r-7c182b7a",
       "source": "routes",
-      "line": "architecture[kernel]{stable}"
+      "line": "architecture[kernel]{operators, routes, names}"
     },
     {
-      "id": "r-de23ed95",
+      "id": "r-27f1cfac",
       "source": "routes",
-      "line": "architecture[lattice]{varied}"
+      "line": "architecture[lattice]{local & linked}"
     },
     {
-      "id": "r-b217b200",
+      "id": "r-4b3247fd",
       "source": "routes",
-      "line": "architecture[projection]{local}"
+      "line": "architecture[projection]{grammar ~> view}"
     },
     {
-      "id": "r-244bc297",
+      "id": "r-fe7c9c27",
       "source": "routes",
-      "line": "attention[action]{conversion}"
+      "line": "attention[action]{notice ~> name ~> compare ~> compress ~> build ~> publish ~> teach ~> host}"
     },
     {
-      "id": "r-af2937aa",
+      "id": "r-73181a5d",
       "source": "routes",
-      "line": "attention[aerodynamics]{communication}"
+      "line": "attention[aerodynamics]{consent; cognition}"
     },
     {
-      "id": "r-a58078d1",
+      "id": "r-05b2df45",
       "source": "routes",
-      "line": "attention[output]{assets}"
+      "line": "attention[output]{attention ~> assets}"
     },
     {
-      "id": "r-211ec289",
+      "id": "r-935f8800",
       "source": "routes",
-      "line": "attention[practice]{compounding}"
+      "line": "attention[practice]{one ~> family}"
     },
     {
-      "id": "r-752e7c81",
+      "id": "r-a42722dc",
       "source": "routes",
-      "line": "attention[volume]{lattice}"
+      "line": "attention[volume]{chunk & cycle}"
     },
     {
       "id": "r-e9dc9b1e",
@@ -901,9 +901,9 @@
       "line": "boon[bane]{cost}"
     },
     {
-      "id": "r-1468ec72",
+      "id": "r-601aa06b",
       "source": "routes",
-      "line": "boon[crown]{pearl}<valence>"
+      "line": "boon[crown]{pearl ~> crown}<valence>"
     },
     {
       "id": "r-a3625e3a",
@@ -916,9 +916,9 @@
       "line": "boonhonk[genre]{travel}"
     },
     {
-      "id": "r-48fe416c",
+      "id": "r-dc98244e",
       "source": "routes",
-      "line": "career[direction]{staff}"
+      "line": "career[direction]{engineering & education & publishing}"
     },
     {
       "id": "r-ac370193",
@@ -936,14 +936,14 @@
       "line": "discipline[website]{tangible}"
     },
     {
-      "id": "r-5c195378",
+      "id": "r-7513bfd2",
       "source": "routes",
-      "line": "dropout[reason]{mismatch}"
+      "line": "dropout[reason]{form & motivation ~> mismatch}"
     },
     {
-      "id": "r-fff0562a",
+      "id": "r-2e44de6e",
       "source": "routes",
-      "line": "experience[software]{frontend}"
+      "line": "experience[software]{courses; production; framework; factshift}"
     },
     {
       "id": "r-8d0b9755",
@@ -961,19 +961,19 @@
       "line": "honk[signal]{resonance}"
     },
     {
-      "id": "r-c5dc6291",
+      "id": "r-647ce472",
       "source": "routes",
-      "line": "hospitality[modality]{extension}"
+      "line": "hospitality[modality]{nutrition ~> food}"
     },
     {
-      "id": "r-7a6f1ac7",
+      "id": "r-51ce7696",
       "source": "routes",
-      "line": "hospitality[restaurant]{horizon}"
+      "line": "hospitality[restaurant]{grower ~> recipe}"
     },
     {
-      "id": "r-f1633eea",
+      "id": "r-a9b65573",
       "source": "routes",
-      "line": "hospitality[system]{readable}"
+      "line": "hospitality[system]{attention ~> structure}"
     },
     {
       "id": "r-05e3d466",
@@ -981,14 +981,14 @@
       "line": "kernel[about]{orient}"
     },
     {
-      "id": "r-1e0463fc",
+      "id": "r-47e22dcb",
       "source": "routes",
-      "line": "knowledge[work]{economics}"
+      "line": "knowledge[work]{describe; weight; inspect}"
     },
     {
-      "id": "r-1f8efdec",
+      "id": "r-105c38f3",
       "source": "routes",
-      "line": "language[sync]{synchronization}"
+      "line": "language[sync]{experience ~> words}"
     },
     {
       "id": "r-fcf3a840",
@@ -996,89 +996,89 @@
       "line": "narrative[topography]{skim}"
     },
     {
-      "id": "r-64b04546",
+      "id": "r-de9186e0",
       "source": "routes",
-      "line": "practice[design]{components}"
+      "line": "practice[design]{structure & medium}"
     },
     {
-      "id": "r-b1454b53",
+      "id": "r-1e01706f",
       "source": "routes",
-      "line": "practice[film]{release}"
+      "line": "practice[film]{shot & release}"
     },
     {
-      "id": "r-b613d8d0",
+      "id": "r-c1ab4ef4",
       "source": "routes",
-      "line": "practice[illustration]{folios}"
+      "line": "practice[illustration]{collage; laminate; paint; paint_again}"
     },
     {
-      "id": "r-af5a6f6e",
+      "id": "r-d50b0904",
       "source": "routes",
-      "line": "practice[learning]{founding}"
+      "line": "practice[learning]{motivation ~ design}"
     },
     {
-      "id": "r-ec95a1fc",
+      "id": "r-02e74d57",
       "source": "routes",
-      "line": "practice[learning]{language}"
+      "line": "practice[learning]{transistors; education}"
     },
     {
-      "id": "r-7aef8477",
+      "id": "r-a99d78a1",
       "source": "routes",
-      "line": "practice[learning]{sciences}"
+      "line": "practice[oration]{comedy ~> pacing}"
     },
     {
-      "id": "r-29c68f01",
+      "id": "r-e1825345",
       "source": "routes",
-      "line": "practice[oration]{comedy}"
+      "line": "practice[oration]{writing ~> aloud}"
     },
     {
-      "id": "r-1adb7d76",
+      "id": "r-6d69bb76",
       "source": "routes",
-      "line": "practice[organization]{creative}"
+      "line": "practice[organization]{sprint, ledger, rhythm}"
     },
     {
-      "id": "r-e618329d",
+      "id": "r-2612d9f2",
       "source": "routes",
-      "line": "practice[oscillation]{decision}"
+      "line": "practice[oscillation]{subjective ~ objective}"
     },
     {
-      "id": "r-8871a1aa",
+      "id": "r-633e6ef6",
       "source": "routes",
-      "line": "practice[play]{museum}"
+      "line": "practice[play]{museum ~> canvas}"
     },
     {
-      "id": "r-8b2f5f7c",
+      "id": "r-ea4e1f64",
       "source": "routes",
-      "line": "practice[rhythm]{pacing}"
+      "line": "practice[rhythm]{year ~> phase ~> day ~> hour}"
     },
     {
-      "id": "r-d7f59245",
+      "id": "r-039e4035",
       "source": "routes",
-      "line": "practice[software]{business}"
+      "line": "practice[software]{factshift ~> spw}"
     },
     {
-      "id": "r-41e2d522",
+      "id": "r-783bcc64",
       "source": "routes",
-      "line": "practice[software]{engineering}"
+      "line": "practice[software]{first; later}"
     },
     {
-      "id": "r-e382289b",
+      "id": "r-be286056",
       "source": "routes",
-      "line": "practice[software]{founding}"
+      "line": "practice[software]{framework ~> tools}"
     },
     {
-      "id": "r-c9ce989f",
+      "id": "r-87ab2004",
       "source": "routes",
-      "line": "practice[software]{framework}"
+      "line": "practice[software]{frontend ~> public_site}"
     },
     {
-      "id": "r-5e077fbb",
+      "id": "r-02f123a8",
       "source": "routes",
-      "line": "practice[software]{frontend}"
+      "line": "practice[software]{hold; explain}"
     },
     {
-      "id": "r-ca22f527",
+      "id": "r-e32373b2",
       "source": "routes",
-      "line": "practice[software]{meditation}"
+      "line": "practice[software]{invoice ~> systems}"
     },
     {
       "id": "r-535959b8",
@@ -1086,44 +1086,44 @@
       "line": "rooms{travel}<navigate>"
     },
     {
-      "id": "r-03146dbb",
+      "id": "r-6b69dc93",
       "source": "routes",
-      "line": "routing[genre]{transformation}"
+      "line": "routing[genre]{thought ~> { page, video, card }}"
     },
     {
-      "id": "r-7784d76c",
+      "id": "r-407677e5",
       "source": "routes",
-      "line": "school[relief]{language}"
+      "line": "school[relief]{language ~> peers}"
     },
     {
-      "id": "r-648b0ee3",
+      "id": "r-bace0918",
       "source": "routes",
-      "line": "seed[lore]{publish}"
+      "line": "seed[lore]{note ~> culture}"
     },
     {
-      "id": "r-ec2603b6",
+      "id": "r-0eec9b76",
       "source": "routes",
-      "line": "seed[package]{travel}"
+      "line": "seed[package]{name, intent, operators, cues}"
     },
     {
-      "id": "r-38f2d904",
+      "id": "r-a39a83c8",
       "source": "routes",
-      "line": "seed[print]{hold}"
+      "line": "seed[print]{hold, gift, annotate, revisit}"
     },
     {
-      "id": "r-3685e84b",
+      "id": "r-a659468f",
       "source": "routes",
-      "line": "seed[texture]{feel}"
+      "line": "seed[texture]{material & light & process}"
     },
     {
-      "id": "r-9589fcdd",
+      "id": "r-62e2a32a",
       "source": "routes",
-      "line": "systems[legibility]{inspection}"
+      "line": "systems[legibility]{inspect; recover; revise; own}"
     },
     {
-      "id": "r-71e727f7",
+      "id": "r-e154f189",
       "source": "routes",
-      "line": "systems[output]{architecture}"
+      "line": "systems[output]{plain_text ~> structure}"
     },
     {
       "id": "r-6bb7d22b",
@@ -1131,49 +1131,54 @@
       "line": "systems[relevance]{adaptation}"
     },
     {
-      "id": "r-fc5c57d5",
+      "id": "r-a2d5e4b9",
       "source": "routes",
-      "line": "systems[workbench]{kernel}"
+      "line": "systems[workbench]{parser & runtime & tooling}"
     },
     {
-      "id": "r-5426ccb5",
+      "id": "r-f12df818",
       "source": "routes",
-      "line": "trajectory[practical]{integration}"
+      "line": "trajectory[practical]{kernel & lattice ~> projections}"
     },
     {
-      "id": "r-f6573630",
+      "id": "r-1b3b2417",
       "source": "routes",
-      "line": "website[blog]{interpretation}"
+      "line": "trajectory[practical]{page, room}"
     },
     {
-      "id": "r-2a5f858b",
+      "id": "r-0833c888",
       "source": "routes",
-      "line": "website[craft]{editorial}"
+      "line": "website[blog]{fragment ~> language}"
     },
     {
-      "id": "r-0fe69989",
+      "id": "r-392a1b5a",
       "source": "routes",
-      "line": "website[home]{orientation}"
+      "line": "website[craft]{hierarchy, sequence, rhythm}"
     },
     {
-      "id": "r-fb15096a",
+      "id": "r-a821bf80",
       "source": "routes",
-      "line": "website[play]{experimentation}"
+      "line": "website[home]{speech, components, topics, specimens}"
     },
     {
-      "id": "r-15ea4e1e",
+      "id": "r-9a7b50d7",
       "source": "routes",
-      "line": "website[services]{conversion}"
+      "line": "website[play]{scene, texture, item, character}"
     },
     {
-      "id": "r-50cbbdba",
+      "id": "r-d2906743",
       "source": "routes",
-      "line": "website[software]{depth}"
+      "line": "website[services]{attention ~> collaboration}"
     },
     {
-      "id": "r-9dd0fba4",
+      "id": "r-d6e35f91",
       "source": "routes",
-      "line": "work[method]{care}"
+      "line": "website[software]{math ~> implementation}"
+    },
+    {
+      "id": "r-6ea4743d",
+      "source": "routes",
+      "line": "work[method]{maintenance ~ care}"
     },
     {
       "id": "r-cdb0da25",
@@ -1441,9 +1446,9 @@
       "line": "learn[practice]{try ~> explain}"
     },
     {
-      "id": "r-c4c0b9dc",
+      "id": "r-d655ed88",
       "source": "routes",
-      "line": "#>bench[live]{runtime.root.combinations}<readout>"
+      "line": "#>bench[live]{runtime & root ~> combinations}<readout>"
     },
     {
       "id": "r-ac89e371",
@@ -3171,9 +3176,9 @@
       "line": "#>grower[start]{source, exchange, horizon}"
     },
     {
-      "id": "r-8503f828",
+      "id": "r-76e10e59",
       "source": "routes",
-      "line": "#>recipes[hook]{mise.timing}<cook>"
+      "line": "#>recipes[hook]{mise; timing}<cook>"
     },
     {
       "id": "r-e95b0550",
@@ -3466,9 +3471,9 @@
       "line": "prep[trope]{ingredient, character, dialogue}"
     },
     {
-      "id": "r-610c6de5",
+      "id": "r-72d5d13d",
       "source": "routes",
-      "line": "recipe[cook]{mise.timing.execution}"
+      "line": "recipe[cook]{mise; timing; execution}"
     },
     {
       "id": "r-32551dc7",
@@ -4139,6 +4144,11 @@
       "id": "r-40bb49cd",
       "source": "routes",
       "line": "packet[who]{like}<of>"
+    },
+    {
+      "id": "r-b613d8d0",
+      "source": "routes",
+      "line": "practice[illustration]{folios}"
     },
     {
       "id": "r-ffd0b2c8",

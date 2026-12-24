@@ -446,7 +446,7 @@
 
 <section id="pages" class="band" aria-labelledby="pages-title">
   <h2 id="pages-title">From the pages</h2>
-  <p>The rarer lines on spwashi.com's pages. Find reads all 1150.</p>
+  <p>The rarer lines on spwashi.com's pages. Find reads all 1152.</p>
   <details class="kind" id="pages-charged" open>
     <summary>With a charge in front <span class="count">17</span></summary>
     <ol class="shelf">
@@ -485,10 +485,10 @@
       <p class="line"><code>boon<span data-t="b-mode">[</span>bane<span data-t="b-mode">]</span><span data-t="b-direction">{</span>cost<span data-t="b-direction">}</span></code></p>
       <p class="moves"><a class="main" href="/pivot?s=r-3da65bbc">Change a slot</a> <span class="more"><a href="/specimens?a=r-3da65bbc#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=boon%5Bbane%5D%7Bcost%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-3da65bbc">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#boonhonk-register">spwashi.com/about/#boonhonk-register</a></span></p>
     </li>
-      <li class="specimen" id="s-r-1468ec72">
+      <li class="specimen" id="s-r-601aa06b">
       <p class="name">/about/</p>
-      <p class="line"><code>boon<span data-t="b-mode">[</span>crown<span data-t="b-mode">]</span><span data-t="b-direction">{</span>pearl<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>valence<span data-t="b-concept">&gt;</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-1468ec72">Change a slot</a> <span class="more"><a href="/specimens?a=r-1468ec72#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=boon%5Bcrown%5D%7Bpearl%7D%3Cvalence%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-1468ec72">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#boonhonk-valence-study">spwashi.com/about/#boonhonk-valence-study</a></span></p>
+      <p class="line"><code>boon<span data-t="b-mode">[</span>crown<span data-t="b-mode">]</span><span data-t="b-direction">{</span>pearl ~&gt; crown<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>valence<span data-t="b-concept">&gt;</span></code></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-601aa06b">Change a slot</a> <span class="more"><a href="/specimens?a=r-601aa06b#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=boon%5Bcrown%5D%7Bpearl%20~%3E%20crown%7D%3Cvalence%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-601aa06b">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#boonhonk-valence-study">spwashi.com/about/#boonhonk-valence-study</a></span></p>
     </li>
       <li class="specimen" id="s-r-a3625e3a">
       <p class="name">/about/</p>
