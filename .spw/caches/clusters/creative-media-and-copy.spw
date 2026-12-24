@@ -46,6 +46,7 @@
 @image_assets_2026_12: ~"../image-assets-2026-12.spw"  # cache: the picture drawer; five sheets show every cut and uncut picture, what the spreads teach, what is still wanted
 @asset_prompts_2026_12: ~"../asset-prompts-2026-12.spw"  # cache: prompts that make letters and section materials into sheets of pieces, with plates of the creator's hand; and the brief for factshift.center's tables, frames, light and relief
 @set_marks_render_brief_2026_11: ~"../set-marks-render-brief-2026-11.spw"  # prime: the set's marks and share pictures as a brief an image model can render: one silhouette per site, one material per site, one light fr
+@shareable_cells_2026_12: ~"../shareable-cells-2026-12.spw"  # prime: a picture, a swing between two readings, a meeting and a song line as one thing to pass on; what each mark does in a song
 @situation_print_set_2026_08: ~"../situation-print-set-2026-08.spw"
 @social_editorial_media_precipitation_2026_12: ~"../social-editorial-media-precipitation-2026-12.spw"  # prime: local-first social interactive affordances across components, five bounded editorial input channels, and four-stage media precipitati
 @speech_bubble_voices_2026_09: ~"../speech-bubble-voices-2026-09.spw"  # thought trace re-voiced by a character: genre sibling on a (turn), speaker in the mode slot, page_persona altitude; bubbles as scanned image
@@ -63,7 +64,7 @@ expression = ^cluster[creative]{ voice & folios & materials & social & precipita
   %cluster_entries {
     kind = "objective"
     source = ".spw/caches/clusters/creative-media-and-copy.spw"
-    value = 42
+    value = 43
     unit = "caches"
   }
 }

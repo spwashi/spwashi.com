@@ -47,7 +47,7 @@ expression = { @cluster_language_workbench }.{ @cluster_factshift_physics }.{ @c
 ^"thesis"{
   claim #caches-index-001 {
     layer = "pragmatic"
-    hypothesis = `Routing 216 insight caches through six semantic cluster sub-indexes keeps caches/index.spw concise and scannable under 150 lines while preserving 100% path stability for existing citations.`
+    hypothesis = `Routing 218 insight caches through six semantic cluster sub-indexes keeps caches/index.spw concise and scannable under 150 lines while preserving 100% path stability for existing citations.`
     expression = index[clustered]{ six_domains & flat_path_stability }<scalable>
     spec_ref = ~"./index.spw"
     impl_ref = ~"./clusters/language-and-workbench.spw"
@@ -88,9 +88,9 @@ expression = { @cluster_language_workbench }.{ @cluster_factshift_physics }.{ @c
 ^"measures"{
   %indexed_caches {
     kind = "objective"
-    source = ".spw/caches/clusters/*.spw + ^cold (2026-12-22)"
-    value = 216
-    unit = "caches (213 clustered + 3 cold)"
+    source = ".spw/caches/clusters/*.spw + ^cold (2026-12-23)"
+    value = 218
+    unit = "caches (215 clustered + 3 cold)"
   }
   %semantic_clusters {
     kind = "objective"

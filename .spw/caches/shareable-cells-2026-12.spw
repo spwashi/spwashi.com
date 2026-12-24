@@ -1,0 +1,118 @@
+# Shareable Cells (2026-12)
+#
+# operation: prime | fixity: experimental
+# One creative theory for what gets passed on: a cell small enough to send,
+# a swing that keeps it open, someone in a place, and a line that can be sung.
+
+#>shareable_cells_2026_12
+#:cache #!theory #!sharing #!language #!song
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!semantics
+
+@organelle: ~"./operator-hardware-organelle-2026-09.spw"
+@balance: ~"../language/operator-balance-physics.spw"
+@levels: ~"../../public/pie/rules/pie-levels.spw"
+@about: ~"../../about/index.html"
+@quest_pictures: ~"../../workers/spw-quest/src/pictures.js"
+@offer_ratios: ~"./offer-ratios-2026-12.spw"
+@asset_prompts: ~"./asset-prompts-2026-12.spw"
+
+operation = "prime"
+fixity = "experimental"
+source = "creator direction in session, 2026-12-23"
+
+expression = cell[shared]{ picture & swing & meeting & song }<why_it_leans>
+
+summary = `A cell is the smallest thing worth sending whole. A picture holds it, two readings keep it moving, someone in a place gives two groups a reason to meet, and one line of Spw says all of it and can be read as a song. It is an organelle by the rule already kept here: it does a job no single part can do.`
+
+^"asked"{
+  share = `Use the ecosystem for communication people can pass on, and develop the organelle for reasoned charge, or clustered meaning.`
+  characters = `What particular characters might do in particular regions is a fun reason for several creative clusters to spend time together.`
+  oscillation = `More wonder-forward oscillation across the pages, and perhaps as a design space for the language.`
+  song = `Develop the creative theory of the site, with the value of its language for song prompts.`
+  goals = `Mix images to say what support is for: the team's stability, then steady web infrastructure, then battles.`
+}[reg=facet]
+
+^"thesis"{
+  claim #shareable-cells-001 {
+    layer = "semantic"
+    hypothesis = `People pass a question on when they can say which way they lean and why. They pass an answer on only when it is already theirs.`
+    expression = ~[open]{ this ~ that }<why>
+    *evidence = `About already says the useful thing is the motion between two sides, and operator physics already gives ~ a tension that never settles and . as its only release.`
+    spec_ref = ~"./shareable-cells-2026-12.spw"
+    impl_ref = @quest_pictures
+    probe_ref = `Send one picture twice, once with one reading and once with two and a question. Compare how many answer in their own words.`
+    falsification = `Two readings bring no more answers than one, or people ask which is right.`
+    status = "active"
+  }
+}
+
+^"cell"{
+  .note: "four jobs, from the organelle note: store, couple, fold, discharge"
+  stores = `The picture. It holds more than the line says, so there is always something left to find.`
+  couples = `The meeting: someone in a place, and two groups who would each know half of it.`
+  folds = `The swing. Two readings in the room of one, and neither thrown away.`
+  discharges = `The song, or whatever the line is spent on. Without it a cell is only a card.`
+  size = `It fits a phone screen and still makes sense without the site around it.`
+  refuse = `No attribute for it and no kind of its own in the markup. A cluster is a cell by what it does.`
+}[reg=facet]
+
+^"swing"{
+  .note: "a way of writing, not new grammar; every form below already reads"
+  form = `~[pace]{ this ~ that }(where)<what would settle it>`
+  lean = `A mark on one side says which way it hangs tonight: ~[tonight]{ ^mend ~ hide }<because>.`
+  reason = `< > holds the reason. A lean with a reason is a reasoned charge. A lean without one is a mood, and that is allowed.`
+  rest = `. on a side ends it. Nothing else does, and a swing that is never stopped has not failed.`
+  pace = `[ ] says how often it turns: a breath, a verse, a fortnight. The fortnights already turn that way.`
+  not_a_choice = `Two buttons ask for a decision. A swing asks for a lean, can be pushed again tomorrow, and keeps the other side in sight.`
+  motion = `It moves when a hand moves it. Nothing on a page swings by itself.`
+}[reg=facet]
+
+^"meeting"{
+  form = `someone@somewhere[doing]`
+  reason = `Neither group can finish it alone. A heron listening to pipes needs someone who knows pipes and someone who knows bass.`
+  evening = `Each meeting names one thing that could be made in an evening, by people who had not met.`
+  pages = `A page that shows a character can say who would enjoy the same table, before it says what is for hire.`
+  care = `Characters are animals, tools and weather. No real person is written into one without asking them.`
+}[reg=facet]
+
+^"song"{
+  .note: "@levels already scores a chapter this way: %tempo, .room, @theme, *rhythm, ~motif, =develop"
+  words = #{ head: "the title", mode: "the feel", body: "what happens, in order", scene: "the room it is heard in", concept: "what the chorus is about" }
+  marks = #{ measure: "how fast", perspective: "who sings", value: "what carries the weight", ascension: "where it lifts", ground: "where it comes to rest", action: "the hit, or the stop", wonder: "the line left unanswered", subject: "who joins in", definition: "what returns", potential: "what sways", vibration: "what rings on", substrate: "the note held underneath" }
+  same_physics = `Each mark does to the song what it does to words on the canvas: one lifts, one settles, one weighs, one never settles.`
+  value = `A song tool gets a paragraph and guesses which part matters. A line says which part has which job, so one word can be changed and the rest held still.`
+  limit = `A line gives a shape and a feel. Melody and words worth singing still come from a person.`
+}[reg=facet]
+
+^"goals_drawn"{
+  .note: "the creator's order, 2026-12-23, as pictures; amounts and names stay out"
+  first = `The team's footing: the egg cut open, a house of many small lit rooms on one tree.`
+  second = `Steady web infrastructure: the whale mended in midair, because a site is repaired while people ride in it.`
+  third = `Battles: the goose at the dragon's door. Funny, loud, and only as big as what is left.`
+  together = `Three bodies on one stem, each smaller than the last. The stem is a colony animal, where every body has one job.`
+  line = `support{ @team ~> $web ~> ^battles }<in_that_order>`
+}[reg=facet]
+
+^"next"{
+  n1 = `Six cells were built as a page for the creator to try on 2026-12-23: heron, badger, fox, raccoon, egg, whale. The words are drafts and wait for a yes.`
+  n2 = `If they hold, the swing joins Read a picture on spw.quest, which already keeps two lines a picture.`
+  n3 = `One cell on each hub page that shows a character, with its meeting.`
+  n4 = `Pages drawn from a cell can be sent by address: the lean and the reason ride in it, and nothing is stored.`
+}[reg=facet]
+
+#>wonder_shareable_cells_pace
+?["How long can a question stay open before it stops being wonder and becomes delay?"]{
+  #:depth #!cognitive ~#lens(comparison)
+  ~#with: @balance @about
+  ~#hypothesis: "About as long as the pace it names. A swing marked verse should turn within the song."
+  ~#tension: "Naming a pace promises a turn, and somebody has to be there for it."
+}
+
+#>wonder_shareable_cells_two_groups
+?["Which two groups around this work would surprise each other most if they shared one table?"]{
+  #:depth #!social ~#lens(inquiry)
+  ~#taste: "Start from who already comes, and from what each would bring."
+  ~#expect: "The site says what Spwashi does with people, and rarely what they might do with each other."
+}

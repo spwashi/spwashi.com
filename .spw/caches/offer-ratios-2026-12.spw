@@ -1,0 +1,162 @@
+# Offer Ratios (2026-12)
+#
+# operation: cache | fixity: experimental
+# Bundles, and what three years of posts and half a year of lives say about
+# where to put them. Every figure is a share or a ratio against its nearest
+# neighbor. No count, amount, date or name is kept here.
+
+#>offer_ratios_2026_12
+#:cache #!pricing #!strategy #!audience
+#:operation #!cache
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@pricing_lattice: ~"./pricing-lattice-2026-09.spw"
+@offer_rhythm: ~"./offer-rhythm-2026-10.spw"
+@film_treatment: ~"./film-treatment-2026-12.spw"
+@promo_plan: ~"../../.agents/plans/promo-wonder-cycle/PLAN.md"
+@title_cards: ~"../../public/js/semantic/title-cards.js"
+
+operation = "cache"
+fixity = "experimental"
+source = `creator, 2026-12-23: bundles in three sizes, a deal when three gifts are chosen, and some sort of referral; then "anonymized data, more percentage oriented, abstract scale in favor of relative or clustered comparison"`
+read_from = `the creator's own export of their own posts and lives, read on their machine and kept out of the repository`
+
+expression = bundle[season]{ gift & half & half }(for_someone)<sent_by>
+
+summary = `The first gift sets the unit and each one after it is half, because the envelope is packed once. Attention is a few posts deep, steady days find those posts more often than quiet ones or floods, and short lives bring people in while longer ones keep the people who give. So most of the year tells stories, and about two fifths of it carries an offer.`
+
+^"thesis"{
+  claim #offer-ratios-001 {
+    layer = "pragmatic"
+    hypothesis = `An offer is easier to judge as a ratio to the one beside it than as an amount, for the person pricing it and for the person choosing.`
+    expression = offer[ratio]{ first ~> half ~> half }<choice>
+    *evidence = `The three bundle sizes stand at 1, 1.5 and 2 of the same unit, and the deal can be said in five words: the envelope is packed once.`
+    spec_ref = ~"./offer-ratios-2026-12.spw"
+    impl_ref = @promo_plan
+    probe_ref = `Compare each new period with its nearest cluster (the same length of live, the same number of posts in a day), never with a total.`
+    falsification = `Fewer than a third of orders take three gifts, or people ask what the deal is.`
+    status = "active"
+  }
+}
+
+^"bundles"{
+  .note: "a draft; the amounts are the creator's, and nothing here is public copy until they say so"
+  unit = `The first gift is 1. A gift is a folio, three stickers and a line written for whoever opens it.`
+  after = `Each gift after the first is 0.5. Two come to 1.5 and three to 2, where three apart would be 3: a third off.`
+  reason = `The deal is work saved, not a discount to explain: choosing and writing repeat, packing does not.`
+  costs = `Materials and fees take 30% of one, 37% of two and 40% of three.`
+  hour = `With the least an hour can pay at 100, one pays 122, two 109 and three 103.`
+  floor = `Thanking a sender takes that to 104, 98 and 95. Three is as low as this should go, and a fourth at half would sink it.`
+  first_in = `What is already made goes in first. The making is spent, so only the choosing is left to pay for.`
+}[reg=facet]
+
+^"sent_by"{
+  .note: "not called a referral: on the services page a referral is Spwashi introducing a client to someone who fits better"
+  mechanic = `The buyer names who sent them, and the sender gets a card with the order sewn on it and both names.`
+  weight = `A twelfth to a sixth of the work of the order it thanks.`
+  on_larger_work = `Between a ninth and an eighth of the job, given as gifts and not as money.`
+  said = `One plain line on the page says that a sender is thanked, so the person buying knows it.`
+  kept = `Nothing. The name rides in the order and in the address, and no list is made.`
+}[reg=facet]
+
+^"ladder"{
+  spacing = `Steps read as a ladder when each is two to three times the one under it. One gap on the services page is six times, and a step at 2.5 from below, which is two fifths of the one above, would close it.`
+  rate = `The listed hour stands well clear of the least an hour can pay, in the middle of what comparable people list.`
+  shown = `Work built on a live is 15% less, because the hours are also a show. A live of that work brings about a tenth more givers an hour than the usual live and about a tenth fewer views.`
+  inputs = `What is given away and what the image tools cost are a small part of the rate, so they do not move it.`
+}[reg=facet]
+
+^"posts"{
+  .note: "likes, over three years; a year's quiet day is 100, and ranges run across the years"
+  depth = #{ best_0_3_percent: "19% of all likes", best_1: "28%", best_5: "45%", best_10: "57%", at_or_under_the_median: "60% of posts, 12% of likes" }
+  kinds = #{ quiet: "one or two in a day", steady: "three to five", full: "six to twelve", flood: "thirteen or more" }
+  typical = #{ quiet: "100", steady: "60 to 100", full: "50 to 67", flood: "25 to 33" }
+  standout = #{ quiet: "0 to 2.7 times the usual chance that a post is in its year's best 1%", steady: "1.7 to 4.3 times", full: "0.6 to 1.9 times", flood: "0.4 to 0.7 times" }
+  reading = `A busier day costs the typical post, but the typical post was never what carried a year. A steady day is the only kind that beat the usual chance of a standout every year.`
+  made_of = `Moving pictures earned 3.5 times a still set in one year and 1.8 times in the next.`
+  limit = `Correlation. A day with a good idea may simply have been posted to more.`
+}[reg=facet]
+
+^"lives"{
+  .note: "views and givers an hour; the whole set is 100. A few dozen lives in one half year, so a hint"
+  by_length = #{ under_an_hour: "views 234, givers 66", one_to_two: "views 106, givers 105", two_to_four: "views 82, givers 108", longer: "views 75, givers 96" }
+  by_subject = #{ talk: "views 135, givers 90", work_shown: "views 88, givers 113", table_game: "views 87, givers 125", everything_else: "views 105, givers 82" }
+  by_day = #{ wednesday_to_saturday: "views 90, givers 118", sunday_and_monday: "views 111, givers 82", tuesday: "views 140, givers 20" }
+  doors = `Short, and talking: about two and a half times the views an hour, about two thirds the givers.`
+  tables = `One to four hours, with work or a game on the table: fewer new faces, and more of the people who give.`
+  quiet = `Two lives in five had nobody giving. One quiet night says nothing.`
+}[reg=facet]
+
+^"strategy"{
+  s1 = `Make a steady day the habit and a flood the exception. Room for a standout matters more than the average.`
+  s2 = `Open with a door and stay for a table: something short that says what tonight is, then the long one it points to.`
+  s3 = `Let most of the year sell nothing. The film gives each fortnight a genre, and 38% of them match a genre a bundle can be made for. The other 62% are stories, mixes and the table.`
+  s4 = `Answer old standouts before chasing new ones. The best 0.3% is about one for every fortnight of the year.`
+  s5 = `Keep one line to a reader that no feed decides. Joining free, with the story sent by email, is that line, and it belongs beside every story.`
+  s6 = `Give the team jobs with an edge: cut the video, answer the comments, host the table, pack the envelopes.`
+  s7 = `Compare a period with its nearest cluster. A total grows with effort and says nothing about whether the effort was well placed.`
+}[reg=facet]
+
+^"order"{
+  .note: "creator, 2026-12-23: support battles regularly, with the team's stability and steady web infrastructure first"
+  first = `The team's footing. Until a season of it is set aside, the next two wait.`
+  second = `Web infrastructure: names renewed, hosts steady, repairs made before they are news.`
+  third = `Battles, as a share of what is left and never as an amount promised ahead, so a good month gives more and a thin one costs nobody their footing.`
+  habit = `Set the share at a close, the 13th or the 26th, and not during a live. A battle is where a budget is easiest to forget.`
+  said = `People like to know what their support holds up. The order can be said in public; the amounts need not be.`
+}[reg=facet]
+
+^"tests"{
+  .note: "thresholds are guesses, set before looking"
+  deal_is_read = `At least a third of orders take three. Under that, the deal is not being seen or not wanted.`
+  sender_is_real = `At least a fifth of orders name a sender. Under that, take the field away.`
+  selling_is_affordable = `Posts in a selling fortnight keep at least 80% of what the fortnights beside it get.`
+  door_leads_in = `Of the views a table live gets in its first quarter hour, more come after a door than without one.`
+}[reg=facet]
+
+^"keeping"{
+  r1 = `Figures about people arrive here as shares, ratios or clusters. A count, an amount, a date or a name stays with the creator.`
+  r2 = `A cluster needs enough in it to hide any one thing: no cluster here holds a single post, live or person.`
+  r3 = `The baseline is named beside the figure, and it is the nearest comparable thing, not the best one.`
+}[reg=facet]
+
+^"measures"{
+  %selling_fortnights {
+    kind = "objective"
+    source = "public/js/semantic/title-cards.js CHAPTERS, by genre against five drawn on the season's bundle"
+    value = 38
+    unit = "percent of the film's fortnights"
+  }
+  %three_apart {
+    kind = "derived"
+    source = "bundles.after"
+    value = 33
+    unit = "percent off three gifts sent apart"
+  }
+}
+
+#>wonder_offer_ratios_choice
+?["Do people choose a bundle by what is in it, by who it is for, or by how it compares with the one beside it?"]{
+  #:depth #!cognitive ~#lens(comparison)
+  ~#with: @pricing_lattice @offer_rhythm
+  ~#taste: "Lead with who it is for. Let the comparison be there for whoever looks for it."
+  ~#hypothesis: "Most will choose one gift for one person, and the ones who choose three will already have three people in mind."
+  ~#expect: "Nothing sold this way yet, so nobody knows."
+  ~#tension: "The clearer the deal, the more the page is about the deal."
+}
+
+#>wonder_offer_ratios_door
+?["If a short live is a door, what should be standing on the other side of it?"]{
+  #:depth #!social ~#lens(inquiry)
+  ~#with: @film_treatment @promo_plan
+  ~#hypothesis: "The same people doing the same thing, a little further in: the table already laid when they arrive."
+  ~#tension: "A door that only advertises the room is an advertisement."
+}
+
+do_not = #[
+  `write a count, an amount, a date or a name from the export into any file here`,
+  `turn a ratio back into an amount in public copy; the creator sets amounts`,
+  `call a hint a law: the lives are few and from one half year`,
+  `use a countdown, or say that little is left`,
+][reg=set]

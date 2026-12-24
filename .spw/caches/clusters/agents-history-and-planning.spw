@@ -32,6 +32,7 @@
 @motion_and_marks_2026_11: ~"../motion-and-marks-2026-11.spw"  # cache: spwashi.com holds still, then jumps; factshift.center answers in beats. Ephemera told in marks with braces as material, the mnemonic
 @multi_agent_sync_strategy_2026_12: ~"../multi-agent-sync-strategy-2026-12.spw"  # prime: cross-lab adapters + Antigravity Gemini tier sync protocol, handoff envelope, and strategic slice routing board
 @next_session_prime_2026_11: ~"../next-session-prime-2026-11.spw"  # prime: before a session implements from plans: what this session landed (texture.website copy, its domain page, footer sites), the order of
+@offer_ratios_2026_12: ~"../offer-ratios-2026-12.spw"  # cache: bundles, posts and lives read as shares and clusters, never amounts; the order money goes in; tests before 2027
 @offer_rhythm_2026_10: ~"../offer-rhythm-2026-10.spw"  # prime: the 13-day rhythm applied to offers; the numbers are the creator's to set
 @precipitate_2026_08_14: ~"../precipitate-2026-08-14.spw"  # probe output lifted into corpus; deltas accrue per run
 @pricing_lattice_2026_09: ~"../pricing-lattice-2026-09.spw"  # cited comps vs live ladder; no checkout from this cache
@@ -59,7 +60,7 @@ expression = ^cluster[history]{ agents & episodes & telemetry & cadence }<2027>
   %cluster_entries {
     kind = "objective"
     source = ".spw/caches/clusters/agents-history-and-planning.spw"
-    value = 39
+    value = 40
     unit = "caches"
   }
 }
