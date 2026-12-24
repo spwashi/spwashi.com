@@ -27,16 +27,10 @@
  * Public API kept as stable as possible for existing callers. New actions and phase attrs are additive.
  */
 
-import { requestLensMode } from '/public/js/runtime/page/lens-modes.js';
 import { composeLensPrompt } from '/public/js/semantic/cauldron/lens.js';
 import { bus } from '/public/js/kernel/bus.js';
 import { summarizeSpw } from '/public/js/kernel/spw-summary.js';
-import { ensureThemeResonanceStyles } from '/public/js/kernel/deferred-styles.js';
-import {
-  composeOpBundle,
-  detectOperator,
-  getOperatorDefinition,
-} from '/public/js/kernel/shared.js';
+import { copyWithFallback } from '/public/js/kernel/copy.js';
 import { guardCall } from '/public/js/kernel/dom-render.js';
 import {
   CAULDRON_CONTRACT,
@@ -52,8 +46,10 @@ import {
   normalizeCauldronVessel,
 } from '/public/js/semantic/cauldron/contract.js';
 import { bindSceneForm } from './cauldron/scene.js';
-import { renderLiveExpression } from '/public/js/interface/cauldron/live-expression.js';
-import { appendixIndex, readTape } from '/public/js/interface/cauldron/tape.js';
+import { composeLiveExpression, readJoin, renderLiveExpression } from '/public/js/interface/cauldron/live-expression.js';
+import { askForArt, heldArt, heldSnippet } from '/public/js/interface/cauldron/held-art.js';
+import { heldCard, heldNext } from '/public/js/interface/cauldron/held-card.js';
+import { readTape } from '/public/js/interface/cauldron/tape.js';
 import { readEncounter } from '/public/js/semantic/cauldron/rehearsal.js';
 import {
   bindCauldronPanelToggle,
@@ -62,10 +58,11 @@ import {
   setupCauldronChrome,
   syncCauldronPanelCollapse,
   syncFloatingChip,
+  onCauldronOpen,
 } from './cauldron/chrome.js';
 import { deriveNumericityQuantifiers, isNumericalConcept, parseNumericalValue } from '/public/js/semantic/cauldron/helpers.js';
-import { broadcastCauldronSync, clusterIngredients, escapeHtml, getCauldron, inferOperator, ingredientNiche, normalizeIngredient, readSigilPayload, themeClusterCharge, toSpwExpression } from '/public/js/semantic/cauldron/storage.js';
-import { composeVisionSeed, enrichCapturePayload, renderImageIngredientMarkup, watchVariantSelections } from '/public/js/interface/cauldron/image-ingredient.js';
+import { broadcastCauldronSync, clusterIngredients, escapeHtml, getCauldron, inferOperator, normalizeIngredient, readSigilPayload, toSpwExpression } from '/public/js/semantic/cauldron/storage.js';
+import { composeVisionSeed, enrichCapturePayload, watchVariantSelections } from '/public/js/interface/cauldron/image-ingredient.js';
 import { readSpwHydration } from '../semantic/expression-query.js';
 import { cauldronTrace, recordGestureTrace, recordPlantedTrail } from './cauldron/trace.js';
 import './cauldron/term-note-row.js';
@@ -86,7 +83,6 @@ import { landOn } from '/public/js/kernel/landing.js';
 
 let initialized = false;
 let cleanupHandle = null;
-let spellPreviewWasReady = false;
 let sceneForm;
 
 /**
@@ -103,6 +99,8 @@ export function initCauldron() {
   document.body.addEventListener('click', handleCauldronUIActions, true);
   document.body.addEventListener('click', handleIngredientRemoval, true);
   document.body.addEventListener('click', handleIngredientInspect, true);
+  document.body.addEventListener('click', handleHeldSnippet);
+  const unwatchOpen = onCauldronOpen(sayWhatArtIsHeld);
 
   setupCauldronChrome();
   sceneForm = bindSceneForm({ read: getCauldron, keep: addIngredient, capacity: cauldronCapacity });
@@ -122,6 +120,8 @@ export function initCauldron() {
     document.body.removeEventListener('click', handleCauldronUIActions, true);
     document.body.removeEventListener('click', handleIngredientRemoval, true);
     document.body.removeEventListener('click', handleIngredientInspect, true);
+    document.body.removeEventListener('click', handleHeldSnippet);
+    unwatchOpen();
     document.removeEventListener('spw:settings:changed', syncCauldronState);
     initialized = false;
     cleanupHandle = null;
@@ -156,7 +156,7 @@ function handleCauldronUIActions(e) {
     const result = mixIngredients();
     const html = typeof result === 'string' ? result : result.html || result;
     showOutput(html, mixSignature);
-    announceCauldronStatus(`Mixed ${ingredients.length} fragments. Your composition is ready below; copy it or save the gathering as a trail.`);
+    announceCauldronStatus('It is in words, below.');
     const resultPanel = document.querySelector('.spw-cauldron-dialog[open] [data-cauldron-output]');
     if (resultPanel) {
       resultPanel.focus({ preventScroll: true });
@@ -166,11 +166,6 @@ function handleCauldronUIActions(e) {
     // Functional result available for agents/spells: result.functional
     e.preventDefault();
 
-    // Learnability/reward credit (credits architecture) for mix/cast action.
-    rewardSpellCauldronAction('mix-cast', {
-      title: 'Mixed → emergent spell',
-      summary: 'Ingredients combined. The cauldron phase turns collection (state) into a castable, replayable form. Reward for using the emergence mechanic.',
-    });
   }
 
   if (clearBtn) {
@@ -192,11 +187,6 @@ function handleCauldronUIActions(e) {
     hideOutput();
     flashCauldronAction(pruneBtn, 'prune');
     pulseCauldronFeedback('prune');
-    // Learnability/reward for pruning (state hygiene as positive gardening act).
-    rewardSpellCauldronAction('prune', {
-      title: 'Pruned stale',
-      summary: 'Old ingredients removed. Healthy cauldron state is curated; reward for reflective tending.',
-    });
     e.preventDefault();
   }
 
@@ -206,11 +196,6 @@ function handleCauldronUIActions(e) {
     if (ingredients.length) nourishIngredient(ingredients.length - 1);
     flashCauldronAction(nourishBtn, 'nourish');
     pulseCauldronFeedback('nourish');
-    // Learnability: nourishing is "tend" reward for active state management.
-    rewardSpellCauldronAction('nourish', {
-      title: 'Nourished / tended',
-      summary: 'Recent ingredient reinforced. Cauldron state rewards ongoing attention (not just one-time collect).',
-    });
     e.preventDefault();
   }
 
@@ -247,11 +232,6 @@ function handleCauldronUIActions(e) {
       // Optionally clear after planting to keep the garden cycle clean
       // clearCauldron();
 
-      // Learnability/reward credit (credits architecture) for plant. Enhances state UX by surfacing the committed state (with gesture) as ephemeral "credits".
-      rewardSpellCauldronAction('plant', {
-        title: 'Planted as durable spell',
-        summary: 'Gathering committed to trail/checkpoint. The cauldron state (ingredients + gesture history + primed) becomes replayable navigation. Reward for the collect → compose → persist loop.',
-      });
     }
     e.preventDefault();
   }
@@ -293,27 +273,18 @@ function handleCauldronUIActions(e) {
   if (shareBtn || copyBtn) {
     const ingredients = getCauldron();
     if (ingredients.length) {
-      const expr = ingredients.map((i) => i.expression).join(' + ');
-      const vessel = normalizeCauldronVessel(document.documentElement.dataset.spwCauldronVessel || 'garden');
-      const spec = getCauldronVesselSpec(vessel);
-      const spwSignature = `${spec.expression.replace(/\{[^}]*\}/, `{${expr}}`)}`;
-      const shareData = {
-        title: 'Spw Cauldron Spell',
-        text: `Spw Cauldron Spell: ${spwSignature}\nGathered from: ${window.location.href}`,
-        url: window.location.href,
-      };
-
+      // What is copied is the line on screen, whole.
+      const { line } = composeLiveExpression(ingredients, readLiveExpressionOptions(false));
       if (shareBtn && typeof navigator.share === 'function') {
-        navigator.share(shareData).catch(() => {
-          if (navigator.clipboard?.writeText) {
-            navigator.clipboard.writeText(spwSignature);
-          }
-        });
+        navigator.share({ title: 'A line from spwashi.com', text: line, url: window.location.href })
+          .catch((error) => { if (error?.name !== 'AbortError') void copyText(line); });
         flashCauldronAction(shareBtn, 'shared');
-      } else if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(spwSignature);
-        const targetBtn = shareBtn || copyBtn;
-        if (targetBtn) flashCauldronAction(targetBtn, 'copied');
+      } else {
+        const button = copyBtn || shareBtn;
+        void copyText(line).then(({ ok }) => {
+          if (ok) flashCauldronAction(button, 'copied');
+          announceCauldronStatus(ok ? 'Copied the line.' : 'This browser would not copy it. The line above can be selected.');
+        });
       }
 
       if (typeof navigator.vibrate === 'function') {
@@ -321,7 +292,6 @@ function handleCauldronUIActions(e) {
       }
 
       pulseCauldronFeedback('share');
-      announceCauldronStatus(`Shared gathering: ${spwSignature}`);
     }
     e.preventDefault();
   }
@@ -346,11 +316,7 @@ function handleCauldronUIActions(e) {
         footerCauldron.classList.add('is-recently-tended');
         setTimeout(() => footerCauldron.classList.remove('is-recently-tended'), 1400);
       }
-      announceCauldronStatus(`Re-gathered: ${last.label || last.expression}. The garden still holds the attention that created it.`);
-      rewardSpellCauldronAction('re-gather', {
-        title: 'Re-gathered from spell',
-        summary: 'Spell trail fed back into cauldron. State is bidirectional: cast produces replayable attention that can be re-collected.',
-      });
+
     } else {
       // If nothing in cauldron yet but we have a trace, at least surface the footer as the place consequences live
       const footerCauldron = document.querySelector('.site-footer__cauldron, [data-spw-cauldron]');
@@ -377,7 +343,7 @@ function handleCauldronUIActions(e) {
         footerCauldron.classList.add('is-recently-tended');
         setTimeout(() => footerCauldron.classList.remove('is-recently-tended'), 1400);
       }
-      announceCauldronStatus(`Re-gathered from spell trail${trail ? `: ${trail}` : ''}. The attention that grew this spell is still held in the garden.`);
+
     }
     e.preventDefault();
   }
@@ -429,8 +395,8 @@ function handleIngredientRemoval(e) {
 
 function handleIngredientInspect(e) {
   if (!(e.target instanceof Element)) return;
-  const ingEl = e.target.closest('.cauldron-ingredient');
-  if (!ingEl || e.target.closest('.cauldron-ingredient-remove')) return;
+  const ingEl = e.target.closest('.held-card');
+  if (!ingEl || e.target.closest('.held-card__remove, .held-card__from, [data-held-snippet]')) return;
 
   // Category hook: if clicked a wonder/operator meta inside ingredient, highlight all page items of that category (in addition to the main expression jump).
   const metaWonder = e.target.closest('[data-spw-wonder]');
@@ -502,11 +468,6 @@ function handleIngredientInspect(e) {
       // Learnability/reward using credits architecture (similar to module application credits / film-credits).
       // The jump + highlight + category makes the cauldron's state (collected forces + origins + gestures) traversable and "rehearsable".
       // Reward text teaches the bidirectional contract while surfacing live state (count/phase/primed).
-      rewardSpellCauldronAction('hook-jump', {
-        title: 'Cauldron hook: follow the trail',
-        summary: 'Collected ingredient jumped back to its living source and hash anchor (with temp highlight + category echo). This is the state UX half of spell/cauldron: the garden remembers the attention that fed it.',
-        why: 'First-class reward for using the hook improves learnability of prime → collect → re-engage cycle. Ties to attentional rehearsal and subvocal operators.',
-      });
     }
 
     // Helpful for learning without being noisy
@@ -657,38 +618,6 @@ function announceCauldronStatus(message) {
   });
 }
 
-/** Learnability / reward improvement using the ephemeral credits architecture (similar to application credits and film-credits roll).
- *  On meaningful spell/cauldron interactions (hook jump, mix, plant, tend/remove, re-gather), surface a transient
- *  "credits" style notice that teaches the concept (bidirectional hook, emergence via mix, gardening, state as phase/gesture/primed)
- *  while showing current state summary. This makes the cauldron/spell UX more rewarding and learnable without
- *  always-visible clutter. Respects the same floating chrome contract (material, timeout, touch, responsiveness).
- *  Triggered after the action + any jump/highlight so the "state change + verification" feels like post-action credits.
- */
-function rewardSpellCauldronAction(actionType, extra = {}) {
-  try {
-    const ingredients = typeof getCauldron === 'function' ? getCauldron() : [];
-    const count = ingredients.length;
-    const phase = typeof computeCauldronPhase === 'function' ? computeCauldronPhase(ingredients) : 'unknown';
-    const hasPrimed = ingredients.some(i => i.primedBy);
-    const summaryBase = `Cauldron: ${count} ingredients · phase ${phase}${hasPrimed ? ' · some primed' : ''}.`;
-    const detail = {
-      label: 'Spell / Cauldron',
-      title: extra.title || `${actionType} • state update`,
-      summary: `${summaryBase} ${extra.summary || 'This interaction teaches gathering → emergence → replay.'}`,
-      href: '/design/palettes/#spell-cauldron-hooks',
-      cta: 'Practice hooks & demos',
-      why: extra.why || 'Rewards engagement with the memory garden; the ephemeral credit makes the abstract contract (prime, mix, follow-trail, plant) concrete and narratable.',
-      presentation: 'credits',
-      rewardKind: 'spell-cauldron-literacy',
-      cadence: 'reward',
-      ...extra,
-    };
-    document.dispatchEvent(new CustomEvent('spw:discovery-reward', { detail }));
-  } catch (_) {
-    // non-fatal; learnability reward is additive
-  }
-}
-
 /* ==========================================================================
    Output Display
    ========================================================================== */
@@ -696,7 +625,7 @@ function rewardSpellCauldronAction(actionType, extra = {}) {
 function readLiveExpressionOptions(mixed = false) {
   return {
     mixed,
-    intent: document.getElementById('cauldron-compose-intent')?.value || 'connect',
+    intent: readJoin(),
     lens: document.documentElement?.dataset?.spwActiveLensMode || '',
   };
 }
@@ -732,59 +661,21 @@ function syncIngredientAvailability() {
   const count = countPrimeableSources();
   document.documentElement.dataset.spwIngredientAvailability = count > 0 ? 'available' : 'scarce';
   document.documentElement.dataset.spwIngredientSourceCount = String(count);
-  document.querySelectorAll('[data-cauldron-availability]').forEach((node) => {
-    node.textContent = count > 0 ? '' : ' Switch to another topic or page to collect terms.';
-  });
 }
 
+/* The joiner is the choice: picking one rewrites the line. A page lens is
+   picked on the page; the line only wears it as its [mode]. */
 function setupCompositionLens() {
   const controls = document.getElementById('cauldron-composition-controls');
-  const select = document.getElementById('cauldron-page-lens');
-  const intent = document.getElementById('cauldron-compose-intent');
-  const feedback = document.getElementById('cauldron-lens-impact');
-  if (!controls || !select || !intent || !feedback) return () => {};
-  const choices = [...document.querySelectorAll('[data-mode-group][data-set-mode]')];
-  const seen = new Set();
-  select.replaceChildren(new Option('Page context', ''));
-  select.options[0].disabled = true;
-  for (const button of choices) {
-    const value = JSON.stringify([button.dataset.modeGroup, button.dataset.setMode]);
-    if (seen.has(value)) continue;
-    seen.add(value);
-    const groupLabel = button.closest('.mode-switch')?.getAttribute('aria-label')
-      || button.dataset.modeGroup.replace(/[-_]+/g, ' ');
-    select.add(new Option(`${groupLabel}: ${button.textContent.trim()}`, value));
-  }
-  select.disabled = !choices.length;
-  const sync = () => {
-    const root = document.documentElement.dataset;
-    const value = JSON.stringify([root.spwActiveLensGroup, root.spwActiveLensMode]);
-    select.value = seen.has(value) ? value : '';
-    const purpose = {
-      connect: 'Parallel set (,)',
-      compare: 'Couple & contrast (<>)',
-      sequence: 'Ordered trail (;)',
-      apply: 'Directed hinge (~>)',
-    }[intent.value] || 'Parallel set (,)';
-    feedback.textContent = root.spwActiveLensMode
-      ? `${purpose} under [${root.spwActiveLensMode}]: ${(root.spwActiveLensImpact || '').replace(/[-_]+/g, ' ')}.`
-      : `${purpose} across all held expressions.`;
-    const mixOutput = document.querySelector('[data-cauldron-output]');
-    renderLiveExpression(getCauldron(), readLiveExpressionOptions(Boolean(mixOutput && !mixOutput.hidden)));
+  if (!controls) return () => {};
+  const change = () => {
+    hideOutput();
+    renderLiveExpression(getCauldron(), readLiveExpressionOptions(false));
     syncFloatingChip();
   };
-  const change = () => {
-    if (select.value) {
-      const [group, mode] = JSON.parse(select.value);
-      requestLensMode(bus, { group, mode, source: 'cauldron' });
-    }
-    hideOutput();
-    sync();
-  };
-  const unsubscribe = bus.on('frame:mode', () => { hideOutput(); sync(); });
+  const unsubscribe = bus.on('frame:mode', change);
   controls.addEventListener('change', change);
-  controls.hidden = getCauldron().length < 1;
-  sync();
+  change();
   return () => { unsubscribe(); controls.removeEventListener('change', change); };
 }
 
@@ -813,16 +704,6 @@ function sitCauldronVessel(name, { persist = true } = {}) {
       expr.textContent = spec.expression;
       expr.setAttribute('data-spw-semantic-expression', spec.expression);
     }
-    const mix = host.querySelector('[data-spw-cauldron-action="mix"]');
-    if (mix) {
-      mix.textContent = '! Compose';
-      mix.title = `${spec.mix} — compose held expressions using your chosen relation form`;
-    }
-    const plant = host.querySelector('[data-spw-cauldron-action="plant"]');
-    if (plant) {
-      plant.textContent = '^ Save';
-      plant.title = `${spec.plant} — save this Spw register line in this browser`;
-    }
   });
   document.querySelectorAll('[data-set-cauldron-vessel]').forEach((btn) => {
     const seated = btn.getAttribute('data-set-cauldron-vessel') === id;
@@ -846,35 +727,6 @@ function flashCauldronAction(button, state = 'active') {
       delete button.dataset.spwCauldronActionState;
     }
   }, 240);
-}
-
-function syncSpellPreview(ingredients, phase) {
-  const count = ingredients.length;
-  const ready = count >= 2;
-  const becameReady = ready && !spellPreviewWasReady;
-  spellPreviewWasReady = ready;
-  const operators = [...new Set(ingredients.map(i => i.operator).filter(Boolean))];
-  const operatorSequence = operators.length ? operators.join(' ') : '~ $ ! ^';
-
-  document.querySelectorAll('[data-spw-spell-candidate]').forEach((preview) => {
-    preview.hidden = !ready;
-    preview.dataset.spwSpellState = ready ? 'draft' : 'empty';
-    preview.dataset.spwOperatorSequence = operatorSequence;
-    const meta = preview.querySelector('[data-spw-slot="meta"]');
-    const body = preview.querySelector('[data-spw-slot="body"]');
-    if (meta) meta.textContent = `extension draft · ${count} fragments · ${phase}`;
-    if (body) {
-      body.textContent = operators.length
-        ? `${operatorSequence} → extension draft`
-        : '~ link → $ state → ! transform → ^ proof';
-    }
-    if (becameReady) {
-      preview.dataset.spwSpellReveal = 'true';
-      window.setTimeout(() => {
-        if (preview.dataset.spwSpellReveal === 'true') delete preview.dataset.spwSpellReveal;
-      }, 480);
-    }
-  });
 }
 
 /**
@@ -944,12 +796,12 @@ function saveCauldron(cauldron, options = {}) {
 function undoCauldron() {
   const previous = popUndoSnapshot();
   if (!previous) {
-    announceCauldronStatus('Nothing to undo in the memory garden yet.');
+    announceCauldronStatus('Nothing to undo yet.');
     return false;
   }
 
   saveCauldron(previous, { recordUndo: false });
-  announceCauldronStatus(`Restored previous gathering (${previous.length} ingredient${previous.length === 1 ? '' : 's'}).`);
+  announceCauldronStatus('Put back the way it was.');
   bus.emit('cauldron:gardened', { action: 'undo', remaining: previous.length });
   return true;
 }
@@ -992,10 +844,7 @@ function syncCauldronState() {
   const mixOutput = document.querySelector('[data-cauldron-output]');
   renderLiveExpression(ingredients, readLiveExpressionOptions(Boolean(mixOutput && !mixOutput.hidden)));
   const lensControls = document.getElementById('cauldron-composition-controls');
-  if (lensControls) lensControls.hidden = count < 1;
-  document.querySelectorAll('[data-cauldron-count]').forEach((node) => {
-    node.textContent = String(count);
-  });
+  if (lensControls) lensControls.hidden = count < 2;
   document.querySelectorAll('[data-spw-cauldron]').forEach((host) => {
     host.dataset.spwCauldronHeld = count > 0 ? 'true' : 'false';
   });
@@ -1009,14 +858,7 @@ function syncCauldronState() {
     }
     if (count > 0 && details.dataset.spwFooterMoreUser !== 'closed') details.open = true;
   });
-  /* Display mirrors only. The root and vessel hosts carry this attribute as
-     state data; writing textContent into them erases the page or the vessel
-     (it did — browser check, 2026-07-03). */
-  document.querySelectorAll('[data-spw-cauldron-operators]:not(html):not([data-spw-cauldron])').forEach((node) => {
-    const operators = root.dataset.spwCauldronOperators;
-    node.textContent = operators ? ` · forces: ${operators}` : '';
-  });
-  document.querySelectorAll('[data-spw-cauldron-action="prune"], [data-spw-cauldron-action="nourish"], [data-spw-cauldron-action="plant"], [data-spw-cauldron-action="vision"]')
+  document.querySelectorAll('[data-spw-cauldron-action="prune"], [data-spw-cauldron-action="nourish"], [data-spw-cauldron-action="plant"], [data-spw-cauldron-action="vision"], [data-spw-cauldron-action="copy"], [data-spw-cauldron-action="share"]')
     .forEach((button) => {
       const action = button.dataset.spwCauldronAction;
       if (action === 'plant' || action === 'vision') {
@@ -1032,7 +874,6 @@ function syncCauldronState() {
   sceneForm?.refresh(ingredients);
   renderIngredientsList(ingredients);
   renderCauldronMirrors(ingredients, phase);
-  syncSpellPreview(ingredients, phase);
   syncCauldronPanelCollapse(count);
   syncFloatingChip();
 }
@@ -1129,199 +970,16 @@ function updateGardenCarriedDisplay(lastGesture, trace) {
   carriedValue.dataset.spwLastCarried = display;
 }
 
-const CLUSTER_AXIS_ATTR = Object.freeze({
-  operator: 'data-spw-operator',
-  region: 'data-spw-region',
-  liminality: 'data-spw-liminality',
-  route: 'data-spw-source-route',
-});
-
-function renderIngredientChip(ing, idx) {
-  const rawOp = ing.operator || inferOperator(ing.expression || '');
-  const opDef = rawOp ? (getOperatorDefinition(rawOp) || detectOperator(rawOp)) : null;
-  const opType = opDef?.type || rawOp || '';
-  const opSigil = opDef?.prefix || rawOp || '';
-  const op = opSigil && opType
-    ? `<span class="cauldron-ingredient-op" data-spw-operator="${escapeHtml(opType)}" title="${escapeHtml(opDef?.label || opType)}">${escapeHtml(opSigil)}</span>`
-    : '';
-
-  // Show the payload-aligned native form when capture managed to read one -
-  // `~orient[media-field-guide]{about.website.deep}` says where the fragment
-  // was taken from; the bare `~orient` it falls back to does not. The parse
-  // depth rides along so a reader can tell a grounding from a guess, which is
-  // the whole point of storage.js reporting naive vs integrated.
-  const nativeExpression = ing.spwExpression || ing.expression;
-  const parseDepth = ing.spwParse || 'naive';
-  // Shown as its fractal summary, so a long one folds inside its braces and still closes; the title keeps it whole.
-  const expr = `<span class="cauldron-ingredient-expr" data-spw-expression data-spw-expression-parse="${parseDepth}" title="${escapeHtml(ing.expression)}">${escapeHtml(summarizeSpw(nativeExpression, 32))}</span>`;
-
-  const phase = computeIngredientPhase(ing);
-
-  // Breadcrumb anatomy. This was seven loose chips in one undifferentiated
-  // row - wonder, origin, age, primed, gesture, link, quantifiers, dimensions -
-  // which is the same wash problem the arrival work found, at component scale:
-  // everything present, nothing legible. They are the same three questions a
-  // reader actually has, so they are grouped as three named lanes and each
-  // lane is omitted entirely when it has nothing to say.
-  //
-  //   origin   where this came from and how long ago
-  //   gesture  what attention created it
-  //   reach    where it still points, and what it models
-  const lanes = { origin: [], gesture: [], reach: [] };
-
-  if (ing.wonder) {
-    lanes.origin.push(`<span class="cauldron-ingredient-meta" data-spw-wonder="${ing.wonder}">${ing.wonder}</span>`);
-  }
-  const originText = ing.originLabel || ing.origin || ing.context;
-  if (originText) {
-    lanes.origin.push(`<span class="cauldron-ingredient-meta cauldron-origin" data-spw-origin="${escapeHtml(originText)}">${escapeHtml(originText)}</span>`);
-  }
-  // The liminality shell the fragment stood in, when capture could read it.
-  // A fragment taken at `deep` was earned differently from one at `entry`.
-  if (ing.payload?.liminality) {
-    lanes.origin.push(`<span class="cauldron-ingredient-meta cauldron-shell" data-spw-liminality="${escapeHtml(ing.payload.liminality)}">${escapeHtml(ing.payload.liminality)}</span>`);
-  }
-  if (ing.capturedAt) {
-    const ageDays = Math.floor((Date.now() - Number(ing.capturedAt)) / (1000 * 60 * 60 * 24));
-    lanes.origin.push(`<span class="cauldron-ingredient-meta cauldron-age" data-spw-age="${ageDays}">${ageDays}d</span>`);
-  }
-  // The side the operator affords and the text never claimed — what this
-  // fragment can still accept. Absent when the form is complete.
-  const niche = ingredientNiche(ing);
-  if (niche) {
-    lanes.reach.push(`<span class="cauldron-ingredient-meta cauldron-niche" data-spw-niche="${escapeHtml(niche.open.join(' '))}" data-spw-operator-geometry="${escapeHtml(niche.geometry)}" title="open role — this fragment can still take a ${escapeHtml(niche.open.join(' or '))}">${escapeHtml(niche.open[0])}</span>`);
-  }
-
-  if (ing.primedBy) {
-    const primedLabel = ing.primedBy === 'brace-containment-charge' ? 'primed' : escapeHtml(ing.primedBy);
-    lanes.gesture.push(`<span class="cauldron-ingredient-meta cauldron-primed" data-spw-ingredient-primed="${escapeHtml(ing.primedBy)}">${primedLabel}</span>`);
-  }
-  if (ing.gestureHistory) {
-    lanes.gesture.push(`<span class="cauldron-ingredient-meta cauldron-gesture-trace" data-spw-gesture-trace title="Gesture chain that created this ingredient">${escapeHtml(ing.gestureHistory)}</span>`);
-  }
-  if (ing.payload?.cadence) {
-    const cadence = escapeHtml(ing.payload.cadence);
-    const motion = escapeHtml(ing.payload.cadenceMotion || '');
-    lanes.gesture.push(
-      `<span class="cauldron-ingredient-meta cauldron-cadence" data-spw-cadence="${cadence}"`
-      + (motion ? ` data-spw-cadence-motion="${motion}" title="Cadence motion: ${motion}"` : '')
-      + `>${cadence}</span>`,
-    );
-  }
-
-  /* Where it came from, as somewhere you can go.
-     This was a <span> labelled "hash anchor" or "route anchor" — it named the
-     KIND of link it held rather than the place, so a gathering of six
-     fragments showed six identical chips and none of them travelled. The
-     provenance route is both the useful label and a real destination, so the
-     chip now says "/design/#slots" and goes there. Falls back to the raw
-     deepLink for any ingredient whose link cannot be normalized. */
-  if (ing.provenance) {
-    const { route, anchor, href } = ing.provenance;
-    const label = anchor ? `${route}#${anchor}` : route;
-    const shown = label.length > 42 ? `${label.slice(0, 41)}…` : label;
-    lanes.reach.push(
-      `<a class="cauldron-ingredient-meta cauldron-deep-link"`
-      + ` href="${escapeHtml(href)}"`
-      + ` data-spw-deep-link="${escapeHtml(href)}"`
-      + ` data-spw-source-route="${escapeHtml(route)}"`
-      + (anchor ? ` data-spw-source-anchor="${escapeHtml(anchor)}"` : '')
-      + ` data-spw-affordance="navigate"`
-      + ` title="Gathered from ${escapeHtml(label)} — open where this fragment came from">`
-      + `${escapeHtml(shown)}</a>`,
-    );
-  } else if (ing.deepLink) {
-    const deepLinkLabel = ing.deepLinkLabel || 'saved link';
-    lanes.reach.push(`<a class="cauldron-ingredient-meta cauldron-deep-link" href="${escapeHtml(ing.deepLink)}" data-spw-deep-link="${escapeHtml(ing.deepLink)}" data-spw-affordance="navigate">${escapeHtml(deepLinkLabel)}</a>`);
-  }
-  if (ing.type === 'numerical' && Array.isArray(ing.quantifiers) && ing.quantifiers.length) {
-    const qList = ing.quantifiers.slice(0, 4).map(q => `<span class="cauldron-numericity-quantifier" data-spw-quantifier="${escapeHtml(q)}">${escapeHtml(q)}</span>`).join(' ');
-    lanes.reach.push(`<span class="cauldron-ingredient-meta cauldron-numericity">${qList}</span>`);
-  }
-  if (Array.isArray(ing.dimensions) && ing.dimensions.length) {
-    const dimList = ing.dimensions.slice(0, 5).map(d => `<span class="cauldron-dimension-chip" data-spw-dimension="${escapeHtml(d)}">${escapeHtml(d)}</span>`).join(' ');
-    lanes.reach.push(`<span class="cauldron-ingredient-meta cauldron-dimensions" data-higher-order="${ing.higherOrder ? 'true' : 'false'}">${dimList}</span>`);
-  }
-
-  const meta = Object.entries(lanes)
-    .filter(([, chips]) => chips.length)
-    .map(([lane, chips]) => `<span class="cauldron-ingredient-lane" data-spw-breadcrumb="${lane}">${chips.join('')}</span>`)
+/** Every held thing as one card. What is kin stands together, in the order the clusters give. */
+function renderHeldCards(ingredients) {
+  return clusterIngredients(ingredients).groups
+    .flatMap((group) => group.items)
+    .map(({ ingredient, index }) => heldCard(ingredient, {
+      index,
+      phase: computeIngredientPhase(ingredient),
+      tape: readTape(readEncounter(ingredient.operator || inferOperator(ingredient.expression || '') || ingredient.expression)),
+    }))
     .join('');
-
-  // The tape window: how often this construct has been returned to, read
-  // from the rehearsal ledger. The take-up reel grows with spaced returns.
-  const tape = readTape(readEncounter(rawOp || ing.expression));
-  const tapeWindow = `<span class="cauldron-ingredient-tape" style="--tape-wound: ${tape.wound}" data-spw-tape-wound="${tape.wound}" title="${escapeHtml(tape.title)}">`
-    + '<i class="cauldron-ingredient-reel" data-reel="taken" aria-hidden="true"></i>'
-    + '<i class="cauldron-ingredient-tape-run" aria-hidden="true"></i>'
-    + '<i class="cauldron-ingredient-reel" data-reel="supply" aria-hidden="true"></i>'
-    + `<span class="cauldron-ingredient-tape-readout">${escapeHtml(tape.readout)}</span></span>`;
-
-  const title = `${ing.expression}${originText ? ` (from ${originText})` : ''}${ing.deepLink ? ` - ${ing.deepLink}` : ''}`;
-  const region = ing.payload?.region || '';
-  const liminality = ing.payload?.liminality || '';
-
-  return `
-      <span class="cauldron-ingredient"
-            data-spw-cauldron-ingredient
-            data-spw-ingredient-state="collected"
-            data-spw-op="${escapeHtml(composeOpBundle(ing.semanticExpression || ing.expression))}"
-            ${opType ? `data-spw-operator="${escapeHtml(opType)}"` : ''}
-            data-spw-semantic-expression="${escapeHtml(ing.semanticExpression || ing.expression)}"
-            data-spw-ingredient-phase="${phase}"
-            data-spw-fixity="${escapeHtml(ing.fixity || ing.payload?.fixity || 'tending')}"
-            data-spw-source-route="${escapeHtml(ing.provenance?.route || '')}"
-            ${ing.provenance?.anchor ? `data-spw-source-anchor="${escapeHtml(ing.provenance.anchor)}"` : ''}
-            ${region ? `data-spw-region="${escapeHtml(region)}"` : ''}
-            ${liminality ? `data-spw-liminality="${escapeHtml(liminality)}"` : ''}
-            data-spw-source-element="${escapeHtml(ing.sourceElement || ing.expression)}"
-            ${ing.deepLink ? `data-spw-deep-link="${escapeHtml(ing.deepLink)}"` : ''}
-            ${ing.deepLinkLabel ? `data-spw-deep-link-label="${escapeHtml(ing.deepLinkLabel)}"` : ''}
-            ${ing.origin ? `data-spw-origin="${escapeHtml(ing.origin)}"` : ''}
-            ${ing.primedBy ? `data-spw-ingredient-primed="${escapeHtml(ing.primedBy)}"` : ''}
-            ${ing.payload?.cadence ? `data-spw-cadence="${escapeHtml(ing.payload.cadence)}"` : ''}
-            ${ing.payload?.cadenceMotion ? `data-spw-cadence-motion="${escapeHtml(ing.payload.cadenceMotion)}"` : ''}
-            tabindex="0"
-            role="group"
-            data-spw-hypermedia-extension="state-fragment"
-            aria-label="Saved hypermedia fragment: ${escapeHtml(ing.expression)}"
-            title="${escapeHtml(title)}">
-        <span class="cauldron-ingredient-index" aria-hidden="true">${appendixIndex(idx)}</span>
-        <span class="cauldron-ingredient-label">${renderImageIngredientMarkup(ing.payload?.image, escapeHtml)}${op}${expr}</span>
-        ${tapeWindow}
-        ${meta ? `<span class="cauldron-ingredient-meta-group">${meta}</span>` : ''}
-        <button type="button" class="cauldron-ingredient-remove" data-spw-cauldron-remove="${idx}" aria-label="Remove ${escapeHtml(ing.expression)}">×</button>
-      </span>
-    `;
-}
-
-function clusterIssueHint(group) {
-  if (!group?.clustered) return '';
-  if (group.axis === 'route') return ' · this issue';
-  const routes = new Set(
-    group.items
-      .map(({ ingredient }) => String(ingredient?.provenance?.route || '').trim())
-      .filter(Boolean),
-  );
-  if (routes.size === 1) return ' · this page';
-  return '';
-}
-
-function renderIngredientCluster(group, clusterOrdinal = 0) {
-  const chips = group.items.map(({ ingredient, index }) => renderIngredientChip(ingredient, index)).join('');
-  if (!group.clustered) return chips;
-
-  const count = group.items.length;
-  const density = count >= 4 ? 'high' : 'medium';
-  const attrName = CLUSTER_AXIS_ATTR[group.axis];
-  const key = escapeHtml(group.key);
-  const axisAttr = attrName && group.key ? ` ${attrName}="${key}"` : '';
-  const issueHint = clusterIssueHint(group);
-  const kicker = `${key} · ${count}${issueHint}`;
-  const themeCharge = themeClusterCharge(group.items);
-  const themeAttr = themeCharge ? ` data-spw-theme-cluster="${themeCharge}"` : '';
-
-  return `<span class="spw-ornament-cluster" role="group" data-spw-sibling-resonance="true" data-spw-ornament-density="${density}" data-spw-ornament-state="revealed"${axisAttr}${themeAttr} style="--spw-theme-cluster-index:${clusterOrdinal};--spw-cluster-index:${clusterOrdinal}" aria-label="${count} ${key} fragments${issueHint}"><span class="spw-ornament-kicker">${kicker}</span>${chips}</span>`;
 }
 
 function renderIngredientsList(ingredients) {
@@ -1331,7 +989,6 @@ function renderIngredientsList(ingredients) {
   if (!ingredients.length) {
     container.innerHTML = '';
     delete container.dataset.lastSignature;
-    delete container.dataset.spwChildActive;
     return;
   }
 
@@ -1341,23 +998,36 @@ function renderIngredientsList(ingredients) {
   const arrival = detectIngredientArrival(ingredients, previousSignature);
   container.dataset.lastSignature = signature;
 
-  const clustered = clusterIngredients(ingredients);
-  let clusterOrdinal = 0;
-  if (clustered.axis) ensureThemeResonanceStyles();
-  container.innerHTML = clustered.groups.map((group) => {
-    const html = renderIngredientCluster(group, clusterOrdinal);
-    if (group.clustered) clusterOrdinal += 1;
-    return html;
-  }).join('');
-  if (clustered.axis) {
-    container.dataset.spwChildActive = 'true';
-  } else {
-    delete container.dataset.spwChildActive;
-  }
+  container.innerHTML = renderHeldCards(ingredients) + heldNext(ingredients, heldArt());
 
   if (arrival?.expression) {
     pulseNewIngredient(container, arrival.expression);
   }
+}
+
+const copyText = (text) => copyWithFallback(text).catch(() => ({ ok: false }));
+
+/** Opened over a held picture, the panel asks for the site's list of pictures and says what it knows. */
+function sayWhatArtIsHeld() {
+  if (heldArt() || !getCauldron().some((item) => item.payload?.image?.stem)) return;
+  void askForArt().then((rows) => {
+    const container = document.querySelector('[data-cauldron-ingredients]');
+    if (!rows || !container) return;
+    delete container.dataset.lastSignature;
+    renderIngredientsList(getCauldron());
+  });
+}
+
+/** [line], [caption] or [prompt]: one held picture, written for what it is wanted for. */
+function handleHeldSnippet(e) {
+  const button = e.target instanceof Element ? e.target.closest('[data-held-snippet]') : null;
+  if (!button) return;
+  e.preventDefault();
+  const item = getCauldron()[Number(button.closest('[data-spw-cauldron-ingredient]')?.dataset.spwCauldronIngredient)];
+  if (!item) return;
+  const mode = button.dataset.heldSnippet;
+  const text = heldSnippet(item, mode);
+  void copyText(text).then(({ ok }) => announceCauldronStatus(ok ? `Copied its ${mode}: ${text}` : text));
 }
 
 /* ==========================================================================
@@ -1444,8 +1114,8 @@ function onCapture(event) {
     };
     saveCauldron(ingredients);
     const message = ingredient.primedBy
-      ? `Refreshed primed deep-link fragment from ${ingredient.originLabel || 'charged brace'}: ${ingredient.label}.`
-      : `Refreshed linkable fragment: ${ingredient.label}.`;
+      ? `Held again, from ${ingredient.originLabel || 'a brace you charged'}: ${ingredient.label}.`
+      : `Held again: ${ingredient.label}.`;
     announceCauldronStatus(message);
     bus.emit('cauldron:ingredient-refreshed', {
       expression,
@@ -1459,8 +1129,8 @@ function onCapture(event) {
   ingredients.push(ingredient);
   saveCauldron(ingredients);
   const message = ingredient.primedBy
-    ? `Primed deep-link fragment gathered from ${ingredient.originLabel || 'charged brace'}: ${ingredient.label}.`
-    : `Linkable fragment gathered: ${ingredient.label}.`;
+    ? `Put in from ${ingredient.originLabel || 'a brace you charged'}: ${ingredient.label}.`
+    : `Put in: ${ingredient.label}.`;
   announceCauldronStatus(message);
   pulseCauldronFeedback('gather', { expression });
 }
@@ -1499,18 +1169,11 @@ export function getIngredients() {
  * The goal is to help the learner develop accurate familiarity with the
  * *specific* semantic forces and expressions that were gathered, rather than
  * treating the resulting mnemonic as inherently valuable or generalizable.
- *
- * Output structure:
- * - "Combination Record": Transparent view of exactly what was combined,
- *   using Spw markup (operators, expressions, brace-form suggestions).
- * - "One possible crystallization": The mnemonic/prompt, explicitly labeled
- *   as one contingent use. The learner is encouraged to test it specifically
- *   instead of forming broad conclusions about "why it worked."
  */
 export function mixIngredients() {
   const ingredients = getCauldron();
   if (ingredients.length < 2) {
-    return `<p class="cauldron-mix-note">Add at least two ingredients. The value is in noticing what specific forces you gathered and how they actually interact on a real surface.</p>`;
+    return '<p class="cauldron-words">Hold two things first.</p>';
   }
 
   const expressions = ingredients.map(i => i.expression);
@@ -1522,7 +1185,7 @@ export function mixIngredients() {
     operators,
     expressions,
     composition: {
-      intent: document.getElementById('cauldron-compose-intent')?.value || 'connect',
+      intent: readJoin(),
       lens: document.documentElement.dataset.spwActiveLensMode || '',
       group: document.documentElement.dataset.spwActiveLensGroup || '',
       impact: document.documentElement.dataset.spwActiveLensImpact || '',
@@ -1536,71 +1199,11 @@ export function mixIngredients() {
     },
   };
 
-  // Build a readable "Combination Record" using Spw-style markup
-  let combinationHtml = `
-    <div class="cauldron-combination-record">
-      <p class="cauldron-section-label">What you mixed</p>
-      <div class="cauldron-forces">
-        ${operators.length ? `Forces: ${operators.map(rawOp => {
-          const def = getOperatorDefinition(rawOp) || detectOperator(rawOp);
-          const type = def?.type || rawOp;
-          const sigil = def?.prefix || rawOp;
-          return `<span class="op-chip" data-spw-operator="${escapeHtml(type)}" title="${escapeHtml(def?.label || type)}">${escapeHtml(sigil)} ${escapeHtml(type)}</span>`;
-        }).join(' ')}` : ''}
-      </div>
-      <div class="cauldron-expressions">
-        ${expressions.map(expr => `<code data-spw-semantic-expression="${escapeHtml(expr)}">${escapeHtml(expr)}</code>`).join(' <span class="cauldron-plus">+</span> ')}
-      </div>
-      <details class="cauldron-functional" data-spw-functional-application>
-        <summary>As data, for scripts</summary>
-        <pre data-spw-semantic-expression="mix[functional]{${operators.join('+')}}"><code>${escapeHtml(JSON.stringify(functionalMix, null, 2))}</code></pre>
-      </details>
-    </div>
-  `;
-
-  // One deliberately non-authoritative crystallization, now enhanced with brace/physics awareness
-  const labels = ingredients.map(i => i.label);
-  const physicsNote = ` (rhythm ${functionalMix.physicsContext.rhythmTempo}, ${functionalMix.physicsContext.climate} climate, ${functionalMix.braceContext} form)`;
-  const prompt = composeLensPrompt(labels, functionalMix.composition) + physicsNote + '.';
-
-  // Deeper semantic projection: suggest a "cast form" that names the emergent liminality + physics
-  const forceCount = operators.length;
-  const suggestedLiminality = forceCount >= 4 ? 'deep' : forceCount >= 3 ? 'nested' : forceCount >= 2 ? 'settled' : 'threshold';
-  const castForm = `cast[${suggestedLiminality}:${functionalMix.braceContext}]{${operators.join('+')}} ${functionalMix.physicsContext.climate}`;
-
-  let crystallizationHtml = `
-    <div class="cauldron-crystallization" data-spw-cast-form="${escapeHtml(castForm)}" data-spw-liminality="${suggestedLiminality}" data-spw-brace-physics="${functionalMix.braceContext}">
-      <p class="cauldron-section-label">One way to say it</p>
-      <p class="cauldron-mnemonic-note">One phrasing of the mix, with the page it was made on. Try it on your own material.</p>
-      <div class="cauldron-mnemonic">${escapeHtml(prompt)}</div>
-      <p class="cauldron-test-prompt">Cast form: <code data-spw-semantic-expression="${escapeHtml(castForm)}">${escapeHtml(castForm)}</code></p>
-    </div>
-  `;
-
-  // Spell enhancement (Patch 012 continuation): when the mix came from garden gestures (living-terms, holds, primed slices),
-  // surface the full temporal provenance directly in the crystallization output. This is the "spell" the user sees
-  // after ^ plant or @ mix. It now carries the same visible consequence + re-gather affordances as the Garden State mirror.
-  const gardenProvenance = ingredients
-    .map(i => i.gestureHistory || i.primedBy || i.chargeContext)
-    .filter(Boolean)
-    .join(' · ');
-  if (gardenProvenance) {
-    const trailSig = cauldronTrace.lastPlantedTrail || `garden-mix{${expressions.join(' + ')}}`;
-    crystallizationHtml += `
-      <div class="cauldron-garden-provenance spell-provenance" data-spw-garden-provenance data-spw-spell-trail="${escapeHtml(trailSig)}">
-        <span class="spell-provenance__label">garden trace</span>
-        <span class="spell-provenance__trace" title="Full gesture chain that created this spell">${escapeHtml(gardenProvenance)}</span>
-        <button type="button" class="garden-action spell-action" data-spw-spell-action="re-gather" data-spw-spell-trail="${escapeHtml(trailSig)}">re-gather</button>
-        <button type="button" class="garden-action spell-action" data-spw-spell-action="vision-from-spell" data-spw-spell-trail="${escapeHtml(trailSig)}">vision seed</button>
-      </div>
-    `;
-    // Attach to functional data so spell boards / atoms downstream can consume it
-    functionalMix.gestureHistory = gardenProvenance;
-    functionalMix.spellTrail = trailSig;
-  }
+  const prompt = `${composeLensPrompt(ingredients.map((i) => i.label), functionalMix.composition)}.`;
+  const html = `<p class="cauldron-words">${escapeHtml(prompt)}</p>`;
 
   // Return both human HTML and functional data for spells/agents/beats
-  return { html: combinationHtml + crystallizationHtml, functional: functionalMix };
+  return { html, functional: functionalMix };
 }
 
 export const refreshCauldronState = guardCall(syncCauldronState, 'cauldron:refresh');

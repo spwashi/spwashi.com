@@ -84,14 +84,13 @@ export const GESTURE_TARGET_SELECTOR = [
   '.spw-route-menu-link',
   '.spw-link-expression',
   '.spw-page-landmarks a',
-  '.cauldron-ingredient',
-  '.cauldron-ingredient-meta.cauldron-deep-link',
+  '.held-card',
+  '.held-card__from',
 ].join(', ');
 
 export const IN_PAGE_HOP_SELECTOR = [
   '.spw-page-landmarks a[href]',
-  'a.cauldron-deep-link',
-  '.cauldron-ingredient-meta.cauldron-deep-link',
+  'a.held-card__from',
 ].join(', ');
 
 export const SCROLL_RAIL_SELECTOR = '[data-spw-scroll-rail], .spw-visual-link-board__grid, .frame-grid--media';

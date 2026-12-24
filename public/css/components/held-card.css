@@ -1,0 +1,241 @@
+/* ==========================================================================
+   components/held-card.css
+   --------------------------------------------------------------------------
+   A held thing. One card, drawn by interface/cauldron/held-card.js and shown in
+   the cauldron, the satchel and on /spw/cauldron/: its picture or its mark, its
+   line whole, where it came from. The closing brace fills from the foot as a
+   reader comes back to it. One paper tag; no box inside a box.
+   ========================================================================== */
+
+.held-card {
+  --held-figure: 4.5rem;
+  position: relative;
+  display: grid;
+  grid-template: "figure line remove" 1fr "figure source returns" auto / var(--held-figure) minmax(0, 1fr) 2rem;
+  gap: 0.3rem 0.85rem;
+  padding: 0.6rem;
+  border: 1px solid var(--material-line, var(--line, rgba(14, 18, 20, 0.16)));
+  border-radius: 0.25rem;
+  background: var(--material-surface, var(--surface-strong, #fff));
+  color: var(--ink, #161c1d);
+  text-align: start;
+}
+
+/* A picture is what was kept, so it gets the room. */
+.held-card--art {
+  --held-figure: clamp(6rem, 28%, 9rem);
+}
+
+.held-card:focus-visible {
+  outline: 2px solid var(--focus-ring, currentColor);
+  outline-offset: 2px;
+}
+
+.held-card__figure {
+  grid-area: figure;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  border-radius: 0.15rem;
+  background: color-mix(in srgb, var(--ink, #161c1d) 7%, transparent);
+}
+
+.held-card__figure img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.held-card__sign {
+  color: var(--held-ink, var(--ink, #161c1d));
+  font: 600 1.7rem/1 var(--site-mono-font, monospace);
+}
+
+.held-card__sign[data-held-mark="frame"] { --held-ink: var(--op-frame-color); }
+.held-card__sign[data-held-mark="wonder"] { --held-ink: var(--op-wonder-color); }
+.held-card__sign[data-held-mark="integration"] { --held-ink: var(--op-integration-color); }
+.held-card__sign[data-held-mark="potential"] { --held-ink: var(--op-potential-color); }
+.held-card__sign[data-held-mark="action"] { --held-ink: var(--op-action-color); }
+.held-card__sign[data-held-mark="value"] { --held-ink: var(--op-value-color); }
+.held-card__sign[data-held-mark="perspective"] { --held-ink: var(--op-perspective-color); }
+.held-card__sign[data-held-mark="concept"] { --held-ink: var(--op-concept-color); }
+.held-card__sign[data-held-mark="substrate"] { --held-ink: var(--op-substrate-color); }
+
+.held-card__line {
+  grid-area: line;
+  min-inline-size: 0;
+  font: 500 0.92rem/1.4 var(--site-mono-font, monospace);
+  font-variant-ligatures: none;
+  overflow-wrap: anywhere;
+}
+
+.held-card__head {
+  white-space: nowrap;
+}
+
+.held-card__name {
+  display: block;
+  margin-block-end: 0.15rem;
+  font: 600 1.12rem/1.3 var(--site-serif-font, Georgia, serif);
+}
+
+.held-card__source {
+  grid-area: source;
+  align-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1.1ch;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.72));
+  font: 0.88rem/1.4 var(--site-sans-font, sans-serif);
+}
+
+.held-card__from {
+  color: inherit;
+}
+
+/* [line] [caption] [prompt]: the same picture, written for what it is wanted for.
+   [turn]: its line, with one slot open to change. */
+.held-card__modes {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+}
+
+.held-card__modes > * {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink, #161c1d);
+  font: 600 0.86rem/1.2 var(--site-mono-font, monospace);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+.held-card__modes > :is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+.held-card__returns {
+  grid-area: returns;
+  place-self: end;
+  color: transparent;
+  background: linear-gradient(to top,
+    var(--grammar-subjective-brace-color, hsl(342 48% 36%)) calc(var(--held-wound, 0) * 100%),
+    color-mix(in srgb, var(--ink, #161c1d) 24%, transparent) 0);
+  background-clip: text;
+  font: 700 1.9rem/0.9 var(--site-mono-font, monospace);
+}
+
+.held-card__remove {
+  grid-area: remove;
+  place-self: start end;
+  inline-size: 2rem;
+  block-size: 2rem;
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.72));
+  font: 1.15rem/1 var(--site-sans-font, sans-serif);
+  cursor: pointer;
+}
+
+.held-card__remove:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--ink, #161c1d) 10%, transparent);
+  color: var(--ink, #161c1d);
+}
+
+@media (pointer: coarse) {
+  .held-card__remove {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    margin: -0.4rem -0.4rem 0 0;
+  }
+
+  .held-card__modes > * {
+    min-block-size: 2.75rem;
+  }
+}
+
+/* A few laid out to try, on a page of their own. */
+.cauldron-table__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+}
+
+.cauldron-table .held-card {
+  grid-template: "figure line" 1fr "figure source" auto "put put" auto / var(--held-figure) minmax(0, 1fr);
+}
+
+/* Its room is held before the button arrives, so nothing moves when it does. */
+@media (scripting: enabled) {
+  .cauldron-table .held-card:not(:has(.held-card__put)) {
+    padding-block-end: calc(0.6rem + 0.3rem + 2.75rem);
+  }
+}
+
+.held-card__put {
+  grid-area: put;
+  min-block-size: 2.75rem;
+}
+
+.cauldron-table__line {
+  max-inline-size: none;
+}
+
+.cauldron-table__line code {
+  overflow-wrap: anywhere;
+}
+
+/* The small one, on a shelf. */
+.held-piece {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--ink, #161c1d);
+  text-decoration: none;
+}
+
+.held-piece .held-card__figure {
+  grid-area: auto;
+}
+
+.held-piece .held-card__sign {
+  font-size: 1.1rem;
+}
+
+.held-piece__line {
+  min-inline-size: 0;
+  white-space: normal;
+  font: 500 0.85rem/1.35 var(--site-mono-font, monospace);
+  font-variant-ligatures: none;
+  overflow-wrap: anywhere;
+}
+
+.held-piece--next .held-piece__line {
+  font: 0.95rem/1.4 var(--site-sans-font, sans-serif);
+}
+
+a.held-piece:is(:hover, :focus-visible) .held-piece__line {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (forced-colors: active) {
+  .held-card__returns {
+    background: none;
+    color: CanvasText;
+  }
+}

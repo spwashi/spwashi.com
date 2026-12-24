@@ -8,7 +8,6 @@ import {
   readImageIngredient,
   readVariantIngredient,
   rememberVariantSelection,
-  renderImageIngredientMarkup,
   resolveImageThumb,
 } from '../../public/js/interface/cauldron/image-ingredient.js';
 
@@ -132,15 +131,6 @@ test('thumbs resolve only to a tier known to exist', () => {
   const scaffold = `${GROK}-lattice`;
   assert.equal(resolveImageThumb({ stem: scaffold, tier: 'display' }, new Set([`${scaffold}-display.webp`])), `${scaffold}-display.webp`);
   assert.equal(resolveImageThumb({ key: 'no-stem' }), null);
-});
-
-test('the chip markup draws a lazy thumb and a labelled provenance mark', () => {
-  const html = renderImageIngredientMarkup({ key: 'folio-bone-box-launch', stem: FOLIO, tier: 'thumb' });
-  assert.match(html, /class="spw-cauldron-ingredient__thumb"[^>]*alt=""[^>]*loading="lazy"[^>]*decoding="async"[^>]*width="28" height="28"/);
-  assert.match(html, /class="spw-cauldron-ingredient__provenance spw-cauldron-ingredient__provenance--original"[^>]*aria-label="Original artwork, scan of folio-bone-box-launch"[^>]*>\*</);
-  const grok = renderImageIngredientMarkup({ key: 'ornament-scaffold', stem: GROK });
-  assert.match(grok, /aria-label="Generated with Grok Imagine"[^>]*>~</);
-  assert.equal(renderImageIngredientMarkup(null), '');
 });
 
 test('a capture inside a selected variant names the variant and the edge it came from', () => {

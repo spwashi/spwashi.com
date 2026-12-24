@@ -153,7 +153,7 @@ export const CAULDRON_VESSEL_KEY = 'spw:cauldron-vessel';
 /** Open set. Spw register is default; named demos remain supported for stored preferences. */
 export const CAULDRON_VESSELS = Object.freeze({
   register: {
-    kicker: 'Spw register · held across pages',
+    kicker: 'What you are holding',
     expression: '$cauldron{ hold; relate; carry }',
     mix: '!compose',
     plant: '^save',
@@ -319,12 +319,10 @@ export function computeCauldronPhase(ingredients = []) {
 }
 
 export function getCauldronStatusCopy(count, phase) {
-  // One next move per state. The count and held expressions live in the Spw
-  // register line above (interface/cauldron/live-expression.js).
-  if (phase === 'empty') return 'Hold a highlighted term or expression on any page to collect it here.';
-  if (phase === 'primed') return 'One held. Add a second to compare, sequence, or compose — or carry this line directly.';
-  if (phase === 'mixing') return 'Choose a relation form or compose these two, then carry to canvas, quest, or parser.';
-  return `${count} held. Switch relation form, compose, or carry the line directly.`;
+  // One next move per state; the cards say what is held, the line says how it joins.
+  if (phase === 'empty') return 'Press and hold a marked word on any page, and it comes here with you.';
+  if (phase === 'primed') return 'Hold one more thing and the two make a line.';
+  return `${count} things, one line. Pick how it joins, then take it with you.`;
 }
 
 export function countPrimeableSources() {

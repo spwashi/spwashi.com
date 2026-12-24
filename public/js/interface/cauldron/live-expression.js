@@ -44,6 +44,11 @@ export const EXPRESSION_FORMS = Object.freeze({
   apply: Object.freeze({ prefix: '!', operator: 'action', open: '{', close: '}', joiner: ' ~> ', word: 'applying', hint: 'directed path' }),
 });
 
+/** The joiner a reader picked in the panel; side by side until they do. */
+export function readJoin(doc = globalThis.document) {
+  return doc?.querySelector?.('input[name="cauldron-join"]:checked')?.value || 'connect';
+}
+
 const MAX_PARTS = 6;
 const MAX_WHOLE = 96;
 const SPW_SHAPE = /[{}[\]<>()]/;
@@ -138,6 +143,35 @@ export function composeLiveExpression(ingredients = [], { mixed = false, intent 
   };
 }
 
+/** A held part, its mark kept beside the word it marks when the line wraps. */
+function partNodes(part, doc) {
+  const head = /^[^\w\s]{1,2}\w{1,16}/.exec(part)?.[0] || '';
+  if (!head) return [doc.createTextNode(part)];
+  const kept = doc.createElement('span');
+  kept.className = 'held-card__head';
+  kept.textContent = head;
+  return [kept, doc.createTextNode(part.slice(head.length))];
+}
+
+/** The inside of the line with each joiner in its own span, so the choice can be seen working. */
+function joinedNodes({ inner, parts, joiner }, doc) {
+  const nodes = [];
+  let at = 0;
+  parts.forEach((part) => {
+    const start = inner.indexOf(part, at);
+    if (start > at) {
+      const join = doc.createElement('span');
+      join.className = 'cauldron-line__join';
+      join.textContent = inner.slice(at, start);
+      nodes.push(join);
+    }
+    nodes.push(...partNodes(part, doc));
+    at = start + part.length;
+  });
+  if (at < inner.length) nodes.push(doc.createTextNode(inner.slice(at)));
+  return joiner ? nodes : [doc.createTextNode(inner)];
+}
+
 export function renderLiveExpression(ingredients = [], options = {}, doc = document) {
   const expression = composeLiveExpression(ingredients, options);
   doc.querySelectorAll('[data-cauldron-live-expression]').forEach((host) => {
@@ -156,7 +190,7 @@ export function renderLiveExpression(ingredients = [], options = {}, doc = docum
     }
     if (openNode && openNode.textContent !== expression.open) openNode.textContent = expression.open;
     if (closeNode && closeNode.textContent !== expression.close) closeNode.textContent = expression.close;
-    if (parts.textContent !== expression.inner) parts.textContent = expression.inner;
+    if (parts.textContent !== expression.inner) parts.replaceChildren(...joinedNodes(expression, doc));
     host.title = expression.label;
   });
   // The line travels: to factshift.center's canvas, spw.quest's pivot,

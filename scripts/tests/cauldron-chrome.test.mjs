@@ -63,7 +63,7 @@ test('modal preserves the live vessel, holds open through updates, and restores 
     body: new PaletteNode(), documentElement: new PaletteNode(),
     createElement: () => dialog,
     createComment: () => new PaletteNode(),
-    querySelector: (selector) => selector === '.spw-cauldron-chip' ? chip : host,
+    querySelector: (selector) => selector === '.spw-cauldron-chip' ? chip : selector.includes('cauldron-table') ? null : host,
     querySelectorAll: () => [host],
   };
   try {

@@ -725,7 +725,9 @@ function createInspector() {
   const panel = document.createElement('div');
   const title = document.createElement('h2');
   const place = document.createElement('p');
-  const summary = document.createElement('p');
+  const held = document.createElement('div');
+  const tools = document.createElement('details');
+  const toolsName = document.createElement('summary');
   const actions = document.createElement('div');
   const copy = document.createElement('button');
   const copySpw = document.createElement('button');
@@ -781,8 +783,14 @@ function createInspector() {
   place.dataset.spwStateInspectorPlace = '';
   place.textContent = formatSatchelPlace({ route: window.location?.pathname || '/' });
 
-  summary.className = 'spw-state-inspector__summary';
-  summary.textContent = 'This section as Spw, then temporary view settings.';
+  // What you are carrying comes first. It is drawn by the cauldron's own card.
+  held.className = 'spw-state-inspector__held';
+  held.dataset.spwStateInspectorHeld = '';
+  held.innerHTML = HELD_EMPTY;
+
+  // The page's tools are for looking under the page; they fold behind one word.
+  tools.className = 'spw-state-inspector__tools';
+  toolsName.textContent = 'page tools';
 
   actions.className = 'spw-state-inspector__actions';
   TOGGLES.forEach((config) => actions.append(createToggleButton(config)));
@@ -801,8 +809,8 @@ function createInspector() {
   gatherSpw.className = 'spw-chip';
   gatherSpw.dataset.spwStateInspectorGather = 'true';
   gatherSpw.dataset.spwOperator = 'potential';
-  gatherSpw.textContent = '~ gather';
-  gatherSpw.title = 'Add this room expression to the cauldron';
+  gatherSpw.textContent = '~ put this in';
+  gatherSpw.title = "Put this section's line in the cauldron";
   gatherSpw.hidden = true;
 
   openCauldronBtn.type = 'button';
@@ -811,8 +819,8 @@ function createInspector() {
   openCauldronBtn.dataset.spwOperator = 'integration';
   openCauldronBtn.setAttribute('aria-haspopup', 'dialog');
   openCauldronBtn.setAttribute('aria-controls', 'spw-cauldron-dialog');
-  openCauldronBtn.textContent = '^ cauldron';
-  openCauldronBtn.title = 'Open the cauldron register';
+  openCauldronBtn.textContent = '^ open cauldron';
+  openCauldronBtn.title = 'See what you hold together, as one line';
 
   // First offer: the page's own Spw. A visitor rarely arrives holding a line,
   // so the satchel hands over the one nearest the middle of the screen, ready
@@ -831,7 +839,7 @@ function createInspector() {
     link.rel = 'noopener';
     link.hidden = true;
   }
-  spwRow.append(spwLine, gatherSpw, openCauldronBtn, copySpw, pivotLink, buildLink, canvasLink);
+  spwRow.append(spwLine, gatherSpw, copySpw, pivotLink, buildLink, canvasLink);
 
   close.type = 'button';
   close.className = 'spw-chip';
@@ -879,7 +887,8 @@ function createInspector() {
   shareNote.textContent = 'Expand to build a link. Offer to cauldron joins spells/collectibles.';
   shareHost.append(shareKicker, shareNote);
 
-  panel.append(title, place, summary, spwRow, actions, shareHost, positionActions, copy, close, status);
+  tools.append(toolsName, place, actions, shareHost, positionActions, copy);
+  panel.append(title, held, openCauldronBtn, spwRow, tools, close, status);
   satchelEl.append(launch, panel);
   return satchelEl;
 }
@@ -1001,6 +1010,29 @@ function readPageLine() {
   };
 }
 
+const HELD_EMPTY = '<p>Nothing held yet. Press and hold a marked word on any page and it comes with you.</p>';
+const HELD_SHOWN = 4;
+
+/** The newest things held, each a way back to where it was found. */
+async function syncHeldShelf(root) {
+  const shelf = root.querySelector('[data-spw-state-inspector-held]');
+  if (!(shelf instanceof HTMLElement)) return;
+  if (!readHeldCount()) {
+    if (shelf.querySelector('.held-piece')) shelf.innerHTML = HELD_EMPTY;
+    delete shelf.dataset.heldShown;
+    return;
+  }
+  const [{ heldPiece }, { getCauldron }] = await Promise.all([
+    import('/public/js/interface/cauldron/held-card.js'),
+    import('/public/js/semantic/cauldron/storage.js'),
+  ]).catch(() => [{}, {}]);
+  if (!heldPiece) return;
+  const markup = getCauldron().slice(-HELD_SHOWN).reverse().map((item) => heldPiece(item)).join('');
+  if (shelf.dataset.heldShown === markup) return;
+  shelf.dataset.heldShown = markup;
+  shelf.innerHTML = markup;
+}
+
 function syncPageLine(root) {
   const { line, name } = readPageLine();
   const code = root.querySelector('[data-spw-state-inspector-line]');
@@ -1015,8 +1047,9 @@ function syncPageLine(root) {
   const heldCount = readHeldCount();
   const cauldronButton = root.querySelector('[data-spw-state-inspector-cauldron]');
   if (cauldronButton instanceof HTMLButtonElement) {
-    cauldronButton.textContent = heldCount > 0 ? `* cauldron (${heldCount})` : '^ cauldron';
+    cauldronButton.textContent = heldCount > 1 ? `^ see all ${heldCount} as one line` : '^ open cauldron';
   }
+  syncHeldShelf(root);
   const placeNode = root.querySelector('[data-spw-state-inspector-place]');
   if (placeNode instanceof HTMLElement) {
     const htmlData = document.documentElement?.dataset || {};

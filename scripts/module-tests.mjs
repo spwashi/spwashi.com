@@ -39,6 +39,7 @@ export const MODULE_TEST_FILES = Object.freeze([
   'scripts/tests/has-subtree-invalidation.test.mjs',
   'scripts/tests/cauldron-live-expression.test.mjs',
   'scripts/tests/home-seat-line.test.mjs',
+  'scripts/tests/cauldron-held-card.test.mjs',
   'scripts/tests/cauldron-tape.test.mjs',
   'scripts/tests/care-handle.test.mjs',
   'scripts/tests/care-workbook.test.mjs',

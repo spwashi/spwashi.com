@@ -393,10 +393,6 @@
   .site-footer__nav-links {
     gap: 0.28rem 0.34rem;
   }
-
-  .site-footer__cauldron-ingredients {
-    flex-wrap: wrap;
-  }
 }
 
 @media (max-width: 26.25rem) {
@@ -431,67 +427,6 @@
   }
 }
 
-/* Richer cauldron ingredient list — supports the force-gathering / emergence model */
-.site-footer__cauldron-ingredients {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.22rem 0.3rem;
-  margin: 0.3rem 0 0.15rem;
-  font-size: 0.71rem;
-  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-  align-items: flex-end; /* buttons/actions at bottom of footer cauldron layout */
-}
-
-/* Partial payload clusters reuse ornament cluster, compacted for footer chrome. */
-.site-footer__cauldron-ingredients .spw-ornament-cluster {
-  flex: 1 1 100%;
-  align-items: flex-end;
-  gap: 0.22rem 0.3rem;
-  padding: 0.18rem 0.28rem 0.22rem;
-  background: color-mix(in srgb, var(--ornament-local-accent, var(--component-accent, var(--teal))) 7%, transparent);
-}
-
-.site-footer__cauldron-ingredients .spw-ornament-cluster .spw-ornament-kicker {
-  flex: 1 0 100%;
-  font-size: 0.58rem;
-  letter-spacing: 0.05em;
-}
-
-.site-footer__cauldron-ingredients .spw-ornament-cluster .cauldron-ingredient {
-  margin: 0;
-}
-
-.site-footer__cauldron-status {
-  margin: 0.18rem 0 0;
-  max-inline-size: 58ch;
-  color: color-mix(in srgb, var(--ink-soft, rgba(14, 18, 20, 0.72)) 86%, var(--component-accent, var(--active-op-color, var(--teal))) 14%);
-  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-  font-size: var(--text-size-2xs, 0.72rem);
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-
-/* Compact instruction link for footer cauldron discoverability (links to palettes hooks section with contract/demo/learnability text).
-   Small, inline, doesn't disrupt the status reflection of state. */
-.site-footer__cauldron-status .cauldron-instruction-link {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.78em;
-  opacity: 0.75;
-  text-decoration: underline;
-  margin-inline-start: 0.35em;
-  white-space: nowrap;
-}
-
-.site-footer__cauldron-availability {
-  display: inline;
-  color: color-mix(in srgb, var(--ink-muted, rgba(14,18,20,0.58)) 84%, var(--component-accent, var(--active-op-color, var(--teal))) 16%);
-}
-.site-footer__cauldron-status .cauldron-instruction-link:hover,
-.site-footer__cauldron-status .cauldron-instruction-link:focus {
-  opacity: 1;
-}
-
 /* Improved footer cauldron layout: status + ingredients flex container with actions (clear etc) bottom-aligned; resonates with .spw-cauldron-footer pattern for cards. Better ergonomics, visual grouping for learnability of collection state. */
 .site-footer__cauldron {
   display: flex;
@@ -510,65 +445,13 @@
   border-color: color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 18%, var(--footer-panel-line));
 }
 
-.site-footer__cauldron .site-footer__cauldron-status + .site-footer__cauldron-ingredients {
-  margin-top: 0.1rem;
-}
-
 .site-footer__cauldron[data-spw-cauldron-state~="phase:empty"] {
   opacity: 0.88;
-}
-
-.site-footer__cauldron[data-spw-cauldron-state~="phase:empty"] .site-footer__cauldron-actions .spw-chip:not([data-spw-cauldron-action="clear"]) {
-  opacity: 0.42;
 }
 
 .site-footer__cauldron[data-spw-cauldron-state~="phase:spell-ready"] {
   border-color: color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 28%, var(--footer-panel-line));
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 16%, transparent);
-}
-
-.site-footer__spell-preview {
-  display: grid;
-  gap: 0.12rem;
-  padding: 0.48rem 0.58rem;
-  border: 1px solid color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 18%, transparent);
-  border-radius: calc(var(--shape-control, 0.78rem) - 0.18rem);
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 9%, transparent), transparent 72%),
-    color-mix(in srgb, var(--surface-strong, #fff) 92%, transparent);
-  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-}
-
-.site-footer__spell-preview[hidden] {
-  display: none;
-}
-
-.site-footer__spell-preview-meta,
-.site-footer__spell-preview-path {
-  margin: 0;
-}
-
-.site-footer__spell-preview-meta {
-  color: var(--ink-muted, rgba(14, 18, 20, 0.58));
-  font-size: var(--text-size-2xs, 0.72rem);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.site-footer__spell-preview-path {
-  color: var(--ink, rgba(14, 18, 20, 0.92));
-  font-size: var(--text-size-xs, 0.82rem);
-  overflow-wrap: anywhere;
-  letter-spacing: 0.01em;
-  transition: color var(--spw-control-transition-fast, 120ms ease);
-}
-
-.site-footer__spell-preview[data-spw-spell-state="draft"] .site-footer__spell-preview-meta {
-  color: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 58%, var(--component-accent, var(--active-op-color, var(--teal))) 42%);
-}
-
-.site-footer__cauldron[data-spw-cauldron-state~="phase:spell-ready"] .site-footer__spell-preview {
-  border-color: color-mix(in srgb, var(--op-action-color, var(--teal-deep)) 28%, transparent);
 }
 
 /* Visual state reflection on footer cauldron (phase axis of data-spw-cauldron-state from computeCauldronPhase + sync).
@@ -584,256 +467,15 @@
   opacity: 0.85;
 }
 
-/* Cauldron ingredients — styled as inspectable semantic chips using shared tokens */
-.cauldron-ingredient {
-  --cauldron-chip-bg: color-mix(in oklab, var(--surface-strong, #fff) 94%, var(--component-accent, var(--active-op-color, var(--teal))) 6%);
-  --cauldron-chip-border: color-mix(in oklab, var(--component-accent, var(--active-op-color, var(--teal))) 16%, var(--line, rgba(14,18,20,0.14)) 84%);
-  --cauldron-chip-ink: var(--ink-soft, rgba(14, 18, 20, 0.72));
-
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spw-control-gap, 0.28rem);
-  min-height: var(--spw-control-min-height, 2.15rem);
-  padding: var(--spw-control-padding-block, 0.26rem) calc(var(--spw-control-padding-inline, 0.68rem) * 0.7);
-  border: 1px solid var(--cauldron-chip-border);
-  border-radius: var(--spw-control-radius, var(--shape-control, 0.78rem));
-  background: var(--cauldron-chip-bg);
-  color: var(--cauldron-chip-ink);
-  font-size: var(--text-size-chip, 0.82rem);
-  line-height: var(--spw-control-line-height, 1.08);
-  white-space: nowrap;
-  transition:
-    background-color var(--spw-control-transition-fast),
-    border-color var(--spw-control-transition-fast),
-    color var(--spw-control-transition-fast),
-    box-shadow var(--spw-control-transition-base),
-    transform var(--spw-control-transition-fast);
-  cursor: grab;
-  touch-action: manipulation;
-  position: relative;
-}
-
-/* Primed / state reflection on individual cauldron ingredients (data-spw-ingredient-primed from gesture).
-   Enhances state UX visibility in footer: primed ones "glow" with the action color to reflect the charged origin.
-   Improves discoverability of the primed containment concept without extra elements. */
-.cauldron-ingredient[data-spw-ingredient-primed] {
-  --cauldron-chip-border: color-mix(in srgb, var(--active-op-color, var(--teal)) 32%, var(--line));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--active-op-color, var(--teal)) 14%, transparent);
-}
-
-.cauldron-ingredient[data-spw-deep-link*="#"] {
-  --cauldron-chip-border: color-mix(in oklab, var(--op-ref-color, #4f7fbf) 30%, var(--line, rgba(14,18,20,0.14)) 70%);
-
-  box-shadow:
-    inset 2px 0 0 color-mix(in srgb, var(--op-ref-color, #4f7fbf) 24%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--op-ref-color, #4f7fbf) 10%, transparent);
-}
-
-/* Make cauldron ingredients feel like true "ingredients" — clear prime/gather affordance */
-.cauldron-ingredient::before {
-  content: "⟐";
-  font-size: 0.7em;
-  opacity: 0.5;
-  margin-right: -0.1em;
-}
-
-.cauldron-ingredient[data-spw-ingredient-primed="true"] {
-  --cauldron-chip-border: color-mix(in oklab, var(--component-accent, var(--active-op-color, var(--teal))) 38%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 22%, transparent);
-  transform: translateY(-0.5px);
-}
-
-/* Device optimization for cauldron ingredients (larger comfortable tap targets on narrow viewports) */
-@media (max-width: 45rem) {
-  .cauldron-ingredient {
-    min-height: 2.4rem;
-    padding: 0.32rem 0.55rem;
-    font-size: 0.78rem;
-  }
-  .cauldron-ingredient-remove {
-    min-width: 1.6rem;
-    min-height: 1.6rem;
-  }
-}
-
-.cauldron-ingredient:hover,
-.cauldron-ingredient:focus-visible {
-  --cauldron-chip-bg: color-mix(in oklab, var(--surface-strong, #fff) 90%, var(--component-accent, var(--active-op-color, var(--teal))) 10%);
-  --cauldron-chip-border: color-mix(in oklab, var(--component-accent, var(--active-op-color, var(--teal))) 28%, transparent);
-  color: var(--ink, rgba(14, 18, 20, 0.92));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 18%, transparent);
-  transform: translateY(-1px);
-}
-
-/* Cauldron locality: ingredients can be scoped to a cognitive container for more natural, local gathering/reset cycles */
-[data-spw-cognitive-container] .cauldron-ingredient {
-  font-size: 0.68rem;
-  min-height: 1.9rem;
-}
-
-[data-spw-cognitive-container] .site-footer__cauldron-ingredients {
-  gap: 0.18rem 0.24rem;
-}
-
-.cauldron-ingredient:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 40%, transparent);
-  outline-offset: 1px;
-}
-
-.cauldron-ingredient[data-spw-ingredient-inspect="active"] {
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 35%, transparent);
-}
-
-.cauldron-ingredient-op {
-  font-weight: 700;
-  color: var(--active-op-color, var(--component-accent, var(--teal)));
-  opacity: 0.9;
-  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-}
-
-.cauldron-ingredient-expr {
-  max-width: 18ch;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-}
-
-.cauldron-ingredient-meta-group {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.2rem;
-  opacity: 0.7;
-  font-size: 0.72em;
-}
-
-.cauldron-ingredient-meta,
-.cauldron-origin {
-  padding: 0.05rem 0.35rem;
-  border-radius: var(--radius-pill, 999px);
-  background: color-mix(in srgb, var(--line, rgba(14,18,20,0.14)) 12%, transparent);
-  font-size: 0.68em;
-  letter-spacing: 0.02em;
-}
-
-.cauldron-origin {
-  font-style: italic;
-  opacity: 0.65;
-}
-
-.cauldron-ingredient-meta.cauldron-deep-link {
-  border: 1px solid color-mix(in srgb, var(--op-ref-color, #4f7fbf) 22%, transparent);
-  background: color-mix(in srgb, var(--op-ref-color, #4f7fbf) 8%, transparent);
-  color: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 78%, var(--op-ref-color, #4f7fbf) 22%);
-  font-weight: 700;
-}
-
-/* The provenance chip became a real anchor when ingredients gained route
-   provenance — it used to be an inert <span> naming the kind of link it held
-   ("hash anchor") rather than the place. As a link it needs the chip's own
-   colour rather than the user-agent's, and it needs to be reachable and
-   obviously focused, since it is now the way back to where a fragment was
-   gathered. The underline is held back until interaction so a row of six
-   provenance chips does not read as a wall of rules. */
-a.cauldron-ingredient-meta.cauldron-deep-link {
-  text-decoration: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-}
-
-a.cauldron-ingredient-meta.cauldron-deep-link:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-  border-color: color-mix(in srgb, var(--op-ref-color, #4f7fbf) 48%, transparent);
-}
-
 /* --focus-ring is a box-shadow value (tokens/core.css), so `outline:
    var(--focus-ring, ...)` substituted to `outline: 0 0 0 3px rgba(...)` — not a
    valid outline. The fallback could not rescue it either, since the variable is
    defined and a fallback only applies when it is not, so the declaration was
    dropped at computed-value time and this link had no focus ring at all. Use
    the outline tokens, which is what the reset uses. */
-a.cauldron-ingredient-meta.cauldron-deep-link:focus-visible {
-  outline: 2px solid var(--focus-ring-color, var(--teal, #008080));
-  outline-offset: 2px;
-}
 
 /* Coarse pointers get a real target. Applied as padding and min-height on the
    chip alone so the surrounding meta row keeps its density on fine pointers. */
-@media (pointer: coarse) {
-  a.cauldron-ingredient-meta.cauldron-deep-link {
-    min-block-size: 44px;
-    padding-inline: 0.6rem;
-  }
-}
-
-/* Further cauldron UX polish for funding/self-imagination tranche:
-   Ingredients carrying character-capacity or budgeting origin get a subtle, inspectable accent.
-   This makes the "trace changes and wonder about variants" path from budgeting/character tools
-   immediately visible in the memory garden without adding rules, chrome, or cognitive load.
-   Powerusers can query [data-spw-origin*="budgeting"] or [data-spw-wonder="character-capacity"].
-   Scoped, additive, respects existing meta styles and locality. */
-.cauldron-ingredient[data-spw-origin*="budgeting"],
-.cauldron-ingredient[data-spw-wonder="character-capacity"],
-.cauldron-ingredient[data-spw-origin*="character"] {
-  --cauldron-chip-border: color-mix(in oklab, var(--op-object-color, #c48a28) 28%, var(--cauldron-chip-border, currentColor) 72%);
-}
-.cauldron-ingredient[data-spw-wonder="character-capacity"] .cauldron-origin,
-.cauldron-ingredient[data-spw-origin*="character"] .cauldron-origin {
-  font-weight: 600;
-  opacity: 0.82;
-}
-
-/* Deeper higher-order dimension rendering in cauldron (from budgeting macros + resource modeling).
-   Keeps the memory garden as a first-class viewer for complex, shareable, higher-order models.
-   Small, scoped, additive — reuses existing meta chip aesthetics. */
-.cauldron-dimension-chip {
-  padding: 0.05rem 0.3rem;
-  border-radius: 0.25rem;
-  background: color-mix(in oklab, var(--op-object-color, #c48a28) 12%, transparent);
-  font-size: 0.65em;
-  margin-right: 0.15rem;
-}
-.cauldron-ingredient-meta.cauldron-dimensions {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.1rem;
-}
-
-.cauldron-primed {
-  border: 1px dashed color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 32%, transparent);
-  background: color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 10%, transparent);
-  color: color-mix(in srgb, var(--ink, rgba(14, 18, 20, 0.92)) 78%, var(--component-accent, var(--active-op-color, var(--teal))) 22%);
-  font-weight: 700;
-}
-
-.cauldron-ingredient-remove {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  opacity: 0.5;
-  font-size: 1.05em;
-  line-height: 1;
-  cursor: pointer;
-  padding: 0 0.15rem;
-  border-radius: var(--radius-pill, 999px);
-  transition: opacity var(--spw-control-transition-fast), color var(--spw-control-transition-fast);
-  align-self: flex-end; /* button alignment at bottom of cauldron chip / footer layout */
-  min-width: 1.5rem;
-  min-height: 1.5rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cauldron-ingredient-remove:hover,
-.cauldron-ingredient-remove:focus-visible {
-  opacity: 1;
-  color: var(--danger, #9d2f2f);
-  background: color-mix(in srgb, var(--danger, #9d2f2f) 12%, transparent);
-}
 
 /* Consistent disabled state for cauldron controls (mix/clear use .spw-chip) */
 .site-footer__cauldron button[disabled],
@@ -843,86 +485,9 @@ a.cauldron-ingredient-meta.cauldron-deep-link:focus-visible {
   filter: saturate(0.6);
 }
 
-/* Improve footer cauldron layout and action buttons for better visual ergonomics and learnability.
-   Actions in a responsive flex wrap (2-col on narrow like screenshot, more on wide).
-   Soft, cohesive pill styling to match the "Memory Garden" presentation in reference views (light bg, subtle borders, consistent with operator-chip but tuned for cauldron context).
-   Buttons have good tap targets, left-aligned operator+label for scannability, hover feedback.
-   The row uses gap for breathing room; on wider viewports they can breathe more or wrap cleanly.
-   Ties to learnability (clear actions with operators), configurable (the actions themselves are the "verbs" for feedback level of engagement with the garden).
-*/
-.site-footer__cauldron-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin-top: 0.35rem;
-}
-.site-footer__cauldron-actions .spw-chip {
-  flex: 1 1 calc(50% - 0.125rem);
-  min-height: 2.1rem;
-  padding: 0.28rem 0.55rem;
-  font-size: 0.78rem;
-  justify-content: flex-start;
-  background: color-mix(in srgb, var(--surface-strong, #f8f5f0) 96%, var(--component-accent, var(--active-op-color, #2a6b6b)) 4%);
-  border: 1px solid color-mix(in srgb, var(--line, rgba(0,0,0,0.1)) 40%, transparent);
-  color: color-mix(in srgb, var(--ink, #222) 85%, var(--component-accent, #2a6b6b) 15%);
-  border-radius: 10px;
-  box-shadow: none;
-  transition: transform 80ms, background 80ms, border-color 80ms, color 80ms;
-}
-
-.site-footer__cauldron-actions .spw-chip[data-spw-action-tier="primary"] {
-  flex-basis: 100%;
-  justify-content: center;
-  font-weight: 800;
-  background: color-mix(in srgb, var(--surface-strong, #f8f5f0) 82%, var(--component-accent, var(--active-op-color, #2a6b6b)) 18%);
-  border-color: color-mix(in srgb, var(--component-accent, #2a6b6b) 34%, transparent);
-}
-
-.site-footer__cauldron-actions .spw-chip[data-spw-action-tier="cleanup"] {
-  flex-grow: 0;
-  opacity: 0.72;
-}
-
-.site-footer__cauldron-actions .spw-chip[data-spw-action-tier="output"] {
-  border-style: dashed;
-  border-color: color-mix(in srgb, var(--op-object-color, #c48a28) 30%, transparent);
-}
-
-.site-footer__cauldron[data-spw-cauldron-state~="phase:empty"] .spw-chip[data-spw-action-tier="primary"],
-.site-footer__cauldron[data-spw-cauldron-state~="phase:primed"] .spw-chip[data-spw-action-tier="primary"] {
-  background: color-mix(in srgb, var(--surface-strong, #f8f5f0) 97%, transparent);
-  border-color: color-mix(in srgb, var(--line, rgba(0,0,0,0.1)) 42%, transparent);
-  color: color-mix(in srgb, var(--ink-soft, #555) 68%, transparent);
-}
-.site-footer__cauldron-actions .spw-chip:hover:not(:disabled),
-.site-footer__cauldron-actions .spw-chip:focus-visible:not(:disabled) {
-  background: color-mix(in srgb, var(--surface-strong, #f8f5f0) 90%, var(--component-accent, #2a6b6b) 10%);
-  border-color: color-mix(in srgb, var(--component-accent, #2a6b6b) 25%, transparent);
-  color: var(--ink, #111);
-  transform: translateY(-1px);
-}
-
-.site-footer__cauldron[data-spw-cauldron-state~="phase:primed"] .spw-chip[data-spw-action-tier="primary"]:not(:disabled),
 .site-footer__cauldron[data-spw-cauldron-discoverability="compose-next"] .spw-chip[data-spw-cauldron-action="mix"]:not(:disabled) {
   border-color: color-mix(in srgb, var(--component-accent, #2a6b6b) 38%, transparent);
   color: color-mix(in srgb, var(--ink, #111) 78%, var(--component-accent, #2a6b6b) 22%);
-}
-@media (min-width: 40rem) {
-  .site-footer__cauldron-actions .spw-chip {
-    flex: 0 1 auto;
-    min-width: 7.5rem;
-  }
-}
-
-/* Lifecycle phases for memory gardening (additive, respects existing layers) */
-.cauldron-ingredient[data-spw-ingredient-phase="mature"] {
-  opacity: 0.78;
-  filter: saturate(0.75);
-}
-.cauldron-ingredient[data-spw-ingredient-phase="decayed"] {
-  opacity: 0.55;
-  text-decoration: line-through;
-  filter: grayscale(0.6) saturate(0.4);
 }
 
 .site-footer__cauldron[data-spw-cauldron-garden-phase="mature"],
@@ -941,12 +506,6 @@ html[data-spw-cauldron-candidate-visibility="prominent"] {
   --cauldron-highlight: color-mix(in srgb, var(--active-op-color, var(--teal)) 28%, transparent);
   --region-jump-target: color-mix(in srgb, var(--active-op-color, var(--teal)) 24%, transparent);
 }
-html[data-spw-cauldron-candidate-visibility="prominent"] .cauldron-ingredient,
-[data-spw-cauldron-candidate-visibility="prominent"] .cauldron-ingredient {
-  --cauldron-chip-bg: color-mix(in oklab, var(--surface-strong, #fff) 80%, var(--component-accent, var(--active-op-color, var(--teal))) 20%);
-  --cauldron-chip-border: color-mix(in oklab, var(--component-accent, var(--active-op-color, var(--teal))) 35%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--component-accent, var(--active-op-color, var(--teal))) 25%, transparent);
-}
 html[data-spw-cauldron-candidate-visibility="balanced"] {
   --cauldron-candidate-wash: color-mix(in srgb, var(--active-op-color, var(--teal)) 10%, transparent);
   --spell-candidate-wash: color-mix(in srgb, var(--active-op-color, var(--teal)) 7%, transparent);
@@ -955,12 +514,6 @@ html[data-spw-cauldron-candidate-visibility="subtle"] {
   --cauldron-candidate-wash: transparent;
   --spell-candidate-wash: transparent;
   --cauldron-highlight: transparent;
-}
-html[data-spw-cauldron-candidate-visibility="subtle"] .cauldron-ingredient,
-[data-spw-cauldron-candidate-visibility="subtle"] .cauldron-ingredient {
-  --cauldron-chip-bg: color-mix(in oklab, var(--surface-strong, #fff) 98%, var(--component-accent, var(--active-op-color, var(--teal))) 2%);
-  --cauldron-chip-border: color-mix(in oklab, var(--component-accent, var(--active-op-color, var(--teal))) 8%, transparent);
-  opacity: 0.82;
 }
 /* Spell candidates (primed living terms, charged interactables) differentially visible in prominent mode */
 html[data-spw-cauldron-candidate-visibility="prominent"] [data-spw-ingredient-primed],
@@ -1015,58 +568,6 @@ html[data-spw-cauldron-candidate-visibility="subtle"] .spw-living-term[data-spw-
 
 :root[data-spw-active-layers~="enhancement"] :where(.site-header, body > header) {
   --spw-header-opacity-local: 0.98;
-}
-
-/* Structures that help the learner stay with the actual combination
-   rather than over-valuing any single mnemonic */
-.cauldron-combination-record {
-  margin-bottom: 0.75rem;
-  padding: 0.5rem 0.6rem;
-  border: 1px solid color-mix(in srgb, var(--spw-shell-chrome-line-local) 65%, transparent);
-  border-radius: 6px;
-  background: color-mix(in oklab, var(--surface, rgba(255,255,255,0.65)) 96%, transparent);
-}
-
-.cauldron-section-label {
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  opacity: 0.65;
-  margin: 0 0 0.35rem;
-}
-
-.cauldron-crystallization {
-  padding-top: 0.5rem;
-  border-top: 1px dashed color-mix(in srgb, var(--line, rgba(14,18,20,0.14)) 70%, transparent);
-}
-
-/* Subtle visual reflection of the suggested cast liminality (deeper projection of semantics into the UI) */
-.cauldron-crystallization[data-spw-liminality="deep"] {
-  border-left: 3px solid color-mix(in srgb, var(--semantic-accent, var(--component-accent)) 35%, transparent);
-}
-.cauldron-crystallization[data-spw-liminality="nested"] {
-  border-left: 2px solid color-mix(in srgb, var(--semantic-accent, var(--component-accent)) 25%, transparent);
-}
-
-.cauldron-mnemonic-note,
-.cauldron-test-prompt {
-  font-size: 0.72rem;
-  opacity: 0.75;
-  margin: 0.35rem 0;
-}
-
-.cauldron-mnemonic {
-  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
-  background: color-mix(in srgb, var(--surface-strong) 90%, transparent);
-  padding: 0.4rem 0.55rem;
-  border-radius: 4px;
-  white-space: pre-wrap;
-}
-
-.cauldron-plus {
-  opacity: 0.5;
-  margin: 0 0.2rem;
 }
 
 @media (max-width: 37.5rem) {
@@ -1157,15 +658,8 @@ html[data-spw-cauldron-candidate-visibility="subtle"] .spw-living-term[data-spw-
     letter-spacing: 0.02em;
   }
 
-  .spw-nav-toggle,
-  .cauldron-ingredient,
-  .cauldron-ingredient-remove,
-  .site-footer__cauldron-actions .spw-chip {
+  .spw-nav-toggle {
     min-height: var(--touch-target-min);
-  }
-
-  .cauldron-ingredient-remove {
-    min-width: var(--touch-target-min);
   }
 }
 
@@ -1427,37 +921,8 @@ html[data-spw-cauldron-candidate-visibility="subtle"] .spw-living-term[data-spw-
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
 }
 
-/* Fluid legibility: a fragment that knows its origin is luminous, one that
-   knows only its own text is matte. Groundedness is the light source. */
-.cauldron-ingredient-expr[data-spw-expression-parse="integrated"] {
-  color: color-mix(in srgb, var(--spw-cauldron-fluid-cool) 62%, var(--ink, currentColor));
-  text-shadow: 0 0 8px color-mix(in srgb, var(--spw-cauldron-fluid-cool) 22%, transparent);
-}
-
-.cauldron-ingredient-expr[data-spw-expression-parse="naive"] {
-  opacity: 0.82;
-}
-
-/* Breadcrumb anatomy: three named lanes instead of seven loose chips. The lanes
-   are separated by a hairline rather than by spacing alone, so origin / gesture
-   / reach read as different questions rather than as one longer answer. */
-.cauldron-ingredient-lane {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.2rem;
-  align-items: baseline;
-}
-
-.cauldron-ingredient-lane + .cauldron-ingredient-lane {
-  margin-inline-start: 0.4rem;
-  padding-inline-start: 0.4rem;
-  border-inline-start: 1px solid color-mix(in srgb, var(--line, rgba(14, 18, 20, 0.14)) 40%, transparent);
-}
-
 /* The vessel stays matte so the fluid can be the light: provenance recedes,
    gesture sits mid, reach reads as an exit and keeps its existing accent. */
-.cauldron-ingredient-lane[data-spw-breadcrumb="origin"] { opacity: 0.62; }
-.cauldron-ingredient-lane[data-spw-breadcrumb="gesture"] { opacity: 0.78; }
 
 @media (prefers-reduced-motion: reduce) {
   .site-footer__cauldron { transition: none; }

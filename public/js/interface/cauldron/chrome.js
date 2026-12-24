@@ -3,7 +3,9 @@ import { appendToDocument, guardCall } from '/public/js/kernel/dom-render.js';
 import { readViewportBox } from '/public/js/kernel/viewport.js';
 import { applyCauldronState, computeCauldronPhase } from '/public/js/semantic/cauldron/contract.js';
 import { getCauldron } from '/public/js/semantic/cauldron/storage.js';
-import { composeLiveExpression } from '/public/js/interface/cauldron/live-expression.js';
+import { composeLiveExpression, readJoin } from '/public/js/interface/cauldron/live-expression.js';
+import { heldMark } from '/public/js/interface/cauldron/held-card.js';
+import { questPivotHref } from '/public/js/kernel/ecosystem-links.js';
 import { landOn } from '/public/js/kernel/landing.js';
 import { bus } from '/public/js/kernel/bus.js';
 
@@ -15,23 +17,6 @@ let cauldronDialog = null;
 let restorePanel = null;
 // The section the dialog was opened over; once the modal is up, the page can't be probed.
 let openedFrom = null;
-
-/** The dialog's header line: where it was opened, and what is already held. */
-export function describeCauldronPlace({ route = '/', room = '', lens = '', held = 0, fromHere = 0 } = {}) {
-  const parts = [];
-  const cleanRoom = String(room || '').trim().replace(/\s+/g, ' ').replace(/[.:,;]+$/, '');
-  parts.push(cleanRoom ? `In ${cleanRoom}` : `On ${route}`);
-  const cleanLens = String(lens || '').trim();
-  if (cleanLens && cleanLens !== 'all') parts.push(`${cleanLens} lens`);
-  const count = Number(held) || 0;
-  if (count === 0) {
-    parts.push('nothing held yet');
-  } else {
-    const here = Math.min(Number(fromHere) || 0, count);
-    parts.push(here ? `${count} held, ${here === count ? 'all' : here} from this page` : `${count} held`);
-  }
-  return parts.join(' · ');
-}
 
 /**
  * Up to `max` gatherable expressions from one room, the room's own line first.
@@ -84,35 +69,25 @@ function roomLabel(room) {
 function syncCauldronHere(dialog, room) {
   if (!dialog) return;
   const ingredients = getCauldron();
-  const route = globalThis.location?.pathname || '/';
-  const purpose = dialog.querySelector('#spw-cauldron-purpose');
-  if (purpose) {
-    const fromHere = ingredients.filter((ing) => (ing?.provenance?.route || '') === route).length;
-    purpose.textContent = describeCauldronPlace({
-      route,
-      room: roomLabel(room),
-      lens: document.documentElement?.dataset?.spwActiveLensMode || '',
-      held: ingredients.length,
-      fromHere,
-    });
-  }
-  const shelf = dialog.querySelector('.spw-cauldron-dialog__here');
-  const chips = shelf?.querySelector('.spw-cauldron-dialog__here-chips');
-  if (!shelf || !chips) return;
+  const shelf = dialog.querySelector('[data-cauldron-pick]');
+  if (!shelf) return;
   const held = new Set(ingredients.map((ing) => ing.expression));
   const gatherables = harvestRoomGatherables(room);
   shelf.hidden = gatherables.length === 0;
-  chips.replaceChildren(...gatherables.map(({ expression, label }) => {
+  const title = document.createElement('p');
+  title.className = 'cauldron-pick__title';
+  title.textContent = `Or pick up something from ${roomLabel(room) || 'this page'}:`;
+  shelf.replaceChildren(title, ...gatherables.map(({ expression, label }) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'spw-chip spw-cauldron-dialog__here-chip';
+    button.className = 'spw-chip';
     button.dataset.cauldronGather = expression;
     button.dataset.spwOperator = 'potential';
     button.title = expression;
     const isHeld = held.has(expression);
     button.setAttribute('aria-pressed', isHeld ? 'true' : 'false');
     button.disabled = isHeld;
-    button.textContent = `${isHeld ? '*' : '~'} ${label}`;
+    button.textContent = isHeld ? `${label}, held` : label;
     return button;
   }));
 }
@@ -153,13 +128,9 @@ function ensureCauldronDialog() {
   dialog.innerHTML = `
     <header class="spw-cauldron-dialog__header">
       <div><h2 id="spw-cauldron-title" tabindex="-1" autofocus>Cauldron</h2>
-      <p id="spw-cauldron-purpose">Spw register · held in this browser</p></div>
+      <p id="spw-cauldron-purpose">Pick things up on any page. Together they make one line you can use.</p></div>
       <button type="button" class="spw-cauldron-dialog__close" aria-label="Close cauldron">Close <span aria-hidden="true">×</span></button>
-    </header>
-    <section class="spw-cauldron-dialog__here" aria-labelledby="spw-cauldron-here-title" hidden>
-      <p class="spw-cauldron-dialog__here-title" id="spw-cauldron-here-title">Gather from here</p>
-      <div class="spw-cauldron-dialog__here-chips"></div>
-    </section>`;
+    </header>`;
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => {
     const gather = event.target.closest?.('[data-cauldron-gather]');
@@ -189,6 +160,14 @@ function ensureCauldronDialog() {
   document.body.append(dialog);
   cauldronDialog = dialog;
   return dialog;
+}
+
+const openListeners = new Set();
+
+/** Called each time the cauldron opens; returns the unsubscribe. */
+export function onCauldronOpen(listener) {
+  openListeners.add(listener);
+  return () => openListeners.delete(listener);
 }
 
 export function openCauldronDialog(trigger = document.activeElement) {
@@ -227,6 +206,7 @@ export function openCauldronDialog(trigger = document.activeElement) {
   dialog.append(host);
   guardCall(syncCauldronHere, 'cauldron:here')(dialog, openedFrom);
   dialog.showModal();
+  openListeners.forEach((listener) => guardCall(listener, 'cauldron:opened')());
   dialog.scrollTop = 0;
   safeSyncFloatingChip();
 }
@@ -294,7 +274,7 @@ function syncFloatingChip() {
   const ingredients = getCauldron();
   const count = ingredients.length;
   const phase = computeCauldronPhase(ingredients);
-  const intent = document.getElementById?.('cauldron-compose-intent')?.value || 'connect';
+  const intent = readJoin();
   const lens = document.documentElement?.dataset?.spwActiveLensMode || '';
   const expression = composeLiveExpression(ingredients, { intent, lens });
   const opNode = chip.querySelector('[data-spw-cauldron-chip-op]');
@@ -352,7 +332,73 @@ function observeFooterPanel() {
   return true;
 }
 
-const safeSyncFloatingChip = guardCall(syncFloatingChip, 'cauldron:floating-chip');
+/* A line sent here (/spw/cauldron/?line=, from spw.quest) takes the first
+   place on the table. It is offered, not put in: that stays the reader's. */
+const SENT_MAX = 200;
+
+function seatSentLine(table) {
+  if (table.dataset.cauldronTable === 'seated') return;
+  table.dataset.cauldronTable = 'seated';
+  const line = (new URLSearchParams(globalThis.location?.search || '').get('line') || '').trim();
+  const card = table.querySelector('.held-card');
+  if (!card || !line || line.length > SENT_MAX || line.includes('\n')) return;
+  card.classList.remove('held-card--art');
+  delete card.dataset.spwImageKey;
+  card.dataset.spwSemanticExpression = line;
+  const { sign, type } = heldMark({ expression: line });
+  const mark = document.createElement('span');
+  mark.className = 'held-card__sign';
+  mark.textContent = sign;
+  if (type) mark.dataset.heldMark = type;
+  card.querySelector('.held-card__figure').replaceChildren(mark);
+  card.querySelector('.held-card__line').textContent = line;
+  const from = card.querySelector('.held-card__from');
+  from.textContent = 'from the line you brought';
+  from.href = questPivotHref(line) || '#try-one';
+}
+
+/* A page may lay a few things out to try (data-cauldron-table on /spw/cauldron/).
+   Written, they are cards with a way back to where they are from; here each
+   gets a button, and the line under them becomes the reader's own. */
+function syncCauldronTable() {
+  const table = document.querySelector('[data-cauldron-table]');
+  if (!(table instanceof HTMLElement)) return;
+  seatSentLine(table);
+  const ingredients = getCauldron();
+  const held = new Set(ingredients.map((ing) => ing.expression));
+  table.querySelectorAll('.held-card[data-spw-semantic-expression]').forEach((card) => {
+    let button = card.querySelector('.held-card__put');
+    if (!button) {
+      button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'spw-chip held-card__put';
+      button.dataset.spwGroundable = 'false';
+      button.addEventListener('click', () => putInFromTable(card));
+      card.append(button);
+    }
+    const isIn = held.has(card.dataset.spwSemanticExpression);
+    button.textContent = isIn ? 'in the cauldron' : '~ put it in';
+    button.setAttribute('aria-pressed', String(isIn));
+  });
+  const line = table.querySelector('[data-cauldron-table-line]');
+  if (line && ingredients.length) line.textContent = composeLiveExpression(ingredients).text;
+}
+
+function putInFromTable(card) {
+  const expression = card.dataset.spwSemanticExpression;
+  if (!expression || getCauldron().some((ing) => ing.expression === expression)) return;
+  const from = card.querySelector('.held-card__from');
+  bus.emit('spell:capture', {
+    expression,
+    label: expression,
+    element: card,
+    deepLink: from?.getAttribute('href') || '',
+    origin: 'cauldron',
+    originLabel: from?.textContent.replace(/^(?:scan, )?from /, '') || 'The cauldron',
+  });
+}
+
+const safeSyncFloatingChip = guardCall(() => { syncFloatingChip(); syncCauldronTable(); }, 'cauldron:floating-chip');
 
 export function setupCauldronChrome() {
   if (!chipScrollBound) {

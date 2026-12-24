@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { FULL_TAPE, appendixIndex, readTape } from '../../public/js/interface/cauldron/tape.js';
+import { FULL_TAPE, readTape } from '../../public/js/interface/cauldron/tape.js';
 
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = 1_800_000_000_000;
@@ -25,10 +25,5 @@ describe('cauldron tape', () => {
   it('reads velocity as meetings per week since the first, never over less than a week', () => {
     assert.equal(readTape({ first: NOW - 21 * DAY, met: 7, spaced: 3 }, NOW).readout, 'met 7 · spaced 3 · 2.3/wk');
     assert.equal(readTape({ first: NOW - DAY, met: 2, spaced: 1 }, NOW).perWeek, 2);
-  });
-
-  it('numbers fragments as appendix entries', () => {
-    assert.equal(appendixIndex(0), 'A·1');
-    assert.equal(appendixIndex(11), 'A·12');
   });
 });

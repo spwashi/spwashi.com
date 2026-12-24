@@ -369,7 +369,6 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
 
 .spw-state-inspector__panel h2,
 .spw-state-inspector__place,
-.spw-state-inspector__summary,
 .spw-state-inspector__status {
   margin: 0;
 }
@@ -394,14 +393,42 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
   line-height: 1.35;
 }
 
-.spw-state-inspector__summary,
 .spw-state-inspector__status {
   color: var(--ink-soft, rgba(14, 18, 20, 0.72));
   font-size: 0.72rem;
   line-height: 1.45;
 }
 
-/* The satchel's first row: the page's own Spw, then three ways to carry it. */
+/* What is held, first and largest: the newest few, each a way back. */
+.spw-state-inspector__held {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem 0.9rem;
+}
+
+.spw-state-inspector__held .held-piece {
+  min-inline-size: 0;
+}
+
+.spw-state-inspector__held > p {
+  margin: 0;
+  max-inline-size: 44ch;
+  font: 0.95rem/1.45 var(--site-sans-font, sans-serif);
+}
+
+.spw-state-inspector__tools > summary {
+  padding-block: 0.5rem;
+  color: var(--ink-soft, rgba(14, 18, 20, 0.72));
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.spw-state-inspector__tools[open] {
+  display: grid;
+  gap: 0.65rem;
+}
+
+/* The section's own Spw, then the ways to carry it. */
 .spw-state-inspector__spw {
   display: flex;
   flex-wrap: wrap;
@@ -516,9 +543,7 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
     box-shadow: 0 1rem 2.2rem color-mix(in srgb, #000 48%, transparent);
   }
 
-  html[data-spw-color-mode="auto"] .spw-state-inspector__summary,
   html[data-spw-color-mode="auto"] .spw-state-inspector__status,
-  html[data-spw-color-mode="dark"] .spw-state-inspector__summary,
   html[data-spw-color-mode="dark"] .spw-state-inspector__status {
     color: color-mix(in srgb, var(--ink-soft) 88%, var(--state-inspector-accent) 12%);
   }

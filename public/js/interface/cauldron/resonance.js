@@ -74,7 +74,7 @@ export function syncCollectedSourceMarks(ingredients = []) {
       }
     }
     document.querySelectorAll(selectors.join(', ')).forEach((node) => {
-      if (node.closest('.cauldron-ingredient, [data-spw-cauldron]')) return;
+      if (node.closest('.held-card, [data-spw-cauldron]')) return;
       node.dataset.spwCauldronCollected = 'true';
       node.dataset.spwPrimeState = 'collected';
       /* Conceptual cluster ordinal, not gather-order. Kin share a delay so the

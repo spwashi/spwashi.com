@@ -103,13 +103,6 @@
   position: relative;
 }
 
-/* What a reader holds is content, not ornament: the cauldron groups held
-   fragments in ornament clusters, and the rest opacity above left them at
-   0.28 ink, a scan thumbnail included. */
-.site-footer__cauldron-ingredients .spw-ornament-cluster {
-  opacity: 1;
-}
-
 /* An image the reader tapped is content too. Image metaphysics writes
    data-spw-ornament-state onto the figure it manages, which pulled the
    whole figure and its caption down to rest opacity on the first tap.

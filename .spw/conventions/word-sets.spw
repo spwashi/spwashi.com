@@ -75,11 +75,21 @@ source = "creator, 2026-10-06: sets of words like live/cooling/projected should 
 ^"cauldron_tape"{
   coordinate = `how often a held construct has been returned to, read from the rehearsal ledger`
   owner = @tape
-  words = #[`new tape`, `met`, `spaced`, `/wk`][reg=set]
-  anatomy = `appendix number (A·1), label (operator and expression), tape window with two reels, then the origin and reach lines`
-  reading = `landed 2026-10-06: each held fragment in the cauldron dialog is a small tape. Tape moves from the supply reel to the take-up reel as a reader comes back to that operator after time away; four spaced returns wind a whole tape. The readout gives meetings, spaced returns, and meetings per week, which is the velocity of the wonder.`
+  drawn = `the closing brace of the held card, filling from the foot; four spaced returns fill it`
   status = "in use"
-  open = `the ledger counts by operator, so two held words with the same operator share a tape reading; a reading per held word needs the ledger to key on the expression`
+  revised_2026_12_24 = `It was a cassette with two reels and a readout (new tape, met, spaced, /wk) from 2026-10-06. The card now says the count in words, in the brace's title.`
+  open = `the ledger counts by operator, so two held words with the same operator share a reading; a reading per held word needs the ledger to key on the expression`
+}[reg=facet]
+
+^"held_picture"{
+  coordinate = `what holding a picture gives a reader`
+  owner = "public/js/interface/cauldron/held-art.js"
+  facts = #[`its name`, `original, scanned | made with (tool)`, `here since (month)`, `from (place)`][reg=set]
+  modes = #[`[line]`, `[caption]`, `[prompt]`][reg=set]
+  turn = `[turn] is on every card: its one line on spw.quest/pivot, and from there back to /spw/cauldron/?line=`
+  next = `one picture not held yet, made the same way, with the page it hangs on; the same one all day`
+  source = `public/data/image-tour.json, asked for when the panel first opens over a held picture`
+  status = "in use"
 }[reg=facet]
 
 ^"care_handle"{
@@ -109,11 +119,13 @@ source = "creator, 2026-10-06: sets of words like live/cooling/projected should 
 ^"cauldron_actions"{
   coordinate = `what a reader can do with what is held`
   owner = @footer
-  words = #[`Mix fragments`, `Nourish`, `Find a prompt`, `Save trail`, `Share`, `Copy Spw`, `Undo`, `Prune`, `Clear`][reg=set]
-  groups = #[`tend`, `keep`, `sweep`][reg=set]
-  status = "collision"
-  reading = `the glyphs on the buttons do not match the moves: copy wears the wonder glyph, share wears a concept edge, and undo, prune and clear all wear the action glyph`
-  proposal = `four handles whose glyph is the move: !precipitate, ~copy, #>keep, .clear; the lens and the projection are slots of the expression, tapped in place`
+  words = #[`Copy it`, `Send it`, `Move it around on factshift.center`, `See how it reads`][reg=set]
+  folded = #[`Put it into words`, `Make an image prompt`][reg=set]
+  quiet = #[`Undo`, `Let it all go`][reg=set]
+  joins = #[`, side by side`, `<> against each other`, `; one after another`, `~> one into the next`][reg=set]
+  status = "in use"
+  landed_2026_12_24 = `The creator: the cauldron has been pretty unclear for a while. The panel became three steps (what you hold, the line it makes, take it with you) and each button says what happens. The joiner itself is the choice, and picking one rewrites the line. Copy hands over the line on screen; until this day it copied a different one, joined with + in a vessel's form.`
+  retired = `Save, which put the whole line back in as one more held thing; what is held already stays in the browser. Mix, Nourish, Prune and the page lens left the panel; a page's own lens still writes the [mode].`
 }[reg=facet]
 
 ^"solution_state"{

@@ -33,16 +33,6 @@
   --spw-seed-phase: calc(var(--spw-theme-cluster-index, var(--spw-cluster-index, 0)) * 13deg);
 }
 
-.site-footer__cauldron-ingredients .spw-ornament-cluster {
-  background:
-    linear-gradient(
-      calc(180deg + var(--spw-seed-phase)),
-      color-mix(in srgb, var(--ornament-accent) 7%, transparent),
-      transparent 58%
-    ),
-    color-mix(in srgb, var(--surface-soft, #fff) 88%, transparent);
-}
-
 .spw-ornament-cluster[data-spw-region] {
   --ornament-local-accent: color-mix(
     in srgb,

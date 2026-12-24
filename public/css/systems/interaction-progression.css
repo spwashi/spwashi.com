@@ -137,7 +137,7 @@ html[data-spw-microinteraction-pulse] {
 }
 
 :where(html[data-spw-microinteraction-pulse="inspect"] :where(
-  .cauldron-ingredient[data-spw-ingredient-inspect="active"],
+  .held-card[data-spw-ingredient-inspect="active"],
   .is-cauldron-jump-target
 )) {
   box-shadow:
@@ -147,7 +147,7 @@ html[data-spw-microinteraction-pulse] {
 
 :where(html[data-spw-microinteraction-pulse="charge"] :where(
   [data-spw-cauldron],
-  .cauldron-ingredient.is-cauldron-ingredient-new
+  .held-card.is-cauldron-ingredient-new
 )) {
   --spw-ecology-twinkle: max(var(--spw-ecology-twinkle, 0), 0.5);
 }

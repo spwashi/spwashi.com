@@ -32,6 +32,7 @@ const IMAGE_HOST_SELECTOR = '[data-spw-image-key], figure';
 const TIER_RE = /-(thumb|display|hero|scan|icon|large|square|og|full)$/;
 const SERVED_TIER_RE = /-(thumb|display|hero)\.(?:avif|webp|png|jpe?g)(?:[?#\s]|$)/;
 const MODEL_LIMIT = 160;
+const ALT_LIMIT = 220;
 
 /** '/public/images/assets/folios/folio-bone-box-display.webp?v=2' → '/public/images/assets/folios/folio-bone-box'. */
 export function imageStemFromSource(src = '') {
@@ -110,6 +111,8 @@ export function readImageIngredient(element) {
     surface: data.spwImageSurface || '',
     model: String(data.spwImageModel || '').slice(0, MODEL_LIMIT),
     prominence: data.spwImageProminence || '',
+    // What it shows, in the page's own words: a caption or a prompt needs it.
+    alt: String(img?.getAttribute?.('alt') || '').trim().slice(0, ALT_LIMIT),
     stem,
     kind: provenance?.kind || null,
     tool: provenance?.tool || null,
@@ -150,20 +153,6 @@ export function describeImageProvenance(record) {
   if (provenance.kind === 'original') return { ...provenance, word: 'scan', label: `Original artwork, scan of ${record.key || baseName(record.stem)}` };
   const word = provenance.tool || 'generated';
   return { ...provenance, word, label: provenance.tool ? `Generated with ${provenance.tool}` : 'Generated image' };
-}
-
-/** Thumbnail + provenance mark for a cauldron chip; '' when the ingredient holds no picture. */
-export function renderImageIngredientMarkup(record, escape = (value) => String(value)) {
-  if (!record?.key && !record?.stem) return '';
-  const thumb = resolveImageThumb(record);
-  const provenance = describeImageProvenance(record);
-  const img = thumb
-    ? `<img class="spw-cauldron-ingredient__thumb" src="${escape(thumb)}" alt="" loading="lazy" decoding="async" width="28" height="28">`
-    : '';
-  const mark = provenance
-    ? `<span class="spw-cauldron-ingredient__provenance spw-cauldron-ingredient__provenance--${escape(provenance.kind)}" role="img" aria-label="${escape(provenance.label)}" title="${escape(provenance.label)}">${escape(provenance.sigil)}</span>`
-    : '';
-  return img + mark;
 }
 
 /** One line per held picture, pointing a prompt back at what it came from. */

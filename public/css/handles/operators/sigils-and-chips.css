@@ -187,7 +187,7 @@
    reference   - a name is minted that points at state        (checkpoint)
    dereference - a name resolves back into substance          (restore, decompose)
    Paint-only by the impact gradient; no layout, no timing changes. */
-:where([data-spw-op-disposition="charge"]) :where(.frame-sigil, .spw-chip, .cauldron-ingredient) {
+:where([data-spw-op-disposition="charge"]) :where(.frame-sigil, .spw-chip) {
   box-shadow: inset 0 0 0.55em color-mix(in srgb, var(--active-op-color, var(--teal)) 12%, transparent);
 }
 

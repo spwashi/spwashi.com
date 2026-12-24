@@ -334,7 +334,7 @@
 }
 
 /* Operand-bearing atoms get a quiet binding seam between sigil and nucleus. */
-:where(.spell-ingredient[data-spw-op*="operand:"], .cauldron-ingredient[data-spw-op*="operand:"]) {
+:where(.spell-ingredient[data-spw-op*="operand:"]) {
   text-decoration-line: underline;
   text-decoration-thickness: var(--handle-underline-thickness, 1.5px);
   text-decoration-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 26%, transparent);

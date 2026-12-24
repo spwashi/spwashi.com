@@ -20,7 +20,7 @@
             </div>
             <p><a class="site-footer__pill" href="#memory-garden-cauldron">Open cauldron <span aria-hidden="true">↗</span></a></p>
             <details class="site-footer__more">
-                <summary>Cauldron &amp; hold register</summary>
+                <summary>What you are holding</summary>
             <div
                 id="memory-garden-cauldron"
                 class="site-footer__cauldron"
@@ -38,67 +38,68 @@
                 data-spw-interaction-double-click="inspect and prime semantic brace value immediately"
                 data-spw-interaction-keyboard="Enter or Space commits the focused semantic brace">
                 <div class="site-footer__cauldron-header">
-                    <p class="site-footer__cauldron-kicker" data-cauldron-vessel-kicker>Spw register · held across pages</p>
+                    <p class="site-footer__cauldron-kicker" data-cauldron-vessel-kicker>What you are holding</p>
                     <button
                         class="site-footer__cauldron-panel-toggle"
                         type="button"
                         data-spw-cauldron-panel-toggle
                         aria-expanded="false"
                         aria-controls="memory-garden-cauldron-body"
-                        aria-label="Show Spw register"
+                        aria-label="Show what you are holding"
                         hidden>
                         Show
                     </button>
                 </div>
                 <div class="site-footer__cauldron-body" id="memory-garden-cauldron-body">
-                    <p class="site-footer__cauldron-copy site-footer__cauldron-live" data-cauldron-live-expression title="0 held, resting: nothing held">
-                        <span class="site-footer__cauldron-live-expression"><span class="site-footer__cauldron-live-op" data-cauldron-live-op data-spw-operator="ground">.</span>cauldron<span class="site-footer__cauldron-mode" data-cauldron-live-mode hidden></span><span class="site-footer__cauldron-brace" data-half="open">{</span><span data-cauldron-live-parts></span><span class="site-footer__cauldron-brace" data-half="close">}</span></span>
-                        <span class="site-footer__cauldron-live-count"><span data-cauldron-count>0</span> held<span class="site-footer__cauldron-force-note" data-spw-cauldron-operators></span></span>
-                    </p>
-                    <p class="site-footer__cauldron-carry">Carry line to <a href="https://factshift.center/" data-cauldron-carry="canvas" aria-label="Open this Spw line on factshift.center's canvas">factshift.center</a> · <a href="https://spw.quest/pivot" data-cauldron-carry="quest" aria-label="Pivot this Spw line one slot at a time on spw.quest">spw.quest/pivot</a> · <a href="/tools/spw-parser/" data-cauldron-carry="parser" aria-label="Inspect this Spw line in the literal parser">spw-parser</a></p>
-                    <p class="site-footer__cauldron-status" role="status" aria-live="polite">
-                        <span data-cauldron-status data-cauldron-status-text>Hold a highlighted term or expression on any page to collect it here.</span>
-                        <span class="site-footer__cauldron-availability" data-cauldron-availability></span>
-                        <a href="/#living-concepts" class="cauldron-instruction-link" aria-label="Open living concepts on the home atlas">Living concepts</a>
-                        <a href="/design/palettes/#spell-cauldron-hooks" class="cauldron-instruction-link" aria-label="Learn how held expressions and projections work">How it works</a>
-                    </p>
+                    <section class="cauldron-step" aria-labelledby="cauldron-step-hold">
+                        <header class="cauldron-step__head">
+                            <h3 id="cauldron-step-hold">What you hold</h3>
+                            <p class="cauldron-step__undo">
+                                <button class="cauldron-quiet" type="button" data-spw-cauldron-action="undo" data-spw-groundable="false" disabled>Undo</button>
+                                <button class="cauldron-quiet" type="button" data-spw-cauldron-action="clear" data-spw-groundable="false" disabled>Let it all go</button>
+                            </p>
+                        </header>
+                        <!-- One card for each held thing: interface/cauldron/held-card.js -->
+                        <div class="site-footer__cauldron-ingredients" data-cauldron-ingredients aria-live="polite"></div>
+                        <p class="site-footer__cauldron-status" role="status" aria-live="polite" data-cauldron-status data-cauldron-status-text>Press and hold a marked word on any page, and it comes here with you.</p>
+                        <div class="cauldron-pick" data-cauldron-pick hidden></div>
+                    </section>
 
-                    <!-- Populated by composition.js for inspectability and individual removal -->
-                    <div class="site-footer__cauldron-ingredients" data-cauldron-ingredients aria-live="polite"></div>
-                    <fieldset id="cauldron-composition-controls" class="site-footer__composition-controls" hidden>
-                        <legend>Relation &amp; lens</legend>
-                        <p><label>Form <select id="cauldron-compose-intent">
-                            <option value="connect">Connect {a, b}</option>
-                            <option value="compare">Compare (a &lt;&gt; b)</option>
-                            <option value="sequence">Sequence {a; b}</option>
-                            <option value="apply">Apply {a ~&gt; b}</option>
-                        </select></label></p>
-                        <p><label>Page lens <select id="cauldron-page-lens"></select></label></p>
-                        <p id="cauldron-lens-impact" class="site-footer__composition-impact" role="status"></p>
-                    </fieldset>
-                    <article class="site-footer__spell-preview" data-spw-spell-candidate data-spw-spell-state="empty" data-spw-operator-sequence="~ $ ! ^" hidden>
-                        <p class="site-footer__spell-preview-meta" data-spw-slot="meta">register draft</p>
-                        <p class="site-footer__spell-preview-path" data-spw-slot="body">~ link → $ state → ! transform → ^ proof</p>
-                    </article>
+                    <section class="cauldron-step cauldron-step--line" aria-labelledby="cauldron-step-line">
+                        <h3 id="cauldron-step-line">The line it makes</h3>
+                        <p class="site-footer__cauldron-copy site-footer__cauldron-live" data-cauldron-live-expression title="0 held, resting: nothing held">
+                            <span class="site-footer__cauldron-live-expression"><span class="site-footer__cauldron-live-op" data-cauldron-live-op data-spw-operator="ground">.</span>cauldron<span class="site-footer__cauldron-mode" data-cauldron-live-mode hidden></span><span class="site-footer__cauldron-brace" data-half="open">{</span><span data-cauldron-live-parts></span><span class="site-footer__cauldron-brace" data-half="close">}</span></span>
+                        </p>
+                        <!-- The joiner is the choice: picking one rewrites the line above. -->
+                        <fieldset id="cauldron-composition-controls" class="cauldron-join" hidden>
+                            <legend>How it joins</legend>
+                            <label><input type="radio" name="cauldron-join" value="connect" checked> <span class="cauldron-join__sign" aria-hidden="true">,</span> side by side</label>
+                            <label><input type="radio" name="cauldron-join" value="compare"> <span class="cauldron-join__sign" aria-hidden="true">&lt;&gt;</span> against each other</label>
+                            <label><input type="radio" name="cauldron-join" value="sequence"> <span class="cauldron-join__sign" aria-hidden="true">;</span> one after another</label>
+                            <label><input type="radio" name="cauldron-join" value="apply"> <span class="cauldron-join__sign" aria-hidden="true">~&gt;</span> one into the next</label>
+                        </fieldset>
+                    </section>
 
-                    <div class="site-footer__cauldron-actions">
-                        <button class="spw-chip" data-spw-handle="true" type="button" data-spw-cauldron-action="mix" data-spw-action-tier="primary" data-spw-groundable="false" data-spw-operator="action" aria-label="Compose held expressions">! Compose</button>
-                        <div class="site-footer__cauldron-action-group site-footer__cauldron-action-group--keep" role="group" aria-labelledby="cauldron-actions-keep">
-                            <span class="site-footer__cauldron-action-label" id="cauldron-actions-keep">keep</span>
-                            <button class="spw-chip" data-spw-handle="true" type="button" data-spw-cauldron-action="plant" data-spw-action-tier="output" data-spw-groundable="false" data-spw-operator="integration" aria-label="Save register line in this browser">^ Save</button>
-                            <button class="spw-chip" data-spw-handle="true" type="button" data-spw-cauldron-action="copy" data-spw-action-tier="output" data-spw-groundable="false" data-spw-operator="wonder" aria-label="Copy Spw output to the clipboard"><span aria-hidden="true">?</span> Copy Spw</button>
-                            <button class="spw-chip" data-spw-handle="true" type="button" data-spw-cauldron-action="share" data-spw-action-tier="output" data-spw-groundable="false" data-spw-operator="concept-edge" aria-label="Share the current Spw line"><span aria-hidden="true">&gt;</span> Share</button>
-                            <button class="spw-chip" data-spw-handle="true" type="button" data-spw-cauldron-action="vision" data-spw-action-tier="growth" data-spw-groundable="false" data-spw-intent="daily-to-prompt" data-spw-operator="potential" data-spw-action="explore" aria-label="Find a prompt from held expressions"><span aria-hidden="true">~</span> Prompt</button>
+                    <section class="cauldron-step cauldron-step--take" aria-labelledby="cauldron-step-take">
+                        <h3 id="cauldron-step-take">Take it with you</h3>
+                        <p class="cauldron-take">
+                            <button class="spw-chip" type="button" data-spw-cauldron-action="copy" data-spw-groundable="false" data-spw-operator="substrate">Copy it</button>
+                            <button class="spw-chip" type="button" data-spw-cauldron-action="share" data-spw-groundable="false" data-spw-operator="concept-edge">Send it</button>
+                            <a class="spw-chip" href="https://factshift.center/" data-cauldron-carry="canvas" data-spw-operator="frame">Move it around on factshift.center</a>
+                            <a class="spw-chip" href="/tools/spw-parser/" data-cauldron-carry="parser" data-spw-operator="wonder">See how it reads</a>
+                        </p>
+                        <details class="cauldron-more">
+                            <summary>More to do with it</summary>
+                            <p class="cauldron-take">
+                                <button class="spw-chip" type="button" data-spw-cauldron-action="mix" data-spw-groundable="false" data-spw-operator="integration">Put it into words</button>
+                                <button class="spw-chip" type="button" data-spw-cauldron-action="vision" data-spw-groundable="false" data-spw-intent="daily-to-prompt" data-spw-operator="potential" data-spw-action="explore">Make an image prompt</button>
+                                <button class="spw-chip" type="button" data-spw-cauldron-action="plant" data-spw-groundable="false" data-spw-operator="value">Keep it in this browser</button>
+                            </p>
+                        </details>
+                        <div class="site-footer__cauldron-output" data-cauldron-output role="region" aria-label="It in words" tabindex="-1" hidden>
+                            <div class="site-footer__cauldron-text" data-cauldron-text></div>
                         </div>
-                        <div class="site-footer__cauldron-action-group site-footer__cauldron-action-group--sweep" role="group" aria-labelledby="cauldron-actions-sweep">
-                            <span class="site-footer__cauldron-action-label" id="cauldron-actions-sweep">edit</span>
-                            <button class="spw-chip" data-spw-handle="true" type="button" data-spw-cauldron-action="undo" data-spw-action-tier="cleanup" data-spw-groundable="false" data-spw-operator="action" aria-label="Undo the last register change" disabled><span aria-hidden="true">!</span> Undo</button>
-                            <button class="spw-chip" data-spw-handle="true" type="button" data-spw-cauldron-action="clear" data-spw-action-tier="cleanup" data-spw-groundable="false" data-spw-operator="action" aria-label="Clear held expressions"><span aria-hidden="true">!</span> Clear</button>
-                        </div>
-                    </div>
-                    <div class="site-footer__cauldron-output" data-cauldron-output role="region" aria-label="Composition result" tabindex="-1" hidden>
-                        <div class="site-footer__cauldron-text" data-cauldron-text></div>
-                    </div>
+                    </section>
                     <details class="cauldron-scene-drawer">
                         <summary>Notes &amp; story prompts</summary>
                         <form id="cauldron-scene" class="cauldron-scene" aria-label="Notes and story prompts" hidden>

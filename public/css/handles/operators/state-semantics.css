@@ -765,8 +765,3 @@ html[data-spw-brace-gesture="primed"][data-spw-brace-gesture] [data-spw-cauldron
   --cauldron-tether: color-mix(in srgb, var(--active-op-color, var(--teal)) 18%, transparent);
   box-shadow: 0 0 0 1px var(--cauldron-tether);
 }
-
-.cauldron-ingredient[data-spw-ingredient-primed] {
-  border-style: dashed;
-  border-color: color-mix(in srgb, var(--active-op-color, var(--teal)) 32%, var(--cauldron-chip-border));
-}

@@ -190,7 +190,7 @@ export function initInteractionProgression(root = document) {
         bumpPhase(html, 'prime', { source: 'handle-toggle', force: true });
         return;
       }
-      const ingredient = event.target.closest('.cauldron-ingredient');
+      const ingredient = event.target.closest('.held-card');
       if (ingredient && !event.target.closest('[data-spw-cauldron-remove]')) {
         bumpPhase(html, 'inspect', { source: 'cauldron-inspect', force: true });
         return;

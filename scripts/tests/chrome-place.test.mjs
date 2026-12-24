@@ -3,7 +3,7 @@ import test from 'node:test';
 
 import { formatKinChipLabel } from '../../public/js/runtime/attention/section-handle.js';
 import { formatSatchelPlace } from '../../public/js/interface/state-inspector.js';
-import { describeCauldronPlace, harvestRoomGatherables } from '../../public/js/interface/cauldron/chrome.js';
+import { harvestRoomGatherables } from '../../public/js/interface/cauldron/chrome.js';
 
 test('nearby-section buttons name where they go', () => {
   assert.equal(formatKinChipLabel('~', 'Living concepts'), '~ Living concepts');
@@ -15,12 +15,6 @@ test('nearby-section buttons name where they go', () => {
 test('satchel place reads section, route, lens, and held count', () => {
   assert.equal(formatSatchelPlace({ route: '/now/', section: 'support-ladder', lens: 'studio', heldCount: 2 }), '#support-ladder · /now/ · studio lens · 2 held');
   assert.equal(formatSatchelPlace({ route: '/', lens: 'all' }), '/ · cauldron empty');
-});
-
-test('the cauldron says where it was opened and how much came from this page', () => {
-  assert.equal(describeCauldronPlace({ route: '/now/', room: 'Support Ladder', held: 0 }), 'In Support Ladder · nothing held yet');
-  assert.equal(describeCauldronPlace({ route: '/', held: 3, fromHere: 1, lens: 'reading' }), 'On / · reading lens · 3 held, 1 from this page');
-  assert.equal(describeCauldronPlace({ route: '/', held: 2, fromHere: 5 }), 'On / · 2 held, all from this page');
 });
 
 function el(attrs = {}, text = '', { chrome = false } = {}) {

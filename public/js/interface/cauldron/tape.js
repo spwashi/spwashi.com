@@ -1,12 +1,10 @@
 /**
- * A held fragment, read as a tape.
+ * How often a held thing was returned to.
  *
- * Each thing in the cauldron is drawn as a small cassette: an appendix
- * number, a label, and a window with two reels. The reels are a reading, not
- * decoration. Tape moves from the supply reel to the take-up reel as a reader
- * comes back to that construct after time away, which is the only kind of
- * return the rehearsal ledger counts toward strength
- * (semantic/cauldron/rehearsal.js).
+ * The card (held-card.js) shows it as its closing brace, filling from the
+ * foot. Only a return after time away fills it, which is the only kind the
+ * rehearsal ledger counts toward strength (semantic/cauldron/rehearsal.js).
+ * It was drawn as a cassette until 2026-12-24, and the names stayed.
  *
  *   met      how many times the construct has been gathered
  *   spaced   how many of those came after time away
@@ -39,12 +37,7 @@ export function readTape(record, now = Date.now()) {
     perWeek: Number(rate),
     readout: met ? `met ${met} · spaced ${spaced} · ${rate}/wk` : 'new tape',
     title: met
-      ? `Gathered ${met} time${met === 1 ? '' : 's'}, ${spaced} after time away, about ${rate} a week. Coming back after a pause winds the tape.`
-      : 'First time held. Coming back after a pause winds the tape.',
+      ? `Gathered ${met} time${met === 1 ? '' : 's'}, ${spaced} after time away, about ${rate} a week. Coming back after a pause fills its closing brace.`
+      : 'First time held. Coming back after a pause fills its closing brace.',
   };
-}
-
-/** Appendix number for the nth held fragment: A·1, A·2, … */
-export function appendixIndex(index = 0) {
-  return `A·${Number(index) + 1}`;
 }
