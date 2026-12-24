@@ -1,0 +1,170 @@
+/* newyear.life: one card, two faces, and the fold between them.
+   One lamp, up and to the left: the left face catches it, the right face
+   falls into shade as it nears the fold, and the card throws one shadow. */
+
+:root {
+  color-scheme: dark;
+  --night: #0d1f22;
+  --paper: #f3ead6;
+  --ink: #1c2a2b;
+  --gold: #e8b96a;
+  --pale: #dfe9e4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-block-size: 100svh;
+  background: linear-gradient(rgb(9 24 27 / 0.62), rgb(9 24 27 / 0.86)), url("/veins.webp") center / cover fixed var(--night);
+  color: var(--pale);
+  font: 1.125rem/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+main {
+  display: grid;
+  gap: clamp(1.4rem, 4vh, 2.6rem);
+  inline-size: min(64rem, 100% - 2rem);
+  margin-inline: auto;
+  padding-block: clamp(1.4rem, 5vh, 3.5rem);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 7.5vw, 4.6rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+header p { margin: 0.6rem 0 0; font-size: 1.25rem; }
+
+.card { display: grid; gap: 1.1rem; margin: 0; --fold-axis: Y; }
+.stage { display: grid; filter: drop-shadow(0 1.4rem 1.6rem rgb(2 10 12 / 0.55)); }
+.stage > * { grid-area: 1 / 1; }
+
+.faces {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.5rem minmax(0, 1fr);
+}
+
+.face {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.6rem;
+  min-block-size: clamp(15rem, 42vh, 22rem);
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.face--left { border-radius: 0.35rem 0 0 0.35rem; background: linear-gradient(90deg, #f8f1e0, #ece1c9); transform-origin: right; }
+.face--right { border-radius: 0 0.35rem 0.35rem 0; background: linear-gradient(90deg, #d5c8ac, #efe5cf 38%); transform-origin: left; }
+
+.face label { font-style: italic; font-size: 1.15rem; }
+
+textarea {
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  line-height: 1.35;
+  resize: none;
+}
+
+/* The fold. Each mark leans its own way until both faces have words; then all
+   of them face the same way, gold end toward what is being carried. */
+.fold {
+  --charge: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  place-items: center;
+  padding: 0.6rem 0.35rem;
+  background: rgb(6 20 23 / 0.94);
+}
+
+.fold i {
+  inline-size: 1.05rem;
+  block-size: 0.2rem;
+  border-radius: 0.1rem;
+  background: linear-gradient(90deg, #4d7f80 50%, var(--gold) 50%);
+  rotate: calc(var(--lean) * (1 - var(--charge)));
+  transition: rotate 420ms ease-out;
+}
+
+.cover {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  inline-size: min(26rem, 100%);
+  padding: 1.5rem;
+  border-radius: 0.35rem;
+  background: linear-gradient(100deg, rgb(255 244 214 / 0.12), transparent 45%), linear-gradient(rgb(9 24 27 / 0.1), rgb(9 24 27 / 0.1)), url("/veins.webp") 40% 30% / 180%;
+  box-shadow: inset 0 0 0 1px rgb(232 185 106 / 0.5);
+  color: var(--ink);
+  text-align: center;
+}
+
+.cover p { margin: 0; padding: 0.9rem 1.6rem; border-radius: 0.15rem; background: linear-gradient(100deg, #f8f1e0, #e6dabf); line-height: 1.3; }
+.cover b { font-size: 1.6rem; font-weight: 600; }
+.cover[hidden] { display: none; }
+.card[data-state="closed"] .faces { visibility: hidden; }
+
+.acts { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; justify-content: center; }
+.acts[hidden] { display: none; }
+
+button, input[type="date"] {
+  min-block-size: 2.9rem;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid rgb(223 233 228 / 0.6);
+  border-radius: 0.35rem;
+  background: rgb(6 20 23 / 0.8);
+  color: var(--pale);
+  font: inherit;
+}
+
+button { cursor: pointer; }
+button:hover { border-color: var(--gold); }
+button.main { border-color: var(--gold); background: var(--gold); color: #201503; font-weight: 600; }
+button.main:hover { background: #f3cb85; }
+.said { min-block-size: 1.55em; margin: 0; text-align: center; }
+
+:is(button, input, a):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+textarea:focus-visible { outline: 2px solid #2d6a6b; outline-offset: 0.5rem; }
+
+.words { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem 2.2rem; padding: 1.3rem 1.5rem; border-radius: 0.35rem; background: rgb(6 20 23 / 0.86); }
+.words p { margin: 0; }
+footer { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
+footer a { display: inline-block; padding-block: 0.5rem; }
+a { color: #f3cb85; text-underline-offset: 0.2em; }
+noscript p { text-align: center; }
+
+/* On a narrow page the sheet folds the other way: top over bottom. */
+@media (max-width: 40rem) {
+  .card { --fold-axis: X; }
+  .faces { grid-template-columns: minmax(0, 1fr); }
+  .face { min-block-size: 11.5rem; }
+  .face--left { border-radius: 0.35rem 0.35rem 0 0; background: linear-gradient(#f8f1e0, #ece1c9); }
+  .face--right { border-radius: 0 0 0.35rem 0.35rem; background: linear-gradient(#d5c8ac, #efe5cf 38%); transform-origin: top; }
+  .fold { grid-template-columns: repeat(13, 1fr); gap: 0.35rem 0; }
+  .fold i { inline-size: 0.95rem; rotate: calc(90deg + var(--lean) * (1 - var(--charge))); }
+}
+
+@media (prefers-reduced-motion: reduce) { .fold i { transition: none; } }
+
+@media (forced-colors: active) {
+  .face, .cover p { border: 1px solid; }
+  .fold i { forced-color-adjust: none; }
+}
+
+@media print {
+  body { background: none; color: #000; }
+  header p, .acts, .said, .words, footer { display: none; }
+  .stage { filter: none; }
+  .face { min-block-size: 18cm; border: 1px solid #999; background: none; }
+  .fold { background: none; }
+}

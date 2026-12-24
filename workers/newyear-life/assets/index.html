@@ -3,45 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>newyear.life</title>
-  <meta name="description" content="The year as a threshold you can write on.">
-  <meta name="robots" content="noindex">
+  <title>Fold the year · newyear.life</title>
+  <meta name="description" content="Write what you’re leaving and what you’re carrying. Fold it, and open it in March.">
+  <meta name="theme-color" content="#0d1f22">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="canonical" href="https://newyear.life/">
-  <meta property="og:title" content="newyear.life">
-  <meta property="og:description" content="The year as a threshold you can write on.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fold the year">
+  <meta property="og:description" content="Write what you’re leaving and what you’re carrying. Fold it, and open it in March.">
   <meta property="og:url" content="https://newyear.life/">
-  <style>
-  :root { color-scheme: dark; --bg:#140e18; --fg:#f6f0ea; --muted:#c3b4c8; --line:rgba(231,215,242,.28); --accent:#c8ff00; --aqua:#9ad7ff; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 1rem/1.55 ui-sans-serif, system-ui, sans-serif; background: var(--bg); color: var(--fg); }
-  main { width: min(40rem, calc(100% - 2rem)); margin: 0 auto; padding: 2.4rem 0 4rem; }
-  h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.03em; line-height: 1.05; margin: .2rem 0 .7rem; }
-  h2 { font-size: 1.05rem; margin: 1.8rem 0 .4rem; }
-  p { color: #f3e9df; }
-  a { color: var(--aqua); }
-  .kicker { color: var(--muted); font-size: .88rem; margin: 0; }
-  .lede { max-width: 38ch; font-size: 1.08rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0; }
-  .actions a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; }
-  .actions a.primary { background: rgba(200,255,0,.12); border-color: var(--accent); color: var(--fg); }
-  figure { margin: 1.4rem 0 0; }
-  img { display: block; width: 100%; height: auto; border-radius: 1rem; border: 1px solid var(--line); }
-  figcaption { color: var(--muted); font-size: .88rem; margin-top: .45rem; }
-  .held iframe { display: block; width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 1rem; background: #0d0a10; }
-  .grid { display: grid; gap: .8rem; }
-  article { border: 1px solid var(--line); border-radius: 1rem; padding: .9rem 1rem; background: rgba(255,255,255,.03); }
-  article h2 { margin: 0 0 .3rem; font-size: 1rem; }
-  footer { margin-top: 2rem; color: var(--muted); font-size: .92rem; }
-</style>
+  <meta property="og:image" content="https://newyear.life/share.jpg?v=2026-11-28">
+  <meta property="og:image:alt" content="A paper card open at its fold, with rows of small gold marks lined up between its two faces.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/fold.css">
+  <script type="module" src="/fold.js"></script>
 </head>
 <body>
   <main>
-    <p class="kicker">newyear.life</p>
-    <h1>newyear.life</h1>
-    <p class="lede">The year as a threshold you can write on.</p>
-    <p class="actions"><a class="primary" href="https://spwashi.com/newyear/">Open the year</a></p>
-    <footer><p>Nearby: <a href="https://spwashi.com/">Spwashi</a> · <a href="https://attention.productions/?via=newyear.life">Attention Productions</a></p></footer>
+    <header>
+      <h1>Fold the year</h1>
+      <p>Write on both sides. Fold it, and open it in March.</p>
+    </header>
+
+    <form id="card" class="card" data-state="open" autocomplete="off">
+      <div class="stage">
+        <div id="faces" class="faces">
+          <p class="face face--left">
+            <label for="leaving">What I’m leaving</label>
+            <textarea id="leaving" maxlength="280" rows="5"></textarea>
+          </p>
+          <div id="fold" class="fold" aria-hidden="true"></div>
+          <p class="face face--right" id="right">
+            <label for="carrying">What I’m carrying</label>
+            <textarea id="carrying" maxlength="280" rows="5"></textarea>
+          </p>
+        </div>
+        <div id="cover" class="cover" hidden>
+          <p>Open me<br><b id="when">March 20, 2027</b></p>
+        </div>
+      </div>
+
+      <div id="writing" class="acts">
+        <label for="opens">Open it on <input type="date" id="opens" value="2027-03-20"></label>
+        <button class="main" type="submit">Fold it</button>
+      </div>
+      <div id="closed" class="acts" hidden>
+        <button class="main" type="button" id="copy">Copy the link</button>
+        <button type="button" id="calendar">Put it on my calendar</button>
+        <button type="button" id="open">Open it early</button>
+      </div>
+      <div id="opened" class="acts" hidden>
+        <button class="main" type="button" id="again">Change it and fold it again</button>
+      </div>
+      <p id="said" class="said" role="status"></p>
+      <noscript><p>This page needs JavaScript to fold. Paper doesn’t.</p></noscript>
+    </form>
+
+    <section class="words">
+      <p>A cell can hold a charge because its two sides never touch. The thin wall between them is what lets it. A fold does that for a piece of paper.</p>
+      <p>Your words are in the link and nowhere else, so anyone who has the link can read them. Lose the link and they’re gone.</p>
+      <p>Or use paper: fold any sheet in half, write inside, and put the date on the front.</p>
+    </section>
+    <footer>
+      <a href="https://spwashi.com/newyear/">The year this came from</a>
+      <a href="https://spwashi.com/">Made by Spwashi</a>
+    </footer>
   </main>
 </body>
 </html>

@@ -298,6 +298,8 @@ async function main() {
     ['workers/tealstripesvibes/carry.mjs', '--check'],
     // Each held name's door, as the file worker that answers its apex.
     ['workers/doors/carry.mjs', '--check'],
+    // newyear.life has its own page; this holds its headers and the shared set.
+    ['workers/newyear-life/carry.mjs', '--check'],
   ];
   report(await runAll([...syntax, ...carried.map((args) => ({ label: args.at(-2), args }))]));
 

@@ -94,10 +94,10 @@ export const DOORS = {
 };
 
 /**
- * The hosts whose answer is their door. mutex.buzz and tealstripesvibes.com stay
- * in DOORS so the set lists them, but each answers with a script of its own.
+ * The hosts whose answer is their door. mutex.buzz, tealstripesvibes.com and
+ * newyear.life stay in DOORS so the set lists them, but each has a page of its own.
  */
-const OWN_ANSWER = new Set(["mutex.buzz", "tealstripesvibes.com"]);
+const OWN_ANSWER = new Set(["mutex.buzz", "tealstripesvibes.com", "newyear.life"]);
 export const DOOR_HOSTS = Object.freeze(Object.keys(DOORS).filter((host) => !OWN_ANSWER.has(host)));
 
 export function renderDoor(host) {
