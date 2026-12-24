@@ -28,6 +28,8 @@
 @keeping_lib: ~"../../scripts/lib/visual-capture-germ-keeping.mjs"
 @keep_script: ~"../../scripts/keep-germs.mjs"
 @constants: ~"../caches/design-constants-and-realities-2026-11.spw"
+@specimens: ~"../../scripts/specimens.mjs"
+@specimen_room: ~"../../design/specimens/index.html"
 @screenshot_semantics: ~"../../.agents/plans/screenshot-semantics/index.spw"
 
 ^"thesis"{
@@ -41,6 +43,7 @@
   ~#note: "For a model new to the capture: each key is a question, its value is where to look. Read it once, top to bottom, then follow one line."
   what_is_a_still = `^asset_names below: print, situation, set, clip, page, and germ (the reading beside a still)`
   which_stills_exist = `@fixtures (components), @ecology_fixtures (regions, each in a seat), @recipes (page stills, checks, wanders); npm run visual:plan -- --profile germs lists a run's jobs without Chrome`
+  which_kinds_exist = `@specimens: npm run audit:specimens names each kind, its usual shape, an address for it, and the ones that drifted. @specimen_room shows one of each, living: look there first after a style changes.`
   how_a_run_is_shaped = `@profiles: ambient, walk, checks, survey, explore, stabilize, wander, germs; a profile picks stills, checks, walks and frames`
   where_a_run_lands = `design/components/captures/runs/<day>/<profile>/<clock>--<hash>/, and runs/latest.json points at the newest; stills sit at captures/<frame>/NN-<id>.jpg, misses at captures/errors/<frame>--<kind>--<id>`
   what_a_still_connects_to = `germs.json in the run (^germs)`

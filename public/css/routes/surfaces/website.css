@@ -716,3 +716,17 @@
 :where(.website-visual-register > :only-child) {
   max-inline-size: 34rem;
 }
+
+/* Specimens: a name, what to look for, then the thing itself on its own terms. */
+:where(body[data-spw-surface="website"]) .specimen {
+  display: grid;
+  gap: 0.35rem;
+  min-inline-size: 0;
+  scroll-margin-block-start: 5rem;
+
+  & + .specimen { margin-block-start: clamp(1.75rem, 4vw, 2.75rem); }
+  & > :is(h3, [data-spw-textual-role="note"]) { margin: 0; }
+  & > [data-spw-textual-role="note"] { margin-block-end: 0.5rem; }
+  & > figure { max-inline-size: 26rem; }
+  & > .spw-plate-figure { max-inline-size: 44rem; }
+}

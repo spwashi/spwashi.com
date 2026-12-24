@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1280,
+  "count": 1292,
   "specimens": [
     {
       "id": "h-capsule",
@@ -2124,6 +2124,76 @@
       "id": "r-6a4143b0",
       "source": "routes",
       "line": "slots[predictable]{frame-card,spw-panel}"
+    },
+    {
+      "id": "r-f2a3f5a1",
+      "source": "routes",
+      "line": "bridge[routes]{ name ~> reason }"
+    },
+    {
+      "id": "r-6a4fb640",
+      "source": "routes",
+      "line": "card[row]{ label / title ~> line }"
+    },
+    {
+      "id": "r-1a683436",
+      "source": "routes",
+      "line": "chips[row]{ sigil & name }<way>"
+    },
+    {
+      "id": "r-5b6df242",
+      "source": "routes",
+      "line": "disclosure[fold]{ ask ~> answer }"
+    },
+    {
+      "id": "r-a7a349c8",
+      "source": "routes",
+      "line": "photo[card]{ picture / caption }"
+    },
+    {
+      "id": "r-c8ebc867",
+      "source": "routes",
+      "line": "pills[row]{ fact, fact }"
+    },
+    {
+      "id": "r-891b5c68",
+      "source": "routes",
+      "line": "plates[figure]{ drawing, drawing, drawing }"
+    },
+    {
+      "id": "r-4bd593e5",
+      "source": "routes",
+      "line": "readout[pairs]{ name = value }"
+    },
+    {
+      "id": "r-cb0566bd",
+      "source": "routes",
+      "line": "ref[card]{ name ~> gist }<source>"
+    },
+    {
+      "id": "r-9410d5f5",
+      "source": "routes",
+      "line": "specimen[kind]{ one ~> siblings }<look>"
+    },
+    {
+      "id": "r-387ccff8",
+      "source": "routes",
+      "line": "switch[mode]{ one & rest }"
+    },
+    {
+      "id": "r-e7149e38",
+      "source": "routes",
+      "line": "theory[critical_pedagogy]{read{word}, read{world}, dialogue}<brazil>"
+    },
+    {
+      "id": "r-d30bede9",
+      "source": "routes",
+      "line": "theory[folk_high_school]{conversation, ~!(exams), enlightenment}<denmark>"
+    },
+    {
+      "id": "r-a1b3fb97",
+      "source": "routes",
+      "line": "topic[card]{ idea ~> use }<anchor>"
     },
     {
       "id": "r-83c6c85d",
@@ -4559,16 +4629,6 @@
       "id": "r-93ebe57c",
       "source": "routes",
       "line": "visit[scenario]{available[estimate]{40USD},required[estimate]{30USD},fit[estimate]{80%},context{gallery_trip}}"
-    },
-    {
-      "id": "r-e7149e38",
-      "source": "routes",
-      "line": "theory[critical_pedagogy]{read{word}, read{world}, dialogue}<brazil>"
-    },
-    {
-      "id": "r-d30bede9",
-      "source": "routes",
-      "line": "theory[folk_high_school]{conversation, ~!(exams), enlightenment}<denmark>"
     },
     {
       "id": "r-756ebaf9",
