@@ -16,7 +16,7 @@ The order of commits across lanes is the matrix in [ecosystem-architecture](./ec
 
 - Motion, at a demo: fewer arrival steps; whether the beat should move text (`rhythm` in bus-events); the idle pulse on a smaller host.
 - Words: the shell glossary, open since July ([shell-model-vocabulary-consolidation](./shell-model-vocabulary-consolidation/PLAN.md)); the thirteen workbook questions.
-- A choice: the settings presets, made live at `/settings/#presets`; whether a settings change should show its credit line on `/design/`, which was written and has never appeared.
+- A choice: the settings presets, made live at `/settings/#presets`; whether a settings change should show its credit line on `/design/`, which was written and has never appeared; whether the collection button and its award cards should wake (`collection` in bus-events).
 
 **A Status line points.** Where this is heading, the one next slice, and what waits. What landed is in `git log -- <folder>`. `npm run audit:plans` counts the ones that read as ledgers; fix one when you next open its plan.
 

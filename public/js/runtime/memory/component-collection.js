@@ -228,11 +228,12 @@ export function initComponentCollection(ctx = {}) {
 
   const onRegions = (event) => ingest(event?.detail || {}, event?.detail?.reason || 'regions');
 
-  // Paint whatever we already know immediately, then replay the boot-time
-  // regions event this module may have mounted too late to hear live.
+  // Paint what is stored. The regions of this arrival are profiled before this
+  // module mounts, and it does not ask for them: counting them gives a first
+  // visitor nine awards for arriving, three cards and a corner button over the
+  // text. To wake it, ingest bus.latest('regions-profiled') here; whether to is
+  // in .spw/conventions/bus-events.spw, next.
   writeTokens();
-  const known = bus?.latest?.('regions-profiled') || bus?.latest?.('regions-primed');
-  if (known) ingest(known, 'replay');
 
   const unsubs = [];
   if (bus?.on) {
