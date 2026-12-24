@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1262,
+  "count": 1263,
   "specimens": [
     {
       "id": "h-capsule",
@@ -1386,6 +1386,11 @@
       "line": "care[handle]{choose; fill; say; type}<form>"
     },
     {
+      "id": "r-752198d7",
+      "source": "routes",
+      "line": "care[workbook]{ notice; name; hold; share; practice; rest }<read_back>"
+    },
+    {
       "id": "r-8fd0f14c",
       "source": "routes",
       "line": "@contact{ context; need; decision }"
@@ -2241,9 +2246,9 @@
       "line": "year(threshold){keep, release}"
     },
     {
-      "id": "r-03b07471",
+      "id": "r-02c4d20b",
       "source": "routes",
-      "line": "year[2026]{ april; june; september; december }<rooms>"
+      "line": "year[2026]{ january; april; september; december }<rooms>"
     },
     {
       "id": "r-98d7b59a",

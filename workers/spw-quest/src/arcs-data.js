@@ -8,9 +8,9 @@ export const ARCS = Object.freeze({
     90
   ],
   "total": [
-    64,
-    902,
-    1146
+    65,
+    903,
+    1147
   ],
   "lenses": [
     {
@@ -475,9 +475,9 @@ export const ARCS = Object.freeze({
     {
       "key": "word[lens]{body}<point>",
       "counts": [
-        23,
-        231,
-        300
+        24,
+        232,
+        301
       ],
       "example": "packet[who]{like}<of>",
       "route": "/tools/midjourney/",
