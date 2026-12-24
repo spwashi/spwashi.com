@@ -23,6 +23,7 @@ export const MODULE_TEST_FILES = Object.freeze([
   'scripts/tests/bus-events.test.mjs',
   'scripts/tests/canvas-accent-flow.test.mjs',
   'scripts/tests/page-length.test.mjs',
+  'scripts/tests/binary-files-stay-binary.test.mjs',
   'scripts/tests/specimens.test.mjs',
   'scripts/tests/component-fixtures.test.mjs',
   'scripts/tests/recipe-semantics.test.mjs',
