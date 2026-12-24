@@ -1054,7 +1054,7 @@ export const initRpgWednesday = () => {
             }),
             createElement('a', {
                 className: 'spw-chip',
-                href: '/play/rpg-wednesday/#rpgw-promotion-ladder',
+                href: '/rpg/forge/#rpgw-promotion-ladder',
                 text: '? promotion ladder'
             })
         ])

@@ -56,7 +56,7 @@ date = "2026-08-21"
 ^"compare"{
   cite = @grower
   rule = `PNSB and the decomposer guild share a curiosity about return. They are not one metaphor.`
-  phototroph = `Purple non-sulfur bacteria: light, low oxygen, wet carbon. Photon is the honest particle. Facts live on /recipes/#soil-companions.`
+  phototroph = `Purple non-sulfur bacteria: light, low oxygen, wet carbon. Photon is the honest particle. Facts live on /recipes/garden/#soil-companions.`
   software = `Landing rails compost by copy-depth, later frame, or delete.`
   refuse = `Do not author data-spw-guild=pnsb. Do not name a grower on a landing desk.`
 }

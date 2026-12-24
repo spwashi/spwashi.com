@@ -14,7 +14,7 @@
 @dregg: ~"../conventions/dregg-lineage.spw"
 @assets: ~"../assets.spw"
 @study: ~"../../public/images/renders/2026-08-22-recovered-gold-study/"
-@register: ~"../../about/index.html#boonhonk-register"
+@register: ~"../../boonhonk/index.html#boonhonk-register"
 
 operation = "cache"
 fixity = "experimental"

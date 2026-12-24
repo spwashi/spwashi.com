@@ -309,7 +309,7 @@ function initPartialDerivatives(root) {
     } else if (ax > 2 * ay || ay > 2 * ax) {
       setNextRoute(root, '/topics/math/combinatorics/#combinatorics-lab', 'combinatorics lab', 'One axis dominates, like a right-heavy path count. Discrete preference is the combinatoric twin of a gradient.');
     } else {
-      setNextRoute(root, '/about/#boonhonk-register', 'boonhonk mix', 'The slices are in harmony — two voices loud together. A pair, not a single currency.');
+      setNextRoute(root, '/boonhonk/', 'boonhonk mix', 'The slices are in harmony — two voices loud together. A pair, not a single currency.');
     }
   }
 
@@ -385,7 +385,7 @@ function initVectorFieldLab(root) {
     } else if (type === 'source' || type === 'sink') {
       setNextRoute(root, '/topics/math/calculus/#multivariable-shape', 'partial derivatives', 'Inward or outward flow is a gradient with a sign. Read the slices.');
     } else {
-      setNextRoute(root, '/about/#boonhonk-register', 'boonhonk register', 'Rotation keeps every voice in play — a mix, not a single ticker.');
+      setNextRoute(root, '/boonhonk/', 'boonhonk register', 'Rotation keeps every voice in play — a mix, not a single ticker.');
     }
   }
 

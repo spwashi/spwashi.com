@@ -24,7 +24,7 @@ fixity = "experimental"
   stem = "(library_build)"
   place = "Town library floor — materials, roles, and a place that can keep memory."
   pressure = "Can a group hold shared memory without flattening the people who carry it?"
-  public_host = "/play/rpg-wednesday/#rpgw-library-build data-spw-scene-interpret=rpg-library-harmony"
+  public_host = "/rpg/studio/#rpgw-library-build data-spw-scene-interpret=rpg-library-harmony"
 }
 
 ^"minds"{

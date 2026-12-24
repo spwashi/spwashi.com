@@ -11,7 +11,7 @@ export const RPG_CURATOR_ROUTES = {
     language: '/play/rpg-wednesday/#language-evolution',
     kit: '/play/rpg-wednesday/#local-gameplay-kit',
     curator: '/play/rpg-wednesday/#rpgw-state-curator',
-    ladder: '/play/rpg-wednesday/#rpgw-promotion-ladder',
+    ladder: '/rpg/forge/#rpgw-promotion-ladder',
     character: '/play/rpg-wednesday/character/#character-development',
     tropes: '/play/rpg-wednesday/tropes/',
     world: '/play/rpg-wednesday/world/#world-slots',

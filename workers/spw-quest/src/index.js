@@ -871,7 +871,7 @@ ${fileWorkspace(example, at)}
     <li><code>;</code> <span>A semicolon keeps an order.</span></li>
     <li><code data-t="stream">~&gt;</code> <span>A path.</span></li>
   </ul>
-  <p>The fuller statement is <a href="https://spwashi.com/topics/software/spw/#expressiveness-goals">what Spw should let you say</a>.</p>
+  <p>The fuller statement is <a href="https://spwashi.com/spw/voice/#expressiveness-goals">what Spw should let you say</a>.</p>
 </details>
 <p class="note" data-release-notice hidden>Release <code data-release-name></code> is published. This page keeps <code>reader.min.js</code> of ${PINNED_RELEASE}. <a href="/">Read the guide with the published release</a>; that loads the release's full build and does not change what this page keeps.</p>
 <p class="also"><a href="/init">Recipe for agents</a> · <a href="/quest.json">quest.json</a> · <a href="${QUEST.repository}">Source</a> · <a href="https://autonomous.feedback/spw.quest?at=/">What was hard to follow</a></p>

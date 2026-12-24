@@ -166,7 +166,7 @@ fixity = "tending"
   }[reg=facet]
 }[reg=facet]
 
-^"expressiveness_goals"{  # what the language should let you say; mirrored on /topics/software/spw/#expressiveness-goals (a75e6544)
+^"expressiveness_goals"{  # what the language should let you say; mirrored on /spw/voice/#expressiveness-goals (a75e6544)
  ~#note: "The source of record for the atlas's goals. A workbench ask or a language change names the goal it serves and keeps what that goal says to keep."
  question = `Where do two understandings stop sharing ground, and what would help them share more? (spw.quest's guide)`
  note_goal = .{ says = `A line stays a note: a person reads it without the tool, and a tool can still find it, check it and follow its links.` keep = `an exact reconstruction of the source` checked_by = `the literal parser at /tools/spw-parser/` }[reg=facet]

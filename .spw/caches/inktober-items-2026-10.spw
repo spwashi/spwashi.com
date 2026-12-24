@@ -31,10 +31,10 @@ expression = ink[2026]{prompt.scan.close}
   source = "route + corroborated 2026 prompt list"
   claim = `An Inktober item is one October day: a prompt word, a close (A 1–13, B 14–26, C 27–31), and a scan that is missing until a file named ink-2026-10-DD.jpg exists.`
   evidence = #[
-    `play/rpg-wednesday/index.html#inktober-31`,
-    `play/rpg-wednesday/index.html#inktober-shelf`,
+    `rpg/studio/index.html#inktober-31`,
+    `rpg/studio/index.html#inktober-shelf`,
     `public/js/modules/rpg-wednesday/morale-closes.js#CLOSES`,
-    `recipes/index.html#production-season`
+    `recipes/season/index.html#production-season`
   ][reg=set]
   pattern_consideration = `The shelf already counts pieces, not prompts. @season calls October a daily mark of any kind. @holidays names October as the mask turn. This list does not replace either.`
   expansion_prime = `Run one day's chatgpt or midjourney line, then attach a kept scan to that day on the shelf with its caption. Leave the prompt word off the public page until a patch asks for it.`

@@ -87,10 +87,10 @@ fixity = "tending"
 }[reg=facet]
 
 ^"if_someone_points_a_model"{
-  start = `/recipes/#grower-start`
-  mechanism_note = `/recipes/#soil-companions` # aside #payload-boundaries
+  start = `/recipes/garden/#grower-start`
+  mechanism_note = `/recipes/garden/#soil-companions` # aside #payload-boundaries
   provenance = @editorial_cache
-  also = #[`/topics/math/#consequence-arcs`, `/research/`, `/curriculum/`, `/about/#nutrition-register`, `/coordination/#what-im-learning`][reg=set]
+  also = #[`/topics/math/#consequence-arcs`, `/research/`, `/curriculum/`, `/recipes/table/#nutrition-register`, `/coordination/#what-im-learning`][reg=set]
   process = `Kitchen grid stays kitchen language. Stills and code live in details. Public copy distinguishes payload class, conditions, dose, pathway evidence, and observed outcome; named source lineage stays in the cache.`
 }[reg=facet]
 

@@ -156,12 +156,12 @@ export const SPW_LITERAL_PARSER_PLACES = Object.freeze({
   },
   practices: {
     says: 'Six doors. Each is a practice, a mode, and what that practice holds. The resume uses the same shape.',
-    href: '/about/#resume-practices',
+    href: '/about/work/#resume-practices',
     label: 'Resume practices',
   },
   sync: {
     says: 'Language held as sync: two concepts, god and ideas, kept in reach without being opened.',
-    href: '/about/#career-register',
+    href: '/about/work/#career-register',
     label: 'Career register',
   },
   film: {
@@ -176,12 +176,12 @@ export const SPW_LITERAL_PARSER_PLACES = Object.freeze({
   },
   v04_claims: {
     says: 'A claim that names how it would fail, and a probe that would run the check.',
-    href: '/topics/software/spw/#language-evolution-v04',
+    href: '/spw/changes/#language-evolution-v04',
     label: 'Language evolution',
   },
   profiles: {
     says: 'An old file-profile header. The live convention is a path plus #:layer, #:operation, and #:fixity.',
-    href: '/topics/software/spw/#language-evolution-v04',
+    href: '/spw/changes/#language-evolution-v04',
     label: 'Header axes',
   },
   dot_crawl: {
@@ -191,12 +191,12 @@ export const SPW_LITERAL_PARSER_PLACES = Object.freeze({
   },
   stem_projection: {
     says: 'An old projection: one stem written out into copy, tokens, a runtime attribute, and a handle. Stem families are traced instead.',
-    href: '/topics/software/spw/#language-evolution-v04',
+    href: '/spw/changes/#language-evolution-v04',
     label: 'Language evolution',
   },
   boonhonk: {
     says: 'Five voices crossed as pairs: invite, limit, hit, cost, and signal. A genre, not a catalog of products.',
-    href: '/play/rpg-wednesday/#rpgw-boonhonk',
+    href: '/rpg/story/#rpgw-boonhonk',
     label: 'Boonhonk',
   },
   paths: {

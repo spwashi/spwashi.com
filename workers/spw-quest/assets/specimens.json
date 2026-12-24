@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1265,
+  "count": 1280,
   "specimens": [
     {
       "id": "h-capsule",
@@ -771,11 +771,6 @@
       "line": "@maker{software, art}"
     },
     {
-      "id": "r-2fcaed54",
-      "source": "routes",
-      "line": "#>attention[analytical]{convert; name; decide}<asset>"
-    },
-    {
       "id": "r-db248100",
       "source": "routes",
       "line": "#>index[navigational]{question; route}<register>"
@@ -821,174 +816,9 @@
       "line": "about[wrap]{rail}"
     },
     {
-      "id": "r-75b25a26",
-      "source": "routes",
-      "line": "architecture[contract]{reader, collaborator, model}"
-    },
-    {
-      "id": "r-7c182b7a",
-      "source": "routes",
-      "line": "architecture[kernel]{operators, routes, names}"
-    },
-    {
-      "id": "r-27f1cfac",
-      "source": "routes",
-      "line": "architecture[lattice]{local & linked}"
-    },
-    {
-      "id": "r-4b3247fd",
-      "source": "routes",
-      "line": "architecture[projection]{grammar ~> view}"
-    },
-    {
-      "id": "r-fe7c9c27",
-      "source": "routes",
-      "line": "attention[action]{notice ~> name ~> compare ~> compress ~> build ~> publish ~> teach ~> host}"
-    },
-    {
-      "id": "r-73181a5d",
-      "source": "routes",
-      "line": "attention[aerodynamics]{consent; cognition}"
-    },
-    {
-      "id": "r-05b2df45",
-      "source": "routes",
-      "line": "attention[output]{attention ~> assets}"
-    },
-    {
-      "id": "r-935f8800",
-      "source": "routes",
-      "line": "attention[practice]{one ~> family}"
-    },
-    {
-      "id": "r-a42722dc",
-      "source": "routes",
-      "line": "attention[volume]{chunk & cycle}"
-    },
-    {
-      "id": "r-e9dc9b1e",
-      "source": "routes",
-      "line": "bane[bone]{limit}"
-    },
-    {
-      "id": "r-8806f8e7",
-      "source": "routes",
-      "line": "bane[constraint]{limit}"
-    },
-    {
-      "id": "r-3a51f434",
-      "source": "routes",
-      "line": "bone[bonk]{hit}"
-    },
-    {
-      "id": "r-0b62342c",
-      "source": "routes",
-      "line": "bone[skeleton]{persist}"
-    },
-    {
-      "id": "r-5bba5c09",
-      "source": "routes",
-      "line": "bonk[event]{change}"
-    },
-    {
-      "id": "r-c9b8efaf",
-      "source": "routes",
-      "line": "boon[arrival]{invite}"
-    },
-    {
-      "id": "r-3da65bbc",
-      "source": "routes",
-      "line": "boon[bane]{cost}"
-    },
-    {
-      "id": "r-601aa06b",
-      "source": "routes",
-      "line": "boon[crown]{pearl ~> crown}<valence>"
-    },
-    {
-      "id": "r-a3625e3a",
-      "source": "routes",
-      "line": "boon[honk]{invite}"
-    },
-    {
-      "id": "r-5e3f3470",
-      "source": "routes",
-      "line": "boonhonk[genre]{travel}"
-    },
-    {
-      "id": "r-dc98244e",
-      "source": "routes",
-      "line": "career[direction]{engineering & education & publishing}"
-    },
-    {
-      "id": "r-ac370193",
-      "source": "routes",
-      "line": "claim[meaning]{relation;witness;check}<receipt>"
-    },
-    {
-      "id": "r-7fbd396c",
-      "source": "routes",
-      "line": "direction[personal]{discipline}"
-    },
-    {
-      "id": "r-0ae2c938",
-      "source": "routes",
-      "line": "discipline[website]{tangible}"
-    },
-    {
-      "id": "r-7513bfd2",
-      "source": "routes",
-      "line": "dropout[reason]{form & motivation ~> mismatch}"
-    },
-    {
-      "id": "r-2e44de6e",
-      "source": "routes",
-      "line": "experience[software]{courses; production; framework; factshift}"
-    },
-    {
-      "id": "r-8d0b9755",
-      "source": "routes",
-      "line": "factoid[discovery]{material, process, screenshot}"
-    },
-    {
-      "id": "r-d9ffc0f3",
-      "source": "routes",
-      "line": "honk[bonk]{signal}"
-    },
-    {
-      "id": "r-fb2d0847",
-      "source": "routes",
-      "line": "honk[signal]{resonance}"
-    },
-    {
-      "id": "r-647ce472",
-      "source": "routes",
-      "line": "hospitality[modality]{nutrition ~> food}"
-    },
-    {
-      "id": "r-51ce7696",
-      "source": "routes",
-      "line": "hospitality[restaurant]{grower ~> recipe}"
-    },
-    {
-      "id": "r-a9b65573",
-      "source": "routes",
-      "line": "hospitality[system]{attention ~> structure}"
-    },
-    {
       "id": "r-05e3d466",
       "source": "routes",
       "line": "kernel[about]{orient}"
-    },
-    {
-      "id": "r-47e22dcb",
-      "source": "routes",
-      "line": "knowledge[work]{describe; weight; inspect}"
-    },
-    {
-      "id": "r-105c38f3",
-      "source": "routes",
-      "line": "language[sync]{experience ~> words}"
     },
     {
       "id": "r-fcf3a840",
@@ -996,19 +826,9 @@
       "line": "narrative[topography]{skim}"
     },
     {
-      "id": "r-de9186e0",
-      "source": "routes",
-      "line": "practice[design]{structure & medium}"
-    },
-    {
       "id": "r-1e01706f",
       "source": "routes",
       "line": "practice[film]{shot & release}"
-    },
-    {
-      "id": "r-c1ab4ef4",
-      "source": "routes",
-      "line": "practice[illustration]{collage; laminate; paint; paint_again}"
     },
     {
       "id": "r-d50b0904",
@@ -1026,39 +846,14 @@
       "line": "practice[oration]{comedy ~> pacing}"
     },
     {
-      "id": "r-e1825345",
-      "source": "routes",
-      "line": "practice[oration]{writing ~> aloud}"
-    },
-    {
-      "id": "r-6d69bb76",
-      "source": "routes",
-      "line": "practice[organization]{sprint, ledger, rhythm}"
-    },
-    {
-      "id": "r-2612d9f2",
-      "source": "routes",
-      "line": "practice[oscillation]{subjective ~ objective}"
-    },
-    {
       "id": "r-633e6ef6",
       "source": "routes",
       "line": "practice[play]{museum ~> canvas}"
     },
     {
-      "id": "r-ea4e1f64",
-      "source": "routes",
-      "line": "practice[rhythm]{year ~> phase ~> day ~> hour}"
-    },
-    {
       "id": "r-039e4035",
       "source": "routes",
       "line": "practice[software]{factshift ~> spw}"
-    },
-    {
-      "id": "r-783bcc64",
-      "source": "routes",
-      "line": "practice[software]{first; later}"
     },
     {
       "id": "r-be286056",
@@ -1086,14 +881,34 @@
       "line": "rooms{travel}<navigate>"
     },
     {
-      "id": "r-6b69dc93",
+      "id": "r-cdb0da25",
       "source": "routes",
-      "line": "routing[genre]{thought ~> { page, video, card }}"
+      "line": "years[record]{paper}<path>"
     },
     {
-      "id": "r-407677e5",
+      "id": "r-b6ca2b40",
       "source": "routes",
-      "line": "school[relief]{language ~> peers}"
+      "line": "about[colophon]{rooms, type, references, seeds}"
+    },
+    {
+      "id": "r-75b25a26",
+      "source": "routes",
+      "line": "architecture[contract]{reader, collaborator, model}"
+    },
+    {
+      "id": "r-7c182b7a",
+      "source": "routes",
+      "line": "architecture[kernel]{operators, routes, names}"
+    },
+    {
+      "id": "r-27f1cfac",
+      "source": "routes",
+      "line": "architecture[lattice]{local & linked}"
+    },
+    {
+      "id": "r-4b3247fd",
+      "source": "routes",
+      "line": "architecture[projection]{grammar ~> view}"
     },
     {
       "id": "r-bace0918",
@@ -1114,36 +929,6 @@
       "id": "r-a659468f",
       "source": "routes",
       "line": "seed[texture]{material & light & process}"
-    },
-    {
-      "id": "r-62e2a32a",
-      "source": "routes",
-      "line": "systems[legibility]{inspect; recover; revise; own}"
-    },
-    {
-      "id": "r-e154f189",
-      "source": "routes",
-      "line": "systems[output]{plain_text ~> structure}"
-    },
-    {
-      "id": "r-6bb7d22b",
-      "source": "routes",
-      "line": "systems[relevance]{adaptation}"
-    },
-    {
-      "id": "r-a2d5e4b9",
-      "source": "routes",
-      "line": "systems[workbench]{parser & runtime & tooling}"
-    },
-    {
-      "id": "r-f12df818",
-      "source": "routes",
-      "line": "trajectory[practical]{kernel & lattice ~> projections}"
-    },
-    {
-      "id": "r-1b3b2417",
-      "source": "routes",
-      "line": "trajectory[practical]{page, room}"
     },
     {
       "id": "r-0833c888",
@@ -1176,14 +961,89 @@
       "line": "website[software]{math ~> implementation}"
     },
     {
-      "id": "r-6ea4743d",
+      "id": "r-2fcaed54",
       "source": "routes",
-      "line": "work[method]{maintenance ~ care}"
+      "line": "#>attention[analytical]{convert; name; decide}<asset>"
     },
     {
-      "id": "r-cdb0da25",
+      "id": "r-afe13026",
       "source": "routes",
-      "line": "years[record]{paper}<path>"
+      "line": "about[direction]{attention ~> structure}"
+    },
+    {
+      "id": "r-fe7c9c27",
+      "source": "routes",
+      "line": "attention[action]{notice ~> name ~> compare ~> compress ~> build ~> publish ~> teach ~> host}"
+    },
+    {
+      "id": "r-73181a5d",
+      "source": "routes",
+      "line": "attention[aerodynamics]{consent; cognition}"
+    },
+    {
+      "id": "r-05b2df45",
+      "source": "routes",
+      "line": "attention[output]{attention ~> assets}"
+    },
+    {
+      "id": "r-935f8800",
+      "source": "routes",
+      "line": "attention[practice]{one ~> family}"
+    },
+    {
+      "id": "r-a42722dc",
+      "source": "routes",
+      "line": "attention[volume]{chunk & cycle}"
+    },
+    {
+      "id": "r-ac370193",
+      "source": "routes",
+      "line": "claim[meaning]{relation;witness;check}<receipt>"
+    },
+    {
+      "id": "r-7fbd396c",
+      "source": "routes",
+      "line": "direction[personal]{discipline}"
+    },
+    {
+      "id": "r-0ae2c938",
+      "source": "routes",
+      "line": "discipline[website]{tangible}"
+    },
+    {
+      "id": "r-8d0b9755",
+      "source": "routes",
+      "line": "factoid[discovery]{material, process, screenshot}"
+    },
+    {
+      "id": "r-47e22dcb",
+      "source": "routes",
+      "line": "knowledge[work]{describe; weight; inspect}"
+    },
+    {
+      "id": "r-2612d9f2",
+      "source": "routes",
+      "line": "practice[oscillation]{subjective ~ objective}"
+    },
+    {
+      "id": "r-ea4e1f64",
+      "source": "routes",
+      "line": "practice[rhythm]{year ~> phase ~> day ~> hour}"
+    },
+    {
+      "id": "r-6b69dc93",
+      "source": "routes",
+      "line": "routing[genre]{thought ~> { page, video, card }}"
+    },
+    {
+      "id": "r-f12df818",
+      "source": "routes",
+      "line": "trajectory[practical]{kernel & lattice ~> projections}"
+    },
+    {
+      "id": "r-1b3b2417",
+      "source": "routes",
+      "line": "trajectory[practical]{page, room}"
     },
     {
       "id": "r-c6308c3d",
@@ -1316,6 +1176,86 @@
       "line": "plans[hook]{horizons, verbs}<strategic>"
     },
     {
+      "id": "r-ba0514ea",
+      "source": "routes",
+      "line": "about[work]{practice & systems}"
+    },
+    {
+      "id": "r-dc98244e",
+      "source": "routes",
+      "line": "career[direction]{engineering & education & publishing}"
+    },
+    {
+      "id": "r-7513bfd2",
+      "source": "routes",
+      "line": "dropout[reason]{form & motivation ~> mismatch}"
+    },
+    {
+      "id": "r-2e44de6e",
+      "source": "routes",
+      "line": "experience[software]{courses; production; framework; factshift}"
+    },
+    {
+      "id": "r-105c38f3",
+      "source": "routes",
+      "line": "language[sync]{experience ~> words}"
+    },
+    {
+      "id": "r-de9186e0",
+      "source": "routes",
+      "line": "practice[design]{structure & medium}"
+    },
+    {
+      "id": "r-c1ab4ef4",
+      "source": "routes",
+      "line": "practice[illustration]{collage; laminate; paint; paint_again}"
+    },
+    {
+      "id": "r-e1825345",
+      "source": "routes",
+      "line": "practice[oration]{writing ~> aloud}"
+    },
+    {
+      "id": "r-6d69bb76",
+      "source": "routes",
+      "line": "practice[organization]{sprint, ledger, rhythm}"
+    },
+    {
+      "id": "r-783bcc64",
+      "source": "routes",
+      "line": "practice[software]{first; later}"
+    },
+    {
+      "id": "r-407677e5",
+      "source": "routes",
+      "line": "school[relief]{language ~> peers}"
+    },
+    {
+      "id": "r-62e2a32a",
+      "source": "routes",
+      "line": "systems[legibility]{inspect; recover; revise; own}"
+    },
+    {
+      "id": "r-e154f189",
+      "source": "routes",
+      "line": "systems[output]{plain_text ~> structure}"
+    },
+    {
+      "id": "r-6bb7d22b",
+      "source": "routes",
+      "line": "systems[relevance]{adaptation}"
+    },
+    {
+      "id": "r-a2d5e4b9",
+      "source": "routes",
+      "line": "systems[workbench]{parser & runtime & tooling}"
+    },
+    {
+      "id": "r-6ea4743d",
+      "source": "routes",
+      "line": "work[method]{maintenance ~ care}"
+    },
+    {
       "id": "r-ea95db84",
       "source": "routes",
       "line": "#>blog[hook]{kernel, fragments}<editorial>"
@@ -1324,6 +1264,66 @@
       "id": "r-edd0b962",
       "source": "routes",
       "line": "read(entry)<reply>"
+    },
+    {
+      "id": "r-e9dc9b1e",
+      "source": "routes",
+      "line": "bane[bone]{limit}"
+    },
+    {
+      "id": "r-8806f8e7",
+      "source": "routes",
+      "line": "bane[constraint]{limit}"
+    },
+    {
+      "id": "r-3a51f434",
+      "source": "routes",
+      "line": "bone[bonk]{hit}"
+    },
+    {
+      "id": "r-0b62342c",
+      "source": "routes",
+      "line": "bone[skeleton]{persist}"
+    },
+    {
+      "id": "r-5bba5c09",
+      "source": "routes",
+      "line": "bonk[event]{change}"
+    },
+    {
+      "id": "r-c9b8efaf",
+      "source": "routes",
+      "line": "boon[arrival]{invite}"
+    },
+    {
+      "id": "r-3da65bbc",
+      "source": "routes",
+      "line": "boon[bane]{cost}"
+    },
+    {
+      "id": "r-601aa06b",
+      "source": "routes",
+      "line": "boon[crown]{pearl ~> crown}<valence>"
+    },
+    {
+      "id": "r-a3625e3a",
+      "source": "routes",
+      "line": "boon[honk]{invite}"
+    },
+    {
+      "id": "r-5e3f3470",
+      "source": "routes",
+      "line": "boonhonk[genre]{travel}"
+    },
+    {
+      "id": "r-d9ffc0f3",
+      "source": "routes",
+      "line": "honk[bonk]{signal}"
+    },
+    {
+      "id": "r-fb2d0847",
+      "source": "routes",
+      "line": "honk[signal]{resonance}"
     },
     {
       "id": "r-8dd595db",
@@ -2546,39 +2546,14 @@
       "line": "*~[wing]"
     },
     {
-      "id": "r-23127eb0",
-      "source": "routes",
-      "line": "#>boonhonk[genre]{harlequin}<mix>"
-    },
-    {
-      "id": "r-a381f9a9",
-      "source": "routes",
-      "line": "#>concept_cluster[story]{name;gather;cast;test;render}"
-    },
-    {
-      "id": "r-3ce257a9",
-      "source": "routes",
-      "line": "#>investor[proof]{audience, offer, evidence}"
-    },
-    {
       "id": "r-d97ead66",
       "source": "routes",
       "line": "#>language_evolution[posture]{linguistics, storytelling, communication}"
     },
     {
-      "id": "r-ae5b15dc",
-      "source": "routes",
-      "line": "#>promotion[ladder]{scratch;resonance;grammar;canon;publish}"
-    },
-    {
       "id": "r-1cf21711",
       "source": "routes",
       "line": "#>rpg[table]{stage}"
-    },
-    {
-      "id": "r-68dd44bb",
-      "source": "routes",
-      "line": ">rail[dimension]{select{posture}}"
     },
     {
       "id": "r-4a5a48c7",
@@ -2606,29 +2581,9 @@
       "line": "analog[worldbuilding]{study; play; return}"
     },
     {
-      "id": "r-85f10f32",
-      "source": "routes",
-      "line": "bonewap[scientist]{trope, magic, invent}"
-    },
-    {
-      "id": "r-192aa5d1",
-      "source": "routes",
-      "line": "boonhonk[cluster]{pressure; associate; name}"
-    },
-    {
-      "id": "r-33f8dba7",
-      "source": "routes",
-      "line": "boonhonk[genre]{count}"
-    },
-    {
       "id": "r-5d6ed9b4",
       "source": "routes",
       "line": "boonhonk[prop]{reward{experiment}}"
-    },
-    {
-      "id": "r-fdb5e779",
-      "source": "routes",
-      "line": "boonwap[protagonist]{ar, story, gustation}"
     },
     {
       "id": "r-b3e20566",
@@ -2641,26 +2596,6 @@
       "line": "cadence[play]{close; reflect; produce}"
     },
     {
-      "id": "r-12e044c5",
-      "source": "routes",
-      "line": "canon[promote]{repeat; cite; share}"
-    },
-    {
-      "id": "r-b4ed41ba",
-      "source": "routes",
-      "line": "cauldron[cluster]{gather{adjacent}}"
-    },
-    {
-      "id": "r-896c5ce2",
-      "source": "routes",
-      "line": "concept_matrix[palette]{mark, layer, orbit}"
-    },
-    {
-      "id": "r-1e4210bc",
-      "source": "routes",
-      "line": "concept[name]{label, handle}"
-    },
-    {
       "id": "r-b561241f",
       "source": "routes",
       "line": "contact[ask]{next}"
@@ -2669,26 +2604,6 @@
       "id": "r-a01b3b28",
       "source": "routes",
       "line": "crop[clock]{season ~> return}"
-    },
-    {
-      "id": "r-22802694",
-      "source": "routes",
-      "line": "cycle[release]{bind{object}}"
-    },
-    {
-      "id": "r-ce788b35",
-      "source": "routes",
-      "line": "day[monday]{probe; prepare}"
-    },
-    {
-      "id": "r-7ff7a3ac",
-      "source": "routes",
-      "line": "day[wednesday]{frame{play}}"
-    },
-    {
-      "id": "r-bbf88952",
-      "source": "routes",
-      "line": "dimension_rail[concept]{select; read; shift} ~ rail[dimension]{select; read; shift}"
     },
     {
       "id": "r-108a43e5",
@@ -2706,11 +2621,6 @@
       "line": "ferment[magic-system]{conditions ~> transform}"
     },
     {
-      "id": "r-5ba40a02",
-      "source": "routes",
-      "line": "hymenoptera[late_summer]{wasp}"
-    },
-    {
       "id": "r-f62c24d3",
       "source": "routes",
       "line": "image[publish]{caption}"
@@ -2721,49 +2631,14 @@
       "line": "image[publishing]{render, session, memory}"
     },
     {
-      "id": "r-46251522",
-      "source": "routes",
-      "line": "ink[13]{A}"
-    },
-    {
-      "id": "r-6c6d4291",
-      "source": "routes",
-      "line": "ink[26]{B}"
-    },
-    {
-      "id": "r-289a9c4c",
-      "source": "routes",
-      "line": "ink[31]{C}"
-    },
-    {
       "id": "r-9b0e8d23",
       "source": "routes",
       "line": "ink[october]{31}"
     },
     {
-      "id": "r-fa89277f",
-      "source": "routes",
-      "line": "ink[shelf]{scan; caption}"
-    },
-    {
-      "id": "r-bbc06fbe",
-      "source": "routes",
-      "line": "joke[prep]{hide; reveal; reuse}"
-    },
-    {
       "id": "r-a1da1caa",
       "source": "routes",
       "line": "learning[depth]{transfer} ~ rpg[table]{stage}"
-    },
-    {
-      "id": "r-2544d8c5",
-      "source": "routes",
-      "line": "matrix[concept]{slot, mark, orbit}"
-    },
-    {
-      "id": "r-8fe72845",
-      "source": "routes",
-      "line": "mime[faction]{oppose, trigger, protect, person}"
     },
     {
       "id": "r-f7528ea4",
@@ -2774,11 +2649,6 @@
       "id": "r-76a6540c",
       "source": "routes",
       "line": "pie[attention]{background, motion, service}"
-    },
-    {
-      "id": "r-d4d160bb",
-      "source": "routes",
-      "line": "render[packet]{light, palette, material}"
     },
     {
       "id": "r-307e126e",
@@ -2821,34 +2691,9 @@
       "line": "spell[projection]{navigate;collect;actualize} ~ link[projection]{navigate;collect;actualize}"
     },
     {
-      "id": "r-0bc84a39",
-      "source": "routes",
-      "line": "spell[trope]{cast ~> consequence}"
-    },
-    {
-      "id": "r-9f4c67cb",
-      "source": "routes",
-      "line": "storyboard[copy]{panel; layout; handoff}"
-    },
-    {
       "id": "r-9bc5f24e",
       "source": "routes",
       "line": "stranger[name]{1, 3}"
-    },
-    {
-      "id": "r-ddc38b56",
-      "source": "routes",
-      "line": "streak[spark]{reward{production}}"
-    },
-    {
-      "id": "r-bb7bb5cc",
-      "source": "routes",
-      "line": "table[december]{close; host; return}"
-    },
-    {
-      "id": "r-8b719efa",
-      "source": "routes",
-      "line": "topic[rigor]{route; evidence; limit}"
     },
     {
       "id": "r-56a35d94",
@@ -2859,11 +2704,6 @@
       "id": "r-cb965526",
       "source": "routes",
       "line": "trope[ingredient]{dose, timing, service}"
-    },
-    {
-      "id": "r-99ba2974",
-      "source": "routes",
-      "line": "utility[fire]{lobby ~> luckwrights}"
     },
     {
       "id": "r-da0587b3",
@@ -3161,39 +3001,14 @@
       "line": "?cook{kin}<learn>"
     },
     {
-      "id": "r-5b9f1d0f",
-      "source": "routes",
-      "line": "#>chicagoland[late_summer]{corn}<kitchen>"
-    },
-    {
-      "id": "r-a6f4b238",
-      "source": "routes",
-      "line": "#>culture[publisher]{generous, precise, gather}<scene>"
-    },
-    {
-      "id": "r-184263e9",
-      "source": "routes",
-      "line": "#>grower[start]{source, exchange, horizon}"
-    },
-    {
       "id": "r-76e10e59",
       "source": "routes",
       "line": "#>recipes[hook]{mise; timing}<cook>"
     },
     {
-      "id": "r-e95b0550",
-      "source": "routes",
-      "line": "#>season[production]{ink; write; release; coda}<tradition>"
-    },
-    {
       "id": "r-c0014b44",
       "source": "routes",
       "line": "agriculture[process]{soil, seed, product, factoid}"
-    },
-    {
-      "id": "r-ed6f6387",
-      "source": "routes",
-      "line": "american[cluster]{region, memory, practice}"
     },
     {
       "id": "r-92e9c857",
@@ -3211,11 +3026,6 @@
       "line": "batch[base]{portion; share; freeze}(family-table)"
     },
     {
-      "id": "r-c4fd92e4",
-      "source": "routes",
-      "line": "batch[base]{portion; store; return}"
-    },
-    {
       "id": "r-8e22718b",
       "source": "routes",
       "line": "batch[provisions]"
@@ -3224,11 +3034,6 @@
       "id": "r-fef98862",
       "source": "routes",
       "line": "boon[dough]{pearl}<close>"
-    },
-    {
-      "id": "r-8ae67207",
-      "source": "routes",
-      "line": "bread & cheese[occasion]{share; texture; pause}"
     },
     {
       "id": "r-e5954ff6",
@@ -3241,16 +3046,6 @@
       "line": "bread(cheese)[occasion]{texture, preference, service}"
     },
     {
-      "id": "r-957bd216",
-      "source": "routes",
-      "line": "bread[companion]{carry; share}"
-    },
-    {
-      "id": "r-31bcab76",
-      "source": "routes",
-      "line": "byproduct[alchemy]"
-    },
-    {
       "id": "r-52ee071a",
       "source": "routes",
       "line": "byproduct[magic]{recover, realm, character}"
@@ -3261,34 +3056,9 @@
       "line": "byproduct[realm]{recover{magic}}"
     },
     {
-      "id": "r-9ca68f7d",
-      "source": "routes",
-      "line": "byproduct[realm]{recover{story}}"
-    },
-    {
       "id": "r-0a72f194",
       "source": "routes",
       "line": "cauldron[recipe]{collect; return; cast}"
-    },
-    {
-      "id": "r-e5f464cd",
-      "source": "routes",
-      "line": "character[art]{context; hydrate; scene}"
-    },
-    {
-      "id": "r-3ab05607",
-      "source": "routes",
-      "line": "cheese[occasion]{sharp, soft, rich}"
-    },
-    {
-      "id": "r-f67b2f46",
-      "source": "routes",
-      "line": "chicagoland[late_summer]{corn}"
-    },
-    {
-      "id": "r-6f893790",
-      "source": "routes",
-      "line": "classic[pivot]{amount, story, screenshot}"
     },
     {
       "id": "r-51862ec8",
@@ -3296,59 +3066,14 @@
       "line": "cluster(meal)[planning]{list, character, route}"
     },
     {
-      "id": "r-91978d0b",
-      "source": "routes",
-      "line": "cluster[ingredient]{name{recipe}}"
-    },
-    {
-      "id": "r-9490f1c0",
-      "source": "routes",
-      "line": "compare[benefit]{protein, nitrogen}"
-    },
-    {
-      "id": "r-efc4885a",
-      "source": "routes",
-      "line": "compare[light]{jar, pond}"
-    },
-    {
       "id": "r-c042ba48",
       "source": "routes",
       "line": "component[occasion]{update; rhythm; return}"
     },
     {
-      "id": "r-3c97ccae",
-      "source": "routes",
-      "line": "corn[snack]{chili}"
-    },
-    {
       "id": "r-7aeb3b81",
       "source": "routes",
       "line": "cuisine[base]{mastery, palette, staple}"
-    },
-    {
-      "id": "r-98f5f24a",
-      "source": "routes",
-      "line": "cuisine[taxonomy]{notice; combine; share}"
-    },
-    {
-      "id": "r-0ad06edc",
-      "source": "routes",
-      "line": "culture[context]{input;dose;condition;consequence}(cook)<residue>"
-    },
-    {
-      "id": "r-db31d1c4",
-      "source": "routes",
-      "line": "culture[neighbors]{hold; inspect}"
-    },
-    {
-      "id": "r-12242f5e",
-      "source": "routes",
-      "line": "december[holiday]{close; host; return}"
-    },
-    {
-      "id": "r-ebf9c792",
-      "source": "routes",
-      "line": "dialogue[bubble]{intent, timing, repair}"
     },
     {
       "id": "r-8689157a",
@@ -3381,24 +3106,9 @@
       "line": "garden[system]{season ~> return}"
     },
     {
-      "id": "r-de776d3e",
-      "source": "routes",
-      "line": "halloween[episode]{roast; share; release}<tradition>"
-    },
-    {
-      "id": "r-4cde480d",
-      "source": "routes",
-      "line": "ingredient[ground]{source[season]}"
-    },
-    {
       "id": "r-ef00758c",
       "source": "routes",
       "line": "inline[vocab]{tag; collect; project}"
-    },
-    {
-      "id": "r-74f02918",
-      "source": "routes",
-      "line": "january[coda]{archive; thank; rest}"
     },
     {
       "id": "r-b122cbc1",
@@ -3411,11 +3121,6 @@
       "line": "mascot[guide]{garden, vocabulary, wonder}"
     },
     {
-      "id": "r-70e00758",
-      "source": "routes",
-      "line": "mediterranean[cluster]{oil, lemon, herb}"
-    },
-    {
       "id": "r-c3eeaec4",
       "source": "routes",
       "line": "mise[practice]{lower{cost[search]}}"
@@ -3426,49 +3131,9 @@
       "line": "mise[presence]"
     },
     {
-      "id": "r-aa68c7eb",
-      "source": "routes",
-      "line": "name[recipe]{promise{scene}}"
-    },
-    {
-      "id": "r-a39249b8",
-      "source": "routes",
-      "line": "november[novel]{draft; episode; release}"
-    },
-    {
-      "id": "r-0aa1bdb8",
-      "source": "routes",
-      "line": "october[ink]{mark; gather; halloween}"
-    },
-    {
       "id": "r-360b0bda",
       "source": "routes",
       "line": "pantry[traveling]{stock; trade; prepare}"
-    },
-    {
-      "id": "r-3c604849",
-      "source": "routes",
-      "line": "pastry[attention]{frame; fill; reveal}"
-    },
-    {
-      "id": "r-fe5d73b2",
-      "source": "routes",
-      "line": "peach[late_summer]{yogurt}"
-    },
-    {
-      "id": "r-73afc192",
-      "source": "routes",
-      "line": "pickle[quick]{cucumber}"
-    },
-    {
-      "id": "r-56c20d24",
-      "source": "routes",
-      "line": "pickle[trickster]{reset[acid]}"
-    },
-    {
-      "id": "r-652720ea",
-      "source": "routes",
-      "line": "prep[trope]{ingredient, character, dialogue}"
     },
     {
       "id": "r-72d5d13d",
@@ -3521,9 +3186,179 @@
       "line": "romance[fantasy]{freshen, attention, service}"
     },
     {
-      "id": "r-9e7cfd68",
+      "id": "r-18415db5",
       "source": "routes",
-      "line": "sauce[batch]{tomato}"
+      "line": "sensory[dimensions]{appetizer, service, bake}"
+    },
+    {
+      "id": "r-32dfe6d7",
+      "source": "routes",
+      "line": "shopping[list]{ingredient, character, scene}"
+    },
+    {
+      "id": "r-7341e76d",
+      "source": "routes",
+      "line": "social[kitchen]{grammar[hosting]}"
+    },
+    {
+      "id": "r-05b106a2",
+      "source": "routes",
+      "line": "soup[technique]{sequence[worthwhile]}(studio-table)"
+    },
+    {
+      "id": "r-6c2ec38f",
+      "source": "routes",
+      "line": "taste{before ~> after}"
+    },
+    {
+      "id": "r-e266dec5",
+      "source": "routes",
+      "line": "technique[shopping-list]{prompt, character, scene}"
+    },
+    {
+      "id": "r-d0d72d25",
+      "source": "routes",
+      "line": "weather[wash]{cream, ochre}<mise>"
+    },
+    {
+      "id": "r-90145fff",
+      "source": "routes",
+      "line": "ferment[conditions]{expertise, domain}"
+    },
+    {
+      "id": "r-184263e9",
+      "source": "routes",
+      "line": "#>grower[start]{source, exchange, horizon}"
+    },
+    {
+      "id": "r-9490f1c0",
+      "source": "routes",
+      "line": "compare[benefit]{protein, nitrogen}"
+    },
+    {
+      "id": "r-efc4885a",
+      "source": "routes",
+      "line": "compare[light]{jar, pond}"
+    },
+    {
+      "id": "r-0ad06edc",
+      "source": "routes",
+      "line": "culture[context]{input;dose;condition;consequence}(cook)<residue>"
+    },
+    {
+      "id": "r-db31d1c4",
+      "source": "routes",
+      "line": "culture[neighbors]{hold; inspect}"
+    },
+    {
+      "id": "r-61055498",
+      "source": "routes",
+      "line": "recipes[garden]{soil ~> bed ~> pot}"
+    },
+    {
+      "id": "r-db0be343",
+      "source": "routes",
+      "line": "mise[presence]{expertise, domain}"
+    },
+    {
+      "id": "r-ed6f6387",
+      "source": "routes",
+      "line": "american[cluster]{region, memory, practice}"
+    },
+    {
+      "id": "r-c4fd92e4",
+      "source": "routes",
+      "line": "batch[base]{portion; store; return}"
+    },
+    {
+      "id": "r-8ae67207",
+      "source": "routes",
+      "line": "bread & cheese[occasion]{share; texture; pause}"
+    },
+    {
+      "id": "r-957bd216",
+      "source": "routes",
+      "line": "bread[companion]{carry; share}"
+    },
+    {
+      "id": "r-31bcab76",
+      "source": "routes",
+      "line": "byproduct[alchemy]"
+    },
+    {
+      "id": "r-9ca68f7d",
+      "source": "routes",
+      "line": "byproduct[realm]{recover{story}}"
+    },
+    {
+      "id": "r-e5f464cd",
+      "source": "routes",
+      "line": "character[art]{context; hydrate; scene}"
+    },
+    {
+      "id": "r-3ab05607",
+      "source": "routes",
+      "line": "cheese[occasion]{sharp, soft, rich}"
+    },
+    {
+      "id": "r-f67b2f46",
+      "source": "routes",
+      "line": "chicagoland[late_summer]{corn}"
+    },
+    {
+      "id": "r-6f893790",
+      "source": "routes",
+      "line": "classic[pivot]{amount, story, screenshot}"
+    },
+    {
+      "id": "r-91978d0b",
+      "source": "routes",
+      "line": "cluster[ingredient]{name{recipe}}"
+    },
+    {
+      "id": "r-98f5f24a",
+      "source": "routes",
+      "line": "cuisine[taxonomy]{notice; combine; share}"
+    },
+    {
+      "id": "r-ebf9c792",
+      "source": "routes",
+      "line": "dialogue[bubble]{intent, timing, repair}"
+    },
+    {
+      "id": "r-4cde480d",
+      "source": "routes",
+      "line": "ingredient[ground]{source[season]}"
+    },
+    {
+      "id": "r-70e00758",
+      "source": "routes",
+      "line": "mediterranean[cluster]{oil, lemon, herb}"
+    },
+    {
+      "id": "r-aa68c7eb",
+      "source": "routes",
+      "line": "name[recipe]{promise{scene}}"
+    },
+    {
+      "id": "r-3c604849",
+      "source": "routes",
+      "line": "pastry[attention]{frame; fill; reveal}"
+    },
+    {
+      "id": "r-56c20d24",
+      "source": "routes",
+      "line": "pickle[trickster]{reset[acid]}"
+    },
+    {
+      "id": "r-652720ea",
+      "source": "routes",
+      "line": "prep[trope]{ingredient, character, dialogue}"
+    },
+    {
+      "id": "r-5c449891",
+      "source": "routes",
+      "line": "recipes[pantry]{card, character, word}"
     },
     {
       "id": "r-d4e444c9",
@@ -3541,11 +3376,6 @@
       "line": "sauce[mediator]{bind; recover}"
     },
     {
-      "id": "r-18415db5",
-      "source": "routes",
-      "line": "sensory[dimensions]{appetizer, service, bake}"
-    },
-    {
       "id": "r-000339a3",
       "source": "routes",
       "line": "service[repair]"
@@ -3556,19 +3386,9 @@
       "line": "service[scene]{rhythm[company]}"
     },
     {
-      "id": "r-32dfe6d7",
-      "source": "routes",
-      "line": "shopping[list]{ingredient, character, scene}"
-    },
-    {
       "id": "r-eb1b004f",
       "source": "routes",
       "line": "shopping[list]{plan{character}}"
-    },
-    {
-      "id": "r-98409378",
-      "source": "routes",
-      "line": "skillet[late_summer]{zucchini}"
     },
     {
       "id": "r-f00cb5b9",
@@ -3579,16 +3399,6 @@
       "id": "r-bdc053cd",
       "source": "routes",
       "line": "snack[vegetable]{rotation[weekly]}"
-    },
-    {
-      "id": "r-7341e76d",
-      "source": "routes",
-      "line": "social[kitchen]{grammar[hosting]}"
-    },
-    {
-      "id": "r-05b106a2",
-      "source": "routes",
-      "line": "soup[technique]{sequence[worthwhile]}(studio-table)"
     },
     {
       "id": "r-b1ac4022",
@@ -3606,29 +3416,94 @@
       "line": "substitute[magic]{fantasy[modern]}"
     },
     {
-      "id": "r-c72c3924",
-      "source": "routes",
-      "line": "succotash[late_summer]{corn}"
-    },
-    {
-      "id": "r-6c2ec38f",
-      "source": "routes",
-      "line": "taste{before ~> after}"
-    },
-    {
       "id": "r-591adca2",
       "source": "routes",
       "line": "technique[action]{transform ~> threshold}"
     },
     {
-      "id": "r-e266dec5",
-      "source": "routes",
-      "line": "technique[shopping-list]{prompt, character, scene}"
-    },
-    {
       "id": "r-265be350",
       "source": "routes",
       "line": "texture[variant]{contrast ~ memory}"
+    },
+    {
+      "id": "r-805e9e8c",
+      "source": "routes",
+      "line": "wings[sauce]{technique ~ contrast}"
+    },
+    {
+      "id": "r-55ae20fd",
+      "source": "routes",
+      "line": "reduction[essence]{expertise, domain}"
+    },
+    {
+      "id": "r-5b9f1d0f",
+      "source": "routes",
+      "line": "#>chicagoland[late_summer]{corn}<kitchen>"
+    },
+    {
+      "id": "r-e95b0550",
+      "source": "routes",
+      "line": "#>season[production]{ink; write; release; coda}<tradition>"
+    },
+    {
+      "id": "r-3c97ccae",
+      "source": "routes",
+      "line": "corn[snack]{chili}"
+    },
+    {
+      "id": "r-12242f5e",
+      "source": "routes",
+      "line": "december[holiday]{close; host; return}"
+    },
+    {
+      "id": "r-de776d3e",
+      "source": "routes",
+      "line": "halloween[episode]{roast; share; release}<tradition>"
+    },
+    {
+      "id": "r-74f02918",
+      "source": "routes",
+      "line": "january[coda]{archive; thank; rest}"
+    },
+    {
+      "id": "r-a39249b8",
+      "source": "routes",
+      "line": "november[novel]{draft; episode; release}"
+    },
+    {
+      "id": "r-0aa1bdb8",
+      "source": "routes",
+      "line": "october[ink]{mark; gather; halloween}"
+    },
+    {
+      "id": "r-fe5d73b2",
+      "source": "routes",
+      "line": "peach[late_summer]{yogurt}"
+    },
+    {
+      "id": "r-73afc192",
+      "source": "routes",
+      "line": "pickle[quick]{cucumber}"
+    },
+    {
+      "id": "r-8c4feb97",
+      "source": "routes",
+      "line": "recipes[season]{ink; write; release; coda}"
+    },
+    {
+      "id": "r-9e7cfd68",
+      "source": "routes",
+      "line": "sauce[batch]{tomato}"
+    },
+    {
+      "id": "r-98409378",
+      "source": "routes",
+      "line": "skillet[late_summer]{zucchini}"
+    },
+    {
+      "id": "r-c72c3924",
+      "source": "routes",
+      "line": "succotash[late_summer]{corn}"
     },
     {
       "id": "r-ef5657bf",
@@ -3646,29 +3521,29 @@
       "line": "tradition[remote]{cook; exchange; compare}"
     },
     {
-      "id": "r-d0d72d25",
+      "id": "r-a6f4b238",
       "source": "routes",
-      "line": "weather[wash]{cream, ochre}<mise>"
+      "line": "#>culture[publisher]{generous, precise, gather}<scene>"
     },
     {
-      "id": "r-805e9e8c",
+      "id": "r-647ce472",
       "source": "routes",
-      "line": "wings[sauce]{technique ~ contrast}"
+      "line": "hospitality[modality]{nutrition ~> food}"
     },
     {
-      "id": "r-90145fff",
+      "id": "r-51ce7696",
       "source": "routes",
-      "line": "ferment[conditions]{expertise, domain}"
+      "line": "hospitality[restaurant]{grower ~> recipe}"
     },
     {
-      "id": "r-db0be343",
+      "id": "r-a9b65573",
       "source": "routes",
-      "line": "mise[presence]{expertise, domain}"
+      "line": "hospitality[system]{attention ~> structure}"
     },
     {
-      "id": "r-55ae20fd",
+      "id": "r-f2024e7e",
       "source": "routes",
-      "line": "reduction[essence]{expertise, domain}"
+      "line": "recipes[table]{invitation ~> memory}"
     },
     {
       "id": "r-c37052e7",
@@ -3694,6 +3569,186 @@
       "id": "r-5da18ae4",
       "source": "routes",
       "line": "rpg[portal]{campaign, character_sheet, sessions}"
+    },
+    {
+      "id": "r-a381f9a9",
+      "source": "routes",
+      "line": "#>concept_cluster[story]{name;gather;cast;test;render}"
+    },
+    {
+      "id": "r-ae5b15dc",
+      "source": "routes",
+      "line": "#>promotion[ladder]{scratch;resonance;grammar;canon;publish}"
+    },
+    {
+      "id": "r-68dd44bb",
+      "source": "routes",
+      "line": ">rail[dimension]{select{posture}}"
+    },
+    {
+      "id": "r-192aa5d1",
+      "source": "routes",
+      "line": "boonhonk[cluster]{pressure; associate; name}"
+    },
+    {
+      "id": "r-12e044c5",
+      "source": "routes",
+      "line": "canon[promote]{repeat; cite; share}"
+    },
+    {
+      "id": "r-b4ed41ba",
+      "source": "routes",
+      "line": "cauldron[cluster]{gather{adjacent}}"
+    },
+    {
+      "id": "r-896c5ce2",
+      "source": "routes",
+      "line": "concept_matrix[palette]{mark, layer, orbit}"
+    },
+    {
+      "id": "r-1e4210bc",
+      "source": "routes",
+      "line": "concept[name]{label, handle}"
+    },
+    {
+      "id": "r-bbf88952",
+      "source": "routes",
+      "line": "dimension_rail[concept]{select; read; shift} ~ rail[dimension]{select; read; shift}"
+    },
+    {
+      "id": "r-2544d8c5",
+      "source": "routes",
+      "line": "matrix[concept]{slot, mark, orbit}"
+    },
+    {
+      "id": "r-d4d160bb",
+      "source": "routes",
+      "line": "render[packet]{light, palette, material}"
+    },
+    {
+      "id": "r-81c3c440",
+      "source": "routes",
+      "line": "rpg[forge]{scratch ~> trope ~> canon}"
+    },
+    {
+      "id": "r-0bc84a39",
+      "source": "routes",
+      "line": "spell[trope]{cast ~> consequence}"
+    },
+    {
+      "id": "r-8b719efa",
+      "source": "routes",
+      "line": "topic[rigor]{route; evidence; limit}"
+    },
+    {
+      "id": "r-23127eb0",
+      "source": "routes",
+      "line": "#>boonhonk[genre]{harlequin}<mix>"
+    },
+    {
+      "id": "r-85f10f32",
+      "source": "routes",
+      "line": "bonewap[scientist]{trope, magic, invent}"
+    },
+    {
+      "id": "r-33f8dba7",
+      "source": "routes",
+      "line": "boonhonk[genre]{count}"
+    },
+    {
+      "id": "r-fdb5e779",
+      "source": "routes",
+      "line": "boonwap[protagonist]{ar, story, gustation}"
+    },
+    {
+      "id": "r-bbc06fbe",
+      "source": "routes",
+      "line": "joke[prep]{hide; reveal; reuse}"
+    },
+    {
+      "id": "r-8fe72845",
+      "source": "routes",
+      "line": "mime[faction]{oppose, trigger, protect, person}"
+    },
+    {
+      "id": "r-6af58cc5",
+      "source": "routes",
+      "line": "rpg[story]{pressure ~> figures ~> names}"
+    },
+    {
+      "id": "r-3ce257a9",
+      "source": "routes",
+      "line": "#>investor[proof]{audience, offer, evidence}"
+    },
+    {
+      "id": "r-46251522",
+      "source": "routes",
+      "line": "ink[13]{A}"
+    },
+    {
+      "id": "r-6c6d4291",
+      "source": "routes",
+      "line": "ink[26]{B}"
+    },
+    {
+      "id": "r-289a9c4c",
+      "source": "routes",
+      "line": "ink[31]{C}"
+    },
+    {
+      "id": "r-fa89277f",
+      "source": "routes",
+      "line": "ink[shelf]{scan; caption}"
+    },
+    {
+      "id": "r-17b992ce",
+      "source": "routes",
+      "line": "rpg[studio]{draw; capture; stage; fund}"
+    },
+    {
+      "id": "r-9f4c67cb",
+      "source": "routes",
+      "line": "storyboard[copy]{panel; layout; handoff}"
+    },
+    {
+      "id": "r-22802694",
+      "source": "routes",
+      "line": "cycle[release]{bind{object}}"
+    },
+    {
+      "id": "r-ce788b35",
+      "source": "routes",
+      "line": "day[monday]{probe; prepare}"
+    },
+    {
+      "id": "r-7ff7a3ac",
+      "source": "routes",
+      "line": "day[wednesday]{frame{play}}"
+    },
+    {
+      "id": "r-5ba40a02",
+      "source": "routes",
+      "line": "hymenoptera[late_summer]{wasp}"
+    },
+    {
+      "id": "r-a840ec94",
+      "source": "routes",
+      "line": "rpg[week]{crops; recipes; trade}"
+    },
+    {
+      "id": "r-ddc38b56",
+      "source": "routes",
+      "line": "streak[spark]{reward{production}}"
+    },
+    {
+      "id": "r-bb7bb5cc",
+      "source": "routes",
+      "line": "table[december]{close; host; return}"
+    },
+    {
+      "id": "r-99ba2974",
+      "source": "routes",
+      "line": "utility[fire]{lobby ~> luckwrights}"
     },
     {
       "id": "r-3ab1e649",
@@ -3944,6 +3999,146 @@
       "id": "r-275311f4",
       "source": "routes",
       "line": "view[reading]{type, motion}"
+    },
+    {
+      "id": "r-261fd8c8",
+      "source": "routes",
+      "line": "?{?remember{rain}}"
+    },
+    {
+      "id": "r-54196821",
+      "source": "routes",
+      "line": "#>cauldron[mounted]{experiment; elaborate}"
+    },
+    {
+      "id": "r-b93fdbc6",
+      "source": "routes",
+      "line": ">cauldron{path[merchant]}"
+    },
+    {
+      "id": "r-b58c1ee0",
+      "source": "routes",
+      "line": "brace[boundary]{transform}"
+    },
+    {
+      "id": "r-01fdd623",
+      "source": "routes",
+      "line": "brace[projection]"
+    },
+    {
+      "id": "r-bcdfe9e6",
+      "source": "routes",
+      "line": "brace{transform}"
+    },
+    {
+      "id": "r-54953373",
+      "source": "routes",
+      "line": "cauldron[lens]{terms}<projection>"
+    },
+    {
+      "id": "r-65826d8c",
+      "source": "routes",
+      "line": "cauldron{elaborate}"
+    },
+    {
+      "id": "r-8dea56ac",
+      "source": "routes",
+      "line": "cauldron{inspect; carry; read}"
+    },
+    {
+      "id": "r-57fe8d1c",
+      "source": "routes",
+      "line": "cauldron{invite}"
+    },
+    {
+      "id": "r-19f4f871",
+      "source": "routes",
+      "line": "cauldron{precipitate{signal}}"
+    },
+    {
+      "id": "r-118248cc",
+      "source": "routes",
+      "line": "cauldron{read{state}}"
+    },
+    {
+      "id": "r-4ebfba02",
+      "source": "routes",
+      "line": "operator[prefix]{postfix}"
+    },
+    {
+      "id": "r-42622fce",
+      "source": "routes",
+      "line": "spw[cauldron]{gather ~> mix ~> reduce}"
+    },
+    {
+      "id": "r-060222ef",
+      "source": "routes",
+      "line": "spw[changes]{ask ~> try ~> settle}"
+    },
+    {
+      "id": "r-655f5a28",
+      "source": "routes",
+      "line": "medium[living]{page, parser, sidecar}"
+    },
+    {
+      "id": "r-61e74e7c",
+      "source": "routes",
+      "line": "spw[practice]{works ~ open}"
+    },
+    {
+      "id": "r-e0ec02ab",
+      "source": "routes",
+      "line": "workbench[consumer]{report; measure; repair}"
+    },
+    {
+      "id": "r-68d38d04",
+      "source": "routes",
+      "line": "workbench[cost]{scan; memo; boot}"
+    },
+    {
+      "id": "r-e8028e8e",
+      "source": "routes",
+      "line": "workbench[improvement]{reproduce; measure; repair}"
+    },
+    {
+      "id": "r-34ac8f6f",
+      "source": "routes",
+      "line": "workbench[loop]{edit, outline, instrument}"
+    },
+    {
+      "id": "r-c8f4a1fd",
+      "source": "routes",
+      "line": "workbench[mounted]{cli, lsp, editors}"
+    },
+    {
+      "id": "r-a8e2ea05",
+      "source": "routes",
+      "line": "workbench[sensor]{probe, claim, kin, axes}"
+    },
+    {
+      "id": "r-0f39dcca",
+      "source": "routes",
+      "line": "workbench[target]{path, force, wonder}"
+    },
+    {
+      "id": "r-c9f13990",
+      "source": "routes",
+      "line": "spw[voice]{stance, rhythm, say}"
+    },
+    {
+      "id": "r-9214ba2f",
+      "source": "routes",
+      "line": "voice[field_guide]{notice{habitat}}"
+    },
+    {
+      "id": "r-90790b14",
+      "source": "routes",
+      "line": "voice[spellbook]{cast{token}}<outcome>"
+    },
+    {
+      "id": "r-27f1fbe8",
+      "source": "routes",
+      "line": "voice[workshop]{source; revise}"
     },
     {
       "id": "r-616759f0",
@@ -5866,19 +6061,9 @@
       "line": "pretext[orientation]{sit[open]}"
     },
     {
-      "id": "r-261fd8c8",
-      "source": "routes",
-      "line": "?{?remember{rain}}"
-    },
-    {
       "id": "r-6f8670d8",
       "source": "routes",
       "line": "#>beans[form]{wrap{edge}}"
-    },
-    {
-      "id": "r-54196821",
-      "source": "routes",
-      "line": "#>cauldron[mounted]{experiment; elaborate}"
     },
     {
       "id": "r-5544562a",
@@ -5891,11 +6076,6 @@
       "line": "#>operators[square]{rotate; reflect; compare}"
     },
     {
-      "id": "r-b93fdbc6",
-      "source": "routes",
-      "line": ">cauldron{path[merchant]}"
-    },
-    {
       "id": "r-4a51f434",
       "source": "routes",
       "line": "beans[practice]{soak,cook,serve}"
@@ -5904,51 +6084,6 @@
       "id": "r-989312dd",
       "source": "routes",
       "line": "boonhonk[genre]{combine; discover; reward}"
-    },
-    {
-      "id": "r-b58c1ee0",
-      "source": "routes",
-      "line": "brace[boundary]{transform}"
-    },
-    {
-      "id": "r-01fdd623",
-      "source": "routes",
-      "line": "brace[projection]"
-    },
-    {
-      "id": "r-bcdfe9e6",
-      "source": "routes",
-      "line": "brace{transform}"
-    },
-    {
-      "id": "r-54953373",
-      "source": "routes",
-      "line": "cauldron[lens]{terms}<projection>"
-    },
-    {
-      "id": "r-65826d8c",
-      "source": "routes",
-      "line": "cauldron{elaborate}"
-    },
-    {
-      "id": "r-8dea56ac",
-      "source": "routes",
-      "line": "cauldron{inspect; carry; read}"
-    },
-    {
-      "id": "r-57fe8d1c",
-      "source": "routes",
-      "line": "cauldron{invite}"
-    },
-    {
-      "id": "r-19f4f871",
-      "source": "routes",
-      "line": "cauldron{precipitate{signal}}"
-    },
-    {
-      "id": "r-118248cc",
-      "source": "routes",
-      "line": "cauldron{read{state}}"
     },
     {
       "id": "r-9cea5418",
@@ -5971,19 +6106,9 @@
       "line": "css[cascade]{projection}"
     },
     {
-      "id": "r-655f5a28",
-      "source": "routes",
-      "line": "medium[living]{page, parser, sidecar}"
-    },
-    {
       "id": "r-65de7298",
       "source": "routes",
       "line": "operator[atlas]{prime;traverse;precipitate}(brace)<anchor>"
-    },
-    {
-      "id": "r-4ebfba02",
-      "source": "routes",
-      "line": "operator[prefix]{postfix}"
     },
     {
       "id": "r-e64664f5",
@@ -6004,56 +6129,6 @@
       "id": "r-944511ec",
       "source": "routes",
       "line": "symmetry[positions]{preserve{relations}}"
-    },
-    {
-      "id": "r-9214ba2f",
-      "source": "routes",
-      "line": "voice[field_guide]{notice{habitat}}"
-    },
-    {
-      "id": "r-90790b14",
-      "source": "routes",
-      "line": "voice[spellbook]{cast{token}}<outcome>"
-    },
-    {
-      "id": "r-27f1fbe8",
-      "source": "routes",
-      "line": "voice[workshop]{source; revise}"
-    },
-    {
-      "id": "r-e0ec02ab",
-      "source": "routes",
-      "line": "workbench[consumer]{report; measure; repair}"
-    },
-    {
-      "id": "r-68d38d04",
-      "source": "routes",
-      "line": "workbench[cost]{scan; memo; boot}"
-    },
-    {
-      "id": "r-e8028e8e",
-      "source": "routes",
-      "line": "workbench[improvement]{reproduce; measure; repair}"
-    },
-    {
-      "id": "r-34ac8f6f",
-      "source": "routes",
-      "line": "workbench[loop]{edit, outline, instrument}"
-    },
-    {
-      "id": "r-c8f4a1fd",
-      "source": "routes",
-      "line": "workbench[mounted]{cli, lsp, editors}"
-    },
-    {
-      "id": "r-a8e2ea05",
-      "source": "routes",
-      "line": "workbench[sensor]{probe, claim, kin, axes}"
-    },
-    {
-      "id": "r-0f39dcca",
-      "source": "routes",
-      "line": "workbench[target]{path, force, wonder}"
     },
     {
       "id": "r-bc87fb5c",

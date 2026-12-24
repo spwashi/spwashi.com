@@ -103,7 +103,7 @@ dispatch: .{
   #:depth #!educational ~#lens(arc)
   ~#with: @plan @folio_release_shelf @table_shelf @seed_card
   ~#taste: "A board is curation, not a feed: what pins there is residue a reader made or earned."
-  ~#hypothesis: "/design/folios/#release-set lays out the scanned set with native popovers and an ask that fills a seed card. /play/rpg-wednesday/#inktober-shelf waits for readers' art by the 31st. Either could be the first public board without a new route family."
+  ~#hypothesis: "/design/folios/#release-set lays out the scanned set with native popovers and an ask that fills a seed card. /rpg/studio/#inktober-shelf waits for readers' art by the 31st. Either could be the first public board without a new route family."
   ~#tension: "The ladder asks for seed cards, spell records and proof cards pinned together. The release shelf holds the creator's work and the table shelf holds readers' work, so naming either one the board decides whose residue the board is for."
   ~#expect: "Both ids still resolve. Since 28eb4dba the table shelf has said new table art lands there as it is scanned, the creator's first and then pieces other artists offer, so its readers' work is still to come; the October drop page (design/folios/october-2026/) is a third place that holds only the creator's work."
   ~#probe(run)

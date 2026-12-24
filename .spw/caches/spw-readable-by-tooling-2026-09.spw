@@ -8,8 +8,8 @@
 
 @cli_convention: ~"../_workbench/.spw/conventions/cli.spw"
 @cli_registry: ~"../_workbench/packages/spw-cli/src/commands.ts"
-@atlas_workbench_panel: ~"../../topics/software/spw/index.html#workbench-improvements"
-@atlas_tool_panel: ~"../../topics/software/spw/index.html#spw-workbench-tool"
+@atlas_workbench_panel: ~"../../spw/practice/index.html#workbench-improvements"
+@atlas_tool_panel: ~"../../spw/practice/index.html#spw-workbench-tool"
 @atlas_operator_ring: ~"../../topics/software/spw/index.html#operator-ring"
 @literal_parser: ~"../../tools/spw-parser/index.html"
 @workbench_report: ~"../workbench-report.spw"

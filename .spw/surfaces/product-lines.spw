@@ -231,12 +231,12 @@ product_lines: .{
    `homeschool households read it as a week's practice`,
    `lifelong learners read it as a self-paced lab`,
    `engineers read it as COST_COMMITMENT.RESIDUE`,
-   `growers read it as /recipes/#grower-start`
+   `growers read it as /recipes/garden/#grower-start`
   ][reg=set]
   integration_contract = .{
    audience = `homeschooling families and lifelong learners; curriculum and grower are bridges, not the public lead.`
    offer = `A kit whose later box needs the earlier box's leftover — one mechanism, one boundary test, one artifact you can hold or export.`
-   proof = `/curriculum/ (analogy, then where it breaks) and /recipes/#grower-start (living cultures, sourcing, restaurant as horizon). No kit SKU yet.`
+   proof = `/curriculum/ (analogy, then where it breaks) and /recipes/garden/#grower-start (living cultures, sourcing, restaurant as horizon). No kit SKU yet.`
    resonance = `A household can practice systems without buying Holmgren as labels or a certificate as the yield.`
    extension = `Garden pad → curriculum proof → Town Library / skill_os as a sibling loop, not the kit SKU.`
    next_action = `/services/#services-description names service vs product. Do not add /kits/ or /permaculture/. Curriculum and grower-start stay the proof, not a sixth lane.`
@@ -294,7 +294,7 @@ product_lines: .{
    `librarians read the 3600+ citation graph and executable integrity checks`
   ][reg=set]
   current_state = .{
-   summary = `Live on-site as the operational backbone; market surface live at /topics/software/spw/#spw-living-medium.`
+   summary = `Live on-site as the operational backbone; market surface live at /spw/practice/.`
    evidence = #[
     `operator atlas with living medium proof and future horizons`,
     `literal parser tool with live AST and token reconstruction`,

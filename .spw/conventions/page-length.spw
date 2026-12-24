@@ -1,0 +1,72 @@
+# Page Length
+#
+# A page is a room. A reader should be able to say its path out loud, see what
+# is in it, and leave. A long scroll is a form, chosen for what scrolling does.
+
+#>page_length
+#:convention #!copy #!routes #!wayfinding
+#:operation #!contract
+#:fixity #!tending
+#:layer #!pragmatics
+
+@copy_flow: ~"./copy-flow.spw"
+@instrument: ~"../../scripts/page-length.mjs"
+@check: ~"../../scripts/tests/page-length.test.mjs"
+
+operation = "contract"
+fixity = "tending"
+
+expression = page[length]{ room ~ scroll } ~> path[spoken]{ door & anchor }
+
+
+^"room"{
+  ~#note: "Creator, 2026-12-24: very long pages do not feel as cozy or useful as more memorable path names."
+  form = room{ one_subject; doors_out }
+  path = `Short enough to say in one breath: /recipes/garden/.`
+  size = %words[main]{ under_2500 }
+  index = `A hub keeps one line per room: its name, and what is in it. That line holds the old anchor.`
+}[reg=facet]
+
+^"scroll"{
+  ~#note: "Creator, 2026-12-24: a long scroll is fine occasionally, if it is artfully considered, and then it is also a place to try pictures."
+  earned_when = scroll[form]{ distance ~> meaning }
+  asks = #[
+    `What does a reader know at the bottom that they could not know at the top?`,
+    `What changes as they move: a light, a season, a depth, a hand?`,
+    `Which picture carries that change: a render cut into strips, a drawing that continues, a line that keeps going?`,
+    `Does it still read with motion reduced and scripts off?`,
+  ][reg=set]
+  standing = #[`/design/folios/october-2026/`, `/design/folios/`, `/topics/film/treatment/`, `/newyear/`][reg=set]
+  next = `One page built for scrolling on purpose: a scan of the creator's at each depth, one rendered ground behind them that darkens on the way down. It ends at a demo, since it changes how the page moves.`
+}[reg=facet]
+
+^"moving"{
+  steps = move{ whole_section; relink; door; look }
+  words = `Moving is not rewriting. Copy, ids and pictures travel as they are.`
+  links = `Every link inside the site goes to the room. An old address lands on the line that opens it.`
+  script_anchors = `An anchor a script writes does not travel. Point at the section that hosts it.`
+}[reg=facet]
+
+claim #page-length-001 {
+  layer = "pragmatic"
+  hypothesis = `No page outside the standing scrolls grows past its recorded length, and the count over 2,500 words only falls.`
+  expression = page[length]{ over_limit ~> room } <fewer>
+  probe_ref = `npm run audit:page-length`
+  falsification = `A page passes 2,500 words without being named here, or a recorded page grows.`
+  status = "active"
+}
+
+^"measures"{
+  %over_limit_before {
+    kind = "objective"
+    source = "words inside main, 2026-12-24, before the rooms"
+    value = 18
+    unit = "pages over 2500 words"
+  }
+  %rooms_opened {
+    kind = "objective"
+    source = "git log, 2026-12-24"
+    value = 17
+    unit = "new addresses"
+  }
+}

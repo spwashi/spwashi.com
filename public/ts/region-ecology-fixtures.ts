@@ -149,7 +149,7 @@ export const REGION_ECOLOGY_FIXTURES = Object.freeze([
     label: 'Boonhonk theme chips',
     seat: 'cluster',
     selector: '#boonhonk-register .frame-operators[data-spw-feature="theme-chips"]',
-    specimenRoute: '/about/#boonhonk-register',
+    specimenRoute: '/boonhonk/',
     cssOwner: 'public/css/systems/expression-resonance.css',
     layoutScenarios: ['pocket', 'fold', 'broadsheet'],
     socialAspects: ['fit', 'og'],

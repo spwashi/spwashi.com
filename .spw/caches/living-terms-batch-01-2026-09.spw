@@ -66,7 +66,7 @@ claim: `A highlighted word is decorated when scripts-off readers get neither its
     `/about/#about-hook — "The kernel is small and stable: I build software and make art. The «lattice» is everything I keep learning to carry around that sentence — a magazine of practice, not a one-sitting bio."`,
     `/about/#about-hook — "«~lattice»: Medium crossings that turn one concept into code, print, lore, and physical artifacts."`,
     `/about/#about-frame — "kernel • «lattice» • software • art • Spw language • portable seeds • publishing surfaces"`,
-    `/topics/software/spw/#workbench-improvements — "Do not implement the harvest as a backlog until reading the corpus is cheap. «Lattice» that reports an empty field against thousands of appositions is worse than an error."`
+    `/spw/practice/#workbench-improvements — "Do not implement the harvest as a backlog until reading the corpus is cheap. «Lattice» that reports an empty field against thousands of appositions is worse than an error."`
   ][reg=set]
   reading = `Two readings share the slug. On /about/ the lattice is paired with the kernel: the kernel is the one stable sentence, the lattice is what is learned around it, and its ~ line says it crosses media (code, print, lore, physical artifacts). On /topics/software/spw/ Lattice is the workbench command (timed in #workbench-cost at 2.1 s) that reads appositions across the corpus. Whether these are one concept or a homonym is not decided by the sentences.`
   practised_by = `No runtime module on either host names it. On /topics/software/spw/ it is practised by the Spw workbench CLI, off-site. /about/ carries it as structure: the kernel/lattice pairing organises the page. A definition would lean on the page, not on a module.`
@@ -116,7 +116,7 @@ claim: `A highlighted word is decorated when scripts-off readers get neither its
 ^"dose-trace"{
   hosts = #[
     `/recipes/#recipe-field — "Use cooking verbs when a route should preserve flavor while removing excess explanation. A «dose» is a threshold, not more of the same — math names the curve."`,
-    `/recipes/#soil-companions — "Kitchen beans, garden beans, and light-fed soil bacteria share a plant and a curiosity about microbes. They do not share one mechanism. Name the input, the «dose», the conditions, and the consequence — then cook or tend."`,
+    `/recipes/garden/#soil-companions — "Kitchen beans, garden beans, and light-fed soil bacteria share a plant and a curiosity about microbes. They do not share one mechanism. Name the input, the «dose», the conditions, and the consequence — then cook or tend."`,
     `/topics/math/#gradient-flavor-tuning — "A gradient is a direction of change. In cooking, it is the path of more acid, less heat, deeper roast, or longer rest. Hold the «dose» before you move a second axis."`
   ][reg=set]
   reading = `The recipe field says it most directly: a dose is a threshold, not more of the same, and math names the curve. Soil companions puts it in a sequence — input, dose, conditions, consequence — before you cook or tend. The math page makes it a thing you hold still while you change one axis. The slug says trace; the highlighted word says dose. No host explains the trace half.`

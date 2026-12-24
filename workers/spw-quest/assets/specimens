@@ -446,64 +446,64 @@
 
 <section id="pages" class="band" aria-labelledby="pages-title">
   <h2 id="pages-title">From the pages</h2>
-  <p>The rarer lines on spwashi.com's pages. Find reads all 1152.</p>
+  <p>The rarer lines on spwashi.com's pages. Find reads all 1167.</p>
   <details class="kind" id="pages-charged" open>
     <summary>With a charge in front <span class="count">17</span></summary>
     <ol class="shelf">
       <li class="specimen" id="s-r-e9dc9b1e">
-      <p class="name">/about/</p>
+      <p class="name">/boonhonk/</p>
       <p class="line"><code>bane<span data-t="b-mode">[</span>bone<span data-t="b-mode">]</span><span data-t="b-direction">{</span>limit<span data-t="b-direction">}</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-e9dc9b1e">Change a slot</a> <span class="more"><a href="/specimens?a=r-e9dc9b1e#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=bane%5Bbone%5D%7Blimit%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-e9dc9b1e">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#boonhonk-register">spwashi.com/about/#boonhonk-register</a></span></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-e9dc9b1e">Change a slot</a> <span class="more"><a href="/specimens?a=r-e9dc9b1e#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=bane%5Bbone%5D%7Blimit%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-e9dc9b1e">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/boonhonk/#boonhonk-register">spwashi.com/boonhonk/#boonhonk-register</a></span></p>
     </li>
       <li class="specimen" id="s-r-8806f8e7">
-      <p class="name">/about/</p>
+      <p class="name">/boonhonk/</p>
       <p class="line"><code>bane<span data-t="b-mode">[</span>constraint<span data-t="b-mode">]</span><span data-t="b-direction">{</span>limit<span data-t="b-direction">}</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-8806f8e7">Change a slot</a> <span class="more"><a href="/specimens?a=r-8806f8e7#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=bane%5Bconstraint%5D%7Blimit%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-8806f8e7">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#boonhonk-register">spwashi.com/about/#boonhonk-register</a></span></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-8806f8e7">Change a slot</a> <span class="more"><a href="/specimens?a=r-8806f8e7#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=bane%5Bconstraint%5D%7Blimit%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-8806f8e7">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/boonhonk/#boonhonk-register">spwashi.com/boonhonk/#boonhonk-register</a></span></p>
     </li>
       <li class="specimen" id="s-r-3a51f434">
-      <p class="name">/about/</p>
+      <p class="name">/boonhonk/</p>
       <p class="line"><code>bone<span data-t="b-mode">[</span>bonk<span data-t="b-mode">]</span><span data-t="b-direction">{</span>hit<span data-t="b-direction">}</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-3a51f434">Change a slot</a> <span class="more"><a href="/specimens?a=r-3a51f434#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=bone%5Bbonk%5D%7Bhit%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-3a51f434">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#boonhonk-register">spwashi.com/about/#boonhonk-register</a></span></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-3a51f434">Change a slot</a> <span class="more"><a href="/specimens?a=r-3a51f434#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=bone%5Bbonk%5D%7Bhit%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-3a51f434">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/boonhonk/#boonhonk-register">spwashi.com/boonhonk/#boonhonk-register</a></span></p>
     </li>
       <li class="specimen" id="s-r-0b62342c">
-      <p class="name">/about/</p>
+      <p class="name">/boonhonk/</p>
       <p class="line"><code>bone<span data-t="b-mode">[</span>skeleton<span data-t="b-mode">]</span><span data-t="b-direction">{</span>persist<span data-t="b-direction">}</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-0b62342c">Change a slot</a> <span class="more"><a href="/specimens?a=r-0b62342c#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=bone%5Bskeleton%5D%7Bpersist%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-0b62342c">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#boonhonk-register">spwashi.com/about/#boonhonk-register</a></span></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-0b62342c">Change a slot</a> <span class="more"><a href="/specimens?a=r-0b62342c#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=bone%5Bskeleton%5D%7Bpersist%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-0b62342c">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/boonhonk/#boonhonk-register">spwashi.com/boonhonk/#boonhonk-register</a></span></p>
     </li>
       <li class="specimen" id="s-r-5bba5c09">
-      <p class="name">/about/</p>
+      <p class="name">/boonhonk/</p>
       <p class="line"><code>bonk<span data-t="b-mode">[</span>event<span data-t="b-mode">]</span><span data-t="b-direction">{</span>change<span data-t="b-direction">}</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-5bba5c09">Change a slot</a> <span class="more"><a href="/specimens?a=r-5bba5c09#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=bonk%5Bevent%5D%7Bchange%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-5bba5c09">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#boonhonk-register">spwashi.com/about/#boonhonk-register</a></span></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-5bba5c09">Change a slot</a> <span class="more"><a href="/specimens?a=r-5bba5c09#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=bonk%5Bevent%5D%7Bchange%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-5bba5c09">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/boonhonk/#boonhonk-register">spwashi.com/boonhonk/#boonhonk-register</a></span></p>
     </li>
       <li class="specimen" id="s-r-c9b8efaf">
-      <p class="name">/about/</p>
+      <p class="name">/boonhonk/</p>
       <p class="line"><code>boon<span data-t="b-mode">[</span>arrival<span data-t="b-mode">]</span><span data-t="b-direction">{</span>invite<span data-t="b-direction">}</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-c9b8efaf">Change a slot</a> <span class="more"><a href="/specimens?a=r-c9b8efaf#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=boon%5Barrival%5D%7Binvite%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-c9b8efaf">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#boonhonk-register">spwashi.com/about/#boonhonk-register</a></span></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-c9b8efaf">Change a slot</a> <span class="more"><a href="/specimens?a=r-c9b8efaf#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=boon%5Barrival%5D%7Binvite%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-c9b8efaf">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/boonhonk/#boonhonk-register">spwashi.com/boonhonk/#boonhonk-register</a></span></p>
     </li>
       <li class="specimen" id="s-r-3da65bbc">
-      <p class="name">/about/</p>
+      <p class="name">/boonhonk/</p>
       <p class="line"><code>boon<span data-t="b-mode">[</span>bane<span data-t="b-mode">]</span><span data-t="b-direction">{</span>cost<span data-t="b-direction">}</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-3da65bbc">Change a slot</a> <span class="more"><a href="/specimens?a=r-3da65bbc#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=boon%5Bbane%5D%7Bcost%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-3da65bbc">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#boonhonk-register">spwashi.com/about/#boonhonk-register</a></span></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-3da65bbc">Change a slot</a> <span class="more"><a href="/specimens?a=r-3da65bbc#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=boon%5Bbane%5D%7Bcost%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-3da65bbc">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/boonhonk/#boonhonk-register">spwashi.com/boonhonk/#boonhonk-register</a></span></p>
     </li>
       <li class="specimen" id="s-r-601aa06b">
-      <p class="name">/about/</p>
+      <p class="name">/boonhonk/</p>
       <p class="line"><code>boon<span data-t="b-mode">[</span>crown<span data-t="b-mode">]</span><span data-t="b-direction">{</span>pearl ~&gt; crown<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>valence<span data-t="b-concept">&gt;</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-601aa06b">Change a slot</a> <span class="more"><a href="/specimens?a=r-601aa06b#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=boon%5Bcrown%5D%7Bpearl%20~%3E%20crown%7D%3Cvalence%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-601aa06b">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#boonhonk-valence-study">spwashi.com/about/#boonhonk-valence-study</a></span></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-601aa06b">Change a slot</a> <span class="more"><a href="/specimens?a=r-601aa06b#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=boon%5Bcrown%5D%7Bpearl%20~%3E%20crown%7D%3Cvalence%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-601aa06b">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/boonhonk/#boonhonk-valence-study">spwashi.com/boonhonk/#boonhonk-valence-study</a></span></p>
     </li>
       <li class="specimen" id="s-r-a3625e3a">
-      <p class="name">/about/</p>
+      <p class="name">/boonhonk/</p>
       <p class="line"><code>boon<span data-t="b-mode">[</span>honk<span data-t="b-mode">]</span><span data-t="b-direction">{</span>invite<span data-t="b-direction">}</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-a3625e3a">Change a slot</a> <span class="more"><a href="/specimens?a=r-a3625e3a#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=boon%5Bhonk%5D%7Binvite%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-a3625e3a">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#boonhonk-register">spwashi.com/about/#boonhonk-register</a></span></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-a3625e3a">Change a slot</a> <span class="more"><a href="/specimens?a=r-a3625e3a#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=boon%5Bhonk%5D%7Binvite%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-a3625e3a">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/boonhonk/#boonhonk-register">spwashi.com/boonhonk/#boonhonk-register</a></span></p>
     </li>
       <li class="specimen" id="s-r-d9ffc0f3">
-      <p class="name">/about/</p>
+      <p class="name">/boonhonk/</p>
       <p class="line"><code>honk<span data-t="b-mode">[</span>bonk<span data-t="b-mode">]</span><span data-t="b-direction">{</span>signal<span data-t="b-direction">}</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-d9ffc0f3">Change a slot</a> <span class="more"><a href="/specimens?a=r-d9ffc0f3#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=honk%5Bbonk%5D%7Bsignal%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-d9ffc0f3">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#boonhonk-register">spwashi.com/about/#boonhonk-register</a></span></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-d9ffc0f3">Change a slot</a> <span class="more"><a href="/specimens?a=r-d9ffc0f3#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=honk%5Bbonk%5D%7Bsignal%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-d9ffc0f3">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/boonhonk/#boonhonk-register">spwashi.com/boonhonk/#boonhonk-register</a></span></p>
     </li>
       <li class="specimen" id="s-r-fb2d0847">
-      <p class="name">/about/</p>
+      <p class="name">/boonhonk/</p>
       <p class="line"><code>honk<span data-t="b-mode">[</span>signal<span data-t="b-mode">]</span><span data-t="b-direction">{</span>resonance<span data-t="b-direction">}</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-fb2d0847">Change a slot</a> <span class="more"><a href="/specimens?a=r-fb2d0847#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=honk%5Bsignal%5D%7Bresonance%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-fb2d0847">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#boonhonk-register">spwashi.com/about/#boonhonk-register</a></span></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-fb2d0847">Change a slot</a> <span class="more"><a href="/specimens?a=r-fb2d0847#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=honk%5Bsignal%5D%7Bresonance%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-fb2d0847">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/boonhonk/#boonhonk-register">spwashi.com/boonhonk/#boonhonk-register</a></span></p>
     </li>
       <li class="specimen" id="s-r-3f09457b">
       <p class="name">/play/rpg-wednesday/character/</p>
@@ -580,11 +580,6 @@
       <p class="line"><code>play<span data-t="b-mode">[</span>character<span data-t="b-mode">]</span><span data-t="b-direction">{</span>hook; sheet; cast<span data-t="b-direction">}</span> <span data-t="potential">~</span> loop<span data-t="b-mode">[</span>character<span data-t="b-mode">]</span><span data-t="b-direction">{</span>hook; sheet; cast<span data-t="b-direction">}</span></code></p>
       <p class="moves"><a class="main" href="/pivot?s=r-bc462cd9">Change a slot</a> <span class="more"><a href="/specimens?a=r-bc462cd9#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=play%5Bcharacter%5D%7Bhook%3B%20sheet%3B%20cast%7D%20~%20loop%5Bcharacter%5D%7Bhook%3B%20sheet%3B%20cast%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-bc462cd9">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/play/#play-integration">spwashi.com/play/#play-integration</a></span></p>
     </li>
-      <li class="specimen" id="s-r-bbf88952">
-      <p class="name">/play/rpg-wednesday/</p>
-      <p class="line"><code>dimension_rail<span data-t="b-mode">[</span>concept<span data-t="b-mode">]</span><span data-t="b-direction">{</span>select; read; shift<span data-t="b-direction">}</span> <span data-t="potential">~</span> rail<span data-t="b-mode">[</span>dimension<span data-t="b-mode">]</span><span data-t="b-direction">{</span>select; read; shift<span data-t="b-direction">}</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-bbf88952">Change a slot</a> <span class="more"><a href="/specimens?a=r-bbf88952#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=dimension_rail%5Bconcept%5D%7Bselect%3B%20read%3B%20shift%7D%20~%20rail%5Bdimension%5D%7Bselect%3B%20read%3B%20shift%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-bbf88952">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/play/rpg-wednesday/#story-trope-forge">spwashi.com/play/rpg-wednesday/#story-trope-forge</a></span></p>
-    </li>
       <li class="specimen" id="s-r-a1da1caa">
       <p class="name">/play/rpg-wednesday/ <span class="also-on">and 1 more</span></p>
       <p class="line"><code>learning<span data-t="b-mode">[</span>depth<span data-t="b-mode">]</span><span data-t="b-direction">{</span>transfer<span data-t="b-direction">}</span> <span data-t="potential">~</span> rpg<span data-t="b-mode">[</span>table<span data-t="b-mode">]</span><span data-t="b-direction">{</span>stage<span data-t="b-direction">}</span></code></p>
@@ -594,11 +589,6 @@
       <p class="name">/play/rpg-wednesday/</p>
       <p class="line"><code>spell<span data-t="b-mode">[</span>projection<span data-t="b-mode">]</span><span data-t="b-direction">{</span>navigate;collect;actualize<span data-t="b-direction">}</span> <span data-t="potential">~</span> link<span data-t="b-mode">[</span>projection<span data-t="b-mode">]</span><span data-t="b-direction">{</span>navigate;collect;actualize<span data-t="b-direction">}</span></code></p>
       <p class="moves"><a class="main" href="/pivot?s=r-eb725151">Change a slot</a> <span class="more"><a href="/specimens?a=r-eb725151#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=spell%5Bprojection%5D%7Bnavigate%3Bcollect%3Bactualize%7D%20~%20link%5Bprojection%5D%7Bnavigate%3Bcollect%3Bactualize%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-eb725151">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/play/rpg-wednesday/#rpg-wednesday">spwashi.com/play/rpg-wednesday/#rpg-wednesday</a></span></p>
-    </li>
-      <li class="specimen" id="s-r-8ae67207">
-      <p class="name">/recipes/</p>
-      <p class="line"><code>bread <span data-t="subject">&amp;</span> cheese<span data-t="b-mode">[</span>occasion<span data-t="b-mode">]</span><span data-t="b-direction">{</span>share; texture; pause<span data-t="b-direction">}</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-8ae67207">Change a slot</a> <span class="more"><a href="/specimens?a=r-8ae67207#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=bread%20%26%20cheese%5Boccasion%5D%7Bshare%3B%20texture%3B%20pause%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-8ae67207">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/recipes/#classic-pivot-lab">spwashi.com/recipes/#classic-pivot-lab</a></span></p>
     </li>
       <li class="specimen" id="s-r-e5954ff6">
       <p class="name">/recipes/ <span class="also-on">and 1 more</span></p>
@@ -610,10 +600,20 @@
       <p class="line"><code>link<span data-t="b-mode">[</span>projection<span data-t="b-mode">]</span><span data-t="b-direction">{</span>navigate;collect;actualize<span data-t="b-direction">}</span> <span data-t="potential">~</span> spell<span data-t="b-mode">[</span>projection<span data-t="b-mode">]</span><span data-t="b-direction">{</span>navigate;collect;actualize<span data-t="b-direction">}</span></code></p>
       <p class="moves"><a class="main" href="/pivot?s=r-b122cbc1">Change a slot</a> <span class="more"><a href="/specimens?a=r-b122cbc1#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=link%5Bprojection%5D%7Bnavigate%3Bcollect%3Bactualize%7D%20~%20spell%5Bprojection%5D%7Bnavigate%3Bcollect%3Bactualize%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-b122cbc1">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/recipes/#recipe-field">spwashi.com/recipes/#recipe-field</a></span></p>
     </li>
+      <li class="specimen" id="s-r-8ae67207">
+      <p class="name">/recipes/pantry/</p>
+      <p class="line"><code>bread <span data-t="subject">&amp;</span> cheese<span data-t="b-mode">[</span>occasion<span data-t="b-mode">]</span><span data-t="b-direction">{</span>share; texture; pause<span data-t="b-direction">}</span></code></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-8ae67207">Change a slot</a> <span class="more"><a href="/specimens?a=r-8ae67207#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=bread%20%26%20cheese%5Boccasion%5D%7Bshare%3B%20texture%3B%20pause%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-8ae67207">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/recipes/pantry/#classic-pivot-lab">spwashi.com/recipes/pantry/#classic-pivot-lab</a></span></p>
+    </li>
       <li class="specimen" id="s-r-d4e444c9">
-      <p class="name">/recipes/</p>
+      <p class="name">/recipes/pantry/</p>
       <p class="line"><code>sauce<span data-t="b-mode">[</span>byproduct<span data-t="b-mode">]</span><span data-t="b-direction">{</span>recover<span data-t="b-direction">{</span>value<span data-t="b-direction">}</span><span data-t="b-direction">}</span> <span data-t="potential">~</span> byproduct<span data-t="b-mode">[</span>component<span data-t="b-mode">]</span><span data-t="b-direction">{</span>recover<span data-t="b-direction">{</span>value<span data-t="b-direction">}</span><span data-t="b-direction">}</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-d4e444c9">Change a slot</a> <span class="more"><a href="/specimens?a=r-d4e444c9#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=sauce%5Bbyproduct%5D%7Brecover%7Bvalue%7D%7D%20~%20byproduct%5Bcomponent%5D%7Brecover%7Bvalue%7D%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-d4e444c9">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/recipes/#recipe-field">spwashi.com/recipes/#recipe-field</a></span></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-d4e444c9">Change a slot</a> <span class="more"><a href="/specimens?a=r-d4e444c9#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=sauce%5Bbyproduct%5D%7Brecover%7Bvalue%7D%7D%20~%20byproduct%5Bcomponent%5D%7Brecover%7Bvalue%7D%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-d4e444c9">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/recipes/pantry/#cuisine-taxonomy">spwashi.com/recipes/pantry/#cuisine-taxonomy</a></span></p>
+    </li>
+      <li class="specimen" id="s-r-bbf88952">
+      <p class="name">/rpg/forge/</p>
+      <p class="line"><code>dimension_rail<span data-t="b-mode">[</span>concept<span data-t="b-mode">]</span><span data-t="b-direction">{</span>select; read; shift<span data-t="b-direction">}</span> <span data-t="potential">~</span> rail<span data-t="b-mode">[</span>dimension<span data-t="b-mode">]</span><span data-t="b-direction">{</span>select; read; shift<span data-t="b-direction">}</span></code></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-bbf88952">Change a slot</a> <span class="more"><a href="/specimens?a=r-bbf88952#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=dimension_rail%5Bconcept%5D%7Bselect%3B%20read%3B%20shift%7D%20~%20rail%5Bdimension%5D%7Bselect%3B%20read%3B%20shift%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-bbf88952">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/rpg/forge/#story-trope-forge">spwashi.com/rpg/forge/#story-trope-forge</a></span></p>
     </li>
       <li class="specimen" id="s-r-c90c2f31">
       <p class="name">/topics/biochemistry/</p>
@@ -721,11 +721,6 @@
       <p class="line"><code><span data-t="perspective">@</span>maker<span data-t="b-direction">{</span>software, art<span data-t="b-direction">}</span></code></p>
       <p class="moves"><a class="main" href="/pivot?s=r-f9fd4f1b">Change a slot</a> <span class="more"><a href="/specimens?a=r-f9fd4f1b#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=%40maker%7Bsoftware%2C%20art%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-f9fd4f1b">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#about-frame">spwashi.com/about/#about-frame</a></span></p>
     </li>
-      <li class="specimen" id="s-r-2fcaed54">
-      <p class="name">/about/</p>
-      <p class="line"><code><span data-t="frame">#&gt;attention</span><span data-t="b-mode">[</span>analytical<span data-t="b-mode">]</span><span data-t="b-direction">{</span>convert; name; decide<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>asset<span data-t="b-concept">&gt;</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-2fcaed54">Change a slot</a> <span class="more"><a href="/specimens?a=r-2fcaed54#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=%23%3Eattention%5Banalytical%5D%7Bconvert%3B%20name%3B%20decide%7D%3Casset%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-2fcaed54">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#attention-register">spwashi.com/about/#attention-register</a></span></p>
-    </li>
       <li class="specimen" id="s-r-db248100">
       <p class="name">/about/</p>
       <p class="line"><code><span data-t="frame">#&gt;index</span><span data-t="b-mode">[</span>navigational<span data-t="b-mode">]</span><span data-t="b-direction">{</span>question; route<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>register<span data-t="b-concept">&gt;</span></code></p>
@@ -750,6 +745,11 @@
       <p class="name">/about/</p>
       <p class="line"><code><span data-t="potential">~</span>lattice<span data-t="b-direction">{</span> code, print, lore, folio <span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>crossing<span data-t="b-concept">&gt;</span></code></p>
       <p class="moves"><a class="main" href="/pivot?s=r-3f0b8df2">Change a slot</a> <span class="more"><a href="/specimens?a=r-3f0b8df2#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=~lattice%7B%20code%2C%20print%2C%20lore%2C%20folio%20%7D%3Ccrossing%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-3f0b8df2">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/#about-hook">spwashi.com/about/#about-hook</a></span></p>
+    </li>
+      <li class="specimen" id="s-r-2fcaed54">
+      <p class="name">/about/direction/</p>
+      <p class="line"><code><span data-t="frame">#&gt;attention</span><span data-t="b-mode">[</span>analytical<span data-t="b-mode">]</span><span data-t="b-direction">{</span>convert; name; decide<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>asset<span data-t="b-concept">&gt;</span></code></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-2fcaed54">Change a slot</a> <span class="more"><a href="/specimens?a=r-2fcaed54#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=%23%3Eattention%5Banalytical%5D%7Bconvert%3B%20name%3B%20decide%7D%3Casset%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-2fcaed54">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/direction/#attention-register">spwashi.com/about/direction/#attention-register</a></span></p>
     </li>
       <li class="specimen" id="s-r-207cee09">
       <p class="name">/about/domains/spw.quest/</p>

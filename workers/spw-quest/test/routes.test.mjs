@@ -103,7 +103,7 @@ const ORIGIN = [
   'Spw started while I was exploring <a href="https://github.com/spwashi/factshift">factshift</a>, before it became factshift.com and then <a href="https://factshift.center">factshift.center</a>.',
   'It was first meant as a tagging system for pivoting across higher dimensions. Then I learned more about cognition and epistemology. Now Spw is a language for navigating the metamaterial properties of linguistics.',
   'In practice, a mark says what a word is doing and a brace says which slot it fills. Hold two readings on the <a href="/specimens">shelf</a> and name the slot where they part, or change one slot in the <a href="/build">editor</a>. Joins stay distinct, so a comparison can say which relation moved.',
-  'The fuller statement is <a href="https://spwashi.com/topics/software/spw/#expressiveness-goals">what Spw should let you say</a>.',
+  'The fuller statement is <a href="https://spwashi.com/spw/voice/#expressiveness-goals">what Spw should let you say</a>.',
 ];
 const SITE_BUNDLE = new URL('../../../public/js/semantic/spw-workbench-reader.js', import.meta.url);
 const SHELL_CSP = BASE_SECURITY['Content-Security-Policy'];

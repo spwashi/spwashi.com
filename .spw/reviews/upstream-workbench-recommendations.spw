@@ -561,7 +561,7 @@ expression = consumer[recommendations]{performance.cli.intermediate.culture}<ups
 }[reg=facet]
 
 ^"week_2026_11_05"{
-  standing = `Each ask now names the goal it serves. The site published what the language should let you say (/topics/software/spw/#expressiveness-goals), and @roadmap#expressiveness_goals is the source of record: a line stays a note, a mark says what a word is doing, a brace names its slot wherever it sits, joins keep their kinds apart, two readings can be held side by side, a question carries its probe, a citation resolves or says why, and the language grows by naming a role first.`
+  standing = `Each ask now names the goal it serves. The site published what the language should let you say (/spw/voice/#expressiveness-goals), and @roadmap#expressiveness_goals is the source of record: a line stays a note, a mark says what a word is doing, a brace names its slot wherever it sits, joins keep their kinds apart, two readings can be held side by side, a question carries its probe, a citation resolves or says why, and the language grows by naming a role first.`
   decided = `The creator, 2026-11-05: each brace pair names its slot wherever it sits. The site's slot reader, spw.quest's /build and /pivot read either order and write a line back in its author's order. The parser does not yet: word[mode]{body}(scene)<concept> parses as identifier, frame, body and scope, while word<concept>(scene)[mode]{body} opens a capsule at <concept> and leaves [mode]{body} a second expression (checked 2026-11-05 with spw-workbench-reader.js).`
   proposals = #[
     `+[reader] Read slots by brace, not by position, the way the site's reader does since 2026-11-05 :: reader[slots]{brace.order}<slot_goal>`,

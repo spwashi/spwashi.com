@@ -31,10 +31,10 @@ fixity = "tending"
 
 ^"how_i_think"{
   start = `/coordination/#what-im-learning`
-  facts = `/recipes/#soil-companions` # garden compare
+  facts = `/recipes/garden/#soil-companions` # garden compare
   source = @consequential_editorial
-  kitchen = `/recipes/#grower-start`
-  trajectory = `/about/#current-direction`
+  kitchen = `/recipes/garden/#grower-start`
+  trajectory = `/about/direction/#current-direction`
   seats = `Lede for invitation. Reason-strip for distinct learning seats. One mechanism boundary aside. One model prompt, in details. Site-ops in details.`
   flux = `Research claims and source context change. I keep provenance in one cache and revise the public mechanism without restacking the route.`
   paths = `These .spw files are for editors. Public pages don't need the filepath.`

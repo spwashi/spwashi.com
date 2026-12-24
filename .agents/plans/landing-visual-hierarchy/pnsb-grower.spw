@@ -37,7 +37,7 @@ date = "2026-08-21"
   brand_physics = "grain"
   intensity = "quiet"
   semantic_operation = "cache"
-  target = "relationship with a plant grower who sells PNSB; existing /recipes/#soil-companions facts"
+  target = "relationship with a plant grower who sells PNSB; existing /recipes/garden/#soil-companions facts"
   claim = "A live grower who sells purple non-sulfur bacteria is a real collaborator connection. PNSB already has a public bed on recipes. The CSS decomposer guild may compare to nutrient return; it must not claim to be PNSB."
   output = "leaflet"
   validation = "rg pnsb recipes/index.html topics/nutrition/index.html .spw/conventions/copy-ecology.spw; no new public name or shop URL"
@@ -47,7 +47,7 @@ date = "2026-08-21"
     `inventing a seventh element or a nutrient token per card`,
     `services or now copy that sells their culture without consent`
   ][reg=set]
-  next_kernel = "If they want to review the soil frame, patch facts only on /recipes/#soil-companions. If they want a public handle, wait for a name they choose."
+  next_kernel = "If they want to review the soil frame, patch facts only on /recipes/garden/#soil-companions. If they want a public handle, wait for a name they choose."
 }
 
 ^"leaflet"{
@@ -67,7 +67,7 @@ date = "2026-08-21"
   microbiome_relation = "byproduct of a relationship. Do not treat the person as soil for the repo."
   merge_target = "Stay a leaflet until they consent to a public handle. Then a grower card_contract on a route they choose — not a convention."
   decay_rule = "Archive if the relationship does not continue or if public collaboration never becomes wanted. Promote only after a named, consented surface exists."
-  next_action = "Share /recipes/#soil-companions as a fact bed they can correct. Do not add their shop, portrait, or story until they ask."
+  next_action = "Share /recipes/garden/#soil-companions as a fact bed they can correct. Do not add their shop, portrait, or story until they ask."
 }
 
 ^"weekly_connection"{
@@ -90,7 +90,7 @@ date = "2026-08-21"
   note = `Draft only. Fill before any public collaborator copy. From @marketing card_contract.`
   audience = `a plant grower and PNSB seller, plus readers who already cook or tend beds`
   offer = `named soil and pond facts they can correct; a private working friendship; later, a handle they choose`
-  proof = `/recipes/#soil-companions and /topics/nutrition/ — already public, already refusing the blend`
+  proof = `/recipes/garden/#soil-companions and /topics/nutrition/ — already public, already refusing the blend`
   resonance = `nutrient return is their craft. The site can listen without turning them into a mascot.`
   extension = `bed notes, culture care, seasonal crop, commission of a soil leaflet — if they want that work`
   next_action = `keep the relationship off the published spine until they name a next room`

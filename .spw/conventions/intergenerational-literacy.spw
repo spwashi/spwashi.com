@@ -20,7 +20,7 @@
 @copy_ecology: ~"./copy-ecology.spw"
 @copy_depth_plan: ~"../../.agents/plans/semantic-copy-depth/PLAN.md"
 @about: ~"../../about/index.html#about-production-note-title"
-@rpg: ~"../../play/rpg-wednesday/index.html#wap-production-note-title"
+@rpg: ~"../../rpg/story/index.html#wap-production-note-title"
 
 operation = "contract"
 fixity = "tending"

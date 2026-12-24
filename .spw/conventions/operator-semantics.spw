@@ -361,7 +361,7 @@ workbench_relation = "extension: positional grammar, voices and the original-set
 ^"voice_marker_combinatorics"{
   ~#thesis: "Visual markers are invitations into reader stance, not decoration for its own sake. A marker should tell the reader how to hold the sentence: as room, question, echo, object, action, variant, or behavior."
 
-  public_surface: ~"/topics/software/spw/#voice-marker-palette"
+  public_surface: ~"/spw/voice/#voice-marker-palette"
 
   marker_roles: {
     "#": "frame voice — names the room, threshold, register, or route"
@@ -390,7 +390,7 @@ workbench_relation = "extension: positional grammar, voices and the original-set
 ^"sentence_rhythm_sampler"{
   ~#thesis: "Run-on sentences often show excess pressure rather than lack of thought. Sentence variety gives that pressure containers: landing beats, bridges, delays, lists, fragments, braids, and controlled long forms."
 
-  public_surface: ~"/topics/software/spw/#sentence-rhythm-sampler"
+  public_surface: ~"/spw/voice/#sentence-rhythm-sampler"
 
   revision_rule: "Mark the job of each sentence before rewriting it: #land, ?open, ~return, @move, .pause. Then vary structure until the paragraph has a pulse."
 

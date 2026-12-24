@@ -128,7 +128,7 @@ summary = #[
     proof = `spw.quest (interactive sigil guide, 42+ runnable examples, slot pivots), factshift.center (force-directed spatial canvas + live ^canvas{} settings), /tools/spw-parser/, and /topics/software/spw/.`
     resonance = `Turns opaque notes, prompts, and conceptual graphs into inspectable plain-text structures that both humans and agents can read, pivot, and verify.`
     extension = `Try a line on spw.quest or factshift.center -> inspect AST in /tools/spw-parser/ -> Diagnostic + memo ($750) -> One-Close Micro-Sprint ($1,000-$2,400) or custom bench/profile sprint.`
-    next_action = `/topics/software/spw/#spw-living-medium | /tools/spw-parser/ | /services/#pricing | /contact/?subject=spw-tools`
+    next_action = `/spw/practice/ | /tools/spw-parser/ | /services/#pricing | /contact/?subject=spw-tools`
     peer_hosts = #[`spw.quest`, `factshift.center`, `spwashi.com`][reg=set]
     anchors = #[`Live line pivot (free)`, `Diagnostic session + memo ($750)`, `Hour block ($1,000)`][reg=set]
     close_bundles = #[`One-Close Micro-Sprint ($1,000-$2,400)`, `Custom interactive bench / DSL sprint`, `Living curriculum / lite interpreter profile (quoted)`][reg=set]
@@ -174,7 +174,7 @@ summary = #[
       `wap.mom (workers/wap-mom/assets/index.html: 0 links to spwashi.com; links only smut.today corridor)`,
     ][reg=set]
     partial_return_hosts = #[
-      `spw.quest: links to spwashi.com/tools/spw-parser/, /topics/software/spw/#expressiveness-goals, and specimen route anchors — 0 links to /services/ or bundle doors`,
+      `spw.quest: links to spwashi.com/tools/spw-parser/, /spw/voice/#expressiveness-goals, and specimen route anchors — 0 links to /services/ or bundle doors`,
       `factshift.center: links to spwashi.com/tools/spw-parser/ (spw-talk.ts) and relative paths (spw-tree.ts) — 0 links to /services/#pricing despite /services/#pricing explicitly addressing factshift.center arrivals`,
       `autonomous.feedback: uses spwashi.com in LISTED and /contact/ example — no bundle/proof-card door link`,
     ][reg=set]

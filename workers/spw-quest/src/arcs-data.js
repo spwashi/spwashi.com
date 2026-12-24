@@ -8,20 +8,20 @@ export const ARCS = Object.freeze({
     90
   ],
   "total": [
-    66,
-    904,
-    1146
+    140,
+    978,
+    1220
   ],
   "lenses": [
     {
       "key": "hook",
       "counts": [
-        0,
-        21,
-        25
+        1,
+        22,
+        26
       ],
-      "example": "copy[hook]{wrap, align}<pack>",
-      "route": "/topics/software/pretext/",
+      "example": "#>recipes[hook]{mise; timing}<cook>",
+      "route": "/recipes/",
       "rising": false
     },
     {
@@ -33,7 +33,7 @@ export const ARCS = Object.freeze({
       ],
       "example": "rung[reading]{note, proof}<signal>",
       "route": "/now/",
-      "rising": true
+      "rising": false
     },
     {
       "key": "component",
@@ -44,6 +44,17 @@ export const ARCS = Object.freeze({
       ],
       "example": "spell[component]{slot, kind, behavior}",
       "route": "/topics/search/",
+      "rising": false
+    },
+    {
+      "key": "cook",
+      "counts": [
+        1,
+        11,
+        11
+      ],
+      "example": "recipe[cook]{mise; timing; execution}",
+      "route": "/recipes/",
       "rising": false
     },
     {
@@ -58,15 +69,15 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
-      "key": "cook",
+      "key": "play",
       "counts": [
-        0,
+        4,
         10,
-        10
+        13
       ],
-      "example": "recipe[cook]{sit[open]}<display>",
-      "route": "/recipes/",
-      "rising": false
+      "example": "website[play]{scene, texture, item, character}",
+      "route": "/about/",
+      "rising": true
     },
     {
       "key": "systems",
@@ -102,26 +113,15 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
-      "key": "play",
+      "key": "practice",
       "counts": [
-        2,
+        3,
         8,
         11
       ],
-      "example": "study[play]{primes, clocks, table}<rhythm>",
-      "route": "/now/",
+      "example": "website[practice]{typography & semantics}",
+      "route": "/",
       "rising": true
-    },
-    {
-      "key": "release",
-      "counts": [
-        0,
-        7,
-        10
-      ],
-      "example": "film[release]{bind{circulation}}",
-      "route": "/topics/film/release-rhythm/",
-      "rising": false
     }
   ],
   "projections": [
@@ -240,12 +240,12 @@ export const ARCS = Object.freeze({
     {
       "key": "#>",
       "counts": [
-        1,
-        112,
-        114
+        3,
+        114,
+        116
       ],
-      "example": "#>atlas[folds]{note; canvas; record; return}",
-      "route": "/",
+      "example": "#>recipes[hook]{mise; timing}<cook>",
+      "route": "/recipes/",
       "rising": false
     },
     {
@@ -350,6 +350,17 @@ export const ARCS = Object.freeze({
   ],
   "subjects": [
     {
+      "key": "practice",
+      "counts": [
+        28,
+        28,
+        33
+      ],
+      "example": "practice[organization]{sprint, ledger, rhythm}",
+      "route": "/tools/",
+      "rising": true
+    },
+    {
       "key": "theory",
       "counts": [
         0,
@@ -447,30 +458,19 @@ export const ARCS = Object.freeze({
       "example": "tell[host]{permission, preamble}<route>",
       "route": "/topics/slop/",
       "rising": true
-    },
-    {
-      "key": "play",
-      "counts": [
-        0,
-        9,
-        11
-      ],
-      "example": "play[character]{hook; sheet; cast} ~ loop[character]{hook; sheet; cast}",
-      "route": "/play/",
-      "rising": false
     }
   ],
   "shapes": [
     {
       "key": "word[lens]{body}",
       "counts": [
-        22,
-        377,
-        455
+        93,
+        448,
+        526
       ],
-      "example": "picture[someone]{scan + render}",
-      "route": "/about/domains/lore.land/",
-      "rising": false
+      "example": "practice[organization]{sprint, ledger, rhythm}",
+      "route": "/tools/",
+      "rising": true
     },
     {
       "key": "word[lens]{body}<point>",
@@ -481,7 +481,7 @@ export const ARCS = Object.freeze({
       ],
       "example": "packet[who]{like}<of>",
       "route": "/tools/midjourney/",
-      "rising": true
+      "rising": false
     },
     {
       "key": "#>word[lens]{body}",
@@ -497,12 +497,12 @@ export const ARCS = Object.freeze({
     {
       "key": "#>word[lens]{body}<point>",
       "counts": [
-        0,
-        49,
-        49
+        2,
+        51,
+        51
       ],
-      "example": "#>expression[dimension]{handle, vector, form, field, path}<channel>",
-      "route": "/topics/software/",
+      "example": "#>recipes[hook]{mise; timing}<cook>",
+      "route": "/recipes/",
       "rising": false
     },
     {

@@ -146,7 +146,7 @@ expression = permaculture[site]{observe.catch.yield}<projection>
 ^"pd-006_public_surface"{
   id = "pd-006"
   operation = "prime"
-  claim = `If the metaphor must be public, it starts at /recipes/#grower-start with a mechanism and a break — not a new route and not curriculum-as-PDC.`
+  claim = `If the metaphor must be public, it starts at /recipes/garden/#grower-start with a mechanism and a break — not a new route and not curriculum-as-PDC.`
   evidence = #[
     `@plant_ecology#if_someone_points_a_model`,
     `@daily_kernel region already includes garden`,

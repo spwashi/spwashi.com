@@ -70,6 +70,7 @@
     "wonder:json": "node scripts/wonder.mjs --json",
     "measure:pretext": "node scripts/measure-page-pretext.mjs",
     "measure:pretext:json": "node scripts/measure-page-pretext.mjs --json",
+    "audit:page-length": "node scripts/page-length.mjs",
     "audit:copy": "node scripts/page-copy-audit.mjs",
     "audit:copy:inventory": "node scripts/page-copy-audit.mjs inventory",
     "audit:copy:pretext": "node scripts/page-copy-audit.mjs pretext",

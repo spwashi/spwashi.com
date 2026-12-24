@@ -184,7 +184,7 @@
         { spirit_name: "texture-session-5", variants: ["paper", "linen", "harlequin", "wash"], formats: ["avif", "webp"],
           note: "Material tiles for CSS slices and screenshot inoculation. Consume via texture-slice.css." },
         { spirit_name: "boon-crown-splash", variants: ["thumb", "display", "hero"], formats: ["avif", "webp"],
-          note: "Pearl becoming crown — boonhonk valence study on /about/#boonhonk-register." },
+          note: "Pearl becoming crown — boonhonk valence study on /boonhonk/." },
         { spirit_name: "lore-seed-pod-nebula", variants: ["thumb", "display", "hero"], formats: ["avif", "webp"],
           note: "Closed seed with interior light — series-home and lore.land." },
         { spirit_name: "craft-paper-crane-unfurling", variants: ["thumb", "display", "hero"], formats: ["avif", "webp"],
