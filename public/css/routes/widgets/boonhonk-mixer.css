@@ -515,6 +515,9 @@
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
   font-size: var(--text-size-2xs, 0.72rem);
   letter-spacing: 0.02em;
+  /* The mixer is paper; a code plate's dark ground would swallow this ink. */
+  background: none;
+  padding: 0;
   color: var(--ink-soft, inherit);
 }
 

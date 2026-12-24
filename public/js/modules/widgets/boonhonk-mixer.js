@@ -677,7 +677,9 @@ export function initBoonhonkMixers(ctx, root) {
   if (!(root instanceof Node)) {
     root = document;
   }
-    root.querySelectorAll('[data-boonhonk-mixer]').forEach(container => {
+    /* The root may be a mixer itself: a room mounts the one it holds. */
+    const own = root instanceof Element && root.matches('[data-boonhonk-mixer]') ? [root] : [];
+    [...own, ...root.querySelectorAll('[data-boonhonk-mixer]')].forEach(container => {
         if (container._boonhonkInstance) return; // idempotent
 
         const mixer = new BoonhonkMixer(container);

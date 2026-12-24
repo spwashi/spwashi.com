@@ -97,11 +97,12 @@ test('disclosure preserves markup, authored hidden state, and complete exports',
 }));
 
 test('authored recipe hosts include eight principles, seven practices, six dimensions and a recipe', () => {
-    const elements = indexHtmlElements(readFileSync(new URL('../../recipes/index.html', import.meta.url), 'utf8'));
-    for (const [selector, count] of [
-        ['#principle-register .frame-card', 8],
-        ['#weekly-practice .frame-card', 7],
-        ['#composition-register .spw-panel', 6],
-        ['[data-spw-role="recipe"]', 1],
+    const read = (page) => indexHtmlElements(readFileSync(new URL(`../../${page}`, import.meta.url), 'utf8'));
+    const [recipes, season] = ['recipes/index.html', 'recipes/season/index.html'].map(read);
+    for (const [elements, selector, count] of [
+        [recipes, '#principle-register .frame-card', 8],
+        [recipes, '#weekly-practice .frame-card', 7],
+        [recipes, '#composition-register .spw-panel', 6],
+        [season, '[data-spw-role="recipe"]', 1],
     ]) assert.equal(matchSelector(elements, selector).length, count, selector);
 });
