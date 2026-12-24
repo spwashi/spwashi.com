@@ -59,6 +59,9 @@ describe('care workbook', () => {
   it('reads one card three ways and copies only what was answered', () => {
     const rows = html.match(/<li class="six-card__row">[\s\S]*?<\/li>/g);
     assert.equal(rows.length, 6);
+    // Two fields once shared a name, and the copied card lost the one above the rows.
+    const names = [...html.matchAll(/<(?:input type="text"|textarea)[^>]*? name="(six-[a-z]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(names, ['six-heading', ...Object.keys(CARE_PRACTICES).map((name) => `six-${name}`)]);
     for (const row of rows) for (const as of ['journal', 'character', 'work']) assert.match(row, new RegExp(`data-six-as="${as}">[^<]+<`));
     assert.equal(cardText({ name: ' the baker ', rows: [{ mark: '~', label: 'Is caught between', answer: 'patience and dinner' }, { mark: '.', label: 'Leaves alone', answer: ' ' }] }),
       'the baker\n~ Is caught between: patience and dinner');

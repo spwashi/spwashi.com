@@ -141,7 +141,7 @@ export function initCareWorkbook(host = document.querySelector(HOST_SELECTOR)) {
     const as = form.elements['six-as'].value;
     const said = form.querySelector('[data-six-said]');
     const text = cardText({
-      name: form.elements['six-name'].value,
+      name: form.elements['six-heading'].value,
       rows: [...form.querySelectorAll('.six-card__row')].map((row) => ({
         mark: row.querySelector('.care-page__glyph').textContent,
         label: row.querySelector(`[data-six-as="${as}"]`).textContent,
