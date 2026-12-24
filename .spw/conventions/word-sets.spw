@@ -22,6 +22,7 @@
 @live_expression: ~"../../public/js/interface/cauldron/live-expression.js"
 @tape: ~"../../public/js/interface/cauldron/tape.js"
 @care_handle: ~"../../public/js/modules/services/care-handle.js"
+@care_workbook: ~"../../public/js/modules/services/care-workbook.js"
 @footer: ~"../../_partials/site-footer.html"
 @region_profiler: ~"../../public/js/runtime/regions/region-profiler.js"
 @reward_ui: ~"../../public/js/runtime/memory/reward-ui.js"
@@ -92,6 +93,17 @@ source = "creator, 2026-10-06: sets of words like live/cooling/projected should 
   status = "proposed"
   reading = `on /care/#name-it since 2026-10-06. The states come from the page's own stabilize panel; unsure stands for its "not sure yet". Each practice takes the canon operator whose intent it shares, so choosing a practice changes the prefix. A person may type their own word for the state and the direction. The words wait for the creator to confirm them.`
   keeps = `everyday words for states, no diagnostic labels; nothing is stored or sent`
+}[reg=facet]
+
+^"care_workbook"{
+  coordinate = `the same six practices as a rhythm: twice through and one sitting to read them back`
+  owner = @care_workbook
+  order = #[`notice`, `name`, `hold`, `share`, `practice`, `rest`][reg=list]
+  rounds = #[`with yourself`, `with someone else`, `the thirteenth`][reg=list]
+  card = #[`a journal page`, `a character`, `your work`][reg=set]
+  status = "proposed"
+  reading = `on /care/workbook/. The next page is the one after the last line kept, so there are no dates and nothing to miss. The card asks the six once and reads one set of answers three ways; each row holds its three labels, and the checked choice shows one`
+  keeps = `writing is never stored; one line a page is, in the care arc, when a person asks`
 }[reg=facet]
 
 ^"cauldron_actions"{

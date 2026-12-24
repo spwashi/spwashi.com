@@ -375,6 +375,22 @@ export const FEATURE_DEFS = [
     load: () => import('../../modules/services/care-handle.js'),
   },
   {
+    id: 'care-workbook',
+    layer: MODULE_LAYERS.FEATURE,
+    when: MOUNT_WHEN.IMMEDIATE,
+    selector: '[data-care-workbook]',
+    rootMode: 'single',
+    describes: 'care[workbook]{notice; name; hold; share; practice; rest}<read_back> open the page after the last line kept, show the line a page would keep, and copy or print the writing without storing it',
+    updates: [
+      'structural:data-care-page-kept',
+      'structural:property:childList',
+    ],
+    evaluates: [],
+    timingArc: 'visible-feature',
+    effectScope: ['local-dom', 'element-state', 'listeners', 'storage', 'clipboard'],
+    load: () => import('../../modules/services/care-workbook.js'),
+  },
+  {
     id: 'care-intake',
     layer: MODULE_LAYERS.FEATURE,
     when: MOUNT_WHEN.VISIBLE,

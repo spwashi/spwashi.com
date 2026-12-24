@@ -1,0 +1,201 @@
+/* ==========================================================================
+   routes/widgets/care-workbook.css
+   --------------------------------------------------------------------------
+   Thirteen pages, one open at a time.
+
+     .care-workbook__opening   what it is, beside the list it comes from
+     .care-workbook__word      the one word carried through every page
+     .care-workbook__pages     six, six and one
+       .care-page              a number, a mark and a name; open, a ruled sheet
+     .care-workbook__spread    the two sixes face each other when there is room
+     .six-card                 the six as one card; the checked radio picks which
+                               of three labels each row wears
+     .care-workbook__shelf     how many lines are kept, and how to let them go
+
+   On paper every page is open, the buttons go, and the ruled lines stay.
+   ========================================================================== */
+
+@layer routes {
+  .care-workbook {
+    --care-rule: color-mix(in oklab, currentColor 22%, transparent);
+    --care-line: 2rem;
+    container: care-workbook / inline-size;
+  }
+
+  .care-workbook__opening {
+    display: grid;
+    gap: 1.25rem clamp(1.5rem, 5cqi, 4rem);
+    align-items: center;
+  }
+
+  .care-workbook__words { max-inline-size: 46ch; }
+  .care-workbook__words h1 { margin-block: 0 0.3em; text-wrap: balance; }
+  .care-workbook__words p { margin-block: 0 0.8em; }
+
+  /* The scan kept a dark corner of the scanner lid; the list stops above it. */
+  .care-workbook__journey {
+    --cutout-size: min(100%, 20rem);
+    justify-self: center;
+    clip-path: polygon(-10% -10%, 110% -10%, 110% 110%, 26% 110%, 26% 98.2%, 16% 96.4%, 11.5% 92.6%, -10% 92.6%);
+  }
+
+  @container care-workbook (min-width: 44rem) {
+    .care-workbook__opening { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
+  }
+
+  .care-workbook__word {
+    display: grid;
+    gap: 0.35rem;
+    max-inline-size: 34rem;
+    margin-block-end: 1.5rem;
+  }
+
+  .care-workbook__word label { font-weight: 650; }
+
+  .care-workbook__word input {
+    min-block-size: 2.75rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid color-mix(in oklab, currentColor 45%, transparent);
+    border-radius: 0.4rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1.15rem;
+  }
+
+  .care-workbook__pages {
+    display: grid;
+    max-inline-size: 46rem;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .care-workbook__pages > li { border-block-start: 1px solid var(--care-rule); }
+  .care-workbook__pages > li:last-child { border-block-end: 1px solid var(--care-rule); }
+
+  .care-page > summary {
+    display: grid;
+    grid-template-columns: 2ch 1.4ch 1fr auto;
+    gap: 0.75rem;
+    align-items: baseline;
+    min-block-size: 2.75rem;
+    padding: 0.6rem 0.25rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .care-page > summary::-webkit-details-marker { display: none; }
+  .care-page__number { text-align: end; font-variant-numeric: tabular-nums; opacity: 0.75; }
+  .care-workbook .care-page__glyph { display: inline-block; inline-size: 1.4ch; padding: 0; border: 0; background: none; font-size: 1.25rem; line-height: 1; vertical-align: baseline; font-family: var(--site-mono-font, monospace); color: var(--op-ref-color, currentColor); text-align: center; }
+  .care-page__name { font-weight: 600; }
+  .care-page[open] .care-page__name { font-size: 1.2em; }
+  .care-page[data-care-page-kept] > summary::after { content: "kept"; font-size: 0.85em; opacity: 0.75; }
+
+  .care-page__sheet {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.25rem 0.25rem 1.5rem;
+  }
+
+  .care-page__question { max-inline-size: 38ch; font-size: 1.2rem; line-height: 1.4; }
+
+  .care-page__lines {
+    inline-size: 100%;
+    min-block-size: calc(var(--care-line) * 4);
+    padding: 0 0.25rem;
+    border: 0;
+    border-radius: 0;
+    background: repeating-linear-gradient(transparent 0 calc(var(--care-line) - 1px), var(--care-rule) calc(var(--care-line) - 1px) var(--care-line)) local;
+    color: inherit;
+    font: inherit;
+    line-height: var(--care-line);
+    resize: vertical;
+  }
+
+  .care-page__line, .care-page__said { margin: 0; overflow-wrap: anywhere; }
+  .care-page__said:empty { display: none; }
+  .care-page__kept { display: grid; gap: 0.35rem; margin: 0; padding-inline-start: 2.2rem; }
+
+  .care-workbook :is(input, textarea, summary):focus-visible {
+    outline: 2px solid var(--op-ref-color, currentColor);
+    outline-offset: 2px;
+  }
+
+  @container care-workbook (min-width: 60rem) {
+    .care-workbook__spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5cqi, 4.5rem); align-items: start; }
+  }
+
+  .six-card {
+    display: grid;
+    gap: 1rem;
+    max-inline-size: 46rem;
+    padding: clamp(1rem, 3cqi, 2rem);
+    border: 1px solid color-mix(in oklab, currentColor 35%, transparent);
+    border-radius: 0.6rem;
+  }
+
+  .six-card__switch { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+  .six-card__switch legend { margin-block-end: 0.4rem; padding: 0; font-size: 0.9em; opacity: 0.8; }
+
+  .six-card:has([value="journal"]:checked) [data-six-as]:not([data-six-as="journal"]),
+  .six-card:has([value="character"]:checked) [data-six-as]:not([data-six-as="character"]),
+  .six-card:has([value="work"]:checked) [data-six-as]:not([data-six-as="work"]) { display: none; }
+
+  .six-card__name { display: grid; gap: 0.2rem; margin: 0; }
+  .six-card__name label { font-size: 0.9em; opacity: 0.8; }
+  .six-card__rows { display: grid; margin: 0; padding: 0; list-style: none; }
+
+  .six-card__row {
+    display: grid;
+    gap: 0 1.25rem;
+    padding-block: 0.5rem;
+    border-block-start: 1px solid var(--care-rule);
+  }
+
+  .six-card__row label { font-weight: 600; padding-block: 0.35rem; }
+
+  .six-card :is(textarea, input[type="text"]) {
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: 0.35rem 0.25rem;
+    border: 0;
+    border-radius: 0.2rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1.1rem;
+    line-height: 1.45;
+    field-sizing: content;
+    resize: vertical;
+  }
+
+  .six-card input[type="text"] { font-size: 1.6rem; font-weight: 600; field-sizing: fixed; }
+
+  @container care-workbook (min-width: 40rem) {
+    .six-card__row { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; }
+  }
+
+  @media print {
+    .care-workbook #card { break-before: page; }
+    .six-card ::placeholder { color: transparent; }
+    .six-card__row { min-block-size: 2.4cm; }
+    .care-workbook .frame-operators, .care-workbook__shelf, .care-page__line, .care-page__said, #care-word-note { display: none; }
+    .care-workbook { display: block; }
+    .care-workbook .spw-frame { inline-size: auto; max-inline-size: none; margin-block-end: 0.6cm; }
+    .care-workbook textarea { resize: none; }
+    .care-workbook__pages, .six-card { max-inline-size: none; }
+    .care-page::details-content { content-visibility: visible; display: block; block-size: auto; }
+    .care-workbook__pages > li { break-inside: avoid; border: 0; }
+    .care-workbook .spw-frame { break-inside: auto; border: 0; }
+    .care-workbook h2 { break-after: avoid; }
+    .care-workbook__journey { max-inline-size: 5cm; }
+    .care-page__lines {
+      --care-rule: #777;
+      --care-line: 0.85cm;
+      block-size: calc(var(--care-line) * 5);
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+  }
+}

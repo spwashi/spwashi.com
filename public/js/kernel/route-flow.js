@@ -108,6 +108,7 @@ const KNOWN_ROUTE_LABELS = Object.freeze({
   '/blog/': 'Field notes',
   '/cards/': 'Cards & editions',
   '/care/': 'Care interface',
+  '/care/workbook/': 'Care workbook',
   '/contact/': 'Contact',
   '/coordination/': 'Coordination',
   '/curriculum/': 'Curriculum',

@@ -34,6 +34,7 @@ export const MODULE_TEST_FILES = Object.freeze([
   'scripts/tests/home-seat-line.test.mjs',
   'scripts/tests/cauldron-tape.test.mjs',
   'scripts/tests/care-handle.test.mjs',
+  'scripts/tests/care-workbook.test.mjs',
   'scripts/tests/care-arc.test.mjs',
   'scripts/tests/design-bench-live.test.mjs',
   'scripts/tests/audit-page-structure.test.mjs',
