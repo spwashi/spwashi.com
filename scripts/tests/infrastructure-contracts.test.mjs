@@ -73,6 +73,7 @@ import {
   foldChunkCycles,
   minifyPublicJsModuleSource,
   semanticPackIdForDefinition,
+  rootAssetUrls,
 } from '../typed/build/index.mjs';
 
 test('component capture packs stay outside public build and authored inventories', () => {
@@ -784,6 +785,21 @@ test('deploy packs preserve catalog timing language and module addresses', () =>
     'visible-page-anatomy',
   ]);
   assert.deepEqual(plan.packs[0].moduleIds, ['shell']);
+});
+
+test('a module packed elsewhere still finds its data', () => {
+  const out = path.join(ROOT, 'dist-test');
+  const from = (file, code) => rootAssetUrls(code, path.join(out, 'public/js', file), out);
+  assert.equal(
+    from('modules/design/folio-day.js', "const S = new URL('../../../data/folio-days.json', import.meta.url).href;"),
+    "const S = new URL('/public/data/folio-days.json', import.meta.url).href;",
+  );
+  assert.equal(
+    from('typed/promo-wonder-cycle.js', "new URL('../../data/promo-wonder-cycle.json', import.meta.url)"),
+    "new URL('/public/data/promo-wonder-cycle.json', import.meta.url)",
+  );
+  const untouched = "new URL('/public/data/x.json', location.href)";
+  assert.equal(from('site.js', untouched), untouched);
 });
 
 test('a pack keeps the modules that travel only with its entry', () => {

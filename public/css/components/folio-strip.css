@@ -78,3 +78,21 @@
 .folio-strip__list a:is(:hover, :focus-visible) img {
   border-color: color-mix(in srgb, var(--op-value-color, var(--teal, #008080)) 60%, var(--line));
 }
+
+/* A touring strip changes its captions after the page is up. Every caption
+   takes the same number of lines, so the strip is as tall before as after. */
+.folio-strip__list[data-image-tour] a > span {
+  --tour-caption-lines: 5;
+
+  display: -webkit-box;
+  block-size: calc(var(--tour-caption-lines) * 1lh);
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--tour-caption-lines);
+}
+
+@media (min-width: 60rem) {
+  .folio-strip__list[data-image-tour] a > span {
+    --tour-caption-lines: 3;
+  }
+}

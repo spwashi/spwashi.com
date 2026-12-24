@@ -337,6 +337,31 @@ function createPublicJsResolvePlugin(outDir) {
         },
     };
 }
+const RELATIVE_ASSET_URL = /new URL\(\s*(['"`])(\.{1,2}\/[^'"`]+)\1\s*,\s*import\.meta\.url\s*\)/g;
+/**
+ * A module may name its data from where it stands, `new URL('../../../data/x.json',
+ * import.meta.url)`, so it works on another origin too. A pack stands
+ * somewhere else, and the same steps up lead out of the site. Before a module
+ * goes into a pack its address is written from the root; the origin still
+ * comes from the running script.
+ */
+export function rootAssetUrls(code, modulePath, outDir) {
+    return code.replace(RELATIVE_ASSET_URL, (_, quote, relative) => {
+        const target = path.posix.join('/', path.relative(outDir, path.dirname(modulePath)).split(path.sep).join('/'), relative);
+        return `new URL(${quote}${target}${quote}, import.meta.url)`;
+    });
+}
+function createAssetUrlPlugin(outDir) {
+    return {
+        name: 'asset-urls-from-root',
+        transform(code, id) {
+            if (!code.includes('import.meta.url'))
+                return null;
+            const rooted = rootAssetUrls(code, id.split('?')[0], outDir);
+            return rooted === code ? null : { code: rooted, map: null };
+        },
+    };
+}
 /**
  * Bundle the static site.js graph. Catalog import() targets stay external as
  * /public/js/… specifiers so extractDynamicImportSpecifier and leftover
@@ -352,7 +377,7 @@ async function bundleSiteRuntimeGraph(outDir, logger) {
         cwd: outDir,
         makeAbsoluteExternalsRelative: false,
         preserveEntrySignatures: 'allow-extension',
-        plugins: [createPublicJsResolvePlugin(outDir)],
+        plugins: [createPublicJsResolvePlugin(outDir), createAssetUrlPlugin(outDir)],
     };
     const sharedOutput = {
         format: 'es',
