@@ -293,6 +293,9 @@ function pivotCard(pivot, state) {
 /** Data for the page's script, safe to set inside a <script> element. */
 const scriptJson = (value) => JSON.stringify(value).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
 
+/** The way back to a reader's own collection: spwashi.com offers the line, and they put it in. */
+const cauldronHref = (line) => `https://spwashi.com/spw/cauldron/?line=${encodeURIComponent(line)}#try-one`;
+
 /** This page's own address: the same line, the same way back, plus what is asked. */
 function selfHref(state, extra = {}) {
   const params = new URLSearchParams({ line: state.line });
@@ -344,8 +347,14 @@ function slotHandles(reading, pivots, state) {
   if (!items.length) return "";
   return `<div class="instrument" data-instrument>
   <nav class="slot-handles" aria-label="Its parts"><ul>${items.join("")}</ul></nav>
-  <p class="instrument-hint note" data-instrument-hint hidden>Tap a part for its next turn, again to go; swipe to step, pinch to drop. Keys: arrows, Delete, Enter.</p>
-  <p class="instrument-out" data-instrument-out aria-live="polite" hidden></p>
+  <div class="instrument-say">
+    <p class="instrument-hint note" data-instrument-hint hidden>Tap a part to see its next turn.</p>
+    <div class="instrument-out" data-instrument-out hidden>
+      <button type="button" data-step="-1" aria-label="The turn before">&lt;</button>
+      <a data-instrument-go href="#here-title"><span class="says" aria-live="polite"></span><code></code></a>
+      <button type="button" data-step="1" aria-label="The turn after">&gt;</button>
+    </div>
+  </div>
   <script type="application/json" data-slot-alts>${scriptJson(alts)}</script>
 </div>`;
 }
@@ -423,13 +432,16 @@ function form(state) {
 
 export function pivotBody(state, lens = null, lensBar = "") {
   // The room's name and its one field come first; the lenses follow, as on the guide and /build.
+  // With a line in hand, its parts come first: they are the controls. The box
+  // to type in, the lenses and the reading of the line follow.
+  const notes = `${state.refused ? `
+  <p class="note">${escapeHtml(state.refused)}.</p>` : ""}${state.cut ? `
+  <p class="note">Only the first ${PIVOT_LIMIT} characters are read.</p>` : ""}`;
   const opening = `<section class="opening" aria-labelledby="pivot-title">
   <h1 id="pivot-title">Pivot a line</h1>
-  <p class="lede">Change one slot, keep the rest, and see the line before you go. <a href="/forms/">Forms, side by side</a> shows what each slot does.</p>
-  ${form(state)}${state.refused ? `
-  <p class="note">${escapeHtml(state.refused)}.</p>` : ""}${state.cut ? `
-  <p class="note">Only the first ${PIVOT_LIMIT} characters are read.</p>` : ""}
-</section>${lensBar ? `\n${lensBar}` : ""}`;
+  <p class="lede">Change one slot, keep the rest, and see the line before you go. <a href="/forms/">Forms, side by side</a> shows what each slot does.</p>${state.line ? "" : `
+  ${form(state)}`}${notes}
+</section>${lensBar && !state.line ? `\n${lensBar}` : ""}`;
   if (!state.line) {
     const base = `<li class="base-form"><a href="${escapeHtml(pivotHref(BASE_FORM))}"><code>${readSpecimen(BASE_FORM).paint}</code></a> <span class="says">the base form: one pair of walls around &amp;, the subject. Tap the walls to turn them.</span></li>`;
     const starts = [base, ...STARTS.map(specimenById).filter(Boolean).map((specimen) => `<li><a href="/pivot?s=${escapeHtml(specimen.id)}"><code>${specimen.reading.paint}</code></a></li>`)].join("\n    ");
@@ -460,22 +472,43 @@ export function pivotBody(state, lens = null, lensBar = "") {
   const added = state.added ? `<p class="note added" role="status">Added <code>${escapeHtml(state.added.part)}</code>, ${escapeHtml(JOIN_BY_KIND.get(state.added.kind).label)}.</p>` : "";
   const familyList = families.map(({ slot, query, n }) => `<li><a href="/specimens?q=${escapeHtml(encodeURIComponent(query))}#found"><code>${escapeHtml(query)}</code></a> ${n} lines, with ${escapeHtml(SLOT_SAYS[slot])} open</li>`).join("\n      ");
   const kin = (reading.slots.subject ? holding("subject", reading.slots.subject) : []).filter((specimen) => specimen.id !== state.id).slice(0, 6);
+  const take = [
+    here ? standsLink(here) : "",
+    cardLink(cauldronHref(state.line), "Put it in the cauldron"),
+    cardLink(`/canvas?line=${encodeURIComponent(state.line)}`, "Open it on the canvas"),
+    scriptAddress(state.line) ? cardLink(scriptAddress(state.line), "Take it apart") : "",
+    cardLink(`/physics?line=${encodeURIComponent(state.line)}`, "Feel it at rest"),
+  ].filter(Boolean).map((link) => `<li>${link}</li>`).join("");
   return `${opening}
-<section class="band here" aria-labelledby="here-title">
-  <h2 id="here-title">The line</h2>
+<section class="here" aria-labelledby="here-title">
+  <h2 id="here-title" class="visually-hidden">The line</h2>
   ${trailNav(state)}
+  ${added}${slotHandles(reading, pivots, state)}
+  ${back}
+  <ul class="take" aria-label="Take the line with you">${take}</ul>
+  ${form(state)}
+</section>
+<section class="band" aria-labelledby="pivots-title">
+  <h2 id="pivots-title">${pivots.length} lines one change away</h2>${drops.length ? `
+  <p id="drop">Drop a slot to read what the line says without it.</p>` : ""}
+  <p class="note"><em>near</em>: a line sharing a slot uses it · <em>common</em>: common on the shelf</p>
+  ${groups}
+</section>
+<section class="band here" aria-labelledby="more-title">
+  <h2 id="more-title">Put something on it</h2>
+  ${operatorBand(state, lens)}
+  ${addForm(state, reading)}
+</section>
+<section class="band here" aria-labelledby="reads-title">
+  <h2 id="reads-title">How it reads</h2>
   ${questCard({
     tag: "div",
     glyph: reading.paint,
     name: here ? nameOf(here) : "a line you wrote",
     badges: [here ? "on the shelf" : "new", reading.part ? "read in part" : ""],
     body: cardFacts(Object.entries(reading.slots).map(([slot, value]) => [slot, `<code>${escapeHtml(value)}</code>`])),
-    links: [here ? standsLink(here) : "", scriptAddress(state.line) ? cardLink(scriptAddress(state.line), "Take it apart") : "", cardLink(`/physics?line=${encodeURIComponent(state.line)}`, "Feel it at rest"), cardLink(`/canvas?line=${encodeURIComponent(state.line)}`, "Open it on the canvas"), cardLink("/constructs#c-expression", "What each slot is")],
-  })}
-  ${added}${slotHandles(reading, pivots, state)}
-  ${operatorBand(state, lens)}
-  ${addForm(state, reading)}
-  ${back}${families.length ? `
+    links: [cardLink("/constructs#c-expression", "What each slot is")],
+  })}${families.length ? `
   <h3>Families it belongs to</h3>
   <ul class="families-list">
       ${familyList}
@@ -484,13 +517,7 @@ export function pivotBody(state, lens = null, lensBar = "") {
   <ul class="starts">
     ${kin.map((specimen) => `<li><a href="${escapeHtml(pivotHref(specimen.line, state.line))}"><code>${specimen.reading.paint}</code></a></li>`).join("\n    ")}
   </ul>` : ""}
-</section>
-<section class="band" aria-labelledby="pivots-title">
-  <h2 id="pivots-title">${pivots.length} lines one change away</h2>${drops.length ? `
-  <p id="drop">Drop a slot to read what the line says without it.</p>` : ""}
-  <p class="note"><em>near</em>: a line sharing a slot uses it · <em>common</em>: common on the shelf</p>
-  ${groups}
-</section>`;
+</section>${lensBar ? `\n${lensBar}` : ""}`;
 }
 
 /**
@@ -548,13 +575,12 @@ function instrument() {
   const show = (slot, says, paint, go) => {
     if (!out) return;
     primed = { slot, index: primed?.slot === slot ? primed.index : null, go };
-    const words = document.createElement("span");
-    words.className = "says";
-    words.textContent = `${alts[slot].says}: ${says}. Tap it to go there.`;
-    const line = document.createElement("code");
-    line.innerHTML = paint;
-    out.replaceChildren(words, line);
+    out.querySelector(".says").textContent = `${alts[slot].says}: ${says}`;
+    out.querySelector("code").innerHTML = paint;
+    out.querySelector("a").setAttribute("href", go);
+    root.querySelectorAll("[data-slot]").forEach((handle) => handle.toggleAttribute("data-primed", handle.dataset.slot === slot));
     out.hidden = false;
+    if (hint) hint.hidden = true;
   };
   const prime = (slot, index) => {
     const turns = alts[slot]?.turns || [];
@@ -571,6 +597,7 @@ function instrument() {
     const drop = alts[slot]?.drop;
     if (drop) show(slot, "dropped", drop.paint, drop.go);
   };
+  out?.querySelectorAll("[data-step]").forEach((button) => button.addEventListener("click", () => { if (primed) step(primed.slot, Number(button.dataset.step)); }));
   const pointers = new Map();
   let pinchFrom = 0;
   let pinchSlot = "";
@@ -658,8 +685,14 @@ export const PIVOT_CSS = `${CARD_CSS}
     /* The page still scrolls through the parts; a sideways swipe and a pinch on them are the instrument's. */
     .slot-handles { touch-action: pan-y; }
     .instrument-hint { margin: .45rem 0 0; }
-    .instrument-out { display: grid; gap: .25rem; margin: .5rem 0 0; padding: .55rem .75rem; border: 1px dashed var(--accent); border-radius: var(--radius); }
-    .instrument-out .says { color: var(--muted); font: .78rem/1.35 var(--mono); }
+    /* The preview's room is kept from the start, so priming a part moves nothing. */
+    .instrument-say { min-height: 5.85rem; }
+    .instrument-out:not([hidden]) { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; margin: .6rem 0 0; border: 1px solid var(--accent); border-radius: var(--radius); }
+    .instrument-out a { display: grid; gap: .25rem; align-content: center; min-height: 4.4rem; padding: .45rem .6rem; border-inline: 1px solid var(--line); color: inherit; text-decoration: none; }
+    .instrument-out a code { text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--accent); }
+    .instrument-out button { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--accent); font: 700 1.2rem/1 var(--mono); cursor: pointer; }
+    .instrument-out button:hover, .instrument-out button:focus-visible, .instrument-out a:hover { background: var(--accent-soft); }
+    .instrument-out .says { color: var(--muted); font: .86rem/1.35 var(--font); }
     .instrument-out code { font: 600 1rem/1.5 var(--mono); font-variant-ligatures: none; overflow-wrap: anywhere; }
     .op-field { display: grid; gap: .35rem; margin: .6rem 0 0; }
     .op-field input[type="range"] { width: 100%; min-height: 44px; margin: 0; accent-color: var(--accent); cursor: ew-resize; }
@@ -669,6 +702,7 @@ export const PIVOT_CSS = `${CARD_CSS}
     .op-ticks a[aria-current] { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
     @media (pointer: coarse) { .op-ticks a { min-height: 44px; } }
     @media (max-width: 30rem) {
+      .instrument-say { min-height: 7.4rem; }
       .op-ticks { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .2rem; }
       .op-ticks a { min-height: 44px; }
       .find-row { flex-direction: column; }
@@ -677,10 +711,14 @@ export const PIVOT_CSS = `${CARD_CSS}
     .op-field button { justify-self: start; min-height: 44px; }
     /* Between lines the card moves rather than blinks; reduced motion keeps every state and drops the travel. */
     @view-transition { navigation: auto; }
-    .here .qc { view-transition-name: pivot-line; }
+    .slot-handles { view-transition-name: pivot-line; }
     @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
     .slot-handles a, .slot-handles span:not(.says) { display: inline-grid; gap: .1rem; min-height: 44px; box-sizing: border-box; padding: .35rem .6rem; border: 1px solid var(--line); border-radius: var(--radius); color: inherit; text-decoration: none; }
-    .slot-handles code { font: 600 .9rem/1.3 var(--mono); font-variant-ligatures: none; }
+    .slot-handles code { font: 600 clamp(1.05rem, 4.4vw, 1.45rem)/1.3 var(--mono); font-variant-ligatures: none; overflow-wrap: anywhere; }
+    .slot-handles [data-primed] { border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+    .take { display: flex; flex-wrap: wrap; gap: 0 1.1rem; margin: .4rem 0 1.1rem; padding: 0; list-style: none; }
+    .take a { display: inline-flex; align-items: center; min-height: 44px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .slot-handles .says { color: var(--muted); font: .74rem/1.2 var(--mono); }
     .operators { margin: 1.1rem 0 0; }
     .operators h3 { margin: 0; }
