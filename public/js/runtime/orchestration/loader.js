@@ -1022,7 +1022,7 @@ function initRuntimeResourceAwareness(ctx) {
   };
 }
 
-async function mountDefinition(def, ctx, root = null, index = 0) {
+async function mountDefinition(def, ctx, root = null, index = 0, loaded = null) {
   const recordId = makeRecordId(def, root, index);
   // A retiring instance cannot serve a new mount request. Wait for its owner
   // to release resources, then let the registry deduplicate the fresh mount.
@@ -1114,7 +1114,7 @@ async function mountDefinition(def, ctx, root = null, index = 0) {
       effectScope: record.effectScope,
     });
     performance.mark(`spw:module:${def.id}:load-start`);
-    const mod = await def.load();
+    const mod = loaded || await def.load();
     record.exportContract = describeModuleExport(mod, def).orchestration;
     const loadEndedAt = performance.now();
     performance.mark(`spw:module:${def.id}:load-end`);

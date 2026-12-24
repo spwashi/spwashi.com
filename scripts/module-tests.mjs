@@ -19,6 +19,7 @@ export const MODULE_TEST_FILES = Object.freeze([
   'scripts/tests/module-effects.test.mjs',
   'scripts/tests/module-trigger-records.test.mjs',
   'scripts/tests/engagement-features.test.mjs',
+  'scripts/tests/frame-pressure.test.mjs',
   'scripts/tests/component-fixtures.test.mjs',
   'scripts/tests/recipe-semantics.test.mjs',
   'scripts/tests/visual-capture-plan.test.mjs',

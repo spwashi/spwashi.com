@@ -10,6 +10,7 @@
  */
 
 import { bus } from '/public/js/kernel/bus.js';
+import { createMeasuredLane } from '/public/js/kernel/measured-frame.js';
 import { isCoarsePointerEnvironment, NATIVE_CONTROL_SELECTOR } from '/public/js/kernel/dom-contracts.js';
 import { readJson, writeJson, STORAGE_KEYS } from '/public/js/kernel/storage-utils.js';
 import {
@@ -143,8 +144,11 @@ function setHostInput(host, input = '') {
     runtime.input = input || (isCoarsePointerEnvironment() ? IMAGE_INPUTS.COARSE : IMAGE_INPUTS.FINE);
 }
 
-function resolveImageLayout(host) {
-    const width = host.clientWidth || host.getBoundingClientRect().width || 0;
+/* Read apart from the writes: a width read between two hosts' writes re-styles
+   the whole page once per picture. */
+const readHostWidth = (host) => host.clientWidth || host.getBoundingClientRect().width || 0;
+
+function resolveImageLayout(host, width = readHostWidth(host)) {
     const prominence = host.dataset.spwImageProminence || 'study';
 
     if (width <= 336) return IMAGE_LAYOUTS.COMPACT;
@@ -187,10 +191,10 @@ function resolveContrastState(host, imageState = resolveImageState(host)) {
     return CONTRAST_STATES.REST;
 }
 
-function syncInteractionState(host) {
+function syncInteractionState(host, width) {
     const imageState = resolveImageState(host);
     const contrastState = resolveContrastState(host, imageState);
-    const imageLayout = resolveImageLayout(host);
+    const imageLayout = resolveImageLayout(host, width);
 
     host.dataset.spwImageState = imageState;
     host.dataset.spwContrastState = contrastState;
@@ -391,7 +395,7 @@ function applyPointerState(host, point = null, { pointerDown = false, dragging =
     host.dataset.spwImageGesture = dragging ? 'drag' : (pointerDown ? 'hold' : 'hover');
 }
 
-function resetPointerState(host, { preservePreview = false } = {}) {
+function resetPointerState(host, { preservePreview = false, width } = {}) {
     cancelQueuedPointerState(host);
     host.style.setProperty('--spw-image-focus-x', '50%');
     host.style.setProperty('--spw-image-focus-y', '42%');
@@ -407,7 +411,7 @@ function resetPointerState(host, { preservePreview = false } = {}) {
         host.dataset.spwImagePrimed = 'false';
     }
 
-    syncInteractionState(host);
+    syncInteractionState(host, width);
 }
 
 function resolveSemanticEffect(context, override) {
@@ -642,7 +646,7 @@ function ensureHelper(host) {
     host.append(strip);
 }
 
-function syncHost(host) {
+function syncHost(host, width) {
     const context = getSemanticContext(host);
     const key = getSurfaceKey(host);
     const returnable = isReturnable(host);
@@ -670,7 +674,7 @@ function syncHost(host) {
         host.dataset.spwAccentPalette = PALETTE_BY_RESONANCE[resonance] || 'cool';
     }
 
-    syncInteractionState(host);
+    syncInteractionState(host, width);
     updateHelper(host, context, visited);
 }
 
@@ -955,22 +959,22 @@ function isEligibleHost(host) {
     return Boolean(host.querySelector('img, svg'));
 }
 
-function mountHost(host) {
+function mountHost(host, width) {
     ensureHelper(host);
-    resetPointerState(host, { preservePreview: true });
+    resetPointerState(host, { preservePreview: true, width });
     registerHoldGesture(host);
     host.addEventListener(IMAGE_REFRESH_EVENT, () => {
         syncHost(host);
     });
     HOST_RESIZE_OBSERVER?.observe(host);
-    syncHost(host);
+    syncHost(host, width);
 }
 
 function scan(root = document) {
-    const hosts = root.querySelectorAll?.(HOST_SELECTOR) || [];
-    hosts.forEach((host) => {
-        if (isEligibleHost(host)) mountHost(host);
-        else if (host.dataset?.spwImageManaged === 'true') syncHost(host);
+    const hosts = [...(root.querySelectorAll?.(HOST_SELECTOR) || [])].map((host) => [host, readHostWidth(host)]);
+    hosts.forEach(([host, width]) => {
+        if (isEligibleHost(host)) mountHost(host, width);
+        else if (host.dataset?.spwImageManaged === 'true') syncHost(host, width);
     });
 }
 
@@ -983,8 +987,15 @@ function onSemanticsReady() {
     scan(document);
 }
 
+const settingsLane = createMeasuredLane({
+    name: 'image-metaphysics settings',
+    measure: () => [...document.querySelectorAll('[data-spw-image-managed="true"]')]
+        .map((host) => [host, readHostWidth(host)]),
+    apply: (hosts) => hosts.forEach(([host, width]) => syncHost(host, width)),
+});
+
 function onSettingsChanged() {
-    document.querySelectorAll('[data-spw-image-managed="true"]').forEach((host) => syncHost(host));
+    settingsLane.schedule();
 }
 
 let activeUnsubscribes = [];
@@ -1003,6 +1014,7 @@ export function initSpwImageMetaphysics() {
 }
 
 export function unmountImageMetaphysics() {
+    settingsLane.cancel();
     moduleAbort?.abort();
     moduleAbort = null;
     for (const un of activeUnsubscribes) {

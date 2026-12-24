@@ -151,6 +151,53 @@ expression = recalc[cost]{selector.element.state}<phone>
   ][reg=set]
 }
 
+^"arrival_waves_2026_12_24"{
+  ~#note: "/about/ from two built deploys, one lane, alternating before and after. Phone rows: 390 wide, processor slowed 4x. Read the milestone, not a total over a fixed window: the faster page gets further and so counts more work."
+
+  expression = arrival[waves]{ { fetch_together; mount_together } ~> one_frame } ~> %measure{ usable_ms }
+
+  %core_waves_before {
+    kind = "objective"
+    source = "invalidation tracking joined to UpdateLayoutTree, before the first idle chunk"
+    value = 8
+    unit = "full passes, about 1ms an element each: settings; arrival; pointer and viewport; medium; lens and page state; arrival steps"
+  }
+  %boot_to_interactive_before {
+    kind = "objective"
+    source = "spw:boot-to-interactive, second run of two"
+    value = 8158
+    unit = "ms"
+  }
+  %boot_to_interactive_after {
+    kind = "objective"
+    source = "spw:boot-to-interactive, second run of two"
+    value = 3438
+    unit = "ms; usable at 8.8 and 7.3s against 12.6 and 12.2s"
+  }
+  %settings_event_before {
+    kind = "objective"
+    source = "handler time under one spw:settings:changed, desktop, 28 listeners"
+    value = 981
+    unit = "ms, 964 of them image-metaphysics reading a width between two hosts' writes"
+  }
+  %settings_event_after {
+    kind = "objective"
+    source = "the same event after the picture hosts read first and write second"
+    value = 17
+    unit = "ms"
+  }
+
+  landed = #[
+    `mountImmediateLayer fetches every immediate file side by side, then mounts back to back: one frame, one pass`,
+    `frame-pressure.js senses what a pass costs from long animation frames; the visible queue sizes its slice by it, and an idle chunk waits for a pause in taps and long frames`,
+    `image-metaphysics reads all widths in a measured lane before it writes`
+  ][reg=set]
+
+  ~#answer(per_element): "every custom property declared below the root removed: 119ms a pass against 153 and 173. Real, about a quarter, and no reason to rewrite a sheet. Containment removed: 400ms. The levers stay pass count and containment."
+  ~#open(scroll): "a reader who scrolls at 7s meets idle work: 7.2 and 6.7s of blocked desktop time, unchanged by this patch. Passes of 400 to 640ms over 1,048 elements, written by idle mounts to main and html."
+  ~#open(arrival_steps): "data-spw-page-arrival-step buys three passes for a staggered entrance. Fewer steps is a change in motion, so it ends at a demo."
+}
+
 ^"next"{
   ~#note: "In the order the evidence supports."
   per_element = `measure the custom-property hypothesis: count declaring elements per route and time a pass with component-local tokens registered inherits:false on a bench page before touching any sheet (2026-09-28: ~1,700 inherited per element on /topics/software/, 220 of them inline on html)`

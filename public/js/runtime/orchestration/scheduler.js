@@ -6,6 +6,7 @@ import { normalizeRuntimeToken } from './policy.js';
 import { onIdle, once } from '/public/js/kernel/browser-primitives.js';
 import { armEngagement } from '../../kernel/engagement.js';
 import { whenRouteMenuCloses } from '../../kernel/navigation-chrome.js';
+import { createFramePressure } from './frame-pressure.js';
 
 export function createModuleScheduler({ mountWhen, regionStates, html, setPageState, pageStates, getRoots, shouldScheduleDefinition, mountDefinition, beginMountBatch, endMountBatch, annotateModuleTrigger }) {
   async function mountImmediateLayer(defs, ctx, options = {}) {
@@ -18,18 +19,26 @@ export function createModuleScheduler({ mountWhen, regionStates, html, setPageSt
     const measureName = `spw:immediate-layer:${layerLabel}:parallel`;
 
     performance.mark(startMark);
+    /* Every module here writes the page root, and every root write re-styles the
+       whole page. Mounted as their files arrive, each lands in a frame of its
+       own and buys a full pass. So the files are fetched side by side and the
+       mounts run back to back: one frame, one pass. A failed file is left out
+       here and fails again, by name, in mountDefinition. */
+    const loaded = new Map();
+    await Promise.all(eligible.map(async (def) => {
+      try {
+        loaded.set(def.id, await def.load());
+      } catch {
+        // mountDefinition reports it
+      }
+    }));
+
     beginMountBatch();
     try {
-      const settingsDef = eligible.find((def) => def.id === 'site-settings');
-      const parallelDefs = eligible.filter((def) => def.id !== 'site-settings');
-
-      if (settingsDef) {
-        await mountDefinition(settingsDef, ctx, null, 0);
-        await yieldToEventLoop();
-      }
-      if (parallelDefs.length) {
-        await Promise.all(parallelDefs.map((def) => mountDefinition(def, ctx, null, 0)));
-      }
+      const settingsFirst = [...eligible].sort((x, y) => (y.id === 'site-settings') - (x.id === 'site-settings'));
+      const settingsDef = settingsFirst[0]?.id === 'site-settings' ? settingsFirst.shift() : null;
+      if (settingsDef) await mountDefinition(settingsDef, ctx, null, 0, loaded.get(settingsDef.id));
+      await Promise.all(settingsFirst.map((def) => mountDefinition(def, ctx, null, 0, loaded.get(def.id))));
     } finally {
       endMountBatch(ctx);
     }
@@ -43,8 +52,16 @@ export function createModuleScheduler({ mountWhen, regionStates, html, setPageSt
      callback. Mounting them via Promise.all chains their synchronous init work
      through microtasks — one long main-thread task whose style/layout cost
      scales with the wave. Drain through a frame-budgeted queue instead so each
-     slice yields back to the event loop (input, paint) before continuing. */
-  const VISIBLE_MOUNT_SLICE_BUDGET_MS = 10;
+     slice yields back to the event loop (input, paint) before continuing. How
+     much fits a slice is sensed: where a pass is dear, fewer, fuller slices. */
+  let pressure = null;
+  const readPressure = (ctx) => {
+    if (!pressure) {
+      pressure = createFramePressure({ view: window });
+      ctx.addCleanup?.(() => { pressure?.disconnect(); pressure = null; });
+    }
+    return pressure;
+  };
 
   function yieldToNextFrame() {
     return new Promise((resolve) => {
@@ -71,18 +88,6 @@ export function createModuleScheduler({ mountWhen, regionStates, html, setPageSt
     });
   }
 
-  async function yieldToEventLoop() {
-    if (typeof globalThis.scheduler?.yield === 'function') {
-      try {
-        await globalThis.scheduler.yield();
-        return;
-      } catch {
-        // fall through to frame budget
-      }
-    }
-    return yieldToNextFrame();
-  }
-
   async function mountVisibleFeatures(defs, ctx) {
     const visibleDefs = defs.filter((def) => shouldScheduleDefinition(def, ctx, mountWhen.VISIBLE));
     if (!visibleDefs.length) return;
@@ -90,6 +95,7 @@ export function createModuleScheduler({ mountWhen, regionStates, html, setPageSt
     const queue = [];
     const queuedSingleDefs = new Set();
     let draining = false;
+    const sensed = readPressure(ctx);
 
     const drainQueue = async () => {
       if (draining) return;
@@ -99,7 +105,8 @@ export function createModuleScheduler({ mountWhen, regionStates, html, setPageSt
       try {
         while (queue.length) {
           const sliceStart = performance.now();
-          while (queue.length && performance.now() - sliceStart < VISIBLE_MOUNT_SLICE_BUDGET_MS) {
+          const budget = sensed.sliceBudget();
+          while (queue.length && performance.now() - sliceStart < budget) {
             const task = queue.shift();
             await task();
           }
@@ -492,6 +499,8 @@ export function createModuleScheduler({ mountWhen, regionStates, html, setPageSt
       for (const [index, entry] of chunks.entries()) {
         // A reader choosing a route is leaving; idle mounting waits for the menu to close.
         await whenRouteMenuCloses();
+        // Nobody asked for these, so they start in a pause: no tap, no long frame.
+        await readPressure(ctx).whenQuiet();
         writeDatasetValue(html, 'spwRuntimeIdleChunk', entry.chunk);
         performance.mark(`spw:idle-chunk:${entry.chunk}:start`);
         await mountIdleDefinitionBatch(entry.defs, ctx);
