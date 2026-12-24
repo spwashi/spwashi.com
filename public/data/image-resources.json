@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-23T15:30:04.368Z",
+  "generatedAt": "2026-12-24T11:49:04.714Z",
   "sourceRoot": "/public/images/",
-  "count": 2247,
+  "count": 2256,
   "concepts": [
     "about",
     "algorithm",
@@ -552,6 +552,28 @@
       "swapHint": "Use /public/images/assets/cutouts/cutout-horn-thumb.webp when a thumbnail visual needs a stable tracked asset."
     },
     {
+      "id": "cutout-how-water-works",
+      "title": "Cutout How Water Works",
+      "path": "/public/images/assets/cutouts/cutout-how-water-works-display.webp",
+      "directory": "public/images/assets/cutouts",
+      "format": "webp",
+      "bytes": 36212,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/cutouts/cutout-how-water-works-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "cutout-how-water-works",
+      "title": "Cutout How Water Works",
+      "path": "/public/images/assets/cutouts/cutout-how-water-works-thumb.webp",
+      "directory": "public/images/assets/cutouts",
+      "format": "webp",
+      "bytes": 6886,
+      "role": "thumbnail",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/cutouts/cutout-how-water-works-thumb.webp when a thumbnail visual needs a stable tracked asset."
+    },
+    {
       "id": "cutout-hundreds",
       "title": "Cutout Hundreds",
       "path": "/public/images/assets/cutouts/cutout-hundreds-display.webp",
@@ -990,6 +1012,17 @@
       "swapHint": "Use /public/images/assets/cutouts/cutout-something-thumb.webp when a thumbnail visual needs a stable tracked asset."
     },
     {
+      "id": "cutout-three-blanks",
+      "title": "Cutout Three Blanks",
+      "path": "/public/images/assets/cutouts/cutout-three-blanks-display.webp",
+      "directory": "public/images/assets/cutouts",
+      "format": "webp",
+      "bytes": 4244,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/cutouts/cutout-three-blanks-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
       "id": "cutout-web-apis",
       "title": "Cutout Web Apis",
       "path": "/public/images/assets/cutouts/cutout-web-apis-display.webp",
@@ -1032,6 +1065,28 @@
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/cutouts/cutout-weekdays-thumb.webp when a thumbnail visual needs a stable tracked asset."
+    },
+    {
+      "id": "cutout-which-roots",
+      "title": "Cutout Which Roots",
+      "path": "/public/images/assets/cutouts/cutout-which-roots-display.webp",
+      "directory": "public/images/assets/cutouts",
+      "format": "webp",
+      "bytes": 61812,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/cutouts/cutout-which-roots-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "cutout-which-roots",
+      "title": "Cutout Which Roots",
+      "path": "/public/images/assets/cutouts/cutout-which-roots-thumb.webp",
+      "directory": "public/images/assets/cutouts",
+      "format": "webp",
+      "bytes": 10250,
+      "role": "thumbnail",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/cutouts/cutout-which-roots-thumb.webp when a thumbnail visual needs a stable tracked asset."
     },
     {
       "id": "folio-acceptance-ritual-checklist",
@@ -7778,6 +7833,28 @@
       "role": "image",
       "concepts": [],
       "swapHint": "Use /public/images/assets/grounds/ground-amber-syrup.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "ground-cell-rain",
+      "title": "Ground Cell Rain",
+      "path": "/public/images/assets/grounds/ground-cell-rain.webp",
+      "directory": "public/images/assets/grounds",
+      "format": "webp",
+      "bytes": 93662,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/grounds/ground-cell-rain.webp when a image visual needs a stable tracked asset."
+    },
+    {
+      "id": "ground-cell-veins",
+      "title": "Ground Cell Veins",
+      "path": "/public/images/assets/grounds/ground-cell-veins.webp",
+      "directory": "public/images/assets/grounds",
+      "format": "webp",
+      "bytes": 68578,
+      "role": "image",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/grounds/ground-cell-veins.webp when a image visual needs a stable tracked asset."
     },
     {
       "id": "ground-cicada-wing",
@@ -25389,6 +25466,32 @@
         "about"
       ],
       "swapHint": "Use /public/images/routes/about-attention-register-square.webp when a about visual needs a stable tracked asset."
+    },
+    {
+      "id": "about-practice",
+      "title": "About Practice",
+      "path": "/public/images/routes/about-practice-hero.webp",
+      "directory": "public/images/routes",
+      "format": "webp",
+      "bytes": 123882,
+      "role": "hero",
+      "concepts": [
+        "about"
+      ],
+      "swapHint": "Use /public/images/routes/about-practice-hero.webp when a about visual needs a stable tracked asset."
+    },
+    {
+      "id": "about-signature",
+      "title": "About Signature",
+      "path": "/public/images/routes/about-signature-og.jpg",
+      "directory": "public/images/routes",
+      "format": "jpg",
+      "bytes": 138882,
+      "role": "social-card",
+      "concepts": [
+        "about"
+      ],
+      "swapHint": "Use /public/images/routes/about-signature-og.jpg when a about visual needs a stable tracked asset."
     },
     {
       "id": "blog-thread-laboratory",

@@ -1,0 +1,24 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  whimsy_name: "about-practice-hero"
+  description: "Two of the creator's October cutouts, each laid on the seaweed-sheet render: practice on the About page, the signature on its share card (about-signature-og.jpg)."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  version: "9"
+  source: "0be31ec3-f9b2-4ded-b87a-90e3bcf8fbfe"
+  prompt: "overlapping translucent sheets of seaweed plastic, lime, hibiscus pink, sky blue and butter yellow, light passing through and making new colors where they cross, soft wrinkles at the edges, abstract, bright white behind, no objects"
+  imported_on: "2026-12-24"
+  figure: "cutout-practice and cutout-signature, the creator's own lettering and scissors, scanned"
+}
+
+^"usage"{
+  surface: "routes"
+  role: "hero"
+  light: "one, from the upper left"
+  alt_text: "A hand-lettered paper cutout lying on overlapping sheets of green, blue and red seaweed paper. It reads: 1. Practice, 2. Operationalize, 3. Boon honk."
+  dimensions: { width: 1600, height: 960 }
+}

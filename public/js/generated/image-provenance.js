@@ -163,4 +163,5 @@ export const IMAGE_PROVENANCE_RECORDS = Object.freeze([
   Object.freeze({"stem":"/public/images/assets/sets/stage-foot","kind":"generated","tool":"Midjourney"}),
   Object.freeze({"stem":"/public/images/assets/sets/stage-head","kind":"generated","tool":"Midjourney"}),
   Object.freeze({"stem":"/public/images/assets/sets/stage-middle","kind":"generated","tool":"Midjourney"}),
+  Object.freeze({"stem":"/public/images/routes/about-practice-hero","kind":"generated","tool":"Midjourney"}),
 ]);

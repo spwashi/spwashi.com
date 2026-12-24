@@ -1,8 +1,17 @@
 {
  "about": "Pictures the public pages show, newest first, each with the page that keeps it. Written by scripts/generate-image-tour.mjs.",
  "recentDays": 21,
- "count": 321,
+ "count": 353,
  "pieces": [
+  {
+   "src": "/public/images/assets/cutouts/cutout-alphabet-thumb.webp",
+   "width": 204,
+   "height": 320,
+   "label": "Aa Bb Cc, lettered through to Zz",
+   "kind": "scan",
+   "href": "/projects/spw-workbench/",
+   "added": "2026-12-23"
+  },
   {
    "src": "/public/images/assets/cutouts/cutout-app-ecology-thumb.webp",
    "width": 262,
@@ -10,6 +19,15 @@
    "label": "Build an app ecology, signed Spwashi",
    "kind": "scan",
    "href": "/newyear/#year-days",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-boat-thumb.webp",
+   "width": 677,
+   "height": 700,
+   "label": "Cutout boat",
+   "kind": "scan",
+   "href": "/tools/midjourney/?who=boof&amp;scene=The%20last%20ferry%20crosses%20with%20a%20lamp&amp;like=cutout-boat&amp;of=ground-seaweed-sheets&amp;shape=16x9#packet",
    "added": "2026-12-23"
   },
   {
@@ -40,12 +58,39 @@
    "added": "2026-12-23"
   },
   {
+   "src": "/public/images/assets/cutouts/cutout-dimension-thumb.webp",
+   "width": 320,
+   "height": 283,
+   "label": "Dimension, Depth, Description",
+   "kind": "scan",
+   "href": "/projects/spw-workbench/",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-dominoes-thumb.webp",
+   "width": 661,
+   "height": 699,
+   "label": "Cutout dominoes",
+   "kind": "scan",
+   "href": "/tools/midjourney/?scene=Two%20neighbors%20play%20dominoes%20by%20the%20window&amp;like=cutout-dominoes&amp;of=ground-pine-resin&amp;shape=1x1#packet",
+   "added": "2026-12-23"
+  },
+  {
    "src": "/public/images/assets/cutouts/cutout-every-day-thumb.webp",
    "width": 720,
    "height": 622,
    "label": "Do something every day, post about it sometimes. Spwashi.com, in the cr…",
    "kind": "scan",
    "href": "/newyear/#year-branch-paper",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-faucet-thumb.webp",
+   "width": 436,
+   "height": 640,
+   "label": "Cutout faucet",
+   "kind": "scan",
+   "href": "/tools/midjourney/?scene=A%20tap%20runs%20until%20the%20jar%20is%20full&amp;like=cutout-faucet&amp;of=ground-amber-syrup#packet",
    "added": "2026-12-23"
   },
   {
@@ -68,11 +113,11 @@
   },
   {
    "src": "/public/images/assets/cutouts/cutout-healing-thumb.webp",
-   "width": 320,
-   "height": 312,
-   "label": "Healing journey: professional listener, practice, pragmatics specialist…",
+   "width": 720,
+   "height": 702,
+   "label": "Hand-lettered list, Healing Journey: 1. professional listener, 2. pract…",
    "kind": "scan",
-   "href": "/newyear/#newyear-title",
+   "href": "/care/workbook/#workbook-title",
    "added": "2026-12-23"
   },
   {
@@ -82,6 +127,15 @@
    "label": "Holiday bundle, a drawn hand beside a small tag that carries the mark",
    "kind": "scan",
    "href": "/design/logos/#logo-signature",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-horn-thumb.webp",
+   "width": 720,
+   "height": 504,
+   "label": "Cutout horn",
+   "kind": "scan",
+   "href": "/tools/midjourney/?who=porter&amp;scene=A%20horn%20answers%20from%20across%20the%20field&amp;like=cutout-horn&amp;of=ground-wing-scales&amp;shape=3x2#packet",
    "added": "2026-12-23"
   },
   {
@@ -109,6 +163,15 @@
    "label": "Autumn, over a small stage with its curtains tied back",
    "kind": "scan",
    "href": "/design/folios/october-2026/",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/cutouts/cutout-lens-thumb.webp",
+   "width": 255,
+   "height": 320,
+   "label": "Pick a lens: highlights relevant topics and features",
+   "kind": "scan",
+   "href": "/projects/spw-workbench/",
    "added": "2026-12-23"
   },
   {
@@ -211,12 +274,21 @@
    "added": "2026-12-23"
   },
   {
+   "src": "/public/images/assets/cutouts/cutout-which-roots-thumb.webp",
+   "width": 960,
+   "height": 1116,
+   "label": "Cut paper, lettered by hand: WHICH ROOTS DO I TRY TO WATER?... A cord r…",
+   "kind": "scan",
+   "href": "/topics/#topics-register",
+   "added": "2026-12-23"
+  },
+  {
    "src": "/public/images/assets/grounds/ground-amber-syrup.webp",
    "width": 640,
    "height": 640,
-   "label": "Amber syrup with light held inside it",
+   "label": "Ground amber syrup",
    "kind": "render",
-   "href": "/tools/midjourney/#reference-packets",
+   "href": "/tools/midjourney/?scene=A%20tap%20runs%20until%20the%20jar%20is%20full&amp;like=cutout-faucet&amp;of=ground-amber-syrup#packet",
    "added": "2026-12-23"
   },
   {
@@ -225,16 +297,151 @@
    "height": 640,
    "label": "Patterned wrapping paper",
    "kind": "render",
-   "href": "/tools/midjourney/#reference-packets",
+   "href": "/tools/midjourney/#packet",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/grounds/ground-pine-resin.webp",
+   "width": 640,
+   "height": 640,
+   "label": "Ground pine resin",
+   "kind": "render",
+   "href": "/tools/midjourney/?scene=Two%20neighbors%20play%20dominoes%20by%20the%20window&amp;like=cutout-dominoes&amp;of=ground-pine-resin&amp;shape=1x1#packet",
    "added": "2026-12-23"
   },
   {
    "src": "/public/images/assets/grounds/ground-seaweed-sheets.webp",
    "width": 640,
    "height": 359,
-   "label": "Thin overlapping sheets of seaweed",
+   "label": "Ground seaweed sheets",
    "kind": "render",
-   "href": "/tools/midjourney/#reference-packets",
+   "href": "/tools/midjourney/?who=boof&amp;scene=The%20last%20ferry%20crosses%20with%20a%20lamp&amp;like=cutout-boat&amp;of=ground-seaweed-sheets&amp;shape=16x9#packet",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/grounds/ground-wing-scales.webp",
+   "width": 640,
+   "height": 640,
+   "label": "Ground wing scales",
+   "kind": "render",
+   "href": "/tools/midjourney/?who=porter&amp;scene=A%20horn%20answers%20from%20across%20the%20field&amp;like=cutout-horn&amp;of=ground-wing-scales&amp;shape=3x2#packet",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/illustrations/dregg-study-ceramic-display.webp",
+   "width": 640,
+   "height": 630,
+   "label": "Pale cracked ceramic in a dark green recess with copper accents.",
+   "kind": "render",
+   "href": "/design/logos/dregg/#ceramic",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/illustrations/dregg-study-circuit-display.webp",
+   "width": 640,
+   "height": 630,
+   "label": "Dark copper channels with amber and teal illuminated contacts.",
+   "kind": "render",
+   "href": "/design/logos/dregg/#circuit",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/illustrations/dregg-study-creatures-display.webp",
+   "width": 640,
+   "height": 630,
+   "label": "Coiled green and copper animal forms lie in the maze arrangement on pap…",
+   "kind": "render",
+   "href": "/design/logos/dregg/#creatures",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/illustrations/dregg-study-culture-display.webp",
+   "width": 640,
+   "height": 630,
+   "label": "Cream, green and orange growth in a round laboratory dish follows the m…",
+   "kind": "render",
+   "href": "/design/logos/dregg/#culture",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/illustrations/dregg-study-fracture-display.webp",
+   "width": 640,
+   "height": 630,
+   "label": "Brilliant blue-white light shines through cracks in a dark surface.",
+   "kind": "render",
+   "href": "/design/logos/dregg/#fracture",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/illustrations/dregg-study-garden-display.webp",
+   "width": 640,
+   "height": 630,
+   "label": "Green planted strips and warm lights trace a rectangular maze.",
+   "kind": "render",
+   "href": "/design/logos/dregg/#garden",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/illustrations/dregg-study-habitat-display.webp",
+   "width": 640,
+   "height": 630,
+   "label": "Warm windows and branching roots fill a building shaped like the maze.",
+   "kind": "render",
+   "href": "/design/logos/dregg/#habitat",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/illustrations/dregg-study-murmuration-display.webp",
+   "width": 640,
+   "height": 630,
+   "label": "Clusters of small luminous points hang above a dark blue horizon.",
+   "kind": "render",
+   "href": "/design/logos/dregg/#murmuration",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/illustrations/dregg-study-nacre-display.webp",
+   "width": 640,
+   "height": 630,
+   "label": "Pearlescent rectangular bars edged in copper on a turquoise plate.",
+   "kind": "render",
+   "href": "/design/logos/dregg/#nacre",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/illustrations/dregg-study-soil-display.webp",
+   "width": 640,
+   "height": 630,
+   "label": "Fibrous earth and small blue-green glints within the recessed mark.",
+   "kind": "render",
+   "href": "/design/logos/dregg/#soil",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/illustrations/dregg-study-woven-display.webp",
+   "width": 640,
+   "height": 630,
+   "label": "Plum and teal cord joined by gold thread on a woven backing.",
+   "kind": "render",
+   "href": "/design/logos/dregg/#woven",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/illustrations/fastener-study-atlas.webp",
+   "width": 960,
+   "height": 720,
+   "label": "Twelve individual objects, including tape, a pin, thread, a seed, amber…",
+   "kind": "render",
+   "href": "/design/components/#what-holds-paper",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/illustrations/ground-night-study-atlas.webp",
+   "width": 768,
+   "height": 768,
+   "label": "Four dark swatches: teal plaster, plum silk, translucent nacre, ochre a…",
+   "kind": "render",
+   "href": "/design/components/#what-holds-paper",
    "added": "2026-12-23"
   },
   {
@@ -244,6 +451,96 @@
    "label": "A sunny block of five small buildings wrapped like parcels: brown paper…",
    "kind": "render",
    "href": "/services/#services-description",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/motifs/fastener-study-bead.webp",
+   "width": 256,
+   "height": 256,
+   "label": "Fastener study bead",
+   "kind": "render",
+   "href": "/design/components/#what-holds-paper",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/motifs/fastener-study-brad.webp",
+   "width": 256,
+   "height": 256,
+   "label": "Fastener study brad",
+   "kind": "render",
+   "href": "/design/components/#what-holds-paper",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/motifs/fastener-study-tape.webp",
+   "width": 256,
+   "height": 256,
+   "label": "Fastener study tape",
+   "kind": "render",
+   "href": "/design/components/#what-holds-paper",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/motifs/fastener-study-thread.webp",
+   "width": 256,
+   "height": 256,
+   "label": "Fastener study thread",
+   "kind": "render",
+   "href": "/design/components/#what-holds-paper",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/motifs/regional-remix-cells-pocket.webp",
+   "width": 480,
+   "height": 600,
+   "label": "Regional remix cells pocket",
+   "kind": "image",
+   "href": "/design/components/#edge-study-cells",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/motifs/regional-remix-gall-pocket.webp",
+   "width": 480,
+   "height": 600,
+   "label": "Regional remix gall pocket",
+   "kind": "image",
+   "href": "/design/components/#edge-study-gall",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/motifs/regional-remix-husk-pocket.webp",
+   "width": 480,
+   "height": 600,
+   "label": "Regional remix husk pocket",
+   "kind": "image",
+   "href": "/design/components/#edge-study-husk",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/motifs/regional-remix-nacre-pocket.webp",
+   "width": 480,
+   "height": 600,
+   "label": "Regional remix nacre pocket",
+   "kind": "image",
+   "href": "/design/components/#edge-study-nacre",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/motifs/regional-remix-rings-pocket.webp",
+   "width": 480,
+   "height": 600,
+   "label": "Regional remix rings pocket",
+   "kind": "image",
+   "href": "/design/components/#edge-study-rings",
+   "added": "2026-12-23"
+  },
+  {
+   "src": "/public/images/assets/motifs/regional-remix-wing-pocket.webp",
+   "width": 480,
+   "height": 600,
+   "label": "Regional remix wing pocket",
+   "kind": "image",
+   "href": "/design/components/#edge-study-wing",
    "added": "2026-12-23"
   },
   {
@@ -468,7 +765,7 @@
    "height": 256,
    "label": "Plum and moss ink layers drifting across warm peach paper.",
    "kind": "render",
-   "href": "/tools/midjourney/#reference-packets",
+   "href": "/tools/midjourney/#packet",
    "added": "2026-12-04"
   },
   {
@@ -2547,7 +2844,7 @@
    "height": 512,
    "label": "A pale paper crane on a teal surface releases a trail of warm sparks in…",
    "kind": "render",
-   "href": "/tools/midjourney/#dismiss-pending-vision",
+   "href": "/tools/midjourney/#bench-notes",
    "added": "2026-08-31"
   },
   {
@@ -2728,15 +3025,6 @@
    "label": "A dark signal lattice of glowing amber lines, operator marks, and suspe…",
    "kind": "render",
    "href": "/blog/#recording-cues-title",
-   "added": "2026-04-16"
-  },
-  {
-   "src": "/public/images/routes/about-attention-register-hero.webp",
-   "width": 1600,
-   "height": 960,
-   "label": "A warm-to-cool register of vessels, shelves, seed packets, syntax marks…",
-   "kind": "render",
-   "href": "/about/#about-production-note-title",
    "added": "2026-04-16"
   },
   {

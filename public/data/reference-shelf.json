@@ -10,7 +10,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-alphabet-thumb.webp",
    "width": 460,
    "height": 720,
-   "words": "Aa Bb Cc, through to Zz"
+   "words": "Aa Bb Cc, through to Zz",
+   "home": "/projects/spw-workbench/"
   },
   {
    "id": "cutout-ambience",
@@ -51,7 +52,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-boat-thumb.webp",
    "width": 677,
    "height": 700,
-   "words": "A boat with one flag, drawn on lined paper"
+   "words": "A boat with one flag, drawn on lined paper",
+   "home": "/tools/midjourney/?who=boof&amp;scene=The%20last%20ferry%20crosses%20with%20a%20lamp&amp;like=cutout-boat&amp;of=ground-seaweed-sheets&amp;shape=16x9#packet"
   },
   {
    "id": "cutout-braces",
@@ -104,7 +106,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-dimension-thumb.webp",
    "width": 720,
    "height": 637,
-   "words": "Dimension, Depth, Description"
+   "words": "Dimension, Depth, Description",
+   "home": "/projects/spw-workbench/"
   },
   {
    "id": "cutout-dominoes",
@@ -114,7 +117,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-dominoes-thumb.webp",
    "width": 661,
    "height": 699,
-   "words": "Four dominoes in a frame, braced to 1600"
+   "words": "Four dominoes in a frame, braced to 1600",
+   "home": "/tools/midjourney/?scene=Two%20neighbors%20play%20dominoes%20by%20the%20window&amp;like=cutout-dominoes&amp;of=ground-pine-resin&amp;shape=1x1#packet"
   },
   {
    "id": "cutout-every-day",
@@ -135,7 +139,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-faucet-thumb.webp",
    "width": 436,
    "height": 640,
-   "words": "Faucet, with one drop leaving it"
+   "words": "Faucet, with one drop leaving it",
+   "home": "/tools/midjourney/?scene=A%20tap%20runs%20until%20the%20jar%20is%20full&amp;like=cutout-faucet&amp;of=ground-amber-syrup#packet"
   },
   {
    "id": "cutout-feedback",
@@ -168,7 +173,7 @@
    "width": 720,
    "height": 702,
    "words": "Healing journey: 1. professional listener 2. practice 3. pragmatics specialists 4. community 5. TikTok",
-   "home": "/newyear/#newyear-title"
+   "home": "/care/workbook/#workbook-title"
   },
   {
    "id": "cutout-holiday-hand",
@@ -189,7 +194,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-horn-thumb.webp",
    "width": 720,
    "height": 504,
-   "words": "A kraft paper clown horn"
+   "words": "A kraft paper clown horn",
+   "home": "/tools/midjourney/?who=porter&amp;scene=A%20horn%20answers%20from%20across%20the%20field&amp;like=cutout-horn&amp;of=ground-wing-scales&amp;shape=3x2#packet"
   },
   {
    "id": "cutout-how-water-works",
@@ -242,7 +248,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-lens-thumb.webp",
    "width": 574,
    "height": 720,
-   "words": "Pick a lens: highlights relevant topics & features"
+   "words": "Pick a lens: highlights relevant topics & features",
+   "home": "/projects/spw-workbench/"
   },
   {
    "id": "cutout-lore-land",
@@ -443,7 +450,8 @@
    "thumb": "/public/images/assets/cutouts/cutout-which-roots-thumb.webp",
    "width": 960,
    "height": 1116,
-   "words": "WHICH ROOTS DO I TRY TO WATER?..."
+   "words": "WHICH ROOTS DO I TRY TO WATER?...",
+   "home": "/topics/#topics-register"
   },
   {
    "id": "folio-acceptance-ritual-checklist",
@@ -3917,7 +3925,7 @@
    "height": 640,
    "words": "Light slowed down until it can be kept.",
    "recipe": "abstract glowing amber syrup seen from above, slow bright caustic lines and a few trapped bubbles, honey gold to deep orange, flat even field, macro, no objects",
-   "home": "/tools/midjourney/#reference-packets"
+   "home": "/tools/midjourney/?scene=A%20tap%20runs%20until%20the%20jar%20is%20full&amp;like=cutout-faucet&amp;of=ground-amber-syrup#packet"
   },
   {
    "id": "ground-cell-rain",
@@ -4072,7 +4080,7 @@
    "height": 640,
    "words": "Wrapping for a year with two beginnings.",
    "recipe": "seamless festive pattern of red envelopes, golden carp, square leaf-wrapped rice cakes tied with string, kumquats, peach blossoms and yellow apricot blossoms, no writing, flat bold 1970s geometric shapes, screenprint, vermilion, gold, jade, blush and deep…",
-   "home": "/tools/midjourney/#reference-packets"
+   "home": "/tools/midjourney/#packet"
   },
   {
    "id": "ground-night-study-corn-husk",
@@ -4134,7 +4142,8 @@
    "width": 640,
    "height": 640,
    "words": "Moves first, hardens later.",
-   "recipe": "seamless macro texture of fresh pine resin running and hardening over a wound, glossy amber drips caught mid flow, sharp highlights, orange and honey, bright light"
+   "recipe": "seamless macro texture of fresh pine resin running and hardening over a wound, glossy amber drips caught mid flow, sharp highlights, orange and honey, bright light",
+   "home": "/tools/midjourney/?scene=Two%20neighbors%20play%20dominoes%20by%20the%20window&amp;like=cutout-dominoes&amp;of=ground-pine-resin&amp;shape=1x1#packet"
   },
   {
    "id": "ground-raw-silk",
@@ -4168,7 +4177,7 @@
    "height": 359,
    "words": "Thin sheets that overlap into new colors.",
    "recipe": "overlapping translucent sheets of seaweed plastic, lime, hibiscus pink, sky blue and butter yellow, light passing through and making new colors where they cross, soft wrinkles at the edges, abstract, bright white behind, no objects",
-   "home": "/tools/midjourney/#reference-packets"
+   "home": "/tools/midjourney/?who=boof&amp;scene=The%20last%20ferry%20crosses%20with%20a%20lamp&amp;like=cutout-boat&amp;of=ground-seaweed-sheets&amp;shape=16x9#packet"
   },
   {
    "id": "ground-soil-threads",
@@ -4222,7 +4231,8 @@
    "width": 640,
    "height": 640,
    "words": "Color that comes from structure, not dye.",
-   "recipe": "seamless macro texture of blue butterfly wing scales in neat rows, color shifting from violet to green with the angle of light, shimmering, bright"
+   "recipe": "seamless macro texture of blue butterfly wing scales in neat rows, color shifting from violet to green with the angle of light, shimmering, bright",
+   "home": "/tools/midjourney/?who=porter&amp;scene=A%20horn%20answers%20from%20across%20the%20field&amp;like=cutout-horn&amp;of=ground-wing-scales&amp;shape=3x2#packet"
   },
   {
    "id": "artifact-ovoid-monolith-study",
@@ -4283,7 +4293,8 @@
    "thumb": "/public/images/assets/illustrations/dregg-study-soil-display.webp",
    "width": 640,
    "height": 630,
-   "words": "Fibrous earth and small blue-green glints within the recessed mark."
+   "words": "Fibrous earth and small blue-green glints within the recessed mark.",
+   "home": "/design/logos/dregg/#soil"
   },
   {
    "id": "dregg-study-ceramic",
@@ -4293,7 +4304,8 @@
    "thumb": "/public/images/assets/illustrations/dregg-study-ceramic-display.webp",
    "width": 640,
    "height": 630,
-   "words": "Pale cracked ceramic in a dark green recess with copper accents."
+   "words": "Pale cracked ceramic in a dark green recess with copper accents.",
+   "home": "/design/logos/dregg/#ceramic"
   },
   {
    "id": "charge-wall",
@@ -4322,7 +4334,8 @@
    "thumb": "/public/images/assets/illustrations/dregg-study-circuit-display.webp",
    "width": 640,
    "height": 630,
-   "words": "Dark copper channels with amber and teal illuminated contacts."
+   "words": "Dark copper channels with amber and teal illuminated contacts.",
+   "home": "/design/logos/dregg/#circuit"
   },
   {
    "id": "craft-biofilm-papyrus-substrate",
@@ -4351,7 +4364,8 @@
    "thumb": "/public/images/assets/illustrations/dregg-study-culture-display.webp",
    "width": 640,
    "height": 630,
-   "words": "Cream, green and orange growth in a round laboratory dish follows the maze."
+   "words": "Cream, green and orange growth in a round laboratory dish follows the maze.",
+   "home": "/design/logos/dregg/#culture"
   },
   {
    "id": "design-papergami-layout-machine",
@@ -4390,7 +4404,8 @@
    "thumb": "/public/images/assets/illustrations/fastener-study-atlas.webp",
    "width": 960,
    "height": 720,
-   "words": "Twelve material attachments and particles for paper compositions."
+   "words": "Twelve material attachments and particles for paper compositions.",
+   "home": "/design/components/#what-holds-paper"
   },
   {
    "id": "math-vector-field-flux-fold",
@@ -4412,7 +4427,7 @@
    "width": 960,
    "height": 1200,
    "words": "A pale paper crane on a teal surface releases a trail of warm sparks into the dark.",
-   "home": "/tools/midjourney/#dismiss-pending-vision"
+   "home": "/tools/midjourney/#bench-notes"
   },
   {
    "id": "dregg-study-fracture",
@@ -4422,7 +4437,8 @@
    "thumb": "/public/images/assets/illustrations/dregg-study-fracture-display.webp",
    "width": 640,
    "height": 630,
-   "words": "Brilliant blue-white light shines through cracks in a dark surface."
+   "words": "Brilliant blue-white light shines through cracks in a dark surface.",
+   "home": "/design/logos/dregg/#fracture"
   },
   {
    "id": "garden-bed-atlas",
@@ -4453,7 +4469,8 @@
    "thumb": "/public/images/assets/illustrations/dregg-study-garden-display.webp",
    "width": 640,
    "height": 630,
-   "words": "Green planted strips and warm lights trace a rectangular maze."
+   "words": "Green planted strips and warm lights trace a rectangular maze.",
+   "home": "/design/logos/dregg/#garden"
   },
   {
    "id": "dregg-study-habitat",
@@ -4463,7 +4480,8 @@
    "thumb": "/public/images/assets/illustrations/dregg-study-habitat-display.webp",
    "width": 640,
    "height": 630,
-   "words": "Warm windows and branching roots fill a building shaped like the maze."
+   "words": "Warm windows and branching roots fill a building shaped like the maze.",
+   "home": "/design/logos/dregg/#habitat"
   },
   {
    "id": "research-question-horizon",
@@ -4503,7 +4521,7 @@
    "width": 512,
    "height": 512,
    "words": "Plum and moss ink layers drifting across warm peach paper.",
-   "home": "/tools/midjourney/#reference-packets"
+   "home": "/tools/midjourney/#packet"
   },
   {
    "id": "material-tidal-enamel-study",
@@ -4554,7 +4572,8 @@
    "thumb": "/public/images/assets/illustrations/dregg-study-murmuration-display.webp",
    "width": 640,
    "height": 630,
-   "words": "Clusters of small luminous points hang above a dark blue horizon."
+   "words": "Clusters of small luminous points hang above a dark blue horizon.",
+   "home": "/design/logos/dregg/#murmuration"
   },
   {
    "id": "dregg-study-nacre",
@@ -4564,7 +4583,8 @@
    "thumb": "/public/images/assets/illustrations/dregg-study-nacre-display.webp",
    "width": 640,
    "height": 630,
-   "words": "Pearlescent rectangular bars edged in copper on a turquoise plate."
+   "words": "Pearlescent rectangular bars edged in copper on a turquoise plate.",
+   "home": "/design/logos/dregg/#nacre"
   },
   {
    "id": "ground-night-study-atlas",
@@ -4574,7 +4594,8 @@
    "thumb": "/public/images/assets/illustrations/ground-night-study-atlas.webp",
    "width": 768,
    "height": 768,
-   "words": "Lime plaster, raw silk, nacre and corn husk under lamplight."
+   "words": "Lime plaster, raw silk, nacre and corn husk under lamplight.",
+   "home": "/design/components/#what-holds-paper"
   },
   {
    "id": "boon-crown-splash",
@@ -4696,7 +4717,8 @@
    "thumb": "/public/images/assets/illustrations/dregg-study-creatures-display.webp",
    "width": 640,
    "height": 630,
-   "words": "Coiled green and copper animal forms lie in the maze arrangement on paper."
+   "words": "Coiled green and copper animal forms lie in the maze arrangement on paper.",
+   "home": "/design/logos/dregg/#creatures"
   },
   {
    "id": "dregg-study-woven",
@@ -4706,7 +4728,8 @@
    "thumb": "/public/images/assets/illustrations/dregg-study-woven-display.webp",
    "width": 640,
    "height": 630,
-   "words": "Plum and teal cord joined by gold thread on a woven backing."
+   "words": "Plum and teal cord joined by gold thread on a woven backing.",
+   "home": "/design/logos/dregg/#woven"
   },
   {
    "id": "scrap-may-17-22-open-curve",
@@ -4967,7 +4990,8 @@
    "thumb": "/public/images/assets/motifs/fastener-study-bead.webp",
    "width": 256,
    "height": 256,
-   "words": "Blue seed bead."
+   "words": "Blue seed bead.",
+   "home": "/design/components/#what-holds-paper"
   },
   {
    "id": "fastener-study-brad",
@@ -4977,7 +5001,8 @@
    "thumb": "/public/images/assets/motifs/fastener-study-brad.webp",
    "width": 256,
    "height": 256,
-   "words": "Tarnished brass brad."
+   "words": "Tarnished brass brad.",
+   "home": "/design/components/#what-holds-paper"
   },
   {
    "id": "fastener-study-fold",
@@ -5047,7 +5072,8 @@
    "thumb": "/public/images/assets/motifs/fastener-study-tape.webp",
    "width": 256,
    "height": 256,
-   "words": "Torn amber tape."
+   "words": "Torn amber tape.",
+   "home": "/design/components/#what-holds-paper"
   },
   {
    "id": "fastener-study-thread",
@@ -5057,7 +5083,8 @@
    "thumb": "/public/images/assets/motifs/fastener-study-thread.webp",
    "width": 256,
    "height": 256,
-   "words": "Needle with teal thread."
+   "words": "Needle with teal thread.",
+   "home": "/design/components/#what-holds-paper"
   },
   {
    "id": "fermentation-bubble-choir",
