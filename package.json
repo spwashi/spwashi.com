@@ -86,6 +86,7 @@
     "audit:layer-flip": "node scripts/audit-layer-flip.mjs",
     "perf:layer-ablation": "node scripts/layer-ablation.mjs",
     "folio:days": "node scripts/generate-folio-days.mjs",
+    "wonder:doors": "node scripts/generate-wonder-doors.mjs",
     "folio:highres:rotate": "node scripts/folio-highres-rotate.mjs",
     "image:tour": "node scripts/generate-image-tour.mjs",
     "moments": "node scripts/count-moments.mjs",

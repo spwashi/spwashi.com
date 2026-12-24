@@ -368,6 +368,60 @@
     ),
     var(--recipes-panel-warm);
 }
+
+/* The bench cards take the whole table; in a fifth of it they stood ten deep. */
+body[data-spw-surface="recipes"] main > :is([data-cms-host], #cms-recipes-ledger) {
+  flex: 1 0 100%;
+}
+
+/* The recipe box: cards of uneven length, packed the way cards stand in a box. */
+:where(body[data-spw-surface="recipes"] .recipe-box__cards) {
+  columns: 19rem auto;
+  column-gap: var(--space-md, 1rem);
+}
+
+:where(body[data-spw-surface="recipes"] .recipe-card) {
+  break-inside: avoid;
+  margin: 0 0 var(--space-md, 1rem);
+  padding: 0.7rem 0.95rem 0.9rem;
+  border: 1px solid var(--recipes-line);
+  border-block-start: 3px solid color-mix(in srgb, var(--recipes-ember) 68%, var(--recipes-accent));
+  border-radius: 0.35rem;
+  background: var(--recipes-panel-warm);
+  scroll-margin-block-start: 5rem;
+}
+
+:where(body[data-spw-surface="recipes"] .recipe-card > :is(h3, p)) {
+  margin: 0;
+}
+
+:where(body[data-spw-surface="recipes"] .recipe-card > h3) {
+  margin-block-end: 0.35rem;
+}
+
+/* Some cards were notes and some were body copy; in the box they read alike. */
+body[data-spw-surface="recipes"] .recipe-box .recipe-card > p {
+  max-inline-size: none;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+:where(body[data-spw-surface="recipes"] .recipe-card > h3 > a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(body[data-spw-surface="recipes"] .recipe-card:target) {
+  outline: 2px solid var(--recipes-accent);
+  outline-offset: 2px;
+}
+
+/* Weekly practice: today's card stands forward by its edge, at the same size. */
+:where(body[data-spw-surface="recipes"] #weekly-practice .frame-card[aria-current="date"]) {
+  border-color: var(--recipes-accent);
+  box-shadow: inset 0 0.3rem 0 var(--recipes-ember);
+}
 }
 
 /* /public/css/components/spw-cms.css */

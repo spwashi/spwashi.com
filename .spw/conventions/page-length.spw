@@ -66,7 +66,7 @@ claim #page-length-001 {
   %rooms_opened {
     kind = "objective"
     source = "git log, 2026-12-24"
-    value = 20
+    value = 22
     unit = "new addresses"
   }
 }

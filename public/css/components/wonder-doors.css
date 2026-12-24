@@ -3,6 +3,7 @@
  * Each door is a native <details>. Shut, it shows a question and a picture.
  * Open, the picture drops to a sliver and a line from the room takes its
  * place at the same height, so the page holds still. No script, no motion.
+ * modules/home/door-turn.js deals the row by the day and adds the button.
  * scripts/tests/wonder-doors.test.mjs checks each answer against its room.
  */
 /* routes, because systems/ sets every image in main to its natural height. */
@@ -132,5 +133,50 @@
     align-items: center;
     min-block-size: 2.75rem;
     font-weight: 600;
+  }
+
+  /* The next question rides on the button, so a turn is a choice. */
+  .wonder-doors__turn {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-self: start;
+    gap: 0.15rem 0.7rem;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    min-block-size: 2.75rem;
+    margin-block-start: var(--space-sm, 0.75rem);
+    padding: 0.6rem 0.9rem;
+    border: 1px solid color-mix(in oklab, currentColor 24%, transparent);
+    border-radius: 0.6rem;
+    background: var(--surface-strong, var(--surface, Canvas));
+    color: inherit;
+    font: 600 1rem/1.35 var(--font-body, inherit);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .wonder-doors__next {
+    font-family: var(--font-display, var(--font-serif, Georgia, serif));
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .wonder-doors__turn:hover {
+    border-color: currentColor;
+  }
+
+  .wonder-doors__turn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .wonder-doors__said {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { dayKey, dayNumber, dayWindow, pickForDay } from '../../public/js/kernel/day-seed.js';
+import { dayKey, dayNumber, dayWindow, dealForDay, pickForDay } from '../../public/js/kernel/day-seed.js';
 
 test('a day key and number follow the local calendar', () => {
   assert.equal(dayKey(new Date(2026, 8, 27, 23, 59)), '2026-09-27');
@@ -35,4 +35,26 @@ test('a rotation does not clump neighbors from the list', () => {
     const spread = Math.max(...firstTen) - Math.min(...firstTen);
     assert.ok(spread > 40, `${salt}: first ten span ${spread}`);
   }
+});
+
+test('a deal shows different items, and a pass of deals shows them all', () => {
+  for (const length of [4, 5, 6, 17, 40]) {
+    const list = Array.from({ length }, (_, index) => index);
+    const deals = Math.ceil(length / 3);
+    const start = new Date(2026, 11, 24);
+    const lead = deals - (dayNumber(start) % deals); // the next pass begins here
+    const pass = Array.from({ length: deals }, (_, turn) => dealForDay(list, start, 3, { salt: 'doors', turn: lead + turn }));
+    for (const deal of pass) assert.equal(new Set(deal).size, 3);
+    assert.equal(new Set(pass.flat()).size, length);
+  }
+});
+
+test("a turn shows tomorrow's deal", () => {
+  const list = [...'abcdefgh'];
+  assert.deepEqual(
+    dealForDay(list, new Date(2026, 11, 24), 3, { salt: 'x', turn: 1 }),
+    dealForDay(list, new Date(2026, 11, 25), 3, { salt: 'x' }),
+  );
+  assert.deepEqual(dealForDay(['only', 'two'], new Date(), 3).sort(), ['only', 'two']);
+  assert.deepEqual(dealForDay([], new Date(), 3), []);
 });

@@ -456,6 +456,7 @@ export const FEATURE_DEFS = [
       'html:structural:data-spw-recipe-complexity',
       'html:structural:data-spw-recipe-detail',
       'structural:hidden',
+      'structural:aria-current',
     ],
     evaluates: ['semantics', 'semantic-density'],
     timingArc: 'idle-inspection',
@@ -630,6 +631,22 @@ export const FEATURE_DEFS = [
     timingArc: 'visible-feature',
     effectScope: ['local-dom', 'element-state'],
     load: () => import('../../modules/home/wonder-door.js'),
+  },
+  {
+    id: 'door-turn',
+    layer: MODULE_LAYERS.FEATURE,
+    // idle, not visible: the row may only turn while it is still out of sight
+    when: MOUNT_WHEN.IDLE,
+    selector: '.wonder-doors[data-doors-to]',
+    rootMode: 'single',
+    describes: 'doors[day]{deal.turn}<guess> three doors a day from one deck, the same for every reader; the row turns out of sight or when asked, and the button names the next question',
+    updates: [
+      'temporal:data-doors-key',
+    ],
+    evaluates: [],
+    timingArc: 'idle-inspection',
+    effectScope: ['local-dom', 'element-state', 'listeners', 'network'],
+    load: () => import('../../modules/home/door-turn.js'),
   },
   {
     id: 'promo-wonder-cycle',

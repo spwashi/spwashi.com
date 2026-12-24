@@ -191,6 +191,9 @@ export function initRecipeSemantics() {
         },
     };
     window.spwRecipes = api;
+    // The week turns by itself: today's card says it is today's.
+    const todayCard = api.today()?.element;
+    todayCard?.setAttribute?.('aria-current', 'date');
     root.setAttribute(COMPLEXITY_ATTR, state.complexity);
     root.setAttribute(DETAIL_ATTR, state.detail);
 
@@ -198,6 +201,7 @@ export function initRecipeSemantics() {
         cleanup() {
             // A newer mount owns its own state and must not be torn down here.
             if (window.spwRecipes !== api) return;
+            todayCard?.removeAttribute?.('aria-current');
             concealed.forEach(originals => originals.forEach((hidden, el) => { el.hidden = hidden; }));
             previousAttrs.forEach((value, attr) => {
                 if (value === null) root.removeAttribute(attr);

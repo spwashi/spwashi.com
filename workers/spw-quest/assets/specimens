@@ -446,7 +446,7 @@
 
 <section id="pages" class="band" aria-labelledby="pages-title">
   <h2 id="pages-title">From the pages</h2>
-  <p>The rarer lines on spwashi.com's pages. Find reads all 1182.</p>
+  <p>The rarer lines on spwashi.com's pages. Find reads all 1184.</p>
   <details class="kind" id="pages-charged" open>
     <summary>With a charge in front <span class="count">17</span></summary>
     <ol class="shelf">
@@ -531,9 +531,9 @@
       <p class="moves"><a class="main" href="/pivot?s=r-6fa1e149">Change a slot</a> <span class="more"><a href="/specimens?a=r-6fa1e149#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=honk%5Bprofile%5D%7Breward%7Bdiscovery%7D%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-6fa1e149">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/play/rpg-wednesday/character/#boonhonk-profile-mix">spwashi.com/play/rpg-wednesday/character/#boonhonk-profile-mix</a></span></p>
     </li>
       <li class="specimen" id="s-r-fef98862">
-      <p class="name">/recipes/</p>
+      <p class="name">/recipes/box/</p>
       <p class="line"><code>boon<span data-t="b-mode">[</span>dough<span data-t="b-mode">]</span><span data-t="b-direction">{</span>pearl<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>close<span data-t="b-concept">&gt;</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-fef98862">Change a slot</a> <span class="more"><a href="/specimens?a=r-fef98862#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=boon%5Bdough%5D%7Bpearl%7D%3Cclose%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-fef98862">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/recipes/#recipe-field">spwashi.com/recipes/#recipe-field</a></span></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-fef98862">Change a slot</a> <span class="more"><a href="/specimens?a=r-fef98862#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=boon%5Bdough%5D%7Bpearl%7D%3Cclose%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-fef98862">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/recipes/box/#bread">spwashi.com/recipes/box/#bread</a></span></p>
     </li>
     </ol>
   </details>
@@ -591,14 +591,14 @@
       <p class="moves"><a class="main" href="/pivot?s=r-eb725151">Change a slot</a> <span class="more"><a href="/specimens?a=r-eb725151#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=spell%5Bprojection%5D%7Bnavigate%3Bcollect%3Bactualize%7D%20~%20link%5Bprojection%5D%7Bnavigate%3Bcollect%3Bactualize%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-eb725151">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/play/rpg-wednesday/#rpg-wednesday">spwashi.com/play/rpg-wednesday/#rpg-wednesday</a></span></p>
     </li>
       <li class="specimen" id="s-r-e5954ff6">
-      <p class="name">/recipes/ <span class="also-on">and 1 more</span></p>
+      <p class="name">/recipes/box/ <span class="also-on">and 1 more</span></p>
       <p class="line"><code>bread <span data-t="subject">&amp;</span> pastry<span data-t="b-mode">[</span>culture<span data-t="b-mode">]</span><span data-t="b-direction">{</span>proof; layer; remember<span data-t="b-direction">}</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-e5954ff6">Change a slot</a> <span class="more"><a href="/specimens?a=r-e5954ff6#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=bread%20%26%20pastry%5Bculture%5D%7Bproof%3B%20layer%3B%20remember%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-e5954ff6">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/recipes/#recipe-field">spwashi.com/recipes/#recipe-field</a></span></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-e5954ff6">Change a slot</a> <span class="more"><a href="/specimens?a=r-e5954ff6#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=bread%20%26%20pastry%5Bculture%5D%7Bproof%3B%20layer%3B%20remember%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-e5954ff6">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/recipes/box/#bread-and-pastry">spwashi.com/recipes/box/#bread-and-pastry</a></span></p>
     </li>
       <li class="specimen" id="s-r-b122cbc1">
-      <p class="name">/recipes/</p>
+      <p class="name">/recipes/box/</p>
       <p class="line"><code>link<span data-t="b-mode">[</span>projection<span data-t="b-mode">]</span><span data-t="b-direction">{</span>navigate;collect;actualize<span data-t="b-direction">}</span> <span data-t="potential">~</span> spell<span data-t="b-mode">[</span>projection<span data-t="b-mode">]</span><span data-t="b-direction">{</span>navigate;collect;actualize<span data-t="b-direction">}</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-b122cbc1">Change a slot</a> <span class="more"><a href="/specimens?a=r-b122cbc1#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=link%5Bprojection%5D%7Bnavigate%3Bcollect%3Bactualize%7D%20~%20spell%5Bprojection%5D%7Bnavigate%3Bcollect%3Bactualize%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-b122cbc1">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/recipes/#recipe-field">spwashi.com/recipes/#recipe-field</a></span></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-b122cbc1">Change a slot</a> <span class="more"><a href="/specimens?a=r-b122cbc1#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=link%5Bprojection%5D%7Bnavigate%3Bcollect%3Bactualize%7D%20~%20spell%5Bprojection%5D%7Bnavigate%3Bcollect%3Bactualize%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-b122cbc1">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/recipes/box/#plain-links">spwashi.com/recipes/box/#plain-links</a></span></p>
     </li>
       <li class="specimen" id="s-r-8ae67207">
       <p class="name">/recipes/pantry/</p>

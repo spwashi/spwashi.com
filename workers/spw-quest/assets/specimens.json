@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1295,
+  "count": 1297,
   "specimens": [
     {
       "id": "h-capsule",
@@ -3076,49 +3076,14 @@
       "line": "#>recipes[hook]{mise; timing}<cook>"
     },
     {
-      "id": "r-c0014b44",
-      "source": "routes",
-      "line": "agriculture[process]{soil, seed, product, factoid}"
-    },
-    {
-      "id": "r-92e9c857",
-      "source": "routes",
-      "line": "appetizer[service]{arrival, preference, skill}"
-    },
-    {
       "id": "r-7ffed75b",
       "source": "routes",
       "line": "base[batch]{portion; freeze; share}"
     },
     {
-      "id": "r-daaeda49",
-      "source": "routes",
-      "line": "batch[base]{portion; share; freeze}(family-table)"
-    },
-    {
       "id": "r-8e22718b",
       "source": "routes",
       "line": "batch[provisions]"
-    },
-    {
-      "id": "r-fef98862",
-      "source": "routes",
-      "line": "boon[dough]{pearl}<close>"
-    },
-    {
-      "id": "r-e5954ff6",
-      "source": "routes",
-      "line": "bread & pastry[culture]{proof; layer; remember}"
-    },
-    {
-      "id": "r-8a7588b7",
-      "source": "routes",
-      "line": "bread(cheese)[occasion]{texture, preference, service}"
-    },
-    {
-      "id": "r-52ee071a",
-      "source": "routes",
-      "line": "byproduct[magic]{recover, realm, character}"
     },
     {
       "id": "r-dc3995f7",
@@ -3131,24 +3096,9 @@
       "line": "cauldron[recipe]{collect; return; cast}"
     },
     {
-      "id": "r-51862ec8",
-      "source": "routes",
-      "line": "cluster(meal)[planning]{list, character, route}"
-    },
-    {
       "id": "r-c042ba48",
       "source": "routes",
       "line": "component[occasion]{update; rhythm; return}"
-    },
-    {
-      "id": "r-7aeb3b81",
-      "source": "routes",
-      "line": "cuisine[base]{mastery, palette, staple}"
-    },
-    {
-      "id": "r-8689157a",
-      "source": "routes",
-      "line": "etiquette[preference]{repair{behavior}}(shared-table)"
     },
     {
       "id": "r-e65393ea",
@@ -3161,11 +3111,6 @@
       "line": "expertise[domain]{prep}"
     },
     {
-      "id": "r-0363c883",
-      "source": "routes",
-      "line": "family[nutrition]{plan; preference; recover}"
-    },
-    {
       "id": "r-607c676b",
       "source": "routes",
       "line": "ferment[world-rule]{conditions ~> transform}"
@@ -3176,21 +3121,6 @@
       "line": "garden[system]{season ~> return}"
     },
     {
-      "id": "r-ef00758c",
-      "source": "routes",
-      "line": "inline[vocab]{tag; collect; project}"
-    },
-    {
-      "id": "r-b122cbc1",
-      "source": "routes",
-      "line": "link[projection]{navigate;collect;actualize} ~ spell[projection]{navigate;collect;actualize}"
-    },
-    {
-      "id": "r-89742c32",
-      "source": "routes",
-      "line": "mascot[guide]{garden, vocabulary, wonder}"
-    },
-    {
       "id": "r-c3eeaec4",
       "source": "routes",
       "line": "mise[practice]{lower{cost[search]}}"
@@ -3199,11 +3129,6 @@
       "id": "r-93b892bc",
       "source": "routes",
       "line": "mise[presence]"
-    },
-    {
-      "id": "r-360b0bda",
-      "source": "routes",
-      "line": "pantry[traveling]{stock; trade; prepare}"
     },
     {
       "id": "r-72d5d13d",
@@ -3226,11 +3151,6 @@
       "line": "recipe[garden]{soil, companion, season}"
     },
     {
-      "id": "r-13c89325",
-      "source": "routes",
-      "line": "recipe[genre]{mise; reduce; ferment; share}"
-    },
-    {
       "id": "r-164a28a1",
       "source": "routes",
       "line": "recipe[hospitality]{service, pacing, room}"
@@ -3251,16 +3171,6 @@
       "line": "reduction[technique]{concentrate{signal}}"
     },
     {
-      "id": "r-6e95820a",
-      "source": "routes",
-      "line": "romance[fantasy]{freshen, attention, service}"
-    },
-    {
-      "id": "r-18415db5",
-      "source": "routes",
-      "line": "sensory[dimensions]{appetizer, service, bake}"
-    },
-    {
       "id": "r-32dfe6d7",
       "source": "routes",
       "line": "shopping[list]{ingredient, character, scene}"
@@ -3271,24 +3181,119 @@
       "line": "social[kitchen]{grammar[hosting]}"
     },
     {
-      "id": "r-05b106a2",
-      "source": "routes",
-      "line": "soup[technique]{sequence[worthwhile]}(studio-table)"
-    },
-    {
       "id": "r-6c2ec38f",
       "source": "routes",
       "line": "taste{before ~> after}"
     },
     {
-      "id": "r-e266dec5",
-      "source": "routes",
-      "line": "technique[shopping-list]{prompt, character, scene}"
-    },
-    {
       "id": "r-d0d72d25",
       "source": "routes",
       "line": "weather[wash]{cream, ochre}<mise>"
+    },
+    {
+      "id": "r-c0014b44",
+      "source": "routes",
+      "line": "agriculture[process]{soil, seed, product, factoid}"
+    },
+    {
+      "id": "r-92e9c857",
+      "source": "routes",
+      "line": "appetizer[service]{arrival, preference, skill}"
+    },
+    {
+      "id": "r-daaeda49",
+      "source": "routes",
+      "line": "batch[base]{portion; share; freeze}(family-table)"
+    },
+    {
+      "id": "r-fef98862",
+      "source": "routes",
+      "line": "boon[dough]{pearl}<close>"
+    },
+    {
+      "id": "r-e5954ff6",
+      "source": "routes",
+      "line": "bread & pastry[culture]{proof; layer; remember}"
+    },
+    {
+      "id": "r-8a7588b7",
+      "source": "routes",
+      "line": "bread(cheese)[occasion]{texture, preference, service}"
+    },
+    {
+      "id": "r-52ee071a",
+      "source": "routes",
+      "line": "byproduct[magic]{recover, realm, character}"
+    },
+    {
+      "id": "r-51862ec8",
+      "source": "routes",
+      "line": "cluster(meal)[planning]{list, character, route}"
+    },
+    {
+      "id": "r-7aeb3b81",
+      "source": "routes",
+      "line": "cuisine[base]{mastery, palette, staple}"
+    },
+    {
+      "id": "r-8689157a",
+      "source": "routes",
+      "line": "etiquette[preference]{repair{behavior}}(shared-table)"
+    },
+    {
+      "id": "r-0363c883",
+      "source": "routes",
+      "line": "family[nutrition]{plan; preference; recover}"
+    },
+    {
+      "id": "r-ef00758c",
+      "source": "routes",
+      "line": "inline[vocab]{tag; collect; project}"
+    },
+    {
+      "id": "r-b122cbc1",
+      "source": "routes",
+      "line": "link[projection]{navigate;collect;actualize} ~ spell[projection]{navigate;collect;actualize}"
+    },
+    {
+      "id": "r-89742c32",
+      "source": "routes",
+      "line": "mascot[guide]{garden, vocabulary, wonder}"
+    },
+    {
+      "id": "r-360b0bda",
+      "source": "routes",
+      "line": "pantry[traveling]{stock; trade; prepare}"
+    },
+    {
+      "id": "r-13c89325",
+      "source": "routes",
+      "line": "recipe[genre]{mise; reduce; ferment; share}"
+    },
+    {
+      "id": "r-07ea07b7",
+      "source": "routes",
+      "line": "recipes[box]{pull; read; put_back}"
+    },
+    {
+      "id": "r-6e95820a",
+      "source": "routes",
+      "line": "romance[fantasy]{freshen, attention, service}"
+    },
+    {
+      "id": "r-18415db5",
+      "source": "routes",
+      "line": "sensory[dimensions]{appetizer, service, bake}"
+    },
+    {
+      "id": "r-05b106a2",
+      "source": "routes",
+      "line": "soup[technique]{sequence[worthwhile]}(studio-table)"
+    },
+    {
+      "id": "r-e266dec5",
+      "source": "routes",
+      "line": "technique[shopping-list]{prompt, character, scene}"
     },
     {
       "id": "r-90145fff",
@@ -3499,6 +3504,11 @@
       "id": "r-805e9e8c",
       "source": "routes",
       "line": "wings[sauce]{technique ~ contrast}"
+    },
+    {
+      "id": "r-ac1e2103",
+      "source": "routes",
+      "line": "recipes[plate]{compose ~> study ~> draw}"
     },
     {
       "id": "r-55ae20fd",

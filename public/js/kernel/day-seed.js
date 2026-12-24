@@ -11,6 +11,7 @@
  *   dayNumber(date)                whole days since 1970-01-01, local
  *   pickForDay(list, date, salt)   one item, stable for that day and salt
  *   dayWindow(list, date, n, salt) the next n days' picks, today first
+ *   dealForDay(list, date, n, { salt, turn }) n items at once; turn 1 is tomorrow's deal
  */
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -46,20 +47,37 @@ function hash(text) {
   return value >>> 0;
 }
 
+function shuffled(items, salt, pass) {
+  return items
+    .map((item, index) => ({ item, weight: hash(`${salt}:${pass}:${index}`) }))
+    .sort((a, b) => a.weight - b.weight)
+    .map(({ item }) => item);
+}
+
 /**
  * The item for a day. Consecutive days walk a salted permutation of the list,
  * so every item appears once per pass before any repeats, and a pass does not
  * line up with the week.
  */
 export function pickForDay(list = [], date = new Date(), salt = '') {
+  return dealForDay(list, date, 1, { salt })[0] ?? null;
+}
+
+/**
+ * Several different items for a day, dealt from the same kind of permutation.
+ * A pass is as many deals as it takes to show the whole list; when the last
+ * deal runs short it is filled from the front of its own pass, so a deal never
+ * shows one item twice.
+ */
+export function dealForDay(list = [], date = new Date(), count = 3, { salt = '', turn = 0 } = {}) {
   const items = Array.isArray(list) ? list : [];
-  if (!items.length) return null;
-  const day = dayNumber(date);
-  const pass = Math.floor(day / items.length);
-  const order = items
-    .map((item, index) => ({ item, weight: hash(`${salt}:${pass}:${index}`) }))
-    .sort((a, b) => a.weight - b.weight);
-  return order[((day % items.length) + items.length) % items.length].item;
+  const size = Math.min(Math.max(0, count), items.length);
+  if (!size) return [];
+  const deals = Math.ceil(items.length / size);
+  const deal = dayNumber(date) + turn;
+  const order = shuffled(items, salt, Math.floor(deal / deals));
+  const start = (((deal % deals) + deals) % deals) * size;
+  return Array.from({ length: size }, (_, offset) => order[(start + offset) % order.length]);
 }
 
 export function dayWindow(list = [], date = new Date(), count = 7, salt = '') {
@@ -70,6 +88,6 @@ export function dayWindow(list = [], date = new Date(), count = 7, salt = '') {
 }
 
 export const SPW_DAY_SEED_CONTRACT = Object.freeze({
-  portableUse: 'dayKey / dayNumber / pickForDay / dayWindow: a stable daily choice from any list, the same for every reader on the same local day, without a build or storage.',
+  portableUse: 'dayKey / dayNumber / pickForDay / dayWindow / dealForDay: a stable daily choice, one item or several, from any list, the same for every reader on the same local day, without a build or storage.',
   rotation: 'Each pass walks a salted permutation, so no item repeats until the list is spent and a pass does not align with the weekday.',
 });

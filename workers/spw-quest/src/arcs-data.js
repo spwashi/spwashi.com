@@ -8,9 +8,9 @@ export const ARCS = Object.freeze({
     90
   ],
   "total": [
-    347,
-    1185,
-    1427
+    382,
+    1220,
+    1462
   ],
   "lenses": [
     {
@@ -464,9 +464,9 @@ export const ARCS = Object.freeze({
     {
       "key": "word[lens]{body}",
       "counts": [
-        254,
-        609,
-        687
+        285,
+        640,
+        718
       ],
       "example": "practice[organization]{sprint, ledger, rhythm}",
       "route": "/tools/",
@@ -475,9 +475,9 @@ export const ARCS = Object.freeze({
     {
       "key": "word[lens]{body}<point>",
       "counts": [
-        35,
-        243,
-        312
+        39,
+        247,
+        316
       ],
       "example": "voice[spellbook]{cast{token}}<outcome>",
       "route": "/spw/voice/",

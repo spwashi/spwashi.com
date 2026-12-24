@@ -141,6 +141,8 @@ const KNOWN_ROUTE_LABELS = Object.freeze({
   '/rpg/forge/': 'The forge',
   '/rpg/studio/': 'The studio',
   '/recipes/': 'Recipes',
+  '/recipes/box/': 'The recipe box',
+  '/recipes/plate/': 'The plate',
   '/recipes/garden/': 'The garden',
   '/recipes/season/': 'The season',
   '/recipes/table/': 'The table',

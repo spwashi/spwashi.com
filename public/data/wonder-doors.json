@@ -1,0 +1,567 @@
+{
+ "about": "Every door on the site, read from the pages by scripts/generate-wonder-doors.mjs; modules/home/door-turn.js deals three a day.",
+ "doors": [
+  {
+   "page": "/",
+   "question": "What does a broth sound like?",
+   "answer": "Crisp foods often feel percussive. Broths and braises can feel legato. Carbonation can feel sparkling or staccato.",
+   "href": "/recipes/table/#synesthesia-register",
+   "name": "The table",
+   "picture": {
+    "base": "panels/panel-october-09-monday-cups",
+    "width": 512,
+    "height": 407,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/",
+   "question": "What can awkward leftovers become?",
+   "answer": "A binder can turn awkward residue into plan, apology, gravy, glaze, or useful spell.",
+   "href": "/recipes/pantry/",
+   "name": "The pantry",
+   "picture": {
+    "base": "folios/folio-what-kind-of-cake-tiles",
+    "width": 403,
+    "height": 512,
+    "thumb": 202,
+    "avif": true
+   }
+  },
+  {
+   "page": "/",
+   "question": "Do you remember the rain, or do you remember me asking?",
+   "answer": "In Spw, I can put a question inside a question. Read ?remember{rain} aloud. Now try ?{?remember{rain}}. Where did your voice change?",
+   "href": "/spw/",
+   "name": "Spw",
+   "picture": {
+    "base": "panels/panel-red-field-teal-drips",
+    "width": 512,
+    "height": 408,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/about/",
+   "question": "What do boon, bane and bone each ask?",
+   "answer": "Boon asks what this could become, bane what it costs, bone what remains.",
+   "href": "/boonhonk/",
+   "name": "Boonhonk",
+   "picture": {
+    "base": "folios/folio-honk-mixing-board",
+    "width": 512,
+    "height": 401,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/about/",
+   "question": "Which part of a folio can nobody else reproduce?",
+   "answer": "Some folios carry squares drawn with people in person; that was a long meditation, and it is the part of the stack nobody else can reproduce.",
+   "href": "/about/work/",
+   "name": "Work",
+   "picture": {
+    "base": "folios/folio-enter-scope-teal-blocks",
+    "width": 512,
+    "height": 398,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/about/",
+   "question": "You notice something. Then what?",
+   "answer": "notice → name → compare → compress → build → publish → teach → host",
+   "href": "/about/direction/",
+   "name": "Direction",
+   "picture": {
+    "base": "panels/panel-eye-teal-tear-dress-form",
+    "width": 412,
+    "height": 512,
+    "thumb": 206,
+    "avif": true
+   }
+  },
+  {
+   "page": "/topics/",
+   "question": "How many ways can a door open?",
+   "answer": "Because the room remembered us, the door opened quietly.",
+   "href": "/spw/voice/",
+   "name": "Voice",
+   "picture": {
+    "base": "illustrations/region-hook-folded-aperture",
+    "width": 840,
+    "height": 560
+   }
+  },
+  {
+   "page": "/topics/",
+   "question": "What does a bean give the bed?",
+   "answer": "Many legumes host rhizobia in root nodules. The plant trades carbon for fixed nitrogen.",
+   "href": "/recipes/garden/",
+   "name": "The garden",
+   "picture": {
+    "base": "folios/folio-bean-green-tale-lore",
+    "width": 400,
+    "height": 512,
+    "thumb": 200,
+    "avif": true
+   }
+  },
+  {
+   "page": "/topics/",
+   "question": "What must you keep when you simplify?",
+   "answer": "Integration by parts is a public example of the same structural move: expose the handoff, preserve the boundary term, and move the active differential burden.",
+   "href": "/spw/cauldron/",
+   "name": "The cauldron",
+   "picture": {
+    "base": "panels/panel-teal-spiral-arch",
+    "width": 512,
+    "height": 405,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/topics/",
+   "question": "Can one sentence be a file, a page and a diagram?",
+   "answer": "one authored source can be read as plain text, syntax, metadata, or an interactive surface without breaking the link between those views.",
+   "href": "/spw/forms/",
+   "name": "Forms",
+   "picture": {
+    "base": "folios/folio-unary-motions-of-my-brand",
+    "width": 404,
+    "height": 512,
+    "thumb": 202,
+    "avif": true
+   }
+  },
+  {
+   "page": "/topics/",
+   "question": "Could you read your code out loud?",
+   "answer": "The file should still work as something a person can read out loud, diff in git, annotate in an editor, or share in a chat.",
+   "href": "/spw/why/",
+   "name": "Why Spw",
+   "picture": {
+    "base": "folios/folio-focal-square-h1-menu",
+    "width": 403,
+    "height": 512,
+    "thumb": 201,
+    "avif": true
+   }
+  },
+  {
+   "page": "/play/",
+   "question": "A pie-carrier has one job. What is it?",
+   "answer": "WAPboy has one job: do not spill 1pi. Easy, except WAPboy is an abstract drawing who dreams in actors.",
+   "href": "/rpg/story/",
+   "name": "The story so far",
+   "picture": {
+    "base": "panels/panel-wabo-pie-zzz-face",
+    "width": 409,
+    "height": 512,
+    "thumb": 205,
+    "avif": true,
+    "look": "50% 20%"
+   }
+  },
+  {
+   "page": "/play/",
+   "question": "What happens to a pet after 314 days?",
+   "answer": "At 314 days the group pet has popped and wears outfits.",
+   "href": "/rpg/week/",
+   "name": "A week at the table",
+   "picture": {
+    "base": "panels/panel-dark-orb-two-pink-dots",
+    "width": 512,
+    "height": 405,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/play/",
+   "question": "When does a joke become a rule of the world?",
+   "answer": "A concept becomes RPG Wednesday canon when it survives use: the table repeats it, a collaborator can cite it, or it produces a better scene, prop, dream, card, or shared play artifact.",
+   "href": "/rpg/forge/",
+   "name": "The forge",
+   "picture": {
+    "base": "folios/folio-honk-bazongas-graph-paper",
+    "width": 512,
+    "height": 403,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/design/folios/",
+   "question": "What does painting know about a plate?",
+   "answer": "Contrast, negative space, edge control, focal point, and color temperature all translate beautifully from painting to plating.",
+   "href": "/recipes/table/#synesthesia-register",
+   "name": "The table",
+   "picture": {
+    "base": "folios/folio-we-need-better-plating",
+    "width": 403,
+    "height": 512,
+    "thumb": 202,
+    "avif": true
+   }
+  },
+  {
+   "page": "/design/folios/",
+   "question": "One drawing a day, or all thirty-one at once?",
+   "answer": "Do Inktober one piece a day, or work in batches and scan thirty-one pieces by the 31st. Either way counts.",
+   "href": "/rpg/studio/",
+   "name": "The studio",
+   "picture": {
+    "base": "folios/folio-octvember-novel-under-test",
+    "width": 512,
+    "height": 405,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/design/folios/",
+   "question": "What would a map refuse to draw?",
+   "answer": "At dawn, Boof digs a warm egg out of a frozen furrow — an unspent wish, humming like a held breath, that every map in Boon.land refuses to write down.",
+   "href": "/topics/film/treatment/",
+   "name": "The film treatment",
+   "picture": {
+    "base": "scraps/scrap-stick-figure-great-circle",
+    "width": 506,
+    "height": 512,
+    "thumb": 253,
+    "avif": true,
+    "look": "50% 100%"
+   }
+  },
+  {
+   "page": "/services/",
+   "question": "How much of a page can go before anyone misses it?",
+   "answer": "This site’s stylesheets now reach a visitor 40% lighter with no rule changed.",
+   "href": "/about/work/",
+   "name": "Work",
+   "picture": {
+    "base": "panels/panel-publishing-print-digital-2018",
+    "width": 512,
+    "height": 409,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/services/",
+   "question": "When is a tool still useful in five years?",
+   "answer": "As software and models co-evolve, Spw stays useful when a claim can be tried, checked, and refused.",
+   "href": "/spw/practice/",
+   "name": "Spw in practice",
+   "picture": {
+    "base": "folios/folio-operator-ladder-boat-car",
+    "width": 512,
+    "height": 398,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/services/",
+   "question": "How do you ask for “more like that one”?",
+   "answer": "One of each, living. Look here after a style changes, or point at one when you ask for more like it.",
+   "href": "/design/specimens/",
+   "name": "Specimens",
+   "picture": {
+    "base": "folios/folio-copy-paste-component-library",
+    "width": 398,
+    "height": 512,
+    "thumb": 199,
+    "avif": true
+   }
+  },
+  {
+   "page": "/services/",
+   "question": "How can a page prove how it was built?",
+   "answer": "The public page should demonstrate the architecture instead of only describing it.",
+   "href": "/topics/software/codebase/",
+   "name": "A codebase that teaches",
+   "picture": {
+    "base": "folios/folio-zine-design-declaration",
+    "width": 512,
+    "height": 398,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/services/",
+   "question": "What is a fast page made of?",
+   "answer": "Speed is a schedule and a budget as much as a number.",
+   "href": "/topics/software/performance/",
+   "name": "Performance",
+   "picture": {
+    "base": "folios/folio-web-presence-chapters",
+    "width": 404,
+    "height": 512,
+    "thumb": 202,
+    "avif": true
+   }
+  },
+  {
+   "page": "/now/",
+   "question": "How do you score ninety-six days?",
+   "answer": "October makes marks, November writes and releases episodes, December carries the work through the holiday transition, and January closes the room",
+   "href": "/recipes/season/",
+   "name": "The season",
+   "picture": {
+    "base": "folios/folio-business-courses-weekdays",
+    "width": 512,
+    "height": 397,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/now/",
+   "question": "What does joy need to last past January 3?",
+   "answer": "Joy needs a vessel or it evaporates by the third day of January.",
+   "href": "/newyear/",
+   "name": "New year",
+   "picture": {
+    "base": "panels/panel-rose-moon-teal-surf",
+    "width": 512,
+    "height": 411,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/now/",
+   "question": "How does a language grow up?",
+   "answer": "A language grows more honestly by proving capabilities against a live 400+ file corpus — keeping what earns daily use and retiring speculative syntax that doesn’t.",
+   "href": "/spw/changes/",
+   "name": "How the language changes",
+   "picture": {
+    "base": "folios/folio-operator-curriculum-teal",
+    "width": 400,
+    "height": 512,
+    "thumb": 200,
+    "avif": true,
+    "look": "50% 25%"
+   }
+  },
+  {
+   "page": "/settings/",
+   "question": "What does a typeface say before you read a word?",
+   "answer": "Display type announces conviction. Body type carries thought. Mono marks structure.",
+   "href": "/about/colophon/",
+   "name": "Colophon",
+   "picture": {
+    "base": "folios/folio-style-skill-signature-surname",
+    "width": 512,
+    "height": 400,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/settings/",
+   "question": "How many marks can one sentence carry?",
+   "answer": "one marker can change the invitation, two can create a voice, and too many can turn the doorway back into a wall.",
+   "href": "/spw/voice/",
+   "name": "Voice",
+   "picture": {
+    "base": "panels/panel-ochre-map-gold-hashes",
+    "width": 406,
+    "height": 512,
+    "thumb": 203,
+    "avif": true
+   }
+  },
+  {
+   "page": "/settings/",
+   "question": "What leaves this browser?",
+   "answer": "dismiss ingredients to reset, and nothing you gather leaves your browser.",
+   "href": "/spw/cauldron/",
+   "name": "The cauldron",
+   "picture": {
+    "base": "panels/panel-framed-maroon-drip-glyph",
+    "width": 512,
+    "height": 511,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/recipes/",
+   "question": "What does a pastry remember?",
+   "answer": "A pastry records fat, fold, rest, edge, steam, sweetness, and occasion.",
+   "href": "/recipes/box/#bread-and-pastry",
+   "name": "The recipe box",
+   "picture": {
+    "base": "folios/folio-what-kind-of-guy-counts-to-pie",
+    "width": 512,
+    "height": 400,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/recipes/",
+   "question": "How do you paint a soup?",
+   "answer": "Underpainting, glazing, scumbling, edge control, value contrast, saturation, and final highlights all describe how a surface gains depth without losing the first gesture.",
+   "href": "/recipes/box/#soup-sequence",
+   "name": "The recipe box",
+   "picture": {
+    "base": "folios/folio-teal-swirl-white-arcs",
+    "width": 404,
+    "height": 512,
+    "thumb": 202,
+    "avif": true
+   }
+  },
+  {
+   "page": "/recipes/",
+   "question": "Who notices an empty glass?",
+   "answer": "Good service does not force sameness; it makes preference legible enough that people can adjust, refuse, share, and repair without turning every meal into a negotiation.",
+   "href": "/recipes/box/#etiquette",
+   "name": "The recipe box",
+   "picture": {
+    "base": "panels/panel-are-we-saying-the-same",
+    "width": 512,
+    "height": 405,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/recipes/",
+   "question": "Where do bones and brine go to become kingdoms?",
+   "answer": "In RPG terms, each recovered byproduct can found a tiny realm: the Stock Cellar, the Brine Road, the Whey Orchard, the Crumb Court, the Fond Guild.",
+   "href": "/recipes/box/#byproduct-magic",
+   "name": "The recipe box",
+   "picture": {
+    "base": "folios/folio-bone-box-launch",
+    "width": 399,
+    "height": 512,
+    "thumb": 199,
+    "avif": true
+   }
+  },
+  {
+   "page": "/recipes/",
+   "question": "What can a midnight soup mend?",
+   "answer": "The point is not extravagance; it is renewed attention.",
+   "href": "/recipes/box/#midnight-soup",
+   "name": "The recipe box",
+   "picture": {
+    "base": "folios/folio-late-night-scene-workshop",
+    "width": 405,
+    "height": 512,
+    "thumb": 202,
+    "avif": true,
+    "look": "50% 12%"
+   }
+  },
+  {
+   "page": "/recipes/",
+   "question": "What does a first plate find out about a room?",
+   "answer": "They are hospitality diagnostics with tiny hats, if you squint.",
+   "href": "/recipes/box/#first-plate",
+   "name": "The recipe box",
+   "picture": {
+    "base": "folios/folio-pick-your-boon-honk",
+    "width": 404,
+    "height": 512,
+    "thumb": 202,
+    "avif": true
+   }
+  },
+  {
+   "page": "/recipes/",
+   "question": "What is a bruised herb good for?",
+   "answer": "They can be garnish, medicine, or the small green flag that says dinner survived.",
+   "href": "/recipes/box/#field-to-pot",
+   "name": "The recipe box",
+   "picture": {
+    "base": "panels/panel-teal-spheres-red-leaf",
+    "width": 512,
+    "height": 407,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/recipes/",
+   "question": "What should a cook learn before anything fancy?",
+   "answer": "A cuisine needs learnable bases before it needs spectacle.",
+   "href": "/recipes/box/#cuisine-base",
+   "name": "The recipe box",
+   "picture": {
+    "base": "folios/folio-how-water-works-agua",
+    "width": 403,
+    "height": 512,
+    "thumb": 202,
+    "avif": true
+   }
+  },
+  {
+   "page": "/recipes/",
+   "question": "What do salt, heat, acid and fat each show?",
+   "answer": "Salt shows amplification. Heat shows transformation. Acid shows contrast. Fat shows carrying power.",
+   "href": "/recipes/box/#kitchen-lab",
+   "name": "The recipe box",
+   "picture": {
+    "base": "panels/panel-teal-moon-white-drip",
+    "width": 512,
+    "height": 410,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/recipes/",
+   "question": "What is left when a draft boils down?",
+   "answer": "A reduced draft is not a shorter draft; it is a draft where the signal is stronger per word.",
+   "href": "/recipes/reduction/",
+   "name": "Reduction",
+   "picture": {
+    "base": "panels/panel-hatched-green-comet",
+    "width": 512,
+    "height": 407,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/recipes/",
+   "question": "Why do two identical starters grow apart?",
+   "answer": "Two starters fed identical flour in different kitchens will diverge.",
+   "href": "/recipes/fermentation/",
+   "name": "Fermentation",
+   "picture": {
+    "base": "panels/panel-two-pale-moons-green-lozenge",
+    "width": 512,
+    "height": 409,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/recipes/",
+   "question": "When does cooking really start?",
+   "answer": "The fire is the runtime; the mise is the compiler.",
+   "href": "/recipes/mise-en-place/",
+   "name": "Mise en place",
+   "picture": {
+    "base": "folios/folio-factshift-cabinet",
+    "width": 398,
+    "height": 512,
+    "thumb": 199,
+    "avif": true
+   }
+  }
+ ]
+}
