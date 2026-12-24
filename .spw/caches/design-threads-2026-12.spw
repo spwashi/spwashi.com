@@ -26,6 +26,8 @@
 @day_seed: ~"../../public/js/kernel/day-seed.js"
 @door_turn: ~"../../public/js/modules/home/door-turn.js"
 @door_deck: ~"../../scripts/generate-wonder-doors.mjs"
+@held_card: ~"../../public/js/interface/cauldron/held-card.js"
+@words_that_do: ~"./words-that-do-2026-12.spw"
 @specimens: ~"../../scripts/specimens.mjs"
 @surfaces: ~"../../public/css/tokens/surfaces.css"
 @site_build: ~"../../scripts/ts/build/index.mts"
@@ -72,21 +74,29 @@ contents = #[
     judge = `Compare the old page's words and ids with the new rooms together. Nothing may be missing.`
   }
   cauldron = {
-    state = `The line at the top reads well. The list under it says the same thing again, worse.`
-    open_first = @cauldron_theory
-    next = `Read its since facet: findings of 2026-12-24 and the order to build in.`
+    state = `Rebuilt 2026-12-24 in three steps: what you hold, the line it makes, take it with you. A held thing is one card everywhere it is shown.`
+    open_first = @held_card
+    next = `Let a card be lifted and set between two others, so the order of the line is the order on the table. The [mode] of a page's lens shows in the line and could be changed there.`
+    judge = `Somebody who has never seen it can say what Copy will copy.`
   }
   collectibles = {
-    state = `Three stores that do not know each other: spw-cauldron (what was gathered), spw-sigil-collection (marks met), spw-component-collection (kinds of component met, with eleven awards nobody sees).`
+    state = `Three stores that do not know each other: spw-cauldron (what was gathered), spw-sigil-collection (marks met), spw-component-collection (kinds of component met, with eleven awards nobody sees). A held picture now says its name, how it was made and since when, and points at one more.`
     open_first = @collectible_theory
-    direction = `A collectible is a small thing worth keeping: a word, a line, a picture, with where it came from. It is not a point and not a badge.`
+    direction = `A collectible is a small thing worth keeping: a word, a line, a picture, with where it came from. It is not a point and not a badge. It can be handed over in the form it is wanted: [line], [caption], [prompt].`
+    next = `Many pictures have no short name in the list the card reads (public/data/image-tour.json); the title in the sidecar would give them one.`
     waits = `whether the awards wake up or retire (@word_sets)`
   }
+  pivot = {
+    state = `spw.quest/pivot opens on the line's own parts, 2026-12-24. A card's [turn] leads there and /spw/cauldron/?line= leads back.`
+    next = `The same hold on factshift.center: a line brought home from the canvas.`
+    judge = `From a held card to a changed line held again, in four taps.`
+  }
   word_effects = {
-    state = `Not started as a set. Three exist alone: .inlay fills a name with the room's material (services only), one word of a title in the creator's hand (eight pages), living terms that can be gathered.`
-    direction = `Whimsy played straight: a word does what it says. A small set, each tied to a meaning, still at rest, and readable when copied or read aloud.`
+    state = `Seven words that do what they say, on twenty-two pages, 2026-12-24. All still.`
+    open_first = @words_that_do
     never = `an effect that hides letters, changes a line's height, glows, or repeats by itself`
-    judge = `The page reads the same with styles off, with motion reduced and in a screen reader. No line moves when an effect plays. (@typography_packing glyph_room)`
+    next = `Marks with no word yet: ! ? @ ;`
+    waits = `the creator's eye, and whether any of them should move`
   }
   settings_page = {
     state = `Next in line. About 5,700 words, the longest page left.`

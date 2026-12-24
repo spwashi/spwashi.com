@@ -7,9 +7,9 @@
     90
   ],
   "total": [
-    404,
-    1242,
-    1484
+    407,
+    1245,
+    1487
   ],
   "lenses": [
     {
@@ -270,6 +270,17 @@
       "rising": false
     },
     {
+      "key": "?",
+      "counts": [
+        2,
+        11,
+        14
+      ],
+      "example": "?{?remember{rain}}",
+      "route": "/spw/",
+      "rising": false
+    },
+    {
       "key": "^",
       "counts": [
         1,
@@ -278,17 +289,6 @@
       ],
       "example": "^receipt(dec_21){ crossings; lenses }<close>",
       "route": "/now/",
-      "rising": false
-    },
-    {
-      "key": "?",
-      "counts": [
-        1,
-        10,
-        13
-      ],
-      "example": "?{?remember{rain}}",
-      "route": "/spw/",
       "rising": false
     },
     {
@@ -463,9 +463,9 @@
     {
       "key": "word[lens]{body}",
       "counts": [
-        299,
-        654,
-        732
+        301,
+        656,
+        734
       ],
       "example": "practice[organization]{sprint, ledger, rhythm}",
       "route": "/tools/",

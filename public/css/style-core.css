@@ -22,6 +22,7 @@
 @import url('/public/css/typography/base.css') layer(typography);
 @import url('/public/css/typography/context.css') layer(typography);
 @import url('/public/css/typography/typesetting.css') layer(typography);
+@import url('/public/css/typography/words-that-do.css') layer(typography);
 
 @import url('/public/css/grammar/syntax.css') layer(grammar);
 

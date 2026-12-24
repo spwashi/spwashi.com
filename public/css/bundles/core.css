@@ -13276,6 +13276,133 @@ html:is([data-spw-capture-mode="screenshot"], [data-spw-capture-mode="study"])
 }
 }
 
+/* /public/css/typography/words-that-do.css */
+@layer typography {
+/* ==========================================================================
+   typography/words-that-do.css
+   --------------------------------------------------------------------------
+   A word does what it says, in the mark that means it. Seven words, each a
+   class on a span or an em around a word already in the sentence:
+
+     { }   .word-held     the word sits inside its braces
+     ~     .word-open     the letters are left unfilled
+     ^     .word-up       the word climbs off the line
+     ~>    .word-onward   a path leaves the end of the word
+     < >   .word-apart    the letters stand away from each other
+     .     .word-rest     the word lies on its ground
+     [ ]   .word-room     there is a frame around the word
+
+   One to a heading, for a word the sentence leans on, and none in a paragraph
+   that is explaining something. All are still. None changes the height of its
+   line, and the marks are drawn, not written: a copy or a screen reader gets
+   the sentence alone. The set and its places: .spw/caches/words-that-do-2026-12.spw.
+   ========================================================================== */
+
+:where(.word-held, .word-open, .word-up, .word-onward, .word-apart, .word-rest, .word-room) {
+  font-style: inherit;
+}
+
+:is(.word-held, .word-room, .word-onward) {
+  white-space: nowrap;
+}
+
+:is(.word-held, .word-room)::before,
+:is(.word-held, .word-room, .word-onward)::after {
+  font-family: var(--site-mono-font, monospace);
+  font-feature-settings: "calt" 0;
+  font-weight: 500;
+  font-size: 0.92em;
+  letter-spacing: 0;
+  line-height: 0;
+}
+
+/* { held } */
+.word-held::before {
+  content: "{" / "";
+  margin-inline-end: 0.04em;
+  color: var(--grammar-objective-brace-color, hsl(188 58% 32%));
+}
+
+.word-held::after {
+  content: "}" / "";
+  margin-inline-start: 0.04em;
+  color: var(--grammar-subjective-brace-color, hsl(342 48% 36%));
+}
+
+/* ~open: only as an outline where the type is large enough to carry one. */
+@supports (-webkit-text-stroke: 1px currentColor) {
+  html:not([data-spw-high-contrast="on"]) :is(h1, h2, h3) .word-open {
+    -webkit-text-stroke: 0.026em var(--ink, currentColor);
+    -webkit-text-fill-color: transparent;
+    paint-order: stroke;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+}
+
+.word-open::selection {
+  -webkit-text-fill-color: currentColor;
+}
+
+/* ^up */
+.word-up {
+  display: inline-block;
+  rotate: -7deg;
+  translate: 0.02em -0.1em;
+  transform-origin: 0 100%;
+  color: var(--op-integration-color, currentColor);
+}
+
+/* onward ~> */
+.word-onward::after {
+  content: "~>" / "";
+  margin-inline-start: 0.16em;
+  color: var(--op-potential-color, currentColor);
+  font-size: 0.74em;
+}
+
+/* < apart > */
+.word-apart {
+  margin-inline-end: -0.16em;
+  letter-spacing: 0.16em;
+}
+
+/* .rest */
+.word-rest {
+  text-decoration: underline;
+  text-decoration-color: var(--op-ground-color, currentColor);
+  text-decoration-thickness: 0.11em;
+  text-underline-offset: 0.09em;
+}
+
+/* [room] */
+.word-room::before {
+  content: "[" / "";
+  margin-inline-end: 0.06em;
+  color: var(--op-frame-color, currentColor);
+}
+
+.word-room::after {
+  content: "]" / "";
+  margin-inline-start: 0.06em;
+  color: var(--op-frame-color, currentColor);
+}
+
+@media (forced-colors: active) {
+  :is(h1, h2, h3) .word-open {
+    -webkit-text-stroke: 0;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@media print {
+  .word-up {
+    rotate: none;
+    translate: none;
+  }
+}
+}
+
 /* /public/css/grammar/syntax.css */
 @layer grammar {
 /* ==========================================================================

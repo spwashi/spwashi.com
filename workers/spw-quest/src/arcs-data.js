@@ -8,9 +8,9 @@ export const ARCS = Object.freeze({
     90
   ],
   "total": [
-    404,
-    1242,
-    1484
+    407,
+    1245,
+    1487
   ],
   "lenses": [
     {
@@ -271,6 +271,17 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
+      "key": "?",
+      "counts": [
+        2,
+        11,
+        14
+      ],
+      "example": "?{?remember{rain}}",
+      "route": "/spw/",
+      "rising": false
+    },
+    {
       "key": "^",
       "counts": [
         1,
@@ -279,17 +290,6 @@ export const ARCS = Object.freeze({
       ],
       "example": "^receipt(dec_21){ crossings; lenses }<close>",
       "route": "/now/",
-      "rising": false
-    },
-    {
-      "key": "?",
-      "counts": [
-        1,
-        10,
-        13
-      ],
-      "example": "?{?remember{rain}}",
-      "route": "/spw/",
       "rising": false
     },
     {
@@ -464,9 +464,9 @@ export const ARCS = Object.freeze({
     {
       "key": "word[lens]{body}",
       "counts": [
-        299,
-        654,
-        732
+        301,
+        656,
+        734
       ],
       "example": "practice[organization]{sprint, ledger, rhythm}",
       "route": "/tools/",

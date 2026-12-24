@@ -1,0 +1,44 @@
+# Words that do what they say (2026-12-24)
+#
+# operation: cache | fixity: tending
+# Whimsy played straight. A word in a heading does what it says, in the mark
+# that means it, and the sentence still reads the same with styles off.
+
+#>words_that_do_2026_12
+#:cache #!design #!typography #!whimsy
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@styles: ~"../../public/css/typography/words-that-do.css"
+@check: ~"../../scripts/tests/words-that-do.test.mjs"
+@threads: ~"./design-threads-2026-12.spw"
+
+expression = word[mark]{ held & open & up & onward & apart & rest & room }<heading>
+source = "creator, 2026-12-24: whimsical word effects across the site; better Spw-native effects would be appreciated"
+summary = `Seven classes on a word that is already in the sentence. The mark is what the word does, so one rule teaches all of them.`
+
+^"set"{
+  held = `{ } the word sits inside its braces · Small worlds, held in a folio`
+  open = `~ the letters are left unfilled · Guess before you open`
+  up = `^ the word climbs off the line · how pattern talk grows up into evidence talk`
+  onward = `~> a path leaves the end of the word · Agreement Across Distance`
+  apart = `< > the letters stand away from each other · Agreements Between Programs`
+  rest = `. the word lies on its ground · Where Records Rest`
+  room = `[ ] there is a frame around the word · the Right Room`
+}[reg=facet]
+
+^"rules"{
+  where = `one to a heading, on a word the sentence leans on; none in a paragraph`
+  words = `no sentence is rewritten to earn an effect: find the word, or leave the heading alone`
+  still = `none of them moves; a moving one is shown to the creator before it lands`
+  height = `a line with the effect and without it measures the same`
+  marks = `drawn with empty alternative text, so a copy or a screen reader gets the sentence`
+}[reg=facet]
+
+^"open"{
+  unspoken = #[`! an action, pressed`, `? a wonder, with a letter still to come`, `$ a ground showing through: .inlay on /services/ already does this`, `@ a view from one side`, `; words that go down in steps`][reg=set]
+  next = `Each new one is a mark that has no word yet. A second effect for a mark that has one makes the first harder to learn.`
+}[reg=facet]
+
+>>[2026-12-24] cache — thirty words on twenty-two pages; seven effects; heights equal at 1200 and 390.

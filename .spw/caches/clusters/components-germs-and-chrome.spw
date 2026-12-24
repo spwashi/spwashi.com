@@ -54,6 +54,7 @@
 @touch_control_class_2026_09: ~"../touch-control-class-2026-09.spw"
 @wonder_chrome_retune_2026_09: ~"../wonder-chrome-retune-2026-09.spw"  # the 2026-09-19 retune request as sixteen owned lines; wr-001 is the settings register squeeze, landed
 @design_threads_2026_12: ~"../design-threads-2026-12.spw"  # cache: every open piece of design work, the file to begin in, what would judge it, the traps, and what waits on the creator
+@words_that_do_2026_12: ~"../words-that-do-2026-12.spw"  # cache: seven words that do what they say, each in its mark; where they may go and which marks have no word yet
 
 operation = "align"
 fixity = "tending"
