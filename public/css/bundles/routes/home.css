@@ -560,6 +560,7 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
   grid-template-areas:
     "masthead"
     "tree"
+    "doors"
     "rooms"
     "hook"
     "motifs"
@@ -581,6 +582,7 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
 
 :where([data-spw-feature="home-kernel-entry"] .home-masthead) { grid-area: masthead; }
 :where([data-spw-feature="home-kernel-entry"] .paper-tree) { grid-area: tree; }
+:where([data-spw-feature="home-kernel-entry"]) .home-hero-copy > .wonder-doors { grid-area: doors; }
 :where([data-spw-feature="home-kernel-entry"] .home-rooms) {
   grid-area: rooms;
   container: home-rooms / inline-size;
@@ -926,6 +928,7 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
     grid-template-columns: minmax(22rem, 0.9fr) minmax(16rem, 1fr);
     grid-template-areas:
       "masthead tree"
+      "doors doors"
       "rooms hook"
       "motifs motifs"
       "reasons reasons"
@@ -941,9 +944,10 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
      beside the plate and the folio, with the working lens beneath those two. */
   :where([data-spw-feature="home-kernel-entry"] .home-hero-grid) {
     grid-template-columns: minmax(24rem, 0.92fr) minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: auto auto auto 1fr;
     grid-template-areas:
       "masthead tree"
+      "doors doors"
       "rooms rail"
       "rooms hook"
       "motifs motifs"

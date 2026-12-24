@@ -26,6 +26,7 @@
 <html lang="en">
 <head>
     <spw-site-head></spw-site-head>
+    <link rel="stylesheet" href="/public/css/components/wonder-doors.css">
     <link rel="stylesheet" href="/public/css/routes/regional-remixes.css">
     <link rel="stylesheet" href="/public/css/routes/grown-lines.css">
 </head>
@@ -141,6 +142,27 @@
                 </div>
             </div>
 
+            <section class="wonder-doors" id="wonder-doors" aria-labelledby="wonder-doors-title" data-spw-role="routing" data-spw-region="wide">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#wonder-doors" data-spw-operator="wonder">?[guess]{open}</a>
+                    <h2 id="wonder-doors-title">Guess before you open</h2>
+                </header>
+                <ul class="wonder-doors__row" role="list">
+                    <li><details class="wonder-door">
+                        <summary><span class="wonder-door__question">How many ways can a door open?</span><span class="wonder-door__picture"><img src="/public/images/assets/illustrations/region-hook-folded-aperture-display.webp" width="840" height="560" alt="" loading="lazy" decoding="async"></span></summary>
+                        <div class="wonder-door__inside"><blockquote cite="/spw/voice/">Because the room remembered us, the door opened quietly.</blockquote><a class="wonder-door__way" href="/spw/voice/">Go in: Voice</a></div>
+                    </details></li>
+                    <li><details class="wonder-door">
+                        <summary><span class="wonder-door__question">What does a bean give the bed?</span><span class="wonder-door__picture"><picture><source type="image/avif" srcset="/public/images/assets/folios/folio-bean-green-tale-lore-thumb.avif 200w, /public/images/assets/folios/folio-bean-green-tale-lore-display.avif 400w" sizes="(min-width: 60rem) 20rem, 92vw"><img src="/public/images/assets/folios/folio-bean-green-tale-lore-display.webp" srcset="/public/images/assets/folios/folio-bean-green-tale-lore-thumb.webp 200w, /public/images/assets/folios/folio-bean-green-tale-lore-display.webp 400w" sizes="(min-width: 60rem) 20rem, 92vw" width="400" height="512" alt="" loading="lazy" decoding="async"></picture></span></summary>
+                        <div class="wonder-door__inside"><blockquote cite="/recipes/garden/">Many legumes host rhizobia in root nodules. The plant trades carbon for fixed nitrogen.</blockquote><a class="wonder-door__way" href="/recipes/garden/">Go in: The garden</a></div>
+                    </details></li>
+                    <li><details class="wonder-door">
+                        <summary><span class="wonder-door__question">What must you keep when you simplify?</span><span class="wonder-door__picture"><picture><source type="image/avif" srcset="/public/images/assets/panels/panel-teal-spiral-arch-thumb.avif 256w, /public/images/assets/panels/panel-teal-spiral-arch-display.avif 512w" sizes="(min-width: 60rem) 20rem, 92vw"><img src="/public/images/assets/panels/panel-teal-spiral-arch-display.webp" srcset="/public/images/assets/panels/panel-teal-spiral-arch-thumb.webp 256w, /public/images/assets/panels/panel-teal-spiral-arch-display.webp 512w" sizes="(min-width: 60rem) 20rem, 92vw" width="512" height="405" alt="" loading="lazy" decoding="async"></picture></span></summary>
+                        <div class="wonder-door__inside"><blockquote cite="/spw/cauldron/">Integration by parts is a public example of the same structural move: expose the handoff, preserve the boundary term, and move the active differential burden.</blockquote><a class="wonder-door__way" href="/spw/cauldron/">Go in: The cauldron</a></div>
+                    </details></li>
+                </ul>
+            </section><!-- /wonder-doors -->
+
             <aside class="spw-panel" id="working-questions" aria-labelledby="working-questions-title">
                 <h2 id="working-questions-title">Put a method to work</h2>
                 <p>Choose a question. Try a method, keep what you learn, then decide whether to develop it with me.</p>
@@ -214,6 +236,8 @@
                             <a class="spw-chip" data-spw-handle="true" href="/topics/search/" data-spw-operator="wonder" data-spw-action="inspect" data-spw-token="?search_rediscovery">Search the atlas</a>
                             <a class="spw-chip" data-spw-handle="true" href="/topics/mental-health/" data-spw-operator="potential" data-spw-action="explore" data-spw-token="~mental_health">Mental health</a>
                             <a class="spw-chip" data-spw-handle="true" href="/topics/nutrition/" data-spw-operator="potential" data-spw-action="explore" data-spw-token="~nutrition">Nutrition</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/recipes/garden/" data-spw-operator="potential" data-spw-token="~garden">Garden and soil</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/spw/voice/" data-spw-operator="potential" data-spw-token="~voice">Voice and sentences</a>
                             <a class="spw-chip" data-spw-handle="true" href="/topics/math/trigonometry/#unit-circle-lab" data-spw-operator="value" data-spw-action="materialize" data-spw-token="*trigonometry">Unit circle lab</a>
                             <a class="spw-chip" data-spw-handle="true" href="/topics/math/calculus/#calculus-lab" data-spw-operator="value" data-spw-action="materialize" data-spw-token="*calculus">Calculus lab</a>
                             <a class="spw-chip" data-spw-handle="true" href="/topics/math/differential-equations/#slope-field-lab" data-spw-operator="value" data-spw-action="materialize" data-spw-token="*differential_equations">Slope field lab</a>
@@ -232,6 +256,7 @@
                             <a class="spw-chip" data-spw-handle="true" href="/topics/film/" data-spw-operator="value" data-spw-action="materialize" data-spw-token="*film_education">Film education</a>
                             <a class="spw-chip" data-spw-handle="true" href="/topics/film/scene-composition/" data-spw-operator="perspective" data-spw-token="@scene_beds">Compose a scene</a>
                             <a class="spw-chip" data-spw-handle="true" href="/recipes/" data-spw-operator="integration" data-spw-action="publish" data-spw-token="^recipes">Recipes</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/recipes/pantry/" data-spw-operator="integration" data-spw-token="^pantry">The pantry</a>
                             <a class="spw-chip" data-spw-handle="true" href="/design/website/" data-spw-operator="concept-edge" data-spw-action="show" data-spw-token="&gt;website">Website design</a>
                             <a class="spw-chip" data-spw-handle="true" href="/design/" data-spw-operator="frame" data-spw-action="address" data-spw-token="#&gt;design_hub">Design worktable</a>
                             <a class="spw-chip" data-spw-handle="true" href="/design/folios/" data-spw-operator="value" data-spw-action="materialize" data-spw-token="*folio_archive">Folio archive</a>
@@ -245,6 +270,8 @@
                         <h2 id="topic-lane-current-title">Follow the work</h2>
                         <div class="frame-operators" role="group" aria-label="Follow the work routes">
                             <a class="spw-chip" data-spw-handle="true" href="/now/" data-spw-operator="substrate" data-spw-action="support" data-spw-token="$current_sprint">Latest dispatch</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/spw/changes/" data-spw-operator="frame" data-spw-token="#&gt;spw_changes">How Spw changes</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/about/direction/" data-spw-operator="perspective" data-spw-token="@direction">Where it is going</a>
                             <a class="spw-chip" data-spw-handle="true" href="/cards/" data-spw-operator="integration" data-spw-token="^proof_cards">Proof cards</a>
                             <a class="spw-chip" data-spw-handle="true" href="/membership/" data-spw-operator="frame" data-spw-action="address" data-spw-token="#&gt;membership">Membership</a>
                             <a class="spw-chip" data-spw-handle="true" href="/research/" data-spw-operator="wonder" data-spw-action="inspect" data-spw-token="?research">Research notes</a>

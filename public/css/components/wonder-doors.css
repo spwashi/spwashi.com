@@ -1,0 +1,136 @@
+/* wonder-doors.css
+ * Scope: .wonder-doors, a row of questions a reader can guess at.
+ * Each door is a native <details>. Shut, it shows a question and a picture.
+ * Open, the picture drops to a sliver and a line from the room takes its
+ * place at the same height, so the page holds still. No script, no motion.
+ * scripts/tests/wonder-doors.test.mjs checks each answer against its room.
+ */
+/* routes, because systems/ sets every image in main to its natural height. */
+@layer routes {
+  .wonder-doors {
+    --door-height: 12rem;
+    --door-sliver: 2.25rem;
+    --door-min: 15rem;
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+  }
+
+  /* Inside another frame the row is a passage, not a second card. */
+  .wonder-doors:not(.spw-frame) {
+    border: 0;
+  }
+
+  /* Services deals its frames out by thirds; the doors take the whole table. */
+  body[data-spw-surface="services"] .spw-frame.wonder-doors {
+    grid-column: 1 / -1;
+  }
+
+  /* Beside a tall picture the row keeps three across in a narrower column. */
+  .topic-hero-copy > .wonder-doors {
+    --door-height: 9.5rem;
+    --door-min: 10.5rem;
+    --door-question: 1rem;
+  }
+
+  .wonder-doors__row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--door-min)), 1fr));
+    gap: var(--space-md, 1rem);
+    align-items: start;
+    max-inline-size: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wonder-doors__row > li {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .wonder-door {
+    overflow: clip;
+    border: 1px solid color-mix(in oklab, currentColor 24%, transparent);
+    border-radius: 0.6rem;
+    background: var(--surface-strong, var(--surface, Canvas));
+  }
+
+  .wonder-door > summary {
+    display: grid;
+    grid-template-rows: minmax(4.1rem, auto) auto;
+  }
+
+  .wonder-door__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    font-family: var(--font-display, var(--font-serif, Georgia, serif));
+    font-size: var(--door-question, 1.12rem);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  /* The sign turns over with the door. */
+  .wonder-door__question::after {
+    content: "+" / "";
+    flex: none;
+    font-family: var(--font-mono, monospace);
+    font-size: 1.1rem;
+    opacity: 0.7;
+  }
+
+  .wonder-door[open] .wonder-door__question::after {
+    content: "\2212" / "";
+  }
+
+  .wonder-door__picture img {
+    display: block;
+    inline-size: 100%;
+    block-size: var(--door-height);
+    object-fit: cover;
+    object-position: var(--door-look, 50% 50%);
+  }
+
+  .wonder-door[open] .wonder-door__picture img {
+    block-size: var(--door-sliver);
+  }
+
+  .wonder-door > summary:hover .wonder-door__question {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .wonder-door > summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+
+  .wonder-door__inside {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+    box-sizing: border-box;
+    min-block-size: calc(var(--door-height) - var(--door-sliver));
+    padding: 0.7rem 0.85rem 0.5rem;
+  }
+
+  .wonder-door__inside :is(blockquote, p) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 1rem;
+    line-height: 1.42;
+  }
+
+  .wonder-door__way {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    font-weight: 600;
+  }
+}

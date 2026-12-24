@@ -26,6 +26,7 @@
 <html lang="en">
 <head>
     <spw-site-head></spw-site-head>
+    <link rel="stylesheet" href="/public/css/components/wonder-doors.css">
 </head>
 <body data-spw-features="operators navigator console route-discovery" data-spw-surface="play"
     data-spw-stylesheet-mode="scoped" data-spw-hydration="static" data-spw-display-layer="reader" data-spw-capture-mode="default" data-spw-route-family="editorial playfield live" data-spw-context="play" data-spw-wonder="projection resonance consequence" data-spw-page-family="playfield" data-spw-page-modes="read play explore compare live" data-spw-page-seed="page_play_play" data-spw-page-role="play-register" data-spw-layout="wide" data-spw-related-routes="/|/about/|/topics/|/topics/search/|/topics/software/|/blog/|/contact/|/tools/|/tools/character-sheet/|/tools/midjourney/|/settings/|/play/rpg-wednesday/|/play/rpg-wednesday/library/|/play/rpg-wednesday/sessions/|/rpg/">
@@ -122,6 +123,27 @@
                         <a class="spw-chip" data-spw-handle="true" href="/topics/" data-spw-operator="wonder" data-spw-action="inspect" data-spw-semantic-expression="?topics{kin}<learn>" aria-label="Open Topics when a session wants a domain">Topics atlas</a>
                     </nav>
                 </section>
+                <section class="wonder-doors" id="wonder-doors" aria-labelledby="wonder-doors-title" data-spw-role="routing" data-spw-region="wide">
+                    <header class="frame-heading" data-spw-slot="header">
+                        <a class="frame-sigil" href="#wonder-doors" data-spw-operator="wonder">?[guess]{open}</a>
+                        <h2 id="wonder-doors-title">Guess before you open</h2>
+                    </header>
+                    <ul class="wonder-doors__row" role="list">
+                        <li><details class="wonder-door">
+                            <summary><span class="wonder-door__question">A pie-carrier has one job. What is it?</span><span class="wonder-door__picture"><picture><source type="image/avif" srcset="/public/images/assets/panels/panel-wabo-pie-zzz-face-thumb.avif 205w, /public/images/assets/panels/panel-wabo-pie-zzz-face-display.avif 409w" sizes="(min-width: 60rem) 20rem, 92vw"><img src="/public/images/assets/panels/panel-wabo-pie-zzz-face-display.webp" srcset="/public/images/assets/panels/panel-wabo-pie-zzz-face-thumb.webp 205w, /public/images/assets/panels/panel-wabo-pie-zzz-face-display.webp 409w" sizes="(min-width: 60rem) 20rem, 92vw" width="409" height="512" alt="" loading="lazy" decoding="async" style="--door-look:50% 20%"></picture></span></summary>
+                            <div class="wonder-door__inside"><blockquote cite="/rpg/story/">WAPboy has one job: do not spill 1pi. Easy, except WAPboy is an abstract drawing who dreams in actors.</blockquote><a class="wonder-door__way" href="/rpg/story/">Go in: The story so far</a></div>
+                        </details></li>
+                        <li><details class="wonder-door">
+                            <summary><span class="wonder-door__question">What happens to a pet after 314 days?</span><span class="wonder-door__picture"><picture><source type="image/avif" srcset="/public/images/assets/panels/panel-dark-orb-two-pink-dots-thumb.avif 256w, /public/images/assets/panels/panel-dark-orb-two-pink-dots-display.avif 512w" sizes="(min-width: 60rem) 20rem, 92vw"><img src="/public/images/assets/panels/panel-dark-orb-two-pink-dots-display.webp" srcset="/public/images/assets/panels/panel-dark-orb-two-pink-dots-thumb.webp 256w, /public/images/assets/panels/panel-dark-orb-two-pink-dots-display.webp 512w" sizes="(min-width: 60rem) 20rem, 92vw" width="512" height="405" alt="" loading="lazy" decoding="async"></picture></span></summary>
+                            <div class="wonder-door__inside"><blockquote cite="/rpg/week/">At 314 days the group pet has popped and wears outfits.</blockquote><a class="wonder-door__way" href="/rpg/week/">Go in: A week at the table</a></div>
+                        </details></li>
+                        <li><details class="wonder-door">
+                            <summary><span class="wonder-door__question">When does a joke become a rule of the world?</span><span class="wonder-door__picture"><picture><source type="image/avif" srcset="/public/images/assets/folios/folio-honk-bazongas-graph-paper-thumb.avif 256w, /public/images/assets/folios/folio-honk-bazongas-graph-paper-display.avif 512w" sizes="(min-width: 60rem) 20rem, 92vw"><img src="/public/images/assets/folios/folio-honk-bazongas-graph-paper-display.webp" srcset="/public/images/assets/folios/folio-honk-bazongas-graph-paper-thumb.webp 256w, /public/images/assets/folios/folio-honk-bazongas-graph-paper-display.webp 512w" sizes="(min-width: 60rem) 20rem, 92vw" width="512" height="403" alt="" loading="lazy" decoding="async"></picture></span></summary>
+                            <div class="wonder-door__inside"><blockquote cite="/rpg/forge/">A concept becomes RPG Wednesday canon when it survives use: the table repeats it, a collaborator can cite it, or it produces a better scene, prop, dream, card, or shared play artifact.</blockquote><a class="wonder-door__way" href="/rpg/forge/">Go in: The forge</a></div>
+                        </details></li>
+                    </ul>
+                </section><!-- /wonder-doors -->
+
                 <nav class="spw-page-landmarks" aria-label="Rooms on this page" data-spw-feature="page-landmarks" data-spw-anatomy="navigation" data-spw-vocabulary="webpage">
                     <p class="spw-page-landmarks__kicker">Seats at this table</p>
                     <ol>
@@ -270,6 +292,10 @@
                     <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/library/" data-spw-operator="frame" data-spw-sigil="#&gt;town_library" data-spw-action="address">#&gt;town_library</a>
                     <a class="spw-chip" data-spw-handle="true" href="#transition-quests" data-spw-operator="integration" data-spw-action="publish">^transition_quests</a>
                     <a class="spw-chip" data-spw-handle="true" href="/rpg/" data-spw-operator="potential" data-spw-action="explore">~rpg_portal</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/rpg/story/" data-spw-operator="potential">~story</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/rpg/week/" data-spw-operator="perspective">@table_week</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/rpg/forge/" data-spw-operator="action">!forge</a>
+                    <a class="spw-chip" data-spw-handle="true" href="/rpg/studio/" data-spw-operator="value">*studio</a>
                     <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/sessions/" data-spw-operator="perspective" data-spw-action="enter">@sessions</a>
                     <a class="spw-chip" data-spw-handle="true" href="/tools/character-sheet/" data-spw-operator="perspective" data-spw-action="enter">@character_sheet</a>
                     <a class="spw-chip" data-spw-handle="true" href="/tools/midjourney/" data-spw-operator="potential" data-spw-action="explore">~midjourney_bench</a>
@@ -597,7 +623,7 @@
                     <a class="frame-sigil" href="#wonder-kin" data-spw-operator="wonder">?[same_questions]</a>
                     <h2 id="wonder-kin-title">Same Questions, Other Rooms</h2>
                 </header>
-                <p data-spw-textual-role="note" data-spw-copy-depth="normal">Play asks what points elsewhere (point), what responds (respond), and what follows (follow). Each chip names the room and, in brackets, which of those it shares; the kitchen shares all three.</p>
+                <p data-spw-textual-role="note" data-spw-copy-depth="normal">In brackets, what each room shares with this one: it points elsewhere, it responds, or something follows.</p>
                 <nav class="frame-operators" aria-labelledby="wonder-kin-title">
                     <a class="spw-chip" data-spw-handle="true" href="/recipes/" data-spw-operator="concept-edge" data-spw-wonder="projection resonance consequence" title="what points elsewhere · what responds · what follows. Material practice that teaches composition the way a session does.">&gt;recipes[point.respond.follow]</a>
                     <a class="spw-chip" data-spw-handle="true" href="/topics/craft/" data-spw-operator="concept-edge" data-spw-wonder="projection resonance" title="what points elsewhere · what responds. Residue, pressure, motif, then public memory: a session loop for authors.">&gt;craft[point.respond]</a>
