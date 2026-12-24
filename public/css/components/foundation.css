@@ -216,7 +216,8 @@
     border-color var(--component-transition-fast, 120ms ease);
 }
 
-:where(.spw-card, .frame-card, .spw-chip):active {
+/* A card that holds links stays still: the link is what travels. */
+:where(.spw-card, .frame-card, .spw-chip):where(:not(:has(a[href], button, summary, [role="button"]))):active {
   transform: scale(0.984);
 }
 

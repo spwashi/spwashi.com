@@ -320,3 +320,43 @@ html[data-spw-reduce-motion="on"] {
   outline: 1px dashed color-mix(in srgb, var(--spw-image-lens-accent) 30%, transparent);
   outline-offset: 3px;
 }
+
+/* A tag over a picture's corner: carry this scan or render into a packet.
+   Placed and removed by public/js/interface/picture-door.js; never in the flow. */
+.picture-door {
+  position: absolute;
+  z-index: 3;
+  inset-block-end: calc(var(--door-bottom, 0px) + .5rem);
+  inset-inline-end: calc(var(--door-right, 0px) + .5rem);
+  display: inline-grid;
+  align-items: center;
+  min-block-size: 2rem;
+  padding: .3rem .7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-strong);
+  color: var(--ink-strong);
+  font: 600 var(--text-size-sm) / 1.2 var(--site-editorial-font, "Newsreader", Georgia, serif);
+  text-decoration: none;
+}
+
+.picture-door:is(:hover, :focus-visible) {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+figure:has(> .picture-door) {
+  position: relative;
+}
+
+@media (pointer: coarse) {
+  .picture-door {
+    min-block-size: 2.75rem;
+  }
+}
+
+@media print {
+  .picture-door {
+    display: none;
+  }
+}

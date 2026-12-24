@@ -16596,7 +16596,8 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
     border-color var(--component-transition-fast, 120ms ease);
 }
 
-:where(.spw-card, .frame-card, .spw-chip):active {
+/* A card that holds links stays still: the link is what travels. */
+:where(.spw-card, .frame-card, .spw-chip):where(:not(:has(a[href], button, summary, [role="button"]))):active {
   transform: scale(0.984);
 }
 
@@ -25625,8 +25626,11 @@ html[data-spw-anatomy-theme-link*="semantics"] {
     0 0 0 2px color-mix(in srgb, var(--gesture-anatomy-accent) 10%, transparent);
 }
 
-:where([data-spw-gesture="armed"]) {
+:where([data-spw-gesture="armed"]:not(:has(a[href], button, summary, [role="button"]))) {
   transform: scale(var(--spw-armed-scale, 1.01));
+}
+
+:where([data-spw-gesture="armed"]) {
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--gesture-anatomy-accent) 30%, transparent),
     0 0 0 3px color-mix(in srgb, var(--gesture-anatomy-accent) 12%, transparent);
@@ -30299,6 +30303,46 @@ html[data-spw-reduce-motion="on"] {
 :where(html[data-spw-microinteraction-pulse="discover"]) :where([data-spw-image-lens-active]) {
   outline: 1px dashed color-mix(in srgb, var(--spw-image-lens-accent) 30%, transparent);
   outline-offset: 3px;
+}
+
+/* A tag over a picture's corner: carry this scan or render into a packet.
+   Placed and removed by public/js/interface/picture-door.js; never in the flow. */
+.picture-door {
+  position: absolute;
+  z-index: 3;
+  inset-block-end: calc(var(--door-bottom, 0px) + .5rem);
+  inset-inline-end: calc(var(--door-right, 0px) + .5rem);
+  display: inline-grid;
+  align-items: center;
+  min-block-size: 2rem;
+  padding: .3rem .7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-strong);
+  color: var(--ink-strong);
+  font: 600 var(--text-size-sm) / 1.2 var(--site-editorial-font, "Newsreader", Georgia, serif);
+  text-decoration: none;
+}
+
+.picture-door:is(:hover, :focus-visible) {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+figure:has(> .picture-door) {
+  position: relative;
+}
+
+@media (pointer: coarse) {
+  .picture-door {
+    min-block-size: 2.75rem;
+  }
+}
+
+@media print {
+  .picture-door {
+    display: none;
+  }
 }
 }
 
@@ -39899,13 +39943,31 @@ html[data-spw-dimensional-breadcrumbs="on"] .spw-spell-path .spw-spell-meaning {
   .spw-delimiter,
   :where(a, button, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(:is(.site-header, body > header) nav a, .spw-section-handle-shell button)
 ):not(.spw-chip):not(.frame-sigil):not(.spec-pill):not(.spw-component-tag):not(.spw-guide-chip):not(:where(.header-brand > a)) {
-  min-height: auto;
+  min-height: var(--handle-inline-tap, auto);
   padding-inline: var(--handle-pad-inline-inline);
   padding-block: var(--handle-pad-block-inline);
   border-color: transparent;
   background: transparent;
   border-radius: var(--handle-radius-tight);
   box-shadow: none;
+}
+
+/* A link standing in a row of links, or ending a card, is not prose either. The
+   rule above wins over the components that size these for a finger, so it reads
+   the size from here, for fingers only. */
+@media (pointer: coarse) {
+  :where(.card-sub-links, .ref-links, .plan-links, .home-quick-start__links) > a,
+  :where(.topic-reference-card, .math-lens-card) > a {
+    display: inline-flex;
+    align-items: center;
+    --handle-inline-tap: 2.25rem;
+    min-block-size: var(--handle-inline-tap);
+  }
+
+  :where(.spw-panel, .topic-reference-card) > h3 > a {
+    display: inline-block;
+    padding-block: .3rem;
+  }
 }
 
 /* The home mark and Search share the menu's tap height. Neither sits in prose. */

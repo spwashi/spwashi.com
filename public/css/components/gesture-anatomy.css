@@ -372,8 +372,11 @@ html[data-spw-anatomy-theme-link*="semantics"] {
     0 0 0 2px color-mix(in srgb, var(--gesture-anatomy-accent) 10%, transparent);
 }
 
-:where([data-spw-gesture="armed"]) {
+:where([data-spw-gesture="armed"]:not(:has(a[href], button, summary, [role="button"]))) {
   transform: scale(var(--spw-armed-scale, 1.01));
+}
+
+:where([data-spw-gesture="armed"]) {
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--gesture-anatomy-accent) 30%, transparent),
     0 0 0 3px color-mix(in srgb, var(--gesture-anatomy-accent) 12%, transparent);

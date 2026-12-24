@@ -170,13 +170,31 @@
   .spw-delimiter,
   :where(a, button, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(:is(.site-header, body > header) nav a, .spw-section-handle-shell button)
 ):not(.spw-chip):not(.frame-sigil):not(.spec-pill):not(.spw-component-tag):not(.spw-guide-chip):not(:where(.header-brand > a)) {
-  min-height: auto;
+  min-height: var(--handle-inline-tap, auto);
   padding-inline: var(--handle-pad-inline-inline);
   padding-block: var(--handle-pad-block-inline);
   border-color: transparent;
   background: transparent;
   border-radius: var(--handle-radius-tight);
   box-shadow: none;
+}
+
+/* A link standing in a row of links, or ending a card, is not prose either. The
+   rule above wins over the components that size these for a finger, so it reads
+   the size from here, for fingers only. */
+@media (pointer: coarse) {
+  :where(.card-sub-links, .ref-links, .plan-links, .home-quick-start__links) > a,
+  :where(.topic-reference-card, .math-lens-card) > a {
+    display: inline-flex;
+    align-items: center;
+    --handle-inline-tap: 2.25rem;
+    min-block-size: var(--handle-inline-tap);
+  }
+
+  :where(.spw-panel, .topic-reference-card) > h3 > a {
+    display: inline-block;
+    padding-block: .3rem;
+  }
 }
 
 /* The home mark and Search share the menu's tap height. Neither sits in prose. */

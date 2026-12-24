@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import test from 'node:test';
@@ -1013,4 +1014,33 @@ test('settings apply stays off the UI module graph', async () => {
 
 test('a missing address gets the site\'s own page, so 404.html ships', () => {
   assert.ok(SITE_ROOT_FILES.includes('404.html'));
+});
+
+/* A repeated id sends a label to the wrong field and a link to the wrong place. */
+test('no page gives two things the same id', async () => {
+  const pages = execFileSync('git', ['ls-files', '*.html'], { cwd: ROOT, encoding: 'utf8' })
+    .split('\n').filter((page) => page && !/^(?:public|scripts|\.)/.test(page));
+  const repeated = await Promise.all(pages.map(async (page) => {
+    const markup = (await readFile(path.join(ROOT, page), 'utf8')).replace(/<!--[\s\S]*?-->|<(script|template)\b[\s\S]*?<\/\1>/g, '');
+    const ids = [...markup.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id);
+    return ids.filter((id, at) => ids.indexOf(id) !== at).map((id) => `${page}#${id}`);
+  }));
+  assert.deepEqual(repeated.flat(), []);
+});
+
+/* gesture-anatomy.css#contact: travel is on the electrode, not the room. A pressed
+   section that scales slides its own links out from under the pointer. */
+test('nothing that can hold a link shrinks when it is pressed', async () => {
+  const sheets = execFileSync('git', ['ls-files', 'public/css/*.css'], { cwd: ROOT, encoding: 'utf8' })
+    .split('\n').filter((sheet) => sheet && !sheet.includes('/bundles/'));
+  const sliding = [];
+  for (const sheet of sheets) {
+    const css = (await readFile(path.join(ROOT, sheet), 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const [, selector, body] of css.matchAll(/([^{};]*:active[^{};]*)\{([^{}]*)\}/g)) {
+      const scales = /(?:transform|scale)\s*:[^;]*\bscale\(/.test(body);
+      const room = /\[data-spw-operator\][,)]|(?<![\w-])\.(?:frame-card|spw-card|spw-frame|spw-panel)[,)]/.test(selector);
+      if (scales && room && !selector.includes(':has(')) sliding.push(`${sheet}: ${selector.trim().slice(0, 90)}`);
+    }
+  }
+  assert.deepEqual(sliding, []);
 });
