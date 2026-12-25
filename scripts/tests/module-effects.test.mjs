@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import { partName, partsAwake } from '../../public/js/runtime/page/part-walk.js';
 import {
   MODULE_EFFECTS_CONTRACT,
   SPW_MODULE_EXPORT,
+  partsAwakeLine,
 } from '../../public/js/runtime/arrival/module-effects.js';
 
 // Dataset and inline style that count each write, like a browser's mutation records.
@@ -101,4 +103,27 @@ test('without a shell mark, module-effects keeps the ledger and draws nothing', 
   } finally {
     cleanup();
   }
+});
+
+test('the footer counts the parts awake in plain words', () => {
+  assert.equal(partsAwakeLine(1), '1 part of this page is awake.');
+  assert.equal(partsAwakeLine(31), '31 parts of this page are awake.');
+  assert.equal(partName('attention-section-handle'), 'attention section handle');
+});
+
+test('a walk takes the parts in reading order, each once with all its places, then the ones on the whole page', () => {
+  const place = (order) => ({ order, isConnected: true, matches: (selector) => selector === '*', compareDocumentPosition: (other) => (other.order > order ? 4 : 2) });
+  const [top, middle, low] = [1, 2, 3].map(place);
+  const { placed, whole } = partsAwake([
+    { status: 'mounted', id: 'b:1', baseId: 'b', describes: 'b[line]', root: low },
+    { status: 'mounted', id: 'b:2', baseId: 'b', root: middle },
+    { status: 'mounted', id: 'a', root: top },
+    { status: 'mounted', id: 'c', root: null },
+    { status: 'mounted', id: 'e', root: null, updates: ['flourish:data-spw-charge'] },
+    { status: 'failed', id: 'd', root: top },
+  ], (selector) => (selector === '[data-spw-charge]' ? [low] : []));
+  assert.deepEqual(placed.map((part) => part.id), ['a', 'b', 'e'], 'a part with no element is found by what it wrote');
+  assert.deepEqual(placed[1].places, [middle, low]);
+  assert.equal(placed[1].line, 'b[line]');
+  assert.deepEqual(whole.map((part) => part.id), ['c']);
 });

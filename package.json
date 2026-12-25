@@ -155,6 +155,7 @@
     "comb": "node scripts/comb.mjs",
     "plans:twinkle": "node scripts/plan-twinkle.mjs",
     "plans:index:check": "node scripts/maintain-plan-directory-indexes.mjs --check",
+    "audit:unread-properties": "node scripts/audit-unread-properties.mjs",
     "audit:plans": "node scripts/audit-plans.mjs",
     "audit:spw-tree": "node scripts/audit-spw-tree.mjs",
     "tending:queue": "node scripts/tending-queue.mjs",

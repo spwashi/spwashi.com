@@ -1047,6 +1047,7 @@ async function mountDefinition(def, ctx, root = null, index = 0, loaded = null) 
     effectiveWhen,
     reason,
     consequence: describeMountConsequence(def),
+    selector: def.selector || null,
     describes: def.describes || null,
     describesContract: parseModuleDescribes(def.describes),
     updates: normalizeModuleUpdates(def.updates),

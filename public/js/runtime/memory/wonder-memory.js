@@ -186,7 +186,6 @@ function clearRootState(root) {
     root.style.removeProperty('--wonder-accent-color');
     root.style.removeProperty('--delight-color');
     root.style.removeProperty('--spw-wonder-memory-color');
-    root.style.removeProperty('--spw-wonder-memory-alt-color');
     root.style.removeProperty('--field-balance');
 }
 
@@ -266,7 +265,6 @@ export function applyWonderMemoryState(root = document) {
     host.style.setProperty('--wonder-accent-color', primary);
     host.style.setProperty('--delight-color', secondary);
     host.style.setProperty('--spw-wonder-memory-color', primary);
-    host.style.setProperty('--spw-wonder-memory-alt-color', secondary);
     host.style.setProperty('--field-balance', computeWonderFieldBalance({
         strength: decayedStrength,
         signalCount: recent.tokens.length,
@@ -306,7 +304,6 @@ export const SPW_WONDER_MEMORY_CONTRACT = Object.freeze({
         '--wonder-accent-color',
         '--delight-color',
         '--spw-wonder-memory-color',
-        '--spw-wonder-memory-alt-color',
         '--field-balance',
     ]),
     portableUse:

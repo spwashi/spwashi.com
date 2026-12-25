@@ -4,7 +4,8 @@
 // after idle turns the #>spwashi mark a notch, like a spool, and pays out one
 // stitch beneath it. When mounts go quiet the thread runs out, fades, and the
 // mark finishes its turn. One small element carries the cue; the root keeps
-// only the ledger of side-effect scopes, written when it grows.
+// only the ledger of side-effect scopes, written when it grows. The footer says
+// how many parts are awake and offers a walk through them (page/part-walk.js).
 //
 // Look: ornament/module-arrival.css.
 
@@ -46,24 +47,16 @@ const cancelFrame = (id) => (typeof window.cancelAnimationFrame === 'function'
   ? window.cancelAnimationFrame(id)
   : window.clearTimeout(id));
 
-function summarizeLoadStory(modules, scopes, latestId = '') {
-  const count = modules.size;
-  const scopeList = [...scopes].sort().slice(0, 4).join(', ');
-  const parts = [`${count} module${count === 1 ? '' : 's'} awake`];
-  if (latestId) parts.push(`latest: ${latestId}`);
-  if (scopeList) parts.push(`scopes: ${scopeList}${scopes.size > 4 ? ', …' : ''}`);
-  return parts.join(' · ');
-}
+/** The footer's line: how many parts are awake, said the way a person would. */
+export const partsAwakeLine = (count) => `${count} part${count === 1 ? '' : 's'} of this page ${count === 1 ? 'is' : 'are'} awake.`;
 
 function createModuleEffectsInstance(ctx, doc) {
   const html = doc.documentElement;
   const spool = doc.querySelector(SPOOL_SELECTOR);
-  const initialSpoolTitle = spool?.getAttribute?.('title') ?? spool?.title ?? '';
   const presenceNodes = [...(doc.querySelectorAll?.('.site-footer__runtime-copy') || [])];
   const initialPresenceCopy = presenceNodes.map((node) => node.textContent || '');
   const scopes = new Set();
   const mountedModules = new Set();
-  let latestModuleId = '';
   let stitches = 0;
   let turn = 0;
   let pending = 0;
@@ -74,14 +67,25 @@ function createModuleEffectsInstance(ctx, doc) {
     writeDatasetValue(html, 'spwModuleEffectsActive', scopes.size ? [...scopes].sort() : null);
   };
 
+  const walk = (event) => {
+    const button = event.currentTarget;
+    import('/public/js/runtime/page/part-walk.js')
+      .then(({ startPartWalk }) => startPartWalk(ctx.registry, button))
+      .catch(() => { button.hidden = true; });
+  };
+
   const syncPresenceStory = () => {
-    if (!mountedModules.size && !scopes.size) return;
-    const story = summarizeLoadStory(mountedModules, scopes, latestModuleId);
-    if (spool) {
-      spool.title = initialSpoolTitle ? `${initialSpoolTitle} — ${story}` : `#>spwashi · ${story}`;
-    }
+    if (!mountedModules.size) return;
     for (const node of presenceNodes) {
-      node.textContent = story;
+      let button = node.querySelector('button');
+      if (!button) {
+        button = doc.createElement('button');
+        button.type = 'button';
+        button.textContent = 'Walk through them';
+        button.addEventListener('click', walk);
+        node.replaceChildren('', ' ', button);
+      }
+      node.firstChild.data = partsAwakeLine(mountedModules.size);
     }
   };
 
@@ -89,10 +93,7 @@ function createModuleEffectsInstance(ctx, doc) {
   for (const record of ctx?.registry?.values?.() || []) {
     if (record?.status === 'mounted') {
       const moduleName = record.baseId || record.id;
-      if (moduleName) {
-        mountedModules.add(moduleName);
-        latestModuleId = moduleName;
-      }
+      if (moduleName) mountedModules.add(moduleName);
       normalizeEffectScope(record.effectScope).forEach((scope) => scopes.add(scope));
     }
   }
@@ -128,10 +129,7 @@ function createModuleEffectsInstance(ctx, doc) {
   const onModuleMounted = (detail = {}) => {
     const known = scopes.size;
     const moduleName = detail.baseId || detail.id;
-    if (moduleName) {
-      mountedModules.add(moduleName);
-      latestModuleId = moduleName;
-    }
+    if (moduleName) mountedModules.add(moduleName);
     normalizeEffectScope(detail.effectScope).forEach((scope) => scopes.add(scope));
     if (scopes.size !== known) syncLedger();
     if (!spool) {
@@ -156,8 +154,6 @@ function createModuleEffectsInstance(ctx, doc) {
       node.textContent = initialPresenceCopy[index];
     });
     if (!spool) return;
-    if (initialSpoolTitle) spool.title = initialSpoolTitle;
-    else if (typeof spool.removeAttribute === 'function') spool.removeAttribute('title');
     writeDatasetValue(spool, 'spwModuleEffectPulse', null);
     writeStyleProperty(spool, '--spw-module-effect-stitches', null);
     // The turn stays at a whole revolution: removing it would spin the mark
@@ -195,7 +191,7 @@ export const SPW_MODULE_EXPORT = Object.freeze({
   timingChunk: 'idle-lab',
   effectScope: ['css-vars', 'element-state', 'root-state'],
   contract: Object.freeze({
-    story: 'Turns the header spool a notch and stitches a faint thread as modules wake after idle, narrating active scopes and module count into the header mark title and footer colophon.',
+    story: 'Turns the header spool a notch and stitches a faint thread as modules wake after idle, counting the parts awake in footer colophon.',
     wonder: ['orientation', 'memory'],
     host: 'html with optional .header-sigil spool and .site-footer__runtime-copy colophon',
     css: ['public/css/ornament/module-arrival.css'],

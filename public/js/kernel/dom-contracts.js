@@ -311,6 +311,7 @@ const FLOATING_CHROME_ROLE_SLOTS = Object.freeze({
   'discovery-modal': 'modal',
   'collection-dock': 'bottom-center',
   'recipe-ticket': 'top-right-ticket',
+  'part-walk': 'bottom-center',
   'collection-toast-stack': 'toast',
   'site-search': 'sheet',
 });

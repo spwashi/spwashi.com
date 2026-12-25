@@ -8,9 +8,9 @@ export const ARCS = Object.freeze({
     90
   ],
   "total": [
-    407,
-    1245,
-    1487
+    429,
+    1267,
+    1509
   ],
   "lenses": [
     {
@@ -44,6 +44,17 @@ export const ARCS = Object.freeze({
       ],
       "example": "spell[component]{slot, kind, behavior}",
       "route": "/topics/search/",
+      "rising": false
+    },
+    {
+      "key": "technique",
+      "counts": [
+        5,
+        12,
+        12
+      ],
+      "example": "soup[technique]{sequence[worthwhile]}(studio-table)",
+      "route": "/recipes/box/",
       "rising": false
     },
     {
@@ -110,17 +121,6 @@ export const ARCS = Object.freeze({
       ],
       "example": "routing[genre]{thought ~> { page, video, card }}",
       "route": "/about/",
-      "rising": true
-    },
-    {
-      "key": "systems",
-      "counts": [
-        4,
-        9,
-        11
-      ],
-      "example": "rung[systems]{feature, bench, close}<sprint>",
-      "route": "/now/",
       "rising": true
     }
   ],
@@ -464,9 +464,9 @@ export const ARCS = Object.freeze({
     {
       "key": "word[lens]{body}",
       "counts": [
-        301,
-        656,
-        734
+        313,
+        668,
+        746
       ],
       "example": "practice[organization]{sprint, ledger, rhythm}",
       "route": "/tools/",
@@ -475,9 +475,9 @@ export const ARCS = Object.freeze({
     {
       "key": "word[lens]{body}<point>",
       "counts": [
-        39,
-        247,
-        316
+        48,
+        256,
+        325
       ],
       "example": "voice[spellbook]{cast{token}}<outcome>",
       "route": "/spw/voice/",

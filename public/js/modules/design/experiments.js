@@ -685,7 +685,6 @@ function syncEcologyTarget(element, state) {
   element.dataset.spwResonance = behavior.resonance;
   element.dataset.spwLayoutPosture = state.posture;
   element.dataset.spwPackingModel = posture.flow;
-  element.style.setProperty('--design-ecology-charge', behavior.charge);
   element.style.setProperty('--design-ecology-resonance', behavior.resonance);
   element.style.setProperty('--design-ecology-resonance-wash', `${Math.round(resonance * 16)}%`);
   element.style.setProperty('--design-ecology-resonance-glow', `${Math.round(8 + resonance * 14)}%`);

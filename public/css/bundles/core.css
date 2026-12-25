@@ -8756,6 +8756,18 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
   color: var(--ink-soft, rgba(14, 18, 20, 0.68));
 }
 
+.site-footer__runtime-copy button {
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
 /* Discovery notices stay fixed, readable, and easy to dismiss. */
 .spw-discovery-notice-stack {
   position: fixed;
@@ -16825,10 +16837,7 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
   [data-spw-module],
   [data-spw-component-genome]
 ) {
-  --spw-perspective-weight: 0.5;
-  --spw-potential-weight: 0.5;
   --spw-salience-weight: 0.34;
-  --spw-dimension-count: 1;
   --component-module-rail-width: 2px;
   --component-module-rail-opacity: 0.32;
 }
@@ -16913,11 +16922,6 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
 
 :where([data-spw-module-evaluates~="visual-model"]) {
   --component-module-rail-opacity: 0.48;
-  --spw-potential-weight: 0.62;
-}
-
-:where([data-spw-module-evaluates~="spacing-semantics"]) {
-  --spw-perspective-weight: 0.62;
 }
 
 /* Map active runtime layers into computational/attentional tokens for CSS consumers.
@@ -27662,8 +27666,6 @@ html[data-spw-debug-mode="on"] :where(
     transform var(--duration-fast, 120ms) ease;
 }
 
-html[data-spw-page-state="region-enhanced"] .spw-state-inspector__launch[data-spw-page-state-mirror]::before,
-html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-state-mirror]::before,
 .spw-state-inspector__launch[data-spw-page-state-mirror]:is(:hover, :focus-visible)::before {
   opacity: 1;
   transform: translateY(0);
@@ -27914,17 +27916,6 @@ html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-
 }
 
 @media (max-width: 45rem) {
-  html[data-spw-page-state="region-enhanced"] .spw-state-inspector__launch[data-spw-page-state-mirror]::before,
-  html[data-spw-page-state="enhanced"] .spw-state-inspector__launch[data-spw-page-state-mirror]::before {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-
-  .spw-state-inspector__launch[data-spw-page-state-mirror]:is(:hover, :focus-visible)::before {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
   .spw-state-inspector[data-spw-state-inspector="open"],
   .spw-state-inspector[data-spw-state-inspector="open"][data-spw-satchel-anchor="chrome-rail"] {
     position: fixed;

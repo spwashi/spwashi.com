@@ -9,7 +9,7 @@
 import { ensureRecipePaintStyles } from '/public/js/kernel/deferred-styles.js';
 import { annotateFloatingChromeElement } from '/public/js/kernel/dom-contracts.js';
 import {
-  PAINTS, clock, isOver, onSteps, paintNow, readSteps, secondsLeft, start, takeOff,
+  clock, isOver, onSteps, paintNow, readSteps, secondsLeft, start, takeOff,
 } from '/public/js/semantic/recipe-steps.js';
 
 /** These two are drawn on the frames, not on the sheet behind them. */
@@ -74,7 +74,11 @@ export function showRecipeStep() {
     const now = JSON.stringify(on);
     if (now === painted) return;
     painted = now;
-    for (const one of PAINTS) if (!ON_FRAMES.has(one)) sheet.style.setProperty(`--${one}`, String(on[one] || 0));
+    sheet.style.setProperty('--underpainting', String(on.underpainting || 0));
+    sheet.style.setProperty('--glazing', String(on.glazing || 0));
+    sheet.style.setProperty('--scumbling', String(on.scumbling || 0));
+    sheet.style.setProperty('--contrast', String(on.contrast || 0));
+    sheet.style.setProperty('--saturation', String(on.saturation || 0));
     document.body.dataset.recipePaint = state.running.paint;
     document.body.dataset.recipeFrames = Object.keys(on).filter((one) => ON_FRAMES.has(one)).join(' ');
   };

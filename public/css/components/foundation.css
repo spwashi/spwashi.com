@@ -853,10 +853,7 @@
   [data-spw-module],
   [data-spw-component-genome]
 ) {
-  --spw-perspective-weight: 0.5;
-  --spw-potential-weight: 0.5;
   --spw-salience-weight: 0.34;
-  --spw-dimension-count: 1;
   --component-module-rail-width: 2px;
   --component-module-rail-opacity: 0.32;
 }
@@ -941,11 +938,6 @@
 
 :where([data-spw-module-evaluates~="visual-model"]) {
   --component-module-rail-opacity: 0.48;
-  --spw-potential-weight: 0.62;
-}
-
-:where([data-spw-module-evaluates~="spacing-semantics"]) {
-  --spw-perspective-weight: 0.62;
 }
 
 /* Map active runtime layers into computational/attentional tokens for CSS consumers.

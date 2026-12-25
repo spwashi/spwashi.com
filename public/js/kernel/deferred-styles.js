@@ -171,6 +171,11 @@ export function ensureRecipePaintStyles() {
   return ensureDeferredStyles('spw-recipe-paint-styles', '/public/css/ornament/recipe-paint.css');
 }
 
+/** The walk through a page's parts, loaded by runtime/page/part-walk.js. */
+export function ensurePartWalkStyles() {
+  return ensureDeferredStyles('spw-part-walk-styles', '/public/css/ornament/part-walk.css');
+}
+
 /** The pleats a long in-page jump folds shut, loaded by watchReading() in kernel/crossing.js. */
 export function ensureCrossingStyles() {
   return ensureDeferredStyles('spw-crossing-styles', '/public/css/effects/crossing.css');

@@ -283,15 +283,11 @@ function mountDefaultMobileSatchel(root) {
   syncInspectorBottomLane('satchel-default-mobile');
 }
 
-function formatPageStateLabel() {
-  const html = document.documentElement;
-  const pageState = html.dataset.spwPageState || 'booting';
-  const sectionToken = html.dataset.spwPageSectionCurrent || '';
-  const sectionPhase = html.dataset.spwPageSectionPhase || '';
-  const bits = [pageState];
-  if (sectionToken) bits.push(sectionToken.replace(/\s+/g, '_'));
-  if (sectionPhase && sectionPhase !== 'settled') bits.push(sectionPhase);
-  return bits.join(' · ');
+/** Where the reader is, by the section's own heading. */
+function whereLabel() {
+  const token = document.documentElement.dataset.spwPageSectionCurrent || '';
+  const heading = token && document.getElementById(token)?.querySelector('h1, h2, h3');
+  return heading?.textContent.replace(/\s+/g, ' ').trim() || token.replace(/[-_]+/g, ' ') || 'This page';
 }
 
 function syncSatchelRoom(satchelEl) {
@@ -331,14 +327,14 @@ function syncPageStateAwareness(satchelEl) {
   if (!(satchelEl instanceof HTMLElement)) return;
   const launch = satchelEl.querySelector('.spw-state-inspector__launch');
   const status = satchelEl.querySelector('[data-spw-state-inspector-status]');
-  const label = formatPageStateLabel();
+  const label = whereLabel();
   satchelEl.dataset.spwPageStateMirror = label;
   syncSatchelRoom(satchelEl);
   if (launch instanceof HTMLElement) {
     launch.dataset.spwPageStateMirror = label;
     launch.setAttribute(
       'aria-description',
-      `Page state ${label}. Drag to reposition on coarse pointers; double-tap area near edges to snap.`
+      `You are at ${label}. Drag to reposition on coarse pointers; double-tap area near edges to snap.`
     );
   }
   if (status instanceof HTMLElement && satchelEl.dataset.spwStateInspector !== 'open') {
@@ -922,7 +918,7 @@ function setOpen(satchelEl, open) {
   });
   launch.setAttribute('aria-expanded', open ? 'true' : 'false');
   panel.hidden = !open;
-  updateStatus(satchelEl, open ? 'Satchel opened.' : formatPageStateLabel());
+  updateStatus(satchelEl, open ? 'Satchel opened.' : whereLabel());
   if (open) {
     syncPageLine(satchelEl);
     anchorSatchelToChromeRail(satchelEl, { open: true });

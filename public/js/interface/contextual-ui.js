@@ -59,24 +59,6 @@ const TOP_ROUTE_REGISTRY = Object.freeze([
   { href: '/play/rpg-wednesday/library/', label: 'Town Library', token: '^town_library', note: 'Quests, guide characters (Cask, Grounding Rod...), boonhonk reflection, college bridge, and curriculum study routes.' },
 ]);
 
-const PERSPECTIVE_WEIGHTS = Object.freeze({
-  local: 0.34,
-  self: 0.38,
-  reader: 0.48,
-  collaborative: 0.62,
-  public: 0.72,
-  system: 0.86,
-});
-
-const POTENTIAL_WEIGHTS = Object.freeze({
-  archival: 0.16,
-  latent: 0.26,
-  emergent: 0.44,
-  ready: 0.62,
-  active: 0.82,
-  realized: 0.94,
-});
-
 const SALIENCE_WEIGHTS = Object.freeze({
   quiet: 0.18,
   ambient: 0.34,
@@ -275,23 +257,9 @@ function applyModuleSemantics(root = document) {
 
     writeStyleValue(
       el,
-      '--spw-perspective-weight',
-      String(PERSPECTIVE_WEIGHTS[perspective] ?? PERSPECTIVE_WEIGHTS.public)
-    );
-    writeStyleValue(
-      el,
-      '--spw-potential-weight',
-      String(POTENTIAL_WEIGHTS[potential] ?? POTENTIAL_WEIGHTS.ready)
-    );
-    writeStyleValue(
-      el,
       '--spw-salience-weight',
       String(effectiveSalience)
     );
-    writeStyleValue(el, '--spw-dimension-count', String(Math.max(1, dimensions.length)));
-    writeStyleValue(el, '--spw-context-bias-count', String(contextBias.length));
-    writeStyleValue(el, '--spw-context-projection-count', String(contextProjection.length));
-    writeStyleValue(el, '--spw-context-match-weight', contextMatched ? '1' : '0');
   });
 }
 
@@ -315,15 +283,7 @@ function clearModuleSemantics(root = document) {
       'spwContextMatch',
     ].forEach((key) => writeDatasetValue(el, key, null));
 
-    [
-      '--spw-perspective-weight',
-      '--spw-potential-weight',
-      '--spw-salience-weight',
-      '--spw-dimension-count',
-      '--spw-context-bias-count',
-      '--spw-context-projection-count',
-      '--spw-context-match-weight',
-    ].forEach((name) => writeStyleValue(el, name, null));
+    writeStyleValue(el, '--spw-salience-weight', null);
   });
 }
 

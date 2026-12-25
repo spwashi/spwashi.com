@@ -52,7 +52,6 @@ const RUNTIME_PROPERTY_ALLOWANCES: RuntimePropertyAllowance[] = [
   { owner: 'region profiler readout', test: (property) => property === '--region-harmonic-weight' },
   { owner: 'developmental climate readout', test: (property) => property === '--spw-developmental-index' },
   { owner: 'page anatomy trace readout', test: (property) => property === '--spw-palette-trace-count' },
-  { owner: 'wonder memory alternate color', test: (property) => property === '--spw-wonder-memory-alt-color' },
 ];
 
 const DYNAMIC_STYLE_WRITE_FILES = new Map<string, string>([

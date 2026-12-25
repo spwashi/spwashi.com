@@ -1186,13 +1186,6 @@ class SiteSettingsManager {
       '--climate-resonance-bias': modifiers.ecology.resonance,
       '--climate-charge-bias': modifiers.ecology.chargeBias,
       '--climate-selection-bias': modifiers.ecology.selectionBias,
-      '--spw-developmental-clarity': modifiers.ecology.clarity,
-      '--spw-developmental-pressure': modifiers.ecology.pressure,
-      '--spw-developmental-atmosphere': modifiers.ecology.atmosphere,
-      '--spw-developmental-memory': modifiers.ecology.memory,
-      '--spw-developmental-resonance': modifiers.ecology.resonance,
-      '--spw-developmental-charge-bias': modifiers.ecology.chargeBias,
-      '--spw-developmental-selection-bias': modifiers.ecology.selectionBias,
       '--spw-surface-permeability-base': modifiers.ecology.permeabilityBase,
       '--spw-deviation-count': deviations.length
     });

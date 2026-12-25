@@ -610,6 +610,18 @@ html[data-spw-show-footer="off"] :is(.site-footer, body > footer) {
   color: var(--ink-soft, rgba(14, 18, 20, 0.68));
 }
 
+.site-footer__runtime-copy button {
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
 /* Discovery notices stay fixed, readable, and easy to dismiss. */
 .spw-discovery-notice-stack {
   position: fixed;
