@@ -99,7 +99,7 @@ fixity = "tending"
 ^["validation"]{
  hypotheses: ["state blocks improve legibility when they mutate real state", "home/pretext/settings/images are enough to prove the pattern without flooding the site"]
  negative_controls: ["existing controls remain usable", "image helper behavior remains intact", "settings changes still persist through site-settings.js"]
- demo_path: ["/#home-frame", "/topics/software/pretext/#pretext-field-lab", "/settings/#runtime-preferences"]
+ demo_path: ["/#home-frame", "/topics/software/pretext/#pretext-field-lab", "/settings/dials/#runtime-preferences"]
 }
 
 ^["stream"]{

@@ -16,11 +16,23 @@
    never touch; the gap is what holds the charge, and use closes it
    (interface/cauldron/edge-charge.js sets --edge-charge, 0 to 1). No glow, no
    movement, no change of size.
+
+   How far anything on the site builds is one number, --spw-progression-reach,
+   set here from settings (How things build) and read by whatever grows with
+   use: this file and ornament/recipe-paint.css.
    ========================================================================== */
 
 @layer reset, tokens, shell, typography, grammar, components, systems, routes, handles, effects, ornament;
 
 @layer ornament {
+
+html[data-spw-progression-reach="half"] {
+  --spw-progression-reach: 0.5;
+}
+
+html[data-spw-progression-reach="off"] {
+  --spw-progression-reach: 0;
+}
 
 @supports (corner-end-end-shape: scoop) {
   :where(.spw-frame, .spw-panel, .frame-card, .topic-reference-card, .spw-wisdom-card, .held-card)[data-spw-semantic-expression]:not(.remix-frame) {
@@ -53,7 +65,11 @@
 
 .edge-charged:not(:focus-visible) {
   outline: 1.5px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 78%, var(--ink, #161c1d));
-  outline-offset: calc(5px - 3px * var(--edge-charge, 0));
+  outline-offset: calc(5px - 3px * var(--edge-charge, 0) * var(--spw-progression-reach, 1));
+}
+
+html[data-spw-progression-reach="off"] .edge-charged {
+  outline: 0;
 }
 
 @media print {

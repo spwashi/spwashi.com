@@ -203,7 +203,9 @@ surfaces: .{
  design_components = .{ path = ~"../design/components/index.html", role = `component glossary, specimen cabinet, builder rail, slot anatomy, passport technical depth` }[reg=facet]
  design_composition = .{ path = ~"../design/composition/index.html", role = `pack-local bench, box-model inspect, register/resonance lab refinements` }[reg=facet]
  design_slots = .{ path = ~"../design/slots/index.html", role = `universal slot contract, dual anatomy with pack regions` }[reg=facet]
- settings = .{ path = ~"../settings/index.html", role = `settings workbench, tuning vocabulary, specimen posture links, runtime state, pack-local adopter` }[reg=facet]
+ settings = .{ path = ~"../settings/index.html", role = `the shelf: looks, reading, fixes, kits, progress, and the doors to its two rooms` }[reg=facet]
+ settings_dials = .{ path = ~"../settings/dials/index.html", role = `every setting on one form` }[reg=facet]
+ settings_state = .{ path = ~"../settings/state/index.html", role = `what this browser holds and what the page does with it` }[reg=facet]
 }[reg=facet]
 
 frame_patterns: #[

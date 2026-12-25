@@ -33,7 +33,7 @@ function announcePinchDisabledHint(doc) {
       title: 'Pinch-to-resize text is off',
       summary: 'That two-finger pinch would step the text size, but the setting is off right now.',
       cta: 'Open Settings',
-      href: '/settings/#typography-settings',
+      href: '/settings/dials/#typography-settings',
       why: 'attention[pinch-scale] recognized the gesture and is naming the switch instead of doing nothing.',
       presentation: 'toast',
       source: 'pinch-scale-hint',

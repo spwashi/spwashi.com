@@ -120,7 +120,7 @@ export function ensureAttentionPosturePanel(header, pill) {
       <div><dt>Local</dt><dd data-spw-attention-panel-local></dd></div>
       <div><dt>Global</dt><dd data-spw-attention-panel-global></dd></div>
     </dl>
-    <a class="spw-attention-posture-panel__action" href="/settings/#attention-posture-settings">Open settings</a>
+    <a class="spw-attention-posture-panel__action" href="/settings/dials/#attention-posture-settings">Open settings</a>
     <button type="button" class="spw-attention-posture-panel__close" data-spw-attention-panel-close aria-label="Close attention posture preview">Close</button>
   `;
 

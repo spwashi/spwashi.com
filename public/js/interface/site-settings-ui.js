@@ -407,7 +407,7 @@ const emitSettingsFeedbackCredit = (partial = {}, saved = getSiteSettings(), sou
       label: 'Settings',
       title: `${posture} posture · ${climate} climate`,
       summary: `${changed}. ${salience}`,
-      href: '/settings/#climate-settings',
+      href: '/settings/dials/#climate-settings',
       cta: 'Tune posture',
       why: 'Settings feedback turns a hidden state change into a short, inspectable learning cue. The selected posture changes which concepts receive visual salience.',
       presentation: 'credits',

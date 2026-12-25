@@ -29,7 +29,7 @@ dimension_contract: #[
  .{ order = `1D`; role = `vector`; source = `operator`; destination = `/topics/software/spw/#operator-ring` },
  .{ order = `2D`; role = `form`; source = `paired boundary`; destination = `/topics/software/spw/#concept-form-lab` },
  .{ order = `3D`; role = `field`; source = `host route or section`; destination = `/topics/software/codebase/#semantic-fields` },
- .{ order = `4D`; role = `path`; source = `runtime consequence`; destination = `/settings/#spell-board` }
+ .{ order = `4D`; role = `path`; source = `runtime consequence`; destination = `/settings/state/#spell-board` }
 ][reg=set]
 
 edge_contract: #[

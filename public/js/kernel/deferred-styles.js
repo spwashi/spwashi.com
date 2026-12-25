@@ -166,6 +166,11 @@ export function ensureModuleArrivalStyles() {
   return ensureDeferredStyles('spw-module-arrival-styles', '/public/css/ornament/module-arrival.css');
 }
 
+/** The sheet a running recipe step paints, and its ticket, loaded by runtime/page/recipe-step.js. */
+export function ensureRecipePaintStyles() {
+  return ensureDeferredStyles('spw-recipe-paint-styles', '/public/css/ornament/recipe-paint.css');
+}
+
 /** The pleats a long in-page jump folds shut, loaded by watchReading() in kernel/crossing.js. */
 export function ensureCrossingStyles() {
   return ensureDeferredStyles('spw-crossing-styles', '/public/css/effects/crossing.css');

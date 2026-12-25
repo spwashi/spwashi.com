@@ -417,6 +417,88 @@ body[data-spw-surface="recipes"] .recipe-box .recipe-card > p {
   outline-offset: 2px;
 }
 
+/* A recipe's steps. A plain list until modules/recipes/steps.js makes each one startable. */
+:where(body[data-spw-surface="recipes"] .recipe-steps) {
+  display: grid;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(body[data-spw-surface="recipes"] .recipe-steps > li) {
+  border-block-start: 1px solid var(--recipes-line);
+  line-height: 1.35;
+}
+
+:where(body[data-spw-surface="recipes"] .recipe-steps > li:not(:has(button))) {
+  padding-block: 0.5rem;
+}
+
+:where(body[data-spw-surface="recipes"] .recipe-steps button) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 0.75rem;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+:where(body[data-spw-surface="recipes"] .recipe-steps [data-step-name]) {
+  text-decoration: underline;
+  text-decoration-color: var(--recipes-ember);
+  text-underline-offset: 0.2em;
+}
+
+:where(body[data-spw-surface="recipes"] .recipe-steps small) {
+  grid-column: 1;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+:where(body[data-spw-surface="recipes"] .recipe-steps__time) {
+  grid-area: 1 / 2;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(body[data-spw-surface="recipes"] .recipe-steps > li[data-state="on"]) {
+  box-shadow: inset 3px 0 0 var(--recipes-ember);
+  padding-inline-start: 0.6rem;
+}
+
+:where(body[data-spw-surface="recipes"] .recipe-steps > li[data-state="done"] [data-step-name]) {
+  text-decoration-color: transparent;
+}
+
+:where(body[data-spw-surface="recipes"] .recipe-card > .recipe-steps__setup) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-block-start: 0.75rem;
+  font-size: 0.95rem;
+}
+
+:where(body[data-spw-surface="recipes"] .recipe-steps__setup label) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-block-size: 2.75rem;
+}
+
+:where(body[data-spw-surface="recipes"] .recipe-steps__setup input[type="number"]) {
+  inline-size: 4rem;
+  min-block-size: 2.25rem;
+  padding-inline: 0.4rem;
+  font: inherit;
+  font-size: 1rem;
+}
+
 /* Weekly practice: today's card stands forward by its edge, at the same size. */
 :where(body[data-spw-surface="recipes"] #weekly-practice .frame-card[aria-current="date"]) {
   border-color: var(--recipes-accent);

@@ -45,7 +45,7 @@ routes: .{
   canvas = `/design/#conversation-canvas`
   specimens = `/design/components/`
   catalog = `/design/catalog/`
-  settings_preview = `/settings/#typography-measurement-preview`
+  settings_preview = `/settings/dials/#typography-measurement-preview`
   pretext_lab = `/topics/software/pretext/`
 }
 

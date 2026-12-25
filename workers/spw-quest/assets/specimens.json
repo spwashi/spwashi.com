@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1300,
+  "count": 1309,
   "specimens": [
     {
       "id": "h-capsule",
@@ -3206,6 +3206,11 @@
       "line": "batch[base]{portion; share; freeze}(family-table)"
     },
     {
+      "id": "r-bc3219cb",
+      "source": "routes",
+      "line": "bloom[step]{spices}<glazing>"
+    },
+    {
       "id": "r-fef98862",
       "source": "routes",
       "line": "boon[dough]{pearl}<close>"
@@ -3219,6 +3224,16 @@
       "id": "r-8a7588b7",
       "source": "routes",
       "line": "bread(cheese)[occasion]{texture, preference, service}"
+    },
+    {
+      "id": "r-23e17459",
+      "source": "routes",
+      "line": "brighten[step]{acid}<saturation>"
+    },
+    {
+      "id": "r-24e3e6dc",
+      "source": "routes",
+      "line": "build[step]{stock}<edge_control>"
     },
     {
       "id": "r-52ee071a",
@@ -3236,6 +3251,11 @@
       "line": "cuisine[base]{mastery, palette, staple}"
     },
     {
+      "id": "r-f6427a6c",
+      "source": "routes",
+      "line": "deglaze[step]{fond}<scumbling>"
+    },
+    {
       "id": "r-8689157a",
       "source": "routes",
       "line": "etiquette[preference]{repair{behavior}}(shared-table)"
@@ -3244,6 +3264,11 @@
       "id": "r-0363c883",
       "source": "routes",
       "line": "family[nutrition]{plan; preference; recover}"
+    },
+    {
+      "id": "r-ce22439b",
+      "source": "routes",
+      "line": "finish[step]{herb_oil | cream | crunch | heat}<final_highlights>"
     },
     {
       "id": "r-ef00758c",
@@ -3286,9 +3311,19 @@
       "line": "sensory[dimensions]{appetizer, service, bake}"
     },
     {
+      "id": "r-6e5b79b0",
+      "source": "routes",
+      "line": "simmer[step]{textures}<value_contrast>"
+    },
+    {
       "id": "r-05b106a2",
       "source": "routes",
       "line": "soup[technique]{sequence[worthwhile]}(studio-table)"
+    },
+    {
+      "id": "r-bdb8f0f8",
+      "source": "routes",
+      "line": "sweat[step]{aromatics}<underpainting>"
     },
     {
       "id": "r-e266dec5",
@@ -3991,64 +4026,9 @@
       "line": "site[clone]{engine}"
     },
     {
-      "id": "r-39ed392b",
-      "source": "routes",
-      "line": "appetizer[service]{arrival, preference, room}"
-    },
-    {
-      "id": "r-021eb0a8",
-      "source": "routes",
-      "line": "emulsion[technique]{bind{unlike}}"
-    },
-    {
-      "id": "r-e778944c",
-      "source": "routes",
-      "line": "fermentation[technique]{conditions ~> evolve}"
-    },
-    {
-      "id": "r-50470585",
-      "source": "routes",
-      "line": "mise[technique]{prepare{slots}}"
-    },
-    {
-      "id": "r-0acb65bf",
-      "source": "routes",
-      "line": "pedagogy[flavor]{link{metaphor}}"
-    },
-    {
-      "id": "r-6d76a22e",
-      "source": "routes",
-      "line": "reduction[technique]{compress{signal}}"
-    },
-    {
       "id": "r-81bdc056",
       "source": "routes",
       "line": "settings[hook]{presets, climate}<observatory>"
-    },
-    {
-      "id": "r-ca17a1cf",
-      "source": "routes",
-      "line": "settings[region-menu]{prepare{reading}}"
-    },
-    {
-      "id": "r-fff7422d",
-      "source": "routes",
-      "line": "settings[specimen]{posture, deep-link}"
-    },
-    {
-      "id": "r-57a4d5fa",
-      "source": "routes",
-      "line": "settings[tune]{vocabulary, presentation-content}"
-    },
-    {
-      "id": "r-b3b99700",
-      "source": "routes",
-      "line": "soup[system]{integrate{leftovers}}"
-    },
-    {
-      "id": "r-57d64480",
-      "source": "routes",
-      "line": "specimen[settings]{tune; link; build}"
     },
     {
       "id": "r-12f86dbc",
@@ -4079,6 +4059,71 @@
       "id": "r-275311f4",
       "source": "routes",
       "line": "view[reading]{type, motion}"
+    },
+    {
+      "id": "r-39ed392b",
+      "source": "routes",
+      "line": "appetizer[service]{arrival, preference, room}"
+    },
+    {
+      "id": "r-021eb0a8",
+      "source": "routes",
+      "line": "emulsion[technique]{bind{unlike}}"
+    },
+    {
+      "id": "r-e778944c",
+      "source": "routes",
+      "line": "fermentation[technique]{conditions ~> evolve}"
+    },
+    {
+      "id": "r-50470585",
+      "source": "routes",
+      "line": "mise[technique]{prepare{slots}}"
+    },
+    {
+      "id": "r-0acb65bf",
+      "source": "routes",
+      "line": "pedagogy[flavor]{link{metaphor}}"
+    },
+    {
+      "id": "r-6d76a22e",
+      "source": "routes",
+      "line": "reduction[technique]{compress{signal}}"
+    },
+    {
+      "id": "r-3a086a9e",
+      "source": "routes",
+      "line": "settings[dials]{turn; feel; keep}<this_browser>"
+    },
+    {
+      "id": "r-fff7422d",
+      "source": "routes",
+      "line": "settings[specimen]{posture, deep-link}"
+    },
+    {
+      "id": "r-b3b99700",
+      "source": "routes",
+      "line": "soup[system]{integrate{leftovers}}"
+    },
+    {
+      "id": "r-ca17a1cf",
+      "source": "routes",
+      "line": "settings[region-menu]{prepare{reading}}"
+    },
+    {
+      "id": "r-91b51c85",
+      "source": "routes",
+      "line": "settings[state]{applied; mapped; traced}<this_browser>"
+    },
+    {
+      "id": "r-57a4d5fa",
+      "source": "routes",
+      "line": "settings[tune]{vocabulary, presentation-content}"
+    },
+    {
+      "id": "r-57d64480",
+      "source": "routes",
+      "line": "specimen[settings]{tune; link; build}"
     },
     {
       "id": "r-261fd8c8",

@@ -83,7 +83,7 @@ async function refreshPreview(root) {
       measure: 'standard',
       widthClass: '',
       source: 'settings-typography-preview',
-      route: '/settings/#typography-settings',
+      route: '/settings/dials/#typography-settings',
     };
 
     if (host instanceof HTMLElement) {

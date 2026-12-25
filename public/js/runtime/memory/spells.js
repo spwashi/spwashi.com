@@ -467,7 +467,7 @@ function getSpellDockParts(dock) {
 function renderEmptySpellDock() {
   return `
     <p class="spell-note">Keep links and sections you want to revisit. Focus a link and press <kbd>Space</kbd> to remember it in this browser.</p>
-    <a href="/settings/#spell-board">Open saved trails and spell board</a>
+    <a href="/settings/state/#spell-board">Open saved trails and spell board</a>
   `;
 }
 

@@ -194,7 +194,7 @@ function ensureHud() {
         </a>
       </li>
       <li data-hud-dimension="4">
-        <a href="/settings/#spell-board">
+        <a href="/settings/state/#spell-board">
           <span class="spw-expression-hud__order">4D</span>
           <strong>Path</strong>
           <small data-hud-dimension-status>runtime replay</small>
@@ -310,7 +310,7 @@ export function initInteractiveExpressionLab(root = document) {
       const hostContext = target.closest('section[id], article[id], main[id], body');
       const dimensionality = describeSpwDimensionality(text, {
         hostContext: hostContext?.id || hostContext?.dataset?.spwSurface || 'page',
-        runtimePath: '/settings/#spell-board',
+        runtimePath: '/settings/state/#spell-board',
       });
       const currentOrder = dimensionality.authoredThrough;
 

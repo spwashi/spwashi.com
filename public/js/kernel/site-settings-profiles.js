@@ -432,6 +432,8 @@ const DEFAULT_SITE_SETTINGS = Object.freeze({
   consoleDisplay: 'hidden',
   rewardDisplay: 'docked',
   imageProvenance: 'mark',
+  progressionPace: 'even',
+  progressionReach: 'full',
   viewportActivation: 'off',
 
   reduceMotion: 'off',
@@ -538,6 +540,8 @@ const SETTING_OPTIONS = Object.freeze({
   consoleDisplay: new Set(['collapsed', 'expanded', 'hidden']),
   rewardDisplay: new Set(['docked', 'toasts', 'hidden']),
   imageProvenance: new Set(['mark', 'named', 'off']),
+  progressionPace: new Set(['slow', 'even', 'quick']),
+  progressionReach: new Set(['off', 'half', 'full']),
   viewportActivation: new Set(['off', 'on']),
 
   reduceMotion: new Set(['off', 'on']),
@@ -819,6 +823,8 @@ const SETTING_VALUE_LABELS = Object.freeze({
   consoleDisplay: Object.freeze({collapsed: 'Collapsed', expanded: 'Expanded', hidden: 'Hidden'}),
   rewardDisplay: Object.freeze({docked: 'Docked', toasts: 'Toasts only', hidden: 'Hidden'}),
   imageProvenance: Object.freeze({mark: 'Mark', named: 'Named', off: 'Off'}),
+  progressionPace: Object.freeze({slow: 'Slowly', even: 'Evenly', quick: 'Quickly'}),
+  progressionReach: Object.freeze({off: 'Only count', half: 'Half way', full: 'All the way'}),
   viewportActivation: Object.freeze({off: 'Off', on: 'On'}),
   reduceMotion: Object.freeze({off: 'Motion allowed', on: 'Reduced motion'}),
   highContrast: Object.freeze({off: 'Standard contrast', on: 'High contrast'}),

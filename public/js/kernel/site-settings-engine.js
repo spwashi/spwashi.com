@@ -591,6 +591,21 @@ const buildPersistenceRegistries = () => ([
     },
   },
   {
+    id: 'recipe-step',
+    label: 'The step on the stove',
+    description: 'The recipe step you started, when it ends, and what it has painted. Clearing it takes the pot off.',
+    scope: 'recipe memory',
+    source: 'recipe steps',
+    storageKey: STORAGE_KEYS.RECIPE_STEP,
+    read() {
+      const { running } = safeParseStorageJson(STORAGE_KEYS.RECIPE_STEP, {}) || {};
+      return { count: running ? 1 : 0, latest: '', summary: running?.name || 'Nothing on the stove' };
+    },
+    clear() {
+      localStorage.removeItem(STORAGE_KEYS.RECIPE_STEP);
+    },
+  },
+  {
     id: 'component-collection',
     label: 'Component collection',
     description: 'Distinct component kinds and achievements discovered while moving through the site.',
@@ -939,6 +954,8 @@ const buildDatasetEntries = (normalized, modifiers, deviations, climate) => {
     spwConsole: normalized.consoleDisplay,
     spwRewardDisplay: normalized.rewardDisplay,
     spwImageProvenance: normalized.imageProvenance,
+    spwProgressionPace: normalized.progressionPace,
+    spwProgressionReach: normalized.progressionReach,
     spwViewportActivation: normalized.viewportActivation,
     spwReduceMotion: normalized.reduceMotion,
     spwHighContrast: normalized.highContrast,

@@ -18,6 +18,7 @@ import {
   SPW_LOG_RELATIONSHIPS,
 } from './kernel/instrumentation.js';
 import { bus as sharedBus } from './kernel/bus.js';
+import { STORAGE_KEYS, readStorageText } from './kernel/storage-utils.js';
 import {
   PAGE_ARRIVAL,
   PAGE_ATTENTION_EVENT,
@@ -885,6 +886,11 @@ async function bootSite() {
   import('./runtime/arrival/arrival-shells.js')
     .then((m) => runtimeCtx.addCleanup(m.initArrivalShells(runtimeCtx)))
     .catch(() => {});
+  // A recipe step left on the clock follows the reader. With nothing on the
+  // stove this is one key lookup and no file.
+  if (readStorageText(STORAGE_KEYS.RECIPE_STEP)) {
+    import('./runtime/page/recipe-step.js').then((m) => m.showRecipeStep()).catch(() => {});
+  }
   // Project debug/qa posture after query disposition so dataset + URL agree.
   runtimeCtx.debugQa = applyDebugQaPostureToRoot(HTML, readDebugQaPosture());
   // Refresh debug token set for catalog gates (may have been filled by posture).

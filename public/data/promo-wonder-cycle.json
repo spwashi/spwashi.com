@@ -165,7 +165,7 @@
         ],
         "title": "What if this page had a different climate?",
         "summary": "Climate is the attention posture. Try one, then leave \u2014 the site keeps it.",
-        "href": "/settings/#climate-settings",
+        "href": "/settings/dials/#climate-settings",
         "cta": "Try climate"
       }
     },
@@ -326,7 +326,7 @@
         ],
         "title": "Which layer would you keep if you had to choose one?",
         "summary": "Workflow, climate, and attention posture are separate levers. The point is to pick one and feel it.",
-        "href": "/settings/#author-workflow-settings",
+        "href": "/settings/dials/#author-workflow-settings",
         "cta": "Open workflow"
       }
     },
@@ -444,7 +444,7 @@
         ],
         "title": "What would you turn down first?",
         "summary": "Attention posture is the quiet lever: how much the page asks of you at once.",
-        "href": "/settings/#attention-posture-settings",
+        "href": "/settings/dials/#attention-posture-settings",
         "cta": "Tune attention"
       }
     },

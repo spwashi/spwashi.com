@@ -140,7 +140,7 @@ test('separates authored 0D-2D evidence from contextual 3D-4D projections', () =
 
   const fullProjection = describeSpwDimensionality('beans[stew]{cook}(kitchen)<food>', {
     hostContext: 'software-field',
-    runtimePath: '/settings/#spell-board',
+    runtimePath: '/settings/state/#spell-board',
   });
   assert.deepEqual(fullProjection.authoredOrders, [0, 2]);
   assert.equal(fullProjection.authoredThrough, 2);

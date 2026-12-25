@@ -41,6 +41,7 @@ export const MODULE_TEST_FILES = Object.freeze([
   'scripts/tests/home-seat-line.test.mjs',
   'scripts/tests/cauldron-held-card.test.mjs',
   'scripts/tests/held-line.test.mjs',
+  'scripts/tests/recipe-steps.test.mjs',
   'scripts/tests/words-that-do.test.mjs',
   'scripts/tests/cauldron-tape.test.mjs',
   'scripts/tests/care-handle.test.mjs',

@@ -197,7 +197,7 @@ function renderStudyCards() {
       label: '02 · typography',
       title: 'Does the copy keep its hierarchy when the words change?',
       copy: 'Use repeated stills to notice measure, wrapping, label-to-title contrast, paragraph rhythm, and which lines begin competing at pocket width.',
-      href: '/settings/#typography-measurement-preview',
+      href: '/settings/dials/#typography-measurement-preview',
       action: 'Open the type measurement',
     },
     {
@@ -374,7 +374,7 @@ export function renderTokenIndex({tokens, generatedAt, counts}) {
   <section class="catalog-section catalog-section--opening">
     <header class="catalog-section__header"><p class="catalog-kicker">Tokens are decisions</p><h2>Read the name before the number.</h2><p>A strong token says what a value is for, where it can vary, and which family it belongs to. Compare type, measure, spacing, material, color, and timing without collapsing them into one theme knob.</p></header>
     <nav class="catalog-wander-grid" aria-label="Token study routes">
-      <a href="/settings/#typography-measurement-preview"><strong>Typography &amp; measure</strong><span>Test the reading hierarchy with real copy.</span></a>
+      <a href="/settings/dials/#typography-measurement-preview"><strong>Typography &amp; measure</strong><span>Test the reading hierarchy with real copy.</span></a>
       <a href="/design/palettes/"><strong>Palette grammar</strong><span>See color tokens acting in a family.</span></a>
       <a href="/design/materials/"><strong>Material conditions</strong><span>See surface tokens change legibility.</span></a>
       <a href="/design/experiments/css/"><strong>CSS rule bench</strong><span>Inspect how tokens meet selectors and layers.</span></a>

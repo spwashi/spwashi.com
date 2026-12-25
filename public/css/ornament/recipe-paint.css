@@ -1,0 +1,164 @@
+/* ==========================================================================
+   ornament/recipe-paint.css
+   --------------------------------------------------------------------------
+   A recipe step painting the site while it runs. The soup card gives seven
+   steps and seven painting words; each step owns one. Five are painted on a
+   single sheet behind the page, two on the edges of the frames, and a finished
+   step's paint stays under the next one.
+
+   The page's own paper takes the colour of the step that is on, thinly enough
+   to read on. Nothing moves and nothing fades: a step fills in plain changes.
+
+   Loaded by runtime/page/recipe-step.js (kernel/deferred-styles.js).
+   Written by that file:
+   - on .recipe-sheet: --underpainting, --glazing, --scumbling, --contrast,
+     --saturation, each 0 to 1
+   - on body: data-recipe-paint, the paint of the step that is on, and
+     data-recipe-frames, "edges" and "highlights" once they are painted
+   Tuned by --spw-progression-reach (settings: How far things build).
+   ========================================================================== */
+
+@layer reset, tokens, shell, typography, grammar, components, systems, routes, handles, effects, ornament;
+
+@layer ornament {
+  .recipe-sheet {
+    /* Sweat: the warm earth a painting starts on. */
+    --sheet-earth: rgb(150 78 44);
+    /* Bloom: turmeric, thin enough to see through. */
+    --sheet-glaze: rgb(214 150 28);
+    /* Brighten: acid. */
+    --sheet-acid: rgb(196 214 40);
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgb(24 14 10 / calc(var(--contrast, 0) * var(--spw-progression-reach, 1) * 0.46)) 0 0),
+      linear-gradient(104deg, color-mix(in srgb, var(--sheet-acid) calc(var(--saturation, 0) * var(--spw-progression-reach, 1) * 62%), transparent), transparent 58%),
+      linear-gradient(200deg, color-mix(in srgb, var(--sheet-glaze) calc(var(--glazing, 0) * var(--spw-progression-reach, 1) * 66%), transparent), transparent 76%),
+      linear-gradient(color-mix(in srgb, var(--sheet-earth) calc(var(--underpainting, 0) * var(--spw-progression-reach, 1) * 62%), transparent) 0 0);
+  }
+
+  /* Deglaze: dry paint dragged across, cut from the creator's own lavender scumble folio. */
+  .recipe-sheet::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/public/images/assets/folios/folio-lavender-scumble-faint-letters-hero.avif") 62% 40% / 170% auto;
+    opacity: calc(var(--scumbling, 0) * var(--spw-progression-reach, 1) * 0.6);
+  }
+
+  @media (max-width: 45rem) {
+    .recipe-sheet::before {
+      background-size: auto 130%;
+    }
+  }
+
+  /* The paper, under the words: an inset fill paints above a frame's ground and below its content. */
+  body[data-recipe-paint="underpainting"] { --recipe-paper: rgb(150 78 44 / 0.1); }
+  body[data-recipe-paint="glazing"] { --recipe-paper: rgb(224 160 28 / 0.15); }
+  body[data-recipe-paint="scumbling"] { --recipe-paper: rgb(140 104 190 / 0.13); }
+  body[data-recipe-paint="edges"] { --recipe-paper: rgb(120 128 132 / 0.12); }
+  body[data-recipe-paint="contrast"] { --recipe-paper: light-dark(rgb(255 255 255 / 0.55), rgb(0 0 0 / 0.4)); }
+  body[data-recipe-paint="saturation"] { --recipe-paper: rgb(190 212 30 / 0.16); }
+  body[data-recipe-paint="highlights"] { --recipe-paper: rgb(255 236 170 / 0.18); }
+
+  /* !important: built route bundles open their layer after this one, so a route's
+     own frame shadow would win (.spw/audits/operator-controls-2026-09.spw). */
+  body[data-recipe-paint] main > .spw-frame {
+    box-shadow: inset 0 0 0 200vmax var(--recipe-paper, transparent) !important;
+  }
+
+  html[data-spw-progression-reach="half"] body[data-recipe-paint] main > .spw-frame {
+    box-shadow: inset 0 0 0 200vmax color-mix(in srgb, var(--recipe-paper, transparent) 50%, transparent) !important;
+  }
+
+  html[data-spw-progression-reach="off"] body[data-recipe-paint] main > .spw-frame {
+    box-shadow: none !important;
+  }
+
+  /* Build stock: the edges hold. */
+  html:not([data-spw-progression-reach="off"]) body[data-recipe-frames~="edges"] :is(.spw-frame, .spw-panel, .recipe-card) {
+    border-color: color-mix(in srgb, var(--ink, #1d1a17) 64%, transparent);
+  }
+
+  /* Finish: one light along the top of every frame. */
+  html:not([data-spw-progression-reach="off"]) body[data-recipe-frames~="highlights"] :is(.spw-frame, .spw-panel, .recipe-card) {
+    border-block-start-color: light-dark(#fff8e2, #ffe9b0);
+  }
+
+  /* An order hung from the header. */
+  .recipe-ticket {
+    position: fixed;
+    inset-block-start: calc(var(--spw-shell-menu-offset, var(--shell-header-height, 4rem)) - 1px);
+    inset-inline-end: max(0.75rem, env(safe-area-inset-right));
+    z-index: var(--z-docked, 40);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.5rem;
+    max-inline-size: min(17rem, calc(100vw - 1.5rem));
+    white-space: normal;
+    text-wrap: wrap;
+    padding: 0.5rem 0.8rem 0.3rem;
+    border: 1px solid color-mix(in srgb, var(--ink, #1d1a17) 40%, transparent);
+    border-block-start: 0;
+    border-radius: 0 0 0.3rem 0.3rem;
+    background: var(--surface-strong, #fffdf6);
+    color: var(--ink, #1d1a17);
+    font: 1rem/1.35 var(--site-sans-font, sans-serif);
+  }
+
+  .recipe-ticket > a {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    white-space: normal;
+    color: inherit;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .recipe-ticket__time {
+    margin-inline-start: auto;
+    font-family: var(--site-mono-font, monospace);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .recipe-ticket__time:empty,
+  .recipe-ticket__said:empty {
+    display: none;
+  }
+
+  .recipe-ticket > button {
+    min-block-size: 2.75rem;
+    padding: 0 0.1rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.92rem;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 0.25em;
+    cursor: pointer;
+  }
+
+  /* The way off sits under the name until there is a next step to sit beside. */
+  .recipe-ticket > button:last-child {
+    margin-inline-start: auto;
+  }
+
+  .recipe-ticket > button[hidden] + button {
+    flex: 1 0 100%;
+    margin-inline-start: 0;
+    text-align: start;
+  }
+
+  @media print {
+    .recipe-sheet,
+    .recipe-ticket {
+      display: none;
+    }
+  }
+}

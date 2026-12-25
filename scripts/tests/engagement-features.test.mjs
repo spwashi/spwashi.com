@@ -717,7 +717,7 @@ test('discovery notices normalize a flat payload that carries its own string sou
       label: 'Gesture noticed',
       title: 'Pinch-to-resize text is off',
       summary: 'That two-finger pinch would step the text size, but the setting is off right now.',
-      href: '/settings/#typography-settings',
+      href: '/settings/dials/#typography-settings',
       cta: 'Open Settings',
       why: 'attention[pinch-scale] recognized the gesture instead of doing nothing.',
       presentation: 'toast',
@@ -731,7 +731,7 @@ test('discovery notices normalize a flat payload that carries its own string sou
 
   assert.ok(normalized, 'a flat payload with a string source field must still normalize');
   assert.equal(normalized.title, 'Pinch-to-resize text is off');
-  assert.equal(normalized.href, '/settings/#typography-settings');
+  assert.equal(normalized.href, '/settings/dials/#typography-settings');
 });
 
 test('discovery notices still unwrap a feed row whose source is the real promo object', () => {

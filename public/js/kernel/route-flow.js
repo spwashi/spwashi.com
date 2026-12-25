@@ -151,6 +151,8 @@ const KNOWN_ROUTE_LABELS = Object.freeze({
   '/research/': 'Research notes',
   '/services/': 'Services',
   '/settings/': 'Settings',
+  '/settings/dials/': 'Every dial',
+  '/settings/state/': 'What is on',
   '/tools/': 'Local tools',
   '/tools/spw-parser/': 'Spw literal parser',
   '/topics/': 'Browse topics',
