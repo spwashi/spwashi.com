@@ -35,23 +35,25 @@ const OPEN_SELECTOR = '[data-spw-site-search-open]';
 const HOST_SELECTOR = '[data-spw-site-search-host]';
 const MAX_RESULTS = 28;
 
+/* The ids are addresses (?facet=pieces); the labels are what a reader would call the thing. */
 const FACETS = Object.freeze([
   { id: 'all', label: 'All' },
-  { id: 'nest', label: 'Nested' },
-  { id: 'frames', label: 'Frames' },
-  { id: 'operators', label: 'Operators' },
   { id: 'places', label: 'Places' },
+  { id: 'frames', label: 'Sections' },
+  { id: 'pieces', label: 'Pictures' },
+  { id: 'expressions', label: 'Lines' },
+  { id: 'terms', label: 'Words' },
+  { id: 'operators', label: 'Marks' },
   { id: 'labs', label: 'Labs' },
-  { id: 'components', label: 'Components' },
-  { id: 'expressions', label: 'Expressions' },
-  { id: 'pieces', label: 'Pieces' },
-  { id: 'terms', label: 'Terms' },
+  { id: 'components', label: 'Parts' },
+  { id: 'nest', label: 'By area' },
 ]);
 
 const TERM_SEARCH_PATH = '/topics/search/';
 const MAX_TERM_LIST = 60;
 
 const PIECES_HREF = '/public/data/folio-days.json';
+const LINES_HREF = '/public/data/spw-lines.json';
 
 /** Longer prefixes first so `#>` wins over `#`. Matches operator-detection.js. */
 // Workbench relation: mutation, via the kernel. A hand copy of its types with search labels (tone, probe, projection); import the kernel when the table moves.
@@ -91,6 +93,7 @@ let facetsMeta = null;
 let geometryLegend = null;
 let filterText = '';
 let activeFacet = 'all';
+let loadFailed = false;
 let debounceTimer = 0;
 let flatResults = [];
 /** concept → index term record; null until the index has loaded. */
@@ -138,10 +141,13 @@ function hasBoundaryMatch(text, token) {
   return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:[^a-z0-9]|$)`, 'i').test(text);
 }
 
+const NOT_PLACES = new Set(['frame', 'piece', 'term', 'line', 'component', 'operator', 'lab', 'play']);
+
 function passesFacet(entry, facet) {
   if (facet === 'all' || facet === 'nest') return true;
   if (facet === 'operators') return entry.kind === 'operator' || Boolean(entry.operatorSlug);
-  if (facet === 'places') return entry.kind === 'place' || entry.kind === 'atlas';
+  // Every page is a place, but for the ones a nearer word already names.
+  if (facet === 'places') return !NOT_PLACES.has(entry.kind);
   if (facet === 'labs') return entry.kind === 'lab' || entry.kind === 'play';
   if (facet === 'frames') return entry.kind === 'frame';
   if (facet === 'components') return entry.kind === 'component' || Boolean(entry.componentId);
@@ -175,6 +181,14 @@ function scoreEntry(entry, tokens, sigilHints, query = '') {
     if (frameHandle === queryHandle) score += 240;
     else if (frameHandle.startsWith(queryHandle)) score += 140;
     else if (frameHandle.replace(/^[^a-z0-9]+/, '').startsWith(queryHandle.replace(/^[^a-z0-9]+/, '')) && queryHandle.replace(/^[^a-z0-9]+/, '').length > 2) score += 90;
+  }
+
+  /* A line typed from its start, or from the start of its word, is that line. */
+  if (entry.kind === 'line' && queryHandle.length > 1) {
+    const line = title.replace(/\s+/g, '');
+    if (line.startsWith(queryHandle)) score += 200;
+    else if (line.replace(/^[^a-z0-9]+/, '').startsWith(queryHandle)) score += 160;
+    else if (line.includes(queryHandle)) score += 60;
   }
 
   for (const hint of sigilHints) {
@@ -227,41 +241,80 @@ function scoreEntry(entry, tokens, sigilHints, query = '') {
   return { score, matchedExpression, matchedUnit };
 }
 
-function rankEntries(query, facet = activeFacet) {
+/** A line answers to its own facet, or to a query written with braces; plain words look for places. */
+const admits = (entry, facet, query) => passesFacet(entry, facet)
+  && (entry.kind !== 'line' || facet === 'expressions' || /[[{<(]/.test(query));
+
+/** Everything a query finds, best first, before a facet narrows it. */
+function scoreAll(query) {
   const tokens = tokenize(query);
-  const pool = entries.filter((entry) => passesFacet(entry, facet));
   // A key that names a unit is an address, so its dots are not ground sigils.
-  const isKey = pool.some((entry) => matchUnitKey(entry.unitHosts, query));
-  const sigilHints = isKey ? [] : extractSigilHints(query);
-
-  if (!tokens.length && !sigilHints.length) {
-    /* Nothing typed yet: start where the reader is. The frames of the current
-       route come first, in page order, then the places the site opens on. */
-    const here = window.location.pathname;
-    const local = facet === 'all' || facet === 'nest' || facet === 'frames'
-      ? pool.filter((entry) => entry.kind === 'frame' && entry.frameOf === here)
-      : [];
-    const limit = facet === 'operators' || facet === 'expressions' ? 20 : 14;
-    if (facet === 'pieces') {
-      /* The art, starting from today's piece: the same order for every reader today, a new one tomorrow. */
-      return dayWindow(pool, new Date(), Math.min(limit, pool.length), 'site-search-pieces')
-        .map(({ item }) => ({ entry: item, score: 0, matchedExpression: '' }));
-    }
-    if (facet === 'terms') {
-      return pool.slice(0, MAX_TERM_LIST).map((entry) => ({ entry, score: 0, matchedExpression: '' }));
-    }
-    const rest = pool.filter((entry) => !local.includes(entry) && entry.kind !== 'frame' && entry.kind !== 'piece' && entry.kind !== 'term').slice(0, Math.max(6, limit - local.length));
-    return local.concat(rest).map((entry) => ({ entry, score: 0, matchedExpression: '' }));
-  }
-
-  return pool
-    .map((entry) => {
-      const scored = scoreEntry(entry, tokens, sigilHints, query);
-      return { entry, score: scored.score, matchedExpression: scored.matchedExpression, matchedUnit: scored.matchedUnit };
-    })
+  const isKey = entries.some((entry) => matchUnitKey(entry.unitHosts, query));
+  // A brace on the end of a word starts a line (practice[), so it is not asking for the brace itself.
+  const startsLine = /[\p{L}\p{N}][[{<(]/u.test(query);
+  const sigilHints = isKey || startsLine ? [] : extractSigilHints(query);
+  if (!tokens.length && !sigilHints.length) return null;
+  return entries
+    .map((entry) => ({ entry, ...scoreEntry(entry, tokens, sigilHints, query) }))
     .filter((row) => row.score > 0)
-    .sort((a, b) => b.score - a.score || a.entry.route.localeCompare(b.entry.route))
-    .slice(0, MAX_RESULTS);
+    .sort((a, b) => b.score - a.score || a.entry.route.localeCompare(b.entry.route));
+}
+
+/** How many of what was found each facet would show. */
+export function countFacets(rows, query = '') {
+  return Object.fromEntries(FACETS.map(({ id }) => [id, rows.filter(({ entry }) => admits(entry, id, query)).length]));
+}
+
+/** What a facet opens on before anything is typed. */
+function startingEntries(facet) {
+  const pool = entries.filter((entry) => admits(entry, facet, ''));
+  const asRows = (list) => list.map((entry) => ({ entry, score: 0, matchedExpression: '', matchedUnit: '' }));
+  const dealt = (list, salt) => asRows(dayWindow(list, new Date(), Math.min(20, list.length), salt).map(({ item }) => item));
+  // The art and the lines start from today's: the same order for every reader today, a new one tomorrow.
+  if (facet === 'pieces') return dealt(pool, 'site-search-pieces');
+  if (facet === 'expressions') return dealt(pool.filter((entry) => entry.kind === 'line'), 'site-search-lines');
+  if (facet === 'terms') return asRows(pool.slice(0, MAX_TERM_LIST));
+  // Start where the reader is: this page's sections in page order, then the places the site opens on.
+  const local = facet === 'all' || facet === 'nest' || facet === 'frames'
+    ? pool.filter((entry) => entry.kind === 'frame' && entry.frameOf === window.location.pathname)
+    : [];
+  const limit = facet === 'operators' ? 20 : 14;
+  const rest = pool.filter((entry) => !local.includes(entry) && !['frame', 'piece', 'term', 'line'].includes(entry.kind));
+  return asRows(local.concat(rest.slice(0, Math.max(6, limit - local.length))));
+}
+
+/** Letters apart, up to `most`; past that it only says "more". */
+function lettersApart(a, b, most) {
+  if (Math.abs(a.length - b.length) > most) return most + 1;
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i += 1) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j += 1) {
+      next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    if (Math.min(...next) > most) return most + 1;
+    row = next;
+  }
+  return row[b.length];
+}
+
+/** The nearest word the site does use, for a query that found nothing. */
+export function nearestWord(query, list = entries) {
+  const word = String(query || '').toLowerCase().match(/[a-z]{3,}/g)?.at(-1);
+  if (!word) return '';
+  const most = word.length > 5 ? 2 : 1;
+  let best = '';
+  let least = most + 1;
+  const seen = new Set([word]);
+  for (const entry of list) {
+    for (const candidate of `${entry.title || ''} ${entry.concept || ''}`.toLowerCase().match(/[a-z]{3,}/g) || []) {
+      if (seen.has(candidate)) continue;
+      seen.add(candidate);
+      const apart = lettersApart(word, candidate, most);
+      if (apart < least) { least = apart; best = candidate; }
+    }
+  }
+  return best;
 }
 
 function groupByNest(ranked) {
@@ -295,6 +348,26 @@ function piecesToEntries(feed) {
     thumbHeight: piece.height,
     haystack: [piece.title, piece.alt, piece.opens, ...(piece.handles || [])].filter(Boolean).join(' '),
   }));
+}
+
+/** Lines of Spw as search entries, each landing where its page says it. A frame already answers for its own line. */
+export function linesToEntries(feed, frames = []) {
+  const framed = new Set(frames.flatMap((frame) => frame.expressions || []));
+  return (Array.isArray(feed?.lines) ? feed.lines : []).filter((row) => row.at?.length && !framed.has(row.line)).map((row) => {
+    const [route, anchor = ''] = row.at[0].split('#');
+    return {
+      kind: 'line',
+      title: row.line,
+      route,
+      anchor,
+      nestRoot: route.split('/')[1] || 'home',
+      nestLabel: feed.rooms?.[route] || route,
+      surface: row.at.length > 1 ? `said in ${row.at.length} rooms` : '',
+      expressions: [row.line],
+      expressionHosts: anchor ? { [row.line]: anchor } : {},
+      haystack: [row.line, row.word, ...(row.holds || []), row.to].filter(Boolean).join(' ').replace(/_/g, ' '),
+    };
+  });
 }
 
 /** Where the search page opens on a term: a plain link, readable with scripts off. */
@@ -405,12 +478,15 @@ export function setLoadedTerms(terms) {
 
 function loadIndex() {
   if (indexPromise) return indexPromise;
+  loadFailed = false;
   indexPromise = Promise.all([
     fetch(INDEX_HREF, { credentials: 'same-origin' }),
     // The scanned pieces, read from their sidecars; search still works when they are missing.
     fetch(PIECES_HREF, { credentials: 'same-origin' }).then((response) => (response.ok ? response.json() : null)).catch(() => null),
+    // Every line the pages say, with where. Missing, search finds the frames' own lines as it did.
+    fetch(LINES_HREF, { credentials: 'same-origin' }).then((response) => (response.ok ? response.json() : null)).catch(() => null),
   ])
-    .then(async ([response, piecesFeed]) => {
+    .then(async ([response, piecesFeed, linesFeed]) => {
       if (!response.ok) throw new Error(`search index ${response.status}`);
       const payload = await response.json();
       const routes = Array.isArray(payload?.routes) ? payload.routes : [];
@@ -418,13 +494,14 @@ function loadIndex() {
       const frames = Array.isArray(payload?.frames) ? payload.frames : [];
       const terms = Array.isArray(payload?.terms) ? payload.terms : null;
       setLoadedTerms(terms);
-      entries = routes.concat(frames, components, piecesToEntries(piecesFeed), termsToEntries(terms || []));
+      entries = routes.concat(frames, components, piecesToEntries(piecesFeed), termsToEntries(terms || []), linesToEntries(linesFeed, frames));
       facetsMeta = payload?.facets || null;
       geometryLegend = payload?.geometryLegend || null;
       return entries;
     })
     .catch((error) => {
       console.warn('[site-search] index load failed', error);
+      loadFailed = true;
       indexPromise = null;
       entries = [];
       facetsMeta = null;
@@ -461,8 +538,10 @@ function ensureDialog() {
   input = document.createElement('input');
   input.className = 'spw-site-search__input';
   input.type = 'search';
-  input.placeholder = 'A place, a frame sigil (#>collect_a_folio), or a wrap ([reading])…';
+  input.placeholder = 'A word, a place, a line…';
   input.setAttribute('aria-label', 'Search the site');
+  input.setAttribute('role', 'combobox');
+  input.setAttribute('aria-expanded', 'true');
   input.setAttribute('aria-controls', 'spw-site-search-list');
   input.setAttribute('aria-autocomplete', 'list');
   input.autocomplete = 'off';
@@ -479,7 +558,7 @@ function ensureDialog() {
   facetBar = document.createElement('div');
   facetBar.className = 'spw-site-search__facets';
   facetBar.setAttribute('role', 'tablist');
-  facetBar.setAttribute('aria-label', 'Search structure');
+  facetBar.setAttribute('aria-label', 'Show only');
   FACETS.forEach((facet) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -487,11 +566,13 @@ function ensureDialog() {
     button.dataset.facet = facet.id;
     button.setAttribute('role', 'tab');
     button.setAttribute('aria-selected', facet.id === activeFacet ? 'true' : 'false');
-    button.textContent = facet.label;
+    const count = document.createElement('span');
+    count.className = 'spw-site-search__count';
+    button.append(facet.label, count);
     button.addEventListener('click', () => {
       activeFacet = facet.id;
-      syncFacetBar();
       renderResults();
+      button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       input?.focus();
     });
     facetBar.appendChild(button);
@@ -511,15 +592,9 @@ function ensureDialog() {
   const footer = document.createElement('div');
   footer.className = 'spw-site-search__footer';
   footer.innerHTML = [
-    '<span class="spw-spell">⌘K</span> open',
-    '<span class="spw-spell">esc</span> close',
-    '<span class="spw-spell">#&gt;</span> frame',
-    '<span class="spw-spell">[ { &lt;</span> expression',
-    '<span class="spw-spell">? ^ ~</span> geometry',
-    '<a href="/topics/search/">field guide</a>',
-    '<a href="/topics/software/spw/">operator atlas</a>',
-    '<a href="/design/experiments/balance/">brace physics</a>',
-  ].join(' · ');
+    '<span class="spw-site-search__keys"><kbd>↑</kbd> <kbd>↓</kbd> choose <kbd>↵</kbd> open <kbd>esc</kbd> close</span>',
+    '<a href="/topics/search/">What you can type</a>',
+  ].join('');
 
   panel.append(header, facetBar, status, list, footer);
   dialog.appendChild(panel);
@@ -543,16 +618,32 @@ function ensureDialog() {
     scheduleRender();
   });
   input.addEventListener('keydown', handleInputKeydown);
+  status.addEventListener('click', (event) => {
+    const word = event.target?.closest?.('.spw-site-search__try')?.dataset.query;
+    if (word) askFor(word);
+  });
   list.addEventListener('click', handleListClick);
   list.addEventListener('keydown', handleListKeydown);
 
   return dialog;
 }
 
-function syncFacetBar() {
+/** Search again for this, as if it had been typed. */
+function askFor(query) {
+  filterText = query;
+  input.value = query;
+  renderResults();
+  input.focus();
+}
+
+/** Which facet is on, and what each would show for the words typed. */
+function syncFacetBar(counts = null) {
   if (!facetBar) return;
   facetBar.querySelectorAll('.spw-site-search__facet').forEach((button) => {
     const selected = button.dataset.facet === activeFacet;
+    const count = counts?.[button.dataset.facet];
+    button.lastElementChild.textContent = count === undefined || button.dataset.facet === 'nest' ? '' : String(count);
+    button.dataset.found = count === 0 ? 'none' : '';
     button.setAttribute('aria-selected', selected ? 'true' : 'false');
     button.dataset.active = selected ? 'true' : 'false';
   });
@@ -566,13 +657,31 @@ function scheduleRender() {
   }, 60);
 }
 
-function geometryMeta(entry) {
-  return [
-    entry.sigil,
-    entry.geometry,
-    entry.motion ? `motion:${entry.motion}` : null,
-    entry.brace ? `brace:${entry.brace}` : null,
-  ].filter(Boolean).join(' · ');
+const pageName = (text) => String(text || '').replace(/^Spwashi\s*[•·]\s*/, '');
+const KIND_WORDS = Object.freeze({ operator: 'mark', component: 'part', lab: 'lab', play: 'play' });
+
+/** What a result is and where it lives, in the reader's words. */
+export function resultMeta(entry, matchedUnit = '') {
+  const where = String(entry.route || '').split('/').filter(Boolean).join(' / ') || 'home';
+  const parts = {
+    term: [entry.definition, entry.expressions?.[0], termPlacesMeta(entry)],
+    line: [`in ${entry.nestLabel}`, entry.surface],
+    frame: [`in ${pageName(entry.routeTitle || entry.frameOf)}`, entry.handle],
+    piece: [entry.wonder, entry.nestLabel],
+  }[entry.kind] || [KIND_WORDS[entry.kind], where];
+  return [matchedUnit, ...parts].filter(Boolean).join(' · ');
+}
+
+/** The title with the typed words marked, as nodes. */
+function markedTitle(text, query) {
+  const words = [...new Set(String(query).toLowerCase().match(/[\p{L}\p{N}]{2,}/gu) || [])];
+  if (!words.length) return [text];
+  return text.split(new RegExp(`(${words.join('|')})`, 'giu')).filter(Boolean).map((part) => {
+    if (!words.includes(part.toLowerCase())) return part;
+    const mark = document.createElement('mark');
+    mark.textContent = part;
+    return mark;
+  });
 }
 
 function appendResult(container, entry, index, matchedExpression = '', matchedUnit = '') {
@@ -591,12 +700,9 @@ function appendResult(container, entry, index, matchedExpression = '', matchedUn
   link.dataset.index = String(index);
   if (entry.motion) link.dataset.spwMotion = entry.motion;
   if (entry.geometry) link.dataset.spwGeometry = entry.geometry;
-  // A piece row lays out around its thumb; the operator attribute would dress it as an inline chip.
-  if (entry.operator && entry.kind !== 'piece') link.dataset.spwOperator = entry.operator;
-  if (index === activeIndex) {
-    link.setAttribute('aria-selected', 'true');
-    item.dataset.active = 'true';
-  }
+  link.dataset.kind = entry.kind || '';
+  item.setAttribute('aria-selected', index === activeIndex ? 'true' : 'false');
+  item.dataset.active = index === activeIndex ? 'true' : 'false';
 
   const titleRow = document.createElement('span');
   titleRow.className = 'spw-site-search__title-row';
@@ -611,24 +717,12 @@ function appendResult(container, entry, index, matchedExpression = '', matchedUn
 
   const title = document.createElement('span');
   title.className = 'spw-site-search__title';
-  title.textContent = String(entry.title || '').replace(/^Spwashi\s*[•·]\s*/, '');
+  title.append(...markedTitle(pageName(entry.title), filterText));
   titleRow.appendChild(title);
 
   const meta = document.createElement('span');
   meta.className = 'spw-site-search__meta';
-  meta.textContent = entry.kind === 'term' ? [
-    entry.concept,
-    entry.definition,
-    entry.expressions[0],
-    termPlacesMeta(entry),
-  ].filter(Boolean).join(' · ') : [
-    matchedUnit,
-    entry.kind === 'frame' ? (entry.handle || `#${entry.anchor}`) : (entry.nestLabel || entry.route),
-    entry.kind === 'frame' ? String(entry.routeTitle || entry.frameOf || '').replace(/^Spwashi\s*[•·]\s*/, '') : entry.kind,
-    entry.kind === 'frame' ? entry.regionRole || entry.region : entry.surface,
-    geometryMeta(entry),
-    entry.kind === 'frame' ? (entry.expressions && entry.expressions[0]) : entry.wonder,
-  ].filter(Boolean).join(' · ');
+  meta.textContent = resultMeta(entry, matchedUnit);
 
   if (entry.kind === 'piece' && entry.thumb) {
     // A scanned piece shows itself beside its title; the title still names it, so the thumb is decorative.
@@ -655,7 +749,7 @@ function appendResult(container, entry, index, matchedExpression = '', matchedUn
     link.appendChild(places);
   }
 
-  if (matchedExpression) {
+  if (matchedExpression && entry.kind !== 'line') {
     const expressionBtn = document.createElement('button');
     expressionBtn.type = 'button';
     expressionBtn.className = 'spw-site-search__expression';
@@ -668,34 +762,46 @@ function appendResult(container, entry, index, matchedExpression = '', matchedUn
   container.appendChild(item);
 }
 
+const RESTING_STATUS = Object.freeze({
+  pieces: 'Starting from today’s.',
+  expressions: 'Starting from today’s.',
+});
+
+function sayStatus(text, tryWord = '') {
+  status.replaceChildren(text);
+  if (!tryWord) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'spw-site-search__try';
+  button.dataset.query = tryWord;
+  button.textContent = tryWord;
+  status.append(' Did you mean ', button, '?');
+}
+
 function renderResults() {
   if (!list || !status) return;
-  const ranked = rankEntries(filterText, activeFacet);
+  const query = filterText.trim();
+  const found = scoreAll(filterText);
+  const fitting = found ? found.filter(({ entry }) => admits(entry, activeFacet, filterText)) : startingEntries(activeFacet);
+  const ranked = found ? fitting.slice(0, MAX_RESULTS) : fitting;
+  syncFacetBar(found && entries.length ? countFacets(found, filterText) : null);
   list.replaceChildren();
+  list.scrollTop = 0;
   flatResults = ranked;
   activeIndex = ranked.length ? 0 : -1;
 
   if (!ranked.length) {
     input?.removeAttribute('aria-activedescendant');
-    status.textContent = filterText.trim()
-      ? `Nothing matches “${filterText.trim()}”. Try a frame sigil (#>), a nest (topics), or a wrap ([reading]).`
-      : entries.length
-        ? `${entries.length} places, frames, and components indexed. Type a sigil you saw on a page to go there.`
-        : 'Search index unavailable.';
+    if (!entries.length) sayStatus(loadFailed ? 'Search could not load. Close it and try once more.' : 'Loading search…');
+    else if (found?.length) sayStatus(`Nothing here for “${query}”. The counts above say where it is.`);
+    else sayStatus(`Nothing for “${query}”.`, nearestWord(query));
     return;
   }
 
-  const sigilHints = extractSigilHints(filterText);
-  const hintNote = sigilHints.length
-    ? ` · geometry ${sigilHints.map((h) => h.sigil || h.motion).join(' ')}`
-    : '';
-
-  const localCount = filterText.trim() ? 0 : ranked.filter((row) => row.entry.kind === 'frame' && row.entry.frameOf === window.location.pathname).length;
-  status.textContent = filterText.trim()
-    ? `${ranked.length} match${ranked.length === 1 ? '' : 'es'}${hintNote}`
-    : localCount
-      ? `${localCount} frame${localCount === 1 ? '' : 's'} on this page, then ${ranked.length - localCount} places · facet ${activeFacet}`
-      : `Showing ${ranked.length} · facet ${activeFacet}`;
+  const localCount = found ? 0 : ranked.filter(({ entry }) => entry.kind === 'frame' && entry.frameOf === window.location.pathname).length;
+  sayStatus(!found
+    ? (RESTING_STATUS[activeFacet] || (localCount ? 'This page first.' : ''))
+    : fitting.length > ranked.length ? `The first ${ranked.length} of ${fitting.length}` : `${fitting.length} found`);
 
   const useNest = activeFacet === 'nest' || (!filterText.trim() && activeFacet === 'all');
   let index = 0;
@@ -756,7 +862,7 @@ function setActive(index) {
   activeIndex = Math.max(0, Math.min(items.length - 1, index));
   items.forEach((item, i) => {
     const selected = i === activeIndex;
-    item.setAttribute('aria-selected', selected ? 'true' : 'false');
+    item.parentElement.setAttribute('aria-selected', selected ? 'true' : 'false');
     item.parentElement.dataset.active = selected ? 'true' : 'false';
     if (selected) item.scrollIntoView({ block: 'nearest' });
   });
@@ -812,10 +918,7 @@ function handleListClick(event) {
     event.preventDefault();
     const nextQuery = expressionBtn.dataset.expression || '';
     if (!nextQuery || !input) return;
-    filterText = nextQuery;
-    input.value = nextQuery;
-    renderResults();
-    input.focus();
+    askFor(nextQuery);
     emitSpwAction('@search.refine', `Expression ${nextQuery}`);
     return;
   }
@@ -836,7 +939,8 @@ function pulseOpen() {
   }, ms);
 }
 
-export async function openSearch({ query = '', facet = null, source = 'api' } = {}) {
+/** With no query given, the last words typed on this page come back, selected, so typing replaces them. */
+export async function openSearch({ query = null, facet = null, source = 'api' } = {}) {
   ensureDialog();
 
   lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -844,14 +948,12 @@ export async function openSearch({ query = '', facet = null, source = 'api' } = 
   dialog.setAttribute(ROOT_ATTR, 'open');
   document.documentElement.dataset.spwSiteSearch = 'open';
   if (facet && FACETS.some((item) => item.id === facet)) activeFacet = facet;
-  syncFacetBar();
   pulseOpen();
   requestFloatingChromeSync({ source: 'site-search', reason: 'open' });
 
-  filterText = query || '';
+  filterText = query ?? filterText;
   input.value = filterText;
   renderResults();
-  if (!entries.length) status.textContent = 'Loading search…';
   input.focus();
   input.select();
 
@@ -968,6 +1070,8 @@ function bindOpeners(root) {
   root.querySelectorAll(OPEN_SELECTOR).forEach((node) => {
     if (!(node instanceof HTMLElement) || node.dataset.spwSiteSearchOpenBound === 'true') return;
     node.dataset.spwSiteSearchOpenBound = 'true';
+    // Reaching for search is reason enough to fetch the index.
+    for (const reach of ['pointerenter', 'pointerdown', 'focus']) node.addEventListener(reach, () => void loadIndex(), { once: true, passive: true });
     node.addEventListener('click', (event) => {
       event.preventDefault();
       openSearch({ source: 'trigger' });
@@ -1025,7 +1129,6 @@ export function initSiteSearch(ctx, root) {
     setFacet: (facet) => {
       if (FACETS.some((item) => item.id === facet)) {
         activeFacet = facet;
-        syncFacetBar();
         renderResults();
       }
     },

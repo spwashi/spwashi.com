@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { harvestRouteFrames } from '../generate-site-search-index.mjs';
 import { copyUnitPlaces } from '../lib/page-copy-audit.mjs';
-import { matchUnitKey } from '/public/js/runtime/navigation/site-search.js';
+import { countFacets, linesToEntries, matchUnitKey, nearestWord, resultMeta } from '/public/js/runtime/navigation/site-search.js';
 
 const PAGE = `
   <main>
@@ -56,4 +56,43 @@ test('a typed key lands on its unit, whole or as a prefix', () => {
   assert.equal(matchUnitKey(hosts, '.recipes'), null, 'a sigil-led query stays a sigil');
   assert.equal(matchUnitKey(hosts, 'spw.quest'), null);
   assert.equal(matchUnitKey(undefined, 'home.reason'), null);
+});
+
+test('search finds a line where its page says it, and leaves a frame its own', () => {
+  const feed = {
+    rooms: { '/recipes/': 'Recipes' },
+    lines: [
+      { line: 'batch[base]{portion; share}', word: 'batch', holds: ['portion', 'share'], at: ['/recipes/#pot', '/recipes/table/#pot'] },
+      { line: 'rain[hear]', word: 'rain', at: ['/weather/#r'] },
+    ],
+  };
+  const [batch, ...rest] = linesToEntries(feed, [{ expressions: ['rain[hear]'] }]);
+  assert.equal(rest.length, 0);
+  assert.equal(`${batch.route}#${batch.anchor}`, '/recipes/#pot');
+  assert.equal(resultMeta(batch), 'in Recipes · said in 2 rooms');
+});
+
+test('each facet counts what it would show, and lines wait for a brace', () => {
+  const rows = [
+    { entry: { kind: 'frame', route: '/a/#x' } },
+    { entry: { kind: 'line', route: '/a/', expressions: ['a[b]'] } },
+    { entry: { kind: 'piece', route: '/p/' } },
+  ];
+  assert.deepEqual([countFacets(rows, 'a').all, countFacets(rows, 'a').expressions, countFacets(rows, 'a').pieces], [2, 1, 1]);
+  assert.equal(countFacets(rows, 'a[').all, 3);
+});
+
+test('a result says what it is and where it lives, and no field values', () => {
+  const operator = { kind: 'operator', route: '/topics/software/spw/operators/mode/', motion: 'snap', brace: 'balanced', surface: 'software' };
+  assert.equal(resultMeta(operator), 'mark · topics / software / spw / operators / mode');
+  assert.equal(resultMeta({ kind: 'place', route: '/' }), 'home');
+  assert.equal(resultMeta({ kind: 'frame', route: '/care/#card', routeTitle: 'Spwashi • Care', handle: '[card]' }), 'in Care · [card]');
+});
+
+test('a word that finds nothing offers the nearest the site does use', () => {
+  const list = [{ title: 'Fermentation' }, { title: 'The pantry', concept: 'brace-physics' }];
+  assert.equal(nearestWord('fermantation', list), 'fermentation');
+  assert.equal(nearestWord('pantri', list), 'pantry');
+  assert.equal(nearestWord('zzzzzz', list), '');
+  assert.equal(nearestWord('?[', list), '');
 });
