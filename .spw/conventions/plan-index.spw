@@ -59,7 +59,7 @@ fixity = "stable"
     `Every plan index cites @plans_root and @wip_notebook`,
     `Related plans cross-link through @plan_<slug> refs`,
     `Implementation refs resolve from PLAN.md backtick paths`,
-    `Root plans/index.spw groups folders by virtual bucket`
+    `Root plans/index.spw is a hand-written tree: every live plan once, by branch, as .{ at, next, waits }`
   ][reg=set]
 }
 
@@ -82,7 +82,7 @@ fixity = "stable"
     surfaces = #[`HTML/CSS/JS/.spw routes or conventions touched`][reg=set]
     fixity_tier = `experimental | tending | stable | cold`
   }[reg=facet]
-  rule = `Rail plans and semantic_rails bucket members should always expose conceptual_model; active_backlog may omit surfaces until first implementation pass.`
+  rule = `A plan in the language branch should always expose conceptual_model; any other may omit surfaces until its first implementation pass.`
 }
 
 ^"plan_refinement_template"{

@@ -42,17 +42,22 @@
 @workbench_algorithmic_practicality_2026_11: ~"../workbench-algorithmic-practicality-2026-11.spw"  # cache: what this consumer could not write while writing algorithms and numbers for spw.quest: a comparison in a check, a group that opens a
 @workbench_interaction_theory_2026_11: ~"../workbench-interaction-theory-2026-11.spw"  # cache: what the canvas has learned for the workbench to grow from: rest as balance, a pivot ring and reach as rim and fog, one kept line per
 @workbench_memory_topography_2026_12: ~"../workbench-memory-topography-2026-12.spw"  # prime: workbench memory-architecture challenge (content arena, thermal manifold, sheaf perspective, anti-unification neighborhood), upgraded
+@house_and_guest_2026_12: ~"../house-and-guest-2026-12.spw"  # cache: a kitchen ticket and a cinema booking as one sentence; what the house fixes and the guest changes; what a kitchen asks of the parser
 
 operation = "align"
 fixity = "tending"
 
 expression = ^cluster[language]{ syntax & operads & memory & topography }<workbench>
 
-^"measures"{
-  %cluster_entries {
-    kind = "objective"
-    source = ".spw/caches/clusters/language-and-workbench.spw"
-    value = 32
-    unit = "caches"
-  }
-}
+# Moved from caches/index.spw on 2026-12-24.
+^"workbench_align_2026_07"{
+  pin = `submodule at 3eaab63 (a valence modifier chain rides the expression as a charge-sign; mount.spw pin_note). 14b4b47 before it landed fingerprint, resolve, lint, walk isolation, query --stats, the ~> project-join token, and the lattice colon species; f2e5b61 before that. Copy verification did not need those bumps — @copy_hypermedia_key_2026_09#hk-007.`
+  bridge_files = #[
+    `mount.spw engage + orientation_contract`,
+    `workspace.spw boundary + LSP roots`,
+    `domains.spw identity vs archetype`,
+    `surfaces.spw archetype_hints`,
+    `site.spw local_mount vs workbench_mount`
+  ][reg=set]
+  probe = `npm run spw:doctor && npm run spw:roots`
+}[reg=facet]

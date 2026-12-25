@@ -1,0 +1,25 @@
+# Review 2026-12-24 — written by hand with the plan.
+# comb-the-tree
+#
+# One module, one page and one .spw file a day.
+
+#>plan_comb_the_tree
+#:plan #!practice
+#:operation #!align
+#:fixity #!tending
+#:layer #!pragmatics
+
+@plan: ~"./PLAN.md"
+@plans_root: ~"../index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@instrument: ~"../../../scripts/comb.mjs"
+@reader: ~"../../../scripts/lib/comb.mjs"
+@plan_module_contract_overhaul: ~"../module-contract-overhaul/index.spw"
+@plan_semantic_copy_depth: ~"../semantic-copy-depth/index.spw"
+
+expression = comb[day]{ module; page; law }<one_true_answer>
+
+^"owner_claim"{
+  claim = `The daily order, the record of what the creator has read, and nothing about what a module or a sentence should be.`
+  falsify = `npm run comb -- week names a module, page or .spw file that no longer exists.`
+}[reg=facet]

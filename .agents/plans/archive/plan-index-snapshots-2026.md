@@ -331,3 +331,167 @@ Completed/merged references (full routing ledger: `archive/2026-07-12-review-exe
 - `archive/mobile-image-effects/FIX.md` - the mobile raster effect work is superseded by the current `metaphysical-paper.css` and `image-metaphysics.js` locations.
 - `archive/runtime-route-css-regressions/FIX.md` - the missing visitation/bootstrap and route-structure failures have been repaired or superseded by current runtime and route sources.
 - `component-semantics-document-host/FIX.md` - the document-host contract landed and remains available as implementation rationale.
+
+## Dated passes, moved from `index.spw` on 2026-12-24
+
+The root index opened on these for months. Their words are kept as they were.
+
+### review_sweep_2026_07_12
+
+```
+ reviewed_files = 279
+ marker = `# Review 2026-07-12`
+ precedence = `The reviewed disposition is current when it conflicts with older generated status, bucket, conceptual_model, owner_claim, or WIP cache metadata.`
+ decisions = `keep owner | keep evidence | merge | rework | completed reference | archive journal | tooling template`
+ next_rule = `Execute from a retained owner. Merge or archive candidates do not regain active status merely because a generator still lists them in active_backlog.`
+ regeneration_rule = `Do not regenerate these decisions. Re-read the affected file and edit its disposition deliberately.`
+```
+
+### plan_pass_2026_11_17
+
+```
+ census = `curricular-wonder-architecture opened its own folder in 04409995 and was removed the same day. Slices that survived a read of the tree went to topic-building-blocks, semantic-copy-depth, spw-inquiry-loop, and promo-wonder-cycle. No new folder.`
+ ledger = ~"./README.md"
+```
+
+### plan_pass_2026_11_12
+
+```
+ census = `The creator's asks of 2026-11-12, given to existing owners with no new folder: the curriculum keeps its promises (topic-building-blocks C1–C5), the technique curriculum on texture.website (texture-website T1–T5), Spw-native components (component-region-personality N1–N5), one set of mark names a learner meets (operator-resonance-alignment slice 4). Public copy that was wrong about texture.website was fixed in the same pass; its domain page landed.`
+ prime = ~"../../.spw/caches/next-session-prime-2026-11.spw"
+ evidence = ~"../../.spw/caches/spw-tree-shape-2026-11.spw"
+ ledger = ~"./README.md"
+```
+
+### plan_pass_2026_11_06
+
+```
+ census = `All 54 live plans read against the tree by area, for granularity, meaningful reference, creativity and wonder. Next work is cut into one-session slices with paths, a gate and a check; landed narrative collapsed into Landed lines with commits (PLAN and FIX prose 9,219 -> 7,709 lines). Every kept path, line, anchor and commit was opened; audit:plans went from 27 warn to 0. Plan wonders 74 -> 112, and probes with no ~#expect site-wide 195 -> 140. A finished session's uncommitted drafts in six plans were checked claim by claim: true claims kept, false ones cut.`
+ archived = `ecosystem-offer-2026-10, by its own October rule; its two questions moved to promo-wonder-cycle under their names. Held as candidates with evidence, not moved: agentic-dev-contracts, operator-resonance-alignment, shell-model-vocabulary-consolidation, data-attribute-css-token-refinement, model-collaborator-lore-surfaces.`
+ tooling = `scripts/wonder.mjs reads a dated mark (~#answer(YYYY-MM-DD):, ~#retired(…):) like a plain one, so settled questions leave the open count; check:agents caps css-architecture-readability at 405 lines (was 810) and history-reflow fits the default.`
+ ledger = ~"./README.md"
+```
+
+### design_pass_2026_11_05
+
+```
+ census = `The creator's design directions of 2026-11-05, each given one owner with its evidence: the floating chrome theory (floating-chrome-stack, a six-line revision whose first line makes each floating piece one Spw expression whose slots are its controls), harmony across components (component-region-personality, with color-motion for timing), useful, informative and playful (interaction-grammar, with settings-ornament-resonance for the satchel), the creator's own art first and between pages (midjourney-design-concepts, with landing-visual-hierarchy for the first screen: 23 of 214 route pages open on hand-made art, 138 carry no image), and Spw integration as editing, mutation and composability (spw-metaphysical-language).`
+ evidence = ~"../../.spw/caches/chrome-ecology-2026-11.spw"
+ questions = #[
+  ~"./component-region-personality/index.spw#wonder_component_region_role_not_element",
+  ~"./midjourney-design-concepts/index.spw#wonder_midjourney_design_concepts_whose_hand",
+  ~"./spw-metaphysical-language/index.spw#wonder_spw_metaphysical_editing_mutation_composability",
+  ~"./brace-semantics/index.spw#wonder_brace_semantics_highlighter_then_now",
+ ][reg=set]
+ ledger = ~"./README.md"
+```
+
+### ui_pass_2026_10_25
+
+```
+ census = `Seventeen UI and UX plans read against the tree; every browser look they wait on gathered into one sitting grouped by where the reader stands, with what can land without a look first, the files two plans claim and their order, and the access gaps no plan owned.`
+ sitting = ~"../../.spw/caches/ui-review-sitting-2026-10.spw"
+ ledger = ~"./README.md"
+```
+
+### plan_sensor_2026_10_12
+
+```
+ census = `50 live folders (48 PLAN.md, 3 FIX.md). npm run audit:plans checks each live plan against the tree: a dated Status and its age, relative links, npm run names, named repo paths and cited commits; first run 5 hard and 99 warn, then 0 and 0.`
+ sensor = ~"../../scripts/audit-plans.mjs"
+ ledger = ~"./README.md"
+```
+
+### archive_sweep_2026_10_10
+
+```
+ census = `40 folders moved under archive/ after a review of all 88 live folders for intent, detail and value in implementation: 17 landed, 14 merged (each owner carries an Absorbed 2026-10-10 section), 7 dormant, 2 superseded. Live folders 88 -> 48. Each surviving plan opens with a Status dated 2026-10-10.`
+ rule = `Same as 2026-10-06, plus: open questions for the creator live as #>wonder blocks in the owner's index.spw or wip.spw (npm run wonder harvests them and skips archive/), so the three blocks inside moved folders were carried or answered first. model-guided-refinement/templates moved to reference-assignment-template/templates.`
+ ledger = ~"./archive/README.md"
+```
+
+### archive_sweep_2026_10_06
+
+```
+ census = `80 folders moved under archive/ after reading all 168 live folders: 65 landed (routes, modules or conventions exist and are cited), 10 dormant (untouched since the 2026-07-12 review, with an owner named for what remains), 5 superseded (their own ownership notes merged them). Live PLAN.md 162 -> 84.`
+ rule = `Same as 2026-09-27, plus: content an archived plan still owed was handed to its owner before the move (promo-wonder-cycle, settings-theme-wiring FIX, css-cascade-stratification, operator-semantics-refinement). Each dormant or superseded reason names its owner.`
+ ledger = ~"./archive/README.md"
+```
+
+### archive_sweep_2026_09_27
+
+```
+ census = `Seven folders moved under archive/ after the CSS-token and Spw-interpreter plan pass: two landed palette plans, the never-implemented site-color-tuning, the landed minimal-brace-disclosure, the closed css-scroll-dark-regression fix, the landed theme-text-contrast receipt (probe.mjs travels with it), and theming-icon-packs-public-versioning split to its four owners. Live PLAN.md 163 -> 157 after the moves; a concurrent session added one folder during the pass.`
+ rule = `Same as 2026-09-17: citations retargeted in the same patch; moved index.spw carry operation archive, fixity cold; reasons per folder in archive/README.md.`
+ ledger = ~"./archive/README.md"
+```
+
+### archive_sweep_2026_09_17
+
+```
+ census = `57 folders moved under archive/: the 30 citation-safe merge dispositions and all 11 completed references from 2026-07-12, plus 16 landed slices with evidence in their own Status or in the tree (zero manual heads remain; resume-record and wrap-job features present)`
+ rule = `Physical move only with citations retargeted in the same patch; moved index.spw carry operation archive, fixity cold; hook-region-anatomy stays in place, cited by CSS and the expression harvest.`
+ ledger = ~"./archive/README.md"
+```
+
+### review_sweep_2026_09_07
+
+```
+ census = `214 live dirs, 201 PLAN.md, 196 index.spw, 14 FIX.md; 30 dirs absent from this file; 36 merge + 12 completed_reference still treated as live work`
+ audit = ~"../../.spw/audits/plan-spw-tree-2026-09.spw"
+ action = `Execute the 2026-07-12 next_rule on this root index: merged and completed_reference leave active_backlog, fix_queue, and topic buckets. Folders stay. Do not --force-generated.`
+```
+
+### recensus_2026_09_09
+
+```
+ census = `195 live PLAN.md, 11 archived PLAN.md, 197 index.spw, 352 site .spw, 37 caches`
+ audit = ~"../../.spw/audits/plan-spw-tree-2026-09.spw#recensus_2026_09_09"
+ still_inverted = `Archive quota remains inverted. Do not generate indexes to record the count.`
+```
+
+### refresh_2026_09_20
+
+```
+ operation = "align"
+ fixity = "tending"
+ census = "154 live PLAN.md; 64 archived PLAN.md after archiving input-cauldron"
+ method = "Immediate child PLAN.md census, recursive archive PLAN.md census; counts are files, not validated completion percentages."
+ review_scope = "Tree-wide census; focused source reconciliation of starter kit, design hub, designer conversation, modular slices, module contracts, and input handoff."
+ route = @capability_design_prime
+ sequence = "specimen -> measured review -> portable capability -> independent reproduction -> second-site evidence"
+ archived = ~"./archive/input-cauldron/PLAN.md"
+ rule = "Implementation present, historically validated, freshly validated, and proposed are distinct progress states."
+```
+
+## Tracks and rails, moved from `README.md` on 2026-12-24
+
+The owner map and `index.spw` say where work goes. These two lists said it a third time.
+
+### Canonical Tracks
+
+- `css-architecture-readability/PLAN.md` - literate CSS ownership, debug labels, and UX behavior traceability.
+- `color-motion/PLAN.md` - what each color is for, who owns it, and what is left to do about motion and focus.
+- `midjourney-design-concepts/PLAN.md` - ground from the render, figure from the hand: the image rule, asset promotion, and what to render next.
+- `reference-assignment-template/PLAN.md` - intern-sized reference briefs for component improvements and experiments.
+
+Use these plans as the canonical starting point instead of the `tmp-plan*.md` scratch files at the repo root.
+
+Reference assignments should give an intern a small set of site references, one UX question, one component behavior, and a validation path.
+
+### Current Semantic Rails
+
+Use these when a task is broad, cross-disciplinary, or likely to create reusable meaning:
+
+- `modular-experience-slices/PLAN.md` — use slice contracts when ownership spans HTML, CSS, JS, `.spw`, validation, and practice beds.
+- `interaction-grammar/PLAN.md` — practical interactive circuits and the shared interaction-feedback loop (`runtime/interaction/loop.js`, `arc-taxonomy.js`); calm gesture intent on mobile.
+- `floating-chrome-stack/FIX.md` — normalize floating chrome roles, tiers, console ownership, and viewport participation.
+- `semantic-copy-depth/PLAN.md` — formalize entry/normal/dense/technical copy depth alongside the existing semantic layers.
+- `component-region-personality/PLAN.md` — component real estate and region personality, so copy relates to a growing component ecology.
+- `site-starter-component-kit/PLAN.md` — portable compose.css/compose.js starter boundary, component specimen promotion, and inventory command for spawning new sites.
+- `spw-metaphysical-language/PLAN.md` — the theory taken up through four passes (copy, parse to layout, CSS depth, a field only if earned), with the construct codex, sigil-property alignment, production ladder and industry briefs as reference; use when work describes or arbitrates the Spw language itself.
+- `homonym-renaming/PLAN.md` — the lexicon: verdicts on load-bearing homonyms (settle/prime/ground/phase) and the attribute/event clusters, anchored on `.spw/conventions/word-sets.spw`; use before adding, auditing or renaming shared vocabulary.
+- `agent-optimization/PLAN.md` — gate, not diary. Use when the work changes the agent/editor operating environment. Prove always-on spend with `npm run check:agents -- --spend`.
+- `landing-visual-hierarchy/PLAN.md` — the single landing owner: cluster rank, one promise and one next move per landing.
+
+Small semantic discoveries do not always need a new plan. Use `.agents/plans/reference-assignment-template/templates/semantic-insight-cache.spw` for a single cache/audit/prime entry when implementation should wait.

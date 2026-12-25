@@ -43,12 +43,3 @@ operation = "align"
 fixity = "tending"
 
 expression = ^cluster[factshift]{ field & vessels & physics & inertia }<canvas>
-
-^"measures"{
-  %cluster_entries {
-    kind = "objective"
-    source = ".spw/caches/clusters/factshift-and-physics.spw"
-    value = 28
-    unit = "caches"
-  }
-}

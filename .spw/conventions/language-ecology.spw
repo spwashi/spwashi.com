@@ -35,7 +35,7 @@ fixity = "tending"
  conventions: #[`data-spw-attribute-governance`, `naming-and-structured-values`, `operator-semantics`, `../language/feature-utilization.spw`][reg=set]
  conflict_rule: "construct-codex drift ledger arbitrates glyph disputes; reclustering assigns clusters; homonym-renaming executes word moves — never all three at once on the same stem."
  event_grammar: "bus-local domain:verb vs broadcast spw:domain-verb — boundary declared here."
- bucket_note: "Promote language plans to semantic_rails in plans/index.spw (wave D)."
+ bucket_note: "Language plans are the first branch of plans/index.spw."
  health_probe: "language-census.spw full-trace percentage + unregistered attribute count."
 }
 

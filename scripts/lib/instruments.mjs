@@ -34,6 +34,7 @@ export const INSTRUMENTS = Object.freeze([
   { name: 'pwa', asks: 'Do the service worker and the offline pages agree?', script: 'check:pwa', seconds: 6, when: [/^sw\.js$|manifest\.webmanifest$|^offline\/|pwa/], say: 'last' },
   { name: 'agents', asks: 'Do the agent files fit their budgets, cite files that exist and avoid retired words?', script: 'check:agents', seconds: 1, when: [/^(AGENTS|CLAUDE|GEMINI|GPT|GROK)\.md$|^\.cursorrules$|^\.github\/copilot|^\.agents\/(MEMORY|README)\.md$|^\.spw\/conventions\//], say: 'last' },
   { name: 'plans', asks: 'Do the plan indexes match the plans?', script: 'plans:index:check', seconds: 1, when: [/^\.agents\/plans\//], say: 'last' },
+  { name: 'next', asks: 'Does every live plan have one line in the tree, and which can be picked up?', script: 'plans:next', seconds: 1, when: [/^\.agents\/plans\//], say: 'last' },
   { name: 'stills', asks: 'Does every visitor-facing module appear in at least one capture recipe?', script: 'audit:stills', seconds: 1, when: [/^public\/js\/runtime\/catalog\//, /still-recipes/], say: 'last' },
   { name: 'integrity', asks: 'Do .spw citations point at things that exist?', script: 'spw:integrity', seconds: 80, when: [/\.spw$/], say: 'last' },
   { name: 'ink', asks: 'Does the captured page still spend ink and light where attention is?', script: 'visual:checks', seconds: 20, when: [/^public\/css\/(tokens|shell|effects|ornament|handles)\//, /attention|floating-chrome/], needs: 'browser', hint: 'npm run sense -- ink <still>' },

@@ -18,8 +18,10 @@
  * file does not already exist, and never rewrites an existing index.spw, a
  * named .spw file, wip.spw, or the root plans/index.spw. A directory whose
  * index.spw already exists must go through review + --force-generated like
- * everything else. Root-index wiring for the new plan still waits on that
- * next reviewed rebuild.
+ * everything else.
+ *
+ * The root plans/index.spw is written by hand and never by this script: give
+ * a new plan one line there (npm run plans:next names any folder without one).
  */
 
 import fs from 'node:fs';
@@ -33,7 +35,6 @@ import { isGitIgnored } from './lib/git-ignored.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const PLANS_ROOT = path.join(REPO_ROOT, '.agents', 'plans');
-const PLANS_INDEX = path.join(PLANS_ROOT, 'index.spw');
 const CHECK = process.argv.includes('--check');
 const FORCE_GENERATED = process.argv.includes('--force-generated');
 const ONLY = (() => {
@@ -994,120 +995,6 @@ function customizeInsightCache(content, filename, parentMeta) {
   return upsertBlock(content, 'plan_linkage', linkage);
 }
 
-function buildPlansRootIndex(planEntries) {
-  const bucketOrder = [
-    'canonical_tracks',
-    'semantic_rails',
-    'css_layout_interaction',
-    'runtime_js_validation',
-    'media_image_sensory',
-    'public_route_proof_genre',
-    'fix_queue',
-    'active_backlog',
-    'completed_reference',
-    'archive',
-    'templates_tooling',
-  ];
-
-  const grouped = Object.fromEntries(bucketOrder.map((b) => [b, []]));
-  for (const entry of planEntries) {
-    const bucket = grouped[entry.meta.bucket] ? entry.meta.bucket : 'active_backlog';
-    grouped[bucket].push(entry);
-  }
-
-  const lines = [
-    '# Plans Root Index',
-    '#',
-    '# Virtual-bucket dispatch across .agents/plans/.',
-    '',
-    '#>plans_root_index',
-    '#:index #!plans #!agents',
-    '#:operation #!align',
-    '#:layer #!editor_inspectability',
-    '',
-    'operation = "align"',
-    'fixity = "stable"',
-    '',
-    'intent: .{',
-    ' goal = `Route agents and editors through plan folders by virtual bucket, operation, and owner_claim instead of directory name alone.`',
-    ' scope = `Active plan ecology under .agents/plans/; excludes recent-plan-templates tooling.`',
-    '}[reg=facet]',
-    '',
-    '^"dimensions"{',
-    ' practice_depth = "reading | observation"',
-    ' semantic_layer = "pragmatics | semantics"',
-    ' collaboration_phase = "exchange | tending"',
-    ' memory_tier = "hot | warm"',
-    '}[reg=facet]',
-    '',
-    '@readme: ~"./README.md"',
-    '@planning_ecology: ~"../../.spw/conventions/planning-ecology.spw"',
-    '@plan_index_convention: ~"../../.spw/conventions/plan-index.spw"',
-    '@wip_notebook: ~"../../.spw/conventions/wip-notebook.spw"',
-    '@maintain_script: ~"../../scripts/maintain-plan-directory-indexes.mjs"',
-    '@plan_ecology_semantics: ~"../../.spw/audits/plan-ecology-semantics-2026-07.spw"',
-    '@planning_ecology_convention: ~"../../.spw/conventions/planning-ecology.spw#research_bridge_map"',
-    '',
-    'reading_order: .{',
-    ' sequence = ?< @planning_ecology, @plan_index_convention, @readme >[reg=stream]',
-    ' rule = `Read ecology + convention, then bucket dispatch, then a plan index.spw.`',
-    '}[reg=facet]',
-    '',
-  ];
-
-  const dispatch = ['readme', 'planning_ecology', 'plan_index_convention', 'wip_notebook', 'maintain_script', 'plan_ecology_semantics'];
-  const dispatchLines = [
-    ' readme = @readme',
-    ' planning_ecology = @planning_ecology',
-    ' plan_index_convention = @plan_index_convention',
-    ' wip_notebook = @wip_notebook',
-    ' maintain_script = @maintain_script',
-    ' plan_ecology_semantics = @plan_ecology_semantics',
-  ];
-
-  for (const bucket of bucketOrder) {
-    const entries = grouped[bucket].sort((a, b) => a.slug.localeCompare(b.slug));
-    if (!entries.length) continue;
-    const bucketAnchor = slugToAnchor(bucket);
-    lines.push(`^"${bucket}"{`);
-    lines.push(` label = "${bucket.replace(/_/g, ' ')}"`);
-    lines.push(` count = ${entries.length}`);
-    lines.push(' members = #[', ...entries.map((e) => `  \`${e.slug}\`,`), ' ][reg=set]');
-    lines.push('}[reg=facet]', '');
-
-    for (const entry of entries) {
-      const key = `plan_${slugToAnchor(entry.slug)}`;
-      const relPath = `./${entry.relDir}/index.spw`;
-      lines.push(`@${key}: ~"${relPath}"`);
-      dispatch.push(key);
-      dispatchLines.push(` ${key} = @${key}`);
-    }
-  }
-
-  lines.push(
-    'dispatch: .{',
-    ...dispatchLines,
-    '}[reg=facet]',
-    '',
-    'editor_prompts: #[',
-    ' .{ ask = `Which virtual bucket owns this class of work?`, see = @readme }[reg=facet],',
-    ' .{ ask = `What is the smallest plan index to open for a bounded patch?`, see = @plan_index_convention }[reg=facet],',
-    ' .{ ask = `Where is local research for this bucket?`, see = @planning_ecology_convention }[reg=facet],',
-    ' .{ ask = `What landed work is completed_reference?`, see = @plan_ecology_semantics }[reg=facet],',
-    ' .{ ask = `What are tone, direction, and alignment for this plan?`, see = @plan_index_convention#plan_refinement_template }[reg=facet],',
-    '][reg=set]',
-    '',
-    'invariants: #[',
-    ' `Every listed plan folder exposes ./<slug>/index.spw.`',
-    ' `Virtual buckets mirror .agents/plans/README.md before physical folder moves.`',
-    ' `Regenerate this root index with scripts/maintain-plan-directory-indexes.mjs.`',
-    '][reg=set]',
-    '',
-  );
-
-  return `${lines.join('\n')}\n`;
-}
-
 /**
  * Onboard exactly one new plan directory without a --force-generated rebuild
  * of the reviewed tree. Safe by construction: it can only ever create a file
@@ -1154,7 +1041,7 @@ function runOnlyMode(only) {
   fs.writeFileSync(indexPath, content.endsWith('\n') ? content : `${content}\n`);
   console.log(
     `Created ${path.relative(REPO_ROOT, indexPath)}. ` +
-      'The root plans/index.spw was not touched — wire this plan into it on the next reviewed --force-generated pass.',
+      'Now give it one line in .agents/plans/index.spw; npm run plans:next names any folder without one.',
   );
 }
 
@@ -1205,16 +1092,6 @@ function main() {
         continue;
       }
       fs.writeFileSync(filePath, next.endsWith('\n') ? next : `${next}\n`);
-      changed += 1;
-    }
-  }
-
-  const rootIndex = buildPlansRootIndex(planEntries);
-  const currentRoot = readText(PLANS_INDEX);
-  if (currentRoot !== rootIndex) {
-    if (CHECK) checkedMismatch += 1;
-    else {
-      fs.writeFileSync(PLANS_INDEX, rootIndex);
       changed += 1;
     }
   }

@@ -55,12 +55,3 @@ operation = "align"
 fixity = "tending"
 
 expression = ^cluster[history]{ agents & episodes & telemetry & cadence }<2027>
-
-^"measures"{
-  %cluster_entries {
-    kind = "objective"
-    source = ".spw/caches/clusters/agents-history-and-planning.spw"
-    value = 40
-    unit = "caches"
-  }
-}

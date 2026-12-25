@@ -59,12 +59,3 @@ operation = "align"
 fixity = "tending"
 
 expression = ^cluster[creative]{ voice & folios & materials & social & precipitation }<studio>
-
-^"measures"{
-  %cluster_entries {
-    kind = "objective"
-    source = ".spw/caches/clusters/creative-media-and-copy.spw"
-    value = 43
-    unit = "caches"
-  }
-}

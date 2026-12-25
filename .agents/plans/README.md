@@ -2,13 +2,25 @@
 
 This directory holds the stable, reviewable plan tracks for the site.
 
+## What the site is for
+
+The creator, 2026-12-24. A slice that serves none of the three waits.
+
+1. **It starts ideas,** in the creator first and then in whoever visits.
+2. **It is where the creator works out their own way with type and with themes.**
+3. **It gives their Midjourney renders a home.**
+
+## Pick something up
+
+`npm run plans:next` prints every plan with no waits and its next step, out of [index.spw](./index.spw). `npm run plans:next -- waits` prints what is waiting on the creator. One slice is one session and one commit, and that commit also changes the plan's line to the step after it.
+
+`npm run comb` deals one module, one page and one `.spw` file a day ([comb-the-tree](./comb-the-tree/PLAN.md)).
+
 ## Direction - 2026-12-24
 
-Read this first. Three directions; a slice that serves none of them waits.
-
-1. **The page answers before you notice.** Fewer full style passes, measured to the moment a page is usable. [runtime-bootstrap-performance](./runtime-bootstrap-performance/PLAN.md) leads; next is idle work that lands while someone scrolls.
-2. **Spw does something wherever it appears.** A mark, a chip or an event name tells its reader what to do with it. [bus-events](../../.spw/conventions/bus-events.spw) holds this for modules and [scholarly-expression-utilization](../../.spw/language/scholarly-expression-utilization.spw) for lines on a page; next is the flat expressions that list words without relating them.
-3. **The creator's hand, on rendered ground.** Scans first, a render under them, one light. [midjourney-design-concepts](./midjourney-design-concepts/PLAN.md) leads; next is the worker sites that are still a sentence and a link.
+1. **The page answers before you notice.** Fewer full style passes, measured to the moment a page is usable. [runtime-bootstrap-performance](./runtime-bootstrap-performance/PLAN.md) leads.
+2. **Spw does something wherever it appears.** A mark, a chip or an event name tells its reader what to do with it. [bus-events](../../.spw/conventions/bus-events.spw) holds this for modules and [scholarly-expression-utilization](../../.spw/language/scholarly-expression-utilization.spw) for copy.
+3. **The creator's hand, on rendered ground.** Scans first, a render under them, one light. [midjourney-design-concepts](./midjourney-design-concepts/PLAN.md) leads.
 
 The order of commits across lanes is the matrix in [ecosystem-architecture](./ecosystem-architecture/PLAN.md#interleaved-implementation-matrix-2026-12---2027-q1).
 
@@ -20,37 +32,9 @@ The order of commits across lanes is the matrix in [ecosystem-architecture](./ec
 
 **A Status line points.** Where this is heading, the one next slice, and what waits. What landed is in `git log -- <folder>`. `npm run audit:plans` counts the ones that read as ledgers; fix one when you next open its plan.
 
-## Canonical Tracks
-
-- `css-architecture-readability/PLAN.md` - literate CSS ownership, debug labels, and UX behavior traceability.
-- `color-motion/PLAN.md` - what each color is for, who owns it, and what is left to do about motion and focus.
-- `midjourney-design-concepts/PLAN.md` - ground from the render, figure from the hand: the image rule, asset promotion, and what to render next.
-- `reference-assignment-template/PLAN.md` - intern-sized reference briefs for component improvements and experiments.
-
-Use these plans as the canonical starting point instead of the `tmp-plan*.md` scratch files at the repo root.
-
-Reference assignments should give an intern a small set of site references, one UX question, one component behavior, and a validation path.
-
-## Current Semantic Rails
-
-Use these when a task is broad, cross-disciplinary, or likely to create reusable meaning:
-
-- `modular-experience-slices/PLAN.md` — use slice contracts when ownership spans HTML, CSS, JS, `.spw`, validation, and practice beds.
-- `interaction-grammar/PLAN.md` — practical interactive circuits and the shared interaction-feedback loop (`runtime/interaction/loop.js`, `arc-taxonomy.js`); calm gesture intent on mobile.
-- `floating-chrome-stack/FIX.md` — normalize floating chrome roles, tiers, console ownership, and viewport participation.
-- `semantic-copy-depth/PLAN.md` — formalize entry/normal/dense/technical copy depth alongside the existing semantic layers.
-- `component-region-personality/PLAN.md` — component real estate and region personality, so copy relates to a growing component ecology.
-- `site-starter-component-kit/PLAN.md` — portable compose.css/compose.js starter boundary, component specimen promotion, and inventory command for spawning new sites.
-- `spw-metaphysical-language/PLAN.md` — the theory taken up through four passes (copy, parse to layout, CSS depth, a field only if earned), with the construct codex, sigil-property alignment, production ladder and industry briefs as reference; use when work describes or arbitrates the Spw language itself.
-- `homonym-renaming/PLAN.md` — the lexicon: verdicts on load-bearing homonyms (settle/prime/ground/phase) and the attribute/event clusters, anchored on `.spw/conventions/word-sets.spw`; use before adding, auditing or renaming shared vocabulary.
-- `agent-optimization/PLAN.md` — gate, not diary. Use when the work changes the agent/editor operating environment. Prove always-on spend with `npm run check:agents -- --spend`.
-- `landing-visual-hierarchy/PLAN.md` — the single landing owner: cluster rank, one promise and one next move per landing.
-
-Small semantic discoveries do not always need a new plan. Use `.agents/plans/reference-assignment-template/templates/semantic-insight-cache.spw` for a single cache/audit/prime entry when implementation should wait.
-
 ## Owner Map - 2026-10-12
 
-Every live folder, once, by area. Open a plan's `index.spw` for its disposition and its open questions (`npm run wonder`); this map only says where work goes. Where two plans touch one seam, the first named owns it and the other cites. "Holds" names an archived plan whose remaining work moved here.
+What each folder owns. Its next step is in [index.spw](./index.spw). Open a plan's `index.spw` for its disposition and its open questions (`npm run wonder`); this map only says where work goes. Where two plans touch one seam, the first named owns it and the other cites. "Holds" names an archived plan whose remaining work moved here.
 
 **Spw language and vocabulary**
 
@@ -130,6 +114,7 @@ Every live folder, once, by area. Open a plan's `index.spw` for its disposition 
 - `ecosystem-architecture/` — ranks CSS and runtime slices by what they are worth to peers, adoption and the codebase, and lists what may travel through the peer kit; every slice cites its owner, and it holds no seam another plan holds.
 - `modular-experience-slices/` — slice contracts; holds dimensional navigation.
 - `reference-assignment-template/` — canonical; intern-sized briefs plus the insight-cache and tending templates; holds the ergonomics from `daily-kernel-development`.
+- `comb-the-tree/` — one module, one page and one `.spw` file a day, and the record of which pages the creator has read.
 - `agent-optimization/` — the agent gate.
 - `agentic-dev-contracts/` — one validation entrypoint and one manifest.
 - `history-reflow/` — commit grammar and the reflow method.
@@ -149,7 +134,7 @@ Archived historical notes live in `archive/`. Use them as reference only:
 - `archive/2026-07-02-clustering-progressive-enhancement-js-composability.md`
 - `archive/2026-07-12-plan-ecology-semantics-architecture.md`
 - `archive/2026-07-12-review-execution.md`
-- `archive/plan-index-snapshots-2026.md` — maintenance snapshots 2026-06-19 to 2026-12-23 and the 2026-09-17 plan tree.
+- `archive/plan-index-snapshots-2026.md` — maintenance snapshots 2026-06-19 to 2026-12-24, the dated passes that stood in the root index, and the 2026-09-17 plan tree.
 
 Archived plan folders: `archive/spw-css-architecture/` and `archive/css-semantic-modules/` landed and moved on 2026-07-02 in a ref-safe pass. The modular `public/css/` tree and its intent-variable contracts are their living successors; active selector/state work continues in `css-architecture-readability/` and `css-cascade-stratification/`.
 

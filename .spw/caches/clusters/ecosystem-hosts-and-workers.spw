@@ -44,12 +44,3 @@ operation = "align"
 fixity = "tending"
 
 expression = ^cluster[ecosystem]{ hosts & workers & routing & plugins }<lattice>
-
-^"measures"{
-  %cluster_entries {
-    kind = "objective"
-    source = ".spw/caches/clusters/ecosystem-hosts-and-workers.spw"
-    value = 29
-    unit = "caches"
-  }
-}

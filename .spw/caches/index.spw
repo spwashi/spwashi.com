@@ -1,10 +1,8 @@
-# Caches Index
+# Caches
 #
-# Clustered registry of insight caches (operation: align).
-# Caches hold reusable judgments between recursive-improvement passes so the
-# next pass does not re-derive them from chat alone. Individual cache paths
-# stay flat under .spw/caches/ so existing citations remain stable, while
-# navigation routes through six semantic clusters under ./clusters/.
+# operation: align | fixity: tending
+# What has been worked out, so nobody works it out twice. Six branches hold
+# every file; the paths under .spw/caches/ stay flat so citations hold.
 
 #>spw_caches_index
 #:index #!cache #!clusters
@@ -14,8 +12,8 @@
 
 @recursive_improvement: ~"../conventions/recursive-improvement.spw"
 @audits_index: ~"../audits/index.spw"
+@plans_root: ~"../../.agents/plans/index.spw"
 
-# Semantic cluster sub-indexes
 @cluster_language_workbench: ~"./clusters/language-and-workbench.spw"
 @cluster_factshift_physics: ~"./clusters/factshift-and-physics.spw"
 @cluster_components_germs: ~"./clusters/components-germs-and-chrome.spw"
@@ -23,40 +21,8 @@
 @cluster_creative_copy: ~"./clusters/creative-media-and-copy.spw"
 @cluster_agents_history: ~"./clusters/agents-history-and-planning.spw"
 
-# December 2026 scholarly direction highlights
-@design_threads_2026_12: ~"./design-threads-2026-12.spw"
-@factshift_abstract_design_2026_12: ~"./factshift-abstract-design-direction-2026-12.spw"
-@workbench_memory_topography_2026_12: ~"./workbench-memory-topography-2026-12.spw"
-@germs_meme_gaming_2026_12: ~"./germs-meme-gaming-ecology-2026-12.spw"
-@episodic_history_2027_2026_12: ~"./episodic-commit-history-2027-2026-12.spw"
-@social_editorial_media_2026_12: ~"./social-editorial-media-precipitation-2026-12.spw"
-@multimodal_theory_2026_12: ~"./multimodal-midjourney-svg-spw-theory-2026-12.spw"
-@render_season_2026_12: ~"./render-season-2026-12.spw"
-@image_assets_2026_12: ~"./image-assets-2026-12.spw"
-@asset_prompts_2026_12: ~"./asset-prompts-2026-12.spw"
-
-# Cold July 2026 lineage (superseded by conventions and live sensors)
-@feature_wiring: ~"./feature-wiring-timing-2026-07.spw"
-@language_utilization: ~"./spw-language-utilization-2026-07.spw"
-@recursive_improvement_cache: ~"./recursive-improvement-2026-07.spw"
-
-operation = "align"
-fixity = "tending"
-
-expression = { @cluster_language_workbench }.{ @cluster_factshift_physics }.{ @cluster_components_germs }.{ @cluster_ecosystem_workers }.{ @cluster_creative_copy }.{ @cluster_agents_history }<caches>
-
-^"thesis"{
-  claim #caches-index-001 {
-    layer = "pragmatic"
-    hypothesis = `Routing 221 insight caches through six semantic cluster sub-indexes keeps caches/index.spw concise and scannable under 150 lines while preserving 100% path stability for existing citations.`
-    expression = index[clustered]{ six_domains & flat_path_stability }<scalable>
-    spec_ref = ~"./index.spw"
-    impl_ref = ~"./clusters/language-and-workbench.spw"
-    probe_ref = `npm run spw:integrity && npm run check:agents && wc -l .spw/caches/index.spw`
-    falsification = `Any cache file under .spw/caches/ is omitted from its cluster sub-index or caches/index.spw grows back past 250 lines.`
-    status = "active"
-  }
-}
+expression = caches[six_branches]{ language; factshift; components; hosts; media; history }<one_idea>
+summary = `Come with a question, take one file, and extend it without the others. Each file opens on its own expression and says what would judge it.`
 
 ^"clusters"{
   language_and_workbench    = @cluster_language_workbench
@@ -67,40 +33,36 @@ expression = { @cluster_language_workbench }.{ @cluster_factshift_physics }.{ @c
   agents_history_planning   = @cluster_agents_history
 }[reg=facet]
 
-^"recent_2026_12"{
-  design_threads            = @design_threads_2026_12
-  factshift_design_direction = @factshift_abstract_design_2026_12
-  workbench_memory_topography = @workbench_memory_topography_2026_12
-  germs_meme_gaming_ecology  = @germs_meme_gaming_2026_12
-  episodic_history_2027      = @episodic_history_2027_2026_12
-  social_editorial_media     = @social_editorial_media_2026_12
-  multimodal_theory_2027     = @multimodal_theory_2026_12
-  render_season             = @render_season_2026_12
-  image_assets              = @image_assets_2026_12
-  asset_prompts             = @asset_prompts_2026_12
+# The three things the creator says the site is for, and the files to begin in.
+
+^"to_start_ideas"{
+  what_is_open       = ~"./design-threads-2026-12.spw"
+  stories_and_film   = ~"./film-treatment-2026-12.spw"
+  one_thing_to_pass_on = ~"./shareable-cells-2026-12.spw"
+  a_line_and_its_kin = ~"./finds-and-charged-edges-2026-12.spw"
+  house_and_guest    = ~"./house-and-guest-2026-12.spw"
+}[reg=facet]
+
+^"type_and_theme"{
+  the_hand_as_type   = ~"./october-lettering-2026-10.spw"
+  words_that_do      = ~"./words-that-do-2026-12.spw"
+  layers_and_light   = ~"./mixing-and-mastering-2026-12.spw"
+  the_table          = ~"./factshift-abstract-design-direction-2026-12.spw"
+}[reg=facet]
+
+^"a_home_for_renders"{
+  the_rule           = ~"./render-season-2026-12.spw"
+  the_picture_drawer = ~"./image-assets-2026-12.spw"
+  prompts            = ~"./asset-prompts-2026-12.spw"
+  materials          = ~"./material-reference-cohesion-2026-12.spw"
 }[reg=facet]
 
 ^"cold"{
   note = `Lineage only. Quote successors in owner-registry, not these July counts.`
-  recursive_improvement_2026_07 = @recursive_improvement_cache
-  feature_wiring_timing_2026_07 = @feature_wiring
-  spw_language_utilization_2026_07 = @language_utilization
+  recursive_improvement_2026_07 = ~"./recursive-improvement-2026-07.spw"
+  feature_wiring_timing_2026_07 = ~"./feature-wiring-timing-2026-07.spw"
+  spw_language_utilization_2026_07 = ~"./spw-language-utilization-2026-07.spw"
 }[reg=facet]
-
-^"measures"{
-  %indexed_caches {
-    kind = "objective"
-    source = ".spw/caches/clusters/*.spw + ^cold (2026-12-23)"
-    value = 221
-    unit = "caches (216 clustered + 3 cold)"
-  }
-  %semantic_clusters {
-    kind = "objective"
-    source = ".spw/caches/clusters/"
-    value = 6
-    unit = "domain sub-indexes"
-  }
-}
 
 ^"cache_rules"{
   r1 = `One cache file per pass-family; append insights with stable ids (#ri-001...) and update status in place — never fork a parallel cache for the same family.`
@@ -108,23 +70,12 @@ expression = { @cluster_language_workbench }.{ @cluster_factshift_physics }.{ @c
   r3 = `Promote settled insights to .spw/conventions via a contract operation and mark the insight landed with a ref to the convention.`
   r4 = `After a workbench submodule bump, re-check pathRefs that point into ./_workbench/.spw (domains -> surface-archetypes is the known rename family).`
   r5 = `Mount engage keys and site.spw workbench aliases must name paths that exist under the pinned submodule (npm run spw:doctor + pathRef walk).`
-  r6 = `Register every new cache in its semantic cluster under .spw/caches/clusters/ so caches/index.spw stays a thin routing hub under 150 lines.`
-}[reg=facet]
-
-^"workbench_align_2026_07"{
-  pin = `submodule at 3eaab63 (a valence modifier chain rides the expression as a charge-sign; mount.spw pin_note). 14b4b47 before it landed fingerprint, resolve, lint, walk isolation, query --stats, the ~> project-join token, and the lattice colon species; f2e5b61 before that. Copy verification did not need those bumps — @copy_hypermedia_key_2026_09#hk-007.`
-  bridge_files = #[
-    `mount.spw engage + orientation_contract`,
-    `workspace.spw boundary + LSP roots`,
-    `domains.spw identity vs archetype`,
-    `surfaces.spw archetype_hints`,
-    `site.spw local_mount vs workbench_mount`
-  ][reg=set]
-  probe = `npm run spw:doctor && npm run spw:roots`
+  r6 = `Register every new cache in one branch under .spw/caches/clusters/, with what it says in one line. scripts/tests/comb.test.mjs names any file that is in none or in two.`
+  r7 = `Type no counts here. A count in a comment was wrong within a week; ls has it.`
 }[reg=facet]
 
 validation = #[
-  `npm run sense -- spw .spw/caches/index.spw .spw/caches/clusters/*.spw`,
+  `npm run sense -- spw .spw/caches/index.spw`,
+  `node --test scripts/tests/comb.test.mjs`,
   `npm run spw:integrity`,
-  `npm run check:agents`,
 ][reg=set]

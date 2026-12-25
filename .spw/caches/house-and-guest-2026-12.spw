@@ -1,0 +1,72 @@
+# House and guest (2026-12-24)
+#
+# operation: cache | fixity: tending
+# A kitchen ticket and a cinema booking are the same sentence: a thing somebody
+# made, and what this guest changes about it.
+
+#>house_and_guest_2026_12
+#:cache #!language #!expressions #!service
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@quantities: ~"../../public/js/semantic/recipe-steps.js"
+@paces: ~"../../public/js/kernel/progression.js"
+@finds: ~"./finds-and-charged-edges-2026-12.spw"
+@film: ~"./film-treatment-2026-12.spw"
+@lines: ~"../../public/data/spw-lines.json"
+
+expression = order[tonight]{ base; changes }<table_12>
+source = "creator, 2026-12-24: the relationship of Spw expression development with the customization that goes into restaurant and cinema experiences"
+summary = `The house makes the thing and decides what may change. The guest says what does. A line of Spw has a place for each.`
+
+^"kitchen"{
+  ticket = `burger[medium]{ with: pickle; without: onion }<table_12>`
+  base = `The word. The cook knows what it means without the ticket saying so.`
+  mode = `[ ] is the one choice the menu offers: medium, not a new dish.`
+  changes = `{ } holds what this guest adds and takes off. The rest of the dish is left unsaid.`
+  seat = `< > is where it goes.`
+  usual = `usual = burger[medium]{ without: onion }. A regular's order is a line with a name.`
+}[reg=facet]
+
+^"cinema"{
+  booking = `film[matinee]{ seat[F7]; subtitles[on] }<screen_3>`
+  fixed = `The film does not change. Everything a guest chooses is about the room: when, where they sit, what is read to them.`
+  against = `In a kitchen the thing itself bends. In a cinema the thing holds and the room bends. Both are written in the same four places.`
+}[reg=facet]
+
+^"here"{
+  house = `The creator's page, picture and line. Nothing a visitor does changes them.`
+  guest = `Settings, the held card, the step on the stove. They change the room.`
+  usual = `A saved look and a held line are both a usual: said once, asked for by name after.`
+  test = `For each control: does it bend the thing or the room? A control that bends the thing needs the creator's word.`
+}[reg=facet]
+
+^"asks_of_the_language"{
+  .note: "Measured on 2026-12-24 with the pinned parser. All the lines the site says read whole; these are the next lines a kitchen writes."
+  range = `45m..60m lost its first unit. Fixed upstream on a branch, waiting for the creator's fingerprint.`
+  sign = `+pickle and -onion do not read. with: and without: do. The creator decides whether a sign should.`
+  length = `1h30m reads as two things.`
+  clock = `19:30 reads as a name and its value.`
+}[reg=facet]
+
+^"stove"{
+  step = `A written step is pressed and the page takes the color the recipe card names for it, an eighth at a time, until the step is over.`
+  why = `Somebody who walks in halfway can see what is happening and how long is left. That is also what a live needs.`
+  add = `<ol data-recipe-steps="name"> with a data-step and a data-paint on each item. No other page has one yet.`
+}[reg=facet]
+
+^"pace"{
+  owner = @paces
+  rule = `How fast a thing grows with use is a house decision offered to the guest: slow, even or quick, and how far it may go.`
+  owed = `Four other numbers still decide for themselves: prune after 30 days, 12 in the pot, 4 on the tape, the guide's half-life.`
+}[reg=facet]
+
+^"questions"{
+  .note: "for the creator; nothing here is scheduled"
+  menu = `What on spwashi.com is on the menu, and what would you refuse to change for a guest?`
+  regular = `What would a regular's usual be?`
+  film = `The 2027 film can be read in one particular place. Is that place the seat, or the screen?`
+}[reg=facet]
+
+>>[2026-12-24] cache — base and changes, house and guest; what a kitchen asks of the parser; the first step on the stove.

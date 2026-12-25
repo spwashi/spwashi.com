@@ -1,0 +1,12 @@
+# Review 2026-12-24 — written by hand with the plan.
+# wip — comb-the-tree
+
+#>plan_comb_the_tree_wip
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@plan: ~"./PLAN.md"
+@index: ~"./index.spw"
+
+>>[2026-12-24 19:40] cache — the instrument, the order and the reading record are built; read.json starts empty.

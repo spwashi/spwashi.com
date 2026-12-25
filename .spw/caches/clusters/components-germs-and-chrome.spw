@@ -56,17 +56,9 @@
 @design_threads_2026_12: ~"../design-threads-2026-12.spw"  # cache: every open piece of design work, the file to begin in, what would judge it, the traps, and what waits on the creator
 @words_that_do_2026_12: ~"../words-that-do-2026-12.spw"  # cache: seven words that do what they say, each in its mark; where they may go and which marks have no word yet
 @finds_and_charged_edges_2026_12: ~"../finds-and-charged-edges-2026-12.spw"  # cache: a held line knows its rooms, its kin and its uses; a corner takes the shape of the line's last mark; three what-ifs kept as questions
+@mixing_and_mastering_2026_12: ~"../mixing-and-mastering-2026-12.spw"  # cache: a page mixed like a record: a job for each layer, one light, depth that costs little to paint
 
 operation = "align"
 fixity = "tending"
 
 expression = ^cluster[components]{ germs & materials & electrostatics & chrome }<ui>
-
-^"measures"{
-  %cluster_entries {
-    kind = "objective"
-    source = ".spw/caches/clusters/components-germs-and-chrome.spw"
-    value = 44
-    unit = "caches"
-  }
-}
