@@ -1,7 +1,7 @@
 // Written by workers/spw-quest/carry-arcs.mjs from the site's history; do not edit by hand.
 // Refresh it by running the carry; the page in assets/arcs/ is rendered from it (src/arcs.js).
 export const ARCS = Object.freeze({
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-25",
   "windows": [
     7,
     30,
@@ -10,7 +10,7 @@ export const ARCS = Object.freeze({
   "total": [
     429,
     1267,
-    1509
+    1507
   ],
   "lenses": [
     {
@@ -18,7 +18,7 @@ export const ARCS = Object.freeze({
       "counts": [
         1,
         22,
-        26
+        25
       ],
       "example": "#>recipes[hook]{mise; timing}<cook>",
       "route": "/recipes/",
@@ -141,7 +141,7 @@ export const ARCS = Object.freeze({
       "counts": [
         1,
         8,
-        12
+        11
       ],
       "example": "!dispatch(dec_21){ crossings; lenses; seeds }<now>",
       "route": "/now/",
@@ -510,7 +510,7 @@ export const ARCS = Object.freeze({
       "counts": [
         1,
         46,
-        88
+        86
       ],
       "example": "culture[context]{input;dose;condition;consequence}(cook)<residue>",
       "route": "/recipes/garden/",
