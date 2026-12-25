@@ -1,0 +1,59 @@
+# newyear.life, the rooms, 2026-12-25
+#
+# operation: cache | fixity: tending
+# What each page is for, the rule the months follow, and what to change when 2028 comes.
+
+#>newyear_life_rooms_2026_12
+#:cache #!hosts #!season
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@holiday: ~"./holiday-infrastructure-2026-09.spw"
+@image_assets: ~"./image-assets-2026-12.spw"
+
+operation = "cache"
+fixity = "tending"
+
+source = "creator, 2026-12-25: wish a boon for the moments through the year; strengthen tradition about tending cycles and gardening; help with year-end summaries; support people who have been displaced; endorse values that build community, tied to food and reflection; reasons for days to be appreciated, to journal, to share time"
+
+expression = year[month]{wish;notice;tend;share;write}<habit>
+
+^"rooms"{
+  front = `/ folds a card with two sides and opens it on a day.`
+  year = `/year/ and /january/ to /december/: thirteen new years, and a wish for every month.`
+  table = `/table/ sends a dinner invitation inside a link. Time gets shared when it has a day on it.`
+  summary = `/summary/ keeps a year in twelve lines, and sorts dated notes into their months.`
+  reasons = `/reasons/ gives plain reasons to notice, to write and to share.`
+  moved = `/moved/ is for people who had to move. Help comes first, then the first meal, then what a neighbor can do.`
+}[reg=facet]
+
+^"the_month"{
+  rule = `Every month has the same parts in the same order. Learn one and you can read twelve.`
+  wish = `It starts with "May" and asks for one ordinary thing.`
+  habit = `Two or three words, in the imperative: open it, knock, add a chair. The habits together are the values the site stands for. /summary/ asks after each one at the end of the year.`
+  tend = `One job for a bed and one for a windowsill, because not everyone has a yard. Dates and depths come from extension pages, linked on the page.`
+  other_years = `Someone else's new year, told as a fact with its source. A living practice is described by what people do, and never offered as a costume.`
+  light = `The arc is computed: width is hours of daylight in Chicago, height is the sun at noon, on the 21st.`
+  ground = `A material from that month, out of @image_assets: syrup in March, honeycomb in June, corn husk in August.`
+}[reg=facet]
+
+^"tone_of_moved"{
+  plain = `Short sentences, no advice about feelings, no story about anyone in particular.`
+  order = `Phone numbers first. Someone reading at night should not scroll for them.`
+  check = `The numbers carry the date they were checked. Check them again before changing that date.`
+}[reg=facet]
+
+^"owners"{
+  words = `workers/newyear-life/year.mjs holds every sentence. carry.mjs prints the pages, the calendar and the sitemap from it.`
+  held_by = `workers/newyear-life/test/rooms.test.mjs`
+  privacy = `What people write rides after the # in their own link. No page stores or sends it.`
+}[reg=facet]
+
+^"next"{
+  in_2028 = `Change YEAR and the thirteen dates in year.mjs. The new moon and the sighting of the moon move most of them.`
+  pictures = `The month windows can take the creator's own scans. A scan replaces a ground only when it was made in that month.`
+}[reg=facet]
+
+#>wonder_newyear_life_rooms
+?["Which month's habit did you keep without being asked?"]
