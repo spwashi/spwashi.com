@@ -1,0 +1,176 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//newyear.life//year//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:newyear.life
+BEGIN:VEVENT
+UID:january@newyear.life
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:May the first thing you make this year be small enough to finish.
+DESCRIPTION:Test last year’s seeds before you buy more. Roll ten in a dam
+ p paper towel\, keep it warm\, and count what sprouts.\n\nMake a pot of so
+ up that’s too big\, and knock on one door.\n\nWhat are you keeping from
+  last year?\n\nhttps://newyear.life/january/
+URL:https://newyear.life/january/
+END:VEVENT
+BEGIN:VEVENT
+UID:february@newyear.life
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:May something be working for you underground.
+DESCRIPTION:Sow onion seed indoors. It needs ten to twelve weeks before it
+  goes in the ground.\n\nMake dumplings with people. Invite them for the fo
+ lding as much as the eating.\n\nWhat is growing that nobody can see yet?\n
+ \nhttps://newyear.life/february/
+URL:https://newyear.life/february/
+END:VEVENT
+BEGIN:VEVENT
+UID:march@newyear.life
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:May what you folded away still be warm when you open it.
+DESCRIPTION:Start tomato seed indoors\, six to eight weeks before your last
+  frost.\n\nIt takes about forty gallons of sap to make one gallon of maple
+  syrup. Put some on pancakes for people you like.\n\nWhat can you open now
+  that you couldn’t in winter?\n\nhttps://newyear.life/march/
+URL:https://newyear.life/march/
+END:VEVENT
+BEGIN:VEVENT
+UID:april@newyear.life
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270402
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:May it rain the week you plant.
+DESCRIPTION:Peas\, spinach and radishes go straight into cool soil. A radis
+ h is ready in about a month.\n\nTake your first radishes to somebody\, wit
+ h butter and salt.\n\nWhat are you making room for?\n\nhttps://newyear.lif
+ e/april/
+URL:https://newyear.life/april/
+END:VEVENT
+BEGIN:VEVENT
+UID:may@newyear.life
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:May someone be holding the other end of the couch.
+DESCRIPTION:Plant tomatoes\, peppers and basil after your last frost. Aroun
+ d Chicago\, gardeners count on May 15.\n\nWhen someone nearby is moving\,
+  bring lunch. They can’t find the plates.\n\nWhat did a place you left g
+ ive you?\n\nhttps://newyear.life/may/
+URL:https://newyear.life/may/
+END:VEVENT
+BEGIN:VEVENT
+UID:june@newyear.life
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:May you be outside for the long evening.
+DESCRIPTION:Once the soil is warm\, lay two to four inches of straw or chop
+ ped leaves around the tomatoes. The ground stays damp and you weed less.\n
+ \nCarry the table outside on the longest evening. Use every chair\, includ
+ ing the bad ones.\n\nWhat does a good evening have in it?\n\nhttps://newye
+ ar.life/june/
+URL:https://newyear.life/june/
+END:VEVENT
+BEGIN:VEVENT
+UID:july@newyear.life
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:May there be shade\, and somebody in it.
+DESCRIPTION:Pull garlic when its lower leaves turn brown. Keep the biggest
+  cloves to plant in October.\n\nIn the hottest week\, take something cold
+  to a neighbor who lives alone\, and stay ten minutes.\n\nWho would you li
+ ke to hear knocking?\n\nhttps://newyear.life/july/
+URL:https://newyear.life/july/
+END:VEVENT
+BEGIN:VEVENT
+UID:august@newyear.life
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:May you have more than you can eat\, and someone to give it to.
+DESCRIPTION:Save seed from your best tomato\, unless it’s a hybrid. Keep
+  the seeds in a jar of water and stir twice a day. In about five days they
+  sink. Rinse them and dry them on paper.\n\nAugust 8 is the day for leavin
+ g zucchini on a neighbor’s porch. A man in Pennsylvania made it up\, and
+  it works.\n\nWhat do you have enough of?\n\nhttps://newyear.life/august/
+URL:https://newyear.life/august/
+END:VEVENT
+BEGIN:VEVENT
+UID:september@newyear.life
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:May every place you stop have food.
+DESCRIPTION:Leave the asters and goldenrod standing. They feed whatever is
+  passing through.\n\nSomebody near you is new this month. Tell them where
+  the good groceries are.\n\nWhen did a place start to feel like yours?\n\n
+ https://newyear.life/september/
+URL:https://newyear.life/september/
+END:VEVENT
+BEGIN:VEVENT
+UID:october@newyear.life
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:May what you put away come back as more.
+DESCRIPTION:Plant garlic after the first hard frost\, two or three inches d
+ own\, pointed end up. One clove is a whole bulb by July.\n\nLeave a light
+  on\, and a bowl by the door.\n\nWhat was there all along?\n\nhttps://newy
+ ear.life/october/
+URL:https://newyear.life/october/
+END:VEVENT
+BEGIN:VEVENT
+UID:november@newyear.life
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:May there be one more chair than you thought.
+DESCRIPTION:Leave fallen leaves under the shrubs and dead stems standing. B
+ ees and moths are spending the winter in them.\n\nSet one more place than
+  you have guests\, then find the guest.\n\nWho made this year possible\, a
+ nd have you told them?\n\nhttps://newyear.life/november/
+URL:https://newyear.life/november/
+END:VEVENT
+BEGIN:VEVENT
+UID:december@newyear.life
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271201
+DTEND;VALUE=DATE:20271202
+RRULE:FREQ=YEARLY
+TRANSP:TRANSPARENT
+SUMMARY:May you be warm\, fed and forgiven by midnight.
+DESCRIPTION:Draw a map of what grew where. Next year the tomatoes go somewh
+ ere else.\n\nCall one person before the year ends.\n\nWhat did you finish\
+ , and what can you put down?\n\nhttps://newyear.life/december/
+URL:https://newyear.life/december/
+END:VEVENT
+END:VCALENDAR

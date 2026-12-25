@@ -1,6 +1,7 @@
 /* newyear.life: one card, two faces, and the fold between them.
    One lamp, up and to the left: the left face catches it, the right face
-   falls into shade as it nears the fold, and the card throws one shadow. */
+   falls into shade as it nears the fold, and the card throws one shadow.
+   Every page loads this for its paper, ink and buttons; rooms.css adds the rest. */
 
 :root {
   color-scheme: dark;

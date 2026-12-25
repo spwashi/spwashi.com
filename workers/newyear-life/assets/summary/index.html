@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Write a year-end summary in twelve lines · newyear.life</title>
+  <meta name="description" content="One line for each month, with a question to start it. Paste old notes and they sort themselves by month. Print it, save it or fold it into a link.">
+  <meta name="theme-color" content="#0d1f22">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://newyear.life/summary/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="newyear.life">
+  <meta property="og:title" content="The year in twelve lines">
+  <meta property="og:description" content="One line for each month, with a question to start it. Paste old notes and they sort themselves by month. Print it, save it or fold it into a link.">
+  <meta property="og:url" content="https://newyear.life/summary/">
+  <meta property="og:image" content="https://newyear.life/share.jpg?v=2026-11-28">
+  <meta property="og:image:alt" content="A paper card open at its fold, with rows of small gold marks lined up between its two faces.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/fold.css">
+  <link rel="stylesheet" href="/rooms.css">
+  <script type="module" src="/summary.js"></script>
+</head>
+<body>
+  <main class="room">
+    <p class="home"><a href="/">newyear.life</a></p>
+    <header>
+      <h1>The year in twelve lines</h1>
+      <p>One line for each month. A year is easier to look at when it’s short.</p>
+    </header>
+    <form id="lines" class="maker" autocomplete="off">
+      <div class="asks">
+        <label for="which" class="which">The year <input type="number" id="which" min="1900" max="2200" value="2026"></label>
+        <details>
+          <summary>Start from notes you already have</summary>
+          <label for="notes">Paste anything with dates in it: a journal, a list, photo captions, commit messages. <textarea id="notes" rows="6" spellcheck="false"></textarea></label>
+          <button type="button" id="sort">Sort it by month</button>
+        </details>
+        <ol class="lines">
+          <li id="january"><label for="line-january"><b>January</b> What did you finish?</label><textarea id="line-january" rows="2" maxlength="140"></textarea><ul class="found" aria-label="From your notes"></ul></li>
+          <li id="february"><label for="line-february"><b>February</b> What did you wait for?</label><textarea id="line-february" rows="2" maxlength="140"></textarea><ul class="found" aria-label="From your notes"></ul></li>
+          <li id="march"><label for="line-march"><b>March</b> What opened?</label><textarea id="line-march" rows="2" maxlength="140"></textarea><ul class="found" aria-label="From your notes"></ul></li>
+          <li id="april"><label for="line-april"><b>April</b> What did you make room for?</label><textarea id="line-april" rows="2" maxlength="140"></textarea><ul class="found" aria-label="From your notes"></ul></li>
+          <li id="may"><label for="line-may"><b>May</b> What did you carry, and who had the other end?</label><textarea id="line-may" rows="2" maxlength="140"></textarea><ul class="found" aria-label="From your notes"></ul></li>
+          <li id="june"><label for="line-june"><b>June</b> Who came?</label><textarea id="line-june" rows="2" maxlength="140"></textarea><ul class="found" aria-label="From your notes"></ul></li>
+          <li id="july"><label for="line-july"><b>July</b> Whose door did you knock on?</label><textarea id="line-july" rows="2" maxlength="140"></textarea><ul class="found" aria-label="From your notes"></ul></li>
+          <li id="august"><label for="line-august"><b>August</b> What did you give away?</label><textarea id="line-august" rows="2" maxlength="140"></textarea><ul class="found" aria-label="From your notes"></ul></li>
+          <li id="september"><label for="line-september"><b>September</b> Who made you welcome?</label><textarea id="line-september" rows="2" maxlength="140"></textarea><ul class="found" aria-label="From your notes"></ul></li>
+          <li id="october"><label for="line-october"><b>October</b> What did you put by?</label><textarea id="line-october" rows="2" maxlength="140"></textarea><ul class="found" aria-label="From your notes"></ul></li>
+          <li id="november"><label for="line-november"><b>November</b> Who took the extra chair?</label><textarea id="line-november" rows="2" maxlength="140"></textarea><ul class="found" aria-label="From your notes"></ul></li>
+          <li id="december"><label for="line-december"><b>December</b> What did you let go?</label><textarea id="line-december" rows="2" maxlength="140"></textarea><ul class="found" aria-label="From your notes"></ul></li>
+        </ol>
+      </div>
+      <div class="sheet sheet--year" aria-label="The year so far" role="group">
+        <h2 id="shown-year">2026</h2>
+        <dl><div data-empty><dt>January</dt><dd id="shown-january"></dd></div><div data-empty><dt>February</dt><dd id="shown-february"></dd></div><div data-empty><dt>March</dt><dd id="shown-march"></dd></div><div data-empty><dt>April</dt><dd id="shown-april"></dd></div><div data-empty><dt>May</dt><dd id="shown-may"></dd></div><div data-empty><dt>June</dt><dd id="shown-june"></dd></div><div data-empty><dt>July</dt><dd id="shown-july"></dd></div><div data-empty><dt>August</dt><dd id="shown-august"></dd></div><div data-empty><dt>September</dt><dd id="shown-september"></dd></div><div data-empty><dt>October</dt><dd id="shown-october"></dd></div><div data-empty><dt>November</dt><dd id="shown-november"></dd></div><div data-empty><dt>December</dt><dd id="shown-december"></dd></div></dl>
+      </div>
+      <div class="acts">
+        <button class="main" type="button" id="copy">Copy the words</button>
+        <button type="button" id="file">Save a text file</button>
+        <button type="button" id="print">Print it</button>
+        <button type="button" id="link">Copy the link</button>
+      </div>
+      <p id="said" class="said" role="status"></p>
+      <noscript><p>This page needs JavaScript to keep your lines. Paper doesn’t: write the twelve months down the side and one line beside each.</p></noscript>
+    </form>
+    <section class="words words--one">
+      <p>Your lines are kept in this page’s address, after the #, and nowhere else. Bookmark the page to come back to them.</p>
+      <p>When it’s done, <a href="/">fold the year</a>, or read it out loud at <a href="/table/">a table</a>.</p>
+    </section>
+    <nav class="doors" aria-label="newyear.life"><a href="/">Fold the year</a><a href="/year/">The year</a><a href="/table/">Set a table</a><a href="/summary/" aria-current="page">Twelve lines</a><a href="/reasons/">Reasons</a><a href="/moved/">When you’ve had to move</a></nav>
+    <footer>
+      <a href="https://spwashi.com/newyear/">The year this came from</a>
+      <a href="https://spwashi.com/">Made by Spwashi</a>
+    </footer>
+  </main>
+</body>
+</html>

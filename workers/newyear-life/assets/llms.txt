@@ -1,0 +1,28 @@
+# newyear.life
+
+> A wish for every month, things to tend and share, and three small tools. The words people write stay in their own links: nothing is stored.
+
+## Tools
+- [Fold the year](https://newyear.life/): write what you're leaving and what you're carrying, and open it on a day you choose
+- [Set a table](https://newyear.life/table/): a dinner invitation that travels in a link
+- [The year in twelve lines](https://newyear.life/summary/): a year-end summary, one line a month; dated notes sort themselves
+
+## Reading
+- [The year](https://newyear.life/year/): thirteen new years in 2027, with dates
+- [Reasons](https://newyear.life/reasons/): to notice a day, to write it down, to share it
+- [When you've had to move](https://newyear.life/moved/): who to call, the first meal in a new place, what a neighbor can do
+- [Calendar](https://newyear.life/year.ics): one note a month, every year
+
+## Months
+- [January](https://newyear.life/january/): May the first thing you make this year be small enough to finish.
+- [February](https://newyear.life/february/): May something be working for you underground.
+- [March](https://newyear.life/march/): May what you folded away still be warm when you open it.
+- [April](https://newyear.life/april/): May it rain the week you plant.
+- [May](https://newyear.life/may/): May someone be holding the other end of the couch.
+- [June](https://newyear.life/june/): May you be outside for the long evening.
+- [July](https://newyear.life/july/): May there be shade, and somebody in it.
+- [August](https://newyear.life/august/): May you have more than you can eat, and someone to give it to.
+- [September](https://newyear.life/september/): May every place you stop have food.
+- [October](https://newyear.life/october/): May what you put away come back as more.
+- [November](https://newyear.life/november/): May there be one more chair than you thought.
+- [December](https://newyear.life/december/): May you be warm, fed and forgiven by midnight.

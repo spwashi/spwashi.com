@@ -1,0 +1,175 @@
+/* newyear.life: the rooms past the front page. Loads after fold.css and keeps
+   its lamp: light from the upper left, so a left or upper face is bright and
+   the face past the fold is in shade.
+   A month's ground is a material from that month: syrup in March, honeycomb in
+   June, corn husk in August. It shows through one window and never sits under words. */
+
+.home { margin: 0; }
+.home a { display: inline-block; padding-block: 0.4rem; }
+.doors { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; padding-block: 0.8rem; border-block-start: 1px solid rgb(232 185 106 / 0.45); }
+.doors a { padding-block: 0.5rem; }
+.doors a[aria-current] { color: var(--pale); text-decoration: none; }
+h2 { margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+.words--one { grid-template-columns: minmax(0, 1fr); }
+.words h2 { margin-block-end: 0.2rem; }
+
+/* --- a month, opened ------------------------------------------------------ */
+
+article { display: grid; gap: clamp(1.4rem, 4vh, 2.6rem); }
+.opened { display: grid; grid-template-columns: minmax(0, 5fr) 2.2rem minmax(0, 7fr); filter: drop-shadow(0 1.4rem 1.6rem rgb(2 10 12 / 0.55)); }
+.window, .swatch { background: var(--ground, none) center / 640px; }
+.window { min-block-size: 100%; border-radius: 0.35rem 0 0 0.35rem; box-shadow: inset 0 0 0 0.9rem #ece1c9, inset 0 0 0 calc(0.9rem + 1px) rgb(28 42 43 / 0.35); }
+.hinge { background: rgb(6 20 23 / 0.94) url("/marks.svg") center top / 1.05rem 1.3rem repeat-y; }
+.wish { display: grid; align-content: center; gap: 0.7rem; padding: clamp(1.2rem, 3.4vw, 2.6rem); border-radius: 0 0.35rem 0.35rem 0; background: linear-gradient(90deg, #d5c8ac, #efe5cf 30%); color: var(--ink); }
+.wish p { margin: 0; }
+.practice { margin: 0; font-style: italic; font-size: 1.15rem; }
+.boon { font-size: clamp(1.45rem, 3vw, 2.05rem); line-height: 1.25; text-wrap: balance; }
+figure { margin: 0.6rem 0 0; }
+figure svg { display: block; inline-size: min(100%, 25rem); block-size: auto; }
+figure path { fill: none; }
+.other { stroke: rgb(28 42 43 / 0.24); stroke-width: 0.8; }
+.ground { stroke: rgb(28 42 43 / 0.7); stroke-width: 1; }
+.now { stroke: #9a5a0b; stroke-width: 2.6; }
+.sun { fill: #9a5a0b; }
+figcaption { font-size: 1rem; }
+
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2px; border-radius: 0.35rem; overflow: hidden; }
+.parts > section { padding: clamp(1.1rem, 2.6vw, 1.7rem); background: rgb(6 20 23 / 0.86); }
+.parts p, .parts ul { margin: 0.5rem 0 0; }
+.parts ul { padding-inline-start: 1.1rem; }
+.parts li + li { margin-block-start: 0.35rem; }
+
+.slip { display: grid; gap: 0.5rem; padding: clamp(1.2rem, 3vw, 2rem); border-radius: 0.35rem; background: linear-gradient(100deg, #f8f1e0, #e6dabf); color: var(--ink); }
+.slip p { margin: 0; max-inline-size: 42rem; }
+.slip a, .sheet a { color: #74420a; }
+.sources { padding-inline: 0.2rem; }
+.sources summary { cursor: pointer; padding-block: 0.5rem; }
+.sources ul { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; margin: 0; padding: 0; list-style: none; }
+.sources a { display: inline-block; padding-block: 0.4rem; }
+.turn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 1.6rem; }
+.turn > a { padding-block: 0.5rem; font-size: 1.35rem; }
+.turn span { font-size: 1rem; font-style: italic; color: var(--pale); }
+.turn p { flex-basis: 100%; margin: 0; }
+
+/* --- the year, pleated ---------------------------------------------------- */
+
+.pleats, .months { margin: 0; padding: 0; list-style: none; }
+.pleats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 0.7rem; filter: drop-shadow(0 1.2rem 1.4rem rgb(2 10 12 / 0.5)); }
+.pleats a { display: grid; grid-template-rows: 6.5rem auto 1fr; gap: 0.45rem; block-size: 100%; padding: 0.9rem 1rem 1.2rem; background: linear-gradient(90deg, #f8f1e0, #ece1c9); color: var(--ink); text-decoration: none; }
+.pleats li:nth-child(even) a { background: linear-gradient(90deg, #cfc1a3, #e6dabf); }
+.pleats b { font-size: 1.35rem; font-weight: 600; }
+.pleats a:hover b, .months a:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+.pleats a[aria-current] { box-shadow: inset 0 -0.35rem 0 #9a5a0b; }
+.swatch { background-size: cover; border: 1px solid rgb(28 42 43 / 0.35); }
+
+table { border-collapse: collapse; inline-size: 100%; }
+th, td { padding: 0.5rem 1rem 0.5rem 0; border-block-start: 1px solid rgb(223 233 228 / 0.2); text-align: start; vertical-align: baseline; }
+th { inline-size: 40%; font-weight: 600; }
+
+.months { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 0 1.6rem; }
+.months a { display: block; padding-block: 0.5rem; border-block-start: 1px solid rgb(223 233 228 / 0.2); color: var(--pale); text-decoration: none; }
+.months b { color: #f3cb85; font-weight: 600; }
+.months a[aria-current] { border-block-start-color: var(--gold); }
+.months a[aria-current]::after { content: " · now"; }
+
+/* --- reasons -------------------------------------------------------------- */
+
+.reasons { display: grid; gap: 2px; border-radius: 0.35rem; overflow: hidden; }
+.reasons section { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 0.4rem 2rem; padding: clamp(1.2rem, 3vw, 2rem); background: rgb(6 20 23 / 0.86); }
+.reasons section > :not(h2) { grid-column: 2; }
+.reasons ul { margin: 0; padding: 0; list-style: none; font-size: 1.3rem; line-height: 1.4; }
+.reasons li + li { margin-block-start: 0.8rem; }
+.reasons p { margin: 0.6rem 0 0; }
+.reasons .sources ul { font-size: 1.125rem; }
+
+/* --- when you've had to move ---------------------------------------------- */
+
+dl { margin: 0; }
+.help dl > div { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 0.1rem 1.4rem; padding-block: 0.6rem; border-block-start: 1px solid rgb(28 42 43 / 0.25); }
+.help dt a { display: inline-block; padding-block: 0.15rem; font-size: 1.3rem; font-weight: 600; }
+dd { margin: 0; }
+
+/* --- the two makers: write on the left, paper on the right ---------------- */
+
+.maker { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem 2rem; align-items: start; margin: 0; }
+.maker > .acts, .maker > .said, .maker > noscript { grid-column: 1 / -1; }
+.maker[data-state="invited"] { grid-template-columns: minmax(0, 1fr); }
+.maker[data-state="invited"] .sheet { justify-self: center; inline-size: min(34rem, 100%); }
+.asks { display: grid; gap: 1rem; padding: clamp(1rem, 2.6vw, 1.6rem); border-radius: 0.35rem; background: rgb(6 20 23 / 0.86); }
+.asks[hidden] { display: none; }
+.asks label { display: grid; gap: 0.3rem; }
+.asks :is(input, textarea) { inline-size: 100%; min-block-size: 2.9rem; padding: 0.5rem 0.8rem; border: 1px solid rgb(223 233 228 / 0.6); border-radius: 0.35rem; background: rgb(6 20 23 / 0.8); color: var(--pale); font: inherit; }
+.asks textarea { resize: vertical; }
+.asks textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.pair { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; }
+.which input { max-inline-size: 8rem; }
+.asks summary { cursor: pointer; padding-block: 0.5rem; color: #f3cb85; }
+.asks details[open] { display: grid; gap: 0.8rem; }
+.asks details button { margin-block-start: 0.8rem; }
+.lines { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.lines li { scroll-margin-block-start: 1rem; }
+.lines label { margin-block-end: 0.3rem; display: block; }
+.lines b { color: #f3cb85; }
+.found { display: grid; gap: 0.4rem; margin: 0.4rem 0 0; padding: 0; list-style: none; }
+.found:empty { display: none; }
+.found button { inline-size: 100%; min-block-size: 2.75rem; border-style: dashed; text-align: start; }
+
+.sheet { position: sticky; inset-block-start: 1rem; display: grid; align-content: center; gap: 0.7rem; min-block-size: 24rem; padding: clamp(1.4rem, 4vw, 2.8rem); border-radius: 0.35rem; background: linear-gradient(100deg, #f8f1e0, #e6dabf); box-shadow: 0 1.4rem 1.6rem rgb(2 10 12 / 0.4); color: var(--ink); overflow-wrap: anywhere; }
+.sheet p { margin: 0; font-size: 1.25rem; }
+.sheet h2 { font-size: clamp(2rem, 4.6vw, 3rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; }
+.sheet [hidden] { display: none; }
+.sheet--year { align-content: start; }
+.sheet--year dl > div { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 0.8rem; padding-block: 0.35rem; border-block-start: 1px solid rgb(28 42 43 / 0.2); }
+.sheet--year dt { font-style: italic; }
+.sheet--year [data-empty] dt { color: rgb(28 42 43 / 0.72); }
+
+/* --- the twelve grounds ---------------------------------------------------- */
+
+.january .window { --ground: url("/ground/january.webp"); } .swatch.january { --ground: url("/ground/january-small.webp"); }
+.february .window { --ground: url("/ground/february.webp"); } .swatch.february { --ground: url("/ground/february-small.webp"); }
+.march .window { --ground: url("/ground/march.webp"); } .swatch.march { --ground: url("/ground/march-small.webp"); }
+.april .window { --ground: url("/ground/april.webp"); } .swatch.april { --ground: url("/ground/april-small.webp"); }
+.may .window { --ground: url("/ground/may.webp"); } .swatch.may { --ground: url("/ground/may-small.webp"); }
+.june .window { --ground: url("/ground/june.webp"); } .swatch.june { --ground: url("/ground/june-small.webp"); }
+.july .window { --ground: url("/ground/july.webp"); } .swatch.july { --ground: url("/ground/july-small.webp"); }
+.august .window { --ground: url("/ground/august.webp"); } .swatch.august { --ground: url("/ground/august-small.webp"); }
+.september .window { --ground: url("/ground/september.webp"); } .swatch.september { --ground: url("/ground/september-small.webp"); }
+.october .window { --ground: url("/ground/october.webp"); } .swatch.october { --ground: url("/ground/october-small.webp"); }
+.november .window { --ground: url("/ground/november.webp"); } .swatch.november { --ground: url("/ground/november-small.webp"); }
+.december .window { --ground: url("/ground/december.webp"); } .swatch.december { --ground: url("/ground/december-small.webp"); }
+
+@media (max-width: 52rem) {
+  .maker { grid-template-columns: minmax(0, 1fr); }
+  .sheet { position: static; min-block-size: 0; }
+  .pleats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* On a narrow page the card folds the other way, as the front card does. */
+@media (max-width: 40rem) {
+  .opened { grid-template-columns: minmax(0, 1fr); grid-template-rows: 9.5rem 1.5rem auto; }
+  .window { min-block-size: 0; border-radius: 0.35rem 0.35rem 0 0; }
+  .hinge { background: rgb(6 20 23 / 0.94) url("/marks-down.svg") left center / 1.3rem 1.05rem repeat-x; }
+  .wish { border-radius: 0 0 0.35rem 0.35rem; background: linear-gradient(#d5c8ac, #efe5cf 18%); }
+  .reasons section { grid-template-columns: minmax(0, 1fr); }
+  .reasons section > :not(h2) { grid-column: 1; }
+  .help dl > div { grid-template-columns: minmax(0, 1fr); }
+  .pleats a { grid-template-rows: 4.5rem auto 1fr; padding: 0.7rem 0.8rem 1rem; }
+  th { inline-size: 45%; }
+}
+
+@media (forced-colors: active) {
+  .wish, .slip, .sheet, .pleats a, .asks, .parts > section, .reasons section { border: 1px solid; }
+}
+
+@media print {
+  :root { color-scheme: light; }
+  .wish p { display: block; }
+  .home, .doors, .turn, .asks, .maker .acts, .sources, .hinge { display: none; }
+  .opened { grid-template-columns: 5fr 7fr; filter: none; }
+  .parts > section, .reasons section, .wish, .slip, .sheet, .pleats a { background: none; color: #000; box-shadow: none; }
+  .maker { grid-template-columns: minmax(0, 1fr); }
+  .sheet { position: static; min-block-size: 0; padding: 0; }
+  .room:has(.sheet) > header { display: none; }
+  .sheet--year [data-empty] { display: none; }
+  a { color: inherit; }
+}

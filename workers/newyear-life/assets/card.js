@@ -59,9 +59,24 @@ export function restingLean(i) {
   return Math.round(((x - Math.floor(x)) * 2 - 1) * 150);
 }
 
-const icsText = (text) => text.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
-/** RFC 5545 folds lines at 75 octets; everything here is ASCII by then. */
-const icsLine = (line) => line.match(/.{1,73}/g).join('\r\n ');
+export const icsText = (text) => text.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+/** RFC 5545 folds lines at 75 octets, counted in bytes so no letter is cut in half. */
+export function icsLine(line) {
+  let out = '';
+  let room = 75;
+  for (const letter of line) {
+    const size = new TextEncoder().encode(letter).length;
+    if (size > room) {
+      // A space at the break moves down, so no line ends in one.
+      const space = out.endsWith(' ') && !out.endsWith('\n ');
+      out = `${space ? out.slice(0, -1) : out}\r\n ${space ? ' ' : ''}`;
+      room = space ? 73 : 74;
+    }
+    out += letter;
+    room -= size;
+  }
+  return out;
+}
 
 /** One all-day calendar note on the day it opens. The words stay in the link. */
 export function calendarNote(link, opens, now = new Date()) {
