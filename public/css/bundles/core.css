@@ -19847,7 +19847,7 @@ html[data-spw-cauldron-candidate-visibility="prominent"] [data-spw-region="cauld
    --------------------------------------------------------------------------
    A held thing. One card, drawn by interface/cauldron/held-card.js and shown in
    the cauldron, the satchel and on /spw/cauldron/: its picture or its mark, its
-   line whole, where it came from. The closing brace fills from the foot as a
+   line whole, where it came from. The last mark fills from the foot as a
    reader comes back to it. One paper tag; no box inside a box.
    ========================================================================== */
 
@@ -20068,8 +20068,19 @@ html[data-spw-cauldron-candidate-visibility="prominent"] [data-spw-region="cauld
   overflow-wrap: anywhere;
 }
 
+.held-piece--next {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
 .held-piece--next .held-piece__line {
   font: 0.95rem/1.4 var(--site-sans-font, sans-serif);
+}
+
+.held-piece__spw {
+  white-space: normal;
+  font-family: var(--site-mono-font, monospace);
+  overflow-wrap: anywhere;
 }
 
 a.held-piece:is(:hover, :focus-visible) .held-piece__line {
@@ -46175,6 +46186,74 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
     [data-spw-floating-chrome="true"][data-spw-handle-shell-state="collapsed"]
 ) :where([data-spw-handle-advanced="true"]) {
     display: none;
+}
+}
+
+/* /public/css/ornament/charged-edges.css */
+@layer ornament {
+/* ==========================================================================
+   ornament/charged-edges.css
+   --------------------------------------------------------------------------
+   Corners that say how a line ends. A frame that carries a line of Spw takes
+   the shape of the line's last mark at its last corner:
+
+     }  keeps something     the corner curls in
+     >  hands something on  the corner is cut to a point
+     )  sets a scene        the corner is round
+     ]  names a mode        the corner is a square step
+
+   The border follows the shape, so there is no extra line and nothing crosses
+   a word. A browser that cannot shape a corner keeps the round one it had.
+
+   When its line is held, a frame gets a second edge beside the first. The two
+   never touch; the gap is what holds the charge, and use closes it
+   (interface/cauldron/edge-charge.js sets --edge-charge, 0 to 1). No glow, no
+   movement, no change of size.
+   ========================================================================== */
+
+
+@layer ornament {
+
+@supports (corner-end-end-shape: scoop) {
+  :where(.spw-frame, .spw-panel, .frame-card, .topic-reference-card, .spw-wisdom-card, .held-card)[data-spw-semantic-expression]:not(.remix-frame) {
+    --edge-corner: 0.8rem;
+  }
+
+  .spw-frame[data-spw-semantic-expression]:not(.remix-frame) {
+    --edge-corner: 1.25rem;
+  }
+
+  :where(.spw-frame, .spw-panel, .frame-card, .topic-reference-card, .spw-wisdom-card, .held-card):not(.remix-frame)[data-spw-semantic-expression$="}"] {
+    border-end-end-radius: var(--edge-corner);
+    corner-end-end-shape: scoop;
+  }
+
+  :where(.spw-frame, .spw-panel, .frame-card, .topic-reference-card, .spw-wisdom-card, .held-card):not(.remix-frame)[data-spw-semantic-expression$=">"] {
+    border-end-end-radius: var(--edge-corner);
+    corner-end-end-shape: bevel;
+  }
+
+  :where(.spw-frame, .spw-panel, .frame-card, .topic-reference-card, .spw-wisdom-card, .held-card):not(.remix-frame)[data-spw-semantic-expression$=")"] {
+    border-end-end-radius: calc(var(--edge-corner) * 1.3);
+  }
+
+  :where(.spw-frame, .spw-panel, .frame-card, .topic-reference-card, .spw-wisdom-card, .held-card):not(.remix-frame)[data-spw-semantic-expression$="]"] {
+    border-end-end-radius: var(--edge-corner);
+    corner-end-end-shape: notch;
+  }
+}
+
+.edge-charged:not(:focus-visible) {
+  outline: 1.5px solid color-mix(in srgb, var(--active-op-color, var(--teal, #008080)) 78%, var(--ink, #161c1d));
+  outline-offset: calc(5px - 3px * var(--edge-charge, 0));
+}
+
+@media print {
+  .edge-charged {
+    outline: 0;
+  }
+}
+
 }
 }
 

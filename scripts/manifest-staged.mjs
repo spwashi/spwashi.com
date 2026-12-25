@@ -37,6 +37,7 @@ const OUTPUTS = [
   'public/data/site-search-index.json',
   'public/data/site-search-index.stamp.json',
   'public/js/generated/spw-expressions.js',
+  'public/data/spw-lines.json',
 ];
 const SKIP = [/^public\/images\/(?!(?:icon-|apple-touch-icon|favicon|app-icon)[^/]*$)/, /\.zip$/, /^dist\//, /^dist-vite\//];
 const keep = process.argv.includes('--keep');

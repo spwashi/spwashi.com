@@ -28,6 +28,7 @@
 @door_deck: ~"../../scripts/generate-wonder-doors.mjs"
 @held_card: ~"../../public/js/interface/cauldron/held-card.js"
 @words_that_do: ~"./words-that-do-2026-12.spw"
+@finds_and_edges: ~"./finds-and-charged-edges-2026-12.spw"
 @specimens: ~"../../scripts/specimens.mjs"
 @surfaces: ~"../../public/css/tokens/surfaces.css"
 @site_build: ~"../../scripts/ts/build/index.mts"
@@ -85,6 +86,12 @@ contents = #[
     direction = `A collectible is a small thing worth keeping: a word, a line, a picture, with where it came from. It is not a point and not a badge. It can be handed over in the form it is wanted: [line], [caption], [prompt].`
     next = `Many pictures have no short name in the list the card reads (public/data/image-tour.json); the title in the sidecar would give them one.`
     waits = `whether the awards wake up or retire (@word_sets)`
+  }
+  edges_and_finds = {
+    state = `A frame's last corner takes the shape of its line's last mark, and a held line knows its kin, 2026-12-24.`
+    open_first = @finds_and_edges
+    next = `The opening corner is still plain: it could say what the line begins with.`
+    waits = `the creator's eye on the corners; whether charge should ever move; the year of stickers`
   }
   pivot = {
     state = `spw.quest/pivot opens on the line's own parts, 2026-12-24. A card's [turn] leads there and /spw/cauldron/?line= leads back.`

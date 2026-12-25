@@ -39,6 +39,7 @@ import {
   normalizePaletteResonance
 } from '/public/js/kernel/palette-resonance.js';
 import { shouldDisableServiceWorkerInDevelopment } from '/public/js/kernel/runtime-environment.js';
+import { STORAGE_KEYS } from '/public/js/kernel/storage-utils.js';
 
 import {
   AUTHOR_WORKFLOW_TOKEN_VALUE,
@@ -568,6 +569,25 @@ const buildPersistenceRegistries = () => ([
     clear() {
       localStorage.removeItem(VISITED_IMAGE_STORAGE_KEY);
       clearVisitedImageState();
+    },
+  },
+  {
+    id: 'line-uses',
+    label: 'Lines you used',
+    description: 'How many times you copied or sent each line you held. It shows on the held card and at the edge of the frame the line came from.',
+    scope: 'cauldron memory',
+    source: 'cauldron',
+    storageKey: STORAGE_KEYS.LINE_USES,
+    read() {
+      const lines = Object.keys(safeParseStorageJson(STORAGE_KEYS.LINE_USES, {}));
+      return {
+        count: lines.length,
+        latest: '',
+        summary: lines.length ? `${lines.length} line${lines.length === 1 ? '' : 's'} used` : 'No lines used yet',
+      };
+    },
+    clear() {
+      localStorage.removeItem(STORAGE_KEYS.LINE_USES);
     },
   },
   {

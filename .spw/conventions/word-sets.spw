@@ -75,7 +75,7 @@ source = "creator, 2026-10-06: sets of words like live/cooling/projected should 
 ^"cauldron_tape"{
   coordinate = `how often a held construct has been returned to, read from the rehearsal ledger`
   owner = @tape
-  drawn = `the closing brace of the held card, filling from the foot; four spaced returns fill it`
+  drawn = `the last mark of the held line, filling from the foot; four spaced returns fill it`
   status = "in use"
   revised_2026_12_24 = `It was a cassette with two reels and a readout (new tape, met, spaced, /wk) from 2026-10-06. The card now says the count in words, in the brace's title.`
   open = `the ledger counts by operator, so two held words with the same operator share a reading; a reading per held word needs the ledger to key on the expression`

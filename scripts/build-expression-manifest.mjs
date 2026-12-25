@@ -44,7 +44,8 @@
  * having one source of truth, not about speed.
  *
  * Route lists are dropped for the same reason: resonance needs the shape, not
- * the provenance. `npm run reasons` already answers which routes carry what.
+ * the provenance. Where each line stands goes to public/data/spw-lines.json
+ * instead (scripts/lib/line-index.mjs), read when a line is held or searched for.
  *
  * Handle seeds from the .spw canon (each #>name with its #: claims, and each
  * @name: path) shipped here from d779d339 to 2026-10-25: 195 KB of a 338 KB
@@ -62,10 +63,13 @@ import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { kernelJoinFromTokens, readBodyJoins, readCompoundJoin, readExpressionSlots, readJoinChain } from '../public/js/semantic/expression-query.js';
+import { buildLineIndex, lineIndexText } from './lib/line-index.mjs';
 import { computeExpressionSourceStamp } from './lib/manifest-stamp.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public/js/generated/spw-expressions.js');
+/** The same lines with the rooms that say them, read when a line is held or searched for. */
+const LINES = path.join(ROOT, 'public/data/spw-lines.json');
 
 const SKIP = new Set([
   'node_modules', 'dist', 'dist-vite', '.git', '.spw', '.agents', '.references', '.tmp',
@@ -172,8 +176,10 @@ async function main() {
 
   const files = await collectRoutes();
   const seen = new Map();
+  const pages = [];
   for (const file of files) {
     const source = await readFile(file, 'utf8');
+    pages.push({ route: `/${path.relative(ROOT, file).replace(/index\.html$/, '')}`, html: source });
     for (const match of source.matchAll(/data-spw-semantic-expression="([^"]+)"/g)) {
       // The browser decodes attribute entities before any DOM/runtime code ever
       // sees this string, so parsing the raw file bytes without decoding first
@@ -231,8 +237,11 @@ export const SPW_EXPRESSION_MANIFEST_META = Object.freeze({
 });
 `;
   await writeFile(OUT, body, 'utf8');
+  const placed = buildLineIndex(pages, manifest);
+  await writeFile(LINES, lineIndexText(placed), 'utf8');
 
   console.log(`[expressions] ${Object.keys(manifest).length} parsed expressions → ${path.relative(ROOT, OUT)}`);
+  console.log(`[expressions] ${placed.lines.length} lines in ${Object.keys(placed.rooms).length} rooms → ${path.relative(ROOT, LINES)}`);
   if (skipped.length) {
     console.log(`[expressions] ${skipped.length} skipped (did not structure):`);
     for (const expression of skipped.slice(0, 5)) console.log(`  ${expression}`);

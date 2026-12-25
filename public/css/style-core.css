@@ -131,5 +131,6 @@
    weight for ordinary reading. */
 
 @import url('/public/css/ornament/whimsy.css') layer(ornament);
+@import url('/public/css/ornament/charged-edges.css') layer(ornament);
 @import url('/public/css/ornament/canvas-accents.css') layer(ornament);
 /* ornament.css idle-loads with the flourish pack — visible grammar, not structure. */

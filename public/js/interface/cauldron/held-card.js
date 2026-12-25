@@ -3,7 +3,7 @@
  *
  * The card in the cauldron and the piece in the satchel are the same thing at
  * two sizes: its picture, or its mark when it has none; its line, whole; and
- * where it came from, as somewhere to go. The closing brace fills as a reader
+ * where it came from, as somewhere to go. The line's last mark fills as a reader
  * comes back to it after time away (tape.js keeps the count).
  *
  * Pure: strings in, markup out.
@@ -14,6 +14,7 @@ import { questPivotHref } from '../../kernel/ecosystem-links.js';
 import { summarizeSpw } from '../../kernel/spw-summary.js';
 import { escapeHtml, inferOperator } from '../../semantic/cauldron/storage.js';
 import { SNIPPETS, nextArt, readArt } from './held-art.js';
+import { nextLine, readLine } from './held-line.js';
 import { resolveImageThumb } from './image-ingredient.js';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -52,6 +53,9 @@ function figure(item, size) {
   return `<span class="held-card__figure" aria-hidden="true"><span class="held-card__sign"${type ? ` data-held-mark="${escapeHtml(type)}"` : ''}>${escapeHtml(sign)}</span></span>`;
 }
 
+/** The mark the line ends with, which is also the shape of its corner; a line with none closes like a body. */
+const closingMark = (line) => /[}>)\]]$/.exec(line.trim())?.[0] || '}';
+
 const attributes = (pairs) => Object.entries(pairs)
   .filter(([, value]) => value !== '' && value != null)
   .map(([name, value]) => ` ${name}="${escapeHtml(value)}"`)
@@ -63,15 +67,20 @@ function lineMarkup(text) {
   return head ? `<span class="held-card__head">${escapeHtml(head)}</span>${escapeHtml(text.slice(head.length))}` : escapeHtml(text);
 }
 
-/** The full card. `tape` is readTape()'s reading of how often it was returned to. */
-export function heldCard(item, { index = 0, tape = null, phase = '', now = Date.now(), art } = {}) {
+/**
+ * The full card. `tape` is readTape()'s reading of how often it was returned
+ * to; `uses` is how often its line was copied or sent (semantic/cauldron/uses.js).
+ */
+export function heldCard(item, { index = 0, tape = null, uses = 0, phase = '', now = Date.now(), art, lines } = {}) {
   const line = item.expression || '';
   const from = heldFrom(item, now);
   const picture = readArt(item, art);
   const place = !from.place ? '' : from.href
     ? `<a class="held-card__from" href="${escapeHtml(from.href)}">from ${escapeHtml(from.place)}</a>`
     : `<span class="held-card__from">from ${escapeHtml(from.place)}</span>`;
-  const facts = [picture?.how, picture?.since, from.age].filter(Boolean)
+  const known = picture ? null : readLine(line, lines);
+  const used = uses > 1 ? `used ${uses} times` : uses === 1 ? 'used once' : '';
+  const facts = [picture?.how, picture?.since, known?.company, known?.said, used, from.age].filter(Boolean)
     .map((fact) => `<span>${escapeHtml(fact)}</span>`).join('');
   const name = picture?.name ? `<strong class="held-card__name">${escapeHtml(picture.name)}</strong>` : '';
   // [turn] carries this one line to spw.quest, where a slot at a time can change.
@@ -94,7 +103,7 @@ export function heldCard(item, { index = 0, tape = null, phase = '', now = Date.
     ${figure(item, picture ? 128 : 72)}
     <span class="held-card__line">${name}<span data-spw-expression title="${escapeHtml(line)}">${lineMarkup(summarizeSpw(line, 120))}</span></span>
     <span class="held-card__source">${place}${facts}${modes}</span>
-    <span class="held-card__returns" style="--held-wound: ${tape?.wound || 0}" role="img" aria-label="${title}" title="${title}">}</span>
+    <span class="held-card__returns" style="--held-wound: ${tape?.wound || 0}" role="img" aria-label="${title}" title="${title}">${escapeHtml(closingMark(line))}</span>
     <button type="button" class="held-card__remove" data-spw-cauldron-remove="${index}" aria-label="Let go of ${escapeHtml(picture?.name || line)}">×</button>
   </article>`;
 }
@@ -107,6 +116,16 @@ export function heldNext(items, art, day) {
   return `<a class="held-piece held-piece--next" href="${escapeHtml(href)}">
     <span class="held-card__figure"><img src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async" width="44" height="44"></span>
     <span class="held-piece__line">${next.met} of ${next.of} pictures held. Next, on ${escapeHtml(href.split('#')[0])}: ${escapeHtml(label)}</span>
+  </a>`;
+}
+
+/** One more line to go and find: what makes it kin, the line, and the room that says it. */
+export function heldNextLine(items, lines, day) {
+  const next = nextLine(items.filter((item) => !item.payload?.image).map((item) => item.expression), lines, day);
+  if (!next) return '';
+  return `<a class="held-piece held-piece--next" href="${escapeHtml(next.href)}">
+    ${figure({ expression: next.line }, 44)}
+    <span class="held-piece__line">Also ${next.how} ${escapeHtml(next.key.replace(/_/g, ' '))}, in ${escapeHtml(next.room)}: <span class="held-piece__spw">${escapeHtml(summarizeSpw(next.line, 72))}</span></span>
   </a>`;
 }
 

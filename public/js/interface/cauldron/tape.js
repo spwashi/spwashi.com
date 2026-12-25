@@ -1,7 +1,7 @@
 /**
  * How often a held thing was returned to.
  *
- * The card (held-card.js) shows it as its closing brace, filling from the
+ * The card (held-card.js) shows it as the line's last mark, filling from the
  * foot. Only a return after time away fills it, which is the only kind the
  * rehearsal ledger counts toward strength (semantic/cauldron/rehearsal.js).
  * It was drawn as a cassette until 2026-12-24, and the names stayed.
@@ -37,7 +37,7 @@ export function readTape(record, now = Date.now()) {
     perWeek: Number(rate),
     readout: met ? `met ${met} · spaced ${spaced} · ${rate}/wk` : 'new tape',
     title: met
-      ? `Gathered ${met} time${met === 1 ? '' : 's'}, ${spaced} after time away, about ${rate} a week. Coming back after a pause fills its closing brace.`
-      : 'First time held. Coming back after a pause fills its closing brace.',
+      ? `Gathered ${met} time${met === 1 ? '' : 's'}, ${spaced} after time away, about ${rate} a week. Coming back after a pause fills its last mark.`
+      : 'First time held. Coming back after a pause fills its last mark.',
   };
 }

@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    A held thing. One card, drawn by interface/cauldron/held-card.js and shown in
    the cauldron, the satchel and on /spw/cauldron/: its picture or its mark, its
-   line whole, where it came from. The closing brace fills from the foot as a
+   line whole, where it came from. The last mark fills from the foot as a
    reader comes back to it. One paper tag; no box inside a box.
    ========================================================================== */
 
@@ -224,8 +224,19 @@
   overflow-wrap: anywhere;
 }
 
+.held-piece--next {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
 .held-piece--next .held-piece__line {
   font: 0.95rem/1.4 var(--site-sans-font, sans-serif);
+}
+
+.held-piece__spw {
+  white-space: normal;
+  font-family: var(--site-mono-font, monospace);
+  overflow-wrap: anywhere;
 }
 
 a.held-piece:is(:hover, :focus-visible) .held-piece__line {

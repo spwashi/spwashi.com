@@ -1,0 +1,51 @@
+# Finds and charged edges (2026-12-24)
+#
+# operation: cache | fixity: tending
+# A line of Spw knows where it stands, what it is kin to and how often it was
+# used, and the corner of its frame says how it ends.
+
+#>finds_and_charged_edges_2026_12
+#:cache #!design #!collecting #!edges
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@index_writer: ~"../../scripts/lib/line-index.mjs"
+@held_line: ~"../../public/js/interface/cauldron/held-line.js"
+@uses: ~"../../public/js/semantic/cauldron/uses.js"
+@edges: ~"../../public/css/ornament/charged-edges.css"
+@edge_charge: ~"../../public/js/interface/cauldron/edge-charge.js"
+@cells: ~"./shareable-cells-2026-12.spw"
+@film: ~"./film-treatment-2026-12.spw"
+@threads: ~"./design-threads-2026-12.spw"
+
+expression = line[held]{ place; kin; use }<edge>
+source = "creator, 2026-12-24: more charge-carrying edge, border and corner decorations; index semantics for collectible wonder about particular Spw snippets"
+summary = `The index gives a line its place. Holding it shows its company and one more to find. Using it charges the edge it came from.`
+
+^"index"{
+  row = `the line, the word it is about, what it holds, where it goes, and every room that says it`
+  kin = `the same word, then a shared part, then the same destination; counted in the browser, so no count goes stale`
+  says = `only what can be counted. No sentence about a line is written for the creator.`
+  finds = `one line a day, never a list to finish and never a reminder`
+}[reg=facet]
+
+^"edge"{
+  shape = `} curls in, > is cut to a point, ) is round, ] steps. The last mark of the line is the last corner of its frame.`
+  charge = `Two edges that never touch. Holding a line draws the second; use brings it nearer. Holding is one act and using is another.`
+  measure = `eight uses close the gap as far as it goes (FULL_CHARGE)`
+  refuse = `no glow, no movement, no change of size, and nothing drawn across a word`
+  without = `A browser that cannot shape a corner keeps its round one, and the second edge still shows.`
+}[reg=facet]
+
+^"what_if"{
+  .note: "said by the creator while this was built; kept as questions, not scheduled"
+  year_of_stickers = `?set[year]{ occasion; what it is sent for }: stickers for the whole year and across occasions`
+  moments = `A sticker that is sent a hundred times is a phrase. What moment does each line, scan, old video and song suit?`
+  skeleton = `?production[skeleton]{ cues } that can pace how a conversation develops: held lines joined with ; are already an order of cues`
+  pace = `It keeps the pace the creator already keeps with people. It does not set one.`
+  one_field = `If moments are ever recorded, one field could serve all of them, written by the creator, since only the sender knows what a thing is sent for.`
+  judge = `The creator reaches for it during a live without being reminded that it exists.`
+}[reg=facet]
+
+>>[2026-12-24] cache — the lines the pages say, indexed with their rooms; corners on frames, panels and cards that carry a line; charge from use.

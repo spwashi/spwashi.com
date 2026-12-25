@@ -48,7 +48,10 @@ import {
 import { bindSceneForm } from './cauldron/scene.js';
 import { composeLiveExpression, readJoin, renderLiveExpression } from '/public/js/interface/cauldron/live-expression.js';
 import { askForArt, heldArt, heldSnippet } from '/public/js/interface/cauldron/held-art.js';
-import { heldCard, heldNext } from '/public/js/interface/cauldron/held-card.js';
+import { heldCard, heldNext, heldNextLine } from '/public/js/interface/cauldron/held-card.js';
+import { askForLines, heldLines } from '/public/js/interface/cauldron/held-line.js';
+import { chargeEdges } from '/public/js/interface/cauldron/edge-charge.js';
+import { noteUse, readUses } from '/public/js/semantic/cauldron/uses.js';
 import { readTape } from '/public/js/interface/cauldron/tape.js';
 import { readEncounter } from '/public/js/semantic/cauldron/rehearsal.js';
 import {
@@ -100,9 +103,10 @@ export function initCauldron() {
   document.body.addEventListener('click', handleIngredientRemoval, true);
   document.body.addEventListener('click', handleIngredientInspect, true);
   document.body.addEventListener('click', handleHeldSnippet);
-  const unwatchOpen = onCauldronOpen(sayWhatArtIsHeld);
+  const unwatchOpen = onCauldronOpen(sayWhatIsHeld);
 
   setupCauldronChrome();
+  chargeEdges();
   sceneForm = bindSceneForm({ read: getCauldron, keep: addIngredient, capacity: cauldronCapacity });
   const cleanupLens = setupCompositionLens();
   bindCauldronPanelToggle();
@@ -277,12 +281,16 @@ function handleCauldronUIActions(e) {
       const { line } = composeLiveExpression(ingredients, readLiveExpressionOptions(false));
       if (shareBtn && typeof navigator.share === 'function') {
         navigator.share({ title: 'A line from spwashi.com', text: line, url: window.location.href })
+          .then(() => noteUseOf(ingredients.map((item) => item.expression)))
           .catch((error) => { if (error?.name !== 'AbortError') void copyText(line); });
         flashCauldronAction(shareBtn, 'shared');
       } else {
         const button = copyBtn || shareBtn;
         void copyText(line).then(({ ok }) => {
-          if (ok) flashCauldronAction(button, 'copied');
+          if (ok) {
+            flashCauldronAction(button, 'copied');
+            noteUseOf(ingredients.map((item) => item.expression));
+          }
           announceCauldronStatus(ok ? 'Copied the line.' : 'This browser would not copy it. The line above can be selected.');
         });
       }
@@ -787,6 +795,7 @@ function saveCauldron(cauldron, options = {}) {
   }
 
   syncCauldronState();
+  chargeEdges();
   bus.emit('cauldron:updated', {
     count: trimmed.length,
     items: trimmed,
@@ -977,6 +986,7 @@ function renderHeldCards(ingredients) {
     .map(({ ingredient, index }) => heldCard(ingredient, {
       index,
       phase: computeIngredientPhase(ingredient),
+      uses: readUses(ingredient.expression || ''),
       tape: readTape(readEncounter(ingredient.operator || inferOperator(ingredient.expression || '') || ingredient.expression)),
     }))
     .join('');
@@ -998,7 +1008,9 @@ function renderIngredientsList(ingredients) {
   const arrival = detectIngredientArrival(ingredients, previousSignature);
   container.dataset.lastSignature = signature;
 
-  container.innerHTML = renderHeldCards(ingredients) + heldNext(ingredients, heldArt());
+  container.innerHTML = renderHeldCards(ingredients)
+    + heldNext(ingredients, heldArt())
+    + heldNextLine(ingredients, heldLines());
 
   if (arrival?.expression) {
     pulseNewIngredient(container, arrival.expression);
@@ -1007,15 +1019,27 @@ function renderIngredientsList(ingredients) {
 
 const copyText = (text) => copyWithFallback(text).catch(() => ({ ok: false }));
 
-/** Opened over a held picture, the panel asks for the site's list of pictures and says what it knows. */
-function sayWhatArtIsHeld() {
-  if (heldArt() || !getCauldron().some((item) => item.payload?.image?.stem)) return;
-  void askForArt().then((rows) => {
-    const container = document.querySelector('[data-cauldron-ingredients]');
-    if (!rows || !container) return;
-    delete container.dataset.lastSignature;
-    renderIngredientsList(getCauldron());
-  });
+/** Draws the held things again with what has been learned about them since. */
+function redrawHeld() {
+  const container = document.querySelector('[data-cauldron-ingredients]');
+  if (!container) return;
+  delete container.dataset.lastSignature;
+  renderIngredientsList(getCauldron());
+}
+
+/** Opened over held things, the panel asks for the site's lists of pictures and of lines, and says what they know. */
+function sayWhatIsHeld() {
+  const held = getCauldron();
+  const pictures = held.some((item) => item.payload?.image?.stem);
+  const lines = held.some((item) => !item.payload?.image);
+  if (pictures && !heldArt()) void askForArt().then((rows) => { if (rows) redrawHeld(); });
+  if (lines && !heldLines()) void askForLines().then((known) => { if (known) redrawHeld(); });
+}
+
+/** Copied or sent: each line counts one more use, and its corner on this page says so. */
+function noteUseOf(lines) {
+  noteUse(...lines);
+  chargeEdges();
 }
 
 /** [line], [caption] or [prompt]: one held picture, written for what it is wanted for. */
@@ -1027,7 +1051,10 @@ function handleHeldSnippet(e) {
   if (!item) return;
   const mode = button.dataset.heldSnippet;
   const text = heldSnippet(item, mode);
-  void copyText(text).then(({ ok }) => announceCauldronStatus(ok ? `Copied its ${mode}: ${text}` : text));
+  void copyText(text).then(({ ok }) => {
+    if (ok) noteUseOf([item.expression]);
+    announceCauldronStatus(ok ? `Copied its ${mode}: ${text}` : text);
+  });
 }
 
 /* ==========================================================================
