@@ -667,6 +667,21 @@ export const FEATURE_DEFS = [
     load: () => import('../../modules/home/door-turn.js'),
   },
   {
+    id: 'after-show',
+    layer: MODULE_LAYERS.FEATURE,
+    when: MOUNT_WHEN.IMMEDIATE,
+    selector: '.after-room',
+    rootMode: 'single',
+    describes: 'show[after]{fetch; turn; hold}<talk> the shut questions send for their pictures early, one button names the question it opens, and a chosen row stays put',
+    updates: [
+      'structural:open',
+    ],
+    evaluates: [],
+    timingArc: 'visible-feature',
+    effectScope: ['local-dom', 'element-state', 'listeners', 'network'],
+    load: () => import('../../modules/film/after-show.js'),
+  },
+  {
     id: 'promo-wonder-cycle',
     layer: MODULE_LAYERS.FEATURE,
     when: MOUNT_WHEN.VISIBLE,

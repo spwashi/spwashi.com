@@ -1,6 +1,6 @@
 {
   "about": "https://spw.quest/arcs/",
-  "asOf": "2026-12-25",
+  "asOf": "2026-12-26",
   "windows": [
     7,
     30,
@@ -9,7 +9,7 @@
   "total": [
     438,
     1276,
-    1516
+    1508
   ],
   "lenses": [
     {
@@ -353,7 +353,7 @@
       "counts": [
         36,
         36,
-        41
+        40
       ],
       "example": "practice[organization]{sprint, ledger, rhythm}",
       "route": "/tools/",
@@ -364,7 +364,7 @@
       "counts": [
         7,
         30,
-        50
+        48
       ],
       "example": "workbench[target]{path, force, wonder}",
       "route": "/spw/practice/",
@@ -465,7 +465,7 @@
       "counts": [
         322,
         677,
-        755
+        753
       ],
       "example": "world[keep_one]{size; material; owner ~> law}",
       "route": "/play/rpg-wednesday/world/",
@@ -476,7 +476,7 @@
       "counts": [
         48,
         256,
-        325
+        319
       ],
       "example": "voice[spellbook]{cast{token}}<outcome>",
       "route": "/spw/voice/",

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T04:51:46.211Z",
+  "generatedAt": "2026-12-26T15:30:06.581Z",
   "sourceRoot": "/public/images/",
-  "count": 2275,
+  "count": 2276,
   "concepts": [
     "about",
     "algorithm",
@@ -25999,6 +25999,17 @@
         "material-practice"
       ],
       "swapHint": "Use /public/images/routes/fermentation-living-jar-og.jpg when a food / material-practice visual needs a stable tracked asset."
+    },
+    {
+      "id": "film-after-the-movie",
+      "title": "Film After The Movie",
+      "path": "/public/images/routes/film-after-the-movie-og.jpg",
+      "directory": "public/images/routes",
+      "format": "jpg",
+      "bytes": 163649,
+      "role": "social-card",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/film-after-the-movie-og.jpg when a social-card visual needs a stable tracked asset."
     },
     {
       "id": "film-optics-workbench",

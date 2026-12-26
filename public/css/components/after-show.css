@@ -1,0 +1,361 @@
+/* after-show.css
+ * Scope: .after-show, questions to talk over after a movie, and the one stage
+ * they share.
+ *
+ *   /topics/film/after/  Each question is a native <details>. They share a
+ *                        name, so one opens at a time, and the open one puts
+ *                        its picture on the stage and its light on the page.
+ *   /                    The first answer, with a door to each of the others.
+ *                        Passing over a door puts its picture on the stage.
+ *
+ * In the room the light also falls on the ground behind the page: .after-ground
+ * is one flat sheet over the place's material (tokens/surfaces.css).
+ * On a narrow page a picture sits with its answer. None of that needs script.
+ * modules/film/after-show.js fetches the other pictures early and adds the
+ * button under the stage.
+ */
+@property --after-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c98a4b;
+}
+
+/* routes, because systems/ sets every image in main to its natural height. */
+@layer routes {
+  .after-show,
+  .after-ground {
+    --after-light: #cf7a3c;
+    --after-pace: calc(420ms * var(--spw-motion-scale, 1));
+    transition: --after-light var(--after-pace) ease-out;
+  }
+
+  .after-show {
+    --stage-width: 44%;
+    --stage-height: 33rem;
+    container: after-show / inline-size;
+    background-color: color-mix(in oklab, var(--after-light) 13%, var(--surface-strong, Canvas));
+    background-image: radial-gradient(75% 95% at 18% 38%, color-mix(in oklab, var(--after-light) 30%, transparent), transparent 78%);
+    border-color: color-mix(in oklab, var(--after-light) 48%, transparent);
+  }
+
+  /* The light of each picture, sampled from it. A question gives its light when
+     it is open; a door gives it while somebody is pointing at it. */
+  .after-show:has([data-after="job"]:is([open], a:hover, a:focus-visible)),
+  .after-ground:has(~ main [data-after="job"][open]) { --after-light: #5f93bd; }
+  .after-show:has([data-after="room"]:is([open], a:hover, a:focus-visible)),
+  .after-ground:has(~ main [data-after="room"][open]) { --after-light: #b3532f; }
+  .after-show:has([data-after="gift"]:is([open], a:hover, a:focus-visible)),
+  .after-ground:has(~ main [data-after="gift"][open]) { --after-light: #5a9a86; }
+  .after-show:has([data-after="hush"]:is([open], a:hover, a:focus-visible)),
+  .after-ground:has(~ main [data-after="hush"][open]) { --after-light: #4f8f74; }
+  .after-show:has([data-after="line"]:is([open], a:hover, a:focus-visible)),
+  .after-ground:has(~ main [data-after="line"][open]) { --after-light: #a58bbd; }
+  .after-show:has([data-after="table"]:is([open], a:hover, a:focus-visible)),
+  .after-ground:has(~ main [data-after="table"][open]) { --after-light: #c4578f; }
+
+  /* A sheet of its own, so a change of light repaints one flat color and never
+     the tile under it. */
+  .after-ground {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: light-dark(var(--after-light), color-mix(in oklab, var(--after-light) 40%, #0a0605));
+    opacity: 0.54;
+    pointer-events: none;
+  }
+
+  /* The stage and its button fit the window, under a short heading. */
+  .after-room .after-show {
+    --stage-width: 52%;
+    --stage-height: clamp(24rem, calc(100svh - 23.5rem), 42rem);
+    row-gap: 0.7rem;
+  }
+
+  .after-room h1 {
+    margin: 0;
+    font-size: clamp(2rem, 1.5rem + 2cqi, 2.75rem);
+    line-height: 1.1;
+  }
+
+  .after-room .after-show__lede { margin: 0 0 0.5rem; }
+
+  /* The way down from the first screen. */
+  .home-after-show {
+    margin: 0;
+    font: 400 var(--text-size-base, 1rem)/1.5 var(--site-editorial-font, Georgia, serif);
+  }
+
+  /* The tag keeps a plain ground, so the light behind it never dims its words. */
+  .after-show .frame-sigil { background: var(--surface-strong, Canvas); }
+
+  .after-show__lede {
+    max-inline-size: 58ch;
+  }
+
+  .after-show__stage {
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: none;
+  }
+
+  .after-show__questions,
+  .after-doors {
+    display: grid;
+    gap: 0;
+    inline-size: 100%;
+    max-inline-size: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :is(.after-show__questions, .after-doors) > li {
+    max-inline-size: none;
+    margin: 0;
+    padding: 0;
+    border-block-start: 1px solid color-mix(in oklab, var(--after-light) 42%, transparent);
+    /* The reading groove nudges the line being read, and a nudged row would
+       hold its picture instead of the stage. */
+    filter: none;
+    transform: none;
+  }
+
+  .after-q {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .after-q > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: 3rem;
+    margin: 0;
+    padding: 0.4rem 0.15rem;
+    font: 400 1.2rem/1.25 var(--font-display, Georgia, serif);
+    text-wrap: balance;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .after-q > summary::-webkit-details-marker { display: none; }
+
+  .after-q > summary::after {
+    content: "+" / "";
+    flex: none;
+    font: 400 1.1rem/1 var(--font-mono, monospace);
+    opacity: 0.7;
+  }
+
+  .after-q[open] > summary::after { content: "\2212" / ""; }
+  .after-q[open] > summary { font-size: 1.4rem; }
+
+  .after-q > summary:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .after-q > summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .after-q__inside {
+    display: grid;
+    gap: 0.9rem;
+    padding-block-end: 0.6rem;
+  }
+
+  .after-q__picture {
+    display: block;
+    overflow: clip;
+    border-radius: 0.4rem;
+    background: color-mix(in oklab, var(--after-light) 62%, #14100d);
+  }
+
+  .after-q__picture img {
+    display: block;
+    inline-size: 100%;
+    block-size: 13rem;
+    object-fit: cover;
+    object-position: var(--look, 50% 50%);
+  }
+
+  /* Shut, the picture is gone, so opening it raises the curtain every time. */
+  .after-q:not([open]) .after-q__picture img { display: none; }
+
+  .after-q__said p {
+    max-inline-size: 52ch;
+    margin: 0 0 0.6rem;
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+
+  .after-q__said h3 {
+    margin: 0 0 0.6rem;
+    font: 400 1.4rem/1.25 var(--font-display, Georgia, serif);
+    text-wrap: balance;
+  }
+
+  .after-doors { margin-block-start: 0.9rem; }
+
+  .after-door {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: 2.75rem;
+    padding: 0.35rem 0.15rem;
+    color: inherit;
+    font: 400 1.1rem/1.25 var(--font-display, Georgia, serif);
+    text-decoration: none;
+    text-wrap: balance;
+  }
+
+  .after-door::after { content: "\2192" / ""; flex: none; }
+
+  .after-door:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Pointer or no pointer, a door is its words. Its picture is for the stage. */
+  .after-door .after-q__picture {
+    display: none;
+    pointer-events: none;
+  }
+
+  .after-q__way {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    font-weight: 600;
+  }
+
+  /* On a narrow page the next question is already under the answer. */
+  .after-show__turn { display: none; }
+
+  .after-show__said {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .after-show__sources {
+    margin-block-start: 0.8rem;
+    font: 400 var(--text-size-sm, 0.9rem)/1.45 var(--site-editorial-font, Georgia, serif);
+  }
+
+  .after-show__sources > summary {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .after-show__sources ul {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @container after-show (min-width: 46rem) {
+    .after-show__stage {
+      box-sizing: border-box;
+      min-block-size: calc(var(--stage-height) + 5rem);
+      padding-inline-start: calc(var(--stage-width) + 2rem);
+    }
+
+    /* Between scenes the stage is lit and empty. */
+    .after-show__stage::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      inline-size: var(--stage-width);
+      block-size: var(--stage-height);
+      border-radius: 0.4rem;
+      background: color-mix(in oklab, var(--after-light) 62%, #14100d);
+    }
+
+    .after-q__picture {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      inline-size: var(--stage-width);
+      background: none;
+    }
+
+    .after-q__picture img { block-size: var(--stage-height); }
+
+    /* The next picture covers the last one before the last one leaves. */
+    .after-show__stage:is(:hover, :focus-within) .after-door .after-q__picture {
+      display: block;
+      opacity: 0;
+      transition: opacity calc(260ms * var(--spw-motion-scale, 1)) ease-out 220ms;
+    }
+
+    .after-show__stage .after-door:is(:hover, :focus-visible) .after-q__picture {
+      z-index: 1;
+      opacity: 1;
+      transition-delay: 60ms;
+    }
+
+    .after-show__turn {
+      position: absolute;
+      inset-block-start: calc(var(--stage-height) + 0.8rem);
+      inset-inline-start: 0;
+      display: block;
+      box-sizing: border-box;
+      inline-size: var(--stage-width);
+      min-block-size: 3rem;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid color-mix(in oklab, var(--after-light) 55%, transparent);
+      border-radius: 0.4rem;
+      background: color-mix(in oklab, var(--after-light) 12%, var(--surface-strong, Canvas));
+      color: inherit;
+      font: 400 1.05rem/1.35 var(--site-editorial-font, Georgia, serif);
+      text-align: start;
+      cursor: pointer;
+    }
+
+    .after-show__next { font-style: italic; }
+    .after-show__turn:hover { border-color: currentColor; }
+    .after-show__turn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-spw-reduce-motion="on"]) .after-show:focus-within .after-q[open] .after-q__picture img {
+      clip-path: inset(0);
+      transition: clip-path var(--after-pace) cubic-bezier(0.2, 0.7, 0.2, 1);
+
+      @starting-style { clip-path: inset(0 50%); }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :is(.after-show, .after-ground, .after-door .after-q__picture) { transition: none; }
+  }
+
+  html[data-spw-reduce-motion="on"] :is(.after-show, .after-ground, .after-door .after-q__picture) { transition: none; }
+
+  @media print {
+    .after-show { background: none; }
+    .after-ground { display: none; }
+    .after-show__turn { display: none; }
+  }
+}

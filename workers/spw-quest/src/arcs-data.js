@@ -1,7 +1,7 @@
 // Written by workers/spw-quest/carry-arcs.mjs from the site's history; do not edit by hand.
 // Refresh it by running the carry; the page in assets/arcs/ is rendered from it (src/arcs.js).
 export const ARCS = Object.freeze({
-  "asOf": "2026-12-25",
+  "asOf": "2026-12-26",
   "windows": [
     7,
     30,
@@ -10,7 +10,7 @@ export const ARCS = Object.freeze({
   "total": [
     438,
     1276,
-    1516
+    1508
   ],
   "lenses": [
     {
@@ -354,7 +354,7 @@ export const ARCS = Object.freeze({
       "counts": [
         36,
         36,
-        41
+        40
       ],
       "example": "practice[organization]{sprint, ledger, rhythm}",
       "route": "/tools/",
@@ -365,7 +365,7 @@ export const ARCS = Object.freeze({
       "counts": [
         7,
         30,
-        50
+        48
       ],
       "example": "workbench[target]{path, force, wonder}",
       "route": "/spw/practice/",
@@ -466,7 +466,7 @@ export const ARCS = Object.freeze({
       "counts": [
         322,
         677,
-        755
+        753
       ],
       "example": "world[keep_one]{size; material; owner ~> law}",
       "route": "/play/rpg-wednesday/world/",
@@ -477,7 +477,7 @@ export const ARCS = Object.freeze({
       "counts": [
         48,
         256,
-        325
+        319
       ],
       "example": "voice[spellbook]{cast{token}}<outcome>",
       "route": "/spw/voice/",

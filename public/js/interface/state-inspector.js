@@ -286,7 +286,7 @@ function mountDefaultMobileSatchel(root) {
 /** Where the reader is, by the section's own heading. */
 function whereLabel() {
   const token = document.documentElement.dataset.spwPageSectionCurrent || '';
-  const heading = token && document.getElementById(token)?.querySelector('h1, h2, h3');
+  const heading = token ? document.getElementById(token)?.querySelector('h1, h2, h3') : null;
   return heading?.textContent.replace(/\s+/g, ' ').trim() || token.replace(/[-_]+/g, ' ') || 'This page';
 }
 
