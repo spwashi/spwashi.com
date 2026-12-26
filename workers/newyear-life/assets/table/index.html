@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set a table: a dinner invitation in a link · newyear.life</title>
+  <meta name="description" content="Pick a dish, a day and a question for the table. You get a link to send and a calendar note. Nothing is stored.">
+  <meta name="theme-color" content="#0d1f22">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://newyear.life/table/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="newyear.life">
+  <meta property="og:title" content="Set a table">
+  <meta property="og:description" content="Pick a dish, a day and a question for the table. You get a link to send and a calendar note. Nothing is stored.">
+  <meta property="og:url" content="https://newyear.life/table/">
+  <meta property="og:image" content="https://newyear.life/share.jpg?v=2026-11-28">
+  <meta property="og:image:alt" content="A paper card open at its fold, with rows of small gold marks lined up between its two faces.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/fold.css">
+  <link rel="stylesheet" href="/rooms.css">
+  <script type="module" src="/table.js"></script>
+</head>
+<body>
+  <main class="room">
+    <p class="home"><a href="/">newyear.life</a></p>
+    <header>
+      <h1 id="heading">Set a table</h1>
+      <p id="lede">Pick a dish, a day and a question. Send the link.</p>
+    </header>
+    <form id="table" class="maker" data-state="writing" autocomplete="off">
+      <div id="asks" class="asks">
+        <label for="dish">What we’re eating <input id="dish" required maxlength="140"></label>
+        <div class="pair">
+          <label for="day">Day <input type="date" id="day" required></label>
+          <label for="time">Time <input type="time" id="time" value="18:00"></label>
+        </div>
+        <label for="bring">Please bring <input id="bring" maxlength="140" value="a chair"></label>
+        <label for="ask">A question for the table <input id="ask" maxlength="140" list="questions"></label>
+        <datalist id="questions"><option value="What are you keeping from last year?"><option value="What is growing that nobody can see yet?"><option value="What can you open now that you couldn’t in winter?"><option value="What are you making room for?"><option value="What did a place you left give you?"><option value="What does a good evening have in it?"><option value="Who would you like to hear knocking?"><option value="What do you have enough of?"><option value="When did a place start to feel like yours?"><option value="What was there all along?"><option value="Who made this year possible, and have you told them?"><option value="What did you finish, and what can you put down?"></datalist>
+        <label for="from">From <input id="from" maxlength="140"></label>
+      </div>
+      <div class="sheet" aria-label="The invitation" role="group">
+        <p class="practice">Come and eat</p>
+        <h2 id="shown-dish">Something warm</h2>
+        <p id="shown-when"></p>
+        <p data-part hidden>Please bring <span id="shown-bring"></span></p>
+        <p data-part hidden><i id="shown-ask"></i></p>
+        <p data-part hidden>From <span id="shown-from"></span></p>
+      </div>
+      <div class="acts" id="send">
+        <button class="main" type="submit">Copy the invitation</button>
+        <button type="button" id="calendar">Put it on my calendar</button>
+      </div>
+      <div class="acts" id="answer" hidden>
+        <button class="main" type="button" id="keep">Put it on my calendar</button>
+        <button type="button" id="own">Set a table of your own</button>
+      </div>
+      <p id="said" class="said" role="status"></p>
+      <noscript><p>This page needs JavaScript to make a link. Paper doesn’t: write the dish, the day and the question, and hand it over.</p></noscript>
+    </form>
+    <section class="words words--one">
+      <p>Everything you write is in the link and nowhere else. Send the address separately: anyone with the link can read it.</p>
+    </section>
+    <nav class="doors" aria-label="newyear.life"><a href="/">Fold the year</a><a href="/year/">The year</a><a href="/table/" aria-current="page">Set a table</a><a href="/summary/">Twelve lines</a><a href="/reasons/">Reasons</a><a href="/moved/">When you’ve had to move</a></nav>
+    <footer>
+      <a href="https://spwashi.com/newyear/">The year this came from</a>
+      <a href="https://spwashi.com/">Made by Spwashi</a>
+    </footer>
+  </main>
+</body>
+</html>

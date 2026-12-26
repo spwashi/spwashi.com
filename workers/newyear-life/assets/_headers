@@ -10,7 +10,78 @@
   Cache-Control: public, max-age=300
   Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 
+/year/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/january/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/february/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/march/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/april/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/may/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/june/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/july/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/august/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/september/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/october/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/november/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/december/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/table/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/summary/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/reasons/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/moved/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
 /fold.css
+  Cache-Control: public, max-age=300
+
+/rooms.css
   Cache-Control: public, max-age=300
 
 /fold.js
@@ -19,7 +90,31 @@
 /card.js
   Cache-Control: public, max-age=300
 
+/note.js
+  Cache-Control: public, max-age=300
+
+/hand.js
+  Cache-Control: public, max-age=300
+
+/table.js
+  Cache-Control: public, max-age=300
+
+/summary.js
+  Cache-Control: public, max-age=300
+
+/today.js
+  Cache-Control: public, max-age=300
+
+/year.ics
+  Cache-Control: public, max-age=300
+
 /robots.txt
+  Cache-Control: public, max-age=300
+
+/sitemap.xml
+  Cache-Control: public, max-age=300
+
+/llms.txt
   Cache-Control: public, max-age=300
 
 /ecosystem.json
@@ -34,6 +129,19 @@
 /favicon.svg
   Cache-Control: public, max-age=86400
 
+/marks.svg
+  Cache-Control: public, max-age=86400
+
+/marks-down.svg
+  Cache-Control: public, max-age=86400
+
+/ground/*
+  Cache-Control: public, max-age=86400
+
 /share.jpg
+  Cache-Control: public, max-age=86400
+  ! Cross-Origin-Resource-Policy
+
+/share/*
   Cache-Control: public, max-age=86400
   ! Cross-Origin-Resource-Policy

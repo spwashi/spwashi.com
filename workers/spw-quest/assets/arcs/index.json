@@ -1,15 +1,15 @@
 {
   "about": "https://spw.quest/arcs/",
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-25",
   "windows": [
     7,
     30,
     90
   ],
   "total": [
-    429,
-    1267,
-    1509
+    438,
+    1276,
+    1516
   ],
   "lenses": [
     {
@@ -17,7 +17,7 @@
       "counts": [
         1,
         22,
-        26
+        25
       ],
       "example": "#>recipes[hook]{mise; timing}<cook>",
       "route": "/recipes/",
@@ -140,7 +140,7 @@
       "counts": [
         1,
         8,
-        12
+        11
       ],
       "example": "!dispatch(dec_21){ crossings; lenses; seeds }<now>",
       "route": "/now/",
@@ -463,12 +463,12 @@
     {
       "key": "word[lens]{body}",
       "counts": [
-        313,
-        668,
-        746
+        322,
+        677,
+        755
       ],
-      "example": "practice[organization]{sprint, ledger, rhythm}",
-      "route": "/tools/",
+      "example": "world[keep_one]{size; material; owner ~> law}",
+      "route": "/play/rpg-wednesday/world/",
       "rising": true
     },
     {
@@ -509,7 +509,7 @@
       "counts": [
         1,
         46,
-        88
+        86
       ],
       "example": "culture[context]{input;dose;condition;consequence}(cook)<residue>",
       "route": "/recipes/garden/",
