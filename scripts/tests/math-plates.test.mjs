@@ -7,7 +7,7 @@ import { PLATES, choose, curve, drawPlate, solution, stepGrowth, surface, traceF
 
 const near = (actual, expected, within = 1e-3) => assert.ok(Math.abs(actual - expected) < within, `${actual} is not ${expected}`);
 
-test('each math page carries its labs at rest, exactly as the script draws them', async () => {
+test('each topic page carries its labs at rest, exactly as the script draws them', async () => {
   assert.deepEqual(await driftedPages(), [], 'run node scripts/math-plates.mjs --write');
 });
 

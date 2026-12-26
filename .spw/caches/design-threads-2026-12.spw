@@ -33,6 +33,8 @@
 @study_turn: ~"../../public/js/modules/home/study-turn.js"
 @image_tour: ~"../../public/js/modules/design/image-tour.js"
 @turn_line: ~"../../public/css/components/turn-line.css"
+@number_plates: ~"../../public/js/modules/topics/number-plates.js"
+@number_labs: ~"../../public/js/modules/topics/number-labs.js"
 @held_card: ~"../../public/js/interface/cauldron/held-card.js"
 @words_that_do: ~"./words-that-do-2026-12.spw"
 @finds_and_edges: ~"./finds-and-charged-edges-2026-12.spw"
@@ -100,6 +102,17 @@ contents = #[
     judge = `scripts/tests/home-studies.test.mjs and image-tour.test.mjs hold every name, link and picture to the page it came from`
     next = `the folio shelf's own page could turn the same way, one painting at a time`
     waits = `the creator's eye on the eight words, on which painting stands with which material, and on the nine names`
+  }
+  numbers_by_hand = {
+    state = `Built 2026-12-26. Three topic pages made a claim about numbers and had nothing to try. Probability now has a thousand kitchens and the alarms that ring in them; Forecasting has a made-up bakery and the room it leaves; Visualization has the same two numbers as a length, an area and a color, and asks how many times more. A choice is a few plain words, the answer is one drawing and one sentence, and both stand in the page before any script runs. A choice goes into the address: /topics/math/probability/?fire=1000&toast=10#alarms`
+    open_first = #[ @number_plates, @number_labs ]
+    extend = #[
+      `Find a page that makes a claim a hand could test. Say it as a scene (a kitchen, a bakery), then one or two questions with two or three answers each, then the sentence. If the sentence needs the drawing explained, change the drawing.`,
+      `The drawing goes in PLATES with its resting state, the section in the page, and node scripts/math-plates.mjs --write puts the drawing there.`,
+    ]
+    judge = `scripts/tests/number-plates.test.mjs holds the sums and the words at rest. For the drawing: somebody says what changed without reading the sentence.`
+    next = `film editing: some shots in a fixed time, one held longer. That page is still a stub that asks for a beat map.`
+    waits = `the creator's eye on the scenes and on every sentence`
   }
   rooms = {
     state = `Twenty-two rooms opened on 2026-12-24, Software and Recipes last. The counts are kept in the convention.`

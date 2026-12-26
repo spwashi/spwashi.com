@@ -18,10 +18,11 @@
     wonder="comparison projection orientation"
     route_family="editorial systems curriculum"
     context="analysis"
-    features="operators navigator console"
+    features="operators navigator console figure-plates"
     related_routes="/topics/software/|/topics/math/statistical-analysis/|/topics/math/scale-intuition/|/topics/software/renderers/|/topics/andragogy/develop-your-sound/"
     stylesheet_mode="scoped"
-    extra_styles="/public/css/effects/cinematic.css"
+    extra_styles="/public/css/effects/cinematic.css|/public/css/components/number-lab.css"
+    extra_scripts="/public/js/modules/topics/number-labs.js"
 ></spw-page>
 <!DOCTYPE html>
 <html lang="en">
@@ -29,7 +30,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="software"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial systems curriculum" data-spw-context="analysis" data-spw-wonder="comparison projection orientation" data-spw-page-family="curriculum" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_software_visualization" data-spw-page-role="topic-register" data-spw-related-routes="/topics/software/|/topics/math/statistical-analysis/|/topics/math/scale-intuition/|/topics/software/renderers/|/topics/andragogy/develop-your-sound/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console figure-plates" data-spw-route-family="editorial systems curriculum" data-spw-context="analysis" data-spw-wonder="comparison projection orientation" data-spw-page-family="curriculum" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_software_visualization" data-spw-page-role="topic-register" data-spw-related-routes="/topics/software/|/topics/math/statistical-analysis/|/topics/math/scale-intuition/|/topics/software/renderers/|/topics/andragogy/develop-your-sound/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <spw-site-header
@@ -60,6 +61,50 @@
                     <a class="spw-chip" data-spw-handle="true" href="/topics/software/renderers/" data-spw-operator="ref" data-spw-action="explore">~renderers</a>
                     <a class="spw-chip" data-spw-handle="true" href="/topics/software/">← software</a>
                 </nav>
+            </section>
+
+            <section class="spw-frame" id="pairs" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="comparison projection orientation" data-spw-affordance="compare" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-seed="page_topics_topics_software_visualization__pairs" data-spw-context-relevance="visualization data visualization charts encoding data storytelling perception" data-spw-related-routes="/topics/software/|/topics/math/statistical-analysis/|/topics/math/scale-intuition/|/topics/software/renderers/|/topics/andragogy/develop-your-sound/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#pairs" data-spw-operator="wonder">?pair[same_numbers]</a>
+                    <h2>How Many Times More?</h2>
+                </header>
+                <p>Two numbers, drawn three ways. How many times more is the second one?</p>
+                <div class="number-lab" data-number-lab="pairs">
+                    <figure class="spw-plate-figure">
+                    <ul class="spw-plates spw-plates--read">
+                        <li class="spw-plate spw-plate--measure" data-math-visual="pair-length" data-way="length">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" role="img" aria-label="Two bars, one longer than the other.">
+                                <rect x="14" y="34" width="23" height="18" fill="var(--plate-ink)"/>
+                                <rect x="14" y="68" width="92" height="18" fill="var(--plate-ink)"/>
+                            </svg>
+                            <b>length</b>
+                            <input type="range" min="1" max="10" step="0.5" value="1" aria-label="Length: how many times more is the second?">
+                            <span class="number-lab__said"></span>
+                        </li>
+                        <li class="spw-plate spw-plate--measure" data-math-visual="pair-area" data-way="area">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" role="img" aria-label="Two circles, one larger than the other.">
+                                <circle cx="25" cy="60" r="15.5" fill="var(--plate-ink)"/>
+                                <circle cx="79.5" cy="60" r="31" fill="var(--plate-ink)"/>
+                            </svg>
+                            <b>area</b>
+                            <input type="range" min="1" max="10" step="0.5" value="1" aria-label="Area: how many times more is the second?">
+                            <span class="number-lab__said"></span>
+                        </li>
+                        <li class="spw-plate spw-plate--measure" data-math-visual="pair-color" data-way="color">
+                            <svg class="spw-plate-art" viewBox="0 0 120 120" role="img" aria-label="Two squares, one darker than the other.">
+                                <rect x="13" y="38" width="44" height="44" fill="var(--plate-ink)" opacity="0.235"/>
+                                <rect x="63" y="38" width="44" height="44" fill="var(--plate-ink)" opacity="0.940"/>
+                            </svg>
+                            <b>color</b>
+                            <input type="range" min="1" max="10" step="0.5" value="1" aria-label="Color: how many times more is the second?">
+                            <span class="number-lab__said"></span>
+                        </li>
+                    </ul>
+                    </figure>
+                    <button type="button" data-then="Two other numbers">Show me</button>
+                    <p class="number-lab__says" role="status">Slide each one to your guess.</p>
+                    <noscript><p>The second is 4 times the first, every time.</p></noscript>
+                </div>
             </section>
 
             <section class="spw-frame" id="visualization-essentials" data-spw-role="reference" data-spw-form="square" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="comparison projection orientation" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_software_visualization__essentials" data-spw-context-relevance="visualization data visualization charts encoding data storytelling perception" data-spw-related-routes="/topics/software/|/topics/math/statistical-analysis/|/topics/math/scale-intuition/|/topics/software/renderers/|/topics/andragogy/develop-your-sound/">

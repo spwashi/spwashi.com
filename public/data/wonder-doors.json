@@ -155,6 +155,48 @@
   },
   {
    "page": "/topics/",
+   "question": "When an alarm rings, how often is it a fire?",
+   "answer": "109 alarms ring, and 10 are fires. When it rings, it is a fire about 9 times in 100.",
+   "href": "/topics/math/probability/#alarms",
+   "name": "Probability",
+   "picture": {
+    "base": "panels/panel-ember-figure-glyph",
+    "width": 512,
+    "height": 409,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/topics/",
+   "question": "How much should a bakery bake, a month ahead?",
+   "answer": "For a month from now, bake 147. The middle guess is 124, and the other 23 are the room you leave. On a usual week, those go unsold.",
+   "href": "/topics/math/forecasting/#room",
+   "name": "Forecasting",
+   "picture": {
+    "base": "panels/panel-five-columns-beads-boxes",
+    "width": 512,
+    "height": 409,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/topics/",
+   "question": "What does an eye measure best?",
+   "answer": "position and length beat area and color saturation.",
+   "href": "/topics/software/visualization/#pairs",
+   "name": "Visualization",
+   "picture": {
+    "base": "panels/panel-two-moons-stepped-violet",
+    "width": 512,
+    "height": 406,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/topics/",
    "days": "2026-12-26/2027-01-14",
    "question": "Why would a film crew photograph a hole in the ground?",
    "answer": "Because she’ll dig it again. Every take starts with the same field and nothing dug in it.",

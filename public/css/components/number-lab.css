@@ -1,0 +1,133 @@
+/* number-lab.css — a few words to choose from, one drawing, one sentence.
+
+   Used by three topic pages whose drawings live in
+   public/js/modules/topics/number-plates.js. The plates themselves belong to
+   systems/figure-plates.css; this file owns what a hand touches and the
+   sentence that answers. */
+
+@layer components {
+  .number-lab {
+    display: grid;
+    gap: 1rem;
+    margin-block-start: 0.5rem;
+  }
+
+  .number-lab__ask {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem 2rem;
+  }
+
+  .number-lab fieldset {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .number-lab legend {
+    margin-block-end: 0.4rem;
+    padding: 0;
+    color: var(--ink-soft);
+    font: 400 0.95rem/1.35 var(--site-editorial-font, Georgia, serif);
+  }
+
+  .number-lab__words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  /* A choice is its word. The button inside it is there for the keyboard and
+     the screen reader, and the chosen word wears a heavier edge and a fill. */
+  .number-lab__words label {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 3.25rem;
+    min-block-size: 2.75rem;
+    padding: 0.35rem 0.7rem;
+    box-sizing: border-box;
+    border: 1px solid color-mix(in oklab, currentColor 24%, transparent);
+    border-radius: 0.6rem;
+    background: var(--surface-strong, var(--surface, Canvas));
+    color: var(--ink);
+    font: 600 0.95rem/1.3 var(--font-body, inherit);
+    cursor: pointer;
+  }
+
+  .number-lab__words input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .number-lab__words label:hover {
+    border-color: currentColor;
+  }
+
+  .number-lab__words label:has(:checked) {
+    border-color: currentColor;
+    background: color-mix(in oklab, currentColor 12%, var(--surface-strong, var(--surface, Canvas)));
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+
+  .number-lab :is(label:has(:focus-visible), button:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .number-lab__says {
+    margin: 0;
+    color: var(--ink);
+    font: 400 1.15rem/1.45 var(--site-editorial-font, Georgia, serif);
+    text-wrap: pretty;
+  }
+
+  /* Room for the longest answer, so choosing never moves the page. */
+  .number-lab figcaption > .number-lab__says {
+    min-block-size: 3lh;
+  }
+
+  /* Three guesses, one under each drawing. */
+  .number-lab input[type="range"] {
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: 2.75rem;
+    margin: 0;
+    accent-color: var(--ink);
+    cursor: pointer;
+  }
+
+  .number-lab .number-lab__said {
+    min-block-size: 1.4em;
+    color: var(--ink);
+    font: 400 1rem/1.4 var(--site-editorial-font, Georgia, serif);
+  }
+
+  .number-lab > button {
+    justify-self: start;
+    min-block-size: 2.75rem;
+    padding: 0.35rem 1.1rem;
+    border: 1px solid color-mix(in oklab, currentColor 34%, transparent);
+    border-radius: 0.6rem;
+    background: var(--surface-strong, var(--surface, Canvas));
+    color: var(--ink);
+    font: 600 0.95rem/1.3 var(--font-body, inherit);
+    cursor: pointer;
+  }
+
+  .number-lab > button:hover {
+    border-color: currentColor;
+  }
+
+  /* Without scripts nothing here can answer, so nothing here asks. */
+  @media (scripting: none) {
+    .number-lab :is(.number-lab__ask, input, button, .number-lab__said),
+    .number-lab > .number-lab__says {
+      display: none;
+    }
+  }
+}

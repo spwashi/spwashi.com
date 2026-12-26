@@ -18,9 +18,11 @@
     wonder="comparison consequence projection"
     route_family="editorial math field-guide"
     context="analysis"
-    features="operators navigator console"
+    features="operators navigator console figure-plates"
     related_routes="/topics/math/|/topics/math/statistical-analysis/|/topics/math/combinatorics/|/topics/math/forecasting/|/topics/math/scale-intuition/"
     stylesheet_mode="scoped"
+    extra_styles="/public/css/components/number-lab.css"
+    extra_scripts="/public/js/modules/topics/number-labs.js"
 ></spw-page>
 <!DOCTYPE html>
 <html lang="en">
@@ -28,7 +30,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="topics"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="comparison consequence projection" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_probability" data-spw-page-role="topic-register" data-spw-related-routes="/topics/math/|/topics/math/statistical-analysis/|/topics/math/combinatorics/|/topics/math/forecasting/|/topics/math/scale-intuition/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console figure-plates" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="comparison consequence projection" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_probability" data-spw-page-role="topic-register" data-spw-related-routes="/topics/math/|/topics/math/statistical-analysis/|/topics/math/combinatorics/|/topics/math/forecasting/|/topics/math/scale-intuition/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <spw-site-header
@@ -59,6 +61,46 @@
                     <a class="spw-chip" data-spw-handle="true" href="/topics/math/forecasting/" data-spw-operator="ref" data-spw-action="explore">~forecasting</a>
                     <a class="spw-chip" data-spw-handle="true" href="/topics/math/">← math</a>
                 </nav>
+            </section>
+
+            <section class="spw-frame" id="alarms" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="comparison consequence projection" data-spw-affordance="compare" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-seed="page_topics_topics_math_probability__alarms" data-spw-context-relevance="probability uncertainty events distributions conditional probability bayes random" data-spw-related-routes="/topics/math/|/topics/math/statistical-analysis/|/topics/math/combinatorics/|/topics/math/forecasting/|/topics/math/scale-intuition/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#alarms" data-spw-operator="wonder">?alarm[fire_or_toast]</a>
+                    <h2>It Rings. Is It a Fire?</h2>
+                </header>
+                <p>A thousand kitchens, one evening. These alarms never miss a fire, and sometimes they ring for toast.</p>
+                <div class="number-lab" data-math-visual="alarms">
+                    <div class="number-lab__ask">
+                        <fieldset>
+                            <legend>How many kitchens have a fire?</legend>
+                            <div class="number-lab__words">
+                                <label><input type="radio" name="fire" value="10">1 in 10</label>
+                                <label><input type="radio" name="fire" value="100" checked>1 in 100</label>
+                                <label><input type="radio" name="fire" value="1000">1 in 1,000</label>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend>How many of the rest ring for toast?</legend>
+                            <div class="number-lab__words">
+                                <label><input type="radio" name="toast" value="10" checked>1 in 10</label>
+                                <label><input type="radio" name="toast" value="100">1 in 100</label>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <figure class="spw-plate-figure spw-plate-figure--beside spw-plate--wonder">
+                        <svg class="spw-plate-art" viewBox="0 0 360 292" role="img" aria-labelledby="alarms-title alarms-desc">
+                            <title id="alarms-title">A thousand kitchens and the alarms that ring</title>
+                            <desc id="alarms-desc">109 alarms ring, and 10 are fires. When it rings, it is a fire about 9 times in 100.</desc>
+                            <defs><pattern id="alarms-fire" x="18" y="32" width="13" height="14" patternUnits="userSpaceOnUse"><path d="M7.4 .3C7.6 3.3 11.4 5 11.4 9A4.8 4.8 0 0 1 1.8 9C1.8 7 2.8 5.7 3.9 4.6C4 5.8 4.4 6.6 5.2 7C5 4.4 5.7 2 7.4 .3Z" fill="var(--plate-warm)"/></pattern><pattern id="alarms-toast" x="18" y="32" width="13" height="14" patternUnits="userSpaceOnUse"><path d="M2.4 6A2.3 2.3 0 0 1 3.4 1.9H9.6A2.3 2.3 0 0 1 10.6 6V12H2.4Z" fill="none" stroke="var(--plate-hair)" stroke-width="1.3" stroke-linejoin="round"/></pattern></defs>
+                            <text class="plate-word" x="18" y="22" text-anchor="start">109 alarms</text>
+                            <path d="M18 32h130v14h-130z" fill="url(#alarms-fire)"/>
+                            <path d="M148 32h195v14h-195zM18 46h325v14h-325zM18 60h325v14h-325zM18 74h325v14h-325zM18 88h117v14h-117z" fill="url(#alarms-toast)"/>
+                            <text class="plate-word" x="18" y="125" text-anchor="start">891 quiet kitchens</text>
+                            <path class="plate-hair" d="M19.5 136h322.1M19.5 142.4h322.1M19.5 148.9h322.1M19.5 155.3h322.1M19.5 161.8h322.1M19.5 168.2h322.1M19.5 174.6h322.1M19.5 181.1h322.1M19.5 187.5h322.1M19.5 194h322.1M19.5 200.4h322.1M19.5 206.8h322.1M19.5 213.3h322.1M19.5 219.7h322.1M19.5 226.2h322.1M19.5 232.6h322.1M19.5 239h322.1M19.5 245.5h148.2" stroke-dasharray="0 6.44" opacity=".5" style="--plate-weight:2.7px"/>
+                        </svg>
+                        <figcaption><p class="number-lab__says" role="status">109 alarms ring, and 10 are fires. When it rings, it is a fire about 9 times in 100.</p></figcaption>
+                    </figure>
+                </div>
             </section>
 
             <section class="spw-frame" id="probability-essentials" data-spw-role="reference" data-spw-form="square" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="comparison consequence projection" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_probability__essentials" data-spw-context-relevance="probability uncertainty events distributions conditional probability bayes random" data-spw-related-routes="/topics/math/|/topics/math/statistical-analysis/|/topics/math/combinatorics/|/topics/math/forecasting/|/topics/math/scale-intuition/">

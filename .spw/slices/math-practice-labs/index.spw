@@ -17,10 +17,15 @@
   "/topics/math/differential-equations/#slope-field-lab"
   "/topics/math/combinatorics/#combinatorics-lab"
   "/topics/math/calculus/#multivariable-shape"
+  "/topics/math/probability/#alarms"
+  "/topics/math/forecasting/#room"
+  "/topics/software/visualization/#pairs"
 ][reg=set]
 
 @runtime_module: ~"../../../public/js/modules/math/diagrams.js"
 @drawings_module: ~"../../../public/js/modules/math/plates.js"
+@number_drawings: ~"../../../public/js/modules/topics/number-plates.js"
+@number_hands: ~"../../../public/js/modules/topics/number-labs.js"
 
 @practice_beds: #[
   reading: "Static diagrams + prose that remain when JS is unavailable."
@@ -76,6 +81,7 @@
 validation: #[
   `node --check public/js/modules/math/diagrams.js`
   `node scripts/math-plates.mjs` (each page carries the drawing the script makes)
+  `node scripts/module-tests.mjs` (number-plates.test.mjs holds the sums behind the alarm, the bakery and the three pairs)
   `npm run catalog` (the labs appear with correct dimensions)
   `browser smoke on /topics/math/vector-calculus/ and /topics/math/numerical-methods/ with JS on and off`
   `duplicate SVG id scan across a page containing multiple labs`

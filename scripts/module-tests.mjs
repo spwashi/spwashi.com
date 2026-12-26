@@ -180,5 +180,6 @@ export const MODULE_TEST_FILES = Object.freeze([
   'scripts/tests/module-export-contract.test.mjs',
   'scripts/tests/spw-config-expression.test.mjs',
   'scripts/tests/math-plates.test.mjs',
+  'scripts/tests/number-plates.test.mjs',
   'scripts/tests/topic-map.test.mjs',
 ]);

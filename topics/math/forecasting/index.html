@@ -18,9 +18,11 @@
     wonder="projection consequence comparison"
     route_family="editorial math field-guide"
     context="analysis"
-    features="operators navigator console"
+    features="operators navigator console figure-plates"
     related_routes="/topics/math/|/topics/math/probability/|/topics/math/statistical-analysis/|/topics/math/optimization/|/topics/software/visualization/"
     stylesheet_mode="scoped"
+    extra_styles="/public/css/components/number-lab.css"
+    extra_scripts="/public/js/modules/topics/number-labs.js"
 ></spw-page>
 <!DOCTYPE html>
 <html lang="en">
@@ -28,7 +30,7 @@
     <spw-site-head></spw-site-head>
 </head>
 <body data-spw-surface="topics"
-    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="projection consequence comparison" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_forecasting" data-spw-page-role="topic-register" data-spw-related-routes="/topics/math/|/topics/math/probability/|/topics/math/statistical-analysis/|/topics/math/optimization/|/topics/software/visualization/" data-spw-display-layer="reader">
+    data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console figure-plates" data-spw-route-family="editorial math field-guide" data-spw-context="analysis" data-spw-wonder="projection consequence comparison" data-spw-page-family="field-guide" data-spw-page-modes="reading inspect compare build" data-spw-page-seed="page_topics_topics_math_forecasting" data-spw-page-role="topic-register" data-spw-related-routes="/topics/math/|/topics/math/probability/|/topics/math/statistical-analysis/|/topics/math/optimization/|/topics/software/visualization/" data-spw-display-layer="reader">
 <a class="skip-link" href="#main-content">Skip to content</a>
 
     <spw-site-header
@@ -59,6 +61,55 @@
                     <a class="spw-chip" data-spw-handle="true" href="/topics/software/visualization/" data-spw-operator="ref" data-spw-action="explore">~show_the_range</a>
                     <a class="spw-chip" data-spw-handle="true" href="/topics/math/">← math</a>
                 </nav>
+            </section>
+
+            <section class="spw-frame" id="room" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="projection consequence comparison" data-spw-affordance="compare" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-seed="page_topics_topics_math_forecasting__room" data-spw-context-relevance="forecasting time series trend seasonality prediction intervals uncertainty" data-spw-related-routes="/topics/math/|/topics/math/probability/|/topics/math/statistical-analysis/|/topics/math/optimization/|/topics/software/visualization/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#room" data-spw-operator="potential">~room[to_be_wrong]</a>
+                    <h2>How Much Room Do You Leave?</h2>
+                </header>
+                <p>Half a year of loaves from a made-up bakery, week by week. How many should it bake?</p>
+                <div class="number-lab" data-math-visual="room">
+                    <div class="number-lab__ask">
+                        <fieldset>
+                            <legend>How far ahead?</legend>
+                            <div class="number-lab__words">
+                                <label><input type="radio" name="ahead" value="1">a week</label>
+                                <label><input type="radio" name="ahead" value="4" checked>a month</label>
+                                <label><input type="radio" name="ahead" value="13">a season</label>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend>How many weeks may it run short?</legend>
+                            <div class="number-lab__words">
+                                <label><input type="radio" name="short" value="2">1 in 2</label>
+                                <label><input type="radio" name="short" value="10" checked>1 in 10</label>
+                                <label><input type="radio" name="short" value="100">1 in 100</label>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <figure class="spw-plate-figure spw-plate-figure--beside spw-plate--potential">
+                        <svg class="spw-plate-art" viewBox="0 0 360 246" role="img" aria-labelledby="room-title room-desc">
+                            <title id="room-title">Loaves sold each week, and the range of weeks to come</title>
+                            <desc id="room-desc">For a month from now, bake 147. The middle guess is 124, and the other 23 are the room you leave. On a usual week, those go unsold.</desc>
+                            <path d="M230.5 123.2L234.8 118.2L239 116.2L243.3 114.6L247.5 113.3L251.8 112.1L256 111L260.3 110.1L264.5 109.2L268.8 108.3L273 107.5L277.3 106.8L281.5 106L285.8 105.3L290 104.7L294.3 104L298.5 103.4L302.8 102.8L307 102.2L311.3 101.6L315.5 101.1L319.8 100.5L324 100L328.3 99.5L332.5 98.9L336.8 98.4L341 98L341 148.3L336.8 147.9L332.5 147.4L328.3 146.8L324 146.3L319.8 145.8L315.5 145.2L311.3 144.7L307 144.1L302.8 143.5L298.5 142.9L294.3 142.3L290 141.6L285.8 141L281.5 140.3L277.3 139.5L273 138.8L268.8 138L264.5 137.1L260.3 136.2L256 135.3L251.8 134.2L247.5 133L243.3 131.7L239 130.1L234.8 128.1L230.5 123.2Z" fill="var(--plate-hair)" opacity=".17"/>
+                            <path d="M230.5 123.2L234.8 113.8L239 109.9L243.3 106.9L247.5 104.4L251.8 102.2L256 100.2L260.3 98.3L264.5 96.6L268.8 95L273 93.5L277.3 92L281.5 90.6L285.8 89.3L290 88L294.3 86.8L298.5 85.6L302.8 84.4L307 83.3L311.3 82.2L315.5 81.2L319.8 80.1L324 79.1L328.3 78.1L332.5 77.2L336.8 76.2L341 75.3L341 171L336.8 170.1L332.5 169.1L328.3 168.2L324 167.2L319.8 166.2L315.5 165.1L311.3 164.1L307 163L302.8 161.9L298.5 160.7L294.3 159.5L290 158.3L285.8 157L281.5 155.7L277.3 154.3L273 152.8L268.8 151.3L264.5 149.7L260.3 148L256 146.1L251.8 144.1L247.5 141.9L243.3 139.4L239 136.4L234.8 132.5L230.5 123.2Z" fill="var(--plate-hair)" opacity=".17"/>
+                            <path d="M230.5 123.2L234.8 106.1L239 99L243.3 93.6L247.5 89.1L251.8 85L256 81.4L260.3 78.1L264.5 74.9L268.8 72L273 69.3L277.3 66.6L281.5 64.1L285.8 61.7L290 59.4L294.3 57.1L298.5 55L302.8 52.9L307 50.8L311.3 48.9L315.5 46.9L319.8 45.1L324 43.2L328.3 41.4L332.5 39.7L336.8 37.9L341 36.3L341 210L336.8 208.4L332.5 206.6L328.3 204.9L324 203.1L319.8 201.2L315.5 199.4L311.3 197.4L307 195.5L302.8 193.4L298.5 191.3L294.3 189.2L290 186.9L285.8 184.6L281.5 182.2L277.3 179.7L273 177L268.8 174.3L264.5 171.4L260.3 168.2L256 164.9L251.8 161.3L247.5 157.2L243.3 152.7L239 147.3L234.8 140.2L230.5 123.2Z" fill="var(--plate-hair)" opacity=".17"/>
+                            <path class="plate-line" d="M18 151.9L26.5 142.7L35 122L43.5 110.5L52 118.6L60.5 133.5L69 119.7L77.5 127.8L86 125.5L94.5 123.2L103 134.7L111.5 133.5L120 138.1L128.5 143.9L137 131.2L145.5 128.9L154 138.1L162.5 138.1L171 131.2L179.5 131.2L188 120.9L196.5 111.7L205 116.3L213.5 124.3L222 104.8L230.5 123.2" style="--plate-weight:1.8px"/>
+                            <path class="plate-hair" d="M230.5 123.2L341 123.2" stroke-dasharray="1 4"/>
+                            <path class="plate-edge plate-warm" d="M230.5 123.2L234.8 113.8L239 109.9L243.3 106.9L247.5 104.4L251.8 102.2L256 100.2L260.3 98.3L264.5 96.6L268.8 95L273 93.5L277.3 92L281.5 90.6L285.8 89.3L290 88L294.3 86.8L298.5 85.6L302.8 84.4L307 83.3L311.3 82.2L315.5 81.2L319.8 80.1L324 79.1L328.3 78.1L332.5 77.2L336.8 76.2L341 75.3"/>
+                            <path class="plate-line plate-warm" d="M264.5 123.2L264.5 96.7"/>
+                            <circle class="plate-bead" cx="230.5" cy="123.2" r="4"/>
+                            <circle cx="264.5" cy="96.7" r="5.5" fill="var(--plate-warm)" stroke="var(--plate-ink)" stroke-width="1.6"/>
+                            <rect x="236.5" y="68.7" width="80" height="20" rx="2" fill="var(--plate-deep)"/>
+                            <text class="plate-word" x="276.5" y="83.3" text-anchor="middle">bake 147</text>
+                            <text class="plate-word" x="18" y="22" text-anchor="start">loaves a week, made up</text>
+                            <text class="plate-word" x="230.5" y="236" text-anchor="middle">now</text>
+                            <text class="plate-word" x="343" y="236" text-anchor="end">a season</text>
+                        </svg>
+                        <figcaption><p class="number-lab__says" role="status">For a month from now, bake 147. The middle guess is 124, and the other 23 are the room you leave. On a usual week, those go unsold.</p></figcaption>
+                    </figure>
+                </div>
             </section>
 
             <section class="spw-frame" id="forecasting-essentials" data-spw-role="reference" data-spw-form="square" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="projection consequence comparison" data-spw-affordance="read" data-spw-liminality="entry" data-spw-category-family="register" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="ambient" data-spw-collectability="medium" data-spw-seed="page_topics_topics_math_forecasting__essentials" data-spw-context-relevance="forecasting time series trend seasonality prediction intervals uncertainty" data-spw-related-routes="/topics/math/|/topics/math/probability/|/topics/math/statistical-analysis/|/topics/math/optimization/|/topics/software/visualization/">
