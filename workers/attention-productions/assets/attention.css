@@ -15,52 +15,83 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-main { max-width: 72rem; margin: 0 auto; padding: 1.75rem 1rem 3rem; }
+main { position: relative; max-width: 72rem; margin: 0 auto; padding: 1.75rem 1rem 3rem; }
 a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--lime) 70%, transparent); text-underline-offset: 0.2em; }
-a:focus-visible, button:focus-visible, summary:focus-visible, .viewfinder:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
 h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
 
 .head { margin-bottom: 1rem; }
 .kicker, .label { font: 600 0.74rem/1 var(--mono); letter-spacing: 0.12em; margin: 0 0 0.45rem; }
 .kicker { color: var(--lime); }
-.label { color: var(--muted); grid-column: 1 / -1; margin-bottom: 0; }
+.label { color: var(--muted); margin-bottom: 0; }
 .label .day { color: var(--lime); margin-left: 0.4em; }
 h1 { font-size: clamp(1.7rem, 4.2vw, 2.35rem); line-height: 0.95; letter-spacing: -0.03em; font-weight: 620; margin: 0; }
 
-/* The shot: the frame first. On a wider screen its words sit under it, where a hand tunes what it sees,
-   and the take (subject, prompt, copy) stands beside them both, so neither column runs out first. */
-.shot { display: grid; gap: 0.85rem 1.4rem; margin-bottom: 1.75rem; }
-@media (min-width: 62rem) {
-  .shot { grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 0.9fr); align-items: start; }
-  .finder { grid-column: 1; grid-row: 2; }
-  .take { grid-column: 2; grid-row: 2 / span 2; }
-  .ladders { grid-column: 1; grid-row: 3; }
-}
-/* A wide screen with a mouse: the page takes the width it is given, so the frame grows and most ladders are one line. */
-@media (min-width: 90rem) and (hover: hover) and (pointer: fine) {
-  main { max-width: 112rem; padding-inline: 2rem; }
-  .shot { grid-template-columns: minmax(0, 1.65fr) minmax(24rem, 1fr); column-gap: 2rem; }
-}
-.finder { position: relative; margin: 0; }
+/* The page is one instrument: the frame stays in view while a hand tunes the words that make it, on any screen.
+   Its box keeps one size whatever the ratio, so choosing a ratio moves nothing else on the page. Three arrangements:
+   - narrow (the rules here): the frame is pinned at the top, and the subject, the words and the take pass under it;
+   - low (a phone on its side, a short window): the frame stands whole at the left, and the rest passes beside it;
+   - wide: the frame is pinned over its words, and what the shot writes (the take) stands beside them both. */
+.shot { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.75rem; }
+.bench { display: contents; }
+.shot > *, .bench > * { min-width: 0; }
+.shot-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.finder { position: sticky; top: 0; z-index: 5; display: grid; margin: 0; background: var(--ground); }
+/* The box's size is this strut's, so the glass can leave for the whole screen and nothing closes up behind it. */
+.finder::before { content: ""; grid-area: 1 / 1; width: 100%; aspect-ratio: 8 / 5; max-height: 46svh; }
+.finder::after { content: ""; position: absolute; inset: 100% 0 auto; height: 0.8rem; background: linear-gradient(var(--ground), transparent); pointer-events: none; }
+.glass { grid-area: 1 / 1; position: relative; overflow: hidden; border-radius: 10px; background: var(--well); forced-color-adjust: none; }
+/* A word brought into view by the Tab key stops below the pinned frame, not behind it. */
+.subject-rows :is(a, input), .ladders :is(a, select), .take :is(a, button, summary) { scroll-margin-top: calc(46svh + 1rem); }
+
+/* The set's ring and the still bar stand in the page, beside its name, so nothing floats over the frame or its words. */
+.corner { position: absolute; top: 1.75rem; right: 1rem; display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; min-height: 44px; }
+.shot .shot-head .corner .still-bar { position: static; }
+.shot .shot-head .corner .set-ring { position: relative; inset: auto; }
+.shot .shot-head .corner .set-ring-list { left: auto; right: 0; }
+/* Opened by a pinch from further down, where its place has scrolled away, the set opens at the top of the window. */
+:root[data-set-far] .shot .shot-head .corner .set-ring.open { position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); }
+
 .vf-hud { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 4; pointer-events: none; padding: 0.3rem 0.7rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(12, 8, 15, 0.84); color: var(--ink); font: 600 0.74rem/1.1 var(--mono); letter-spacing: 0.03em; white-space: nowrap; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); }
 .vf-hud[hidden] { display: none; }
-/* Tilt: on a held device the lamp follows how it is tipped (workers/lib/tilt.js); shown only where that can work. */
-.tilt-toggle { position: absolute; right: 8px; top: 8px; z-index: 4; min-width: 44px; min-height: 44px; padding: 0 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(12, 8, 15, 0.78); color: var(--ink); font: 600 0.72rem/1 var(--mono); letter-spacing: 0.06em; }
-.tilt-toggle[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: var(--ground); }
-.tilt-toggle[hidden] { display: none; }
-.note { color: var(--muted); font: 0.75rem/1.4 var(--mono); letter-spacing: 0.02em; margin: 0.45rem 0 0; }
+/* Two tools in the well, under the picture's corners and not on it. Tilt: on a held device the lamp follows how it
+   is tipped (workers/lib/tilt.js), shown only where that can work. Fill: the frame alone, as large as the screen. */
+.well { position: absolute; bottom: 0; z-index: 4; display: flex; align-items: flex-end; min-width: 44px; min-height: 44px; padding: 5px; border: 0; background: none; color: var(--ink); font: 600 0.72rem/1 var(--mono); letter-spacing: 0.06em; cursor: pointer; }
+.well[hidden] { display: none; }
+.well:focus-visible { outline-offset: -3px; border-radius: 10px; }
+.tilt-toggle { left: 0; }
+.tilt-toggle span { padding: 0.35rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(12, 8, 15, 0.78); }
+.tilt-toggle[aria-pressed="true"] span { background: var(--lime); border-color: var(--lime); color: var(--ground); }
+.fill-toggle { right: 0; justify-content: flex-end; }
+.fill-toggle svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-opacity: 0.75; }
+.fill-toggle:hover svg { stroke: var(--lime); stroke-opacity: 1; }
+.fill-in, :root[data-fill] .fill-out { display: none; }
+:root[data-fill] .fill-in { display: inline; }
+/* The frame has the screen. */
+:root[data-fill] { overflow: hidden; }
+:root[data-fill] .finder { z-index: 60; }
+:root[data-fill] .finder::after { content: none; }
+:root[data-fill] .glass { position: fixed; inset: 0; border-radius: 0; }
+:root[data-fill] .fill-toggle { min-width: 56px; min-height: 56px; padding: 14px; }
+:root[data-fill] .fill-toggle svg { width: 28px; height: 28px; stroke-opacity: 1; }
+:root[data-fill] .tilt-toggle { padding: 14px; }
+
+.note { color: var(--muted); font: 0.75rem/1.4 var(--mono); letter-spacing: 0.02em; margin: 0; }
+.note + .note { margin-top: 0.45rem; }
 .return-note a { color: var(--lime); text-decoration-color: color-mix(in srgb, var(--lime) 45%, transparent); text-underline-offset: 3px; }
 
 .viewfinder {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
-  border-radius: 10px;
+  height: 100%;
   background: var(--well);
   cursor: crosshair;
   touch-action: manipulation;
   transition: --key 0.9s ease, --fill 0.9s ease, --second 0.9s ease;
 }
+.viewfinder:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
 .viewfinder .ground { fill: var(--well); }
 .wash { fill: url(#key-light); }
 .key { stop-color: var(--key); stop-opacity: 0.55; }
@@ -88,15 +119,23 @@ h1 { font-size: clamp(1.7rem, 4.2vw, 2.35rem); line-height: 0.95; letter-spacing
 .grain { filter: url(#grain); opacity: 0.08; mix-blend-mode: overlay; pointer-events: none; }
 .thirds line { stroke: var(--ink); stroke-opacity: 0.12; stroke-dasharray: 4 8; }
 .frame { fill: none; stroke: var(--ink); stroke-opacity: 0.45; }
+/* Another screen's shape inside the frame: what it would keep stays bright, what it would lose dims. */
+.crop { pointer-events: none; }
+.crop.off { display: none; }
+.crop-out { fill: var(--well); fill-opacity: 0.6; }
+.crop-line { fill: none; stroke: var(--ink); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
 .corners { fill: none; stroke: var(--ink); stroke-width: 3; }
 .ring { fill: transparent; stroke: var(--lime); stroke-width: 2; stroke-dasharray: 6 7; transform-box: fill-box; transform-origin: center; animation: focus-breathe calc(3.6s * var(--tempo, 1)) ease-in-out infinite; }
 /* The handles: the ring, the lamp and the end of the bar are things a hand can take. */
 .ring, .handle { cursor: grab; touch-action: none; }
 .viewfinder.dragging, .viewfinder.dragging .ring, .viewfinder.dragging .handle { cursor: grabbing; }
-.lamp circle { fill: var(--key); stroke: var(--well); stroke-width: 3; filter: drop-shadow(0 0 8px var(--key)); transition: fill 0.9s ease; }
+/* What a hand can take hold of around a handle: a disc of one size on the screen, however small the drawing is. */
+.viewfinder .reach { fill: none; stroke: transparent; stroke-width: 0; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: none; cursor: grab; touch-action: none; }
+.lamp .knob { fill: var(--key); stroke: var(--well); stroke-width: 3; filter: drop-shadow(0 0 8px var(--key)); transition: fill 0.9s ease; }
 .lamp path { stroke: var(--key); stroke-width: 2.5; stroke-linecap: round; }
-.beat { fill: var(--lime); stroke: var(--well); stroke-width: 3; }
-.handle:focus-visible { outline: none; stroke: var(--ink); stroke-width: 3; }
+.beat .knob { fill: var(--lime); stroke: var(--well); stroke-width: 3; }
+.handle:focus-visible { outline: none; }
+.viewfinder .handle:focus-visible .reach { stroke: color-mix(in srgb, var(--lime) 42%, transparent); stroke-width: 36px; }
 .viewfinder.dragging .ring { animation-play-state: paused; }
 .hand { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-opacity: 0; transition: stroke-opacity 0.3s ease; pointer-events: none; }
 .viewfinder.pointing .hand { stroke-opacity: 0.7; }
@@ -130,12 +169,13 @@ h1 { font-size: clamp(1.7rem, 4.2vw, 2.35rem); line-height: 0.95; letter-spacing
 
 /* The take: subject editor, prompt copy, expression scrub, and explicit action strip. */
 .take, .slip { min-width: 0; }
-.subject-bar { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem; }
-.subject-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.7rem; margin: 0 0 0.7rem; font: 0.78rem/1.4 var(--mono); }
-.subject-choices span { color: var(--muted); }
+.subject-rows { display: grid; gap: 0.5rem; }
+.subject-bar, .subject-choices { display: flex; align-items: center; gap: 0.3rem; }
+.subject-choices { flex-wrap: wrap; gap: 0.35rem 0.7rem; font: 0.78rem/1.4 var(--mono); }
+.subject-choices .subject-label { margin-inline-end: -0.4rem; }
 .subject-choices a { color: var(--ink); text-underline-offset: 0.2em; }
 .subject-choices a[aria-current="true"] { color: var(--key); text-decoration-thickness: 2px; }
-.subject-label { font: 600 0.68rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); flex: 0 0 auto; }
+.subject-label { flex: 0 0 4.4rem; font: 600 0.68rem/1 var(--mono); letter-spacing: 0.06em; color: var(--muted); }
 .subject-input { flex: 1 1 auto; min-width: 0; min-height: 36px; padding: 0.35rem 0.65rem; border: 1px solid var(--line); border-radius: 8px; background: var(--well); color: var(--ink); font: 0.9rem/1.3 inherit; }
 .subject-input:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; border-color: var(--lime); }
 .slip { background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line); border-radius: 10px; }
@@ -196,42 +236,96 @@ h1 { font-size: clamp(1.7rem, 4.2vw, 2.35rem); line-height: 0.95; letter-spacing
 
 /* The words: each a link to the shot with that word, the one in the shot filled. */
 .ladders { display: grid; gap: 0.5rem; min-width: 0; }
-.ladder { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
-.ladder .key { flex: 0 0 4.4rem; font: 600 0.68rem/1 var(--mono); letter-spacing: 0.06em; color: var(--muted); }
+.ladder { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; padding-inline-start: 4.7rem; }
+.ladder .key { flex: 0 0 4.4rem; margin-inline-start: -4.7rem; font: 600 0.68rem/1 var(--mono); letter-spacing: 0.06em; color: var(--muted); }
 .ladder a { display: inline-flex; align-items: center; min-height: 30px; padding: 0 0.62rem; font-size: 0.8rem; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; }
 .ladder a:hover { color: var(--ink); border-color: var(--ink); }
 .ladder a[aria-current] { color: var(--ground); background: var(--lime); border-color: var(--lime); }
 .ladder-note a.out { border: 0; color: var(--muted); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--lime) 70%, transparent); text-underline-offset: 0.2em; }
 .ladder-note a.out:hover { color: var(--ink); }
-.ladder-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding-left: 4.7rem; }
+.ladder-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding-left: 4.7rem; color: var(--muted); font-size: 0.8rem; }
+
+/* A phone held upright: the frame runs edge to edge in a 4:3 box, pinned at the top, with the words under the thumb. */
 @media (max-width: 32rem) {
-  /* A phone: the frame runs edge to edge in a 4:3 box (every ratio fills it, cropOf), its notes keep the page's margin,
-     and the dock folds behind one button so the words come sooner. */
+  main { padding-top: 1rem; }
+  .head { margin-bottom: 0.4rem; }
+  .shot { gap: 0.6rem; }
+  .label { white-space: nowrap; }
+  .label .day { display: block; margin: 0.35rem 0 0; }
+  /* Here the name takes the whole line, so the corner stands beside the shot's, the ring as its dots alone. */
+  .corner { position: static; }
+  .corner .set-ring-button { padding: 0; }
+  .corner .set-ring-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .shot .corner .still-bar button { padding: 0 0.6rem; }
   .finder { margin-inline: -1rem; }
-  .viewfinder { aspect-ratio: 4 / 3; border-radius: 0; }
-  .finder > .note { padding-inline: 1rem; }
+  .finder::before { aspect-ratio: 4 / 3; }
+  .glass { border-radius: 0; }
+}
+/* Low and wide (a phone on its side, a short window): the frame stands whole at the left and the rest passes beside it. */
+@media (min-width: 32.01rem) and (max-width: 61.99rem) and (min-aspect-ratio: 4 / 3) {
+  main { padding-top: 0.5rem; }
+  .head { display: flex; align-items: center; gap: 0.9rem; min-height: 44px; margin-bottom: 0.4rem; }
+  .head h1 { order: -1; font-size: 1.2rem; }
+  .head .kicker { margin: 0; }
+  @media (max-width: 45rem) { .head .kicker { display: none; } }
+  .shot { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0.6rem 1rem; align-items: start; }
+  .shot > *, .bench > * { grid-column: 2; }
+  .corner { top: 0.5rem; }
+  .shot .finder { grid-column: 1; grid-row: 1 / span 7; top: 0.5rem; }
+  .finder::before { aspect-ratio: 3 / 2; max-height: calc(100svh - 4.2rem); }
+  .finder::after { content: none; }
+  .subject-rows :is(a, input), .ladders :is(a, select), .take :is(a, button, summary) { scroll-margin-top: 0.75rem; }
+}
+/* Both have a narrow column of words: one row per ladder that scrolls sideways, its name pinned at the left (attention.js
+   centres the word), so each ladder is one line. The dock folds behind one button so the words come sooner. */
+@media (max-width: 32rem), (min-width: 32.01rem) and (max-width: 61.99rem) and (min-aspect-ratio: 4 / 3) {
   .dock-toggle { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; width: calc(100% - 1.3rem); min-height: 44px; margin: 0.55rem 0.65rem 0; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: 8px; background: color-mix(in srgb, var(--well) 70%, transparent); color: var(--ink); font: 600 0.72rem/1.2 var(--mono); letter-spacing: 0.04em; text-align: start; }
   .dock-toggle::after { content: "+"; color: var(--lime); }
   .dock-toggle[aria-expanded="true"]::after { content: "−"; }
   .dock-now { margin-inline-start: auto; color: var(--muted); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mj-dock:not([data-open]) { display: none; }
-  /* One row per ladder that scrolls sideways, its name pinned at the left (attention.js centres the word), so ten
-     ladders are ten lines, not twenty-eight. The surface's picker sits on its own line beneath. */
-  .ladder {
-    flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+  .ladder, .subject-choices {
+    flex-wrap: nowrap; padding-inline-start: 0; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
     mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 1.4rem), transparent);
   }
-  .ladder::-webkit-scrollbar { display: none; }
-  .ladder > * { flex: 0 0 auto; white-space: nowrap; }
+  .ladder::-webkit-scrollbar, .subject-choices::-webkit-scrollbar { display: none; }
+  /* Room past the last word, so it comes clear of the fade that says there is more. */
+  .ladder::after, .subject-choices::after { content: ""; flex: 0 0 1.2rem; }
+  .ladder > *, .subject-choices > * { flex: 0 0 auto; white-space: nowrap; }
   .ladder a { scroll-snap-align: center; }
-  .ladder .key { position: sticky; left: 0; z-index: 1; flex: 0 0 3.6rem; align-self: stretch; display: flex; align-items: center; background: var(--ground); }
+  .subject-label { flex-basis: 3.6rem; }
+  .ladder .key, .subject-choices .subject-label { position: sticky; left: 0; z-index: 1; flex: 0 0 3.6rem; align-self: stretch; display: flex; align-items: center; margin-inline-start: 0; background: var(--ground); }
   .ladder-note { padding-left: 3.9rem; }
   .act-group { width: 100%; }
+}
+@media (min-width: 62rem) {
+  .shot { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 0.9fr); gap: 0.85rem 1.4rem; align-items: start; }
+  .shot-head { grid-column: 1 / -1; }
+  .bench { display: flex; flex-direction: column; gap: 0.7rem; }
+  /* Pinned, the frame keeps a little ground above it; at rest that ground is the gap already there. */
+  .finder { margin-top: -0.75rem; padding-top: 0.75rem; }
+  .finder::before { max-height: 58svh; }
+  .subject-rows :is(a, input), .ladders :is(a, select) { scroll-margin-top: calc(58svh + 1.75rem); }
+  .take :is(a, button, summary) { scroll-margin-top: 0.75rem; }
+}
+/* Where the window is tall enough to hold it, the take stays too: the words pass between the frame and what they write. */
+@media (min-width: 62rem) and (min-height: 45rem) and (pointer: fine), (min-width: 62rem) and (min-height: 56rem) {
+  .take { position: sticky; top: 0.75rem; }
+}
+/* A wide screen with a mouse: the page takes the width it is given, so the frame grows and most ladders are one line. */
+@media (min-width: 90rem) and (hover: hover) and (pointer: fine) {
+  main { max-width: 112rem; padding-inline: 2rem; }
+  .shot { grid-template-columns: minmax(0, 1.65fr) minmax(24rem, 1fr); column-gap: 2rem; }
+  .corner { right: 2rem; }
 }
 @media (pointer: coarse) {
   /* A finger has no wheel or keys: the note says what a finger can do. */
   .note .keys { display: none; }
+  .viewfinder .reach { stroke-width: 44px; }
+  /* The still bar's height under a finger, kept before it arrives. */
+  .corner { min-height: 50px; }
   .ladder a, .slip-actions button, .slip-actions .action-link, .take-chip, .surface-select, .subject-input { min-height: 44px; }
+  .subject-choices a { display: inline-flex; align-items: center; min-height: 44px; }
   .slot { min-height: 36px; align-items: center; }
 }
 
@@ -250,23 +344,48 @@ footer a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 /* Clean still capture (clean-still.js): strip unselected options and drag chrome for prompt-ready screenshots. */
 :root[data-still] .head,
 :root[data-still] .label,
-:root[data-still] .note,
+:root[data-still] .notes,
 :root[data-still] .vf-hud,
-:root[data-still] .tilt-toggle,
-:root[data-still] .subject-bar,
+:root[data-still] .well,
+:root[data-still] .subject-rows,
 :root[data-still] .mj-dock,
+:root[data-still] .dock-toggle,
 :root[data-still] .slip-actions,
 :root[data-still] .more,
 :root[data-still] .takes,
 :root[data-still] .ladders,
 :root[data-still] .held,
 :root[data-still] footer,
+:root[data-still] .viewfinder .crop,
 :root[data-still] .viewfinder .ring,
 :root[data-still] .viewfinder .lamp,
 :root[data-still] .viewfinder .bar,
 :root[data-still] .viewfinder .beat,
 :root[data-still] .viewfinder .hand { display: none; }
 :root[data-still] main { max-width: 56rem; padding-top: 1.25rem; }
-:root[data-still] .shot { grid-template-columns: 1fr; margin-bottom: 0; }
-:root[data-still] .shot > * { grid-column: 1; grid-row: auto; }
+/* A still is the frame at its own shape, whole in the window, with nothing pinned and the bar back in its corner. */
+:root[data-still] .shot { display: block; margin-bottom: 0; }
+:root[data-still] .shot-head { display: contents; }
+:root[data-still] .slot { min-height: 0; }
+:root[data-still] .finder { position: static; display: block; margin-block: 0 0.85rem; padding: 0; }
+:root[data-still] .finder::before, :root[data-still] .finder::after { content: none; }
+:root[data-still]:not([data-fill]) .viewfinder { position: static; height: auto; max-height: calc(100svh - 2.5rem); }
+:root[data-still] .corner { position: fixed; inset: auto auto max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+:root[data-still] .corner .set-ring { display: none; }
 :root[data-still="pure"] .take { display: none; }
+/* A plate holds the frame and what it writes in one window: under each other where the frame is wide or the screen is
+   upright, side by side for a tall frame on a wide screen and for any frame on a phone's side. */
+:root[data-still="plate"]:not([data-fill]) .viewfinder { max-height: max(38svh, calc(100svh - 31rem)); }
+@media (min-width: 62rem) {
+  :root[data-still="plate"]:not([data-fill]) .viewfinder { max-height: calc(100svh - 15rem); }
+  :root[data-still="plate"]:has(.viewfinder[data-shape="tall"]) main { max-width: 64rem; }
+  :root[data-still="plate"] .shot:has(.viewfinder[data-shape="tall"]) { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  :root[data-still="plate"]:not([data-fill]) .viewfinder[data-shape="tall"] { width: auto; height: calc(100svh - 2.5rem); max-height: none; }
+}
+@media (min-width: 32.01rem) and (max-width: 61.99rem) and (min-aspect-ratio: 4 / 3) {
+  :root[data-still="plate"] main { padding-top: 0.75rem; }
+  :root[data-still="plate"] .shot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 1rem; }
+  :root[data-still="plate"] .shot .finder { grid-area: 1 / 1; }
+  :root[data-still="plate"] .take { grid-area: 1 / 2; }
+  :root[data-still="plate"]:not([data-fill]) .viewfinder { max-height: calc(100svh - 1.5rem); }
+}

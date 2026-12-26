@@ -28,6 +28,8 @@
 @door_deck: ~"../../scripts/generate-wonder-doors.mjs"
 @topic_map: ~"../../public/js/modules/topics/topic-map.js"
 @topic_map_deck: ~"../../scripts/generate-topic-map.mjs"
+@framing_page: ~"../../workers/attention-productions/carry.mjs"
+@framing_style: ~"../../workers/attention-productions/assets/attention.css"
 @held_card: ~"../../public/js/interface/cauldron/held-card.js"
 @words_that_do: ~"./words-that-do-2026-12.spw"
 @finds_and_edges: ~"./finds-and-charged-edges-2026-12.spw"
@@ -77,6 +79,13 @@ contents = #[
     judge = `scripts/tests/topic-map.test.mjs walks all 9,312 journeys: everything reachable, and no name on another`
     next = `176 of the 571 links only name the room they lead to. A sentence around one gives the map something to say there.`
     waits = `whether the way is drawn stop by stop. That is motion, so it is asked first.`
+  }
+  framing_bench = {
+    state = `Built 2026-12-26 on attention.productions. The frame stays in view while its words are tuned, on every screen: pinned over the words on a phone, a tablet and a desk, whole beside them on a phone held sideways. A crop draws another screen's shape inside the frame and says whether the focus survives it. The frame can fill the screen, and Back closes it.`
+    open_first = #[ @framing_page, @framing_style ]
+    extend = `The frame's box is a strut that takes no shape from the shot, so a ratio never moves a word. Anything that would float over the frame or the words stands in the page instead. A guide that should stay out of a picture is hidden under data-still.`
+    judge = `workers/attention-productions/test/framing.test.mjs, then a finger: drag the ring, the lamp and the bar on a phone and see the page hold still`
+    next = `a crop that slides to follow the focus, as an editor would place it; and spwashi.com/topics/film/crew/ linking a shot with its phone crop drawn`
   }
   rooms = {
     state = `Twenty-two rooms opened on 2026-12-24, Software and Recipes last. The counts are kept in the convention.`

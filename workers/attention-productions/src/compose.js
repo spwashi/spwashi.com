@@ -140,6 +140,10 @@ export function readShot(pathname, search, today) {
     if (near && near.how !== "exact") shot.read.push({ key, ...near });
     shot[key] = near?.word ?? null;
   }
+  // Another screen's shape, drawn inside the frame as a guide: the prompt and the Spw never say it.
+  const crop = nearWord(params.get("crop"), LADDERS.ratio, NEAR.ratio);
+  if (crop && crop.how !== "exact") shot.read.push({ key: "crop", ...crop });
+  shot.crop = crop?.word ?? null;
   const postureKey = slug(params.get("posture"));
   if (postureKey && Object.hasOwn(POSTURES, postureKey)) { shot.posture = postureKey; shot.named = true; }
   const srefKey = slug(params.get("sref"));
@@ -160,6 +164,7 @@ export function addressOf(shot) {
   if (shot.material) query.push(`material=${shot.material.slug}`);
   for (const key of SURFACE_KEYS) if (shot[key]) query.push(`${key}=${slug(shot[key])}`);
   if (shot.tempo !== TEMPO.rest) query.push(`tempo=${shot.tempo}`);
+  if (shot.crop) query.push(`crop=${slug(shot.crop)}`);
   if (shot.posture && Object.hasOwn(POSTURES, shot.posture)) query.push(`posture=${shot.posture}`);
   if (shot.sref && Object.hasOwn(STYLE_REFS, shot.sref)) query.push(`sref=${shot.sref}`);
   if (Number.isFinite(shot.sw)) query.push(`sw=${shot.sw}`);
@@ -496,6 +501,28 @@ export function geometryOf(shot, focusDepth = SUBJECT_DEPTH, { at = null, lightA
 export function cropOf(frame) {
   const r = (n) => Math.round(n * 10) / 10;
   return `${r(frame.x - 28)} ${r(frame.y - 28)} ${r(frame.w + 56)} ${r(frame.h + 84)}`;
+}
+
+/** The largest box of another ratio inside a frame, taken from the middle: what a screen of that shape would keep. */
+export function cropWithin(frame, word) {
+  const ratio = RATIOS[word];
+  if (!ratio) return null;
+  const w = Math.min(frame.w, (frame.h * ratio.w) / ratio.h);
+  const h = (w * ratio.h) / ratio.w;
+  return { x: round(frame.x + (frame.w - w) / 2), y: round(frame.y + (frame.h - h) / 2), w: round(w), h: round(h) };
+}
+
+/** What a shot's crop keeps, in a sentence: how much of the frame, and whether the focus ring is whole, cut by an edge, or outside. */
+export function cropSays(shot, geometry = geometryOf(shot)) {
+  if (!shot.crop) return "Another screen's shape, inside this frame. The prompt keeps its own ratio.";
+  if (shot.crop === shot.ratio) return `This frame is ${shot.crop} already.`;
+  const { frame, focus } = geometry;
+  const box = cropWithin(frame, shot.crop);
+  const kept = Math.round((100 * box.w * box.h) / (frame.w * frame.h));
+  // How far the ring reaches past the crop's nearest edge: none of it, some of it, or all of it.
+  const past = Math.max(box.x - focus.x, focus.x - (box.x + box.w), box.y - focus.y, focus.y - (box.y + box.h));
+  const ring = past <= -focus.r ? ", and the focus with it" : past >= focus.r ? " and loses the focus" : " and cuts through the focus";
+  return `A ${shot.crop} crop from the middle keeps ${kept}% of the frame${ring}.`;
 }
 
 /** The four corner brackets of a frame, as a path. */

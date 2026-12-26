@@ -120,8 +120,8 @@ test('the page reads with scripts off: the first prompt is written, and nothing 
   assert.match(CSP, /img-src 'self' https:\/\/texture\.website/);
   assert.match(CSP, /frame-src https:\/\/mutex\.buzz/);
   const words = [...page.matchAll(/<a href="([^"]+)" data-word=/g)].map((m) => m[1]);
-  // Each ladder's words, the surface row (none and the offer), and texture.website's wear and process rows (none and each word).
-  assert.equal(words.length, Object.values(LADDERS).flat().length + 1 + MATERIAL_OFFER.length + Object.values(SURFACE).reduce((n, list) => n + list.length + 1, 0), 'each word is a link to its address');
+  // Each ladder's words, the crop row (none and each ratio), the surface row (none and the offer), and texture.website's wear and process rows (none and each word).
+  assert.equal(words.length, Object.values(LADDERS).flat().length + 1 + LADDERS.ratio.length + 1 + MATERIAL_OFFER.length + Object.values(SURFACE).reduce((n, list) => n + list.length + 1, 0), 'each word is a link to its address');
 });
 
 test('the handles move the drawing as a hand drags them, and let go on a word or a tempo the address keeps', () => {

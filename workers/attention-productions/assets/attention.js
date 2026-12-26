@@ -3,7 +3,7 @@
 // carried from src/ by carry.mjs. With scripts off the page shows its first
 // shot and its links still lead to each word's address.
 import { readNote } from "/lib/near-word.js";
-import { FIRST_SHOT, SUBJECT_DEPTH, addressOf, beatHrefOf, canvasHrefOf, dayShot, expressionHtml, stepKey, stepShot, cornersOf, geometryOf, nearestFocus, nearestFrom, nearestSheet, promptOf, readShot, restingSubject, cropOf, slug, slotText, spwOf, tempoAt, tempoOf, textureHrefOf, textureReturnOf, paletteFilterOf, SURFACE_KEYS } from "/compose.js";
+import { FIRST_SHOT, SUBJECT_DEPTH, addressOf, beatHrefOf, canvasHrefOf, dayShot, expressionHtml, stepKey, stepShot, cornersOf, cropSays, cropWithin, geometryOf, nearestFocus, nearestFrom, nearestSheet, promptOf, readShot, restingSubject, cropOf, slug, slotText, spwOf, tempoAt, tempoOf, textureHrefOf, textureReturnOf, paletteFilterOf, SURFACE_KEYS } from "/compose.js";
 import { LADDERS, MJ_STEPS, POSTURES, SHAPES, STYLE_REFS, TEMPO } from "/vocabulary.js";
 import { hasSetRing, mountSetRing, nearestSeed, openSetRing, slug as pathWord, spw64 } from "/set-ring.js";
 import { attachPinch, wasPinch } from "/pinch.js";
@@ -32,6 +32,10 @@ let scrub = null;
 let cameVia = "";
 /** The texture.website address the reader left (back=), kept so the way back changes only what was tuned here. */
 let cameBack = "";
+/** The crop drawn inside the frame (a ratio's word), or none: the shot's own, or the one a mouse is resting on. */
+let cropDrawn = null;
+/** Whether the frame has the whole screen. */
+let filled = false;
 /** The last kept shot. A scrub or a drag previews in `shot`; only a kept change moves this, so undo never lands mid-gesture. */
 let committed = FIRST_SHOT;
 /** Kept shots before and after this one, for undo and redo. */
@@ -58,6 +62,12 @@ function apply(g) {
   const box = { x: g.frame.x, y: g.frame.y, width: g.frame.w, height: g.frame.h };
   for (const el of [$("gate-rect"), $("wash"), $("frame"), svg.querySelector(".grain")]) set(el, box);
   set($("corners"), { d: cornersOf(g.frame) });
+  const crop = cropWithin(g.frame, cropDrawn);
+  $("crop").classList.toggle("off", !crop);
+  if (crop) {
+    set($("crop-line"), { x: crop.x, y: crop.y, width: crop.w, height: crop.h });
+    set($("crop-out"), { d: [g.frame, crop].map((b) => `M${b.x} ${b.y}h${b.w}v${b.h}h${-b.w}Z`).join("") });
+  }
   set($("key-light"), { cx: g.light.cx, cy: g.light.cy, r: g.light.r });
   svg.querySelectorAll("#thirds line").forEach((line, i) => set(line, g.thirds[i]));
   for (const s of g.sheets) {
@@ -71,8 +81,9 @@ function apply(g) {
   set($("flare"), { x1: g.frame.x, x2: g.frame.x + g.frame.w, y1: g.flare.y, y2: g.flare.y });
   svg.querySelectorAll("#streaks line").forEach((l, i) => set(l, { x1: g.streaks[i].x1, x2: g.streaks[i].x2, y1: g.streaks[i].y, y2: g.streaks[i].y }));
   set($("ring"), { cx: g.focus.x, cy: g.focus.y, r: g.focus.r });
+  set($("ring-reach"), { transform: `translate(${g.focus.x.toFixed(1)} ${g.focus.y.toFixed(1)})` });
   set($("bar"), { x1: g.bar.x1, x2: g.bar.x2, y1: g.bar.y, y2: g.bar.y });
-  set($("beat"), { cx: g.bar.x2, cy: g.bar.y });
+  set($("beat"), { transform: `translate(${g.bar.x2.toFixed(1)} ${g.bar.y.toFixed(1)})` });
   set($("lamp"), { transform: `translate(${g.lamp.x.toFixed(1)} ${g.lamp.y.toFixed(1)})` });
 }
 
@@ -219,6 +230,7 @@ function drawShot(s, atOnce = false) {
   if (s.material) image.setAttribute("href", `https://texture.website/${s.material.slug}.png`);
   else image.removeAttribute("href");
   const target = geometryOf(s);
+  svg.dataset.shape = target.frame.w < target.frame.h ? "tall" : "wide";
   // What a lens adds or takes away is shown or hidden, not tweened: the flare and the bokeh.
   $("flare").classList.toggle("off", !target.flare.on);
   svg.querySelectorAll("#bokeh ellipse").forEach((e, i) => e.classList.toggle("off", !target.bokeh[i].on));
@@ -226,15 +238,23 @@ function drawShot(s, atOnce = false) {
   svg.style.setProperty("--fx", `${target.focus.x}px`);
   svg.style.setProperty("--fy", `${target.focus.y}px`);
   sharpen(target);
+  cropDrawn = s.crop && s.crop !== s.ratio ? s.crop : null;
+  sayCrop(s, target);
   if (atOnce) { cancelAnimationFrame(tweenFrame); drawn = target; apply(target); }
   else moveTo(target);
+}
+
+/** What the crop keeps, under its row. */
+function sayCrop(s, geometry) {
+  const says = $("crop-says"), text = cropSays(s, geometry);
+  if (says && says.textContent !== text) says.textContent = text;
 }
 
 /** The shot a ladder's word makes of this one. */
 function withWord(key, word) {
   if (key === "material") return { ...shot, material: MATERIALS.find((m) => m.slug === word) ?? null };
-  // A surface row's "none" is no word: the prompt says nothing of wear or process.
-  return { ...shot, [key]: SURFACE_KEYS.includes(key) ? word || null : word };
+  // A surface row's "none" is no word: the prompt says nothing of wear or process. The crop's "none" draws none.
+  return { ...shot, [key]: key === "crop" || SURFACE_KEYS.includes(key) ? word || null : word };
 }
 
 /** On a phone a ladder is one row that scrolls sideways: bring each row's word to the middle, past its pinned name. */
@@ -243,7 +263,7 @@ function centreLadders() {
     if (row.scrollWidth <= row.clientWidth + 1) continue;
     const on = row.querySelector("a[aria-current]");
     const name = row.querySelector(".key")?.offsetWidth ?? 0;
-    if (on) row.scrollLeft = on.offsetLeft - name - (row.clientWidth - name - on.offsetWidth) / 2;
+    if (on) row.scrollLeft = on.offsetLeft - row.offsetLeft - name - (row.clientWidth - name - on.offsetWidth) / 2;
   }
 }
 
@@ -304,9 +324,12 @@ function wireExpr() {
   });
 }
 
+/** A take's address: the shot without its crop, which is a way of looking at a shot and not a different one. */
+const takeAddress = (s) => addressOf({ ...s, crop: null });
+
 /** Remember up to MAX_TAKES distinct framings for quick A/B comparison. */
 function rememberTake(entry) {
-  const addr = addressOf(entry);
+  const addr = takeAddress(entry);
   takes = [{ ...entry, addr }, ...takes.filter((t) => t.addr !== addr)].slice(0, MAX_TAKES);
 }
 
@@ -327,7 +350,7 @@ function paintTakes() {
   if (!box) return;
   if (takes.length < 2) { box.hidden = true; return; }
   box.hidden = false;
-  const currentAddr = addressOf(shot);
+  const currentAddr = takeAddress(shot);
   box.replaceChildren();
   const label = document.createElement("span");
   label.className = "takes-label";
@@ -345,7 +368,7 @@ function paintTakes() {
     if (here) btn.setAttribute("aria-current", "true");
     btn.addEventListener("click", () => {
       const { addr: _addr, ...rest } = entry;
-      setShot({ ...rest }, { record: false });
+      setShot({ ...rest, crop: shot.crop }, { record: false });
     });
     box.append(btn);
   }
@@ -395,9 +418,12 @@ function commit(change, options) {
   setShot({ ...shot, ...change, named: true }, options);
 }
 
+/** The page's address: the shot, and #fill while the frame has the whole screen. */
+const address = () => `${addressOf(shot)}${filled ? "#fill" : ""}`;
+
 /** Write the kept shot to the address and this tab's session, and draw it. */
 function settle() {
-  window.history.replaceState(null, "", addressOf(shot));
+  window.history.replaceState(window.history.state, "", address());
   keepSession();
   render();
 }
@@ -452,13 +478,61 @@ function inView(event) {
 }
 
 let vfHudTimer = 0;
-function showVfHud(text, sticky = false) {
+function showVfHud(text, sticky = false, ms = 1100) {
   const hud = $("vf-hud");
   if (!hud) return;
   hud.textContent = text;
   hud.hidden = false;
   clearTimeout(vfHudTimer);
-  if (!sticky) vfHudTimer = setTimeout(() => { hud.hidden = true; }, 1100);
+  if (!sticky) vfHudTimer = setTimeout(() => { hud.hidden = true; }, ms);
+}
+
+/** What the frame covers when it has the screen: out of reach of a finger, the Tab key and a screen reader until it gives the screen back. */
+const COVERED = ".head, .shot-head, .notes, .subject-rows, .ladders, .take, .held, footer";
+/** The word or control the keyboard was on when the frame took the screen, so closing returns to it. */
+let focusBefore = null;
+function setFill(on) {
+  if (on === filled) return;
+  filled = on;
+  const button = $("fill");
+  const from = document.activeElement?.closest?.(COVERED) ? document.activeElement : null;
+  document.documentElement.toggleAttribute("data-fill", on);
+  for (const el of document.querySelectorAll(COVERED)) el.toggleAttribute("inert", on);
+  if (on && from) { focusBefore = from; button?.focus({ preventScroll: true }); }
+  else if (!on && focusBefore) { focusBefore.focus({ preventScroll: true }); focusBefore = null; }
+  button?.setAttribute("aria-label", on ? "Close the full screen" : "Fill the screen");
+  button?.setAttribute("title", on ? "Close the full screen (f)" : "Fill the screen (f)");
+  if (!on) {
+    $("vf-hud").hidden = true;
+    return centreLadders();
+  }
+  // Where a finger holds the screen, turning it may fit this frame better: say so once, as it opens.
+  const { w, h } = drawn.frame;
+  if (window.matchMedia("(pointer: coarse)").matches && w !== h && (w > h) !== (window.innerWidth > window.innerHeight)) showVfHud(`turned ${w > h ? "sideways" : "upright"}, this frame is larger`, false, 3200);
+}
+
+/** Give the frame the screen, or give it back. Opening adds a step to the history, so Back closes it as it would any screen. */
+function toggleFill() {
+  if (!filled) {
+    setFill(true);
+    window.history.pushState({ fill: true }, "", address());
+    return;
+  }
+  setFill(false);
+  if (window.history.state?.fill) window.history.back();
+  else window.history.replaceState(null, "", address());
+}
+
+function wireFill() {
+  const button = $("fill");
+  if (!button) return;
+  button.hidden = false;
+  button.addEventListener("click", toggleFill);
+  window.addEventListener("popstate", () => {
+    setFill(window.location.hash === "#fill");
+    // The step behind was left with the shot as it stood then; the page is on the shot as it stands now.
+    window.history.replaceState(window.history.state, "", address());
+  });
 }
 
 /**
@@ -468,9 +542,18 @@ function showVfHud(text, sticky = false) {
  */
 function wireHandles() {
   const handles = { focus: $("ring"), light: $("lamp"), tempo: $("beat") };
+  // Taken off its centre, a handle moves by as much as the hand does and never jumps to the fingertip.
+  const centre = { focus: () => drawn.focus, light: () => drawn.lamp, tempo: () => ({ x: drawn.bar.x2, y: drawn.bar.y }) };
+  let grip = { x: 0, y: 0 };
+  const held = (event) => {
+    const p = inView(event);
+    return p && { x: p.x + grip.x, y: p.y + grip.y };
+  };
   const live = (p) => {
     if (dragging === "focus") {
-      apply(geometryOf(shot, SUBJECT_DEPTH, { at: [(p.x - drawn.frame.x) / drawn.frame.w, (p.y - drawn.frame.y) / drawn.frame.h].map((n) => Math.min(0.92, Math.max(0.08, n))) }));
+      const g = geometryOf(shot, SUBJECT_DEPTH, { at: [(p.x - drawn.frame.x) / drawn.frame.w, (p.y - drawn.frame.y) / drawn.frame.h].map((n) => Math.min(0.92, Math.max(0.08, n))) });
+      apply(g);
+      sayCrop(shot, g);
       showVfHud(`@focus · ${nearestFocus(drawn, p.x, p.y)}`, true);
     }
     if (dragging === "light") {
@@ -493,12 +576,16 @@ function wireHandles() {
     if (kind === "light") { const from = nearestFrom(drawn, p.x, p.y); commit({ from }); showVfHud(`@light · from ${from}`); }
     if (kind === "tempo") { const tempo = tempoAt(drawn, p.x); commit({ tempo }); showVfHud(`@tempo · ${tempo.toFixed(1)}×`); }
   };
-  for (const [kind, el] of Object.entries(handles)) {
+  for (const [kind, el] of [...Object.entries(handles), ["focus", $("ring-reach")]]) {
     if (!el) continue;
+    // A finger on a handle drags it and never scrolls the page: not every browser reads touch-action on a part of a drawing.
+    el.addEventListener("touchstart", (event) => { if (event.touches.length === 1 && event.cancelable) event.preventDefault(); }, { passive: false });
     el.addEventListener("pointerdown", (event) => {
       if (event.button !== 0) return;
       event.preventDefault();
       cancelAnimationFrame(tweenFrame);
+      const p = inView(event), at = centre[kind]();
+      grip = p ? { x: at.x - p.x, y: at.y - p.y } : { x: 0, y: 0 };
       dragging = kind;
       dragged = false;
       svg.classList.add("dragging");
@@ -506,14 +593,22 @@ function wireHandles() {
     });
     el.addEventListener("pointermove", (event) => {
       if (dragging !== kind) return;
-      const p = inView(event);
+      const p = held(event);
       if (!p) return;
       dragged = true;
       live(p);
     });
-    el.addEventListener("pointerup", (event) => { if (dragging === kind) letGo(dragged ? inView(event) : null); });
+    el.addEventListener("pointerup", (event) => { if (dragging === kind) letGo(dragged ? held(event) : null); });
     el.addEventListener("pointercancel", () => { if (dragging === kind) letGo(null); });
   }
+  // A second finger makes it a pinch: the handle under the first goes back where it was, and only the shot steps.
+  svg.addEventListener("touchstart", (event) => {
+    if (event.touches.length < 2 || !dragging) return;
+    dragging = "";
+    svg.classList.remove("dragging");
+    $("vf-hud").hidden = true;
+    drawShot(shot);
+  }, { passive: true });
   // The keys: the lamp steps through the light's directions, the bar through tempos, each a tenth.
   const lamp = handles.light;
   set(lamp, { tabindex: "0", role: "slider", "aria-label": "The light's direction", "aria-valuemin": 0, "aria-valuemax": LADDERS.from.length - 1 });
@@ -543,6 +638,7 @@ function wire() {
   svg.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight ArrowUp ArrowDown Enter");
   let pending = 0;
   wireHandles();
+  wireFill();
   svg.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch" || dragging) return;
     cancelAnimationFrame(pending);
@@ -731,7 +827,10 @@ function wire() {
       return;
     }
     if (event.metaKey || event.ctrlKey || event.altKey) return;
-    if (event.key === "+" || event.key === "=") {
+    if (event.key === "f" || (filled && event.key === "Escape")) {
+      event.preventDefault();
+      toggleFill();
+    } else if (event.key === "+" || event.key === "=") {
       const next = stepShot(shot, "in");
       if (next) { event.preventDefault(); commit({ shot: next }); showVfHud(`@shot · ${next} · ${shot.lens}`); }
     } else if (event.key === "-") {
@@ -787,6 +886,7 @@ if (svg) {
   keepSession();
   wire();
   render();
+  if (window.location.hash === "#fill") setFill(true);
   // The set's ring: what this shot becomes on each of the other sites.
   mountSetRing("attention.productions", () => {
     const seed = nearestSeed(SHAPES.light[shot.light].key);
@@ -799,15 +899,18 @@ if (svg) {
         ? { href: textureReturnOf(shot, cameBack), says: `its surface, ${shot.material.word}, at this distance and light` }
         : { href: textureReturnOf(shot, cameBack), says: "a surface for this distance and light" },
     };
-  });
+  }, { corner: "top" });
   // The set's pinch: in is a tighter shot, out a wider one, and out past establishing is the set.
   attachPinch(svg, {
     plane: "shot",
     toward: (direction) => stepShot(shot, direction) ?? (direction === "out" && hasSetRing() ? "the set" : null),
     go: (direction) => {
       const next = stepShot(shot, direction);
-      if (next) { commit({ shot: next }); showVfHud(`@shot · ${next} · ${shot.lens}`); }
-      else openSetRing();
+      if (next) { commit({ shot: next }); showVfHud(`@shot · ${next} · ${shot.lens}`); return; }
+      // The set opens where it stands; from further down the page, or from a full screen, it opens at the top of the window.
+      if (filled) toggleFill();
+      document.documentElement.toggleAttribute("data-set-far", ($("corner")?.getBoundingClientRect().bottom ?? 0) < 0);
+      openSetRing();
     },
   });
 }
@@ -818,6 +921,11 @@ window.addEventListener("resize", () => { cancelAnimationFrame(centring); centri
 // spwashi.com's pinch on the words sizes them; the viewfinder keeps its own pinch (text-scale.js).
 mountTextScale(document.querySelector("main"), { ignore: ".pinchable" });
 mountCleanStill({ key: "p", idleMs: 4500 });
+// Both stand in the page, at its top right, so nothing floats over the frame or the words under a hand.
+const corner = $("corner");
+corner?.append(...[".still-bar", "#set-ring"].map((sel) => document.querySelector(sel)).filter(Boolean));
+// A hand on the ring opens the set where the ring stands; only a pinch from further down opens it at the top of the window.
+corner?.addEventListener("click", (event) => { if (event.isTrusted) document.documentElement.removeAttribute("data-set-far"); }, true);
 
 if ("serviceWorker" in navigator && window.top === window) {
   navigator.serviceWorker.register("/sw.js").catch(() => {});

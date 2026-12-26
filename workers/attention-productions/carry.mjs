@@ -63,6 +63,9 @@ function headersFile() {
 const attr = (n) => String(n);
 
 /** The viewfinder, drawn at a shot's geometry; the page redraws it by changing these attributes. */
+/** What a finger can take hold of around a handle: a point with a round cap, whose width CSS sets in screen pixels however small the drawing is. */
+const REACH = "M0 0h.01";
+
 function viewfinder(c, shot) {
   const g = c.geometryOf(shot);
   const { frame, focus, light } = g;
@@ -90,13 +93,15 @@ function viewfinder(c, shot) {
           <rect class="grain" x="${frame.x}" y="${frame.y}" width="${frame.w}" height="${frame.h}"/>
         </g>
         <g id="thirds" class="thirds">${g.thirds.map((t) => `<line x1="${t.x1}" y1="${t.y1}" x2="${t.x2}" y2="${t.y2}"/>`).join("")}</g>
+        <g id="crop" class="crop off"><path id="crop-out" class="crop-out" fill-rule="evenodd"/><rect id="crop-line" class="crop-line"/></g>
         <rect id="frame" class="frame" x="${frame.x}" y="${frame.y}" width="${frame.w}" height="${frame.h}"/>
         <path id="corners" class="corners" d="${c.cornersOf(frame)}"/>
         <circle id="ring" class="ring" cx="${focus.x}" cy="${focus.y}" r="${focus.r}"/>
+        <path id="ring-reach" class="reach" d="${REACH}" transform="translate(${focus.x} ${focus.y})"/>
         <circle id="hand" class="hand" cx="${focus.x}" cy="${focus.y}" r="14"/>
         <line id="bar" class="bar" x1="${g.bar.x1}" y1="${g.bar.y}" x2="${g.bar.x2}" y2="${g.bar.y}"/>
-        <circle id="beat" class="handle beat" cx="${g.bar.x2}" cy="${g.bar.y}" r="10"/>
-        <g id="lamp" class="handle lamp" transform="translate(${g.lamp.x} ${g.lamp.y})"><circle r="11"/><path d="M0 -19V-15M0 15V19M-19 0H-15M15 0H19M-13.4 -13.4L-10.6 -10.6M10.6 10.6L13.4 13.4M-13.4 13.4L-10.6 10.6M10.6 -10.6L13.4 -13.4"/></g>
+        <g id="beat" class="handle beat" transform="translate(${g.bar.x2} ${g.bar.y})"><path class="reach" d="${REACH}"/><circle class="knob" r="10"/></g>
+        <g id="lamp" class="handle lamp" transform="translate(${g.lamp.x} ${g.lamp.y})"><path class="reach" d="${REACH}"/><circle class="knob" r="11"/><path d="M0 -19V-15M0 15V19M-19 0H-15M15 0H19M-13.4 -13.4L-10.6 -10.6M10.6 10.6L13.4 13.4M-13.4 13.4L-10.6 10.6M10.6 -10.6L13.4 -13.4"/></g>
       </svg>`;
 }
 
@@ -115,6 +120,8 @@ function surfaceSelect(shot) {
 function ladders(c, v, shot) {
   const row = (key, words, label = key, note = "") => `<div class="ladder" data-key="${key}"><span class="key">${escapeHtml(label)}</span>${words.map(([word, value, href]) => `<a href="${escapeHtml(href)}" data-word="${escapeHtml(value)}"${value === (key === "material" ? shot.material?.slug ?? "" : shot[key] ?? "") ? ' aria-current="true"' : ""}>${escapeHtml(word)}</a>`).join("")}</div>${note ? `<div class="ladder-note">${note}</div>` : ""}`;
   const rows = Object.entries(v.LADDERS).map(([key, words]) => row(key, words.map((word) => [word, word, c.addressOf({ ...shot, [key]: word })])));
+  // Another screen's shape, in the ratio's own words; what it keeps is said beneath.
+  rows.push(row("crop", [["none", "", c.addressOf({ ...shot, crop: null })], ...v.LADDERS.ratio.map((word) => [word, word, c.addressOf({ ...shot, crop: word })])], "crop", `<span id="crop-says" role="status">${escapeHtml(c.cropSays(shot))}</span>`));
   const offer = v.MATERIAL_OFFER.map((s) => c.MATERIAL_BY_SLUG_FOR_CARRY(s));
   rows.push(row("material", [["none", "", c.addressOf({ ...shot, material: null })], ...offer.map((m) => [m.word, m.slug, c.addressOf({ ...shot, material: m })])], "surface", `${surfaceSelect(shot)}<a class="out" id="texture-link" href="https://texture.website/">texture ↗</a>`));
   // texture.website's wear and process, as its own words: how handled the surface is, and how it is printed.
@@ -158,24 +165,39 @@ async function page(c, v) {
       <h1>Attention Productions</h1>
     </header>
     <section class="shot" aria-labelledby="shot-title">
-      <h2 id="shot-title" class="label"><span id="shot-label">A shot</span> <span id="shot-day" class="day"></span></h2>
-      <figure class="finder">
+      <div class="shot-head">
+        <h2 id="shot-title" class="label"><span id="shot-label">A shot</span> <span id="shot-day" class="day"></span></h2>
+        <div class="corner" id="corner"></div>
+      </div>
+      <div class="bench">
+        <figure class="finder">
+          <div class="glass">
       ${viewfinder(c, shot)}
-        <div class="vf-hud" id="vf-hud" role="status" aria-live="polite" hidden></div>
-        <button class="tilt-toggle" id="tilt" type="button" aria-pressed="false" hidden>tilt</button>
-        <figcaption class="note">Drag the focus ring, lamp, or tempo bar · pinch for the shot<span class="keys"> (or Shift+wheel, <kbd>+</kbd>/<kbd>-</kbd>), <kbd>[</kbd><kbd>]</kbd> lens, <kbd>l</kbd> light</span> · scrub a bracket sideways.</figcaption>
-        <p class="note read-note" id="read-note" role="status" hidden></p>
-        <p class="note return-note" id="return-note" hidden><a id="return-link" href="https://texture.website/">← texture.website</a> · Your light and shot return with you; the texture address keeps the rest.</p>
-      </figure>
-      <div class="take">
-        <div class="subject-bar">
-          <label class="subject-label" for="subject-input">Subject</label>
-          <input id="subject-input" class="subject-input" type="text" maxlength="80" value="${escapeHtml(shot.subject)}" placeholder="Describe the subject" autocomplete="off">
+            <div class="vf-hud" id="vf-hud" role="status" aria-live="polite" hidden></div>
+            <button class="well tilt-toggle" id="tilt" type="button" aria-pressed="false" hidden><span>tilt</span></button>
+            <button class="well fill-toggle" id="fill" type="button" aria-label="Fill the screen" aria-keyshortcuts="f" title="Fill the screen (f)" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill-out" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fill-in" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+          </div>
+        </figure>
+        <div class="notes">
+          <p class="note">Drag the focus ring, lamp, or tempo bar · pinch for the shot<span class="keys"> (or Shift+wheel, <kbd>+</kbd>/<kbd>-</kbd>), <kbd>[</kbd> <kbd>]</kbd> lens, <kbd>l</kbd> light, <kbd>f</kbd> full screen</span> · scrub a bracket sideways.</p>
+          <p class="note read-note" id="read-note" role="status" hidden></p>
+          <p class="note return-note" id="return-note" hidden><a id="return-link" href="https://texture.website/">← texture.website</a> · Your light and shot return with you; the texture address keeps the rest.</p>
         </div>
-        <nav class="subject-choices" aria-label="Subject starting points">
-          <span>Try a subject</span>
-          ${v.SUBJECTS.map(({ label, subject }) => `<a href="${escapeHtml(c.addressOf({ ...shot, subject, layers: null }))}" data-subject="${escapeHtml(subject)}">${escapeHtml(label)}</a>`).join("")}
+        <div class="subject-rows">
+          <div class="subject-bar">
+            <label class="subject-label" for="subject-input">subject</label>
+            <input id="subject-input" class="subject-input" type="text" maxlength="80" value="${escapeHtml(shot.subject)}" placeholder="Describe the subject" autocomplete="off">
+          </div>
+          <nav class="subject-choices" aria-label="Subject starting points">
+            <span class="subject-label">try</span>
+            ${v.SUBJECTS.map(({ label, subject }) => `<a href="${escapeHtml(c.addressOf({ ...shot, subject, layers: null }))}" data-subject="${escapeHtml(subject)}">${escapeHtml(label)}</a>`).join("")}
+          </nav>
+        </div>
+        <nav class="ladders" aria-label="The words of the shot">
+          ${ladders(c, v, shot)}
         </nav>
+      </div>
+      <div class="take">
         <div class="slip">
           <p class="prompt"><code id="prompt">${escapeHtml(midjourney)}</code></p>
           <div class="expr" id="expr">${c.expressionHtml(shot)}</div>
@@ -221,9 +243,6 @@ async function page(c, v) {
         <details class="more"><summary>Plain</summary><p><code id="plain">${escapeHtml(plain)}</code></p></details>
         <div class="takes" id="takes" aria-label="Recent takes" hidden></div>
       </div>
-      <nav class="ladders" aria-label="The words of the shot">
-        ${ladders(c, v, shot)}
-      </nav>
     </section>
     <figure class="held">
       <iframe src="https://mutex.buzz/now/" title="What holds the frame now, from mutex.buzz" loading="lazy"></iframe>
@@ -257,6 +276,7 @@ ${Object.entries(v.LADDERS).map(([key, words]) => `- ${key}: ${words.join(", ")}
 - tempo: ${v.TEMPO.min} to ${v.TEMPO.max} in steps of ${v.TEMPO.step} (default ${v.TEMPO.rest}; drawn on the viewfinder bar and written as %tempo[n] in Spw)
 - material: any of texture.website's ${TEXTURE_MATERIALS.length} listed material words (its /vocabulary.json); the prompt then carries --sref with that material's image from texture.website and ${v.STYLE_WEIGHT}.
 - wear, process: texture.website's own surface words (wear: ${c.SURFACE.wear.join(", ")}; process: ${c.SURFACE.process.join(", ")}); left out, the prompt says nothing of either.
+- crop: another screen's shape drawn inside the frame, one of the ratio words; a guide only, kept out of the prompt and the Spw. An address ending in #fill opens with the frame filling the screen.
 - A neighbour's word is read as the nearest word here (raking sun as raking dawn, 100mm as macro, near as the lower third); light=backlight is from=behind.
 
 The page supports inline subject editing, draggable viewfinder handles (focus ring, lamp, tempo bar), horizontal bracket scrubbing across the Spw expression, a six-take A/B comparison strip, and a three-shot storyboard beat (establishing, medium, close-up) that opens directly on factshift.center via #spw64=.
