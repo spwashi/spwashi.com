@@ -1,0 +1,27 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "rpg-egg-five-floors"
+  title: "One egg, five floors"
+  description: "A tall egg stands open at night between two trees and red mushrooms. Inside are five floors: a study, a hothouse with glowing lamps, a room with a fire and a water tank, a kitchen, and a front hall with a wooden door. One gold thread climbs through all of them."
+  reads: "Put out the light on one floor and the other four say what it did for them."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  job: "7ba71951"
+  collection: "Dragon Egg Geology, downloaded 2026-12-25"
+}
+
+^"usage"{
+  surface: "rpg_wednesday"
+  role: "instrument"
+  route: ~"../../../../play/rpg-wednesday/keepers/index.html"
+  alt_text: "A tall egg stands open at night between two trees and red mushrooms. Inside are five floors: a study, a hothouse with glowing lamps, a room with a fire and a water tank, a kitchen, and a front hall with a wooden door. One gold thread climbs through all of them."
+  dimensions: { width: 960, height: 1200 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "640x800", formats: ["webp"] }; { tier: "hero", size: "960x1200", formats: ["webp"] }]
+}

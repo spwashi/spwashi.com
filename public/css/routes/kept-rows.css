@@ -4,7 +4,7 @@
  *   .kept-row     --kept pictures side by side; on a phone each lies beside its words
  *   .kept-pair    a picture and what is said about it
  *   .kept-parts   a thing taken apart: name on the left, job on the right
- * Used by the egg page, the table's world page and the Dregg studies.
+ * Used by the egg page, the keepers page, the table's world page and the Dregg studies.
  */
 @layer routes {
     .kept-rows { container: kept-rows / inline-size; inline-size: 100%; max-inline-size: none; }
@@ -41,6 +41,7 @@
     .kept-pair figure { margin: 0; }
 
     .kept-parts { display: grid; gap: .85rem; margin-block: 1rem; margin-inline: 0; inline-size: 100%; max-inline-size: none; }
+    .kept-pair > .kept-parts { margin-block: 0; }
     .kept-parts > div { margin: 0; max-inline-size: none; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .75rem; }
     .kept-parts dt { margin: 0; font: 600 1.1rem/1.4 var(--site-editorial-font, Georgia, serif); }
     .kept-parts dd { margin: 0; max-inline-size: 46ch; line-height: 1.5; }

@@ -1,0 +1,76 @@
+# Keepers, 2026-12-26
+#
+# operation: cache | fixity: tending
+# What looked after a character when they were small, what a scene pays for the things it gives, and who notices when one thing is gone.
+
+#>keepers_2026_12
+#:cache #!worldbuilding #!play #!character
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@keepers: ~"../../play/rpg-wednesday/keepers/index.html"
+@eggs: ~"./egg-ecologies-2026-12.spw"
+@character: ~"../../play/rpg-wednesday/character/index.html"
+@table_moves: ~"../../play/rpg-wednesday/tropes/index.html#table-moves"
+@after_the_movie: ~"../../topics/film/after/index.html"
+@image_assets: ~"./image-assets-2026-12.spw"
+
+operation = "cache"
+fixity = "tending"
+
+source = "creator, 2026-12-26: enhanced RPG mechanics that use psychological, theatrical or thematic awareness; think of enhancements to the character development and environmental physics or ecological integration"
+standing = "A draft for the creator and the table. Nothing here is canon until it is played."
+
+expression = person[kept]{carry; steady; hold; give; share}<move>
+
+^"one_rule"{
+  rule = `An egg keeps what keeps it warm. So does a person, and so does a place.`
+  reach = `The same five answer three questions: who raised you, what does a scene owe, and what wobbles when one is gone.`
+}[reg=facet]
+
+^"five_ways_to_keep_warm"{
+  .note: "Each keeper is a way heat really moves. The temper follows from the physics, and the move follows from the temper."
+  ants = `They carry it. You never stop, except for somebody who needs to cross. Move: carry one bad thing for somebody else.`
+  river = `It keeps it steady. Slow to warm, slow to cool. Move: the room panics, and you and your neighbor don't.`
+  pine = `It holds it in. You open late, when it is hot. Move: do one thing nobody knew you could.`
+  ground = `It gives it away. You crack out loud. Move: say what a bad roll cost, and everyone who heard does better.`
+  company = `It shares it. You shuffle over before anyone asks. Move: trade places in the scene.`
+}[reg=facet]
+
+^"the_scene_pays"{
+  rule = `Ask the scene for warmth, light, sound or weight and you get it. Somebody else answers its question, and the answer stays true.`
+  why = `A wish that costs a fact. The room gets more real every time somebody uses it.`
+}[reg=facet]
+
+^"layers"{
+  add = `when a season turns: where you spent it, and one thing you do now because of it`
+  reach = `once a session, use an old layer, and say who taught you`
+  shed = `leave it where it stopped being true; the next person through can pick it up`
+  repeat = `three times in one spot and the spot grows a layer too`
+}[reg=facet]
+
+^"take_one_away"{
+  rule = `Take one thing out of the town before the session and don't say which. The players find out from what wobbles.`
+  mirror = `Add one thing instead: a fix that works and then keeps going. @table_moves`
+  picture = `Five floors in one egg. The list stands beside the floors it names, so the dark lands on the right line.`
+}[reg=facet]
+
+^"read_at_the_source_2026_12_26"{
+  ants = `Quanta Magazine: an army ant that feels others on its back holds still until traffic drops`
+  river = `USGS Water Science School: water takes in a lot of heat before it gets hot`
+  pine = `Yellowstone, National Park Service: sealed lodgepole cones open when heat melts the resin`
+  ground = `USGS Volcano Watch: at Kilauea Iki the cooling cracks came one at a time, and scientists heard them`
+  company = `Australian Antarctic Program: a penguin huddle takes one small step every 30 to 60 seconds`
+  starfish = `Scientific American: Robert Paine, eight meters of Washington shore from 1963, half the species gone within a year`
+  grass = `OPB: the grass planted to hold the dunes at Florence, Oregon held them, and kept spreading`
+}[reg=facet]
+
+#>wonder_keepers_thread
+?["One gold thread runs through every floor. Boof ties us together. Is she the thread?"]
+
+#>wonder_keepers_starlock
+?["Which of the five kept Starlock?"]
+
+#>wonder_keepers_two
+?["What does somebody do who was kept by two, on the night the two disagree?"]

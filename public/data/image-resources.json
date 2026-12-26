@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T15:30:06.581Z",
+  "generatedAt": "2026-12-26T16:31:11.619Z",
   "sourceRoot": "/public/images/",
-  "count": 2276,
+  "count": 2281,
   "concepts": [
     "about",
     "algorithm",
@@ -19963,6 +19963,38 @@
       "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-copper-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
     },
     {
+      "id": "rpg-egg-five-floors",
+      "title": "Rpg Egg Five Floors",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-five-floors-display.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 117020,
+      "role": "display",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-five-floors-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-egg-five-floors",
+      "title": "Rpg Egg Five Floors",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-five-floors-hero.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 253440,
+      "role": "hero",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-five-floors-hero.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
       "id": "rpg-egg-hat-grown",
       "title": "Rpg Egg Hat Grown",
       "path": "/public/images/assets/rpg-wednesday/rpg-egg-hat-grown-display.webp",
@@ -20089,6 +20121,38 @@
         "rpg"
       ],
       "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-nacre-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-egg-seasons",
+      "title": "Rpg Egg Seasons",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-seasons-display.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 68342,
+      "role": "display",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-seasons-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-egg-seasons",
+      "title": "Rpg Egg Seasons",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-seasons-hero.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 225768,
+      "role": "hero",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-seasons-hero.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
     },
     {
       "id": "rpg-egg-snail-porch",
@@ -26785,6 +26849,22 @@
         "rpg"
       ],
       "swapHint": "Use /public/images/routes/rpg-egg-keeping-og.jpg when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-keepers",
+      "title": "Rpg Keepers",
+      "path": "/public/images/routes/rpg-keepers-og.jpg",
+      "directory": "public/images/routes",
+      "format": "jpg",
+      "bytes": 214328,
+      "role": "social-card",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/routes/rpg-keepers-og.jpg when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
     },
     {
       "id": "rpg-wednesday-shared-map",

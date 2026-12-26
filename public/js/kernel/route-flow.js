@@ -129,6 +129,7 @@ const KNOWN_ROUTE_LABELS = Object.freeze({
   '/play/rpg-wednesday/tropes/': 'Trope deck',
   '/play/rpg-wednesday/world/': 'Town world',
   '/play/rpg-wednesday/eggs/': 'Egg keeping',
+  '/play/rpg-wednesday/keepers/': 'What kept you warm',
   '/privacy/': 'Privacy & local state',
   '/spw/': 'Spw',
   '/spw/why/': 'Why Spw',
@@ -162,6 +163,7 @@ const KNOWN_ROUTE_LABELS = Object.freeze({
   '/topics/software/codebase/': 'A codebase that teaches',
   '/topics/math/': 'Math & visual structure',
   '/topics/craft/': 'Editorial craft',
+  '/topics/film/after/': 'After the movie',
   '/town/': 'Town atlas',
 });
 

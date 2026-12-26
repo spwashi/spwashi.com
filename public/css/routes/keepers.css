@@ -1,0 +1,329 @@
+/* keepers.css
+ * Scope: /play/rpg-wednesday/keepers/, where a character starts from whatever
+ * looked after them.
+ *
+ *   .keepers        five eggs on one shelf. Each is a radio button, so one is
+ *                   picked at a time, by hand or with the arrow keys.
+ *   .keeper         what the picked one says. All five share one cell, so the
+ *                   room is already there and a pick never moves the page.
+ *   .keeper-ground  one flat sheet behind the page. It is clear until somebody
+ *                   picks, and then it takes the light of that egg.
+ *   .house          one egg with five floors. Here a picked radio button is a
+ *                   lamp that went out: its floor goes dark in the picture, and
+ *                   each of the other floors says what that does to it.
+ *
+ * None of it needs script. A link such as #pine opens the pine, until a pick.
+ */
+/* The two edges of the dark floor, so the dark can travel between floors. */
+@property --dark-from {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 40%;
+}
+
+@property --dark-to {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 57%;
+}
+
+@layer routes {
+  /* The light changes at once and only the paint fades. Fading the light itself
+     would restyle everything in the section on every frame. */
+  .keeper-ground,
+  #keepers {
+    --keeper-light: #b9a684;
+    --keeper-pace: calc(420ms * var(--spw-motion-scale, 1));
+    transition: background-color var(--keeper-pace) ease-out, opacity var(--keeper-pace) ease-out;
+  }
+
+  /* One light for each keeper, taken from its shell. A linked panel gives its
+     light too; these two selectors weigh the same, so the later one, the pick, wins. */
+  :is(.keeper-ground:has(~ main [data-keeper="ants"]:target), #keepers:has([data-keeper="ants"]:target)) { --keeper-light: #b4552b; }
+  :is(.keeper-ground:has(~ main [data-keeper="river"]:target), #keepers:has([data-keeper="river"]:target)) { --keeper-light: #4f9a70; }
+  :is(.keeper-ground:has(~ main [data-keeper="pine"]:target), #keepers:has([data-keeper="pine"]:target)) { --keeper-light: #e09222; }
+  :is(.keeper-ground:has(~ main [data-keeper="ground"]:target), #keepers:has([data-keeper="ground"]:target)) { --keeper-light: #6b6474; }
+  :is(.keeper-ground:has(~ main [data-keeper="company"]:target), #keepers:has([data-keeper="company"]:target)) { --keeper-light: #dcb3b6; }
+  :is(.keeper-ground:has(~ main [name="keeper"][value="ants"]:checked), #keepers:has([name="keeper"][value="ants"]:checked)) { --keeper-light: #b4552b; }
+  :is(.keeper-ground:has(~ main [name="keeper"][value="river"]:checked), #keepers:has([name="keeper"][value="river"]:checked)) { --keeper-light: #4f9a70; }
+  :is(.keeper-ground:has(~ main [name="keeper"][value="pine"]:checked), #keepers:has([name="keeper"][value="pine"]:checked)) { --keeper-light: #e09222; }
+  :is(.keeper-ground:has(~ main [name="keeper"][value="ground"]:checked), #keepers:has([name="keeper"][value="ground"]:checked)) { --keeper-light: #6b6474; }
+  :is(.keeper-ground:has(~ main [name="keeper"][value="company"]:checked), #keepers:has([name="keeper"][value="company"]:checked)) { --keeper-light: #dcb3b6; }
+
+  /* A sheet of its own, so a change of light repaints one flat color. */
+  .keeper-ground {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: light-dark(var(--keeper-light), color-mix(in oklab, var(--keeper-light) 40%, #0a0605));
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .keeper-ground:has(~ main :is([name="keeper"]:checked, .keeper:target)) { opacity: 0.54; }
+
+  #keepers { background-color: color-mix(in oklab, var(--keeper-light) 11%, var(--surface-strong, Canvas)); }
+
+  #keepers h1 { margin: 0; font-size: clamp(2rem, 1.5rem + 2cqi, 2.75rem); line-height: 1.1; }
+
+  /* The shelf */
+  .keepers { display: grid; gap: 1rem; inline-size: 100%; max-inline-size: none; }
+
+  .keepers__shelf {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    inline-size: 100%;
+    max-inline-size: none;
+    overflow: hidden;
+    border-radius: 0.6rem;
+    background: #1a1810;
+  }
+
+  .keepers__shelf label {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .keepers__shelf input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .keepers__shelf img {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    object-position: 50% 82%;
+    border-radius: 0;
+    filter: var(--egg-light, none);
+    transform: scale(var(--egg-size, 1));
+    transform-origin: 50% 70%;
+    transition: filter var(--keeper-pace) ease-out, transform var(--keeper-pace) ease-out;
+  }
+
+  .keepers__shelf span {
+    position: relative;
+    padding: 0.4rem 0 0.5rem;
+    border-block-start: 3px solid var(--egg-edge, transparent);
+    background: var(--egg-label, #1a1810);
+    font: 400 0.92rem/1.25 var(--site-editorial-font, Georgia, serif);
+    text-align: center;
+    transition: background-color var(--keeper-pace) ease-out, border-color var(--keeper-pace) ease-out;
+  }
+
+  .keepers__shelf :is(b, i) { color: #f4ead3; }
+  .keepers__shelf b { font-weight: 600; }
+  .keepers__shelf i { display: none; }
+
+  /* One egg is lit, by a pick or by a link, and the others wait in the dark. */
+  :where(.keepers:has(:checked, .keeper:target)) label:not(:hover) { --egg-light: brightness(0.46) saturate(0.75); }
+
+  .keepers label:has(:checked),
+  .keepers:not(:has(:checked)):has([data-keeper="ants"]:target) label:has([value="ants"]),
+  .keepers:not(:has(:checked)):has([data-keeper="river"]:target) label:has([value="river"]),
+  .keepers:not(:has(:checked)):has([data-keeper="pine"]:target) label:has([value="pine"]),
+  .keepers:not(:has(:checked)):has([data-keeper="ground"]:target) label:has([value="ground"]),
+  .keepers:not(:has(:checked)):has([data-keeper="company"]:target) label:has([value="company"]) {
+    --egg-light: none;
+    --egg-size: 1.04;
+    --egg-edge: var(--keeper-light);
+    --egg-label: color-mix(in oklab, var(--keeper-light) 34%, #14120c);
+  }
+
+  .keepers__shelf label:has(:focus-visible) { outline: 3px solid #ffe2a0; outline-offset: -3px; }
+
+  /* What the picked one says. With nothing picked, the first one speaks. */
+  .keepers__said { display: grid; inline-size: 100%; max-inline-size: none; }
+
+  .keeper {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    min-inline-size: 0;
+    max-inline-size: none;
+    scroll-margin-block-start: 60svh;
+  }
+
+  /* A browser that can't read :has() shows every answer, one after another. */
+  @supports selector(:has(a)) {
+    .keeper, .floor p > span { grid-area: 1 / 1; visibility: hidden; opacity: 0; }
+  }
+
+  .keeper > * { margin: 0; max-inline-size: 58ch; }
+  .keeper h2 { font: 600 clamp(1.35rem, 1.15rem + 0.9cqi, 1.7rem)/1.2 var(--site-editorial-font, Georgia, serif); }
+
+  .keepers:not(:has(:checked), :has(.keeper:target)) .keeper:first-child,
+  .keepers:not(:has(:checked)) .keeper:target,
+  .keepers:has([value="ants"]:checked) [data-keeper="ants"],
+  .keepers:has([value="river"]:checked) [data-keeper="river"],
+  .keepers:has([value="pine"]:checked) [data-keeper="pine"],
+  .keepers:has([value="ground"]:checked) [data-keeper="ground"],
+  .keepers:has([value="company"]:checked) [data-keeper="company"] {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity calc(260ms * var(--spw-motion-scale, 1)) ease-out;
+  }
+
+  .keeper__move { display: grid; justify-items: start; gap: 0.6rem; }
+  .keeper__move p { margin: 0; }
+
+  /* The house. The clip follows the inside of the shell in this one picture. */
+  .house { display: grid; gap: 1rem; inline-size: 100%; max-inline-size: none; margin-block: 1rem; }
+
+  .house__picture {
+    position: relative;
+    inline-size: min(100%, calc(36svh * 0.8));
+    max-inline-size: none;
+    margin-inline: auto;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 0.6rem;
+  }
+
+  .house__picture img { display: block; inline-size: 100%; max-inline-size: none; block-size: 100%; object-fit: cover; border-radius: 0; }
+
+  .house__picture::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: polygon(49% 9.2%, 58% 11.6%, 65% 15.8%, 70.8% 20.4%, 74.5% 24.2%, 79% 32.5%, 81.8% 40.4%, 84.6% 49%, 85.2% 57.3%, 84.4% 66%, 82.8% 73.3%, 79% 80%, 73% 85.8%, 65% 89.6%, 34.5% 89.6%, 26% 85.8%, 20.8% 80%, 18.2% 73.3%, 15% 66%, 14.6% 57.3%, 15% 49%, 17.4% 40.4%, 20% 32.5%, 25% 24.2%, 29% 20.4%, 34% 15.8%, 40.5% 11.6%);
+    background: linear-gradient(to bottom, transparent var(--dark-from), #05070c calc(var(--dark-from) + 0.8%), #05070c calc(var(--dark-to) - 0.8%), transparent var(--dark-to));
+    opacity: 0;
+    transition:
+      opacity calc(300ms * var(--spw-motion-scale, 1)) ease-out,
+      --dark-from calc(420ms * var(--spw-motion-scale, 1)) ease-in-out,
+      --dark-to calc(420ms * var(--spw-motion-scale, 1)) ease-in-out;
+    pointer-events: none;
+  }
+
+  .house:has(:checked) .house__picture::after { opacity: 0.86; }
+  .house:has([value="company"]:checked) .house__picture::after { --dark-from: 9%; --dark-to: 24.4%; }
+  .house:has([value="ants"]:checked) .house__picture::after { --dark-from: 24.2%; --dark-to: 40.7%; }
+  .house:has([value="river"]:checked) .house__picture::after { --dark-from: 40.4%; --dark-to: 57.6%; }
+  .house:has([value="pine"]:checked) .house__picture::after { --dark-from: 57.3%; --dark-to: 73.6%; }
+  .house:has([value="ground"]:checked) .house__picture::after { --dark-from: 73.3%; --dark-to: 90%; }
+
+  .house__floors { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; align-items: center; inline-size: 100%; max-inline-size: none; }
+  .house__floors > * { margin: 0; max-inline-size: none; }
+  #house-ask { padding-block: 0.25rem 0.5rem; font: italic 400 1.05rem/1.3 var(--site-editorial-font, Georgia, serif); }
+
+  .floor {
+    grid-column: 1 / -1;
+    align-self: stretch;
+    display: grid;
+    grid-template-columns: 6.75rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.6rem;
+    min-inline-size: 0;
+    border-block-start: 1px solid color-mix(in oklab, currentColor 24%, transparent);
+  }
+
+  .floor label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: var(--touch-target-min, 2.75rem);
+    font: 600 1.1rem/1.2 var(--site-editorial-font, Georgia, serif);
+    cursor: pointer;
+  }
+
+  /* A lamp, lit until it is picked. */
+  .floor input {
+    appearance: none;
+    flex: none;
+    inline-size: 1.35rem;
+    block-size: 1.35rem;
+    margin: 0;
+    border: 2px solid light-dark(#7a4c10, #ffd27a);
+    border-radius: 50%;
+    background: radial-gradient(circle at 42% 36%, #fff3cf, #ffc24d 48%, #e58a1c);
+    box-shadow: 0 0 0.7rem light-dark(#e58a1c80, #ffc24d80);
+    transition: box-shadow calc(300ms * var(--spw-motion-scale, 1)) ease-out;
+  }
+
+  .floor input:checked { background: #0c0e13; box-shadow: none; }
+  .floor input:focus-visible { outline: 3px solid var(--focus-ring-color, currentColor); outline-offset: 3px; border-radius: 50%; }
+
+  .floor p { display: grid; margin: 0; max-inline-size: 44ch; padding-block: 0.45rem; line-height: 1.4; }
+  /* The site lights the paragraph on the reading line. Here one bright row would
+     look like an answer, so all five read alike. */
+  .floor p { opacity: 1; color: inherit; box-shadow: none; transform: none; text-shadow: none; }
+  .floor p > span { align-self: center; }
+
+  .house:not(:has(:checked)) [data-gone=""],
+  .house:has([value="company"]:checked) [data-gone="company"],
+  .house:has([value="ants"]:checked) [data-gone="ants"],
+  .house:has([value="river"]:checked) [data-gone="river"],
+  .house:has([value="pine"]:checked) [data-gone="pine"],
+  .house:has([value="ground"]:checked) [data-gone="ground"] {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity calc(300ms * var(--spw-motion-scale, 1)) ease-out;
+  }
+
+  /* Italic from the start, hidden or not, so putting a lamp out never rewraps its row. */
+  .floor__out { font-style: italic; }
+
+  .house button {
+    min-block-size: var(--touch-target-min, 2.75rem);
+    margin-block-end: 0.4rem;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid color-mix(in oklab, currentColor 45%, transparent);
+    border-radius: 0.4rem;
+    background: color-mix(in oklab, #ffc24d 16%, var(--surface-strong, Canvas));
+    font: 400 1.05rem/1.3 var(--site-editorial-font, Georgia, serif);
+    cursor: pointer;
+  }
+  .house button:hover { border-color: currentColor; }
+  .house button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  /* It leaves once the house is lit, but never from under a keyboard. */
+  .house:not(:has(:checked)) button:not(:focus-visible) { visibility: hidden; }
+
+  @container kept-rows (min-width: 42rem) {
+    .keepers__shelf img { block-size: clamp(9rem, 33svh, 19rem); aspect-ratio: auto; }
+    .keepers__shelf span { padding: 0.5rem 0.5rem 0.6rem; font-size: 1.05rem; }
+    .keepers__shelf i { display: inline; font-style: normal; }
+
+    .keeper { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 2.5rem; }
+    .keeper :is(h2, [data-spw-textual-role="note"]) { grid-column: 1 / -1; }
+    .keeper [data-spw-textual-role="note"] { max-inline-size: none; }
+
+    /* Each row stands beside its floor, and its rule carries on the floor's line. */
+    .house { grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); column-gap: clamp(1rem, 2.5cqi, 2rem); align-items: stretch; }
+    .house__picture { inline-size: 100%; }
+    .house__floors { align-content: stretch; grid-template-rows: minmax(min-content, 9.6fr) minmax(min-content, 14.6fr) minmax(min-content, 16.2fr) minmax(min-content, 16.9fr) minmax(min-content, 16fr) minmax(min-content, 16.3fr) minmax(min-content, 10.4fr); }
+    .house__floors { grid-template-columns: minmax(0, 1fr); }
+    #house-ask { align-self: end; }
+    .floor { grid-template-columns: 7.75rem minmax(0, 1fr); column-gap: 1rem; }
+    .floor p { font-size: 1.05rem; }
+    .house button { grid-row: 7; align-self: end; justify-self: start; margin-block-end: 0; }
+  }
+
+  /* No motion: the light, the eggs and the dark floor all change at once. */
+  @media (prefers-reduced-motion: reduce) {
+    :is(.keeper-ground, #keepers, .keepers__shelf img, .keepers__shelf span, .keeper, .floor input, .floor p > span) { transition: none !important; }
+    .house__picture::after { transition: none !important; }
+  }
+
+  html[data-spw-reduce-motion="on"] :is(.keeper-ground, #keepers, .keepers__shelf img, .keepers__shelf span, .keeper, .floor input, .floor p > span) { transition: none !important; }
+  html[data-spw-reduce-motion="on"] .house__picture::after { transition: none !important; }
+
+  /* On paper, all five speak, one after another. */
+  @media print {
+    .keeper-ground, .house button { display: none; }
+    .keepers__said { display: block; }
+    .keeper { visibility: visible; opacity: 1; margin-block-end: 1.5rem; }
+  }
+}

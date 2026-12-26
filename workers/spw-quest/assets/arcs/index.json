@@ -7,9 +7,9 @@
     90
   ],
   "total": [
-    438,
-    1276,
-    1508
+    440,
+    1278,
+    1510
   ],
   "lenses": [
     {
@@ -474,12 +474,12 @@
     {
       "key": "word[lens]{body}<point>",
       "counts": [
-        48,
-        256,
-        319
+        50,
+        258,
+        321
       ],
-      "example": "voice[spellbook]{cast{token}}<outcome>",
-      "route": "/spw/voice/",
+      "example": "movie[after]{why; job; room; gift; hush; line; table}<family>",
+      "route": "/topics/film/after/",
       "rising": false
     },
     {

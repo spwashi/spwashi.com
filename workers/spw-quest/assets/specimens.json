@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1320,
+  "count": 1324,
   "specimens": [
     {
       "id": "h-capsule",
@@ -2854,6 +2854,26 @@
       "id": "r-57e63dac",
       "source": "routes",
       "line": "torch_ants[egg]{bend; turn; bank; close}"
+    },
+    {
+      "id": "r-09b31958",
+      "source": "routes",
+      "line": "house[one_gone]{company; ants; river; pine; ground}<wobble>"
+    },
+    {
+      "id": "r-4180a29a",
+      "source": "routes",
+      "line": "person[kept]{ants; river; pine; ground; company}"
+    },
+    {
+      "id": "r-ce71b60b",
+      "source": "routes",
+      "line": "scene[ask]{warmth; light; sound; weight}<question>"
+    },
+    {
+      "id": "r-15b6d88c",
+      "source": "routes",
+      "line": "shell[season]{add; reach; shed}"
     },
     {
       "id": "r-a2dcf2e4",
