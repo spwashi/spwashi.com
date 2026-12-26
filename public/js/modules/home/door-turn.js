@@ -9,6 +9,10 @@
  * The row never changes while someone is looking. It turns on arrival only
  * when it is still below the screen and nobody has opened a door. After that
  * it turns when asked, and the button says which question comes next.
+ *
+ * The next three pictures are sent for when someone reaches for the row. A
+ * card keeps the picture it had until the new one can cover it, so a slow
+ * line shows yesterday's picture and never an empty frame.
  */
 
 import { dayKey, dealForDay } from '../../kernel/day-seed.js';
@@ -17,6 +21,11 @@ const DECK = new URL('../../../data/wonder-doors.json', import.meta.url).href;
 const ASSETS = new URL('../../../images/assets/', import.meta.url).href;
 const SIZES = '(min-width: 60rem) 20rem, 92vw';
 const SHOWN = 3;
+const PICTURE = '.wonder-door__picture';
+/** Long enough for the last card's curtain to open over the picture under it. */
+const COVERED = 900;
+/** Signs that someone is about to turn the table, and not only passing it. */
+const REACHES = ['pointerover', 'focusin', 'touchstart'];
 
 /** The doors a page may show: its own, and any that open a room it names. */
 export function doorsForPage(deck = [], page = '/', reach = '') {
@@ -52,6 +61,31 @@ function doorNode({ question, answer, href, name, picture: view }) {
       el('a', { class: 'wonder-door__way', href }, `Go in: ${name}`))));
 }
 
+/** What a card shows now: its own picture, or the one still standing in for it. */
+export function pictureShown(card) {
+  const frame = card?.querySelector(PICTURE);
+  const img = frame?.querySelector('img');
+  if (img?.complete && img.naturalWidth) return { was: `url("${img.currentSrc}")`, look: getComputedStyle(img).objectPosition };
+  const kept = (name) => frame?.style.getPropertyValue(name) || '';
+  return { was: kept('--door-was'), look: kept('--door-was-look') };
+}
+
+/** Leave the old picture up, and open the new one over it once it can be seen. */
+function coverWhenReady(card, { was, look }) {
+  const door = card.querySelector('.wonder-door');
+  const frame = card.querySelector(PICTURE);
+  if (was) {
+    frame.style.setProperty('--door-was', was);
+    if (look) frame.style.setProperty('--door-was-look', look);
+  }
+  door.classList.add('wonder-door--turned', 'wonder-door--waiting');
+  const open = () => {
+    door.classList.remove('wonder-door--waiting');
+    setTimeout(() => frame.removeAttribute('style'), COVERED);
+  };
+  frame.querySelector('img').decode().then(open, open);
+}
+
 export async function initDoorTurn() {
   const host = document.querySelector('.wonder-doors[data-doors-to]');
   const row = host?.querySelector('.wonder-doors__row');
@@ -75,15 +109,27 @@ export async function initDoorTurn() {
   const button = el('button', { type: 'button', class: 'wonder-doors__turn' }, el('span', {}, 'Turn the table'), nextWords);
   const said = el('span', { class: 'wonder-doors__said', role: 'status' });
 
+  let ahead = null; // the next three, made early so their pictures are in hand
+
   const lookAhead = () => { nextWords.textContent = `next: ${deal(turn + 1)[0].question}`; };
-  const show = () => {
+  const show = (cards) => {
     turn += 1;
-    row.replaceChildren(...deal(turn).map(doorNode));
+    row.replaceChildren(...(cards || deal(turn).map(doorNode)));
     host.dataset.doorsKey = `${dayKey(today)}.${turn}`;
     lookAhead();
   };
+  const sendAhead = () => {
+    if (ahead) return;
+    ahead = deal(turn + 1).map(doorNode);
+    for (const card of ahead) card.querySelector('img').loading = 'eager';
+  };
   const turnTable = () => {
-    show();
+    sendAhead();
+    const cards = ahead;
+    ahead = null;
+    cards.forEach((card, seat) => coverWhenReady(card, pictureShown(row.children[seat])));
+    show(cards);
+    if (!navigator.connection?.saveData) sendAhead();
     said.textContent = `Three new questions. ${deal(turn).map(({ question }) => question).join(' ')}`;
   };
 
@@ -91,9 +137,11 @@ export async function initDoorTurn() {
   if (unseen && !row.querySelector('details[open]')) show();
   else lookAhead();
   button.addEventListener('click', turnTable);
+  for (const reach of REACHES) host.addEventListener(reach, sendAhead, { passive: true });
   row.after(button, said);
 
   return () => {
+    for (const reach of REACHES) host.removeEventListener(reach, sendAhead);
     button.remove();
     said.remove();
     row.replaceChildren(...authored);

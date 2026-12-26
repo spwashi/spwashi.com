@@ -11,33 +11,57 @@
 
 /* ==========================================================================
    14. Frame metrics
+   A readout on the frame's lower rim, for the frame somebody is in. It takes
+   no room. Every frame gets one at the first touch of a pointer, and in the
+   flow each pushed everything below it down by about 50px.
    ========================================================================== */
 
-:where([data-spw-features~="metrics"] .frame-metrics-bar) {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem 0.7rem;
-  margin-top: 0.15rem;
-  padding-top: 0.6rem;
-  border-top: 1px dashed var(--line);
+:where([data-spw-features~="metrics"]) .frame-metrics-bar {
+  position: absolute;
+  inset-block-end: 0.12rem;
+  /* The right of the rim: last lines are short, and the corner keeps its brace. */
+  inset-inline-end: 2.6rem;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  inline-size: auto;
+  max-inline-size: 60%;
+  margin: 0;
+  padding: 0.12rem 0.45rem;
+  border: 0;
+  border-radius: var(--radius-pill, 999px);
+  box-shadow: none;
+  /* A plate and its ink from one pair, because a frame can be clear or dark. */
+  background: color-mix(in srgb, var(--surface, #fff) 90%, transparent);
   color: var(--ink-soft);
-  font-size: 0.76rem;
-  opacity: 0.68;
-  transition:
-    opacity var(--handle-duration-base) var(--handle-settle-ease),
-    color var(--handle-duration-fast) var(--handle-ease);
+  font-size: 0.64rem;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: clip;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--handle-duration-base) var(--handle-settle-ease);
 }
 
-:where([data-spw-features~="metrics"] .spw-frame[data-state~="active"] .frame-metrics-bar,
-       [data-spw-features~="metrics"] .frame-metrics-bar:hover) {
-  opacity: 1;
+:where([data-spw-features~="metrics"]) .spw-frame:is(:hover, :focus-within) > .frame-metrics-bar {
+  opacity: 0.92;
+}
+
+/* A phone has no pointer to rest, and its frames keep no room on the rim. */
+@media (hover: none), (max-width: 48rem) {
+  :where([data-spw-features~="metrics"]) .frame-metrics-bar {
+    display: none;
+  }
+}
+
+:where([data-spw-features~="metrics"]) .frame-metrics-bar > :is(.frame-metrics-label, .frame-metrics-items) {
+  font-size: inherit;
+  line-height: 1.15;
 }
 
 .frame-metrics-label {
   flex-shrink: 0;
-  color: var(--teal);
-  font-size: 0.7rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }

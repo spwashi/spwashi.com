@@ -71,7 +71,8 @@
   gap: 0.25rem;
   padding: 0.08rem 0.42rem;
   border-radius: var(--radius-pill, 999px);
-  background: color-mix(in srgb, var(--surface-strong, #fff) 84%, transparent);
+  /* Near solid, because a dark picture under it dimmed the mark below AA. */
+  background: color-mix(in srgb, var(--surface-strong, #fff) 97%, transparent);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--spw-provenance-ink) 42%, transparent);
   color: var(--spw-provenance-ink);
   font-family: var(--site-mono-font, monospace);

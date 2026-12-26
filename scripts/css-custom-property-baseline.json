@@ -55,9 +55,6 @@
   "public/css/handles/operators/sigils-and-chips.css": {
     "--spw-field-intensity": 3
   },
-  "public/css/shell/chrome/adaptive.css": {
-    "--cauldron-chip-border": 1
-  },
   "public/css/systems/arrival-electrostatics.css": {
     "--spw-lifecycle-presence": 3
   },

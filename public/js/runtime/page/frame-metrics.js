@@ -28,6 +28,8 @@ const createMetricsBar = () => {
     const bar = document.createElement('div');
     bar.className = 'frame-metrics-bar';
     bar.setAttribute('aria-hidden', 'true');
+    // It sits on the frame's rim, so it places itself (.spw/conventions/site-semantics.spw).
+    bar.dataset.spwOverlay = 'readout';
     bar.dataset.spwMeasureKind = 'objective';
     bar.dataset.spwMeasureSource = 'frame-metrics';
 

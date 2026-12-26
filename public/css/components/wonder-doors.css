@@ -4,6 +4,8 @@
  * Open, the picture drops to a sliver and a line from the room takes its
  * place at the same height, so the page holds still. No script, no motion.
  * modules/home/door-turn.js deals the row by the day and adds the button.
+ * The button comes late, so its room is kept from the start. Turned by hand,
+ * a card keeps its old picture until the new one can cover it.
  * scripts/tests/wonder-doors.test.mjs checks each answer against its room.
  */
 /* routes, because systems/ sets every image in main to its natural height. */
@@ -12,13 +14,37 @@
     --door-height: 12rem;
     --door-sliver: 2.25rem;
     --door-min: 15rem;
+    --door-pace: calc(420ms * var(--spw-motion-scale, 1));
+    --doors-gap: var(--page-section-gap-tight, var(--surface-gap));
+    --doors-button: 3.1rem;
     grid-column: 1 / -1;
     min-inline-size: 0;
+    gap: var(--doors-gap);
   }
 
-  /* Inside another frame the row is a passage, not a second card. */
+  .spw-frame.wonder-doors {
+    --doors-gap: var(--surface-gap);
+  }
+
+  /* On a phone the next question takes its own two lines. */
+  @media (max-width: 40rem) {
+    .wonder-doors {
+      --doors-button: 6.6rem;
+    }
+  }
+
+  /* Until the button arrives, the row keeps its room. */
+  .wonder-doors[data-doors-to]:not(:has(> .wonder-doors__turn)) > .wonder-doors__row {
+    margin-block-end: calc(var(--doors-gap) + var(--space-sm, 0.75rem) + var(--doors-button));
+  }
+
+  /* Inside another frame the row is a passage, not a second card. The sheet
+     under it is still painted, so its contents keep off the edge. */
   .wonder-doors:not(.spw-frame) {
+    box-sizing: border-box;
+    padding: clamp(0.65rem, 1.5vw, 1.15rem);
     border: 0;
+    border-radius: 0.6rem;
   }
 
   /* Services deals its frames out by thirds; the doors take the whole table. */
@@ -31,6 +57,7 @@
     --door-height: 9.5rem;
     --door-min: 10.5rem;
     --door-question: 1rem;
+    --door-sign: 5.1rem;
   }
 
   .wonder-doors__row {
@@ -59,7 +86,7 @@
 
   .wonder-door > summary {
     display: grid;
-    grid-template-rows: minmax(4.1rem, auto) auto;
+    grid-template-rows: minmax(var(--door-sign, 4.1rem), auto) auto;
   }
 
   .wonder-door__question {
@@ -97,6 +124,29 @@
 
   .wonder-door[open] .wonder-door__picture img {
     block-size: var(--door-sliver);
+  }
+
+  /* The picture that was here stands in until the new one can cover it. */
+  .wonder-door__picture {
+    background: var(--door-was, none) var(--door-was-look, 50% 50%) / cover no-repeat;
+  }
+
+  .wonder-door--waiting .wonder-door__picture img {
+    clip-path: inset(0 50%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-spw-reduce-motion="on"]) .wonder-door--turned .wonder-door__picture img {
+      transition: clip-path var(--door-pace) cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .wonder-doors__row > :nth-child(2) .wonder-door__picture img {
+      transition-delay: 70ms;
+    }
+
+    .wonder-doors__row > :nth-child(3) .wonder-door__picture img {
+      transition-delay: 140ms;
+    }
   }
 
   .wonder-door > summary:hover .wonder-door__question {
@@ -142,9 +192,11 @@
     align-items: baseline;
     justify-self: start;
     gap: 0.15rem 0.7rem;
+    align-content: center;
+    box-sizing: border-box;
     inline-size: fit-content;
     max-inline-size: 100%;
-    min-block-size: 2.75rem;
+    min-block-size: var(--doors-button);
     margin-block-start: var(--space-sm, 0.75rem);
     padding: 0.6rem 0.9rem;
     border: 1px solid color-mix(in oklab, currentColor 24%, transparent);

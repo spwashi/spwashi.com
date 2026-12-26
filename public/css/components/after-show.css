@@ -118,6 +118,7 @@
        hold its picture instead of the stage. */
     filter: none;
     transform: none;
+    opacity: 1;
   }
 
   .after-q {
