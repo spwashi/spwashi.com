@@ -315,7 +315,7 @@ html[data-spw-interaction-wonder="architecture"] {
   .frame-sigil,
   .spw-component-tag,
   .spw-guide-chip
-):is(:hover, :focus-within, :focus-visible) {
+):where(:not(.frame-body)):is(:hover, :focus-within, :focus-visible) {
   border-color:
     color-mix(in srgb, var(--spw-reward-color, var(--wonder-accent-color)) 34%, var(--line, transparent));
   box-shadow:
@@ -323,6 +323,8 @@ html[data-spw-interaction-wonder="architecture"] {
     0 0 0 1px color-mix(in srgb, var(--spw-reward-color, var(--wonder-accent-color)) 18%, transparent);
 }
 
+/* The rim above goes to the frame. Its body is the room inside, so a second
+   rim there drew a box within the box. */
 /* Only a handle is tinted. A sheet that answers keeps its paper: tinted, it let
    the ground through and the words on it could not be read. */
 :where(.spw-chip, .frame-sigil, .spw-component-tag, .spw-guide-chip):is(:hover, :focus-within, :focus-visible) {
@@ -336,7 +338,7 @@ html[data-spw-interaction-wonder="architecture"] {
   main [data-spw-component-kind],
   main [data-spw-accent-concept],
   main [data-spw-visual-cues]
-):is(:hover, :focus-within) {
+):where(:not(.frame-body)):is(:hover, :focus-within) {
   --spw-local-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--spw-reward-color, var(--wonder-accent-color)) 10%, transparent);
 }
@@ -463,6 +465,8 @@ html[data-spw-interaction-wonder="architecture"] {
    --------------------------------------------------------------------------
    JS can toggle these states to create a lightweight semantic lifecycle:
    idle → preview → arming → sustained → settled
+   The wash is for words and chips. A section under the pointer is charged as
+   well, and keeps the ground its own route gave it.
    ========================================================================== */
 
 :where(
@@ -474,7 +478,7 @@ html[data-spw-interaction-wonder="architecture"] {
   .spw-component-tag,
   .spw-guide-chip,
   .persona-chip,
-  [data-spw-charge]
+  :is(a, abbr, button, code, dfn, em, kbd, mark, small, span, strong, time)
 )[data-spw-charge="preview"] {
   background:
     color-mix(in srgb, var(--wonder-accent-color) 8%, transparent);
@@ -491,7 +495,7 @@ html[data-spw-interaction-wonder="architecture"] {
   .spw-component-tag,
   .spw-guide-chip,
   .persona-chip,
-  [data-spw-charge]
+  :is(a, abbr, button, code, dfn, em, kbd, mark, small, span, strong, time)
 )[data-spw-charge="arming"] {
   background:
     color-mix(in srgb, var(--delight-color) 10%, transparent);
@@ -510,7 +514,7 @@ html[data-spw-interaction-wonder="architecture"] {
   .spw-component-tag,
   .spw-guide-chip,
   .persona-chip,
-  [data-spw-charge]
+  :is(a, abbr, button, code, dfn, em, kbd, mark, small, span, strong, time)
 )[data-spw-charge="sustained"] {
   background:
     color-mix(in srgb, var(--surface-strong, rgba(255, 255, 255, 0.92)) 92%, var(--delight-color) 8%);
@@ -530,7 +534,7 @@ html[data-spw-interaction-wonder="architecture"] {
   .spw-component-tag,
   .spw-guide-chip,
   .persona-chip,
-  [data-spw-charge]
+  :is(a, abbr, button, code, dfn, em, kbd, mark, small, span, strong, time)
 )[data-spw-charge="settled"] {
   background:
     color-mix(in srgb, var(--delight-color) 10%, transparent);

@@ -1187,7 +1187,11 @@ html[data-spw-cauldron-candidate-visibility="prominent"] .spw-living-term[aria-p
   outline: 1px dashed color-mix(in srgb, var(--active-op-color, var(--teal)) 35%, transparent);
 }
 
-[data-spw-prime-state="candidate"] {
+/* The dotted line marks the word, chip or picture under a hand: the same hosts
+   as GESTURE_HINT_HOST_SELECTOR in interface/haptics.js. A section that is
+   charged carries the state too, and an underline there runs beneath every
+   line inside it. */
+:where(a, abbr, button, code, dfn, em, img, kbd, mark, small, span, strong, time)[data-spw-prime-state="candidate"] {
   text-decoration-line: underline;
   text-decoration-style: dotted;
   text-decoration-thickness: 0.08em;
