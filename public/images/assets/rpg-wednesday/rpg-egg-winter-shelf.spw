@@ -1,0 +1,27 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "rpg-egg-winter-shelf"
+  title: "The winter shelf"
+  description: "Eight glowing eggs on a winter shelf between lanterns. Six have a dragon's head resting on top, one has a tall brown hat, and the one at the front left has a red knitted hat with a bobble."
+  reads: "Most eggs wear a chin. One wears a hat. That difference is the reason for the hat."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  job: "0148972a"
+  collection: "Holiday Dragon Eggs, downloaded 2026-12-25"
+}
+
+^"usage"{
+  surface: "rpg_wednesday"
+  role: "scene"
+  route: ~"../../../../play/rpg-wednesday/eggs/index.html"
+  alt_text: "Eight glowing eggs on a winter shelf between lanterns. Six have a dragon's head resting on top, one has a tall brown hat, and the one at the front left has a red knitted hat with a bobble."
+  dimensions: { width: 1280, height: 853 }
+}
+
+^"optimization"{
+  variants: [{ tier: "hero", size: "1280x853", formats: ["webp"] }; { tier: "display", size: "720x480", formats: ["webp"] }]
+}

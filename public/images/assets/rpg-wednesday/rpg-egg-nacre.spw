@@ -1,0 +1,27 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "rpg-egg-nacre"
+  title: "Nacre family"
+  description: "A pale egg of overlapping pearl shell, in a dark red hat with a thick wool brim."
+  reads: "Same hat, same light, a different shell."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  job: "2c86d736"
+  collection: "Holiday Dragon Eggs, downloaded 2026-12-25"
+}
+
+^"usage"{
+  surface: "rpg_wednesday"
+  role: "family-plate"
+  route: ~"../../../../play/rpg-wednesday/eggs/index.html"
+  alt_text: "A pale egg of overlapping pearl shell, in a dark red hat with a thick wool brim."
+  dimensions: { width: 480, height: 720 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "480x720", formats: ["webp"] }]
+}

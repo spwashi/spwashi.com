@@ -1,0 +1,27 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "rpg-egg-basalt"
+  title: "Basalt family"
+  description: "A black stone egg cracked into plates with moss between them, in a patched orange-red hat."
+  reads: "Same hat, same light, a different shell."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  job: "809b4bb1"
+  collection: "Holiday Dragon Eggs, downloaded 2026-12-25"
+}
+
+^"usage"{
+  surface: "rpg_wednesday"
+  role: "family-plate"
+  route: ~"../../../../play/rpg-wednesday/eggs/index.html"
+  alt_text: "A black stone egg cracked into plates with moss between them, in a patched orange-red hat."
+  dimensions: { width: 480, height: 720 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "480x720", formats: ["webp"] }]
+}

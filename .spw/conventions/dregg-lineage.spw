@@ -134,6 +134,15 @@ expression = lineage[dregg]{determinism.verification.hypermedia}<topics>
   public_rule = `General editorial routes should embody these mechanics without naming this source. A source link belongs in a research note when provenance is the subject, not in every component that inherits the idea.`
 }[reg=facet]
 
+^"public_place_2026_12"{
+  operation = `align`
+  fixity = `tending`
+  asked = `creator, 2026-12-25: describe logo play with Dregg, and acknowledge a worldbuilding space projected from its theory and presence`
+  where = ~"../../design/logos/dregg/index.html#dregg-place"
+  scope = `The Dregg studies page may name the project and read its public front page as a world. General routes keep the rule above.`
+  standing = `a neighbor's reading; its makers decide what Dregg is`
+}[reg=facet]
+
 #>wonder_dregg_lineage_1
 ?["Does a seed on this site render the same surface twice?"]{
   #:depth #!educational ~#lens(arc)

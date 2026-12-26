@@ -1,0 +1,27 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "rpg-egg-snail-porch"
+  title: "The snail’s porch"
+  description: "A snail climbs into half of a broken eggshell with a small red door in its back wall."
+  reads: "What a shell is for once nobody is in it."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  job: "112cbf91"
+  collection: "Dragon Egg Geology, downloaded 2026-12-25"
+}
+
+^"usage"{
+  surface: "rpg_wednesday"
+  role: "scene"
+  route: ~"../../../../play/rpg-wednesday/eggs/index.html"
+  alt_text: "A snail climbs into half of a broken eggshell with a small red door in its back wall."
+  dimensions: { width: 720, height: 404 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "720x404", formats: ["webp"] }]
+}

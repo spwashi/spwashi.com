@@ -1,0 +1,27 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "rpg-egg-amber"
+  title: "Amber family"
+  description: "An orange egg of overlapping amber plates, lit from inside, in a dark red hat."
+  reads: "Same hat, same light, a different shell."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  job: "3df60ea4"
+  collection: "Holiday Dragon Eggs, downloaded 2026-12-25"
+}
+
+^"usage"{
+  surface: "rpg_wednesday"
+  role: "family-plate"
+  route: ~"../../../../play/rpg-wednesday/eggs/index.html"
+  alt_text: "An orange egg of overlapping amber plates, lit from inside, in a dark red hat."
+  dimensions: { width: 480, height: 720 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "480x720", formats: ["webp"] }]
+}

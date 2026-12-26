@@ -1,0 +1,27 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "dregg-world-sealed-veins"
+  title: "A seal on every fork"
+  description: "A copper vein branches through a thin slice of clouded shell, and each branch ends in a small red disc."
+  reads: "Each branch ends in a red disc, the way each change ends in a receipt."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  job: "5fd94d6b"
+  collection: "Dragon Egg Geology, downloaded 2026-12-25"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "world-study"
+  route: ~"../../../../design/logos/dregg/index.html"
+  alt_text: "A copper vein branches through a thin slice of clouded shell, and each branch ends in a small red disc."
+  dimensions: { width: 720, height: 480 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "720x480", formats: ["webp"] }]
+}

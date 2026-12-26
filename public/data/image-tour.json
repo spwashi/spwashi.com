@@ -1,8 +1,161 @@
 {
  "about": "Pictures the public pages show, newest first, each with the page that keeps it. Written by scripts/generate-image-tour.mjs.",
  "recentDays": 21,
- "count": 353,
+ "count": 372,
  "pieces": [
+  {
+   "src": "/public/images/assets/illustrations/dregg-world-egg-house-display.webp",
+   "width": 720,
+   "height": 900,
+   "label": "A tall scaled egg stands open beside a pond at night. Inside are stairs…",
+   "kind": "render",
+   "href": "/design/logos/dregg/#dregg-place-title",
+   "added": "2026-12-25"
+  },
+  {
+   "src": "/public/images/assets/illustrations/dregg-world-sealed-veins-display.webp",
+   "width": 720,
+   "height": 480,
+   "label": "A copper vein branches through a thin slice of clouded shell, and each…",
+   "kind": "render",
+   "href": "/design/logos/dregg/#dregg-place-title",
+   "added": "2026-12-25"
+  },
+  {
+   "src": "/public/images/assets/rpg-wednesday/rpg-egg-amber-display.webp",
+   "width": 480,
+   "height": 720,
+   "label": "An orange egg of overlapping amber plates, lit from inside, in a dark r…",
+   "kind": "render",
+   "href": "/play/rpg-wednesday/eggs/#amber",
+   "added": "2026-12-25"
+  },
+  {
+   "src": "/public/images/assets/rpg-wednesday/rpg-egg-basalt-display.webp",
+   "width": 480,
+   "height": 720,
+   "label": "A black stone egg cracked into plates with moss between them, in a patc…",
+   "kind": "render",
+   "href": "/play/rpg-wednesday/eggs/#basalt",
+   "added": "2026-12-25"
+  },
+  {
+   "src": "/public/images/assets/rpg-wednesday/rpg-egg-copper-display.webp",
+   "width": 480,
+   "height": 720,
+   "label": "An egg of green and copper scales in a red hat with a wool brim.",
+   "kind": "render",
+   "href": "/play/rpg-wednesday/eggs/#copper",
+   "added": "2026-12-25"
+  },
+  {
+   "src": "/public/images/assets/rpg-wednesday/rpg-egg-hat-grown-display.webp",
+   "width": 480,
+   "height": 720,
+   "label": "A dark green egg with a cap of red crystals and a band of pale mineral…",
+   "kind": "render",
+   "href": "/play/rpg-wednesday/eggs/#the-hat",
+   "added": "2026-12-25"
+  },
+  {
+   "src": "/public/images/assets/rpg-wednesday/rpg-egg-hat-kept-on-display.webp",
+   "width": 480,
+   "height": 720,
+   "label": "A green egg in the same red wool. Along its edge the knitting has turne…",
+   "kind": "render",
+   "href": "/play/rpg-wednesday/eggs/#the-hat",
+   "added": "2026-12-25"
+  },
+  {
+   "src": "/public/images/assets/rpg-wednesday/rpg-egg-hat-worn-display.webp",
+   "width": 480,
+   "height": 720,
+   "label": "A dark egg with one button and an orange glow inside, in a red knitted…",
+   "kind": "render",
+   "href": "/play/rpg-wednesday/eggs/#the-hat",
+   "added": "2026-12-25"
+  },
+  {
+   "src": "/public/images/assets/rpg-wednesday/rpg-egg-jade-display.webp",
+   "width": 480,
+   "height": 720,
+   "label": "A smooth green egg with pale blisters near its base, in a floppy red ha…",
+   "kind": "render",
+   "href": "/play/rpg-wednesday/eggs/#jade",
+   "added": "2026-12-25"
+  },
+  {
+   "src": "/public/images/assets/rpg-wednesday/rpg-egg-lime-kiln-display.webp",
+   "width": 720,
+   "height": 404,
+   "label": "Broken white eggshells stacked on a small brick kiln, with a bowl of wh…",
+   "kind": "render",
+   "href": "/play/rpg-wednesday/eggs/#the-shell-after",
+   "added": "2026-12-25"
+  },
+  {
+   "src": "/public/images/assets/rpg-wednesday/rpg-egg-lit-streets-hero.webp",
+   "width": 1536,
+   "height": 658,
+   "label": "A field cut open at sunrise. Eight teal eggs hang under the soil, each…",
+   "kind": "render",
+   "href": "/play/rpg-wednesday/eggs/#egg-title",
+   "added": "2026-12-25"
+  },
+  {
+   "src": "/public/images/assets/rpg-wednesday/rpg-egg-nacre-display.webp",
+   "width": 480,
+   "height": 720,
+   "label": "A pale egg of overlapping pearl shell, in a dark red hat with a thick w…",
+   "kind": "render",
+   "href": "/play/rpg-wednesday/eggs/#nacre",
+   "added": "2026-12-25"
+  },
+  {
+   "src": "/public/images/assets/rpg-wednesday/rpg-egg-snail-porch-display.webp",
+   "width": 720,
+   "height": 404,
+   "label": "A snail climbs into half of a broken eggshell with a small red door in…",
+   "kind": "render",
+   "href": "/play/rpg-wednesday/eggs/#the-shell-after",
+   "added": "2026-12-25"
+  },
+  {
+   "src": "/public/images/assets/rpg-wednesday/rpg-egg-winter-shelf-hero.webp",
+   "width": 1280,
+   "height": 853,
+   "label": "Eight glowing eggs on a winter shelf between lanterns. Six have a drago…",
+   "kind": "render",
+   "href": "/play/rpg-wednesday/eggs/#the-hat",
+   "added": "2026-12-25"
+  },
+  {
+   "src": "/public/images/assets/rpg-wednesday/rpg-world-cookie-mountain-display.webp",
+   "width": 480,
+   "height": 637,
+   "label": "A frosting mountain under a pink sky with the same row of white and gre…",
+   "kind": "render",
+   "href": "/play/rpg-wednesday/world/#past-starlock",
+   "added": "2026-12-25"
+  },
+  {
+   "src": "/public/images/assets/rpg-wednesday/rpg-world-cookie-pearls-display.webp",
+   "width": 480,
+   "height": 637,
+   "label": "A gingerbread cookie on a plate with a row of white and green pearls do…",
+   "kind": "render",
+   "href": "/play/rpg-wednesday/world/#past-starlock",
+   "added": "2026-12-25"
+  },
+  {
+   "src": "/public/images/routes/about-practice-hero.webp",
+   "width": 1600,
+   "height": 960,
+   "label": "A hand-lettered paper cutout lying on overlapping sheets of green, blue…",
+   "kind": "render",
+   "href": "/about/#about-production-note-title",
+   "added": "2026-12-24"
+  },
   {
    "src": "/public/images/assets/cutouts/cutout-alphabet-thumb.webp",
    "width": 204,
@@ -1247,11 +1400,11 @@
   },
   {
    "src": "/public/images/assets/folios/folio-we-need-better-plating-thumb.webp",
-   "width": 202,
-   "height": 256,
+   "width": 403,
+   "height": 512,
    "label": "We need better plating",
    "kind": "scan",
-   "href": "/design/folios/october-2026/#folio-1020-02",
+   "href": "/design/folios/#wonder-doors-title",
    "added": "2026-10-31"
   },
   {
@@ -1553,11 +1706,11 @@
   },
   {
    "src": "/public/images/assets/panels/panel-eye-teal-tear-dress-form-thumb.webp",
-   "width": 206,
-   "height": 256,
+   "width": 412,
+   "height": 512,
    "label": "Eye teal tear dress form",
    "kind": "scan",
-   "href": "/design/folios/october-2026/#panel-1022-00",
+   "href": "/about/#wonder-doors-title",
    "added": "2026-10-31"
   },
   {
@@ -1984,12 +2137,30 @@
    "added": "2026-09-28"
   },
   {
+   "src": "/public/images/assets/primes/prime-code-journey-2011-2015-thumb.webp",
+   "width": 707,
+   "height": 1024,
+   "label": "Hand-lettered cutouts. A path called my code beginner’s journey steps f…",
+   "kind": "scan",
+   "href": "/topics/software/codebase/#room-title",
+   "added": "2026-09-28"
+  },
+  {
    "src": "/public/images/assets/primes/prime-year-one-two-three-logo-play-thumb.webp",
    "width": 160,
    "height": 256,
    "label": "Cutouts on a clear sheet: Year 1 loose art, Year 2 laminated folios, Ye…",
    "kind": "scan",
    "href": "/design/logos/#logo-signature-live-caption",
+   "added": "2026-09-28"
+  },
+  {
+   "src": "/public/images/assets/scraps/scrap-stick-figure-great-circle-thumb.webp",
+   "width": 506,
+   "height": 512,
+   "label": "Scrap stick figure great circle",
+   "kind": "image",
+   "href": "/design/folios/#wonder-doors-title",
    "added": "2026-09-28"
   },
   {
@@ -2066,11 +2237,11 @@
   },
   {
    "src": "/public/images/assets/folios/folio-enter-scope-teal-blocks-thumb.webp",
-   "width": 256,
-   "height": 199,
+   "width": 512,
+   "height": 398,
    "label": "Enter scope teal blocks",
    "kind": "scan",
-   "href": "/design/folios/#folio-0927-08",
+   "href": "/about/#wonder-doors-title",
    "added": "2026-09-27"
   },
   {
@@ -2552,11 +2723,11 @@
   },
   {
    "src": "/public/images/assets/folios/folio-honk-mixing-board-thumb.webp",
-   "width": 256,
-   "height": 201,
+   "width": 512,
+   "height": 401,
    "label": "Honk mixing board",
    "kind": "scan",
-   "href": "/design/folios/#folio-02",
+   "href": "/about/#wonder-doors-title",
    "added": "2026-09-25"
   },
   {
@@ -2624,11 +2795,11 @@
   },
   {
    "src": "/public/images/assets/folios/folio-octvember-novel-under-test-thumb.webp",
-   "width": 256,
-   "height": 203,
+   "width": 512,
+   "height": 405,
    "label": "Octvember novel under test",
    "kind": "scan",
-   "href": "/design/folios/#folio-09",
+   "href": "/design/folios/#wonder-doors-title",
    "added": "2026-09-25"
   },
   {
@@ -2637,7 +2808,7 @@
    "height": 512,
    "label": "Thirteen operator words hand-lettered in blue down a teal-washed page,…",
    "kind": "scan",
-   "href": "/about/#typography-register-title",
+   "href": "/about/colophon/#typography-register-title",
    "added": "2026-09-25"
   },
   {
@@ -2826,7 +2997,7 @@
    "height": 512,
    "label": "A luminous pearl stands in teal mist while molten gold splashes upward…",
    "kind": "render",
-   "href": "/about/#boonhonk-valence-study",
+   "href": "/boonhonk/#boonhonk-valence-study",
    "added": "2026-08-31"
   },
   {
@@ -2835,7 +3006,7 @@
    "height": 512,
    "label": "A pearl wrapped in translucent dumpling dough on a floured board, with…",
    "kind": "render",
-   "href": "/recipes/#cuisine-taxonomy-title",
+   "href": "/recipes/box/#small-foods",
    "added": "2026-08-31"
   },
   {
@@ -2885,11 +3056,11 @@
   },
   {
    "src": "/public/images/assets/rpg-wednesday/rpg-scene-library-provisional-drawer-thumb.webp",
-   "width": 1024,
-   "height": 576,
-   "label": "'l'n'd'r, a blue-grey clay-bodied figure with a pointed hat, slides a b…",
+   "width": 640,
+   "height": 640,
+   "label": "A crafted wooden drawer containing indexed session cards, labels, and w…",
    "kind": "render",
-   "href": "/play/rpg-wednesday/#rpgw-library-build",
+   "href": "/play/rpg-wednesday/sessions/",
    "added": "2026-08-23"
   },
   {
@@ -2898,7 +3069,7 @@
    "height": 576,
    "label": "A performer portraying WAPboy braces a huge berry pie on a metal tray w…",
    "kind": "render",
-   "href": "/play/rpg-wednesday/#wap-production-note-title",
+   "href": "/rpg/story/#wap-production-note-title",
    "added": "2026-08-23"
   },
   {
@@ -3015,7 +3186,7 @@
    "height": 512,
    "label": "A teal glowing traveling pantry machine with warm lights and small cont…",
    "kind": "render",
-   "href": "/recipes/#cuisine-taxonomy-title",
+   "href": "/recipes/box/#field-to-pot",
    "added": "2026-05-17"
   },
   {

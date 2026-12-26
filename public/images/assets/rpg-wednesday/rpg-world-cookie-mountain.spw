@@ -1,0 +1,27 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "rpg-world-cookie-mountain"
+  title: "The same row, as a mountain"
+  description: "A frosting mountain under a pink sky with the same row of white and green pearls down its face and red sprinkles heaped at its foot."
+  reads: "The row of pearls holds still and the size changes."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  job: "58b519c1"
+  collection: "Cookie Worlds, downloaded 2026-12-25"
+}
+
+^"usage"{
+  surface: "rpg_wednesday"
+  role: "pair-2-of-2"
+  route: ~"../../../../play/rpg-wednesday/world/index.html"
+  alt_text: "A frosting mountain under a pink sky with the same row of white and green pearls down its face and red sprinkles heaped at its foot."
+  dimensions: { width: 480, height: 637 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "480x637", formats: ["webp"] }]
+}

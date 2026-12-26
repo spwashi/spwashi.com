@@ -1,0 +1,27 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "rpg-egg-lit-streets"
+  title: "Lit streets"
+  description: "A field cut open at sunrise. Eight teal eggs hang under the soil, each with a plant growing from its top, and small lights run along the roots below them."
+  reads: "The sparks on the roots read as torch-ants, so the soil is a street map."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  job: "29e5e4e3"
+  collection: "Dragon Egg Geology, downloaded 2026-12-25"
+}
+
+^"usage"{
+  surface: "rpg_wednesday"
+  role: "page-opening"
+  route: ~"../../../../play/rpg-wednesday/eggs/index.html"
+  alt_text: "A field cut open at sunrise. Eight teal eggs hang under the soil, each with a plant growing from its top, and small lights run along the roots below them."
+  dimensions: { width: 1536, height: 658 }
+}
+
+^"optimization"{
+  variants: [{ tier: "hero", size: "1536x658", formats: ["webp"] }; { tier: "display", size: "768x329", formats: ["webp"] }]
+}

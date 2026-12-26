@@ -1,0 +1,27 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "dregg-world-egg-house"
+  title: "The egg as a house"
+  description: "A tall scaled egg stands open beside a pond at night. Inside are stairs, kitchens, a tree and small dark figures at work, and one gold thread runs from room to room."
+  reads: "A shell with rooms in it, for a project whose name is an egg."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  job: "7ba71951"
+  collection: "Dragon Egg Geology, downloaded 2026-12-25"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "world-study"
+  route: ~"../../../../design/logos/dregg/index.html"
+  alt_text: "A tall scaled egg stands open beside a pond at night. Inside are stairs, kitchens, a tree and small dark figures at work, and one gold thread runs from room to room."
+  dimensions: { width: 720, height: 900 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "720x900", formats: ["webp"] }]
+}

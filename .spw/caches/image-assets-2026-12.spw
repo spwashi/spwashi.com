@@ -51,6 +51,16 @@ expression = ~drawer[2026_12]{ grounds & cutouts & scenes & strips }<page>
   descent = `Light falls as the page goes down (page_length_descent). Depth is brightness before it is hue.`
 }[reg=facet]
 
+^"downloaded_2026_12_25"{
+  folder = "public/images/renders/_raw/season-2026-12-25/"
+  local = `Gitignored, 170 files in three sets. Eleven are the creator's own upscales of a picture already in its grid, which marks a favorite.`
+  placed = `Sixteen: twelve on the egg page, two on the world page, two on the Dregg studies. Where and why: egg-ecologies-2026-12.spw.`
+  dragon_egg_geology = #{ "5e0d6657": "four dark teal scale tiles with lit pores, made to repeat; answers night_grounds below", "8e0ba284": "shell as stone: chalk, glass and a copper skin", abdc430d: "a cream egg mended with gold staples", b8902cf6: "a shell like laminated pastry, a season in every layer", "0d7c4502": "an egg from a waffle iron", "0e0e1321": "an egg held up to one candle, dark on the right for words", "29e5e4e3": "three more soil banners" }
+  holiday_dragon_eggs = #{ "0f73420f": "an egg beside a puzzled box, room above for a caption", "0148972a": "three more winter shelves", "98b43c05": "obsidian by a window, three more" }
+  cookie_worlds = #{ ccc4f148: "a gingerbread town, five takes on one square", "4a9d83e2": "thirteen cookies on one plate, for a page that counts to thirteen", "07b1f1e5": "a beach window; the plaque reads pebbles and pearls, poems from the ocean", "007f82a9": "broken cookies, three jobs" }
+  ask = `Whose words are on the beach plaque? It reads like a title, so the picture waits for the creator.`
+}[reg=facet]
+
 ^"memes"{
   .note: "Renders with room for someone else's joke. The caption is the reader's; we ship the picture and the space. Ids are the first eight of the job."
   blank_paper = #{ "305fe722": "a blank sign", "66cef448": "a banner", e93c84bc: "a label", "35b3496b": "speech bubbles in eight materials" }

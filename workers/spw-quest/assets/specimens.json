@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1309,
+  "count": 1318,
   "specimens": [
     {
       "id": "h-capsule",
@@ -2021,6 +2021,11 @@
       "line": "directions[compare]{option,suggests,recognize}"
     },
     {
+      "id": "r-950903f2",
+      "source": "routes",
+      "line": "dregg[peer]{mark ~> place}"
+    },
+    {
       "id": "r-31b4a7d1",
       "source": "routes",
       "line": "dregg[study]{mark;material;scene}"
@@ -2811,6 +2816,41 @@
       "line": "profile[character]{mix{disposition}}"
     },
     {
+      "id": "r-e0d4a094",
+      "source": "routes",
+      "line": "egg[family]{copper; jade; amber; basalt; nacre}"
+    },
+    {
+      "id": "r-afec19f8",
+      "source": "routes",
+      "line": "egg[steps]{sign; wait; look}"
+    },
+    {
+      "id": "r-da843db7",
+      "source": "routes",
+      "line": "egg[winter]{street; hat; family}"
+    },
+    {
+      "id": "r-fb07a664",
+      "source": "routes",
+      "line": "hat[winter]{chin ~> wool ~> return}"
+    },
+    {
+      "id": "r-ac6fc273",
+      "source": "routes",
+      "line": "hat[years]{worn; kept; grown}"
+    },
+    {
+      "id": "r-b8d9586e",
+      "source": "routes",
+      "line": "shell[after]{porch; kiln ~> wall}"
+    },
+    {
+      "id": "r-57e63dac",
+      "source": "routes",
+      "line": "torch_ants[egg]{bend; turn; bank; close}"
+    },
+    {
       "id": "r-a2dcf2e4",
       "source": "routes",
       "line": "containment[attention]{prime; gather}"
@@ -2859,6 +2899,11 @@
       "id": "r-cfbde1b9",
       "source": "routes",
       "line": "world[analog]{promote; test; play}"
+    },
+    {
+      "id": "r-7f1ffa12",
+      "source": "routes",
+      "line": "world[keep_one]{size; material; owner ~> law}"
     },
     {
       "id": "r-4fa3e9a1",

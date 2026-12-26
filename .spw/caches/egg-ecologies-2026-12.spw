@@ -1,0 +1,83 @@
+# Egg Ecologies, 2026-12-25
+#
+# operation: cache | fixity: tending
+# Who keeps a dragon's egg warm past Starlock, why some eggs wear a hat, and the move that found it: keep one thing still.
+
+#>egg_ecologies_2026_12
+#:cache #!worldbuilding #!play #!season
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@eggs: ~"../../play/rpg-wednesday/eggs/index.html"
+@world: ~"../../play/rpg-wednesday/world/index.html#past-starlock"
+@dregg_place: ~"../../design/logos/dregg/index.html#dregg-place"
+@dregg_lineage: ~"../conventions/dregg-lineage.spw"
+@gift_or_find: ~"./gift-or-find-2026-12.spw"
+@torch_ants: ~"../../public/pie/rules/pie-rules.spw"
+@image_assets: ~"./image-assets-2026-12.spw"
+
+operation = "cache"
+fixity = "tending"
+
+source = "creator, 2026-12-25: integrate three Midjourney downloads; describe logo play with Dregg and acknowledge a world projected from its theory; take RPG Wednesday's worldbuilding past Starlock of Starlock; Wednesday is Dragon Day on Twitter; dragon species and egg ecologies; how torch-ants keep eggs warm; why some families dress their eggs in Santa hats"
+standing = "The lore is a draft for the creator and the table. Nothing here is canon until it is played."
+
+expression = keep[one]{change(size); change(material); change(owner)}<law>
+
+^"the_move"{
+  rule = `Keep one thing still. Change its size, what it is made of, or who it belongs to. Whatever is still true after three changes is a law of the place.`
+  name = `Starlock is a town and a town official's kid. The name held still.`
+  pearls = `A cookie wears a row of pearls. Make the cookie a mountain and keep the row.`
+  hat = `One red hat on five shells gave five families.`
+  bars = `Dregg's three bars pass through cord, soil and pearl, and then there are windows in them.`
+  kin = `The world page promotes an analog when it changes an action. This is where the analog comes from.`
+}[reg=facet]
+
+^"torch_ants"{
+  given = `Lore.land, chapter one: they keep lit streets along the berry roots all winter, by keeping time, four to the bar. They have never asked Boof for anything.`
+  bend = `The street goes around the egg, so no side gets too hot.`
+  turn = `On the fourth step they lean, and the egg rolls the width of one ant.`
+  bank = `They press their torches into the furrow wall, and the soil gives the heat back by night.`
+  close = `They shut an open furrow over the egg. One ant stays by the door.`
+  real = `A lace monitor lays in a termite hill. The termites rebuild it over her eggs, it holds 30 degrees, and she comes back to dig the young out. NSW National Parks, read 2026-12-25.`
+}[reg=facet]
+
+^"the_hat"{
+  reason = `A dragon warms the wide end with its chin. The hat is for the hours when the chin is somewhere else.`
+  wool = `holds heat, lets breath through`
+  red = `dark to ants, so the torches stay below the brim; bright to a parent flying home over snow`
+  trim = `white, so the ants see where the street turns`
+  bobble = `nods when the hatchling knocks`
+  says = `A gift is set out, a find is thrown away. An egg with a hat on is neither: someone is coming back. @gift_or_find`
+  later = `Worn, kept on, grown: the shell takes in what keeps it warm.`
+  real = `An egg's pores and air space gather at its wide end, and a chick breaks into that space first. Most insects cannot see red. NC State entomology, read 2026-12-25.`
+}[reg=facet]
+
+^"five_families"{
+  copper = `kept by the ants; warms fast, cools faster, knitted the first hat`
+  jade = `kept by the river; in no hurry`
+  amber = `kept by the pine; holds what landed on it the first day`
+  basalt = `kept by the ground; cracks as it cools, and is well`
+  nacre = `kept by company; a layer for every night somebody stayed`
+}[reg=facet]
+
+^"dregg_place"{
+  standing = `The creator asked for this in public. It is a neighbor's reading and says so. What Dregg is, its makers decide.`
+  from_its_readme = #[ `the name is short for Dragon's Egg`, `nothing reaches in without a capability you granted`, `every change leaves a receipt`, `the past can be checked without running it again` ]
+  as_a_world = #[ `handles on the inside`, `a red seal on every fork`, `a newcomer gets a room` ]
+  refuse = `No roadmap, no price, no claim to speak for the project. @dregg_lineage`
+}[reg=facet]
+
+^"separate"{
+  rule = `The city dragon in Post-Nut Clarity shares dragon theory and nothing else. Neither town knows the other.`
+}[reg=facet]
+
+#>wonder_egg_name_in_the_hat
+?["There is a name sewn inside the hat on the steps of the fire utility. Is it Starlock?"]
+
+#>wonder_egg_sixth_family
+?["Which shell has no family yet: the obsidian one with a button, or the cream one somebody mended with gold staples?"]
+
+#>wonder_egg_walls
+?["If Starlock's plaster is burnt eggshell, do the luckwrights know whose?"]

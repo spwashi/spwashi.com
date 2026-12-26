@@ -26,6 +26,7 @@
 <html lang="en">
 <head>
     <spw-site-head></spw-site-head>
+    <link rel="stylesheet" href="/public/css/routes/kept-rows.css">
 </head>
 <body data-spw-surface="rpg-wednesday"
     data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator console rpg-gameplay" data-spw-route-family="editorial campaign ledger" data-spw-context="play" data-spw-wonder="memory consequence resonance" data-spw-page-family="campaign" data-spw-page-modes="read track play recall" data-spw-page-seed="page_play_play_rpg_wednesday_world" data-spw-page-role="campaign-register" data-spw-related-routes="/|/about/|/topics/software/|/play/|/blog/|/contact/|/settings/|/play/rpg-wednesday/" data-spw-display-layer="reader">
@@ -86,6 +87,7 @@
                     <a class="spw-chip" data-spw-handle="true" aria-current="page" href="/play/rpg-wednesday/world/" data-spw-operator="integration" data-spw-action="publish">^world</a>
                     <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/cast/" data-spw-operator="action" data-spw-action="explore">!cast</a>
                     <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/arcs/" data-spw-operator="wonder" data-spw-action="inspect">? [arcs]</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#past-starlock" data-spw-operator="potential">~past_starlock</a>
                     <a class="spw-chip" data-spw-handle="true" href="#world-layout" data-spw-operator="frame" data-spw-action="address">#&gt;layout_scale</a>
                     <a class="spw-chip" data-spw-handle="true" href="/topics/math/scale-intuition/" data-spw-operator="potential">~scale_intuition</a>
                     <a class="spw-chip" data-spw-handle="true" href="/topics/software/algorithms/" data-spw-operator="potential" data-spw-action="explore">~algorithms</a>
@@ -95,6 +97,34 @@
                     <a class="spw-chip" data-spw-handle="true" href="#world-slots" data-spw-operator="integration" data-spw-action="publish">^world_slots</a>
                     <a class="spw-chip" data-spw-handle="true" href="#seasonal-ecology" data-spw-operator="potential">~late_summer</a>
                 </nav>
+            </section>
+
+            <section class="spw-frame kept-rows" id="past-starlock" data-spw-kind="frame" data-spw-role="reference" data-spw-context="play" data-spw-region="cluster" data-spw-seed="page_play_play_rpg_wednesday_world__past_starlock">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#past-starlock" data-spw-operator="potential">~past_starlock</a>
+                    <h2>Past Starlock</h2>
+                </header>
+                <p data-spw-copy-unit="rpg.world.past_starlock" data-spw-semantic-expression="world[keep_one]{size; material; owner ~> law}">Starlock is a town. Starlock is also somebody’s kid. The name held still, the thing it names changed size, and a whole town of questions fell out.</p>
+                <p>That works anywhere. Keep one thing still. Change its size, what it’s made of, or who it belongs to. Whatever is still true after three changes is a law of the place.</p>
+                <div class="kept-row" style="--kept: 4">
+                    <figure>
+                        <img src="/public/images/assets/rpg-wednesday/rpg-world-cookie-pearls-display.webp" width="480" height="637" alt="A gingerbread cookie on a plate with a row of white and green pearls down its front and red sugar over its legs." loading="lazy" decoding="async">
+                        <figcaption><strong>Keep the row of pearls</strong><span>A cookie wears them down its front.</span></figcaption>
+                    </figure>
+                    <figure>
+                        <img src="/public/images/assets/rpg-wednesday/rpg-world-cookie-mountain-display.webp" width="480" height="637" alt="A frosting mountain under a pink sky with the same row of white and green pearls down its face and red sprinkles heaped at its foot." loading="lazy" decoding="async">
+                        <figcaption><strong>Make it a mountain</strong><span>Who climbs up to polish them? What fell, to leave a red shore?</span></figcaption>
+                    </figure>
+                    <figure>
+                        <a href="/play/rpg-wednesday/eggs/"><img src="/public/images/assets/rpg-wednesday/rpg-egg-copper-display.webp" width="480" height="720" alt="A copper-scaled dragon egg in a red hat with a wool brim." loading="lazy" decoding="async"></a>
+                        <figcaption><strong>Keep the hat</strong><span>Put it on five different eggs. Now there are five families, and <a href="/play/rpg-wednesday/eggs/#the-hat">a reason to knit</a>.</span></figcaption>
+                    </figure>
+                    <figure>
+                        <a href="/design/logos/dregg/#habitat"><img src="/public/images/assets/illustrations/dregg-study-habitat-display.webp" width="640" height="630" alt="Three maze bars built as a house, with warm windows and roots in the walls." loading="lazy" decoding="async"></a>
+                        <figcaption><strong>Keep the three bars</strong><span>Dregg’s mark goes through cord, soil and pearl. Then <a href="/design/logos/dregg/#dregg-place">there are windows in it</a>.</span></figcaption>
+                    </figure>
+                </div>
+                <p>Take one thing from your table and change it three times. The first question nobody can answer is the road out of town.</p>
             </section>
 
             <section class="spw-frame" id="seasonal-ecology" data-spw-kind="frame" data-spw-role="reference" data-spw-context="play" data-spw-wonder="memory consequence locality" data-spw-affordance="read" data-spw-liminality="threshold" data-spw-region="cluster" data-spw-category-family="encounter" data-spw-locality="medium" data-spw-consequence="memory" data-spw-promptability="visible" data-spw-collectability="medium" data-spw-semantic-expression="#&gt;world[late_summer]{season}" data-spw-operator="frame" data-spw-related-routes="/play/rpg-wednesday/|/rpg/week/#weekly-affairs|/recipes/season/#chicagoland-season|/now/">

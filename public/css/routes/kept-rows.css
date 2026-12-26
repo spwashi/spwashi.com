@@ -1,0 +1,55 @@
+/* kept-rows.css
+ * Scope: rows of pictures that hold one thing still and change another.
+ *   .kept-wide    one picture across the frame
+ *   .kept-row     --kept pictures side by side; on a phone each lies beside its words
+ *   .kept-pair    a picture and what is said about it
+ *   .kept-parts   a thing taken apart: name on the left, job on the right
+ * Used by the egg page, the table's world page and the Dregg studies.
+ */
+@layer routes {
+    .kept-rows { container: kept-rows / inline-size; inline-size: 100%; max-inline-size: none; }
+
+    .kept-wide, .kept-row, .kept-pair { inline-size: 100%; max-inline-size: none; margin-block: 1rem; margin-inline: 0; }
+    .kept-wide img, .kept-row img, .kept-pair img {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        border-radius: .3rem;
+    }
+
+    .kept-row {
+        display: grid;
+        gap: 1rem;
+        padding: 0;
+        list-style: none;
+    }
+    .kept-row > * { margin: 0; min-inline-size: 0; }
+    .kept-row figure {
+        display: grid;
+        grid-template-columns: minmax(6.5rem, 34%) minmax(0, 1fr);
+        gap: .9rem;
+        align-items: center;
+        margin: 0;
+    }
+    .kept-row figcaption { display: grid; gap: .3rem; line-height: 1.45; }
+    .kept-row figcaption strong { font: 600 1.1rem/1.2 var(--site-editorial-font, Georgia, serif); }
+    .kept-row figcaption small { font-size: var(--text-size-sm, .9rem); }
+
+    .kept-pair { display: grid; gap: 1.1rem; align-items: start; }
+    .kept-pair > * { margin: 0; min-inline-size: 0; max-inline-size: none; }
+    .kept-pair p { margin-block: 0 .9rem; }
+    .kept-pair figure { margin: 0; }
+
+    .kept-parts { display: grid; gap: .85rem; margin-block: 1rem; margin-inline: 0; inline-size: 100%; max-inline-size: none; }
+    .kept-parts > div { margin: 0; max-inline-size: none; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .75rem; }
+    .kept-parts dt { margin: 0; font: 600 1.1rem/1.4 var(--site-editorial-font, Georgia, serif); }
+    .kept-parts dd { margin: 0; max-inline-size: 46ch; line-height: 1.5; }
+
+    @container kept-rows (min-width: 42rem) {
+        .kept-row { grid-template-columns: repeat(var(--kept, 3), minmax(0, 1fr)); }
+        .kept-row figure { grid-template-columns: minmax(0, 1fr); align-content: start; }
+        .kept-pair { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.75rem; }
+        .kept-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+        .kept-pair .kept-parts { grid-template-columns: minmax(0, 1fr); }
+    }
+}

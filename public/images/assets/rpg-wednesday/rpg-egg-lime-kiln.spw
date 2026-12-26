@@ -1,0 +1,27 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "rpg-egg-lime-kiln"
+  title: "The lime kiln"
+  description: "Broken white eggshells stacked on a small brick kiln, with a bowl of white powder beside it and a plastered wall behind."
+  reads: "Shell, lime and wall are one white material at three ages."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  job: "02ccc37d"
+  collection: "Dragon Egg Geology, downloaded 2026-12-25"
+}
+
+^"usage"{
+  surface: "rpg_wednesday"
+  role: "scene"
+  route: ~"../../../../play/rpg-wednesday/eggs/index.html"
+  alt_text: "Broken white eggshells stacked on a small brick kiln, with a bowl of white powder beside it and a plastered wall behind."
+  dimensions: { width: 720, height: 404 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "720x404", formats: ["webp"] }]
+}

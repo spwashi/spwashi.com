@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-24T11:49:04.714Z",
+  "generatedAt": "2026-12-26T04:51:46.211Z",
   "sourceRoot": "/public/images/",
-  "count": 2256,
+  "count": 2275,
   "concepts": [
     "about",
     "algorithm",
@@ -1556,7 +1556,7 @@
       "path": "/public/images/assets/folios/folio-bonk-three-balls-ledge-hero.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 187985,
+      "bytes": 103997,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-bonk-three-balls-ledge-hero.avif when a hero visual needs a stable tracked asset."
@@ -2670,7 +2670,7 @@
       "path": "/public/images/assets/folios/folio-custom-instructions-augmentation-language-hero.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 182080,
+      "bytes": 100829,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-custom-instructions-augmentation-language-hero.avif when a hero visual needs a stable tracked asset."
@@ -4114,7 +4114,7 @@
       "path": "/public/images/assets/folios/folio-honk-bazongas-graph-paper-display.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 79917,
+      "bytes": 44366,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-honk-bazongas-graph-paper-display.avif when a display visual needs a stable tracked asset."
@@ -4835,7 +4835,7 @@
       "path": "/public/images/assets/folios/folio-lore-cloud-wonder-forms-hero.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 130907,
+      "bytes": 72281,
       "role": "hero",
       "concepts": [
         "library",
@@ -6231,7 +6231,7 @@
       "path": "/public/images/assets/folios/folio-poem-count-the-boring-ones-display.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 49281,
+      "bytes": 27415,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-poem-count-the-boring-ones-display.avif when a display visual needs a stable tracked asset."
@@ -6616,7 +6616,7 @@
       "path": "/public/images/assets/folios/folio-spiral-chip-ochre-hero.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 199457,
+      "bytes": 110097,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-spiral-chip-ochre-hero.avif when a hero visual needs a stable tracked asset."
@@ -7432,7 +7432,7 @@
       "path": "/public/images/assets/folios/folio-we-need-better-plating-hero.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 211285,
+      "bytes": 116845,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/folios/folio-we-need-better-plating-hero.avif when a hero visual needs a stable tracked asset."
@@ -7751,7 +7751,7 @@
       "path": "/public/images/assets/folios/folio-zine-design-declaration-display.avif",
       "directory": "public/images/assets/folios",
       "format": "avif",
-      "bytes": 54218,
+      "bytes": 30231,
       "role": "display",
       "concepts": [
         "design"
@@ -9060,6 +9060,28 @@
       "swapHint": "Use /public/images/assets/illustrations/dregg-study-woven-display.webp when a display visual needs a stable tracked asset."
     },
     {
+      "id": "dregg-world-egg-house",
+      "title": "Dregg World Egg House",
+      "path": "/public/images/assets/illustrations/dregg-world-egg-house-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 130622,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/dregg-world-egg-house-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "dregg-world-sealed-veins",
+      "title": "Dregg World Sealed Veins",
+      "path": "/public/images/assets/illustrations/dregg-world-sealed-veins-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 24240,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/dregg-world-sealed-veins-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
       "id": "factshift-relation-lantern-pwa-study",
       "title": "Factshift Relation Lantern Pwa Study",
       "path": "/public/images/assets/illustrations/factshift-relation-lantern-pwa-study.webp",
@@ -9677,7 +9699,7 @@
       "path": "/public/images/assets/illustrations/papergami-architecture-thumb.avif",
       "directory": "public/images/assets/illustrations",
       "format": "avif",
-      "bytes": 6830,
+      "bytes": 3876,
       "role": "thumbnail",
       "concepts": [
         "style-reference",
@@ -11586,7 +11608,7 @@
       "path": "/public/images/assets/pads/pad-career-php-typescript-hero.avif",
       "directory": "public/images/assets/pads",
       "format": "avif",
-      "bytes": 116224,
+      "bytes": 64311,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/pads/pad-career-php-typescript-hero.avif when a hero visual needs a stable tracked asset."
@@ -12884,7 +12906,7 @@
       "path": "/public/images/assets/pads/pad-uncle-ar-why-unclear-display.avif",
       "directory": "public/images/assets/pads",
       "format": "avif",
-      "bytes": 45384,
+      "bytes": 25096,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/pads/pad-uncle-ar-why-unclear-display.avif when a display visual needs a stable tracked asset."
@@ -13304,7 +13326,7 @@
       "path": "/public/images/assets/panels/panel-blue-sky-grey-moon-rose-display.avif",
       "directory": "public/images/assets/panels",
       "format": "avif",
-      "bytes": 26384,
+      "bytes": 14618,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/panels/panel-blue-sky-grey-moon-rose-display.avif when a display visual needs a stable tracked asset."
@@ -15722,7 +15744,7 @@
       "path": "/public/images/assets/primes/prime-boon-pi-bane-bone-board-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 73504,
+      "bytes": 40675,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-boon-pi-bane-bone-board-display.avif when a display visual needs a stable tracked asset."
@@ -16328,7 +16350,7 @@
       "path": "/public/images/assets/primes/prime-domain-stencil-upside-down-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 44533,
+      "bytes": 24552,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-domain-stencil-upside-down-display.avif when a display visual needs a stable tracked asset."
@@ -16944,7 +16966,7 @@
       "path": "/public/images/assets/primes/prime-like-i-am-wapboy-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 180917,
+      "bytes": 99970,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-like-i-am-wapboy-hero.avif when a hero visual needs a stable tracked asset."
@@ -17618,7 +17640,7 @@
       "path": "/public/images/assets/primes/prime-olympic-cycles-biphasic-display.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 30138,
+      "bytes": 16843,
       "role": "display",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-olympic-cycles-biphasic-display.avif when a display visual needs a stable tracked asset."
@@ -18180,7 +18202,7 @@
       "path": "/public/images/assets/primes/prime-pick-a-lens-kraft-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 98963,
+      "bytes": 54648,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-pick-a-lens-kraft-hero.avif when a hero visual needs a stable tracked asset."
@@ -19218,7 +19240,7 @@
       "path": "/public/images/assets/primes/prime-thirteen-page-arc-wap-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 108848,
+      "bytes": 60279,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-thirteen-page-arc-wap-hero.avif when a hero visual needs a stable tracked asset."
@@ -19416,7 +19438,7 @@
       "path": "/public/images/assets/primes/prime-web-apis-html-tags-storage-hero.avif",
       "directory": "public/images/assets/primes",
       "format": "avif",
-      "bytes": 219315,
+      "bytes": 121188,
       "role": "hero",
       "concepts": [],
       "swapHint": "Use /public/images/assets/primes/prime-web-apis-html-tags-storage-hero.avif when a hero visual needs a stable tracked asset."
@@ -19893,6 +19915,230 @@
       "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-character-lndr-rockgnome-study-thumb.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
     },
     {
+      "id": "rpg-egg-amber",
+      "title": "Rpg Egg Amber",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-amber-display.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 28564,
+      "role": "display",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-amber-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-egg-basalt",
+      "title": "Rpg Egg Basalt",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-basalt-display.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 30686,
+      "role": "display",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-basalt-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-egg-copper",
+      "title": "Rpg Egg Copper",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-copper-display.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 34572,
+      "role": "display",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-copper-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-egg-hat-grown",
+      "title": "Rpg Egg Hat Grown",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-hat-grown-display.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 33894,
+      "role": "display",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-hat-grown-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-egg-hat-kept-on",
+      "title": "Rpg Egg Hat Kept On",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-hat-kept-on-display.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 31962,
+      "role": "display",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-hat-kept-on-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-egg-hat-worn",
+      "title": "Rpg Egg Hat Worn",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-hat-worn-display.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 29412,
+      "role": "display",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-hat-worn-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-egg-jade",
+      "title": "Rpg Egg Jade",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-jade-display.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 35090,
+      "role": "display",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-jade-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-egg-lime-kiln",
+      "title": "Rpg Egg Lime Kiln",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-lime-kiln-display.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 25410,
+      "role": "display",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-lime-kiln-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-egg-lit-streets",
+      "title": "Rpg Egg Lit Streets",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-lit-streets-display.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 84580,
+      "role": "display",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-lit-streets-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-egg-lit-streets",
+      "title": "Rpg Egg Lit Streets",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-lit-streets-hero.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 313670,
+      "role": "hero",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-lit-streets-hero.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-egg-nacre",
+      "title": "Rpg Egg Nacre",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-nacre-display.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 23264,
+      "role": "display",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-nacre-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-egg-snail-porch",
+      "title": "Rpg Egg Snail Porch",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-snail-porch-display.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 26002,
+      "role": "display",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-snail-porch-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-egg-winter-shelf",
+      "title": "Rpg Egg Winter Shelf",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-winter-shelf-display.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 56622,
+      "role": "display",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-winter-shelf-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-egg-winter-shelf",
+      "title": "Rpg Egg Winter Shelf",
+      "path": "/public/images/assets/rpg-wednesday/rpg-egg-winter-shelf-hero.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 144630,
+      "role": "hero",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-egg-winter-shelf-hero.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
       "id": "rpg-item-boonhonk-blort-reactor",
       "title": "Rpg Item Boonhonk Blort Reactor",
       "path": "/public/images/assets/rpg-wednesday/rpg-item-boonhonk-blort-reactor-display.avif",
@@ -20102,7 +20348,7 @@
       "path": "/public/images/assets/rpg-wednesday/rpg-scene-wapboy-one-drop-prophecy-display.avif",
       "directory": "public/images/assets/rpg-wednesday",
       "format": "avif",
-      "bytes": 62891,
+      "bytes": 35021,
       "role": "display",
       "concepts": [
         "rpg-wednesday",
@@ -20287,6 +20533,38 @@
         "rpg"
       ],
       "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-wapboy-market-pie-balance-thumb.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-world-cookie-mountain",
+      "title": "Rpg World Cookie Mountain",
+      "path": "/public/images/assets/rpg-wednesday/rpg-world-cookie-mountain-display.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 40430,
+      "role": "display",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-world-cookie-mountain-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-world-cookie-pearls",
+      "title": "Rpg World Cookie Pearls",
+      "path": "/public/images/assets/rpg-wednesday/rpg-world-cookie-pearls-display.webp",
+      "directory": "public/images/assets/rpg-wednesday",
+      "format": "webp",
+      "bytes": 43634,
+      "role": "display",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/assets/rpg-wednesday/rpg-world-cookie-pearls-display.webp when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
     },
     {
       "id": "scheduler-clockwork",
@@ -21589,7 +21867,7 @@
       "path": "/public/images/home/luminous-geometry-study-0-display.avif",
       "directory": "public/images/home",
       "format": "avif",
-      "bytes": 40068,
+      "bytes": 22188,
       "role": "display",
       "concepts": [
         "home"
@@ -24948,7 +25226,7 @@
       "path": "/public/images/renders/2026-08-13-spw-fluid-study/boonhonk-attentional-fluid.avif",
       "directory": "public/images/renders/2026-08-13-spw-fluid-study",
       "format": "avif",
-      "bytes": 323680,
+      "bytes": 179005,
       "role": "render",
       "concepts": [],
       "swapHint": "Use /public/images/renders/2026-08-13-spw-fluid-study/boonhonk-attentional-fluid.avif when a render visual needs a stable tracked asset."
@@ -26480,6 +26758,22 @@
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/routes/recipes/traveling-pantry-machine-source-thumb.webp when a thumbnail visual needs a stable tracked asset."
+    },
+    {
+      "id": "rpg-egg-keeping",
+      "title": "Rpg Egg Keeping",
+      "path": "/public/images/routes/rpg-egg-keeping-og.jpg",
+      "directory": "public/images/routes",
+      "format": "jpg",
+      "bytes": 174888,
+      "role": "social-card",
+      "concepts": [
+        "rpg-wednesday",
+        "session-memory",
+        "character",
+        "rpg"
+      ],
+      "swapHint": "Use /public/images/routes/rpg-egg-keeping-og.jpg when a rpg-wednesday / session-memory / character / rpg visual needs a stable tracked asset."
     },
     {
       "id": "rpg-wednesday-shared-map",

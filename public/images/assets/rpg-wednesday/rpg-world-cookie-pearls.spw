@@ -1,0 +1,27 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "rpg-world-cookie-pearls"
+  title: "The row of pearls"
+  description: "A gingerbread cookie on a plate with a row of white and green pearls down its front and red sugar over its legs."
+  reads: "The row of pearls is what holds still."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  job: "8576e869"
+  collection: "Cookie Worlds, downloaded 2026-12-25"
+}
+
+^"usage"{
+  surface: "rpg_wednesday"
+  role: "pair-1-of-2"
+  route: ~"../../../../play/rpg-wednesday/world/index.html"
+  alt_text: "A gingerbread cookie on a plate with a row of white and green pearls down its front and red sugar over its legs."
+  dimensions: { width: 480, height: 637 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "480x637", formats: ["webp"] }]
+}

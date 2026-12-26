@@ -11,13 +11,14 @@
     page_role="design-reference"
     stylesheet_mode="scoped"
     route_family="editorial design systems"
-    related_routes="/design/logos/|/design/components/|/design/materials/|/design/"
+    related_routes="/design/logos/|/design/components/|/design/materials/|/design/|/play/rpg-wednesday/eggs/"
 ></spw-page>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <spw-site-head></spw-site-head>
     <link rel="stylesheet" href="/public/css/routes/regional-remixes.css">
+    <link rel="stylesheet" href="/public/css/routes/kept-rows.css">
 </head>
 <body data-spw-surface="website" data-spw-stylesheet-mode="scoped" data-spw-features="operators navigator" data-spw-route-family="editorial design systems" data-spw-page-family="spec" data-spw-page-role="design-reference" data-spw-page-seed="page_design_logos_dregg" data-spw-layout="wide" data-spw-context="analysis">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -35,6 +36,7 @@
                     <a class="spw-chip" data-spw-operator="frame" href="#dregg-materials">Materials</a>
                     <a class="spw-chip" data-spw-operator="frame" href="#dregg-worlds">Worlds</a>
                     <a class="spw-chip" data-spw-operator="frame" href="#dregg-reading">Compare the geometry</a>
+                    <a class="spw-chip" data-spw-operator="frame" href="#dregg-place">Step inside</a>
                 </nav>
             </section>
             <section class="spw-frame" data-spw-kind="frame" data-spw-region="cluster" id="dregg-materials" aria-labelledby="dregg-materials-title">
@@ -181,6 +183,35 @@
                     </article>
                 </div>
                 <p>For a page component, a shape can orient the eye before an action. The <a href="/design/components/#remix-edges">edge studies</a> test how much boundary a region can carry. The <a href="/design/components/#operator-intent-registry">operator registry</a> shows what the controls actually do.</p>
+            </section>
+            <section class="spw-frame kept-rows" data-spw-kind="frame" data-spw-region="read" id="dregg-place" aria-labelledby="dregg-place-title">
+                <header class="frame-heading">
+                    <a class="frame-sigil" href="#dregg-place" data-spw-operator="wonder">?place</a>
+                    <h2 id="dregg-place-title">A place the shape could hold</h2>
+                </header>
+                <div class="kept-pair">
+                    <figure>
+                        <img src="/public/images/assets/illustrations/dregg-world-egg-house-display.webp" width="720" height="900" alt="A tall scaled egg stands open beside a pond at night. Inside are stairs, kitchens, a tree and small dark figures at work, and one gold thread runs from room to room." loading="lazy" decoding="async">
+                    </figure>
+                    <div>
+                        <p data-spw-copy-unit="design.logos.dregg.place" data-spw-semantic-expression="dregg[peer]{mark ~> place}">Dregg is short for Dragon’s Egg. It belongs to the people building it. I have their mark on my desk and a habit of asking what else it could be.</p>
+                        <p>Logo play between neighbors goes like this. Keep the three bars, and hand them to a material that isn’t yours. If the bars are still there afterwards, you’ve learned what the mark is. If they’re gone, you’ve learned what was holding them up.</p>
+                        <p>Do that enough and the mark turns from a picture into a place. <a href="https://github.com/emberian/dregg">Dregg’s own front page</a> asks where a digital being would want to live. Here is what its answers look like with the lights on.</p>
+                        <dl class="kept-parts">
+                            <div><dt>Doors</dt><dd>In Dregg, nobody reaches in without a permission the owner handed over. In the egg, the handles are on the inside.</dd></div>
+                            <div><dt>Seals</dt><dd>Every change leaves a receipt. In the egg, every fork in a vein ends in a red seal.</dd></div>
+                            <div><dt>Guests</dt><dd>A stranger can check the past without living through it again. In the egg, that’s how a newcomer gets a room.</dd></div>
+                        </dl>
+                        <figure>
+                            <img src="/public/images/assets/illustrations/dregg-world-sealed-veins-display.webp" width="720" height="480" alt="A copper vein branches through a thin slice of clouded shell, and each branch ends in a small red disc." loading="lazy" decoding="async">
+                        </figure>
+                    </div>
+                </div>
+                <p>This is a neighbor’s reading. What Dregg is, its makers decide. If you make things too, bring a mark and we’ll swap.</p>
+                <nav class="frame-operators" aria-label="Nearby worlds">
+                    <a class="spw-chip" data-spw-operator="wonder" href="/play/rpg-wednesday/eggs/">?who_keeps_the_egg_warm</a>
+                    <a class="spw-chip" data-spw-operator="potential" href="/play/rpg-wednesday/world/#past-starlock">~past_starlock</a>
+                </nav>
             </section>
         </article>
     </main>

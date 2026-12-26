@@ -128,6 +128,7 @@ const KNOWN_ROUTE_LABELS = Object.freeze({
   '/play/rpg-wednesday/cast/': 'Town cast',
   '/play/rpg-wednesday/tropes/': 'Trope deck',
   '/play/rpg-wednesday/world/': 'Town world',
+  '/play/rpg-wednesday/eggs/': 'Egg keeping',
   '/privacy/': 'Privacy & local state',
   '/spw/': 'Spw',
   '/spw/why/': 'Why Spw',

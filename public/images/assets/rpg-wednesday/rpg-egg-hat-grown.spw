@@ -1,0 +1,27 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "rpg-egg-hat-grown"
+  title: "The hat, grown"
+  description: "A dark green egg with a cap of red crystals and a band of pale mineral fur, all of it grown from the shell."
+  reads: "The shell makes its own hat."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  job: "f8ef78ad"
+  collection: "Holiday Dragon Eggs, downloaded 2026-12-25"
+}
+
+^"usage"{
+  surface: "rpg_wednesday"
+  role: "strip-3-of-3"
+  route: ~"../../../../play/rpg-wednesday/eggs/index.html"
+  alt_text: "A dark green egg with a cap of red crystals and a band of pale mineral fur, all of it grown from the shell."
+  dimensions: { width: 480, height: 720 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "480x720", formats: ["webp"] }]
+}

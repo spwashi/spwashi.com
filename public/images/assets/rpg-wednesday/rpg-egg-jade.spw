@@ -1,0 +1,27 @@
+#>asset_metadata
+#:layer #!design
+
+^"spirit"{
+  name: "rpg-egg-jade"
+  title: "Jade family"
+  description: "A smooth green egg with pale blisters near its base, in a floppy red hat."
+  reads: "Same hat, same light, a different shell."
+}
+
+^"provenance"{
+  generator: "Midjourney"
+  job: "48d1c3e4"
+  collection: "Holiday Dragon Eggs, downloaded 2026-12-25"
+}
+
+^"usage"{
+  surface: "rpg_wednesday"
+  role: "family-plate"
+  route: ~"../../../../play/rpg-wednesday/eggs/index.html"
+  alt_text: "A smooth green egg with pale blisters near its base, in a floppy red hat."
+  dimensions: { width: 480, height: 720 }
+}
+
+^"optimization"{
+  variants: [{ tier: "display", size: "480x720", formats: ["webp"] }]
+}

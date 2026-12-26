@@ -1,6 +1,6 @@
 {
  "about": "Scans and renders a prompt can point at, each with an address an image model accepts. Written by scripts/generate-reference-shelf.mjs.",
- "count": 398,
+ "count": 415,
  "pieces": [
   {
    "id": "cutout-alphabet",
@@ -940,7 +940,7 @@
     "enter",
     "scope"
    ],
-   "home": "/design/folios/#folio-0927-08"
+   "home": "/about/#wonder-doors-title"
   },
   {
    "id": "folio-factshift-cabinet",
@@ -1213,7 +1213,7 @@
     "instrument",
     "sliders"
    ],
-   "home": "/design/folios/#folio-02"
+   "home": "/about/#wonder-doors-title"
   },
   {
    "id": "folio-honk-bane-bonk-boon-map",
@@ -1563,7 +1563,7 @@
     "publishing",
     "black"
    ],
-   "home": "/design/folios/#folio-09"
+   "home": "/design/folios/#wonder-doors-title"
   },
   {
    "id": "folio-operator-curriculum-teal",
@@ -1580,7 +1580,7 @@
     "teal",
     "lettering"
    ],
-   "home": "/about/#typography-register-title"
+   "home": "/about/colophon/#typography-register-title"
   },
   {
    "id": "folio-operator-ladder-boat-car",
@@ -1996,7 +1996,7 @@
     "hammock",
     "speech-bubbles"
    ],
-   "home": "/design/folios/october-2026/#folio-1020-02"
+   "home": "/design/folios/#wonder-doors-title"
   },
   {
    "id": "folio-we-need-new-infrastructure-boon",
@@ -2740,7 +2740,8 @@
     "kraft-key",
     "code-journey",
     "lore-land-sign"
-   ]
+   ],
+   "home": "/topics/software/codebase/#room-title"
   },
   {
    "id": "prime-new-friends-old-friends-lore-land",
@@ -4235,6 +4236,17 @@
    "home": "/tools/midjourney/?who=porter&amp;scene=A%20horn%20answers%20from%20across%20the%20field&amp;like=cutout-horn&amp;of=ground-wing-scales&amp;shape=3x2#packet"
   },
   {
+   "id": "dregg-world-sealed-veins",
+   "kind": "render",
+   "label": "A seal on every fork",
+   "file": "/public/images/assets/illustrations/dregg-world-sealed-veins-display.webp",
+   "thumb": "/public/images/assets/illustrations/dregg-world-sealed-veins-display.webp",
+   "width": 720,
+   "height": 480,
+   "words": "A copper vein branches through a thin slice of clouded shell, and each branch ends in a small red disc.",
+   "home": "/design/logos/dregg/#dregg-place-title"
+  },
+  {
    "id": "artifact-ovoid-monolith-study",
    "kind": "render",
    "label": "Artifact ovoid monolith study",
@@ -4606,7 +4618,7 @@
    "width": 1024,
    "height": 1024,
    "words": "A luminous pearl stands in teal mist while molten gold splashes upward into a crown.",
-   "home": "/about/#boonhonk-valence-study"
+   "home": "/boonhonk/#boonhonk-valence-study"
   },
   {
    "id": "boon-dough-pearl-skin",
@@ -4617,7 +4629,7 @@
    "width": 1024,
    "height": 1024,
    "words": "A pearl wrapped in translucent dumpling dough on a floured board, with a fine rain of flour above it.",
-   "home": "/recipes/#cuisine-taxonomy-title"
+   "home": "/recipes/box/#small-foods"
   },
   {
    "id": "region-cluster-spiral-cells",
@@ -4721,6 +4733,17 @@
    "home": "/design/logos/dregg/#creatures"
   },
   {
+   "id": "dregg-world-egg-house",
+   "kind": "render",
+   "label": "The egg as a house",
+   "file": "/public/images/assets/illustrations/dregg-world-egg-house-display.webp",
+   "thumb": "/public/images/assets/illustrations/dregg-world-egg-house-display.webp",
+   "width": 720,
+   "height": 900,
+   "words": "A tall scaled egg stands open beside a pond at night. Inside are stairs, kitchens, a tree and small dark figures at work, and one gold thread runs from room to room.",
+   "home": "/design/logos/dregg/#dregg-place-title"
+  },
+  {
    "id": "dregg-study-woven",
    "kind": "render",
    "label": "Woven cord",
@@ -4744,6 +4767,28 @@
     "scrap",
     "may-17"
    ]
+  },
+  {
+   "id": "about-practice-hero",
+   "kind": "render",
+   "label": "About practice hero",
+   "file": "/public/images/routes/about-practice-hero.webp",
+   "thumb": "/public/images/routes/about-practice-hero.webp",
+   "width": 1600,
+   "height": 960,
+   "words": "A hand-lettered paper cutout lying on overlapping sheets of green, blue and red seaweed paper. It reads: 1. Practice, 2. Operationalize, 3. Boon honk.",
+   "recipe": "overlapping translucent sheets of seaweed plastic, lime, hibiscus pink, sky blue and butter yellow, light passing through and making new colors where they cross, soft wrinkles at the edges, abstract, bright white behind, no objects"
+  },
+  {
+   "id": "rpg-egg-amber",
+   "kind": "render",
+   "label": "Amber family",
+   "file": "/public/images/assets/rpg-wednesday/rpg-egg-amber-display.webp",
+   "thumb": "/public/images/assets/rpg-wednesday/rpg-egg-amber-display.webp",
+   "width": 480,
+   "height": 720,
+   "words": "An orange egg of overlapping amber plates, lit from inside, in a dark red hat.",
+   "home": "/play/rpg-wednesday/eggs/#amber"
   },
   {
    "id": "panel-are-we-saying-the-same",
@@ -4777,6 +4822,17 @@
     "friction",
     "right-side"
    ]
+  },
+  {
+   "id": "rpg-egg-basalt",
+   "kind": "render",
+   "label": "Basalt family",
+   "file": "/public/images/assets/rpg-wednesday/rpg-egg-basalt-display.webp",
+   "thumb": "/public/images/assets/rpg-wednesday/rpg-egg-basalt-display.webp",
+   "width": 480,
+   "height": 720,
+   "words": "A black stone egg cracked into plates with moss between them, in a patched orange-red hat.",
+   "home": "/play/rpg-wednesday/eggs/#basalt"
   },
   {
    "id": "panel-blue-sky-grey-moon-rose",
@@ -4896,6 +4952,17 @@
    ]
   },
   {
+   "id": "rpg-egg-copper",
+   "kind": "render",
+   "label": "Copper family",
+   "file": "/public/images/assets/rpg-wednesday/rpg-egg-copper-display.webp",
+   "thumb": "/public/images/assets/rpg-wednesday/rpg-egg-copper-display.webp",
+   "width": 480,
+   "height": 720,
+   "words": "An egg of green and copper scales in a red hat with a wool brim.",
+   "home": "/play/rpg-wednesday/eggs/#copper"
+  },
+  {
    "id": "crew-gold-record",
    "kind": "render",
    "label": "Crew gold record",
@@ -4960,7 +5027,7 @@
     "collage",
     "teal"
    ],
-   "home": "/design/folios/october-2026/#panel-1022-00"
+   "home": "/about/#wonder-doors-title"
   },
   {
    "id": "fastener-study-acorn",
@@ -5274,6 +5341,17 @@
    ]
   },
   {
+   "id": "rpg-egg-jade",
+   "kind": "render",
+   "label": "Jade family",
+   "file": "/public/images/assets/rpg-wednesday/rpg-egg-jade-display.webp",
+   "thumb": "/public/images/assets/rpg-wednesday/rpg-egg-jade-display.webp",
+   "width": 480,
+   "height": 720,
+   "words": "A smooth green egg with pale blisters near its base, in a floppy red hat.",
+   "home": "/play/rpg-wednesday/eggs/#jade"
+  },
+  {
    "id": "scrap-lattice-towers-pencil",
    "kind": "scan",
    "label": "Lattice towers",
@@ -5300,6 +5378,17 @@
     "scrap",
     "line-face"
    ]
+  },
+  {
+   "id": "rpg-egg-lit-streets",
+   "kind": "render",
+   "label": "Lit streets",
+   "file": "/public/images/assets/rpg-wednesday/rpg-egg-lit-streets-hero.webp",
+   "thumb": "/public/images/assets/rpg-wednesday/rpg-egg-lit-streets-display.webp",
+   "width": 1536,
+   "height": 658,
+   "words": "A field cut open at sunrise. Eight teal eggs hang under the soil, each with a plant growing from its top, and small lights run along the roots below them.",
+   "home": "/play/rpg-wednesday/eggs/#egg-title"
   },
   {
    "id": "rpg-wapboy-market-pie-balance",
@@ -5330,6 +5419,17 @@
     "green"
    ],
    "home": "/design/folios/october-2026/#panel-1022-01"
+  },
+  {
+   "id": "rpg-egg-nacre",
+   "kind": "render",
+   "label": "Nacre family",
+   "file": "/public/images/assets/rpg-wednesday/rpg-egg-nacre-display.webp",
+   "thumb": "/public/images/assets/rpg-wednesday/rpg-egg-nacre-display.webp",
+   "width": 480,
+   "height": 720,
+   "words": "A pale egg of overlapping pearl shell, in a dark red hat with a thick wool brim.",
+   "home": "/play/rpg-wednesday/eggs/#nacre"
   },
   {
    "id": "panel-ochre-drawings-teal-curve",
@@ -5386,7 +5486,7 @@
    "file": "/public/images/assets/rpg-wednesday/rpg-scene-wapboy-one-drop-prophecy-hero.webp",
    "thumb": "/public/images/assets/rpg-wednesday/rpg-scene-wapboy-one-drop-prophecy-thumb.webp",
    "words": "A performer portraying WAPboy braces a huge berry pie on a metal tray while one red drop falls beneath it; inside the suspended drop, a jazz pianist performs among spilled pies.",
-   "home": "/play/rpg-wednesday/#wap-production-note-title"
+   "home": "/rpg/story/#wap-production-note-title"
   },
   {
    "id": "panel-pale-blue-cloud-drawings",
@@ -5878,7 +5978,8 @@
    "tags": [
     "scrap",
     "stick-figure"
-   ]
+   ],
+   "home": "/design/folios/#wonder-doors-title"
   },
   {
    "id": "worktable-sunday-plan-thanks-for-groceries",
@@ -5991,6 +6092,50 @@
    "home": "/design/folios/#panel-faces-fronts"
   },
   {
+   "id": "rpg-egg-hat-grown",
+   "kind": "render",
+   "label": "The hat, grown",
+   "file": "/public/images/assets/rpg-wednesday/rpg-egg-hat-grown-display.webp",
+   "thumb": "/public/images/assets/rpg-wednesday/rpg-egg-hat-grown-display.webp",
+   "width": 480,
+   "height": 720,
+   "words": "A dark green egg with a cap of red crystals and a band of pale mineral fur, all of it grown from the shell.",
+   "home": "/play/rpg-wednesday/eggs/#the-hat"
+  },
+  {
+   "id": "rpg-egg-hat-kept-on",
+   "kind": "render",
+   "label": "The hat, kept on",
+   "file": "/public/images/assets/rpg-wednesday/rpg-egg-hat-kept-on-display.webp",
+   "thumb": "/public/images/assets/rpg-wednesday/rpg-egg-hat-kept-on-display.webp",
+   "width": 480,
+   "height": 720,
+   "words": "A green egg in the same red wool. Along its edge the knitting has turned to red crystal set in the shell.",
+   "home": "/play/rpg-wednesday/eggs/#the-hat"
+  },
+  {
+   "id": "rpg-egg-hat-worn",
+   "kind": "render",
+   "label": "The hat, worn",
+   "file": "/public/images/assets/rpg-wednesday/rpg-egg-hat-worn-display.webp",
+   "thumb": "/public/images/assets/rpg-wednesday/rpg-egg-hat-worn-display.webp",
+   "width": 480,
+   "height": 720,
+   "words": "A dark egg with one button and an orange glow inside, in a red knitted hat by a window.",
+   "home": "/play/rpg-wednesday/eggs/#the-hat"
+  },
+  {
+   "id": "rpg-egg-lime-kiln",
+   "kind": "render",
+   "label": "The lime kiln",
+   "file": "/public/images/assets/rpg-wednesday/rpg-egg-lime-kiln-display.webp",
+   "thumb": "/public/images/assets/rpg-wednesday/rpg-egg-lime-kiln-display.webp",
+   "width": 720,
+   "height": 404,
+   "words": "Broken white eggshells stacked on a small brick kiln, with a bowl of white powder beside it and a plastered wall behind.",
+   "home": "/play/rpg-wednesday/eggs/#the-shell-after"
+  },
+  {
    "id": "scrap-prodigious-blueberry",
    "kind": "scan",
    "label": "The prodigious blueberry",
@@ -6011,7 +6156,51 @@
    "file": "/public/images/assets/rpg-wednesday/rpg-scene-library-provisional-drawer-hero.webp",
    "thumb": "/public/images/assets/rpg-wednesday/rpg-scene-library-provisional-drawer-thumb.webp",
    "words": "'l'n'd'r, a blue-grey clay-bodied figure with a pointed hat, slides a blank record card toward an open wooden drawer while a human librarian waits with a brass stamp among shelves and symbol-marked cabinets.",
-   "home": "/play/rpg-wednesday/#rpgw-library-build"
+   "home": "/play/rpg-wednesday/sessions/"
+  },
+  {
+   "id": "rpg-world-cookie-pearls",
+   "kind": "render",
+   "label": "The row of pearls",
+   "file": "/public/images/assets/rpg-wednesday/rpg-world-cookie-pearls-display.webp",
+   "thumb": "/public/images/assets/rpg-wednesday/rpg-world-cookie-pearls-display.webp",
+   "width": 480,
+   "height": 637,
+   "words": "A gingerbread cookie on a plate with a row of white and green pearls down its front and red sugar over its legs.",
+   "home": "/play/rpg-wednesday/world/#past-starlock"
+  },
+  {
+   "id": "rpg-world-cookie-mountain",
+   "kind": "render",
+   "label": "The same row, as a mountain",
+   "file": "/public/images/assets/rpg-wednesday/rpg-world-cookie-mountain-display.webp",
+   "thumb": "/public/images/assets/rpg-wednesday/rpg-world-cookie-mountain-display.webp",
+   "width": 480,
+   "height": 637,
+   "words": "A frosting mountain under a pink sky with the same row of white and green pearls down its face and red sprinkles heaped at its foot.",
+   "home": "/play/rpg-wednesday/world/#past-starlock"
+  },
+  {
+   "id": "rpg-egg-snail-porch",
+   "kind": "render",
+   "label": "The snail’s porch",
+   "file": "/public/images/assets/rpg-wednesday/rpg-egg-snail-porch-display.webp",
+   "thumb": "/public/images/assets/rpg-wednesday/rpg-egg-snail-porch-display.webp",
+   "width": 720,
+   "height": 404,
+   "words": "A snail climbs into half of a broken eggshell with a small red door in its back wall.",
+   "home": "/play/rpg-wednesday/eggs/#the-shell-after"
+  },
+  {
+   "id": "rpg-egg-winter-shelf",
+   "kind": "render",
+   "label": "The winter shelf",
+   "file": "/public/images/assets/rpg-wednesday/rpg-egg-winter-shelf-hero.webp",
+   "thumb": "/public/images/assets/rpg-wednesday/rpg-egg-winter-shelf-display.webp",
+   "width": 1280,
+   "height": 853,
+   "words": "Eight glowing eggs on a winter shelf between lanterns. Six have a dragon's head resting on top, one has a tall brown hat, and the one at the front left has a red knitted hat with a bobble.",
+   "home": "/play/rpg-wednesday/eggs/#the-hat"
   },
   {
    "id": "panel-two-moons-stepped-violet",
