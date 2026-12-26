@@ -58,8 +58,10 @@ export function classifyImageSource(src = '') {
 function markImage(img, marks) {
   if (marks.has(img)) return;
   // A held cauldron ingredient draws its own labelled mark beside a 28px thumb;
-  // a second, anchored mark would cover the scan.
-  if (img.closest('.site-footer__cauldron-ingredients')) return;
+  // a second, anchored mark would cover the scan. A strip on tour says render
+  // or scan in each caption, and a mark left on a place there would name the
+  // next picture wrongly.
+  if (img.closest('.site-footer__cauldron-ingredients, [data-image-tour-state]:not([data-image-tour-state="failed"])')) return;
   const rule = classifyImageSource(img.getAttribute('src') || '');
   if (!rule) return;
   const anchor = `--spw-provenance-${++counter}`;

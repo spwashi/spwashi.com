@@ -28,6 +28,22 @@ const RECENT_DAYS = 21;
 const SKIP_ROUTES = [/^design\/catalog\//, /^design\/experiments\//, /^_partials\//, /^dist/, /^node_modules\//, /^offline\//];
 const SKIP_IMAGES = [/\/logo\//, /\/icon/, /favicon/, /app-icon/, /\.svg$/i];
 const SHOWCASE_ROUTES = new Set(['/', '/now/']);
+/**
+ * Rooms that keep enough to fill a strip, and what to call each one after "Five
+ * from". Components is left out: it keeps empty frames, and in a strip those
+ * read as missing pictures.
+ */
+const ROOMS = {
+  '/design/folios/october-2026/': 'the October drop',
+  '/design/folios/': 'the folio shelf',
+  '/design/materials/': 'the materials',
+  '/design/logos/': 'the marks',
+  '/design/logos/dregg/': 'the Dregg forms',
+  '/newyear/': 'the New Year cutouts',
+  '/play/rpg-wednesday/eggs/': 'the dragon eggs',
+  '/tools/character-sheet/': 'the character sheet',
+  '/tools/midjourney/': 'the Midjourney bench',
+};
 
 const git = (args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 
@@ -38,9 +54,15 @@ function routeFor(file) {
 
 const baseOf = (src) => src.replace(/-(thumb|display|hero|full)(?=\.)/, '').replace(/\.(webp|avif|png|jpe?g)$/i, '');
 
-function attr(tag, name) {
-  return new RegExp(`\\b${name}="([^"]*)"`).exec(tag)?.[1] ?? '';
-}
+const ENTITIES = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ' };
+
+/** Page text as the browser reads it. A link left as it is spelled in the page (?a=1&amp;b=2) loses its second half. */
+export const plain = (text) => text.replace(/&(#\d+|\w+);/g, (whole, code) => (code[0] === '#' ? String.fromCodePoint(Number(code.slice(1))) : ENTITIES[code] ?? whole));
+
+const attr = (tag, name) => plain(new RegExp(`\\b${name}="([^"]*)"`).exec(tag)?.[1] ?? '');
+
+/** The title a page writes right after a picture, as the folio shelves do: <img> </picture> <span>No. 07 Title</span>. */
+const TITLE = /^<img\b[^>]*>\s*(?:<\/picture>)?\s*<span(?: class="folio-tile__label")?>(?:<span class="folio-tile__no">[^<]*<\/span>)?\s*([^<]+)<\/span>/;
 
 /** The note beside a picture says how it was made. The folder it sits in does not. */
 function kindFor(src) {
@@ -57,10 +79,10 @@ function thumbFor(src) {
   return candidate !== src && existsSync(path.join(ROOT, candidate)) ? candidate : src;
 }
 
-function labelFor(src, alt) {
-  const text = alt.replace(/\s+/g, ' ').trim();
+function labelFor(src, title, alt) {
+  const text = (title || alt).replace(/\s+/g, ' ').trim();
   if (text) return text.length > 72 ? `${text.slice(0, 71).trimEnd()}…` : text;
-  const stem = path.posix.basename(baseOf(src)).replace(/^(folio|panel)-/, '');
+  const stem = path.posix.basename(baseOf(src)).replace(/^(folio|panel|cutout|ground|material|texture|rpg)-/, '');
   return stem.replace(/[-_]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 }
 
@@ -115,7 +137,7 @@ export function buildTour() {
         src: thumbFor(src),
         width,
         height,
-        label: labelFor(src, attr(tag, 'alt')),
+        label: labelFor(src, plain(TITLE.exec(html.slice(match.index, match.index + 2000))?.[1] ?? ''), attr(tag, 'alt')),
         kind: kindFor(src),
         href,
         added: dates.get(src) || dates.get(thumbFor(src)) || '',
@@ -130,6 +152,7 @@ export function buildTour() {
   return {
     about: 'Pictures the public pages show, newest first, each with the page that keeps it. Written by scripts/generate-image-tour.mjs.',
     recentDays: RECENT_DAYS,
+    rooms: Object.entries(ROOMS).map(([route, name]) => ({ route, name })),
     count: pieces.length,
     pieces,
   };

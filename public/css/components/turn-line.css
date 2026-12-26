@@ -1,0 +1,54 @@
+/* turn-line.css — what is shown, and a button that names what comes next.
+
+   Both have a long drip.            [ Next: a river ]
+   Five from the October drop        [ Next: the dragon eggs ]
+
+   Under Home's pair (modules/home/study-turn.js) and under the day's strip of
+   pictures (modules/design/image-tour.js). The button is written hidden and
+   shown by its module, so the line keeps the button's height from the start
+   and a turn moves nothing below it. */
+
+.turn-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-block-size: 2.75rem;
+  font: 400 1rem/1.3 var(--site-editorial-font, Georgia, serif);
+}
+
+.turn-line > p {
+  margin: 0;
+  font: inherit;
+}
+
+.turn-line b {
+  color: var(--turn-line-ink, inherit);
+  font-weight: 500;
+}
+
+.turn-line > button:not([hidden]) {
+  flex: none;
+  min-block-size: 2.75rem;
+  margin: 0;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid color-mix(in oklab, currentColor 24%, transparent);
+  border-radius: 0.6rem;
+  background: var(--surface-strong, var(--surface, Canvas));
+  color: inherit;
+  font: 600 0.95rem/1.3 var(--font-body, inherit);
+  cursor: pointer;
+}
+
+.turn-line > button:hover {
+  border-color: currentColor;
+}
+
+.turn-line > button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.turn-line i {
+  font: italic 400 1.05rem/1.2 var(--site-editorial-font, Georgia, serif);
+}

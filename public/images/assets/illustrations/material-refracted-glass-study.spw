@@ -1,0 +1,22 @@
+#>asset_metadata
+#:layer #!materials
+
+^"spirit"{
+  whimsy_name: "material-refracted-glass-study"
+  description: "Teal glass turning around a pale center, with amber light caught along its edges."
+  visual_qualities: "one slow spiral, layered teal, amber refraction, fine ripples"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "responsive material specimen and style reference"
+  dimensions: { width: 512, height: 512 }
+  formats_available: ["avif", "webp"]
+  alt_text: "Teal glass turning in a spiral around a pale center, with amber light along its edges."
+}
+
+^"provenance"{
+  source: "workers/texture-website/assets/refracted-glass-style.jpg, generated after a Midjourney metallic fluid wave study from midjourney_session.zip, 0e033a96-2eab-47cd-89db-0b01eafc67d5_1"
+  record: ~"../../../../.spw/caches/texture-style-studies-2026-12.spw#studies"
+  note: "The tool was not written down. A new interpretation, not a scan or a seamless tile."
+}

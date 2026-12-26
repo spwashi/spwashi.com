@@ -26,6 +26,7 @@ export const MODULE_TEST_FILES = Object.freeze([
   'scripts/tests/canvas-accent-flow.test.mjs',
   'scripts/tests/page-length.test.mjs',
   'scripts/tests/wonder-doors.test.mjs',
+  'scripts/tests/home-studies.test.mjs',
   'scripts/tests/after-show.test.mjs',
   'scripts/tests/binary-files-stay-binary.test.mjs',
   'scripts/tests/specimens.test.mjs',

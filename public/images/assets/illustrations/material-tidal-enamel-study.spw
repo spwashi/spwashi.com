@@ -16,7 +16,7 @@
 }
 
 ^"provenance"{
-  maker: "OpenAI image generation"
+  generator: "OpenAI image generation"
   reference: "Midjourney enamelware and pie crust study from midjourney_session.zip, 304527d0-e1dd-4c92-8f11-2391b4f6b040_2"
   note: "A new interpretation, not a scan or a seamless tile."
 }

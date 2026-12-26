@@ -90,6 +90,7 @@ export const ROUTE_SCOPES: Readonly<Record<string, readonly string[]>> = Object.
     '/public/css/components/spw-paste.css',
     '/public/css/components/folio-day.css',
     '/public/css/components/folio-strip.css',
+        '/public/css/components/turn-line.css',
     '/public/css/components/spw-cms.css',
   ],
   membership: [],
@@ -97,6 +98,7 @@ export const ROUTE_SCOPES: Readonly<Record<string, readonly string[]>> = Object.
   now: [
     '/public/css/components/folio-day.css',
     '/public/css/components/folio-strip.css',
+        '/public/css/components/turn-line.css',
   ],
   offline: [],
   plans: [

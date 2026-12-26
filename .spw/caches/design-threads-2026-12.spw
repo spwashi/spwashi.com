@@ -30,6 +30,9 @@
 @topic_map_deck: ~"../../scripts/generate-topic-map.mjs"
 @framing_page: ~"../../workers/attention-productions/carry.mjs"
 @framing_style: ~"../../workers/attention-productions/assets/attention.css"
+@study_turn: ~"../../public/js/modules/home/study-turn.js"
+@image_tour: ~"../../public/js/modules/design/image-tour.js"
+@turn_line: ~"../../public/css/components/turn-line.css"
 @held_card: ~"../../public/js/interface/cauldron/held-card.js"
 @words_that_do: ~"./words-that-do-2026-12.spw"
 @finds_and_edges: ~"./finds-and-charged-edges-2026-12.spw"
@@ -86,6 +89,17 @@ contents = #[
     extend = `The frame's box is a strut that takes no shape from the shot, so a ratio never moves a word. Anything that would float over the frame or the words stands in the page instead. A guide that should stay out of a picture is hidden under data-still.`
     judge = `workers/attention-productions/test/framing.test.mjs, then a finger: drag the ring, the lamp and the bar on a phone and see the page hold still`
     next = `a crop that slides to follow the focus, as an editor would place it; and spwashi.com/topics/film/crew/ linking a shot with its phone crop drawn`
+  }
+  art_by_hand = {
+    state = `Built 2026-12-26. Two places where the art goes by when someone asks. Under the name on Home a painting stands beside a material: the line under them says what both have, and the button names what the next two share. Eight pairs, dealt by the day; /?both=a+spiral opens on one. On Home and on /now/ the day's five pictures have a button too, and it names the room the next five come from. Nine rooms, then today again; a room met twice shows five others.`
+    open_first = #[ @study_turn, @image_tour, @turn_line ]
+    extend = #[
+      `A pair is one line in index.html, in the template beside the two cards: a word, a painting from the folios, a material from texture.website. Look at both pictures first, and keep the word a person would say while pointing at them.`,
+      `A room is one line in ROOMS, in scripts/generate-image-tour.mjs: its page, and its name as it reads after "Five from". It needs five pictures. Then npm run image:tour.`,
+    ]
+    judge = `scripts/tests/home-studies.test.mjs and image-tour.test.mjs hold every name, link and picture to the page it came from`
+    next = `the folio shelf's own page could turn the same way, one painting at a time`
+    waits = `the creator's eye on the eight words, on which painting stands with which material, and on the nine names`
   }
   rooms = {
     state = `Twenty-two rooms opened on 2026-12-24, Software and Recipes last. The counts are kept in the convention.`

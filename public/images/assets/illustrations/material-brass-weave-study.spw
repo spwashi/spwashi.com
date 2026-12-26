@@ -1,0 +1,27 @@
+#>asset_metadata
+#:layer #!materials
+
+^"spirit"{
+  whimsy_name: "material-brass-weave-study"
+  description: "Moss and indigo cloth with a vein of brass thread running across it."
+  visual_qualities: "tight weave, aged brass thread, moss, indigo, one long diagonal"
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "responsive material specimen and style reference"
+  dimensions: { width: 512, height: 512 }
+  formats_available: ["avif", "webp"]
+  alt_text: "Moss and indigo cloth with a vein of brass thread running across it."
+}
+
+^"optimization"{
+  tool: "scripts/optimize-image-asset.mjs, from workers/texture-website/assets/brass-weave-style.jpg at 768px"
+  display_quality: "stepped down to AVIF 42 and WebP 54; the cloth is all fine thread, and 58 KiB still holds it"
+}
+
+^"provenance"{
+  source: "workers/texture-website/assets/brass-weave-style.jpg, generated after a Midjourney brocade and bakelite study from midjourney_session.zip, fac8deaa-c42c-4ecc-af80-ccb265a9e0f0_0"
+  record: ~"../../../../.spw/caches/texture-style-studies-2026-12.spw#studies"
+  note: "The tool was not written down. A new interpretation, not a scan or a seamless tile."
+}

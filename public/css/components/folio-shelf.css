@@ -684,3 +684,10 @@
   inline-size: 100%;
   block-size: auto;
 }
+
+/* A link to one painting, from Home's pairs or the day's tour, finds it among
+   the others. */
+.panel-face:target img {
+  outline: 3px solid var(--op-value-color, currentColor);
+  outline-offset: 3px;
+}

@@ -16,7 +16,7 @@
 }
 
 ^"provenance"{
-  maker: "OpenAI image generation"
+  generator: "OpenAI image generation"
   reference: "Midjourney ink bloom study from midjourney_session.zip, 562e48cd-f708-4338-b4f4-f99a8c7941af_0"
   note: "A new interpretation, not a scan or a seamless tile."
 }

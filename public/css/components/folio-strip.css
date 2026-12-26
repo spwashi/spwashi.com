@@ -80,8 +80,9 @@
 }
 
 /* A touring strip changes its captions after the page is up. Every caption
-   takes the same number of lines, so the strip is as tall before as after. */
-.folio-strip__list[data-image-tour] a > span {
+   takes the same number of lines, so the strip is as tall before as after. The
+   original mark on a picture is a span too, and keeps its own size. */
+.folio-strip__list[data-image-tour] a > span:not(.spw-provenance-mark) {
   --tour-caption-lines: 5;
 
   display: -webkit-box;
@@ -92,7 +93,20 @@
 }
 
 @media (min-width: 60rem) {
-  .folio-strip__list[data-image-tour] a > span {
+  .folio-strip__list[data-image-tour] a > span:not(.spw-provenance-mark) {
     --tour-caption-lines: 3;
+  }
+}
+
+/* On a phone some rooms' names are too long to stand beside the button that
+   names the next, so the words stand above it, and the height is the same for
+   every room. */
+@container spw-frame (max-width: 30rem) {
+  .folio-strip__list + .turn-line {
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    gap: 0.25rem;
+    min-block-size: calc(2.75rem + 1lh + 0.25rem);
   }
 }

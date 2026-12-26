@@ -239,13 +239,16 @@ export const FEATURE_DEFS = [
     when: MOUNT_WHEN.VISIBLE,
     selector: '[data-image-tour]',
     rootMode: 'single',
-    describes: 'tour[image]{recent.rotate}<source> a day of pictures from across the site: the newest batch leads while it is recent and rotates by day, older work tours on quieter weeks, each picture linking to the page that keeps it',
+    describes: 'tour[image]{recent.rotate; room.next}<source> a day of pictures from across the site: the newest batch leads while it is recent and rotates by day, older work tours on quieter weeks, each picture linking to the page that keeps it; a button names the room the next five come from',
     updates: [
       'structural:data-image-tour-state',
+      'structural:hidden',
+      'structural:href',
+      'structural:src',
     ],
     evaluates: ['surface'],
     timingArc: 'visible-feature',
-    effectScope: ['local-dom', 'element-state', 'network'],
+    effectScope: ['local-dom', 'element-state', 'listeners', 'network'],
     load: () => import('../../modules/design/image-tour.js'),
   },
   {
@@ -667,6 +670,27 @@ export const FEATURE_DEFS = [
     timingArc: 'visible-feature',
     effectScope: ['local-dom', 'element-state', 'listeners', 'network'],
     load: () => import('../../modules/home/door-turn.js'),
+  },
+  {
+    id: 'study-turn',
+    layer: MODULE_LAYERS.FEATURE,
+    // immediate: an address may ask for a pair, and the pair is on the first
+    // screen. The button and its stand-ins wait for a pause.
+    when: MOUNT_WHEN.IMMEDIATE,
+    route: 'home',
+    selector: '.home-opening-studies',
+    rootMode: 'single',
+    describes: 'pair[both]{turn; look}<painting material> two pictures that share something; a button names what the next two share, and the day deals the order',
+    updates: [
+      'structural:hidden',
+      'structural:href',
+      'structural:src',
+      'structural:alt',
+    ],
+    evaluates: [],
+    timingArc: 'visible-feature',
+    effectScope: ['local-dom', 'element-state', 'listeners', 'network'],
+    load: () => import('../../modules/home/study-turn.js'),
   },
   {
     id: 'topic-map',

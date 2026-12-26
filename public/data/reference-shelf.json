@@ -1,6 +1,6 @@
 {
  "about": "Scans and renders a prompt can point at, each with an address an image model accepts. Written by scripts/generate-reference-shelf.mjs.",
- "count": 417,
+ "count": 419,
  "pieces": [
   {
    "id": "cutout-alphabet",
@@ -53,7 +53,7 @@
    "width": 677,
    "height": 700,
    "words": "A boat with one flag, drawn on lined paper",
-   "home": "/tools/midjourney/?who=boof&amp;scene=The%20last%20ferry%20crosses%20with%20a%20lamp&amp;like=cutout-boat&amp;of=ground-seaweed-sheets&amp;shape=16x9#packet"
+   "home": "/tools/midjourney/?who=boof&scene=The%20last%20ferry%20crosses%20with%20a%20lamp&like=cutout-boat&of=ground-seaweed-sheets&shape=16x9#packet"
   },
   {
    "id": "cutout-braces",
@@ -118,7 +118,7 @@
    "width": 661,
    "height": 699,
    "words": "Four dominoes in a frame, braced to 1600",
-   "home": "/tools/midjourney/?scene=Two%20neighbors%20play%20dominoes%20by%20the%20window&amp;like=cutout-dominoes&amp;of=ground-pine-resin&amp;shape=1x1#packet"
+   "home": "/tools/midjourney/?scene=Two%20neighbors%20play%20dominoes%20by%20the%20window&like=cutout-dominoes&of=ground-pine-resin&shape=1x1#packet"
   },
   {
    "id": "cutout-every-day",
@@ -140,7 +140,7 @@
    "width": 436,
    "height": 640,
    "words": "Faucet, with one drop leaving it",
-   "home": "/tools/midjourney/?scene=A%20tap%20runs%20until%20the%20jar%20is%20full&amp;like=cutout-faucet&amp;of=ground-amber-syrup#packet"
+   "home": "/tools/midjourney/?scene=A%20tap%20runs%20until%20the%20jar%20is%20full&like=cutout-faucet&of=ground-amber-syrup#packet"
   },
   {
    "id": "cutout-feedback",
@@ -195,7 +195,7 @@
    "width": 720,
    "height": 504,
    "words": "A kraft paper clown horn",
-   "home": "/tools/midjourney/?who=porter&amp;scene=A%20horn%20answers%20from%20across%20the%20field&amp;like=cutout-horn&amp;of=ground-wing-scales&amp;shape=3x2#packet"
+   "home": "/tools/midjourney/?who=porter&scene=A%20horn%20answers%20from%20across%20the%20field&like=cutout-horn&of=ground-wing-scales&shape=3x2#packet"
   },
   {
    "id": "cutout-how-water-works",
@@ -3926,7 +3926,7 @@
    "height": 640,
    "words": "Light slowed down until it can be kept.",
    "recipe": "abstract glowing amber syrup seen from above, slow bright caustic lines and a few trapped bubbles, honey gold to deep orange, flat even field, macro, no objects",
-   "home": "/tools/midjourney/?scene=A%20tap%20runs%20until%20the%20jar%20is%20full&amp;like=cutout-faucet&amp;of=ground-amber-syrup#packet"
+   "home": "/tools/midjourney/?scene=A%20tap%20runs%20until%20the%20jar%20is%20full&like=cutout-faucet&of=ground-amber-syrup#packet"
   },
   {
    "id": "ground-cell-rain",
@@ -4144,7 +4144,7 @@
    "height": 640,
    "words": "Moves first, hardens later.",
    "recipe": "seamless macro texture of fresh pine resin running and hardening over a wound, glossy amber drips caught mid flow, sharp highlights, orange and honey, bright light",
-   "home": "/tools/midjourney/?scene=Two%20neighbors%20play%20dominoes%20by%20the%20window&amp;like=cutout-dominoes&amp;of=ground-pine-resin&amp;shape=1x1#packet"
+   "home": "/tools/midjourney/?scene=Two%20neighbors%20play%20dominoes%20by%20the%20window&like=cutout-dominoes&of=ground-pine-resin&shape=1x1#packet"
   },
   {
    "id": "ground-raw-silk",
@@ -4178,7 +4178,7 @@
    "height": 359,
    "words": "Thin sheets that overlap into new colors.",
    "recipe": "overlapping translucent sheets of seaweed plastic, lime, hibiscus pink, sky blue and butter yellow, light passing through and making new colors where they cross, soft wrinkles at the edges, abstract, bright white behind, no objects",
-   "home": "/tools/midjourney/?who=boof&amp;scene=The%20last%20ferry%20crosses%20with%20a%20lamp&amp;like=cutout-boat&amp;of=ground-seaweed-sheets&amp;shape=16x9#packet"
+   "home": "/tools/midjourney/?who=boof&scene=The%20last%20ferry%20crosses%20with%20a%20lamp&like=cutout-boat&of=ground-seaweed-sheets&shape=16x9#packet"
   },
   {
    "id": "ground-soil-threads",
@@ -4233,7 +4233,7 @@
    "height": 640,
    "words": "Color that comes from structure, not dye.",
    "recipe": "seamless macro texture of blue butterfly wing scales in neat rows, color shifting from violet to green with the angle of light, shimmering, bright",
-   "home": "/tools/midjourney/?who=porter&amp;scene=A%20horn%20answers%20from%20across%20the%20field&amp;like=cutout-horn&amp;of=ground-wing-scales&amp;shape=3x2#packet"
+   "home": "/tools/midjourney/?who=porter&scene=A%20horn%20answers%20from%20across%20the%20field&like=cutout-horn&of=ground-wing-scales&shape=3x2#packet"
   },
   {
    "id": "dregg-world-sealed-veins",
@@ -4336,7 +4336,8 @@
     "arrival",
     "electrostatics",
     "reference"
-   ]
+   ],
+   "home": "/topics/#wonder-doors-title"
   },
   {
    "id": "dregg-study-circuit",
@@ -4493,7 +4494,7 @@
    "width": 640,
    "height": 630,
    "words": "Warm windows and branching roots fill a building shaped like the maze.",
-   "home": "/design/logos/dregg/#habitat"
+   "home": "/design/folios/#wonder-doors-title"
   },
   {
    "id": "research-question-horizon",
@@ -4525,8 +4526,18 @@
    ]
   },
   {
+   "id": "material-brass-weave-study",
+   "kind": "render",
+   "label": "Material brass weave study",
+   "file": "/public/images/assets/illustrations/material-brass-weave-study-display.webp",
+   "thumb": "/public/images/assets/illustrations/material-brass-weave-study-thumb.webp",
+   "width": 512,
+   "height": 512,
+   "words": "Moss and indigo cloth with a vein of brass thread running across it."
+  },
+  {
    "id": "material-plum-diffusion-study",
-   "kind": "picture",
+   "kind": "render",
    "label": "Material plum diffusion study",
    "file": "/public/images/assets/illustrations/material-plum-diffusion-study-display.webp",
    "thumb": "/public/images/assets/illustrations/material-plum-diffusion-study-thumb.webp",
@@ -4536,8 +4547,18 @@
    "home": "/tools/midjourney/#packet"
   },
   {
+   "id": "material-refracted-glass-study",
+   "kind": "render",
+   "label": "Material refracted glass study",
+   "file": "/public/images/assets/illustrations/material-refracted-glass-study-display.webp",
+   "thumb": "/public/images/assets/illustrations/material-refracted-glass-study-thumb.webp",
+   "width": 512,
+   "height": 512,
+   "words": "Teal glass turning in a spiral around a pale center, with amber light along its edges."
+  },
+  {
    "id": "material-tidal-enamel-study",
-   "kind": "picture",
+   "kind": "render",
    "label": "Material tidal enamel study",
    "file": "/public/images/assets/illustrations/material-tidal-enamel-study-hero.webp",
    "thumb": "/public/images/assets/illustrations/material-tidal-enamel-study-display.webp",
@@ -4776,7 +4797,8 @@
    "thumb": "/public/images/assets/rpg-wednesday/rpg-egg-seasons-display.webp",
    "width": 1456,
    "height": 816,
-   "words": "A dragon’s egg cut in half on cream paper. The shell is built up in layers, and between them run snow and rain, pink blossom, red berries, wheat and poppies. A small teal dragon sleeps in the middle. Two snails sit…"
+   "words": "A dragon’s egg cut in half on cream paper. The shell is built up in layers, and between them run snow and rain, pink blossom, red berries, wheat and poppies. A small teal dragon sleeps in the middle. Two snails sit…",
+   "home": "/play/rpg-wednesday/keepers/#grow-a-layer"
   },
   {
    "id": "about-practice-hero",
@@ -4842,7 +4864,7 @@
    "width": 480,
    "height": 720,
    "words": "A black stone egg cracked into plates with moss between them, in a patched orange-red hat.",
-   "home": "/play/rpg-wednesday/eggs/#basalt"
+   "home": "/play/#wonder-doors-title"
   },
   {
    "id": "panel-blue-sky-grey-moon-rose",
@@ -4857,7 +4879,7 @@
     "panel",
     "moon"
    ],
-   "home": "/design/folios/#panel-faces-backs"
+   "home": "/design/folios/#panel-blue-sky-grey-moon-rose"
   },
   {
    "id": "bone",
@@ -5002,7 +5024,7 @@
     "panel",
     "orb"
    ],
-   "home": "/design/folios/#panel-faces-backs"
+   "home": "/design/folios/#panel-dark-orb-two-pink-dots"
   },
   {
    "id": "panel-ember-figure-glyph",
@@ -5018,7 +5040,7 @@
     "ember",
     "glyph"
    ],
-   "home": "/design/folios/#panel-faces-fronts"
+   "home": "/design/folios/#panel-ember-figure-glyph"
   },
   {
    "id": "panel-eye-teal-tear-dress-form",
@@ -5207,7 +5229,7 @@
     "column",
     "count"
    ],
-   "home": "/design/folios/#panel-faces-backs"
+   "home": "/design/folios/#panel-five-columns-beads-boxes"
   },
   {
    "id": "worktable-folio-on-plan",
@@ -5255,7 +5277,7 @@
     "glyph",
     "plume"
    ],
-   "home": "/design/folios/#panel-faces-backs"
+   "home": "/design/folios/#panel-gold-glyph-blocks-pink-plume"
   },
   {
    "id": "panel-grey-river-dark-hill",
@@ -5271,7 +5293,7 @@
     "river",
     "hill"
    ],
-   "home": "/design/folios/#panel-faces-backs"
+   "home": "/design/folios/#panel-grey-river-dark-hill"
   },
   {
    "id": "worktable-grocery-smoked-salmon",
@@ -5331,7 +5353,7 @@
     "panel",
     "comet"
    ],
-   "home": "/design/folios/#panel-faces-fronts"
+   "home": "/design/folios/#panel-hatched-green-comet"
   },
   {
    "id": "honk",
@@ -5398,7 +5420,7 @@
    "width": 1536,
    "height": 658,
    "words": "A field cut open at sunrise. Eight teal eggs hang under the soil, each with a plant growing from its top, and small lights run along the roots below them.",
-   "home": "/play/rpg-wednesday/eggs/#egg-title"
+   "home": "/play/#wonder-doors-title"
   },
   {
    "id": "rpg-wapboy-market-pie-balance",
@@ -5454,7 +5476,7 @@
     "panel",
     "curve"
    ],
-   "home": "/design/folios/#panel-faces-fronts"
+   "home": "/design/folios/#panel-ochre-drawings-teal-curve"
   },
   {
    "id": "panel-ochre-map-gold-hashes",
@@ -5470,7 +5492,7 @@
     "map",
     "hash"
    ],
-   "home": "/design/folios/#panel-faces-backs"
+   "home": "/design/folios/#panel-ochre-map-gold-hashes"
   },
   {
    "id": "panel-october-09-monday-cups",
@@ -5487,7 +5509,7 @@
     "monday",
     "cup"
    ],
-   "home": "/design/folios/#panel-faces-fronts"
+   "home": "/design/folios/#panel-october-09-monday-cups"
   },
   {
    "id": "rpg-scene-wapboy-one-drop-prophecy",
@@ -5506,7 +5528,8 @@
    "thumb": "/public/images/assets/rpg-wednesday/rpg-egg-five-floors-display.webp",
    "width": 960,
    "height": 1200,
-   "words": "A tall egg stands open at night between two trees and red mushrooms. Inside are five floors: a study, a hothouse with glowing lamps, a room with a fire and a water tank, a kitchen, and a front hall with a wooden door.…"
+   "words": "A tall egg stands open at night between two trees and red mushrooms. Inside are five floors: a study, a hothouse with glowing lamps, a room with a fire and a water tank, a kitchen, and a front hall with a wooden door.…",
+   "home": "/play/rpg-wednesday/keepers/#take-one-away"
   },
   {
    "id": "panel-pale-blue-cloud-drawings",
@@ -5521,7 +5544,7 @@
     "panel",
     "cloud"
    ],
-   "home": "/design/folios/#panel-faces-fronts"
+   "home": "/design/folios/#panel-pale-blue-cloud-drawings"
   },
   {
    "id": "panel-pale-moon-maroon",
@@ -5536,7 +5559,7 @@
     "panel",
     "moon"
    ],
-   "home": "/design/folios/#panel-faces-fronts"
+   "home": "/design/folios/#panel-pale-moon-maroon"
   },
   {
    "id": "worktable-panel-on-plan-a",
@@ -5605,7 +5628,7 @@
     "print",
     "digital"
    ],
-   "home": "/design/folios/#panel-faces-backs"
+   "home": "/design/folios/#panel-publishing-print-digital-2018"
   },
   {
    "id": "scrap-reaching-pencil-grove",
@@ -5652,7 +5675,7 @@
     "field",
     "drip"
    ],
-   "home": "/design/folios/#panel-faces-backs"
+   "home": "/design/folios/#panel-red-field-teal-drips"
   },
   {
    "id": "rhythm",
@@ -5685,7 +5708,7 @@
     "arch",
     "bulb"
    ],
-   "home": "/design/folios/#panel-faces-backs"
+   "home": "/design/folios/#panel-rose-arch-bulb-dome"
   },
   {
    "id": "panel-rose-moon-teal-surf",
@@ -5701,7 +5724,7 @@
     "moon",
     "surf"
    ],
-   "home": "/design/folios/#panel-faces-fronts"
+   "home": "/design/folios/#panel-rose-moon-teal-surf"
   },
   {
    "id": "rpg-character-lndr-rockgnome-study",
@@ -5757,7 +5780,7 @@
     "arc",
     "serpent"
    ],
-   "home": "/design/folios/#panel-faces-backs"
+   "home": "/design/folios/#panel-rust-arc-grey-serpent"
   },
   {
    "id": "set-courtroom",
@@ -6047,7 +6070,7 @@
     "moon",
     "drip"
    ],
-   "home": "/design/folios/#panel-faces-fronts"
+   "home": "/design/folios/#panel-teal-moon-white-drip"
   },
   {
    "id": "panel-teal-night-moon-three-stools",
@@ -6063,7 +6086,7 @@
     "moon",
     "night"
    ],
-   "home": "/design/folios/#panel-faces-backs"
+   "home": "/design/folios/#panel-teal-night-moon-three-stools"
   },
   {
    "id": "panel-teal-spheres-red-leaf",
@@ -6079,7 +6102,7 @@
     "sphere",
     "leaf"
    ],
-   "home": "/design/folios/#panel-faces-fronts"
+   "home": "/design/folios/#panel-teal-spheres-red-leaf"
   },
   {
    "id": "scrap-teal-spiral-blot",
@@ -6109,7 +6132,7 @@
     "spiral",
     "arch"
    ],
-   "home": "/design/folios/#panel-faces-fronts"
+   "home": "/design/folios/#panel-teal-spiral-arch"
   },
   {
    "id": "rpg-egg-hat-grown",
@@ -6142,7 +6165,7 @@
    "width": 480,
    "height": 720,
    "words": "A dark egg with one button and an orange glow inside, in a red knitted hat by a window.",
-   "home": "/play/rpg-wednesday/eggs/#the-hat"
+   "home": "/play/#wonder-doors-title"
   },
   {
    "id": "rpg-egg-lime-kiln",
@@ -6235,7 +6258,7 @@
     "panel",
     "moon"
    ],
-   "home": "/design/folios/#panel-faces-fronts"
+   "home": "/design/folios/#panel-two-moons-stepped-violet"
   },
   {
    "id": "panel-two-pale-moons-green-lozenge",
@@ -6322,7 +6345,7 @@
     "panel",
     "halo"
    ],
-   "home": "/design/folios/#panel-faces-fronts"
+   "home": "/design/folios/#panel-white-blot-red-halo"
   }
  ]
 }

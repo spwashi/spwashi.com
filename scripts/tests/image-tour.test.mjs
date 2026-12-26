@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
-import { tourForDay } from '../../public/js/modules/design/image-tour.js';
+import { tourForDay, walkForDay } from '../../public/js/modules/design/image-tour.js';
 
 const piece = (n, added, kind = 'scan') => ({ src: `/public/images/p${n}.webp`, width: 200, height: 256, label: `Piece ${n}`, kind, href: `/design/folios/#p${n}`, added });
 const feed = {
@@ -48,4 +48,52 @@ test('the generated feed names a page for every picture and stays newest first',
   }
   const dates = tour.pieces.map((p) => p.added);
   assert.deepEqual(dates, [...dates].sort().reverse());
+});
+
+const pageFor = (href) => new URL(`../..${href.split(/[?#]/)[0]}index.html`, import.meta.url);
+const real = JSON.parse(readFileSync(new URL('../../public/data/image-tour.json', import.meta.url), 'utf8'));
+
+test('the button walks room by room, and the way around leads back to today', () => {
+  const day = new Date(2026, 11, 26);
+  const walk = walkForDay(real, day, { salt: 'home' });
+  const stops = real.rooms.length + 1;
+  assert.equal(walk(0).name, '');
+  assert.deepEqual(walk(0).pieces, tourForDay(real, day, { salt: 'home' }).pieces);
+  assert.deepEqual(walk(stops), walk(0));
+  const names = Array.from({ length: stops - 1 }, (_, i) => walk(i + 1).name);
+  assert.deepEqual([...names].sort(), real.rooms.map(({ name }) => name).sort(), 'every room comes once a lap');
+  for (let stop = 1; stop < stops; stop += 1) {
+    const { name, pieces } = walk(stop);
+    const { route } = real.rooms.find((room) => room.name === name);
+    assert.equal(new Set(pieces.map(({ src }) => src)).size, 5, name);
+    assert.ok(pieces.every(({ href }) => href.split(/[?#]/)[0] === route), `${name} shows only its own`);
+    assert.notDeepEqual(walk(stop + stops).pieces, pieces, `${name}, met again, shows others`);
+  }
+});
+
+test('a feed with no rooms still tours the day', () => {
+  const walk = walkForDay(feed, new Date(2026, 9, 5));
+  assert.deepEqual(walk(1), walk(0));
+});
+
+test('a room keeps enough to fill a strip, and its page is there', () => {
+  for (const { route, name } of real.rooms) {
+    assert.ok(existsSync(pageFor(route)), route);
+    assert.ok(real.pieces.filter(({ href }) => href.split(/[?#]/)[0] === route).length >= 5, `${name} is nearly empty`);
+  }
+});
+
+test('a link and a caption read as they do on the page', () => {
+  for (const { href, label } of real.pieces) {
+    assert.doesNotMatch(href + label, /&(?:amp|quot|#\d+);/, `${label}: ${href}`);
+  }
+  const lips = real.pieces.find(({ src }) => src.includes('pad-why-why-why-lips'));
+  assert.equal(lips.label, 'Why, why, why', 'the title on the shelf, not the name of the file');
+});
+
+test('a strip that turns has its line under it, written so the words can be changed in place', () => {
+  for (const page of ['index.html', 'now/index.html']) {
+    const html = readFileSync(new URL(`../../${page}`, import.meta.url), 'utf8');
+    assert.match(html, /data-image-tour[\s\S]*?<\/ol>\s*<div class="turn-line"><p>[^<]+<b>[^<]+<\/b><\/p><button type="button" hidden>Next: <i>[^<]+<\/i><\/button><\/div>/, page);
+  }
 });

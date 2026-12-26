@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T19:29:57.125Z",
+  "generatedAt": "2026-12-26T21:52:56.036Z",
   "sourceRoot": "/public/images/",
-  "count": 2282,
+  "count": 2290,
   "concepts": [
     "about",
     "algorithm",
@@ -9424,6 +9424,50 @@
       "swapHint": "Use /public/images/assets/illustrations/lore-seed-pod-nebula-thumb.webp when a library / worldbuilding visual needs a stable tracked asset."
     },
     {
+      "id": "material-brass-weave-study",
+      "title": "Material Brass Weave Study",
+      "path": "/public/images/assets/illustrations/material-brass-weave-study-display.avif",
+      "directory": "public/images/assets/illustrations",
+      "format": "avif",
+      "bytes": 58381,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/material-brass-weave-study-display.avif when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "material-brass-weave-study",
+      "title": "Material Brass Weave Study",
+      "path": "/public/images/assets/illustrations/material-brass-weave-study-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 78078,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/material-brass-weave-study-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "material-brass-weave-study",
+      "title": "Material Brass Weave Study",
+      "path": "/public/images/assets/illustrations/material-brass-weave-study-thumb.avif",
+      "directory": "public/images/assets/illustrations",
+      "format": "avif",
+      "bytes": 8344,
+      "role": "thumbnail",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/material-brass-weave-study-thumb.avif when a thumbnail visual needs a stable tracked asset."
+    },
+    {
+      "id": "material-brass-weave-study",
+      "title": "Material Brass Weave Study",
+      "path": "/public/images/assets/illustrations/material-brass-weave-study-thumb.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 14968,
+      "role": "thumbnail",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/material-brass-weave-study-thumb.webp when a thumbnail visual needs a stable tracked asset."
+    },
+    {
       "id": "material-plum-diffusion-study",
       "title": "Material Plum Diffusion Study",
       "path": "/public/images/assets/illustrations/material-plum-diffusion-study-display.webp",
@@ -9444,6 +9488,50 @@
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/illustrations/material-plum-diffusion-study-thumb.webp when a thumbnail visual needs a stable tracked asset."
+    },
+    {
+      "id": "material-refracted-glass-study",
+      "title": "Material Refracted Glass Study",
+      "path": "/public/images/assets/illustrations/material-refracted-glass-study-display.avif",
+      "directory": "public/images/assets/illustrations",
+      "format": "avif",
+      "bytes": 45187,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/material-refracted-glass-study-display.avif when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "material-refracted-glass-study",
+      "title": "Material Refracted Glass Study",
+      "path": "/public/images/assets/illustrations/material-refracted-glass-study-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 40284,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/material-refracted-glass-study-display.webp when a display visual needs a stable tracked asset."
+    },
+    {
+      "id": "material-refracted-glass-study",
+      "title": "Material Refracted Glass Study",
+      "path": "/public/images/assets/illustrations/material-refracted-glass-study-thumb.avif",
+      "directory": "public/images/assets/illustrations",
+      "format": "avif",
+      "bytes": 5732,
+      "role": "thumbnail",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/material-refracted-glass-study-thumb.avif when a thumbnail visual needs a stable tracked asset."
+    },
+    {
+      "id": "material-refracted-glass-study",
+      "title": "Material Refracted Glass Study",
+      "path": "/public/images/assets/illustrations/material-refracted-glass-study-thumb.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 8206,
+      "role": "thumbnail",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/material-refracted-glass-study-thumb.webp when a thumbnail visual needs a stable tracked asset."
     },
     {
       "id": "material-tidal-enamel-study",
