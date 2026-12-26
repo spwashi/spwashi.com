@@ -16513,6 +16513,10 @@ html[data-spw-color-mode="dark"] :where(.spw-topic-popover, .spw-semantic-popove
 }
 
 :where(.page-index a) {
+  /* Once the page is awake an operator inks its handle. The words take the
+     ink; the box keeps the weight and the size it arrived with. */
+  --spw-operator-border: color-mix(in srgb, currentColor 24%, transparent);
+  --spw-operator-bg-soft: color-mix(in srgb, currentColor 4%, transparent);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -39730,7 +39734,7 @@ html[data-spw-dimensional-breadcrumbs="on"] .spw-spell-path .spw-spell-meaning {
   .spw-guide-chip,
   .persona-chip,
   [data-spw-handle="true"],
-  :where(a, button, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(:is(.site-header, body > header) nav a, .spw-section-handle-shell button)
+  :where(a, button, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(:is(.site-header, body > header) nav a, .page-index a, .spw-section-handle-shell button)
 ) {
   --handle-arrival-lift: 0px;
   --handle-arrival-opacity: 1;
@@ -39855,7 +39859,7 @@ html[data-spw-dimensional-breadcrumbs="on"] .spw-spell-path .spw-spell-meaning {
 :where(
   .syntax-token,
   .spw-delimiter,
-  :where(a, button, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(:is(.site-header, body > header) nav a, .spw-section-handle-shell button)
+  :where(a, button, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(:is(.site-header, body > header) nav a, .page-index a, .spw-section-handle-shell button)
 ):not(.spw-chip):not(.frame-sigil):not(.spec-pill):not(.spw-component-tag):not(.spw-guide-chip):not(:where(.header-brand > a)) {
   min-height: var(--handle-inline-tap, auto);
   padding-inline: var(--handle-pad-inline-inline);
@@ -40353,8 +40357,9 @@ html[data-spw-show-semantic-metadata="on"] :where(.frame-operators > *, .spec-st
    points at something primeable, so it wears the reference seam by default
    (dotted; dereferencing resolves it solid elsewhere). Reading stays calm -
    the seam is quieter than link styling and never changes layout. Header
-   navigation is chrome, not copy: its list items keep the shell's link box. */
-:where(p, li:not(:is(.site-header, body > header) nav li), dd, figcaption, [data-spw-textual-role="note"])
+   navigation and a page's own index are chrome, not copy: their list items
+   keep the link box they arrive in. */
+:where(p, li:not(:is(.site-header, body > header) nav li, .page-index li), dd, figcaption, [data-spw-textual-role="note"])
   :where(a, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(.spw-chip, .frame-sigil) {
   text-decoration-line: underline;
   text-decoration-style: dotted;

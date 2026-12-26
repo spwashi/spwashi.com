@@ -247,8 +247,9 @@
    points at something primeable, so it wears the reference seam by default
    (dotted; dereferencing resolves it solid elsewhere). Reading stays calm -
    the seam is quieter than link styling and never changes layout. Header
-   navigation is chrome, not copy: its list items keep the shell's link box. */
-:where(p, li:not(:is(.site-header, body > header) nav li), dd, figcaption, [data-spw-textual-role="note"])
+   navigation and a page's own index are chrome, not copy: their list items
+   keep the link box they arrive in. */
+:where(p, li:not(:is(.site-header, body > header) nav li, .page-index li), dd, figcaption, [data-spw-textual-role="note"])
   :where(a, span, strong, em, i, code, kbd, mark, small, time):where([data-spw-charge-key], [data-spw-inline-form], [data-spw-operator]):not(.spw-chip, .frame-sigil) {
   text-decoration-line: underline;
   text-decoration-style: dotted;
