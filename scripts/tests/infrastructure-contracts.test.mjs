@@ -73,6 +73,7 @@ import {
   foldChunkCycles,
   minifyPublicJsModuleSource,
   semanticPackIdForDefinition,
+  piecesToRename,
   rootAssetUrls,
 } from '../typed/build/index.mjs';
 
@@ -800,6 +801,16 @@ test('a module packed elsewhere still finds its data', () => {
   );
   const untouched = "new URL('/public/data/x.json', location.href)";
   assert.equal(from('site.js', untouched), untouched);
+});
+
+test('a piece that names a renamed script is renamed with it, and so is whatever names that piece', () => {
+  const pieces = new Map([
+    ['bus-aaaaaaaa.js', 'export const bus = 1;'],
+    ['room-cccccccc.js', 'const open = () => import("./lab-bbbbbbbb.js");'],
+    ['lab-bbbbbbbb.js', 'import{a}from"./site.js";import{bus}from"./bus-aaaaaaaa.js";'],
+  ]);
+  assert.deepEqual(piecesToRename(pieces, ['site.js']), ['lab-bbbbbbbb.js', 'room-cccccccc.js']);
+  assert.deepEqual(piecesToRename(pieces, []), [], 'nothing moves when nothing was renamed');
 });
 
 test('a pack keeps the modules that travel only with its entry', () => {

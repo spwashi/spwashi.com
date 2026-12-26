@@ -822,10 +822,37 @@ async function minifyPublicJsModules(
   return { files: jsFiles.length, beforeBytes, afterBytes, ms };
 }
 
+/**
+ * Which pieces are about to stop holding the bytes they were named for.
+ *
+ * The bundler names each piece by its contents, and the site script is renamed
+ * after that. A piece that imports it is then edited under a name that still
+ * vouches for the old bytes, so a cache can pair yesterday's piece with
+ * today's page, and the page runs the whole site twice. Whatever imports such
+ * a piece has to move with it.
+ */
+export function piecesToRename(pieces: ReadonlyMap<string, string>, renamed: Iterable<string>): string[] {
+  const moving = new Set(renamed);
+  const found = new Set<string>();
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const [name, code] of pieces) {
+      if (moving.has(name) || ![...moving].some((other) => code.includes(`./${other}`))) continue;
+      moving.add(name);
+      found.add(name);
+      grew = true;
+    }
+  }
+  return [...found].sort();
+}
+
+/** Any mention of a script that sits in public/js: from the root, or beside it. */
+const SCRIPT_MENTION_RE = /(\/public\/js\/|\.\/)([\w.-]+\.js)/g;
+
 async function hashAndRewritePublicAssets(
   outDir: string,
   options: { fingerprintAssets: boolean },
-  runtimeBundle: Pick<RuntimeBundleResult, 'boot' | 'modulePacks' | 'chunkCycles'>,
+  runtimeBundle: Pick<RuntimeBundleResult, 'boot' | 'emittedHrefs' | 'modulePacks' | 'chunkCycles'>,
 ): Promise<AssetManifest> {
   const assetMap: Record<string, string> = {};
   const chunkMap = new Map<string, string[]>();
@@ -890,6 +917,26 @@ async function hashAndRewritePublicAssets(
   }
 
   const activeRewrites = Object.entries(assetMap).filter(([original, hashed]) => original !== hashed);
+
+  // The pieces that name the site script take its stamp, so a name still means
+  // one set of bytes: lab-C3M_Avpl.js becomes lab-C3M_Avpl.6c81ce88fd.js.
+  const pieces = new Map<string, string>();
+  const movedPieces = new Map<string, string>();
+  const siteScript = path.posix.basename(assetMap['/public/js/site.js'] || 'site.js');
+  if (siteScript !== 'site.js') {
+    const stamp = siteScript.replace(/^site\.|\.js$/g, '');
+    for (const href of runtimeBundle.emittedHrefs) {
+      const name = path.posix.basename(href);
+      if (name !== 'site.js') pieces.set(name, await fs.readFile(path.join(jsRoot, name), 'utf8'));
+    }
+    for (const name of piecesToRename(pieces, ['site.js'])) {
+      const next = name.replace(/\.js$/, `.${stamp}.js`);
+      await fs.rename(path.join(jsRoot, name), path.join(jsRoot, next));
+      movedPieces.set(name, next);
+      assetMap[`/public/js/${name}`] = `/public/js/${next}`;
+    }
+  }
+
   if (activeRewrites.length > 0) {
     const workerPath = path.join(outDir, 'sw.js');
     const rewriteTargets = (await listFilesRecursive(outDir)).filter(
@@ -917,7 +964,15 @@ async function hashAndRewritePublicAssets(
             output = output.replaceAll(`./${originalBase}`, `./${hashedBase}`);
           }
         }
+        if (movedPieces.size) {
+          output = output.replace(SCRIPT_MENTION_RE, (mention, lead, name) => (
+            movedPieces.has(name) ? `${lead}${movedPieces.get(name)}` : mention
+          ));
+        }
         if (output !== source) {
+          if (pieces.has(path.basename(file)) && path.dirname(file) === jsRoot) {
+            throw new Error(`[build] ${path.basename(file)} was edited after it was named for its contents; a cache would keep the old one`);
+          }
           await fs.writeFile(file, output, 'utf8');
         }
       }
