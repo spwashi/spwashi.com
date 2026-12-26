@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fold the year · newyear.life</title>
-  <meta name="description" content="Write what you’re leaving and what you’re carrying. Fold it, and open it in March.">
+  <title>The year in twelve breaths · newyear.life</title>
+  <meta name="description" content="One breath for each month behind you, as long as its daylight. Then write what you’re leaving and carrying, fold it, and open it in March.">
   <meta name="theme-color" content="#0d1f22">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="canonical" href="https://newyear.life/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Fold the year">
-  <meta property="og:description" content="Write what you’re leaving and what you’re carrying. Fold it, and open it in March.">
+  <meta property="og:title" content="The year in twelve breaths">
+  <meta property="og:description" content="One breath for each month behind you, as long as its daylight. Then write what you’re leaving and carrying, fold it, and open it in March.">
   <meta property="og:url" content="https://newyear.life/">
   <meta property="og:image" content="https://newyear.life/share.jpg?v=2026-11-28">
   <meta property="og:image:alt" content="A paper card open at its fold, with rows of small gold marks lined up between its two faces.">
@@ -23,14 +23,14 @@
 <body>
   <main>
     <header>
-      <h1>Fold the year</h1>
-      <p>Write on both sides. Fold it, and open it in March.</p>
+      <h1 id="heading">The year in twelve breaths</h1>
+      <p id="lede">Hold, and the sun comes up while you breathe in. Let go, and it sets.</p>
     </header>
 
-    <form id="card" class="card" data-state="open" autocomplete="off">
+    <form id="card" class="card" data-state="breathing" autocomplete="off">
       <div class="stage">
         <div id="faces" class="faces">
-          <p class="face face--left">
+          <p class="face face--left" id="left">
             <label for="leaving">What I’m leaving</label>
             <textarea id="leaving" maxlength="280" rows="5"></textarea>
           </p>
@@ -39,13 +39,27 @@
             <label for="carrying">What I’m carrying</label>
             <textarea id="carrying" maxlength="280" rows="5"></textarea>
           </p>
+          <!-- sky: printed by carry.mjs -->
+      <div id="sky" class="sky january" aria-hidden="true"><div class="window"><svg viewBox="60 -36 280 190" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="light" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#061417" stop-opacity="0.94"/><stop offset="1" stop-color="#061417" stop-opacity="0.95"/></radialGradient><radialGradient id="glow" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#ffd98f" stop-opacity="0.75"/><stop offset="1" stop-color="#ffd98f" stop-opacity="0"/></radialGradient></defs><rect x="-60" y="-120" width="520" height="360" fill="url(#light)"/><g id="paths"><path pathLength="1" stroke-dashoffset="1" data-half="76.4" data-high="41" d="M123.6 118A76.4 41 0 0 1 276.4 118"/><path pathLength="1" stroke-dashoffset="1" data-half="86.2" data-high="55" d="M113.8 118A86.2 55 0 0 1 286.2 118"/><path pathLength="1" stroke-dashoffset="1" data-half="96.5" data-high="70" d="M103.5 118A96.5 70 0 0 1 296.5 118"/><path pathLength="1" stroke-dashoffset="1" data-half="107.8" data-high="87" d="M92.2 118A107.8 87 0 0 1 307.8 118"/><path pathLength="1" stroke-dashoffset="1" data-half="116.8" data-high="99" d="M83.2 118A116.8 99 0 0 1 316.8 118"/><path pathLength="1" stroke-dashoffset="1" data-half="120.6" data-high="104" d="M79.4 118A120.6 104 0 0 1 320.6 118"/><path pathLength="1" stroke-dashoffset="1" data-half="116.9" data-high="99" d="M83.1 118A116.9 99 0 0 1 316.9 118"/><path pathLength="1" stroke-dashoffset="1" data-half="107.8" data-high="87" d="M92.2 118A107.8 87 0 0 1 307.8 118"/><path pathLength="1" stroke-dashoffset="1" data-half="96.7" data-high="71" d="M103.3 118A96.7 71 0 0 1 296.7 118"/><path pathLength="1" stroke-dashoffset="1" data-half="85.8" data-high="54" d="M114.2 118A85.8 54 0 0 1 285.8 118"/><path pathLength="1" stroke-dashoffset="1" data-half="76.3" data-high="41" d="M123.7 118A76.3 41 0 0 1 276.3 118"/><path pathLength="1" stroke-dashoffset="1" data-half="72.3" data-high="36" d="M127.7 118A72.3 36 0 0 1 272.3 118"/></g><circle id="halo" cx="100" cy="118" r="34" fill="url(#glow)" opacity="0.35"/><circle id="sun" cx="100" cy="118" r="8"/><rect x="-60" y="118" width="520" height="120" fill="#061417"/></svg></div></div>
+      <!-- /sky -->
+          <div id="asking" class="face face--right asking" aria-live="polite">
+            <p id="month" class="practice">The year behind you</p>
+            <p id="question" class="boon">One breath for each month.</p>
+            <p id="cue">June’s is long and December’s is short, like their days.</p>
+          </div>
         </div>
         <div id="cover" class="cover" hidden>
           <p>Open me<br><b id="when">March 20, 2027</b></p>
         </div>
       </div>
 
-      <div id="writing" class="acts">
+      <div id="breathing" class="acts">
+        <button class="main" type="button" id="breath">Hold to breathe in</button>
+        <button type="button" id="lead" aria-pressed="false">Lead me</button>
+        <button type="button" id="onward">Go to the card</button>
+        <button type="button" id="over" hidden>Breathe it again</button>
+      </div>
+      <div id="writing" class="acts" hidden>
         <label for="opens">Open it on <input type="date" id="opens" value="2027-03-20"></label>
         <button class="main" type="submit">Fold it</button>
       </div>
@@ -61,6 +75,14 @@
       <noscript><p>This page needs JavaScript to fold. Paper doesn’t.</p></noscript>
     </form>
 
+    <details class="asked">
+      <summary>The twelve questions</summary>
+      <!-- questions: printed by carry.mjs -->
+      <ol id="questions"><li data-slug="january" data-minutes="579"><b>January</b> <span>What did you finish?</span></li><li data-slug="february" data-minutes="653"><b>February</b> <span>What did you wait for?</span></li><li data-slug="march" data-minutes="731"><b>March</b> <span>What opened?</span></li><li data-slug="april" data-minutes="817"><b>April</b> <span>What did you make room for?</span></li><li data-slug="may" data-minutes="885"><b>May</b> <span>What did you carry, and who had the other end?</span></li><li data-slug="june" data-minutes="914"><b>June</b> <span>Who came?</span></li><li data-slug="july" data-minutes="886"><b>July</b> <span>Whose door did you knock on?</span></li><li data-slug="august" data-minutes="817"><b>August</b> <span>What did you give away?</span></li><li data-slug="september" data-minutes="733"><b>September</b> <span>Who made you welcome?</span></li><li data-slug="october" data-minutes="650"><b>October</b> <span>What did you put by?</span></li><li data-slug="november" data-minutes="578"><b>November</b> <span>Who took the extra chair?</span></li><li data-slug="december" data-minutes="548"><b>December</b> <span>What did you let go?</span></li></ol>
+      <!-- /questions -->
+      <p>Paper works too: one breath, one line. Or keep the answers in <a href="/summary/">twelve lines</a>.</p>
+    </details>
+
     <section class="words">
       <p>A cell can hold a charge because its two sides never touch. The thin wall between them is what lets it. A fold does that for a piece of paper.</p>
       <p>Your words are in the link and nowhere else, so anyone who has the link can read them. Lose the link and they’re gone.</p>
@@ -74,7 +96,7 @@
       <!-- /months -->
     </section>
     <!-- doors: printed by carry.mjs -->
-      <nav class="doors" aria-label="newyear.life"><a href="/" aria-current="page">Fold the year</a><a href="/year/">The year</a><a href="/table/">Set a table</a><a href="/summary/">Twelve lines</a><a href="/reasons/">Reasons</a><a href="/moved/">When you’ve had to move</a></nav>
+      <nav class="doors" aria-label="newyear.life"><a href="/" aria-current="page">Twelve breaths</a><a href="/#card">Fold the year</a><a href="/year/">The year</a><a href="/boon/">Pass one on</a><a href="/table/">Set a table</a><a href="/summary/">Twelve lines</a><a href="/reasons/">Reasons</a><a href="/between/">Between places</a></nav>
       <!-- /doors -->
     <footer>
       <a href="https://spwashi.com/newyear/">The year this came from</a>

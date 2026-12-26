@@ -1,0 +1,61 @@
+# Gift Relatives, 2026-12-25
+#
+# operation: cache | fixity: tending
+# What a gift on a TikTok live is related to: older customs of giving to whoever is performing, and what studies found about gifts that get passed on.
+
+#>gift_relatives_2026_12
+#:cache #!tiktok #!gift #!season
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@holiday: ~"./holiday-infrastructure-2026-09.spw"
+@streaming_rooms: ~"./streaming-attention-rooms-2026-11.spw"
+@newyear_rooms: ~"./newyear-life-rooms-2026-12.spw"
+
+operation = "cache"
+fixity = "tending"
+
+source = "creator, 2026-12-25: I appreciate TikTok and I am curious about learning its cultural relationships to gifting culture; workshopping a substrate for practicing gratitude and emanating wonder about boonspirit"
+
+expression = gift[room]{give;receive;name;pass}<bond>
+
+^"relatives"{
+  boundary = `These are relatives. The sources show customs that work alike, and do not show TikTok copying any one of them.`
+  korea = `Star balloons came to AfreecaTV in 2007: a paid picture, sent to a live broadcaster while everyone watches. https://creatrip.com/en/blog/11180`
+  china = `YY grew its gifts out of amateur singers performing live. The word for tipping online, dashang, is old: it named a reward handed down from a higher class to a lower one. https://www.theworldofchinese.com/2017/04/virtual-gifts/ and https://technode.com/2016/03/07/digital-tipping-economy-china/`
+  red_envelopes = `WeChat put the new year's red envelope into group chats in January 2014. The sender picks the total, chance splits it, and the group watches who got the most. https://en.wikipedia.org/wiki/WeChat_red_envelope`
+  japan = `Nagesen means thrown coins: the coin tossed into a shrine box or to a street performer. Live platforms use the same word for their gifts. https://streamscharts.com/news/japanese-livestreaming-spotlight`
+  nigeria = `At a Yoruba party the praise singer sings someone's name and history, and that person answers by spraying the singer with money. https://en.wikipedia.org/wiki/Money_spraying`
+}[reg=facet]
+
+^"shared_shape"{
+  shape = room[performer]{sing;give;name;answer}(everyone_watching)<bond>
+  naming = `The nearest relative is the praise singer. The giver is named out loud, in front of people, and the naming is part of what the gift is for.`
+  mauss = `Marcel Mauss, 1925: a gift carries three duties, to give, to receive and to give back. Refusing one refuses the bond. https://en.wikipedia.org/wiki/The_Gift_(essay)`
+  differs = `On a live, a company sells the gift and keeps a share, a clock can run on it, and the total is on the screen.`
+}[reg=facet]
+
+^"what_studies_found"{
+  passes_on = `In 174,131 WeChat groups, people who got money by chance soon sent some to the group. The luckiest sent the most, because the group expected it of them. https://arxiv.org/abs/1906.09698`
+  too_much = `On Twitch, people who were given a subscription were likelier to give one. A gift from someone who gives all the time made them less likely. https://arxiv.org/abs/2501.09235`
+  thanks = `People who write thank-you letters expect them to land awkwardly. Readers are happier than writers guess. https://pubmed.ncbi.nlm.nih.gov/29949445/`
+  tiktok = `One ethnography reads TikTok gifts as both a bond and a market. https://doaj.org/article/f0d97d3563f44109bbabdb0ba4009d86`
+  commissioned = `A 2025 survey found appreciation was the reason people gave most, at 35%. TikTok paid for it. https://www.tubefilter.com/2025/12/02/tiktok-live-ipsos-virtual-gifting-data-study/`
+}[reg=facet]
+
+^"for_practice"{
+  say_the_name = `Say who gave, and what it did. That is the older half of the custom, and it costs nothing.`
+  give_a_turn = `A gift moves when the person holding it knows it is their turn. /boon/ on newyear.life ends every wish with a way to make the next.`
+  leave_room = `The one who gives most can leave room for a first gift from somebody else.`
+}[reg=facet]
+
+^"not_checked"{
+  ethnography = `Read from its abstract. The full paper comes next.`
+  battles = `No study found on live battles.`
+  street = `No source found that ties street performers' tips in China to live gifts, or paper-wrapped coins in Japan.`
+  dates = `The 2007 date for star balloons rests on one page.`
+}[reg=facet]
+
+#>wonder_gift_relatives
+?["Who said your name out loud the last time you gave something?"]

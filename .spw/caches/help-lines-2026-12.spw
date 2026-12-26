@@ -1,0 +1,44 @@
+# Help Lines, 2026-12-25
+#
+# operation: prime | fixity: tending
+# Numbers and links for people in trouble, kept as a seed. A page that needs one takes it from here and checks it first.
+
+#>help_lines_2026_12
+#:cache #!care #!seed
+#:operation #!prime
+#:fixity #!tending
+#:layer #!pragmatics
+
+@newyear_rooms: ~"./newyear-life-rooms-2026-12.spw"
+@care: ~"../../care/index.html"
+
+operation = "prime"
+fixity = "tending"
+
+source = "creator, 2026-12-25: keep links to help lines in a seed, and off newyear.life"
+
+expression = help[line]{need;number;hours;place}<person>
+
+^"placement"{
+  off = `newyear.life carries none of these. It wishes people well, and does not present itself as a service.`
+  on = `@care on spwashi.com already names 988.`
+  before_use = `Call up each source again and write the new date. A wrong number on a care page is worse than no number.`
+}[reg=facet]
+
+^"by_need"{
+  shelter_food_rent = `211. Call, day and night, in the United States and most of Canada. https://www.211.org/about-us and https://211.ca`
+  home_is_not_safe = `1-800-799-7233, or text START to 88788. National Domestic Violence Hotline, day and night, United States. https://www.thehotline.org/`
+  need_a_person_now = `988. Call or text, day and night, in the United States and Canada. https://988lifeline.org/ and https://988.ca/about`
+  after_a_disaster = `1-800-985-5990. Call or text the Disaster Distress Helpline, day and night, United States. https://www.samhsa.gov/find-help/helplines/disaster-distress-helpline`
+  separated_from_family = `Family Links. The Red Cross and Red Crescent look for relatives separated by war, disaster or migration. https://familylinks.icrc.org/`
+  refugees_and_asylum = `UNHCR Help. Choose the country you are in to see rights and where to go. https://help.unhcr.org/`
+}[reg=facet]
+
+^"checked"{
+  date = "2026-12-25"
+  how = `Each line was confirmed by a search that returned the owner's own page. Family Links, UNHCR and SAMHSA refuse automated reading, so their pages were not opened.`
+  missing = `Everything outside North America, apart from the two international links.`
+}[reg=facet]
+
+#>wonder_help_lines
+?["Which of these would you want on the fridge before you needed it?"]

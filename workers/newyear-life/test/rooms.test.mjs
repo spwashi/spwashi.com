@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { icsLine } from '../assets/card.js';
-import { LINE_LIMIT, MONTH_NAMES, packTable, packYear, readOpening, sayWhen, sortByMonth, tableNote, unpackTable, unpackYear, yearText } from '../assets/note.js';
+import { LINE_LIMIT, MONTH_NAMES, boonNote, nextBoon, packBoon, packTable, packYear, readOpening, sayHands, sayWhen, sortByMonth, tableNote, unpackBoon, unpackTable, unpackYear, yearText } from '../assets/note.js';
 import { gained, lightOn } from '../light.mjs';
 import { ADDRESSES, calendar, pages, sitemap } from '../pages.mjs';
 import { MONTHS, NEW_YEARS } from '../year.mjs';
@@ -55,7 +55,9 @@ test('a page can be found, says what it is, and leads somewhere that exists', ()
       const [place, part] = to.split('#');
       if (/\.\w+$/.test(place)) { assert.ok(headers.includes(`\n${place}\n`), to); continue; }
       assert.ok(printed.has(place), `${address} leads to ${to}`);
-      if (part) assert.ok(printed.get(place).includes(` id="${part}"`), `${address} leads to ${to}`);
+      // /boon/ reads a month's name itself, to start from that month's wish.
+      if (place === '/boon/' && part) assert.ok(MONTHS.some((m) => m.slug === part), to);
+      else if (part) assert.ok(printed.get(place).includes(` id="${part}"`), `${address} leads to ${to}`);
     }
     for (const [, src] of html.matchAll(/<script type="module" src="\/([^"]+)"/g)) {
       for (const [, id] of file(src).matchAll(/\$\('#([\w-]+)'\)/g)) assert.ok(ids.has(id), `${src} asks ${address} for #${id}`);
@@ -65,7 +67,7 @@ test('a page can be found, says what it is, and leads somewhere that exists', ()
 });
 
 test('the scripts keep nothing and send nothing', () => {
-  for (const name of ['note.js', 'hand.js', 'table.js', 'summary.js', 'today.js']) assert.doesNotMatch(file(name), /localStorage|sessionStorage|fetch\(|innerHTML|sendBeacon|document\.cookie/, name);
+  for (const name of ['note.js', 'hand.js', 'boon.js', 'table.js', 'summary.js', 'today.js', 'breath.js', 'walk.js', 'day.js']) assert.doesNotMatch(file(name), /localStorage|sessionStorage|fetch\(|innerHTML|sendBeacon|document\.cookie/, name);
 });
 
 test('an invitation survives its link; anything else is not one', () => {
@@ -78,6 +80,24 @@ test('an invitation survives its link; anything else is not one', () => {
   const note = tableNote(`https://newyear.life/table/#${packed}`, table, new Date(Date.UTC(2026, 11, 25)));
   assert.match(note, /DTSTART:20270102T183000\r\nDURATION:PT2H\r\nSUMMARY:Phở/);
   assert.match(tableNote('x', { ...table, time: '' }), /DTSTART;VALUE=DATE:20270102/);
+});
+
+test('a wish survives its link, and each one passed on adds a pair of hands', () => {
+  const first = { thanks: 'A ride home in the rain', wish: MONTHS[6].wish, from: 'Ọlá 🌱', hands: 1 };
+  assert.deepEqual(unpackBoon(`#${packBoon(first)}`), first);
+  const second = { ...nextBoon(first), wish: MONTHS[7].wish };
+  assert.deepEqual([second.thanks, second.from, second.hands], ['A wish from Ọlá 🌱', '', 2]);
+  assert.equal(nextBoon({ from: '', hands: 1 }).thanks, 'A wish from someone');
+  assert.deepEqual([1, 2, 3].map(sayHands), ['', 'Passed on once before it reached you.', 'Passed on 2 times before it reached you.']);
+  assert.equal(unpackBoon(packBoon(nextBoon({ from: '', hands: 999 }))), null, 'a wish still has to be written');
+  assert.equal(nextBoon({ from: '', hands: 999 }).hands, 999);
+  for (const bad of ['', '#march', packTable({ dish: 'Soup', day: '2027-01-02' }), packBoon({ ...first, wish: ' ' }), packBoon({ ...first, hands: 0 }), packBoon({ ...first, hands: 'many' })]) assert.equal(unpackBoon(bad), null, bad);
+  const note = boonNote('https://newyear.life/boon/#x', first, new Date(2026, 11, 25));
+  assert.match(note, /DTSTART;VALUE=DATE:20271225\r\nDURATION:P1D\r\nSUMMARY:A year ago: A ride home in the rain\r\n/);
+});
+
+test('the site wishes people well and sends nobody to a help line', () => {
+  for (const [name, html] of pages()) assert.doesNotMatch(html, /href="tel:|hotline|988|211|crisis/i, name);
 });
 
 test('twelve lines survive their link and read as plain text', () => {

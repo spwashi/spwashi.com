@@ -17,6 +17,13 @@ h2 { margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
 
 article { display: grid; gap: clamp(1.4rem, 4vh, 2.6rem); }
 .opened { display: grid; grid-template-columns: minmax(0, 5fr) 2.2rem minmax(0, 7fr); filter: drop-shadow(0 1.4rem 1.6rem rgb(2 10 12 / 0.55)); }
+.window { position: relative; }
+/* A month's page can be breathed once: its window goes dark and its own day lights it. */
+.opened .window { cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.opened .window::after { content: ""; position: absolute; inset: 0.9rem; background: #061417; opacity: var(--dark, 0); transition: opacity 260ms linear; }
+.wish #breath { justify-self: start; min-inline-size: 13rem; border-color: rgb(28 42 43 / 0.7); background: transparent; color: var(--ink); }
+.wish #breath:hover { background: rgb(28 42 43 / 0.08); }
+@media (scripting: none) { .wish #breath { display: none; } }
 .window, .swatch { background: var(--ground, none) center / 640px; }
 .window { min-block-size: 100%; border-radius: 0.35rem 0 0 0.35rem; box-shadow: inset 0 0 0 0.9rem #ece1c9, inset 0 0 0 calc(0.9rem + 1px) rgb(28 42 43 / 0.35); }
 .hinge { background: rgb(6 20 23 / 0.94) url("/marks.svg") center top / 1.05rem 1.3rem repeat-y; }
@@ -82,14 +89,9 @@ th { inline-size: 40%; font-weight: 600; }
 .reasons p { margin: 0.6rem 0 0; }
 .reasons .sources ul { font-size: 1.125rem; }
 
-/* --- when you've had to move ---------------------------------------------- */
+dl, dd { margin: 0; }
 
-dl { margin: 0; }
-.help dl > div { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 0.1rem 1.4rem; padding-block: 0.6rem; border-block-start: 1px solid rgb(28 42 43 / 0.25); }
-.help dt a { display: inline-block; padding-block: 0.15rem; font-size: 1.3rem; font-weight: 600; }
-dd { margin: 0; }
-
-/* --- the two makers: write on the left, paper on the right ---------------- */
+/* --- the makers: write on the left, paper on the right -------------------- */
 
 .maker { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem 2rem; align-items: start; margin: 0; }
 .maker > .acts, .maker > .said, .maker > noscript { grid-column: 1 / -1; }
@@ -123,6 +125,12 @@ dd { margin: 0; }
 .sheet--year dt { font-style: italic; }
 .sheet--year [data-empty] dt { color: rgb(28 42 43 / 0.72); }
 
+/* A wish that was passed on: one ring for each person, newest outermost. */
+.rings { display: block; margin-block-end: 0.4rem; }
+.rings circle { fill: none; stroke: rgb(28 42 43 / 0.45); stroke-width: 1.1; }
+.rings .newest { stroke: #9a5a0b; stroke-width: 2.4; }
+.rings .seed { fill: #9a5a0b; stroke: none; }
+
 /* --- the twelve grounds ---------------------------------------------------- */
 
 .january .window { --ground: url("/ground/january.webp"); } .swatch.january { --ground: url("/ground/january-small.webp"); }
@@ -152,7 +160,6 @@ dd { margin: 0; }
   .wish { border-radius: 0 0 0.35rem 0.35rem; background: linear-gradient(#d5c8ac, #efe5cf 18%); }
   .reasons section { grid-template-columns: minmax(0, 1fr); }
   .reasons section > :not(h2) { grid-column: 1; }
-  .help dl > div { grid-template-columns: minmax(0, 1fr); }
   .pleats a { grid-template-rows: 4.5rem auto 1fr; padding: 0.7rem 0.8rem 1rem; }
   th { inline-size: 45%; }
 }
@@ -163,8 +170,8 @@ dd { margin: 0; }
 
 @media print {
   :root { color-scheme: light; }
-  .wish p { display: block; }
-  .home, .doors, .turn, .asks, .maker .acts, .sources, .hinge { display: none; }
+  .wish p, .slip p { display: block; }
+  .home, .doors, .turn, .wish #breath, .asks, .maker .acts, .sources, .hinge { display: none; }
   .opened { grid-template-columns: 5fr 7fr; filter: none; }
   .parts > section, .reasons section, .wish, .slip, .sheet, .pleats a { background: none; color: #000; box-shadow: none; }
   .maker { grid-template-columns: minmax(0, 1fr); }

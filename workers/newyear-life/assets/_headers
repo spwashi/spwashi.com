@@ -62,6 +62,10 @@
   Cache-Control: public, max-age=300
   Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 
+/boon/
+  Cache-Control: public, max-age=300
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
 /table/
   Cache-Control: public, max-age=300
   Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
@@ -74,7 +78,7 @@
   Cache-Control: public, max-age=300
   Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 
-/moved/
+/between/
   Cache-Control: public, max-age=300
   Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 
@@ -87,6 +91,15 @@
 /fold.js
   Cache-Control: public, max-age=300
 
+/breath.js
+  Cache-Control: public, max-age=300
+
+/walk.js
+  Cache-Control: public, max-age=300
+
+/day.js
+  Cache-Control: public, max-age=300
+
 /card.js
   Cache-Control: public, max-age=300
 
@@ -94,6 +107,9 @@
   Cache-Control: public, max-age=300
 
 /hand.js
+  Cache-Control: public, max-age=300
+
+/boon.js
   Cache-Control: public, max-age=300
 
 /table.js

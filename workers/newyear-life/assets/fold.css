@@ -93,9 +93,10 @@ textarea {
   block-size: 0.2rem;
   border-radius: 0.1rem;
   background: linear-gradient(90deg, #4d7f80 50%, var(--gold) 50%);
-  rotate: calc(var(--lean) * (1 - var(--charge)));
+  rotate: calc(var(--lean) * (1 - max(var(--charge), var(--kept, 0))));
   transition: rotate 420ms ease-out;
 }
+.fold i[data-kept] { --kept: 1; transition-duration: 1.4s; }
 
 .cover {
   display: grid;
@@ -152,7 +153,7 @@ noscript p { text-align: center; }
   .face--left { border-radius: 0.35rem 0.35rem 0 0; background: linear-gradient(#f8f1e0, #ece1c9); }
   .face--right { border-radius: 0 0 0.35rem 0.35rem; background: linear-gradient(#d5c8ac, #efe5cf 38%); transform-origin: top; }
   .fold { grid-template-columns: repeat(13, 1fr); gap: 0.35rem 0; }
-  .fold i { inline-size: 0.95rem; rotate: calc(90deg + var(--lean) * (1 - var(--charge))); }
+  .fold i { inline-size: 0.95rem; rotate: calc(90deg + var(--lean) * (1 - max(var(--charge), var(--kept, 0)))); }
 }
 
 @media (prefers-reduced-motion: reduce) { .fold i { transition: none; } }
@@ -169,3 +170,58 @@ noscript p { text-align: center; }
   .face { min-block-size: 18cm; border: 1px solid #999; background: none; }
   .fold { background: none; }
 }
+
+/* --- the year in twelve breaths -------------------------------------------
+   The same card, before it is written on. A window lies over the left face and
+   a question over the right, so turning them over leaves nothing out of place.
+   The window is lit by one thing: the sun in it. */
+
+.face--left, .sky { grid-area: 1 / 1; }
+.fold { grid-area: 1 / 2; }
+.face--right { grid-area: 1 / 3; }
+.card[data-state="breathing"] :is(#left, #right) { visibility: hidden; }
+.card:not([data-state="breathing"]) :is(.sky, .asking) { display: none; }
+
+.sky { display: grid; transform-origin: right; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.sky .window { display: grid; min-block-size: 0; padding: 0.9rem; }
+.sky svg { display: block; inline-size: 100%; block-size: 100%; min-block-size: 0; overflow: hidden; }
+#paths path { fill: none; stroke: rgb(223 233 228 / 0.2); stroke-width: 0.7; transition: stroke 1.2s; }
+#paths .walked { stroke: rgb(232 185 106 / 0.6); }
+#paths .now { stroke: #ffd98f; stroke-width: 1.6; stroke-dasharray: 1; transition: none; }
+#sun { fill: #ffe9b8; }
+
+.asking { align-content: center; grid-template-rows: auto auto auto; }
+.asking p { margin: 0; }
+.asking .boon { min-block-size: 3.75em; }
+#cue { font-size: 1.15rem; min-block-size: 3.1em; }
+#breath { min-inline-size: 13rem; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#lead { min-inline-size: 9rem; }
+#lead[aria-pressed="true"] { border-color: var(--gold); }
+
+.asked summary { cursor: pointer; padding-block: 0.5rem; }
+.asked ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 1.6rem; margin: 0; padding: 0; list-style: none; }
+.asked li { padding-block: 0.5rem; border-block-start: 1px solid rgb(223 233 228 / 0.2); }
+.asked b { color: #f3cb85; font-weight: 600; }
+.asked p { margin: 0.8rem 0 0; }
+
+@media (max-width: 40rem) {
+  .face, .sky { min-block-size: 12.5rem; }
+  .face--left, .sky { grid-area: 1 / 1; }
+  .fold { grid-area: 2 / 1; }
+  .face--right { grid-area: 3 / 1; }
+  .sky { transform-origin: bottom; }
+  .asking .boon { min-block-size: 2.5em; }
+  #cue { min-block-size: 1.55em; }
+}
+
+/* While a breath is going, the rest of the page goes quiet, and comes back slowly. */
+main > :not(.card), .card > .acts > :not(#breath, #lead) { transition: opacity 1.6s 0.9s; }
+main:has(#sky:is([data-phase="in"], [data-phase="noon"], [data-phase="out"])) :is(main > :not(.card), .card > .acts > :not(#breath, #lead)):not(:hover, :focus-within) { opacity: 0.3; transition-delay: 0s; }
+
+/* Without scripts nothing can breathe, so the card is there to write on. */
+@media (scripting: none) {
+  .card[data-state="breathing"] :is(#left, #right) { visibility: visible; }
+  .card[data-state="breathing"] :is(.sky, .asking), #breathing { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { #paths path, .fold i[data-kept] { transition: none; } }
+@media print { .card[data-state="breathing"] :is(#left, #right) { visibility: visible; } .sky, .asking { display: none; } }

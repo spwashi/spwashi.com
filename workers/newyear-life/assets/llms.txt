@@ -1,28 +1,30 @@
 # newyear.life
 
-> A wish for every month, things to tend and share, and three small tools. The words people write stay in their own links: nothing is stored.
+> A wish for every month, things to tend and share, and five small tools. The words people write stay in their own links: nothing is stored.
 
 ## Tools
-- [Fold the year](https://newyear.life/): write what you're leaving and what you're carrying, and open it on a day you choose
+- [The year in twelve breaths](https://newyear.life/): one breath for each month behind you, as long as its daylight, each with one question
+- [Fold the year](https://newyear.life/#card): write what you're leaving and what you're carrying, and open it on a day you choose
+- [Pass one on](https://newyear.life/boon/): write down something that reached you and wish something onward
 - [Set a table](https://newyear.life/table/): a dinner invitation that travels in a link
 - [The year in twelve lines](https://newyear.life/summary/): a year-end summary, one line a month; dated notes sort themselves
 
 ## Reading
 - [The year](https://newyear.life/year/): thirteen new years in 2027, with dates
-- [Reasons](https://newyear.life/reasons/): to notice a day, to write it down, to share it
-- [When you've had to move](https://newyear.life/moved/): who to call, the first meal in a new place, what a neighbor can do
+- [Reasons](https://newyear.life/reasons/): to notice a day, to say thank you, to write it down, to share it
+- [Between places](https://newyear.life/between/): a wish for anyone between one home and the next
 - [Calendar](https://newyear.life/year.ics): one note a month, every year
 
 ## Months
-- [January](https://newyear.life/january/): May the first thing you make this year be small enough to finish.
-- [February](https://newyear.life/february/): May something be working for you underground.
-- [March](https://newyear.life/march/): May what you folded away still be warm when you open it.
-- [April](https://newyear.life/april/): May it rain the week you plant.
-- [May](https://newyear.life/may/): May someone be holding the other end of the couch.
-- [June](https://newyear.life/june/): May you be outside for the long evening.
-- [July](https://newyear.life/july/): May there be shade, and somebody in it.
-- [August](https://newyear.life/august/): May you have more than you can eat, and someone to give it to.
-- [September](https://newyear.life/september/): May every place you stop have food.
-- [October](https://newyear.life/october/): May what you put away come back as more.
-- [November](https://newyear.life/november/): May there be one more chair than you thought.
-- [December](https://newyear.life/december/): May you be warm, fed and forgiven by midnight.
+- [January](https://newyear.life/january/): May one small thing be finished, and a larger one begin.
+- [February](https://newyear.life/february/): May the waiting do its work.
+- [March](https://newyear.life/march/): May what you folded away still be warm.
+- [April](https://newyear.life/april/): May there be room for what is coming.
+- [May](https://newyear.life/may/): May no weight be yours alone.
+- [June](https://newyear.life/june/): May the light be long and the company good.
+- [July](https://newyear.life/july/): May someone answer.
+- [August](https://newyear.life/august/): May there be plenty, and may it travel.
+- [September](https://newyear.life/september/): May you be expected when you arrive.
+- [October](https://newyear.life/october/): May what you keep, keep you.
+- [November](https://newyear.life/november/): May there be one more place than you counted.
+- [December](https://newyear.life/december/): May what is over be over, and what is good come with you.

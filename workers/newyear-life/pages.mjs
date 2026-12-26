@@ -4,7 +4,7 @@
 import { SOCIAL_IMAGE_VERSION } from '../lib/http.js';
 import { icsLine, icsText } from './assets/card.js';
 import { lightOn, sayLight } from './light.mjs';
-import { CHECKED, MONTHS, MOVED, NEW_YEARS, REASONS, SUMMARY, TABLE, YEAR } from './year.mjs';
+import { BETWEEN, BOON, CHECKED, MONTHS, NEW_YEARS, REASONS, SUMMARY, TABLE, YEAR } from './year.mjs';
 
 export const ORIGIN = 'https://newyear.life';
 const esc = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -13,12 +13,14 @@ const list = (items, tag = 'ul') => `<${tag}>${items.map((item) => `<li>${item}<
 const sources = (pairs) => (pairs?.length ? `<details class="sources"><summary>Where this comes from</summary>${list(pairs.map(link))}</details>` : '');
 
 export const DOORS = [
-  ['/', 'Fold the year'],
+  ['/', 'Twelve breaths'],
+  ['/#card', 'Fold the year'],
   ['/year/', 'The year'],
+  ['/boon/', 'Pass one on'],
   ['/table/', 'Set a table'],
   ['/summary/', 'Twelve lines'],
   ['/reasons/', 'Reasons'],
-  ['/moved/', 'When you’ve had to move'],
+  ['/between/', 'Between places'],
 ];
 export const doors = (here) => `<nav class="doors" aria-label="newyear.life">${DOORS.map(([href, words]) => `<a href="${href}"${href === here ? ' aria-current="page"' : ''}>${words}</a>`).join('')}</nav>`;
 
@@ -68,11 +70,23 @@ const lights = MONTHS.map((_, i) => lightOn(YEAR, i + 1, DAY));
 export const arcs = (index) => {
   const path = ({ minutes, noon }, name) => {
     const half = Math.round((minutes / 1440) * 190 * 10) / 10;
-    return `<path class="${name}" d="M${200 - half} 118A${half} ${Math.round(noon * 1.45)} 0 0 1 ${200 + half} 118"/>`;
+    return `<path class="${name}"${name === 'now' ? ' pathLength="1"' : ''} d="M${200 - half} 118A${half} ${Math.round(noon * 1.45)} 0 0 1 ${200 + half} 118"/>`;
   };
   const now = lights[index];
-  return `<svg viewBox="60 0 280 128" role="img" aria-label="The sun’s path on ${MONTHS[index].name} ${DAY}, among the paths of the other eleven months.">${lights.map((light, i) => (i === index ? '' : path(light, 'other'))).join('')}<path class="ground" d="M64 118H336"/>${path(now, 'now')}<circle class="sun" cx="200" cy="${118 - Math.round(now.noon * 1.45)}" r="8"/></svg>`;
+  return `<svg viewBox="60 0 280 128" role="img" aria-label="The sun’s path on ${MONTHS[index].name} ${DAY}, among the paths of the other eleven months.">${lights.map((light, i) => (i === index ? '' : path(light, 'other'))).join('')}<path class="ground" d="M64 118H336"/>${path(now, 'now')}<circle class="sun" cx="200" cy="${118 - Math.round(now.noon * 1.45)}" r="8" data-half="${Math.round((now.minutes / 1440) * 1900) / 10}" data-high="${Math.round(now.noon * 1.45)}" data-minutes="${now.minutes}"/></svg>`;
 };
+
+/** The window on the front page: every month's path in one sky, a sun, and the dark it lifts. walk.js moves them. */
+export const sky = () => {
+  const path = ({ minutes, noon }) => {
+    const [half, high] = [Math.round((minutes / 1440) * 1900) / 10, Math.round(noon * 1.45)];
+    return `<path pathLength="1" stroke-dashoffset="1" data-half="${half}" data-high="${high}" d="M${200 - half} 118A${half} ${high} 0 0 1 ${200 + half} 118"/>`;
+  };
+  const round = (id, color, stops) => `<radialGradient id="${id}" gradientUnits="${id === 'light' ? 'userSpaceOnUse' : 'objectBoundingBox'}">${stops.map(([at, opacity]) => `<stop offset="${at}" stop-color="${color}" stop-opacity="${opacity}"/>`).join('')}</radialGradient>`;
+  return `<div id="sky" class="sky ${MONTHS[0].slug}" aria-hidden="true"><div class="window"><svg viewBox="60 -36 280 190" preserveAspectRatio="xMidYMid slice"><defs>${round('light', '#061417', [[0, 0.94], [1, 0.95]])}${round('glow', '#ffd98f', [[0, 0.75], [1, 0]])}</defs><rect x="-60" y="-120" width="520" height="360" fill="url(#light)"/><g id="paths">${lights.map(path).join('')}</g><circle id="halo" cx="100" cy="118" r="34" fill="url(#glow)" opacity="0.35"/><circle id="sun" cx="100" cy="118" r="8"/><rect x="-60" y="118" width="520" height="120" fill="#061417"/></svg></div></div>`;
+};
+/** What walk.js reads, and what anyone can read without it. */
+export const questions = () => `<ol id="questions">${MONTHS.map((m, i) => `<li data-slug="${m.slug}" data-minutes="${lights[i].minutes}"><b>${m.name}</b> <span>${esc(m.look)}</span></li>`).join('')}</ol>`;
 
 // --- the rooms ---------------------------------------------------------------
 
@@ -94,6 +108,7 @@ const month = (m, i) => page({
   description: brief(m.wish, m.notice, m.share),
   picture: `/share/${m.slug}.jpg?v=${SOCIAL_IMAGE_VERSION}`,
   pictureAlt: `A paper card for ${m.name}. ${m.wish}`,
+  scripts: ['/day.js'],
   body: `    <article>
       <header class="opened ${m.slug}">
         <div class="window" aria-hidden="true"></div>
@@ -103,12 +118,13 @@ const month = (m, i) => page({
           <h1>${m.name}</h1>
           <p class="boon">${esc(m.wish)}</p>
           <figure>${arcs(i)}<figcaption>${m.name} ${DAY}: ${sayLight(lights[i].minutes)} of light in Chicago.</figcaption></figure>
+          <button type="button" id="breath">Hold to breathe in</button>
         </div>
       </header>
       <div class="parts">
         <section><h2>Notice</h2><p>${esc(m.notice)}</p></section>
         <section><h2>Tend</h2><p>${esc(m.tend)}</p><p><b>On a windowsill.</b> ${esc(m.sill)}</p></section>
-        <section><h2>Share</h2><p>${esc(m.share)}</p><p>${link(['/table/', 'Set a table'])}</p></section>
+        <section><h2>Share</h2><p>${esc(m.share)}</p><p>${link(['/table/', 'Set a table'])} or ${link([`/boon/#${m.slug}`, 'pass this wish on'])}</p></section>
         <section><h2>Write</h2><p>${esc(m.write)}</p><p>${link([`/summary/#${m.slug}`, `Write ${m.name}’s line`])}</p></section>
       </div>
       <section class="slip">
@@ -155,9 +171,9 @@ const year = () => page({
 
 const reasons = () => page({
   address: '/reasons/',
-  title: 'Reasons to notice a day, keep a journal and share a meal · newyear.life',
+  title: 'Reasons to notice a day, give thanks, write and share · newyear.life',
   name: 'Reasons',
-  description: 'Reasons to notice a day, to write it down, and to spend it with somebody. The first time, it’s dinner. The second time, it’s a tradition.',
+  description: 'Reasons to notice a day, say thank you, write it down and share it. The first time, it’s dinner. The second time, it’s a tradition.',
   body: `    <header>
       <h1>Reasons</h1>
       <p>Take one. It’s enough to start.</p>
@@ -167,28 +183,67 @@ const reasons = () => page({
     </div>`,
 });
 
-const moved = () => page({
-  address: '/moved/',
-  title: 'When you’ve had to move: who to call, and what to keep · newyear.life',
-  name: MOVED.title,
-  description: 'For people who lost a home. Numbers to call tonight, the first meal in a new place, and what a neighbor can do.',
-  kind: 'room plain',
-  body: `    <header>
-      <h1>${esc(MOVED.title)}</h1>
-      <p>${esc(MOVED.lede)}</p>
+const between = () => page({
+  address: '/between/',
+  title: 'Between places: a wish for the time between homes · newyear.life',
+  name: `${BETWEEN.title}. ${BETWEEN.wish}`,
+  description: `${BETWEEN.lede} ${BETWEEN.wish} A first meal, a day to keep, and a fire that was carried.`,
+  body: `    <header class="slip">
+      <h1>${esc(BETWEEN.title)}</h1>
+      <p class="boon">${esc(BETWEEN.wish)}</p>
+      <p>${esc(BETWEEN.lede)}</p>
     </header>
-    <section class="slip help">
-      <h2>If you need something tonight</h2>
-      <dl>${MOVED.help.map(([name, href, words]) => `
-        <div><dt><a href="${esc(href)}">${esc(name)}</a></dt><dd>${esc(words)}</dd></div>`).join('')}
-      </dl>
-      <p>All of this help is free. Checked <time datetime="${CHECKED}">December 25, 2026</time>.</p>
-    </section>
-    <div class="parts">${MOVED.parts.map(([id, title, words, door]) => `
+    <div class="parts">${BETWEEN.parts.map(([id, title, words, door]) => `
       <section id="${id}"><h2>${esc(title)}</h2><p>${esc(words)}</p>${door ? `<p>${link(door)}</p>` : ''}</section>`).join('')}
-      <section id="neighbors"><h2>${esc(MOVED.neighbors.title)}</h2>${list(MOVED.neighbors.lines.map(esc))}</section>
     </div>
-    ${sources(MOVED.sources)}`,
+    <section class="slip" id="fire">
+      <h2>${esc(BETWEEN.fire[0])}</h2>
+      <p>${esc(BETWEEN.fire[1])}</p>
+    </section>
+    ${sources(BETWEEN.sources)}`,
+});
+
+const boon = () => page({
+  address: '/boon/',
+  title: 'Pass one on: say thanks and send a wish in a link · newyear.life',
+  name: BOON.title,
+  description: 'Write down something that reached you and wish something onward. Whoever gets it can pass one on too. Nothing is stored.',
+  scripts: ['/boon.js'],
+  body: `    <header>
+      <h1 id="heading">${esc(BOON.title)}</h1>
+      <p id="lede">${esc(BOON.lede)}</p>
+    </header>
+    <form id="boon" class="maker" data-state="writing" autocomplete="off">
+      <div id="asks" class="asks">
+        <label for="thanks">What reached you <input id="thanks" required maxlength="140"></label>
+        <label for="wish">What you wish onward <textarea id="wish" rows="2" required maxlength="140"></textarea></label>
+        <details>
+          <summary>Take a month’s wish</summary>
+          <ul id="wishes" class="found">${MONTHS.map((m) => `<li><button type="button">${esc(m.wish)}</button></li>`).join('')}</ul>
+        </details>
+        <label for="from">From <input id="from" maxlength="140"></label>
+      </div>
+      <div class="sheet" aria-label="The wish" role="group">
+        <svg id="rings" class="rings" aria-hidden="true"></svg>
+        <h2 id="shown-wish">${esc(MONTHS[0].wish)}</h2>
+        <p data-part hidden>What reached me first: <i id="shown-thanks"></i></p>
+        <p data-part hidden>From <span id="shown-from"></span></p>
+        <p data-part hidden><span id="shown-hands"></span></p>
+      </div>
+      <div class="acts" id="send">
+        <button class="main" type="submit">Copy the link</button>
+        <button type="button" id="return">Bring it back in a year</button>
+      </div>
+      <div class="acts" id="answer" hidden>
+        <button class="main" type="button" id="onward">Pass one on</button>
+        <button type="button" id="keep">Bring it back in a year</button>
+      </div>
+      <p id="said" class="said" role="status"></p>
+      <noscript><p>This page needs JavaScript to make a link. Paper doesn’t: write what reached you, write the wish, and hand it to someone.</p></noscript>
+    </form>
+    <section class="words words--one">
+      <p>${esc(BOON.note)}</p>
+    </section>`,
 });
 
 const table = () => page({
@@ -274,7 +329,7 @@ const summary = () => page({
     </form>
     <section class="words words--one">
       <p>${esc(SUMMARY.note)}</p>
-      <p>When it’s done, ${link(['/', 'fold the year'])}, or read it out loud at ${link(['/table/', 'a table'])}.</p>
+      <p>When it’s done, ${link(['/#card', 'fold the year'])}, or read it out loud at ${link(['/table/', 'a table'])}.</p>
     </section>`,
 });
 
@@ -296,7 +351,7 @@ export const calendar = () => [
   'END:VCALENDAR',
 ].map(icsLine).join('\r\n') + '\r\n';
 
-export const ADDRESSES = ['/', '/year/', ...MONTHS.map((m) => `/${m.slug}/`), '/table/', '/summary/', '/reasons/', '/moved/'];
+export const ADDRESSES = ['/', '/year/', ...MONTHS.map((m) => `/${m.slug}/`), '/boon/', '/table/', '/summary/', '/reasons/', '/between/'];
 
 export const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -306,17 +361,19 @@ ${ADDRESSES.map((address) => `  <url><loc>${ORIGIN}${address}</loc><lastmod>${CH
 
 export const llms = () => `# newyear.life
 
-> A wish for every month, things to tend and share, and three small tools. The words people write stay in their own links: nothing is stored.
+> A wish for every month, things to tend and share, and five small tools. The words people write stay in their own links: nothing is stored.
 
 ## Tools
-- [Fold the year](${ORIGIN}/): write what you're leaving and what you're carrying, and open it on a day you choose
+- [The year in twelve breaths](${ORIGIN}/): one breath for each month behind you, as long as its daylight, each with one question
+- [Fold the year](${ORIGIN}/#card): write what you're leaving and what you're carrying, and open it on a day you choose
+- [Pass one on](${ORIGIN}/boon/): write down something that reached you and wish something onward
 - [Set a table](${ORIGIN}/table/): a dinner invitation that travels in a link
 - [The year in twelve lines](${ORIGIN}/summary/): a year-end summary, one line a month; dated notes sort themselves
 
 ## Reading
 - [The year](${ORIGIN}/year/): thirteen new years in ${YEAR}, with dates
-- [Reasons](${ORIGIN}/reasons/): to notice a day, to write it down, to share it
-- [When you've had to move](${ORIGIN}/moved/): who to call, the first meal in a new place, what a neighbor can do
+- [Reasons](${ORIGIN}/reasons/): to notice a day, to say thank you, to write it down, to share it
+- [Between places](${ORIGIN}/between/): a wish for anyone between one home and the next
 - [Calendar](${ORIGIN}/year.ics): one note a month, every year
 
 ## Months
@@ -326,6 +383,6 @@ ${MONTHS.map((m) => `- [${m.name}](${ORIGIN}/${m.slug}/): ${m.wish}`).join('\n')
 /** Every printed page as [file, text]. */
 export const pages = () => [
   ...MONTHS.map((m, i) => [`${m.slug}/index.html`, month(m, i)]),
-  ['year/index.html', year()], ['reasons/index.html', reasons()], ['moved/index.html', moved()],
+  ['year/index.html', year()], ['reasons/index.html', reasons()], ['between/index.html', between()], ['boon/index.html', boon()],
   ['table/index.html', table()], ['summary/index.html', summary()],
 ];

@@ -11,26 +11,30 @@
 
 @holiday: ~"./holiday-infrastructure-2026-09.spw"
 @image_assets: ~"./image-assets-2026-12.spw"
+@gift_relatives: ~"./gift-relatives-2026-12.spw"
+@help_lines: ~"./help-lines-2026-12.spw"
 
 operation = "cache"
 fixity = "tending"
 
 source = "creator, 2026-12-25: wish a boon for the moments through the year; strengthen tradition about tending cycles and gardening; help with year-end summaries; support people who have been displaced; endorse values that build community, tied to food and reflection; reasons for days to be appreciated, to journal, to share time"
+source_later = "creator, 2026-12-25: a more abstract boon; help lines off newyear.life; a substrate for practicing gratitude and emanating wonder about boonspirit"
 
 expression = year[month]{wish;notice;tend;share;write}<habit>
 
 ^"rooms"{
-  front = `/ folds a card with two sides and opens it on a day.`
+  front = `/ breathes the year behind you, one breath for each month, then turns the same card over to write on, fold and open on a day. /#card goes straight to the writing.`
   year = `/year/ and /january/ to /december/: thirteen new years, and a wish for every month.`
+  boon = `/boon/ takes something that reached you and sends a wish onward. Whoever receives it can make the next, and the card draws one ring for each person it came through. @gift_relatives holds why a turn is what makes a gift move.`
   table = `/table/ sends a dinner invitation inside a link. Time gets shared when it has a day on it.`
   summary = `/summary/ keeps a year in twelve lines, and sorts dated notes into their months.`
   reasons = `/reasons/ gives plain reasons to notice, to write and to share.`
-  moved = `/moved/ is for people who had to move. Help comes first, then the first meal, then what a neighbor can do.`
+  between = `/between/ is a wish for anyone between one home and the next, and one true story about a fire that was carried.`
 }[reg=facet]
 
 ^"the_month"{
   rule = `Every month has the same parts in the same order. Learn one and you can read twelve.`
-  wish = `It starts with "May" and asks for one ordinary thing.`
+  wish = `It starts with "May" and names no object, so it fits whoever gets it: May someone answer. The parts under it are concrete, and carry the couch, the soup and the chair.`
   habit = `Two or three words, in the imperative: open it, knock, add a chair. The habits together are the values the site stands for. /summary/ asks after each one at the end of the year.`
   tend = `One job for a bed and one for a windowsill, because not everyone has a yard. Dates and depths come from extension pages, linked on the page.`
   other_years = `Someone else's new year, told as a fact with its source. A living practice is described by what people do, and never offered as a costume.`
@@ -38,13 +42,23 @@ expression = year[month]{wish;notice;tend;share;write}<habit>
   ground = `A material from that month, out of @image_assets: syrup in March, honeycomb in June, corn husk in August.`
 }[reg=facet]
 
-^"tone_of_moved"{
+^"one_breath"{
+  source = `creator, 2026-12-25: improve newyear.life as an interactive meditation`
+  rule = `One breath is one day. Hold and the sun climbs that month's own arc; let go and it sets. The day only goes forward, and it waits at noon for as long as someone holds.`
+  length = `An hour of daylight is 0.7 seconds of breath, so June is long and December is short. Twelve take about two minutes.`
+  questions = `The look lines, in the order of the year behind the reader. Nothing asks for an answer in writing.`
+  fold = `Each breath lines up its share of the fold's marks. They stay lined up when the card turns over.`
+  one_gesture = `The same hold works on every month's page, for one breath. Tap, space bar and Lead me do the same thing for hands that can't hold.`
+  claims = `The page says nothing about health or calm.`
+}[reg=facet]
+
+^"tone_of_between"{
   plain = `Short sentences, no advice about feelings, no story about anyone in particular.`
-  order = `Phone numbers first. Someone reading at night should not scroll for them.`
-  check = `The numbers carry the date they were checked. Check them again before changing that date.`
+  boon = `A wish and a few things that hold. It offers no service, and says nothing that sounds like one. The help lines live in @help_lines.`
 }[reg=facet]
 
 ^"owners"{
+  breath = `workers/newyear-life/assets/breath.js holds the timing, walk.js the front page, day.js a month's page. Tests are in test/card.test.mjs.`
   words = `workers/newyear-life/year.mjs holds every sentence. carry.mjs prints the pages, the calendar and the sitemap from it.`
   held_by = `workers/newyear-life/test/rooms.test.mjs`
   privacy = `What people write rides after the # in their own link. No page stores or sends it.`

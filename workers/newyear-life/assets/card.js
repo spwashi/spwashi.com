@@ -78,18 +78,22 @@ export function icsLine(line) {
   return out;
 }
 
+/** A calendar file holding one note. `rows` are the parts that differ: when, and what it says. */
+export const oneNote = (from, day, rows, now = new Date()) => [
+  'BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//newyear.life//${from}//EN`, 'BEGIN:VEVENT',
+  `UID:${day.replaceAll('-', '')}-${now.getTime().toString(36)}@newyear.life`,
+  `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d{3}/g, '')}`,
+  ...rows, 'END:VEVENT', 'END:VCALENDAR',
+].map(icsLine).join('\r\n') + '\r\n';
+
 /** One all-day calendar note on the day it opens. The words stay in the link. */
 export function calendarNote(link, opens, now = new Date()) {
   const day = readDay(opens);
   if (!day) return '';
   const next = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1);
   const plain = (date) => dayKey(date).replaceAll('-', '');
-  return [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//newyear.life//fold//EN', 'BEGIN:VEVENT',
-    `UID:${plain(day)}-${now.getTime().toString(36)}@newyear.life`,
-    `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d{3}/g, '')}`,
+  return oneNote('fold', opens, [
     `DTSTART;VALUE=DATE:${plain(day)}`, `DTEND;VALUE=DATE:${plain(next)}`,
     'SUMMARY:Open the card you folded', `DESCRIPTION:${icsText(link)}`, `URL:${link}`,
-    'END:VEVENT', 'END:VCALENDAR',
-  ].map(icsLine).join('\r\n') + '\r\n';
+  ], now);
 }

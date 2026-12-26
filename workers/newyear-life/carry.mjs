@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import door from "../doors/door.js";
 import { render, writeOrCheck } from "../lib/carry.js";
 import { securityHeaders } from "../lib/http.js";
-import { ADDRESSES, ORIGIN, calendar, doors, llms, monthDoors, pages, sitemap } from "./pages.mjs";
+import { ADDRESSES, ORIGIN, calendar, doors, llms, monthDoors, pages, questions, sitemap, sky } from "./pages.mjs";
 import { MONTHS } from "./year.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -23,19 +23,20 @@ const day = { "Cache-Control": "public, max-age=86400" };
 const soon = { "Cache-Control": "public, max-age=300" };
 const headers = `# Written by workers/newyear-life/carry.mjs.\n/*\n${Object.entries(securityHeaders({ referrer: "strict-origin-when-cross-origin", corp: "same-origin" })).map(([name, value]) => `  ${name}: ${value}`).join("\n")}\n`
   + ADDRESSES.map((address) => block(address, { ...soon, "Content-Security-Policy": PAGE })).join("")
-  + ["/fold.css", "/rooms.css", "/fold.js", "/card.js", "/note.js", "/hand.js", "/table.js", "/summary.js", "/today.js", "/year.ics", "/robots.txt", "/sitemap.xml", "/llms.txt", "/ecosystem.json", "/registry.json"].map((address) => block(address, soon)).join("")
+  + ["/fold.css", "/rooms.css", "/fold.js", "/breath.js", "/walk.js", "/day.js", "/card.js", "/note.js", "/hand.js", "/boon.js", "/table.js", "/summary.js", "/today.js", "/year.ics", "/robots.txt", "/sitemap.xml", "/llms.txt", "/ecosystem.json", "/registry.json"].map((address) => block(address, soon)).join("")
   + ["/veins.webp", "/favicon.svg", "/marks.svg", "/marks-down.svg", "/ground/*"].map((address) => block(address, day)).join("")
   // Other sites show the share pictures, so they may load them.
   + ["/share.jpg", "/share/*"].map((address) => block(address, { ...day, "! Cross-Origin-Resource-Policy": "" }).replace("  ! Cross-Origin-Resource-Policy: ", "  ! Cross-Origin-Resource-Policy")).join("");
 
-// The front page is written by hand, apart from two lists that follow year.mjs.
+// The front page is written by hand, apart from the parts that follow year.mjs.
 const between = (page, name, body) => {
   const [open, shut] = [`<!-- ${name}: printed by carry.mjs -->`, `<!-- /${name} -->`];
   const [from, to] = [page.indexOf(open), page.indexOf(shut)];
   if (from < 0 || to < from) throw new Error(`[newyear-carry] index.html lost its ${name} marks`);
   return `${page.slice(0, from + open.length)}\n      ${body}\n      ${page.slice(to)}`;
 };
-const front = between(between(await readFile(path.join(HERE, "assets/index.html"), "utf8"), "months", monthDoors()), "doors", doors("/"));
+const front = [["sky", sky()], ["questions", questions()], ["months", monthDoors()], ["doors", doors("/")]]
+  .reduce((page, [name, body]) => between(page, name, body), await readFile(path.join(HERE, "assets/index.html"), "utf8"));
 
 const check = process.argv.includes("--check");
 const drift = await writeOrCheck(HERE, [...shared.map(({ file, body }) => [`assets/${file}`, body]), ["assets/_headers", headers],

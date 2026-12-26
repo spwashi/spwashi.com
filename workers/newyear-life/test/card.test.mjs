@@ -2,6 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { PACE, breathOf, climb, heightOf, monthsBehind, rising, setting } from '../assets/breath.js';
+import { lightOn } from '../light.mjs';
 import { FACE_LIMIT, FIRST_OPENING, calendarNote, chargeOf, isTime, packCard, readDay, restingLean, sayDay, unpackCard } from '../assets/card.js';
 
 const file = (name) => readFileSync(new URL(`../assets/${name}`, import.meta.url), 'utf8');
@@ -47,10 +49,46 @@ test('the calendar note names the day and carries only the link', () => {
 
 test('the page loads only its own files, keeps no words, and may be found', () => {
   const page = file('index.html');
-  const script = file('fold.js') + file('card.js');
+  const script = file('fold.js') + file('card.js') + file('walk.js') + file('breath.js');
   assert.doesNotMatch(page, /noindex|style="|<script(?![^>]*src=)/);
   assert.doesNotMatch(script, /localStorage|sessionStorage|fetch\(|innerHTML|sendBeacon|document\.cookie/);
   assert.match(file('_headers'), /script-src 'self'/);
   assert.doesNotMatch(file('_headers'), /noindex/);
   for (const id of new Set([...script.matchAll(/\$\('#([\w-]+)'\)/g)].map((m) => m[1]))) assert.match(page, new RegExp(`id="${id}"`), id);
+});
+
+test('the sun only goes forward, and letting go early has no jolt in it', () => {
+  for (const at of [0.05, 0.3, 0.6, 0.95, 1]) {
+    const [from, speed] = [rising(at), climb(at) * 1.4];
+    assert.equal(setting(from, speed, 0), from);
+    assert.equal(setting(from, speed, 1), 1);
+    let before = from;
+    for (let s = 0.01; s <= 1.001; s += 0.01) { const day = setting(from, speed, s); assert.ok(day >= before - 1e-9 && day <= 1 + 1e-9, `${at} ${s}`); before = day; }
+    const step = 1e-5;
+    assert.ok(Math.abs((setting(from, speed, step) - from) / step - speed) < 0.01, 'it leaves at the speed it had');
+  }
+  assert.deepEqual([rising(0), rising(1), climb(0), climb(1)], [0, 0.5, 0, 0]);
+  assert.deepEqual([heightOf(0), heightOf(0.5)], [0, 1]);
+});
+
+test('a breath is as long as its day, and twelve take about two minutes', () => {
+  const whole = (month) => { const { rise, set } = breathOf(lightOn(2027, month, 21).minutes); assert.ok(set > rise); return rise + set; };
+  assert.ok(whole(6) > 1.6 * whole(12));
+  const all = Array.from({ length: 12 }, (_, i) => whole(i + 1)).reduce((a, b) => a + b, 0) + 11 * 1400;
+  assert.ok(all > 105e3 && all < 130e3, String(all));
+  assert.equal(breathOf(600).rise + breathOf(600).set, 10 * PACE);
+});
+
+test('the walk covers the year behind the reader, and New Year’s Day still looks back on all of it', () => {
+  const year = Array.from({ length: 12 }, (_, i) => i);
+  for (const day of [new Date(2026, 11, 25), new Date(2027, 0, 1), new Date(2027, 0, 15)]) assert.deepEqual(monthsBehind(day), year, String(day));
+  assert.deepEqual(monthsBehind(new Date(2027, 5, 20)), [6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4, 5]);
+  assert.equal(new Set(monthsBehind(new Date(2027, 1, 3))).size, 12);
+});
+
+test('the front page can be read and written on without a script', () => {
+  const page = file('index.html');
+  assert.equal(page.match(/<li data-slug="/g).length, 12);
+  assert.equal(page.match(/<path pathLength="1"/g).length, 12);
+  assert.match(file('fold.css'), /@media \(scripting: none\)/);
 });

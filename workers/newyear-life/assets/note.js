@@ -1,8 +1,8 @@
-// What the table and the twelve lines hold, without the page: how they travel
-// in a link, how they read as plain text, and how dated notes find their month.
+// What a wish, a table and the twelve lines hold, without the page: how they
+// travel in a link, how they read as plain text, and how dated notes find their month.
 //
 // As with the card, the words ride after the # and nothing here sends or stores.
-import { icsLine, icsText, readDay, sayDay } from './card.js';
+import { dayKey, icsText, oneNote, readDay, sayDay } from './card.js';
 
 export const LINE_LIMIT = 140;
 const LONGEST = 16000;
@@ -53,14 +53,37 @@ export function tableNote(link, table, now = new Date()) {
   const when = TIME.test(table.time)
     ? [`DTSTART:${plain}T${table.time.replace(':', '')}00`, 'DURATION:PT2H']
     : [`DTSTART;VALUE=DATE:${plain}`, 'DURATION:P1D'];
-  return [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//newyear.life//table//EN', 'BEGIN:VEVENT',
-    `UID:${plain}-${now.getTime().toString(36)}@newyear.life`,
-    `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d{3}/g, '')}`,
+  return oneNote('table', table.day, [
     ...when, `SUMMARY:${icsText(table.dish)}`,
     `DESCRIPTION:${icsText([table.bring && `Please bring ${table.bring}`, table.ask, link].filter(Boolean).join('\n'))}`,
-    'END:VEVENT', 'END:VCALENDAR',
-  ].map(icsLine).join('\r\n') + '\r\n';
+  ], now);
+}
+
+// --- a wish, passed on -------------------------------------------------------
+
+/** `hands` is how many people have made one in this line, the sender included. */
+const MOST_HANDS = 999;
+export const packBoon = ({ thanks, wish, from, hands = 1 }) => pack(['boon', line(thanks), line(wish), line(from), hands]);
+export function unpackBoon(fragment) {
+  const held = unpack(fragment);
+  if (held?.[0] !== 'boon' || held.length !== 5 || !held.slice(1, 4).every((part) => typeof part === 'string')) return null;
+  const [, thanks, wish, from, hands] = held;
+  if (!line(wish) || !Number.isInteger(hands) || hands < 1 || hands > MOST_HANDS) return null;
+  return { thanks: line(thanks), wish: line(wish), from: line(from), hands };
+}
+
+/** The one you make next. What you were sent is what reached you. */
+export const nextBoon = ({ from, hands }) => ({ thanks: from ? line(`A wish from ${from}`) : 'A wish from someone', wish: '', from: '', hands: Math.min(hands + 1, MOST_HANDS) });
+
+export const sayHands = (hands) => (hands < 2 ? '' : hands === 2 ? 'Passed on once before it reached you.' : `Passed on ${hands - 1} times before it reached you.`);
+
+/** The same day next year, saying what reached you. */
+export function boonNote(link, { thanks, wish }, now = new Date()) {
+  const day = dayKey(new Date(now.getFullYear() + 1, now.getMonth(), now.getDate()));
+  return oneNote('boon', day, [
+    `DTSTART;VALUE=DATE:${day.replaceAll('-', '')}`, 'DURATION:P1D',
+    `SUMMARY:${icsText(thanks ? `A year ago: ${thanks}` : wish)}`, `DESCRIPTION:${icsText(`${wish}\n${link}`)}`, `URL:${link}`,
+  ], now);
 }
 
 // --- the year in twelve lines ------------------------------------------------
