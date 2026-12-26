@@ -216,6 +216,7 @@ function ensureStateReadout(figure) {
   readout = document.createElement('span');
   readout.className = 'spw-effect-state';
   readout.dataset.spwEffectState = 'true';
+  readout.dataset.spwOverlay = 'state';
   readout.setAttribute('aria-live', 'polite');
   figure.appendChild(readout);
   return readout;

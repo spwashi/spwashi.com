@@ -278,6 +278,11 @@
     opacity var(--duration-fast, 140ms) var(--ease-mechanical, ease);
 }
 
+/* In a heading row it stands beside the name. The row keeps its height, so nothing below moves. */
+:where(.frame-topline, .frame-heading) > .spw-context-memo {
+  margin-block: -0.4rem;
+}
+
 :where(.spw-context-memo[hidden], .spw-experience-memo[hidden]) {
   display: none !important;
 }

@@ -66,6 +66,38 @@ body[data-spw-surface="topics"] .spw-frame > .frame-actions:has(> .spw-delimiter
   z-index: 1;
 }
 
+/* The brace hangs in the topline's own padding, so it takes no width from the name. */
+body[data-spw-surface="topics"] #topics-register.spw-frame > :where(.frame-topline, .frame-heading):has(> .spw-delimiter) {
+  position: relative;
+  align-items: center;
+  padding-inline-start: clamp(1.15rem, 2vw, 1.55rem);
+}
+
+body[data-spw-surface="topics"] #topics-register.spw-frame > :where(.frame-topline, .frame-heading) > .spw-delimiter {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 0.9rem;
+  min-block-size: 1.28rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+/* A measure in ch grows when the font lands and takes a line away. In rem it holds. */
+:where(body[data-spw-surface="topics"]) #topics-hook > .hook-lede {
+  max-inline-size: min(100%, 34.75rem);
+}
+
+/* Three questions side by side, not an aside to be read down. */
+:where(body[data-spw-surface="topics"] #topics-register) > #working-questions {
+  max-inline-size: none;
+}
+
 :where(body[data-spw-surface="topics"] #topics-register .topic-route-board) {
   --topic-route-lane-accent: var(--topics-accent);
   --active-op-color: var(--topic-route-lane-accent);

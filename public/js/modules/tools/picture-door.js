@@ -51,6 +51,7 @@ export function initPictureDoor(doc = document, first = null) {
   const { signal } = leaving;
   const door = doc.createElement('a');
   door.className = 'picture-door';
+  door.dataset.spwOverlay = 'door';
   door.textContent = 'Make a picture from this';
   // The figure takes a press as the start of a hold and captures the pointer, which would swallow this link's click.
   door.addEventListener('pointerdown', (event) => event.stopPropagation(), { signal });

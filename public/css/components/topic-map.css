@@ -1,0 +1,349 @@
+/* topic-map.css
+ * Scope: .topic-map, how far one topic is from another.
+ * The drawing is made once, along a line 1000 long (modules/topics/topic-map.js).
+ * This sheet stretches that line to the room there is. A wide column lays it on
+ * its side, with the curves above and the names in rows below. A narrow one
+ * stands it up, with the names in a column beside it. The strokes and dots keep
+ * their own size at any stretch, and the names are HTML, so nothing is scaled.
+ * Without scripts the page's own journey stands and the questions are not there.
+ * WIDE and TALL in the module are the 40rem and 27rem here.
+ */
+@layer routes {
+  .topic-map {
+    container: topic-map / inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-sm, 0.75rem);
+    grid-column: 1 / -1;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding: clamp(0.65rem, 1.5vw, 1.15rem);
+    border: 0;
+    border-radius: 0.6rem;
+    scroll-margin-block-start: calc(var(--site-header-height, 4rem) + 0.5rem);
+  }
+
+  .topic-map > * {
+    margin: 0;
+    min-inline-size: 0;
+    max-inline-size: none;
+  }
+
+  /* ── Choosing two topics ─────────────────────────────────────────────── */
+
+  .topic-map__ask {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.5rem;
+    align-items: stretch;
+  }
+
+  .topic-map__end {
+    display: grid;
+    gap: 0.1rem;
+    grid-column: 1 / -1;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    align-items: center;
+    margin: 0;
+    font: italic 400 1.02rem/1.25 var(--font-display, var(--font-serif, Georgia, serif));
+  }
+
+  .topic-map__end > select,
+  .topic-map__ask > button {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    min-block-size: 2.75rem;
+    margin: 0;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid color-mix(in oklab, currentColor 24%, transparent);
+    border-radius: 0.6rem;
+    background-color: var(--surface-strong, var(--surface, Canvas));
+    color: var(--ink);
+    text-align: start;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  .topic-map__end > select {
+    inline-size: 100%;
+    font: 600 1.02rem/1.3 var(--font-display, var(--font-serif, Georgia, serif));
+  }
+
+  .topic-map__ask > button {
+    display: grid;
+    align-content: center;
+    gap: 0.05rem;
+    min-block-size: 4.6rem; /* two lines of what comes next, so the map holds still */
+    padding-inline: 0.65rem;
+    font: 600 clamp(0.84rem, 4.1cqi, 0.95rem) / 1.25 var(--font-mono, monospace);
+  }
+
+  :is(.topic-map__end > select, .topic-map__ask > button):hover { border-color: currentColor; }
+
+  :is(.topic-map__end > select, .topic-map__ask > button):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  .topic-map__peek {
+    overflow: hidden;
+    color: var(--ink-soft);
+    font: italic 400 clamp(0.84rem, 4.1cqi, 0.92rem) / 1.25 var(--font-display, var(--font-serif, Georgia, serif));
+    text-overflow: ellipsis;
+  }
+
+  @container topic-map (max-width: 19rem) {
+    .topic-map__ask > button { min-block-size: 5.1rem; } /* three lines, for the longest names */
+  }
+
+  @container topic-map (min-width: 30rem) {
+    /* Two equal lists. Under them a button as wide as its words, and one with the rest of the row. */
+    .topic-map__ask { grid-template-columns: auto minmax(0, 1fr) calc(50% - 0.25rem); }
+    .topic-map__end { grid-column: span 2; grid-template-columns: auto minmax(0, 1fr); gap: 0.55rem; }
+    .topic-map__end + .topic-map__end { grid-column: auto; }
+    .topic-map__ask > button { min-block-size: 2.75rem; }
+    .topic-map__next { grid-column: span 2; }
+  }
+
+  @container topic-map (min-width: 60rem) {
+    .topic-map__ask { grid-template-columns: repeat(2, minmax(0, 15rem)) auto minmax(0, 1fr); }
+    .topic-map__ask > * { grid-column: auto; }
+    .topic-map__next { justify-self: start; }
+  }
+
+  @media (scripting: none) {
+    :is(.topic-map__ask, .topic-map__press) { display: none; }
+  }
+
+  /* ── The drawing ─────────────────────────────────────────────────────── */
+
+  .topic-map__figure { gap: 0.6rem; }
+
+  .topic-map__figure > figcaption {
+    max-inline-size: 62ch;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .topic-map__plate {
+    --map-turned: 1;
+    --map-names: 35%;
+    position: relative;
+    block-size: 27rem;
+    overflow: clip;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .topic-map__plate > svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    max-block-size: none;
+  }
+
+  /* Stood up: the line runs down, the curves lean right, the bars left. */
+  .topic-map__line { transform: matrix(0, 1, 0.54, 0, 460, 0); }
+
+  .topic-map__line > * {
+    fill: none;
+    stroke: var(--plate-hair);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .topic-map__links { stroke-width: 0.8px; stroke-opacity: 0.17; }
+  .topic-map__fields { stroke-width: 1px; stroke-opacity: 0.2; }
+  .topic-map__topics { stroke-width: 3px; stroke-opacity: 0.85; }
+  .topic-map__bars { stroke-width: 2px; stroke-opacity: 0.42; stroke-linecap: butt; }
+  .topic-map__lead { stroke: var(--plate-word); stroke-width: 1px; stroke-opacity: 0.6; }
+  .topic-map__under { stroke: var(--plate-deep); stroke-width: 7px; }
+  .topic-map__way { stroke: var(--plate-warm); stroke-width: 2.6px; }
+  .topic-map__stops { stroke: var(--plate-bead); stroke-width: 10px; }
+  .topic-map__lead--wide { display: none; }
+
+  .topic-map__plate > :is(ol, ul) {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  .topic-map__plate li {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    color: var(--plate-word);
+    line-height: 1.12;
+  }
+
+  .topic-map__field-names > li {
+    inset-block-start: var(--u);
+    inset-inline-end: 0.6rem;
+    translate: 0 -50%;
+    font: 400 0.74rem/1 var(--font-mono, monospace);
+    opacity: 0.72;
+  }
+
+  .topic-map__names { counter-reset: stop; }
+
+  .topic-map__names > li {
+    counter-increment: stop;
+    inset-block-start: calc(var(--u) + var(--down));
+    inset-inline: 0.3rem calc(100% - var(--map-names));
+    translate: 0 -50%;
+    font: 600 clamp(0.74rem, 4cqi, 0.86rem) / 1.12 var(--font-display, var(--font-serif, Georgia, serif));
+    text-align: end;
+    text-wrap: balance;
+  }
+
+  .topic-map__names > li::before {
+    content: counter(stop) "\a0";
+    color: var(--plate-warm);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.86em;
+    margin-inline-end: 0.12em;
+  }
+
+  /* ── The way, in the pages' words ────────────────────────────────────── */
+
+  .topic-map__answer { font: 400 1.7rem/1.2 var(--font-display, var(--font-serif, Georgia, serif)); }
+  .topic-map__answer > strong { font-weight: 600; }
+
+  /* The two names stand in the lists just above. This says them to a reader who listens. */
+  .topic-map__said {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .topic-map__way-told {
+    display: grid;
+    gap: 0;
+    max-inline-size: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: stop;
+    list-style: none;
+  }
+
+  .topic-map__way-told > li {
+    counter-increment: stop;
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.1rem;
+    margin: 0;
+    padding: 0 0 0.9rem 2.1rem;
+    min-inline-size: 0;
+  }
+
+  /* The thread from stop to stop, and the stop itself. */
+  .topic-map__way-told > li::before {
+    content: counter(stop);
+    position: absolute;
+    inset-block-start: 0.55rem;
+    inset-inline-start: 0;
+    display: grid;
+    place-items: center;
+    inline-size: 1.4rem;
+    block-size: 1.4rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: var(--surface-strong, Canvas);
+    font: 600 0.78rem/1 var(--font-mono, monospace);
+  }
+
+  .topic-map__way-told > li:has(+ li:not([hidden]))::after {
+    content: "";
+    position: absolute;
+    inset-block: 1.95rem -0.55rem;
+    inset-inline-start: 0.7rem;
+    border-inline-start: 1px solid currentColor;
+  }
+
+  .topic-map__way-told > li > a {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-block-size: 2.4rem;
+    font-weight: 650;
+  }
+
+  .topic-map :is(li, q)[hidden] { display: none; }
+  .topic-map__link { quotes: none; }
+
+  .topic-map__way-told q {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.42;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+
+  .topic-map__way-told q > b { color: var(--ink); font-weight: 600; }
+
+  .topic-map__expr {
+    overflow-x: auto;
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .topic-map__expr b { color: inherit; font-weight: inherit; }
+
+  /* ── Laid on its side ────────────────────────────────────────────────── */
+
+  @container topic-map (min-width: 40rem) {
+    .topic-map__plate {
+      --map-turned: 0;
+      block-size: 20.5rem;
+    }
+
+    .topic-map__line { transform: matrix(1, 0, 0, -0.56, 0, 580); }
+    .topic-map__lead--wide { display: inline; }
+    .topic-map__lead--tall { display: none; }
+
+    .topic-map__field-names > li {
+      inset: 0.6rem auto auto var(--u);
+      translate: -50% 0;
+    }
+
+    .topic-map__names > li {
+      inset-block: calc(69.8% + var(--row) * 1rem) auto;
+      inset-inline: clamp(var(--half), var(--u), 100% - var(--half)) auto;
+      translate: var(--lean) 0;
+      white-space: nowrap;
+    }
+
+    .topic-map__way-told {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.6rem), 1fr));
+      gap: 0.8rem 0;
+    }
+
+    .topic-map__way-told > li {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      padding: 1.9rem 1.1rem 0 0;
+    }
+
+    .topic-map__way-told > li > a { align-self: end; }
+    .topic-map__way-told > li::before { inset-block-start: 0; }
+
+    .topic-map__way-told > li:has(+ li:not([hidden]))::after {
+      inset-block: 0.7rem auto;
+      inset-inline: 1.7rem 0.3rem;
+      border-inline-start: 0;
+      border-block-start: 1px solid currentColor;
+    }
+  }
+}

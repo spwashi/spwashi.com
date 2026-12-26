@@ -669,6 +669,21 @@ export const FEATURE_DEFS = [
     load: () => import('../../modules/home/door-turn.js'),
   },
   {
+    id: 'topic-map',
+    layer: MODULE_LAYERS.FEATURE,
+    when: MOUNT_WHEN.VISIBLE,
+    selector: '.topic-map',
+    rootMode: 'single',
+    describes: 'way[from]{to}<topics> the fewest links between two topic pages, drawn over every link there is and told in the pages’ own lines; choose two, turn around, take the next pair or press the map',
+    updates: [
+      'structural:data-topic-map',
+    ],
+    evaluates: [],
+    timingArc: 'visible-feature',
+    effectScope: ['local-dom', 'element-state', 'listeners', 'network'],
+    load: () => import('../../modules/topics/topic-map.js'),
+  },
+  {
     id: 'after-show',
     layer: MODULE_LAYERS.FEATURE,
     when: MOUNT_WHEN.IMMEDIATE,

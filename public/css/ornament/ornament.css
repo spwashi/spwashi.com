@@ -1194,30 +1194,13 @@ body[data-spw-surface="topics"] #topics-register.spw-frame:has(> :where(.frame-t
   background-repeat: no-repeat;
 }
 
-body[data-spw-surface="topics"] #topics-register.spw-frame > :where(.frame-topline, .frame-heading):has(> .spw-delimiter) {
-  position: relative;
-  align-items: center;
-  padding-inline-start: clamp(1.15rem, 2vw, 1.55rem);
-}
-
+/* Its size and place are in routes/surfaces/topics.css, which is there at first paint. */
 body[data-spw-surface="topics"] #topics-register.spw-frame > :where(.frame-topline, .frame-heading) > .spw-delimiter {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 0;
-  display: inline-grid;
-  place-items: center;
-  min-inline-size: 0.9rem;
-  min-block-size: 1.28rem;
-  margin: 0;
-  padding: 0;
-  border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   color: var(--topics-accent, var(--active-op-color, #70cbd2));
-  line-height: 1;
   opacity: 0.88;
-  transform: translateY(-50%);
 }
 
 /* Compact reading clarity: avoid glow + screen overlays reading as a blur scrim. */

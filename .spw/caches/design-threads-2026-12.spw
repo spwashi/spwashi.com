@@ -26,6 +26,8 @@
 @day_seed: ~"../../public/js/kernel/day-seed.js"
 @door_turn: ~"../../public/js/modules/home/door-turn.js"
 @door_deck: ~"../../scripts/generate-wonder-doors.mjs"
+@topic_map: ~"../../public/js/modules/topics/topic-map.js"
+@topic_map_deck: ~"../../scripts/generate-topic-map.mjs"
 @held_card: ~"../../public/js/interface/cauldron/held-card.js"
 @words_that_do: ~"./words-that-do-2026-12.spw"
 @finds_and_edges: ~"./finds-and-charged-edges-2026-12.spw"
@@ -61,12 +63,20 @@ contents = #[
 
 ^"threads"{
   doors_and_rotation = {
-    state = `Built 2026-12-24. Nine pages, forty doors, three a day.`
+    state = `Built 2026-12-24. Nine pages, fifty-nine doors, three a day. Since 2026-12-26 Home's row takes a word: today, why, how, when, who, what.`
     open_first = @door_turn
     extend = `Write a door in the page's own HTML, in the row or in its template; name the rooms it may open in data-doors-to; then npm run wonder:doors.`
     judge = `scripts/tests/wonder-doors.test.mjs reads every answer in its room`
     next = `Craft, Math, RPG Wednesday and the blog have no doors yet. Other strips that could be dealt instead of fixed: the living terms, the reference packets, the specimens.`
     waits = `the creator's eye on sixteen questions written on 2026-12-24`
+  }
+  topic_map = {
+    state = `Built 2026-12-26 on /topics/. Choose two topics and it draws the fewest links from one to the other, then tells each step in the pages' own sentences. Every journey has an address, so it can be sent mid-stream.`
+    open_first = #[ @topic_map, @topic_map_deck ]
+    extend = `It reads the links inside each topic page's main. Write a link into a good sentence and it becomes a step worth reading; then npm run topic:map. ASKED in the deck holds the twelve journeys it deals.`
+    judge = `scripts/tests/topic-map.test.mjs walks all 9,312 journeys: everything reachable, and no name on another`
+    next = `176 of the 571 links only name the room they lead to. A sentence around one gives the map something to say there.`
+    waits = `whether the way is drawn stop by stop. That is motion, so it is asked first.`
   }
   rooms = {
     state = `Twenty-two rooms opened on 2026-12-24, Software and Recipes last. The counts are kept in the convention.`

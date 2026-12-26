@@ -125,7 +125,7 @@ html[data-spw-explore-posture="workshop"], html[data-spw-layout-posture="worksho
 /* Apparatus inversion (2026-11-27): quiet decorative motif/spec strips in default
    reading posture so pages open on voice, image, and playable objects; workshop
    and field postures or keyboard focus bring the apparatus back to full ink. */
-:where(html:not([data-spw-explore-posture="workshop"]):not([data-spw-explore-posture="field"]):not([data-spw-debug-mode]) .spw-copy-motif-strip) {
+:where(html:not([data-spw-explore-posture="workshop"]):not([data-spw-explore-posture="field"]):not([data-spw-debug-mode="on"]) .spw-copy-motif-strip) {
   display: none;
 }
 
