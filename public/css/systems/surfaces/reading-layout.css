@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    Reading posture and vertical flow — newspaper-dense desktop columns,
    diverse mobile section rhythm, and attention-architecture coupling.
-   Driven by html[data-spw-layout-tuner] and html[data-spw-layout-flow].
+   Driven by html[data-spw-layout-tuner] and by the width of the window.
    ========================================================================== */
 
 /* Newspaper posture tokens (desktop-first) */
@@ -77,28 +77,34 @@ html[data-spw-layout-tuner="newspaper"] :where(h3) {
   }
 }
 
-/* Mobile vertical ribbon — alternating section rhythm */
-html[data-spw-layout-flow="vertical-ribbon"] main > article {
-  gap: clamp(0.9rem, 3.2vw, 1.35rem);
-}
+/* Three flows, one for each width. The shell writes the same choice on
+   html[data-spw-layout-flow], but only once its script is up, and a frame that
+   widens then rewraps every line in it. So width decides here, from the first
+   paint. 720 and 980 are the shell's own: runtime/shell/measurement.js.
+   html:root weighs what html[attribute] weighed. */
 
-@media (max-width: 48rem) {
-  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.spw-frame, section.spw-frame) {
+/* Mobile vertical ribbon — alternating section rhythm */
+@media (width < 720px) {
+  html:root main > article {
+    gap: clamp(0.9rem, 3.2vw, 1.35rem);
+  }
+
+  html:root main > article > :where(.spw-frame, section.spw-frame) {
     --spw-mobile-rhythm: stack;
   }
 
-  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.spw-frame, section.spw-frame):nth-child(3n + 1) {
+  html:root main > article > :where(.spw-frame, section.spw-frame):nth-child(3n + 1) {
     --spw-mobile-rhythm: full-bleed;
     margin-inline: calc(var(--page-gutter-inline, 1rem) * -0.42);
     border-radius: 0;
     border-inline: none;
   }
 
-  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.spw-frame, section.spw-frame):nth-child(3n + 2) {
+  html:root main > article > :where(.spw-frame, section.spw-frame):nth-child(3n + 2) {
     --spw-mobile-rhythm: inset;
   }
 
-  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.spw-frame, section.spw-frame):nth-child(3n) {
+  html:root main > article > :where(.spw-frame, section.spw-frame):nth-child(3n) {
     --spw-mobile-rhythm: ribbon;
     padding-block: 0.35rem;
     border: none;
@@ -106,38 +112,42 @@ html[data-spw-layout-flow="vertical-ribbon"] main > article {
     box-shadow: none;
   }
 
-  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.spw-frame, section.spw-frame):nth-child(3n)::before {
+  html:root main > article > :where(.spw-frame, section.spw-frame):nth-child(3n)::before {
     opacity: 0.28;
   }
 
-  html[data-spw-layout-flow="vertical-ribbon"] :where(.frame-grid, .frame-grid--dense) {
+  html:root :where(.frame-grid, .frame-grid--dense) {
     grid-template-columns: 1fr;
     gap: 0.78rem;
   }
 
-  html[data-spw-layout-flow="vertical-ribbon"] :where(.spw-card--illustrated .frame-card-media, .frame-card--illustrated .frame-card-media) {
+  html:root :where(.spw-card--illustrated .frame-card-media, .frame-card--illustrated .frame-card-media) {
     max-block-size: 10.5rem;
   }
 }
 
 /* Spread flow — balanced multi-pane or fold rhythm */
-html[data-spw-layout-flow="spread"] main > article {
-  gap: clamp(1rem, 2.2vw, 1.5rem);
-}
+@media (720px <= width < 980px) {
+  html:root main > article {
+    gap: clamp(1rem, 2.2vw, 1.5rem);
+  }
 
-html[data-spw-layout-flow="spread"] :where(.frame-grid:not(.frame-grid--dense)) {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
-  gap: clamp(0.72rem, 1.5vw, 1.1rem);
+  html:root :where(.frame-grid:not(.frame-grid--dense)) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+    gap: clamp(0.72rem, 1.5vw, 1.1rem);
+  }
 }
 
 /* Broadsheet flow — wide panoramic reader / desktop rhythm */
-html[data-spw-layout-flow="broadsheet"] main > article {
-  gap: clamp(1.25rem, 2.8vw, 1.95rem);
-}
+@media (width >= 980px) {
+  html:root main > article {
+    gap: clamp(1.25rem, 2.8vw, 1.95rem);
+  }
 
-html[data-spw-layout-flow="broadsheet"] :where(.frame-grid:not(.frame-grid--dense)) {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
-  gap: clamp(0.85rem, 1.8vw, 1.35rem);
+  html:root :where(.frame-grid:not(.frame-grid--dense)) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+    gap: clamp(0.85rem, 1.8vw, 1.35rem);
+  }
 }
 
 /* Attention architecture: active section emphasis */

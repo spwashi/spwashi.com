@@ -110,19 +110,25 @@
   border-radius: var(--shape-floating, 16px);
 }
 
+/* The sigil and its question share the first line; the lens and the kicker take
+   a line each. The question arrives after the page does, so it needs a line that
+   is already there. In a column it took a new one and pushed the title down, and
+   the lens, asked for a full line, took the full height and sat on the title. */
 body[data-spw-surface="play"] #play-surface > .frame-topline {
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  flex-flow: row wrap;
+  align-items: center;
   justify-content: flex-start;
   gap: 0.55rem;
-  flex-wrap: nowrap;
 }
 
 body[data-spw-surface="play"] #play-surface > .frame-topline > .frame-sigil {
-  align-self: flex-start;
   flex: 0 0 auto;
   position: static;
+}
+
+body[data-spw-surface="play"] #play-surface > .frame-topline > :is(.mode-switch, .domain-kicker) {
+  flex: 1 0 100%;
 }
 
 :where(body[data-spw-surface="play"] [data-spw-region-role="entry-spine"] :is(p, .inline-note, [data-spw-textual-role="note"])) {

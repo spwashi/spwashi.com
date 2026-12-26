@@ -223,7 +223,16 @@
 /* Sigil anatomy (hydrated): raw HTML keeps fused text; the sigil-anatomy
    module wraps sigil and operand in distinct spans with spacing preserved,
    so these rules are enhancement-only and cause no shift at hydration.
-   The sigil is the grammar voice; the operand keeps the reading voice. */
+   The sigil is the grammar voice; the operand keeps the reading voice.
+
+   Two spans in a flex row get a gap the raw text never had. The chip's two ends
+   give that room back, so the mark opens in place and the row holds still. A
+   mark typed with a space ("? parser") trades the space for the gap instead. */
+:where([data-spw-sigil-anatomy="hydrated"]) { --spw-sigil-give: calc(var(--spw-control-gap, 0.28rem) / -2); }
+:where(.spw-chip--spaced) { --spw-sigil-give: calc((1ch - var(--spw-control-gap, 0.28rem)) / 2); }
+:where([data-spw-sigil-anatomy="hydrated"]) > :first-child { margin-inline-start: var(--spw-sigil-give); }
+:where([data-spw-sigil-anatomy="hydrated"]) > :last-child { margin-inline-end: var(--spw-sigil-give); }
+
 :where([data-spw-sigil-anatomy="hydrated"]) .spw-sigil {
   font-family: var(--handle-meta-font, var(--site-mono-font, monospace));
   font-weight: 650;
@@ -938,4 +947,6 @@ html[data-spw-debug-mode="on"] :where(.spw-component-tag, .spw-guide-chip)[data-
   white-space: nowrap;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+  /* Inline text gets no gap, so its ends have nothing to give back. */
+  --spw-sigil-give: 0px;
 }

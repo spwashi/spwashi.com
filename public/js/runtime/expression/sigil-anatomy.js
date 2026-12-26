@@ -48,6 +48,9 @@ function hydrateHost(host) {
     operand.textContent = raw.slice(start + split.prefix.length);
     host.replaceChildren(raw.slice(0, start), sigil, operand);
   }
+  // A typed space is dropped by the flex row; the class keeps the width it had.
+  const typedSpace = split.position === 'postfix' ? /\s$/ : /^\s/;
+  host.classList.toggle('spw-chip--spaced', typedSpace.test(operand.textContent));
 
   /* Merge bundles: authored axes (e.g. flavor:stream) win; hydration adds
      the grammar axes (operator/operand/position/dispatch) they lack. */

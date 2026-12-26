@@ -1182,9 +1182,16 @@ body[data-spw-surface="topics"] #topics-register.spw-frame[data-spw-form="brace"
   left: 0.72rem;
 }
 
+/* The lower tick is painted inside a box the size of the frame. That box is there
+   before this sheet lands, so the tick appears and nothing travels to it. */
 body[data-spw-surface="topics"] #topics-register.spw-frame:has(> :where(.frame-topline, .frame-heading) > .spw-delimiter)::after {
-  bottom: 0.72rem;
-  left: 0.72rem;
+  inset: 0;
+  inline-size: auto;
+  block-size: auto;
+  border-radius: 0;
+  background-position: left 0.72rem bottom 0.72rem;
+  background-size: clamp(1.4rem, 3vw, 2.6rem) 1px;
+  background-repeat: no-repeat;
 }
 
 body[data-spw-surface="topics"] #topics-register.spw-frame > :where(.frame-topline, .frame-heading):has(> .spw-delimiter) {

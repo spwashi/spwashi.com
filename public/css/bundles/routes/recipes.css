@@ -119,12 +119,21 @@
   }
 }
 
+/* Labels run along a line of their own. Beside the lens they were squeezed into
+   a column, and the question button, arriving late, squeezed them one line more. */
+:where(body[data-spw-surface="recipes"] #recipe-field > .frame-topline) {
+  justify-content: flex-start;
+}
+
+:where(body[data-spw-surface="recipes"] #recipe-field > .frame-topline) > .spec-strip {
+  flex: 1 0 100%;
+  justify-content: flex-start;
+}
+
 @media (max-width: 54rem) {
   :where(body[data-spw-surface="recipes"] #recipe-field [data-spw-slot="header"].frame-topline) {
-    display: grid;
     gap: 0.46rem;
   }
-
 }
 
 :where(body[data-spw-surface="recipes"] #recipes-index) {

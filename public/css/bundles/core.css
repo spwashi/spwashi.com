@@ -25845,11 +25845,49 @@ html[data-spw-theme-biome="glasshouse"] {
   list-style: none;
 }
 
+/* The hook's row of moves. It sets the height of the first screen, so all of it
+   lives here and none of it waits for the flourish pack. */
 .hook-invitation[data-spw-feature="wrap-jobs"] {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.38rem;
-  align-items: center;
+  align-items: stretch;
+  gap: 0.32rem 0.42rem;
+  margin-block: 0.42rem 0.08rem;
+}
+
+.hook-invitation[data-spw-feature="wrap-jobs"] .spw-chip {
+  --spw-control-min-height: 1.7rem;
+  --spw-control-padding-block: 0.16rem;
+  --spw-control-padding-inline: 0.5rem;
+  /* Two words, one line. The handles layer reads the token, not the property. */
+  --spw-control-white-space: nowrap;
+  flex: 1 1 5.2rem;
+  min-inline-size: min(100%, 5.2rem);
+  justify-content: center;
+  text-align: center;
+  font-family: var(--site-mono-font, "JetBrains Mono", monospace);
+  font-size: 0.74rem;
+  line-height: 1.2;
+  max-inline-size: 100%;
+  background: var(--surface-strong, #fff);
+  color: var(--ink-strong, CanvasText);
+  border-color: color-mix(in srgb, var(--line-strong, rgba(14, 18, 20, 0.18)) 68%, var(--active-op-color, var(--teal, #008080)) 32%);
+}
+
+.hook-invitation[data-spw-feature="wrap-jobs"] .spw-chip[aria-current="true"] {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--op-mode-color, var(--op-probe-color, #4a2180)) 38%, transparent);
+}
+
+html[data-spw-color-mode="dark"] .hook-invitation[data-spw-feature="wrap-jobs"] .spw-chip {
+  background: color-mix(in srgb, var(--surface-panel-strong, var(--surface-strong)) 86%, var(--active-op-color, var(--teal)) 10%);
+  color: var(--ink-strong, CanvasText);
+  border-color: color-mix(in srgb, var(--line-strong) 65%, var(--active-op-color, var(--teal)) 35%);
+}
+
+html[data-spw-color-mode="dark"] [data-spw-surface="about"] .hook-invitation[data-spw-feature="wrap-jobs"] .spw-chip {
+  background: var(--about-surface-strong, hsl(24 11% 18%));
+  color: var(--about-ink, var(--ink-strong));
+  border-color: var(--about-line-strong, var(--line-strong));
 }
 
 .spw-page-landmarks [data-spw-liminality] {
@@ -37917,7 +37955,7 @@ html[data-spw-interactive-medium-ready="true"] {
    --------------------------------------------------------------------------
    Reading posture and vertical flow — newspaper-dense desktop columns,
    diverse mobile section rhythm, and attention-architecture coupling.
-   Driven by html[data-spw-layout-tuner] and html[data-spw-layout-flow].
+   Driven by html[data-spw-layout-tuner] and by the width of the window.
    ========================================================================== */
 
 /* Newspaper posture tokens (desktop-first) */
@@ -37991,28 +38029,34 @@ html[data-spw-layout-tuner="newspaper"] :where(h3) {
   }
 }
 
-/* Mobile vertical ribbon — alternating section rhythm */
-html[data-spw-layout-flow="vertical-ribbon"] main > article {
-  gap: clamp(0.9rem, 3.2vw, 1.35rem);
-}
+/* Three flows, one for each width. The shell writes the same choice on
+   html[data-spw-layout-flow], but only once its script is up, and a frame that
+   widens then rewraps every line in it. So width decides here, from the first
+   paint. 720 and 980 are the shell's own: runtime/shell/measurement.js.
+   html:root weighs what html[attribute] weighed. */
 
-@media (max-width: 48rem) {
-  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.spw-frame, section.spw-frame) {
+/* Mobile vertical ribbon — alternating section rhythm */
+@media (width < 720px) {
+  html:root main > article {
+    gap: clamp(0.9rem, 3.2vw, 1.35rem);
+  }
+
+  html:root main > article > :where(.spw-frame, section.spw-frame) {
     --spw-mobile-rhythm: stack;
   }
 
-  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.spw-frame, section.spw-frame):nth-child(3n + 1) {
+  html:root main > article > :where(.spw-frame, section.spw-frame):nth-child(3n + 1) {
     --spw-mobile-rhythm: full-bleed;
     margin-inline: calc(var(--page-gutter-inline, 1rem) * -0.42);
     border-radius: 0;
     border-inline: none;
   }
 
-  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.spw-frame, section.spw-frame):nth-child(3n + 2) {
+  html:root main > article > :where(.spw-frame, section.spw-frame):nth-child(3n + 2) {
     --spw-mobile-rhythm: inset;
   }
 
-  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.spw-frame, section.spw-frame):nth-child(3n) {
+  html:root main > article > :where(.spw-frame, section.spw-frame):nth-child(3n) {
     --spw-mobile-rhythm: ribbon;
     padding-block: 0.35rem;
     border: none;
@@ -38020,38 +38064,42 @@ html[data-spw-layout-flow="vertical-ribbon"] main > article {
     box-shadow: none;
   }
 
-  html[data-spw-layout-flow="vertical-ribbon"] main > article > :where(.spw-frame, section.spw-frame):nth-child(3n)::before {
+  html:root main > article > :where(.spw-frame, section.spw-frame):nth-child(3n)::before {
     opacity: 0.28;
   }
 
-  html[data-spw-layout-flow="vertical-ribbon"] :where(.frame-grid, .frame-grid--dense) {
+  html:root :where(.frame-grid, .frame-grid--dense) {
     grid-template-columns: 1fr;
     gap: 0.78rem;
   }
 
-  html[data-spw-layout-flow="vertical-ribbon"] :where(.spw-card--illustrated .frame-card-media, .frame-card--illustrated .frame-card-media) {
+  html:root :where(.spw-card--illustrated .frame-card-media, .frame-card--illustrated .frame-card-media) {
     max-block-size: 10.5rem;
   }
 }
 
 /* Spread flow — balanced multi-pane or fold rhythm */
-html[data-spw-layout-flow="spread"] main > article {
-  gap: clamp(1rem, 2.2vw, 1.5rem);
-}
+@media (720px <= width < 980px) {
+  html:root main > article {
+    gap: clamp(1rem, 2.2vw, 1.5rem);
+  }
 
-html[data-spw-layout-flow="spread"] :where(.frame-grid:not(.frame-grid--dense)) {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
-  gap: clamp(0.72rem, 1.5vw, 1.1rem);
+  html:root :where(.frame-grid:not(.frame-grid--dense)) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+    gap: clamp(0.72rem, 1.5vw, 1.1rem);
+  }
 }
 
 /* Broadsheet flow — wide panoramic reader / desktop rhythm */
-html[data-spw-layout-flow="broadsheet"] main > article {
-  gap: clamp(1.25rem, 2.8vw, 1.95rem);
-}
+@media (width >= 980px) {
+  html:root main > article {
+    gap: clamp(1.25rem, 2.8vw, 1.95rem);
+  }
 
-html[data-spw-layout-flow="broadsheet"] :where(.frame-grid:not(.frame-grid--dense)) {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
-  gap: clamp(0.85rem, 1.8vw, 1.35rem);
+  html:root :where(.frame-grid:not(.frame-grid--dense)) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+    gap: clamp(0.85rem, 1.8vw, 1.35rem);
+  }
 }
 
 /* Attention architecture: active section emphasis */
@@ -40276,7 +40324,16 @@ html[data-spw-show-semantic-metadata="on"] :where(.frame-operators > *, .spec-st
 /* Sigil anatomy (hydrated): raw HTML keeps fused text; the sigil-anatomy
    module wraps sigil and operand in distinct spans with spacing preserved,
    so these rules are enhancement-only and cause no shift at hydration.
-   The sigil is the grammar voice; the operand keeps the reading voice. */
+   The sigil is the grammar voice; the operand keeps the reading voice.
+
+   Two spans in a flex row get a gap the raw text never had. The chip's two ends
+   give that room back, so the mark opens in place and the row holds still. A
+   mark typed with a space ("? parser") trades the space for the gap instead. */
+:where([data-spw-sigil-anatomy="hydrated"]) { --spw-sigil-give: calc(var(--spw-control-gap, 0.28rem) / -2); }
+:where(.spw-chip--spaced) { --spw-sigil-give: calc((1ch - var(--spw-control-gap, 0.28rem)) / 2); }
+:where([data-spw-sigil-anatomy="hydrated"]) > :first-child { margin-inline-start: var(--spw-sigil-give); }
+:where([data-spw-sigil-anatomy="hydrated"]) > :last-child { margin-inline-end: var(--spw-sigil-give); }
+
 :where([data-spw-sigil-anatomy="hydrated"]) .spw-sigil {
   font-family: var(--handle-meta-font, var(--site-mono-font, monospace));
   font-weight: 650;
@@ -40991,6 +41048,8 @@ html[data-spw-debug-mode="on"] :where(.spw-component-tag, .spw-guide-chip)[data-
   white-space: nowrap;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+  /* Inline text gets no gap, so its ends have nothing to give back. */
+  --spw-sigil-give: 0px;
 }
 }
 
@@ -41616,20 +41675,6 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
   .frame-heading > .mode-switch {
     flex: 1 0 100%;
     margin-inline-start: 0;
-  }
-
-  /* Play only: leftover sigil was stretching beside a clipped lens. */
-  body[data-spw-surface="play"] #play-surface > .frame-topline {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.55rem;
-  }
-
-  body[data-spw-surface="play"] #play-surface > .frame-topline > .frame-sigil {
-    align-self: flex-start;
-    flex: 0 0 auto;
-    position: static;
   }
 }
 
@@ -45634,12 +45679,13 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
   )::after {
     content: "";
     position: absolute;
-    inset: auto 0 0;
-    min-height: 42%;
+    /* The whole frame, under its words. effects/grain-texture.css arrives later
+       and seats every ::after there; starting low made the shade jump to meet it. */
+    inset: 0;
     pointer-events: none;
     background: linear-gradient(to top, color-mix(in oklab, var(--ink) 18%, transparent), transparent);
     opacity: calc(0.28 + var(--interaction-excitement) * 0.4);
-    z-index: var(--material-layer-overlay);
+    z-index: var(--material-layer-substrate);
     border-radius: inherit;
     transition: opacity var(--material-duration-base) var(--material-glide-ease);
   }
