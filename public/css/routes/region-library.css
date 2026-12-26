@@ -240,6 +240,16 @@ html[data-spw-high-contrast="on"] :is(#regional-component-library, #regional-com
 [data-rpg-trope-group="faction"], #living-edges [data-spw-texture-slice="mycelium"] { --regional-trope-color: #a993bb; }
 [data-rpg-trope-group="pattern"], #living-edges [data-spw-texture-slice="honeycomb"] { --regional-trope-color: #c4a45b; }
 
+/* The deck's search, filters and draw button wait for their script in the room
+   they will fill, so the first list never moves down to make space. Without
+   scripts they are gone, and the page is the whole list. */
+[data-rpg-trope-deck]:not([data-rpg-hydrated="true"]) .rpg-trope-deck__controls {
+    visibility: hidden;
+}
+@media (scripting: none) {
+    .rpg-trope-deck__controls { display: none; }
+}
+
 [data-rpg-trope-group].spw-frame {
     background: color-mix(in srgb, var(--surface-strong, #faf6ee) 82%, var(--regional-trope-color) 18%);
     border-color: color-mix(in srgb, var(--ink, #37463f) 20%, var(--regional-trope-color));

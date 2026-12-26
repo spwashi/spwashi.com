@@ -52,7 +52,6 @@
                 <h1 id="tropes-title">Trope Deck</h1>
                 <p class="spw-playable-hook">Pick a trope, then make someone who has to live inside it.</p>
                 <p>Every trope from the RPG Wednesday story bibles, on one page. Each card says what the trope is, how to play it, and links straight into the character lab with the trope already written into a new draft.</p>
-                <p data-spw-textual-role="note" data-rpg-trope-deck-fallback>All 19 tropes are listed below, grouped by kind.</p>
                 <nav class="frame-operators" aria-label="RPG Wednesday routes">
                     <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/" data-spw-operator="frame" data-spw-action="address">#&gt;rpg_wednesday</a>
                     <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/character/#character-development" data-spw-operator="perspective" data-spw-action="enter">@make_a_character</a>
@@ -61,6 +60,23 @@
                     <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/cast/" data-spw-operator="potential" data-spw-action="explore">~cast</a>
                     <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/sessions/" data-spw-operator="perspective" data-spw-action="enter">@sessions</a>
                 </nav>
+                <div class="rpg-trope-deck__controls">
+                    <label class="rpg-gameplay-field">
+                        <span>Search tropes</span>
+                        <input id="rpg-trope-search" type="search" class="rpg-gameplay-line-input" placeholder="pie, clown, silence, cost…" autocomplete="off">
+                    </label>
+                    <div class="frame-operators" role="group" aria-label="Show tropes by kind">
+                        <button class="spw-chip" type="button" data-rpg-trope-pick="all" data-spw-operator="frame" aria-pressed="true">all</button>
+                        <button class="spw-chip" type="button" data-rpg-trope-pick="force" data-spw-operator="wonder" aria-pressed="false">forces</button>
+                        <button class="spw-chip" type="button" data-rpg-trope-pick="figure" data-spw-operator="wonder" aria-pressed="false">figures</button>
+                        <button class="spw-chip" type="button" data-rpg-trope-pick="faction" data-spw-operator="wonder" aria-pressed="false">factions</button>
+                        <button class="spw-chip" type="button" data-rpg-trope-pick="pattern" data-spw-operator="wonder" aria-pressed="false">patterns</button>
+                    </div>
+                    <div class="frame-operators">
+                        <button class="spw-chip" type="button" data-rpg-trope-draw data-spw-operator="action">! draw a trope</button>
+                    </div>
+                </div>
+                <p data-spw-textual-role="note" role="status" data-rpg-trope-status>All 19 tropes are listed below, grouped by kind.</p>
             </section>
 
             <section class="spw-frame" id="trope-forces" data-rpg-trope-group="force" data-spw-kind="frame" data-spw-role="reference" data-spw-context="play" data-spw-wonder="memory consequence resonance" data-spw-affordance="read">

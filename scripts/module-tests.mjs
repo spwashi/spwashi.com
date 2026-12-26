@@ -12,6 +12,7 @@ export const MODULE_TEST_FILES = Object.freeze([
   'scripts/tests/grow-lines.test.mjs',
   'scripts/tests/field-composition.test.mjs',
   'scripts/tests/keepers.test.mjs',
+  'scripts/tests/trope-deck.test.mjs',
   'scripts/tests/spw-summary.test.mjs',
   'scripts/tests/rail-crumb-travel.test.mjs',
   'scripts/tests/care-journal.test.mjs',

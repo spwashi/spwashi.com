@@ -2,21 +2,14 @@
  * modules/rpg-wednesday/trope-deck.js
  * ---------------------------------------------------------------------------
  * Progressive filter for /play/rpg-wednesday/tropes/. The page is a complete
- * static list; this adds kind filters, a text search, and a "draw one" pick.
+ * static list; this answers its kind filters, its text search, and its "draw
+ * one" pick. The page writes the controls and holds their room (see
+ * routes/region-library.css); nothing is added here, so nothing moves.
  * Nothing is stored: the deck is read-only and every card already links to
  * the character lab with its trope prefilled.
  */
 
-import { createElement } from '/public/js/modules/rpg-wednesday/dom.js';
 import { prefersReducedMotion } from '/public/js/kernel/dom-contracts.js';
-
-const KIND_LABELS = {
-    all: 'all',
-    force: 'forces',
-    figure: 'figures',
-    faction: 'factions',
-    pattern: 'patterns'
-};
 
 const tropeName = (card) => card.querySelector('h3')?.textContent.trim() || 'a trope';
 
@@ -24,57 +17,20 @@ export const initRpgTropeDeck = (section) => {
     if (!(section instanceof HTMLElement) || section.dataset.rpgHydrated === 'true') return null;
 
     const cards = [...document.querySelectorAll('[data-rpg-trope]')];
-    if (!cards.length) return null;
-    const groups = [...document.querySelectorAll('[data-rpg-trope-group]')];
+    const searchInput = section.querySelector('#rpg-trope-search');
+    const kindButtons = [...section.querySelectorAll('[data-rpg-trope-pick]')];
+    const drawButton = section.querySelector('[data-rpg-trope-draw]');
+    const status = section.querySelector('[data-rpg-trope-status]');
+    if (!cards.length || !searchInput || !drawButton || !status) return null;
 
-    const kinds = ['all', ...new Set(cards.map((card) => card.dataset.rpgTropeKind).filter(Boolean))];
+    const groups = [...document.querySelectorAll('[data-rpg-trope-group]')];
+    const wholeDeck = status.textContent;
+    const listening = new AbortController();
+    const { signal } = listening;
+
     let activeKind = 'all';
     let query = '';
     let drawn = null;
-
-    const status = createElement('p', {
-        className: 'frame-note',
-        role: 'status',
-        'aria-live': 'polite',
-        text: ''
-    });
-
-    const kindButtons = kinds.map((kind) => {
-        const button = createElement('button', {
-            className: 'spw-chip',
-            type: 'button',
-            'aria-pressed': kind === activeKind ? 'true' : 'false',
-            'data-spw-operator': kind === 'all' ? 'frame' : 'probe',
-            text: KIND_LABELS[kind] || kind
-        });
-        button.addEventListener('click', () => {
-            activeKind = kind;
-            kindButtons.forEach((other, index) => {
-                other.setAttribute('aria-pressed', kinds[index] === activeKind ? 'true' : 'false');
-            });
-            apply();
-        });
-        return button;
-    });
-
-    const searchInput = createElement('input', {
-        id: 'rpg-trope-search',
-        type: 'search',
-        className: 'rpg-gameplay-line-input',
-        placeholder: 'pie, clown, silence, cost…',
-        autocomplete: 'off'
-    });
-    searchInput.addEventListener('input', () => {
-        query = searchInput.value.trim().toLowerCase();
-        apply();
-    });
-
-    const drawButton = createElement('button', {
-        className: 'spw-chip',
-        type: 'button',
-        'data-spw-operator': 'action',
-        text: '! draw a trope'
-    });
 
     const visibleCards = () => cards.filter((card) => !card.hidden);
 
@@ -83,6 +39,13 @@ export const initRpgTropeDeck = (section) => {
             delete drawn.dataset.spwCardState;
             drawn = null;
         }
+    };
+
+    const pickKind = (kind) => {
+        activeKind = kind;
+        kindButtons.forEach((button) => {
+            button.setAttribute('aria-pressed', button.dataset.rpgTropePick === kind ? 'true' : 'false');
+        });
     };
 
     function apply() {
@@ -97,10 +60,22 @@ export const initRpgTropeDeck = (section) => {
         if (drawn?.hidden) clearDrawn();
 
         const shown = visibleCards().length;
-        status.textContent = shown
-            ? `Showing ${shown} of ${cards.length} tropes.`
-            : 'No tropes match. Try another word or pick “all”.';
+        if (shown === cards.length) status.textContent = wholeDeck;
+        else if (shown) status.textContent = `Showing ${shown} of ${cards.length} tropes.`;
+        else status.textContent = 'No tropes match. Try another word or pick “all”.';
     }
+
+    kindButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            pickKind(button.dataset.rpgTropePick);
+            apply();
+        }, { signal });
+    });
+
+    searchInput.addEventListener('input', () => {
+        query = searchInput.value.trim().toLowerCase();
+        apply();
+    }, { signal });
 
     drawButton.addEventListener('click', () => {
         const pool = visibleCards().filter((card) => card !== drawn);
@@ -116,39 +91,18 @@ export const initRpgTropeDeck = (section) => {
         drawn.scrollIntoView({ block: 'center', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
         drawn.focus({ preventScroll: true });
         status.textContent = `Drew ${tropeName(drawn)}. Its make-a-character link starts a draft from it.`;
-    });
+    }, { signal });
 
-    const controls = createElement('div', { className: 'rpg-trope-deck__controls' }, [
-        createElement('label', { className: 'rpg-gameplay-field' }, [
-            createElement('span', { text: 'Search tropes' }),
-            searchInput
-        ]),
-        createElement('div', {
-            className: 'frame-operators',
-            role: 'group',
-            'aria-label': 'Show tropes by kind'
-        }, kindButtons),
-        createElement('div', { className: 'frame-operators' }, [drawButton]),
-        status
-    ]);
-
-    const fallback = section.querySelector('[data-rpg-trope-deck-fallback]');
-    if (fallback) fallback.hidden = true;
-    section.append(controls);
     section.dataset.rpgHydrated = 'true';
-    apply();
 
     return {
         destroy: () => {
-            controls.remove();
-            if (fallback) fallback.hidden = false;
-            cards.forEach((card) => {
-                card.hidden = false;
-                delete card.dataset.spwCardState;
-            });
-            groups.forEach((group) => {
-                group.hidden = false;
-            });
+            listening.abort();
+            clearDrawn();
+            query = '';
+            searchInput.value = '';
+            pickKind('all');
+            apply();
             delete section.dataset.rpgHydrated;
         }
     };
