@@ -389,3 +389,9 @@ footer a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   :root[data-still="plate"] .take { grid-area: 1 / 2; }
   :root[data-still="plate"]:not([data-fill]) .viewfinder { max-height: calc(100svh - 1.5rem); }
 }
+/* High contrast keeps no fills, so the reader's own selection colors say which word is chosen. */
+@media (forced-colors: active) {
+  :is(.ladder a, .take-chip, .subject-choices a)[aria-current="true"],
+  :is(.mj-row button, .still-bar button)[aria-pressed="true"],
+  .tilt-toggle[aria-pressed="true"] span { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }
+}
