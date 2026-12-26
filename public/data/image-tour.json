@@ -1,8 +1,26 @@
 {
  "about": "Pictures the public pages show, newest first, each with the page that keeps it. Written by scripts/generate-image-tour.mjs.",
  "recentDays": 21,
- "count": 372,
+ "count": 376,
  "pieces": [
+  {
+   "src": "/public/images/assets/rpg-wednesday/rpg-egg-five-floors-hero.webp",
+   "width": 960,
+   "height": 1200,
+   "label": "A tall egg stands open at night between two trees and red mushrooms. In…",
+   "kind": "render",
+   "href": "/play/rpg-wednesday/keepers/#take-one-away",
+   "added": "2026-12-26"
+  },
+  {
+   "src": "/public/images/assets/rpg-wednesday/rpg-egg-seasons-hero.webp",
+   "width": 1456,
+   "height": 816,
+   "label": "A dragon’s egg cut in half on cream paper. The shell is built up in lay…",
+   "kind": "render",
+   "href": "/play/rpg-wednesday/keepers/#grow-a-layer",
+   "added": "2026-12-26"
+  },
   {
    "src": "/public/images/assets/illustrations/dregg-world-egg-house-display.webp",
    "width": 720,
@@ -34,9 +52,9 @@
    "src": "/public/images/assets/rpg-wednesday/rpg-egg-basalt-display.webp",
    "width": 480,
    "height": 720,
-   "label": "A black stone egg cracked into plates with moss between them, in a patc…",
+   "label": "Rpg egg basalt",
    "kind": "render",
-   "href": "/play/rpg-wednesday/eggs/#basalt",
+   "href": "/play/#wonder-doors-title",
    "added": "2026-12-25"
   },
   {
@@ -70,9 +88,9 @@
    "src": "/public/images/assets/rpg-wednesday/rpg-egg-hat-worn-display.webp",
    "width": 480,
    "height": 720,
-   "label": "A dark egg with one button and an orange glow inside, in a red knitted…",
+   "label": "Rpg egg hat worn",
    "kind": "render",
-   "href": "/play/rpg-wednesday/eggs/#the-hat",
+   "href": "/play/#wonder-doors-title",
    "added": "2026-12-25"
   },
   {
@@ -94,12 +112,12 @@
    "added": "2026-12-25"
   },
   {
-   "src": "/public/images/assets/rpg-wednesday/rpg-egg-lit-streets-hero.webp",
-   "width": 1536,
-   "height": 658,
-   "label": "A field cut open at sunrise. Eight teal eggs hang under the soil, each…",
+   "src": "/public/images/assets/rpg-wednesday/rpg-egg-lit-streets-display.webp",
+   "width": 768,
+   "height": 329,
+   "label": "Rpg egg lit streets",
    "kind": "render",
-   "href": "/play/rpg-wednesday/eggs/#egg-title",
+   "href": "/play/#wonder-doors-title",
    "added": "2026-12-25"
   },
   {
@@ -538,9 +556,9 @@
    "src": "/public/images/assets/illustrations/dregg-study-habitat-display.webp",
    "width": 640,
    "height": 630,
-   "label": "Warm windows and branching roots fill a building shaped like the maze.",
+   "label": "Dregg study habitat",
    "kind": "render",
-   "href": "/design/logos/dregg/#habitat",
+   "href": "/design/folios/#wonder-doors-title",
    "added": "2026-12-23"
   },
   {
@@ -748,6 +766,15 @@
    "label": "A tree-lined city block stands above an illustrated network of undergro…",
    "kind": "render",
    "href": "/design/components/#region-study-wide",
+   "added": "2026-12-22"
+  },
+  {
+   "src": "/public/images/assets/motifs/texture-pine-resin-display.webp",
+   "width": 640,
+   "height": 640,
+   "label": "Texture pine resin",
+   "kind": "image",
+   "href": "/play/#wonder-doors-title",
    "added": "2026-12-22"
   },
   {
@@ -3133,6 +3160,15 @@
    "label": "Contour-bounded attentional fluid study showing high-contrast presence…",
    "kind": "render",
    "href": "/design/affordance/#design-affordance-lede-runtime",
+   "added": "2026-08-13"
+  },
+  {
+   "src": "/public/images/assets/illustrations/charge-wall-thumb.webp",
+   "width": 512,
+   "height": 512,
+   "label": "Charge wall",
+   "kind": "render",
+   "href": "/topics/#wonder-doors-title",
    "added": "2026-08-13"
   },
   {

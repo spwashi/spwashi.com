@@ -154,6 +154,164 @@
    }
   },
   {
+   "page": "/topics/",
+   "days": "2026-12-26/2027-01-14",
+   "question": "Why would a film crew photograph a hole in the ground?",
+   "answer": "Because she’ll dig it again. Every take starts with the same field and nothing dug in it.",
+   "href": "/topics/film/crew/#crew-same",
+   "name": "One shot, nine jobs",
+   "picture": {
+    "base": "illustrations/region-hook-folded-aperture",
+    "width": 840,
+    "height": 560
+   }
+  },
+  {
+   "page": "/topics/",
+   "days": "2026-12-26/2027-01-14",
+   "question": "How do you make it snow in July?",
+   "answer": "It’s a Wonderful Life finished shooting on July 27, 1946. The snow was soap, sugar, water and the foam from fire extinguishers.",
+   "href": "/topics/film/crew/#crew-design",
+   "name": "One shot, nine jobs",
+   "picture": {
+    "base": "rpg-wednesday/rpg-egg-lime-kiln",
+    "width": 720,
+    "height": 404
+   }
+  },
+  {
+   "page": "/topics/",
+   "days": "2026-12-26/2027-01-14",
+   "question": "Who is a dog in a movie really looking at?",
+   "answer": "Not the egg. Her trainer is behind the camera with something she wants more.",
+   "href": "/topics/film/crew/#crew-dog",
+   "name": "One shot, nine jobs",
+   "picture": {
+    "base": "folios/folio-boof-boonberry-pool",
+    "width": 512,
+    "height": 399,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/topics/",
+   "days": "2026-12-26/2027-01-14",
+   "question": "What sounds more like snow than snow?",
+   "answer": "Cornstarch in a leather pouch. A Foley artist watches the boots and squeezes in time.",
+   "href": "/topics/film/crew/#crew-sound",
+   "name": "One shot, nine jobs",
+   "picture": {
+    "base": "illustrations/boon-dough-pearl-skin",
+    "width": 512,
+    "height": 512,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/topics/",
+   "days": "2026-12-26/2027-01-14",
+   "question": "How many eggs does a movie need for one egg?",
+   "answer": "One prop master’s rule is three spares of everything. So there’s an egg that glows, one light enough for a dog to carry, one to drop, and one that stays in the truck.",
+   "href": "/topics/film/crew/#crew-props",
+   "name": "One shot, nine jobs",
+   "picture": {
+    "base": "rpg-wednesday/rpg-egg-winter-shelf",
+    "width": 720,
+    "height": 480
+   }
+  },
+  {
+   "page": "/topics/",
+   "days": "2026-12-26/2027-01-14",
+   "question": "When is it too late to film a dawn?",
+   "answer": "Gray dawn lasts about half an hour, and then you wait a day for the next one.",
+   "href": "/topics/film/crew/#crew-light",
+   "name": "One shot, nine jobs",
+   "picture": {
+    "base": "illustrations/charge-wall",
+    "width": 512,
+    "height": 512,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/topics/",
+   "days": "2026-12-26/2027-01-14",
+   "question": "Who feeds a film crew at four in the morning?",
+   "answer": "Craft service, which everyone calls crafty. A dawn shot means the whole crew got up in the dark, and there’s one table with the coffee on it.",
+   "href": "/topics/film/crew/#crew-snack",
+   "name": "One shot, nine jobs",
+   "picture": {
+    "base": "panels/panel-teal-night-moon-three-stools",
+    "width": 512,
+    "height": 402,
+    "thumb": 256,
+    "avif": true,
+    "look": "50% 90%"
+   }
+  },
+  {
+   "page": "/topics/",
+   "days": "2026-12-18/2027-01-14",
+   "question": "Why would Doctor Doom keep the mask on?",
+   "answer": "Jack Kirby drew Doctor Doom with one tiny scar. The mask keeps Doom from having to see it.",
+   "href": "/topics/film/after/#after-why",
+   "name": "After the movie",
+   "picture": {
+    "base": "illustrations/research-question-horizon",
+    "width": 512,
+    "height": 512,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
+   "page": "/topics/",
+   "days": "2026-12-18/2027-01-14",
+   "question": "Who dresses a whole planet?",
+   "answer": "Dune: Part Three dressed its people in about 3,000 looks, made of more than 8,000 pieces. Each piece was a decision somebody got to make.",
+   "href": "/topics/film/after/#after-job",
+   "name": "After the movie",
+   "picture": {
+    "base": "illustrations/services-wrapped-street",
+    "width": 1120,
+    "height": 480,
+    "look": "62% 50%"
+   }
+  },
+  {
+   "page": "/topics/",
+   "days": "2026-12-18/2027-01-14",
+   "question": "What’s outside the window on a movie set?",
+   "answer": "On Doomsday, most of the interior sets that needed a view got a real one, printed or painted and hung behind the set.",
+   "href": "/topics/film/after/#after-room",
+   "name": "After the movie",
+   "picture": {
+    "base": "illustrations/dregg-world-egg-house",
+    "width": 720,
+    "height": 900,
+    "look": "50% 42%"
+   }
+  },
+  {
+   "page": "/topics/",
+   "days": "2026-12-26/2027-01-03",
+   "question": "When does a whole theater go quiet?",
+   "answer": "A room of strangers holds one breath. Midnight on New Year’s does it too, and there are thirteen new years in 2027.",
+   "href": "/topics/film/after/#after-hush",
+   "name": "After the movie",
+   "picture": {
+    "base": "illustrations/boon-crown-splash",
+    "width": 512,
+    "height": 512,
+    "thumb": 256,
+    "avif": true
+   }
+  },
+  {
    "page": "/play/",
    "question": "A pie-carrier has one job. What is it?",
    "answer": "WAPboy has one job: do not spill 1pi. Easy, except WAPboy is an abstract drawing who dreams in actors.",
@@ -170,6 +328,7 @@
   },
   {
    "page": "/play/",
+   "days": "03-12/03-14",
    "question": "What happens to a pet after 314 days?",
    "answer": "At 314 days the group pet has popped and wears outfits.",
    "href": "/rpg/week/",
@@ -197,6 +356,87 @@
    }
   },
   {
+   "page": "/play/",
+   "days": "12-18/01-06",
+   "question": "Why would a dragon put a hat on an egg?",
+   "answer": "The hat says someone is coming back.",
+   "href": "/play/rpg-wednesday/eggs/#the-hat",
+   "name": "Who keeps the egg warm?",
+   "picture": {
+    "base": "rpg-wednesday/rpg-egg-hat-worn",
+    "width": 480,
+    "height": 720,
+    "look": "50% 62%"
+   }
+  },
+  {
+   "page": "/play/",
+   "days": "2026-12-26/2027-01-13",
+   "question": "Who looks after a lizard’s eggs while she’s gone?",
+   "answer": "The termites build the wall back, the hill holds them at 30 °C, and eight or nine months later she comes back to dig them out.",
+   "href": "/play/rpg-wednesday/eggs/#torch-ants",
+   "name": "Who keeps the egg warm?",
+   "picture": {
+    "base": "rpg-wednesday/rpg-egg-lit-streets",
+    "width": 768,
+    "height": 329
+   }
+  },
+  {
+   "page": "/play/",
+   "days": "2026-12-26/2027-01-13",
+   "question": "How can you tell a stone egg is healthy?",
+   "answer": "It cracks all over as it cools, and that’s how you know it’s well.",
+   "href": "/play/rpg-wednesday/eggs/#basalt",
+   "name": "Who keeps the egg warm?",
+   "picture": {
+    "base": "rpg-wednesday/rpg-egg-basalt",
+    "width": 480,
+    "height": 720,
+    "look": "50% 62%"
+   }
+  },
+  {
+   "page": "/play/",
+   "days": "2026-12-26/2027-01-13",
+   "question": "Why would a pine cone wait for a fire?",
+   "answer": "Some lodgepole pine cones are glued shut. The seeds come out when a fire melts the resin.",
+   "href": "/play/rpg-wednesday/keepers/#pine",
+   "name": "What kept you warm?",
+   "picture": {
+    "base": "motifs/texture-pine-resin",
+    "width": 640,
+    "height": 640,
+    "avif": true
+   }
+  },
+  {
+   "page": "/play/",
+   "days": "2026-12-26/2027-01-13",
+   "question": "When does a penguin take a step?",
+   "answer": "Every 30 to 60 seconds, a huddle of emperor penguins takes one small step. It passes through them like a wave.",
+   "href": "/play/rpg-wednesday/keepers/#company",
+   "name": "What kept you warm?",
+   "picture": {
+    "base": "illustrations/region-cluster-spiral-cells",
+    "width": 720,
+    "height": 720
+   }
+  },
+  {
+   "page": "/play/",
+   "days": "2026-12-26/2027-01-13",
+   "question": "Who was holding the shore together?",
+   "answer": "In 1963 Robert Paine started taking the starfish off eight meters of shore in Washington. Within a year, half the species there were gone.",
+   "href": "/play/rpg-wednesday/keepers/#take-one-away",
+   "name": "What kept you warm?",
+   "picture": {
+    "base": "illustrations/material-tidal-enamel-study",
+    "width": 512,
+    "height": 288
+   }
+  },
+  {
    "page": "/design/folios/",
    "question": "What does painting know about a plate?",
    "answer": "Contrast, negative space, edge control, focal point, and color temperature all translate beautifully from painting to plating.",
@@ -212,6 +452,7 @@
   },
   {
    "page": "/design/folios/",
+   "days": "10-01/10-07",
    "question": "One drawing a day, or all thirty-one at once?",
    "answer": "Do Inktober one piece a day, or work in batches and scan thirty-one pieces by the 31st. Either way counts.",
    "href": "/rpg/studio/",
@@ -237,6 +478,19 @@
     "thumb": 253,
     "avif": true,
     "look": "50% 100%"
+   }
+  },
+  {
+   "page": "/design/folios/",
+   "days": "2026-12-26/2027-01-13",
+   "question": "What does a logo look like from the inside?",
+   "answer": "In Dregg, nobody reaches in without a permission the owner handed over. In the egg, the handles are on the inside.",
+   "href": "/design/logos/dregg/#dregg-place",
+   "name": "Dregg form studies",
+   "picture": {
+    "base": "illustrations/dregg-study-habitat",
+    "width": 640,
+    "height": 630
    }
   },
   {
@@ -311,6 +565,7 @@
   },
   {
    "page": "/now/",
+   "days": "12-20/01-04",
    "question": "How do you score ninety-six days?",
    "answer": "October makes marks, November writes and releases episodes, December carries the work through the holiday transition, and January closes the room",
    "href": "/recipes/season/",
@@ -325,6 +580,7 @@
   },
   {
    "page": "/now/",
+   "days": "12-20/01-03",
    "question": "What does joy need to last past January 3?",
    "answer": "Joy needs a vessel or it evaporates by the third day of January.",
    "href": "/newyear/",
@@ -350,6 +606,21 @@
     "thumb": 200,
     "avif": true,
     "look": "50% 25%"
+   }
+  },
+  {
+   "page": "/now/",
+   "days": "2026-12-21/2027-01-14",
+   "question": "Why would anyone pluck a tree bare before New Year’s?",
+   "answer": "In Hội An, people pluck an apricot tree bare around the winter solstice. Yellow buds come as Tết nears.",
+   "href": "/newyear/",
+   "name": "New Year Joy",
+   "picture": {
+    "base": "illustrations/garden-bed-atlas",
+    "width": 512,
+    "height": 219,
+    "thumb": 256,
+    "avif": true
    }
   },
   {
@@ -452,6 +723,7 @@
   },
   {
    "page": "/recipes/",
+   "days": "12-29/01-01",
    "question": "What can a midnight soup mend?",
    "answer": "The point is not extravagance; it is renewed attention.",
    "href": "/recipes/box/#midnight-soup",

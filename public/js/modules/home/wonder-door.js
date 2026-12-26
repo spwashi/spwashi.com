@@ -5,10 +5,11 @@
  * the doors it may open in a <template data-home-wonder-doors>, one <a> each,
  * so the rotation is edited in the HTML, not here. kernel/day-seed.js picks
  * one per local day, the same for every reader, each door once before any
- * returns. The chip keeps its words; the door's name shows beside them.
+ * returns. A door with data-door-days leads while those days last. The chip
+ * keeps its words; the door's name shows beside them.
  */
 
-import { dayKey, pickForDay } from '../../kernel/day-seed.js';
+import { dayKey, orderForDay } from '../../kernel/day-seed.js';
 
 const CHIP_SELECTOR = '[data-home-wonder]';
 const DOORS_SELECTOR = 'template[data-home-wonder-doors]';
@@ -18,7 +19,7 @@ const SALT = 'home-wonder';
 function readDoors(template) {
   if (!(template instanceof HTMLTemplateElement)) return [];
   return Array.from(template.content.querySelectorAll('a[href]'))
-    .map((link) => ({ href: link.getAttribute('href'), name: link.textContent.trim() }))
+    .map((link) => ({ href: link.getAttribute('href'), name: link.textContent.trim(), days: link.dataset.doorDays }))
     .filter((door) => door.href && door.name);
 }
 
@@ -28,7 +29,7 @@ export function initHomeWonderDoor() {
   const doors = readDoors(document.querySelector(DOORS_SELECTOR));
   const topic = chip.querySelector(TOPIC_SELECTOR);
   const today = new Date();
-  const door = pickForDay(doors, today, SALT);
+  const [door] = orderForDay(doors, today, { salt: SALT });
   if (!door) return () => {};
 
   const before = {

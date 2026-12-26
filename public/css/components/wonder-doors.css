@@ -6,6 +6,8 @@
  * modules/home/door-turn.js deals the row by the day and adds the button.
  * The button comes late, so its room is kept from the start. Turned by hand,
  * a card keeps its old picture until the new one can cover it.
+ * On Home the row takes a word, "I wonder why". The words are links and need no
+ * room kept; without scripts they could not answer, so they are not there.
  * scripts/tests/wonder-doors.test.mjs checks each answer against its room.
  */
 /* routes, because systems/ sets every image in main to its natural height. */
@@ -58,6 +60,69 @@
     --door-min: 10.5rem;
     --door-question: 1rem;
     --door-sign: 5.1rem;
+  }
+
+  /* Read as a sentence, with one word lit. */
+  .wonder-doors__words {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem;
+    max-inline-size: none;
+    /* A word is as tall as a fingertip, so it already stands off its neighbors. */
+    margin-block: -0.6rem;
+    margin-inline: 0;
+    font: 400 1.12rem/1.25 var(--font-display, var(--font-serif, Georgia, serif));
+  }
+
+  .wonder-doors__words > span {
+    margin-inline-end: 0.35rem;
+    font-style: italic;
+  }
+
+  .wonder-doors__words > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding: 0 0.45rem;
+    border: 1px solid transparent;
+    border-radius: 0.6rem;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .wonder-doors__words > a:hover { border-color: currentColor; }
+
+  .wonder-doors__words > a[aria-current] {
+    border-color: color-mix(in oklab, currentColor 24%, transparent);
+    background: var(--surface-strong, var(--surface, Canvas));
+    text-decoration: none;
+  }
+
+  .wonder-doors__words > a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  /* On a phone the sentence starts on its own line and the words share the next. */
+  @media (max-width: 40rem) {
+    .wonder-doors__words { gap: 0; }
+    .wonder-doors__words > span { flex-basis: 100%; }
+    .wonder-doors__words > a { padding-inline: 0.3rem; }
+  }
+
+  @media (max-width: 23rem) {
+    .wonder-doors__words { font-size: 1.02rem; }
+    .wonder-doors__words > a { padding-inline: 0.15rem; }
+  }
+
+  @media (scripting: none) {
+    .wonder-doors__words { display: none; }
   }
 
   .wonder-doors__row {

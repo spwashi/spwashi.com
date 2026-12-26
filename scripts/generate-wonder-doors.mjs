@@ -4,7 +4,9 @@
  *
  * Read from the pages, never written by hand. A page's first three doors are
  * its row; the rest wait in <template class="wonder-doors__more">. The module
- * modules/home/door-turn.js deals from this file by the day.
+ * modules/home/door-turn.js deals from this file by the day. A door that
+ * belongs to a time of year says so, data-door-days="12-01/01-06", and leads
+ * while it lasts.
  *
  *   npm run wonder:doors             write public/data/wonder-doors.json
  *   npm run wonder:doors -- --check  exit 1 when it is stale
@@ -15,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = 'public/data/wonder-doors.json';
+export const DOOR = /<details class="wonder-door"(?: data-door-days="([^"]*)")?>([\s\S]*?)<\/details>/g;
 export const DOOR_PAGES = ['', 'about/', 'topics/', 'play/', 'design/folios/', 'services/', 'now/', 'settings/', 'recipes/'];
 const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&rsquo;': '’', '&nbsp;': ' ' };
 
@@ -26,12 +29,13 @@ export const plain = (html) => html
 
 export function readDoors(page) {
   const html = readFileSync(path.join(ROOT, `${page}index.html`), 'utf8');
-  return [...html.matchAll(/<details class="wonder-door">([\s\S]*?)<\/details>/g)].map(([, door]) => {
+  return [...html.matchAll(DOOR)].map(([, days, door]) => {
     const img = door.match(/<img [^>]*>/)?.[0] ?? '';
     const attr = (name) => img.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
     const way = door.match(/wonder-door__way" href="([^"]+)">Go in: ([\s\S]*?)<\/a>/);
     return {
       page: `/${page}`,
+      days,
       question: plain(door.match(/wonder-door__question">([\s\S]*?)<\/span>/)?.[1] ?? ''),
       answer: plain(door.match(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/)?.[1] ?? ''),
       href: way?.[1] ?? '',

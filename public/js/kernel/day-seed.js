@@ -12,6 +12,8 @@
  *   pickForDay(list, date, salt)   one item, stable for that day and salt
  *   dayWindow(list, date, n, salt) the next n days' picks, today first
  *   dealForDay(list, date, n, { salt, turn }) n items at once; turn 1 is tomorrow's deal
+ *   inSeason(days, date)           whether a day falls inside '12-01/01-06' or '2026-12-26/2027-01-13'
+ *   orderForDay(list, date, { salt, count, days }) the whole list once, what is in season first
  */
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -80,6 +82,33 @@ export function dealForDay(list = [], date = new Date(), count = 3, { salt = '',
   return Array.from({ length: size }, (_, offset) => order[(start + offset) % order.length]);
 }
 
+/**
+ * Whether a day falls inside a stretch. Month and day come back every year and
+ * may run across New Year's; a full date happens once. No stretch, no season.
+ */
+export function inSeason(days = '', date = new Date()) {
+  const [from, to = from] = String(days || '').split('/');
+  if (from.length !== 5 && from.length !== 10) return false;
+  const today = dayKey(date).slice(-from.length);
+  return from <= to ? from <= today && today <= to : from <= today || today <= to;
+}
+
+/**
+ * Everything in a list, in the order a day deals it: what is in season first,
+ * then the rest, each once. Both parts walk on from day to day the way
+ * dealForDay does, so tomorrow starts where today's first `count` left off.
+ */
+export function orderForDay(list = [], date = new Date(), { salt = '', count = 1, days = (item) => item?.days } = {}) {
+  const walk = (items) => {
+    const deals = Math.ceil(items.length / count) || 1;
+    const order = shuffled(items, salt, Math.floor(dayNumber(date) / deals));
+    const start = (dayNumber(date) % deals) * count;
+    return [...order.slice(start), ...order.slice(0, start)];
+  };
+  const ripe = list.filter((item) => inSeason(days(item), date));
+  return [...walk(ripe), ...walk(list.filter((item) => !ripe.includes(item)))];
+}
+
 export function dayWindow(list = [], date = new Date(), count = 7, salt = '') {
   return Array.from({ length: Math.max(0, count) }, (_, offset) => {
     const day = new Date(date.getFullYear(), date.getMonth(), date.getDate() + offset);
@@ -88,6 +117,7 @@ export function dayWindow(list = [], date = new Date(), count = 7, salt = '') {
 }
 
 export const SPW_DAY_SEED_CONTRACT = Object.freeze({
-  portableUse: 'dayKey / dayNumber / pickForDay / dayWindow / dealForDay: a stable daily choice, one item or several, from any list, the same for every reader on the same local day, without a build or storage.',
+  portableUse: 'dayKey / dayNumber / pickForDay / dayWindow / dealForDay / orderForDay: a stable daily choice, one item or several, from any list, the same for every reader on the same local day, without a build or storage.',
+  season: 'inSeason reads a stretch of days, every year or once; orderForDay puts what is in season first and still shows everything.',
   rotation: 'Each pass walks a salted permutation, so no item repeats until the list is spent and a pass does not align with the weekday.',
 });

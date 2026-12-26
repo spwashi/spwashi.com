@@ -323,10 +323,13 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
 
   /* Two runs of text in a flex chip became two columns; spanning the full
      row gives the rotating wonder invitation room while the three short
-     studio actions sit on a single balanced line underneath. */
+     studio actions sit on a single balanced line underneath. A long door name
+     takes two lines, so both are here before the day's door arrives. */
   [data-spw-feature="home-kernel-entry"] .home-masthead > .frame-operators > [data-home-wonder] {
     grid-column: 1 / -1;
     display: block;
+    min-block-size: 2.4rem;
+    align-content: center;
     text-align: center;
     padding-inline: 0.65rem;
     font-size: 0.82rem;

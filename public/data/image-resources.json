@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T16:31:11.619Z",
+  "generatedAt": "2026-12-26T19:29:57.125Z",
   "sourceRoot": "/public/images/",
-  "count": 2281,
+  "count": 2282,
   "concepts": [
     "about",
     "algorithm",
@@ -26074,6 +26074,17 @@
       "role": "social-card",
       "concepts": [],
       "swapHint": "Use /public/images/routes/film-after-the-movie-og.jpg when a social-card visual needs a stable tracked asset."
+    },
+    {
+      "id": "film-one-shot-nine-jobs",
+      "title": "Film One Shot Nine Jobs",
+      "path": "/public/images/routes/film-one-shot-nine-jobs-og.jpg",
+      "directory": "public/images/routes",
+      "format": "jpg",
+      "bytes": 201528,
+      "role": "social-card",
+      "concepts": [],
+      "swapHint": "Use /public/images/routes/film-one-shot-nine-jobs-og.jpg when a social-card visual needs a stable tracked asset."
     },
     {
       "id": "film-optics-workbench",

@@ -7,6 +7,8 @@
  *                        its picture on the stage and its light on the page.
  *   /                    The first answer, with a door to each of the others.
  *                        Passing over a door puts its picture on the stage.
+ *   /topics/film/crew/   One shot of a movie and the jobs on it. A row says
+ *                        who is asking, then what they ask.
  *
  * In the room the light also falls on the ground behind the page: .after-ground
  * is one flat sheet over the place's material (tokens/surfaces.css).
@@ -52,6 +54,24 @@
   .after-ground:has(~ main [data-after="line"][open]) { --after-light: #a58bbd; }
   .after-show:has([data-after="table"]:is([open], a:hover, a:focus-visible)),
   .after-ground:has(~ main [data-after="table"][open]) { --after-light: #c4578f; }
+
+  /* The nine jobs. The first keeps the light it came with, a sunrise. */
+  .after-show:has([data-after="props"][open]),
+  .after-ground:has(~ main [data-after="props"][open]) { --after-light: #c4691f; }
+  .after-show:has([data-after="dog"][open]),
+  .after-ground:has(~ main [data-after="dog"][open]) { --after-light: #a58bbd; }
+  .after-show:has([data-after="camera"][open]),
+  .after-ground:has(~ main [data-after="camera"][open]) { --after-light: #a66848; }
+  .after-show:has([data-after="light"][open]),
+  .after-ground:has(~ main [data-after="light"][open]) { --after-light: #d08a2e; }
+  .after-show:has([data-after="same"][open]),
+  .after-ground:has(~ main [data-after="same"][open]) { --after-light: #8f704f; }
+  .after-show:has([data-after="snack"][open]),
+  .after-ground:has(~ main [data-after="snack"][open]) { --after-light: #7d86b5; }
+  .after-show:has([data-after="sound"][open]),
+  .after-ground:has(~ main [data-after="sound"][open]) { --after-light: #c98a5a; }
+  .after-show:has([data-after="cut"][open]),
+  .after-ground:has(~ main [data-after="cut"][open]) { --after-light: #8b7cc0; }
 
   /* A sheet of its own, so a change of light repaints one flat color and never
      the tile under it. */
@@ -143,6 +163,12 @@
   }
 
   .after-q > summary::-webkit-details-marker { display: none; }
+
+  /* Whose question it is. */
+  .after-q__asks small {
+    display: block;
+    font: 600 0.8rem/1.35 var(--font-mono, monospace);
+  }
 
   .after-q > summary::after {
     content: "+" / "";
@@ -302,6 +328,13 @@
     }
 
     .after-q__picture img { block-size: var(--stage-height); }
+
+    .after-q__asks {
+      display: grid;
+      grid-template-columns: 8.75rem minmax(0, 1fr);
+      gap: 0 0.75rem;
+      align-items: baseline;
+    }
 
     /* The next picture covers the last one before the last one leaves. */
     .after-show__stage:is(:hover, :focus-within) .after-door .after-q__picture {

@@ -653,16 +653,18 @@ export const FEATURE_DEFS = [
   {
     id: 'door-turn',
     layer: MODULE_LAYERS.FEATURE,
-    // idle, not visible: the row may only turn while it is still out of sight
-    when: MOUNT_WHEN.IDLE,
+    // immediate: the row may only turn while it is still out of sight, and an
+    // address may ask for a word. The deck itself waits for a pause.
+    when: MOUNT_WHEN.IMMEDIATE,
     selector: '.wonder-doors[data-doors-to]',
     rootMode: 'single',
-    describes: 'doors[day]{deal.turn}<guess> three doors a day from one deck, the same for every reader; the row turns out of sight or when asked, and the button names the next question',
+    describes: 'doors[day]{deal; turn; ask}<guess> three doors a day from one deck, the same for every reader, what is in season first; the row turns out of sight or when asked, by a button that names the next question or by a word that deals its own kind',
     updates: [
       'temporal:data-doors-key',
+      'structural:aria-current',
     ],
     evaluates: [],
-    timingArc: 'idle-inspection',
+    timingArc: 'visible-feature',
     effectScope: ['local-dom', 'element-state', 'listeners', 'network'],
     load: () => import('../../modules/home/door-turn.js'),
   },

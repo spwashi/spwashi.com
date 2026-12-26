@@ -164,6 +164,7 @@ const KNOWN_ROUTE_LABELS = Object.freeze({
   '/topics/math/': 'Math & visual structure',
   '/topics/craft/': 'Editorial craft',
   '/topics/film/after/': 'After the movie',
+  '/topics/film/crew/': 'One shot, nine jobs',
   '/town/': 'Town atlas',
 });
 

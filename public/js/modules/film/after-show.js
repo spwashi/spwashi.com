@@ -7,8 +7,8 @@
  * the reader is saving data.
  *
  * It adds one button under the stage, which names the question it will open, so
- * turning is a choice. A link such as #after-room opens the question it points
- * at. And opening a question folds the one above it, which on a phone carried
+ * turning is a choice. A link such as #after-room or #crew-props opens the
+ * question it points at. And opening a question folds the one above it, which on a phone carried
  * the chosen row off the top of the screen, so this holds the row in place.
  */
 
@@ -21,8 +21,8 @@ export const nextOf = (count, open) => (open + 1) % count;
 /** How far to scroll so a chosen row stays under the finger: only when it would leave by the top. */
 export const heldBy = (before, after, edge = 64) => (after < edge ? after - before : 0);
 
-/** The question a link points at: #after-room is `room`. Anything else is null. */
-export const askedFor = (hash = '') => hash.match(/^#after-([a-z]+)$/)?.[1] ?? null;
+/** The question a link points at: #after-room is `room`, #crew-props is `props`. Anything else is null. */
+export const askedFor = (hash = '') => hash.match(/^#(?:after|crew)-([a-z]+)$/)?.[1] ?? null;
 
 const el = (tag, attrs, ...children) => {
   const node = document.createElement(tag);
@@ -44,7 +44,7 @@ export function initAfterShow() {
     }
   }
 
-  const words = (question) => question.querySelector('summary').textContent.trim();
+  const words = (question) => question.querySelector('summary').textContent.replace(/\s+/g, ' ').trim();
   const open = () => questions.findIndex((question) => question.open);
   const next = () => questions[nextOf(questions.length, open())];
   const ahead = el('span', { class: 'after-show__next' });

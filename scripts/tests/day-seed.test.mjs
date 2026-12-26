@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { dayKey, dayNumber, dayWindow, dealForDay, pickForDay } from '../../public/js/kernel/day-seed.js';
+import { dayKey, dayNumber, dayWindow, dealForDay, inSeason, orderForDay, pickForDay } from '../../public/js/kernel/day-seed.js';
 
 test('a day key and number follow the local calendar', () => {
   assert.equal(dayKey(new Date(2026, 8, 27, 23, 59)), '2026-09-27');
@@ -57,4 +57,32 @@ test("a turn shows tomorrow's deal", () => {
   );
   assert.deepEqual(dealForDay(['only', 'two'], new Date(), 3).sort(), ['only', 'two']);
   assert.deepEqual(dealForDay([], new Date(), 3), []);
+});
+
+test('a stretch of days comes back every year, may cross New Year\u2019s, or happens once', () => {
+  const on = (days, year, month, day) => inSeason(days, new Date(year, month - 1, day, 23));
+  for (const [month, day, inside] of [[11, 30, false], [12, 1, true], [12, 31, true], [1, 1, true], [1, 6, true], [1, 7, false]]) {
+    assert.equal(on('12-01/01-06', 2026, month, day), inside, `every year, ${month}-${day}`);
+  }
+  assert.ok(on('10-01/10-31', 2031, 10, 31));
+  assert.ok(on('03-14', 2027, 3, 14) && !on('03-14', 2027, 3, 15), 'one day alone');
+  assert.ok(on('2026-12-26/2027-01-13', 2027, 1, 13));
+  assert.ok(!on('2026-12-26/2027-01-13', 2027, 12, 26), 'a full date does not come back');
+  assert.ok(!on('', 2026, 12, 26) && !on(undefined, 2026, 12, 26));
+});
+
+test('what is in season leads the day, and everything is still there once', () => {
+  const list = Array.from({ length: 20 }, (_, index) => ({ index, days: index < 7 ? '12-20/01-06' : undefined }));
+  const leads = new Set();
+  for (let day = 20; day <= 31; day += 1) {
+    const order = orderForDay(list, new Date(2026, 11, day), { salt: 'doors:/', count: 3 });
+    assert.equal(new Set(order).size, 20);
+    assert.ok(order.slice(0, 7).every((item) => item.days), `December ${day}`);
+    order.slice(0, 3).forEach((item) => leads.add(item.index));
+  }
+  assert.equal(leads.size, 7, 'each one in season leads on some day of its season');
+  const summer = orderForDay(list, new Date(2027, 6, 2), { salt: 'doors:/', count: 3 });
+  assert.equal(new Set(summer).size, 20);
+  assert.ok(summer.slice(0, 7).some((item) => !item.days), 'out of season it waits its turn');
+  assert.deepEqual(orderForDay([], new Date()), []);
 });
