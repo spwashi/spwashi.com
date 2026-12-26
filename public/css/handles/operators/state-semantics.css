@@ -703,8 +703,12 @@ html[data-spw-show-semantic-metadata="on"] :where([data-spw-allocation]:is(:hove
 .inline-note code:is(:hover, :focus-visible),
 [data-spw-textual-role="note"] code:is(:hover, :focus-visible) {
   color: var(--active-op-color);
-  background: color-mix(in srgb, var(--active-op-color) 8%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--active-op-color) 25%, transparent);
+  /* The shadow lays the tint, over the paper. Cards and ledes carry expressions
+     too, and as a background it took the paper away and left their words on
+     whatever lay behind them. */
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--active-op-color) 25%, transparent),
+    inset 0 0 0 100vmax color-mix(in srgb, var(--active-op-color) 8%, transparent);
 }
 
 /* When a vocabulary term is primed (via wonder-memory, annotation, or explicit data attr)

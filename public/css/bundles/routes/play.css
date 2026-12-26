@@ -194,8 +194,10 @@ body[data-spw-surface="play"] #play-surface > .frame-topline > :is(.mode-switch,
     0 0.75rem 1.8rem rgba(0, 0, 0, var(--play-rhythm-shadow-strength));
 }
 
+/* An image over the sheet. As a whole background it threw the sheet away, and the
+   top of the frame, which is mostly clear, showed the wallpaper. */
 :where(html[data-spw-playing="on"] body[data-spw-surface="play"] .spw-frame[data-state~="active"]) {
-  background: linear-gradient(
+  background-image: linear-gradient(
     180deg,
     color-mix(in srgb, var(--play-accent-soft) calc(24% + var(--play-rhythm-accent-mix)), transparent) 0%,
     var(--surface) 100%

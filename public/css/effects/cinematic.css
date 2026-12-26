@@ -258,14 +258,9 @@
     0 4px 12px rgba(17, 18, 20, 0.04);
 }
 
-:where([data-spw-form="brace"][data-spw-charge]) {
-  background-color: color-mix(
-    in srgb,
-    var(--spw-operator-color, var(--active-op-color, #008080))
-      calc(var(--cinematic-wash-alpha) * 72%),
-    transparent
-  );
-}
+/* Charge shows at the edge, above. It never paints a background-color: frames and
+   cards wear this shape too, and a 4% wash in that slot took their paper away and
+   left the words on the wallpaper. */
 
 :where([data-spw-charge="active"], [data-spw-charge="sustained"], [data-spw-charge="manifest"]) {
   filter: none;
