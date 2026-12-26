@@ -1021,6 +1021,13 @@ test('cycle cards keep the same content before and after the feed loads', () => 
   }
 });
 
+test('what Home says about closes with scripts off is the rule, never a date', () => {
+  const home = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../index.html'), 'utf8');
+  const cycle = home.match(/<section[^>]*id="promo-wonder-cycle"[\s\S]*?<\/section>\s*<details[\s\S]*?<\/section>/)[0];
+  assert.match(cycle, /Closes land on the 13th and the 26th/);
+  assert.doesNotMatch(cycle, /<time|\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d/, 'a date here is wrong the day after it');
+});
+
 test('promo hydration retains matching cards and replaces a changed destination', () => {
   const makeCard = (href, id = '') => {
     const attributes = new Map([['data-spw-locale', 'en']]);

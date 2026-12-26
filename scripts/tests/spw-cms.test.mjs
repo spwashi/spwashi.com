@@ -64,6 +64,10 @@ test('extractCmsFrames rejects invalid Spw syntax', () => {
 test('close cadence and mountSpwCmsSurface enhance triptychs, curiosity gaps, and consentful theater', () => {
   assert.equal(typeof computeUtcDayIndex(new Date('2026-11-26T12:00:00Z')), 'number');
   assert.match(describeCloseCadence(new Date(2026, 10, 26)), /Close day \(26th\)/);
+  // Past the 26th the next close is in another month, and months are different lengths.
+  assert.match(describeCloseCadence(new Date(2026, 11, 27)), /^17d to 13th/);
+  assert.match(describeCloseCadence(new Date(2026, 10, 27)), /^16d to 13th/);
+  assert.match(describeCloseCadence(new Date(2027, 1, 27)), /^14d to 13th/);
   assert.equal(SPW_MODULE_EXPORT.id, 'spw-cms-surface');
 
   const proseBtn = makeNode({ 'data-cms-face-btn': 'prose' });

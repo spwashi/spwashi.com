@@ -98,7 +98,7 @@ claim: `A sentence that names a time speaks in a tense, and the tense goes wrong
 ^"first_patches"{
   1 = `This file and the sensor. Landed.`
   2 = `Receipts: put <time datetime> on every undated cue the sensor lists, one route at a time, no voice change.`
-  3 = `The promo fallback: author the no-script forecast as a dated fact ("Next close: <time>Oct 13</time>") so it cannot say "today".`
+  3 = `Landed 2026-12-26, in a form better than the one asked for. The no-script forecast says the rule, closes on the 13th and the 26th, and holds no date at all; the script adds the dates. engagement-features.test.mjs refuses a date there. Home's CMS stamp and Now's kicker say the rule too.`
   4 = `One Home paragraph marked for the lens as a demo — the sensation gate.`
   5 = `The runtime reader of scene vs schedule, after 4 shows the mark is worth reading.`
 }

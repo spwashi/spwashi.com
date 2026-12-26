@@ -14,8 +14,9 @@ export function computeUtcDayIndex(date = new Date()) {
 
 export function describeCloseCadence(date = new Date()) {
   const day = date.getDate();
-  const nextClose = day <= 13 ? 13 : day <= 26 ? 26 : 13;
-  const daysUntil = day <= 13 ? 13 - day : day <= 26 ? 26 - day : (31 - day) + 13;
+  const nextClose = day > 13 && day <= 26 ? 26 : 13;
+  const close = new Date(date.getFullYear(), date.getMonth() + (day > 26 ? 1 : 0), nextClose);
+  const daysUntil = Math.round((close - new Date(date.getFullYear(), date.getMonth(), day)) / 86400000);
   return daysUntil === 0
     ? `Close day (${nextClose}th) · lead dispatch`
     : `${daysUntil}d to ${nextClose}th close · daily lead`;

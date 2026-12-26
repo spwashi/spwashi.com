@@ -144,7 +144,7 @@
   padding: 0;
 }
 
-:where([data-spw-feature="promo-wonder-cycle"], #promo-wonder-cycle) .promo-wonder-cycle__forecast-step time {
+:where([data-spw-feature="promo-wonder-cycle"], #promo-wonder-cycle) .promo-wonder-cycle__forecast-step :is(time, b) {
   color: var(--ink, #1b1f23);
   font-family: var(--site-mono-font, monospace);
   font-weight: 700;

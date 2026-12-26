@@ -8,9 +8,9 @@ export const ARCS = Object.freeze({
     90
   ],
   "total": [
-    444,
-    1282,
-    1514
+    445,
+    1283,
+    1515
   ],
   "lenses": [
     {
@@ -475,9 +475,9 @@ export const ARCS = Object.freeze({
     {
       "key": "word[lens]{body}<point>",
       "counts": [
-        52,
-        260,
-        323
+        53,
+        261,
+        324
       ],
       "example": "movie[after]{why; job; room; gift; hush; line; table}<family>",
       "route": "/topics/film/after/",

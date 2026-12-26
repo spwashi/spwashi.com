@@ -290,13 +290,28 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
   margin-inline-start: 0.34em;
 }
 
-/* Leave room for the wider fallback italic while Newsreader loads. Keep
-   the four paths in the same rows through the mono font swap, too. */
-:where([data-spw-feature="home-kernel-entry"] .home-masthead > .frame-operators) {
+/* A finger's height from the start; a script makes these buttons later on. */
+@media (pointer: coarse) {
+  :where([data-spw-feature="home-kernel-entry"] .home-tagline) .spw-living-term {
+    min-block-size: 44px;
+  }
+}
+
+/* The day's door has a line of its own, so its name can be any length and the
+   three paths under it never change rows. */
+[data-spw-feature="home-kernel-entry"] .home-masthead > .frame-operators {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  justify-content: start;
   padding: 0;
   border: 0;
   background: none;
   box-shadow: none;
+}
+
+[data-spw-feature="home-kernel-entry"] .home-masthead > .frame-operators > [data-home-wonder] {
+  grid-column: 1 / -1;
+  justify-self: start;
 }
 
 @media (max-width: 32rem) {
@@ -326,7 +341,7 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
      studio actions sit on a single balanced line underneath. A long door name
      takes two lines, so both are here before the day's door arrives. */
   [data-spw-feature="home-kernel-entry"] .home-masthead > .frame-operators > [data-home-wonder] {
-    grid-column: 1 / -1;
+    justify-self: stretch;
     display: block;
     min-block-size: 2.4rem;
     align-content: center;
@@ -671,8 +686,10 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
   min-width: 0;
 }
 
+/* The lettering stands narrower than its stand-in, which would take two lines. */
 :where([data-spw-feature="home-kernel-entry"] .home-masthead hgroup h1) {
   margin: 0;
+  white-space: nowrap;
 }
 
 :where([data-spw-feature="home-kernel-entry"] .home-masthead hgroup .home-tagline) {
