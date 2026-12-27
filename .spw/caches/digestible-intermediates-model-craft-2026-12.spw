@@ -1,0 +1,173 @@
+# Digestible Intermediates, Multi-Model Intrigue, and Frontier Aspiration (2026-12-27) — prime
+#
+# Operation: prime
+# Distills a year-end conversation about frontier AI engineering
+# into two practices for the week ahead:
+# 1. An active four-rung protocol for making deep multi-model exploration
+#    digestible to peers, collaborators, and family without raw chat dumps.
+# 2. What makes frontier engineering and independent hypermedia craft
+#    worth aspiring to.
+#
+# Boundary: names no private family details, adds no chat-transcript archive
+# directory, introduces no runtime telemetry, and keeps human-authored voice
+# primary on public routes.
+
+#>digestible_intermediates_model_craft_2026_12
+#:cache #!prime #!intermediates #!agents #!pedagogy #!craft #!2027
+#:operation #!prime
+#:fixity #!tending
+#:layer #!pragmatics
+
+@agent_ecology: ~"../conventions/agent-ecology.spw"
+@skill_invocation: ~"../conventions/skill-invocation.spw"
+@wonder_doctrine: ~"../philosophy/wonder-doctrine.spw"
+@scholarly_utilization: ~"../language/scholarly-expression-utilization.spw"
+@scenes_intermediates: ~"../scenes/intermediates/index.spw"
+@output_substrate: ~"../scenes/intermediates/output-substrate.spw"
+@metacognition: ~"./model-metacognition-and-elemental-tasks-2026-11.spw"
+@curiosity_physics: ~"./curiosity-physics-wonder-2026-11.spw"
+@episodic_history: ~"./episodic-commit-history-2027-2026-12.spw"
+@design_threads: ~"./design-threads-2026-12.spw"
+@workbench_asks: ~"../reviews/upstream-workbench-recommendations.spw"
+@number_plates: ~"../../public/js/modules/topics/number-plates.js"
+@study_turn: ~"../../public/js/modules/home/study-turn.js"
+
+operation = "prime"
+fixity = "tending"
+source = "2026 year-end conversation on working across frontier language models and making intermediate steps digestible"
+
+expression = dialogue(models){ ~intrigue ~> ^rung[four] } ~> $intermediate{ wonder, foil, scene_delta, episode }<shareable>
+
+boundary = `Never commit raw multi-model chat logs (codex-session-*.md, 10,000-line transcripts) into the tree. Never name private individuals without explicit permission (@design_threads#asks_first). Never present model output as unverified public voice.`
+
+summary = #[
+  `The Dinner-Table Paradox: the deepest intellectual intrigue with frontier models (Gemini, Claude, GPT, Grok) happens in the intermediate turns — where a hunch hits a counterexample, a film image becomes an algebra, or two architectures part ways — yet raw transcripts are indigestible and polished final pages erase the climb.`,
+  `Making intermediate steps digestible is an active creative discipline, not a summarization afterthought: every deep exploration should precipitate through four concrete rungs — (1) a bettable ?wonder with pre-registered ~#expect, (2) a side-by-side a ~ b foil or single-drawing plate, (3) a (scene) x mind reading delta in @scenes_intermediates, and (4) a spw-seed-parseable #[episode]{} commit receipt.`,
+  `Frontier software craft gives people something to aspire to when it builds instruments that widen human perception: instant zero-CLS web media, verifiable language/LSP substrates, multimodal visual-semantic synthesis, and tools where every intermediate step sharpens human agency.`,
+][reg=set]
+
+contents = #[
+  ~"./digestible-intermediates-model-craft-2026-12.spw#dinner_table_paradox",
+  ~"./digestible-intermediates-model-craft-2026-12.spw#four_rung_precipitation",
+  ~"./digestible-intermediates-model-craft-2026-12.spw#aspiration_and_frontier_instruments",
+  ~"./digestible-intermediates-model-craft-2026-12.spw#new_year_week_cadence",
+  ~"./digestible-intermediates-model-craft-2026-12.spw#claims_and_measures",
+  ~"./digestible-intermediates-model-craft-2026-12.spw#wonder_intermediate_half_life",
+][reg=set]
+
+^"dinner_table_paradox"{
+  insight #dimc-001 {
+    title = `Why Deep Model Intrigue Evaporates Between the Prompt and the Ship`
+    operation = "prime"
+    fixity = "tending"
+    claim = `Without a designed intermediate substrate ($intermediate), multi-model collaboration oscillates between unreadable private exhaust and over-smoothed public output, starving technical conversations of their most stimulating middle steps.`
+    failure_poles = .{
+      raw_exhaust = `A 15,000-word session transcript mixes dead ends, boilerplate tool calls, and private context. Handing it to a peer asks them to pan for gold in gravel.`
+      erased_scaffolding = `A finished HTML page or merged diff shows *what* landed, hiding the crucial pivot where Gemini spotted an ink-vs-markup mismatch, Claude caught a homonym crack, GPT falsified a timing assumption, or Grok cut three abstractions to one.`
+      missing_medium = `In @output_substrate terms, chat text is a volatile working fluid, not an output substrate. To travel across a holiday table or an engineering review, the insight needs a pocket-sized medium whose grain survives 90 seconds of human attention.`
+    }[reg=facet]
+  }
+}
+
+^"four_rung_precipitation"{
+  insight #dimc-002 {
+    title = `The Four-Rung Protocol for Digestible Intermediates`
+    operation = "prime"
+    fixity = "tending"
+    claim = `Every substantive multi-model or architectural inquiry should step down from volatile chat into four progressively shareable, self-verifying intermediate forms.`
+    rungs = .{
+      rung_1_bettable_wonder = .{
+        form = `?["Plain question a curious reader can answer"]{ ~#expect: "pre-registered bet" !probe{ "1-second check" } $%[a, b, c] }`
+        why_digestible = `Opens with curiosity rather than jargon (@curiosity_physics). Writing ~#expect before running the probe turns passive reading into a live bet.`
+        host = `.spw/caches/*.spw, plan index.spw, or Home/Topics wonder doors`
+      }[reg=facet]
+      rung_2_single_hinge_foil = .{
+        form = `specimen_a[setting_0] ~ specimen_b[setting_1]`
+        why_digestible = `Changes one thing and lets the eye judge before reading the sentence: 1,000 kitchens at /topics/math/probability/?fire=1000&toast=10#alarms (@number_plates), a painting beside a material at /?both=a+spiral (@study_turn), or ~soup{beans, salt} beside =soup{beans, salt} on factshift.center.`
+        host = `URL-addressable interactive plates, visual:germs foils, spw.quest/pivot`
+      }[reg=facet]
+      rung_3_scene_perspective_delta = .{
+        form = `(situation) & { mind_a@focus{ noticed, inferred, refused } ~ mind_b@focus{ noticed, inferred, refused } } > $substrate`
+        why_digestible = `Uses @scenes_intermediates to keep distinct model or character vantages side by side instead of averaging them into bland consensus. Shows *where* two lenses disagreed and what evidence settled the turn.`
+        host = `.spw/scenes/intermediates/, @metacognition wedges, lore.land ToM beats`
+      }[reg=facet]
+      rung_4_parseable_episode = .{
+        form = `#[episode]{ ~[scene]{ context } ![change]{ owner_move } *[verify]{ sensor_receipt } }`
+        why_digestible = `Closes every commit with a 15-line algebraic receipt verified by spw-seed (@episodic_history). Six months later, git log reads like lab notebooks rather than archaeological guesswork.`
+        host = `git commit trailers, future vscode-spw commit-view grammar (@workbench_asks#week_2026_12_27)`
+      }[reg=facet]
+    }[reg=facet]
+  }
+}
+
+^"aspiration_and_frontier_instruments"{
+  insight #dimc-003 {
+    title = `What Makes Frontier Engineering Worth Aspiring To`
+    operation = "prime"
+    fixity = "tending"
+    claim = `Ambitious engineers and makers aspire to frontier institutions when those places champion instruments of human thought, perceptual craft, and open web durability — rather than treating language models as black-box replacement labor.`
+    pillars = .{
+      p1_bicycle_and_wind_tunnel = `Treat multimodal and reasoning models as wind tunnels for human imagination: feed them real rendered stills beside semantic markup (GEMINI.md), ask them to falsify invariants with 1-second instruments, and keep human voice ("I'm Spwashi. I build software and make art.") untouchable.`
+      p2_web_platform_dignity = `Build on the open Web Platform with craft worthy of search and browser pioneers: 0.000 CLS, sub-second static rooms, forced-colors accessibility dignity, offline service-worker resilience, and shareable URLs (?spw=, ?both=, #spw64=) that require zero login walls.`
+      p3_inspectable_intermediate_representations = `Close the gap between natural-language vagueness and rigid code through readable intermediate algebras like Spw — where operators, membranes, claims, and measures can be spoken aloud, laid on a spatial table, and checked by a deterministic parser.`
+      p4_generous_intellectual_hospitality = `Design artifacts you would be proud to share with someone over coffee: a 30-second interactive kitchen probability plate, a movie walk-home question (/topics/film/after/), or a physical-feeling canvas where dragging one brace rewrites a live formula.`
+    }[reg=facet]
+  }
+}
+
+^"new_year_week_cadence"{
+  ~#note: "Seven-day guidance (Dec 27, 2026 -> Jan 2, 2027): each day ships one slice AND leaves one digestible intermediate someone can try in 30 seconds."
+  arc = .{
+    d1_dec_27_foundation = `Seal agentic contracts (0 Open-first overrides), year-end upstream IR/LSP/plugin synthesis (@workbench_asks#week_2026_12_27), brace-adhesion theory, and New Year plan alignment.`
+    d2_dec_28_abstract_table = `Prototype factshift.center's abstract phase-space / film-veil toggle (FS15): dim literal nouns to translucent film so brace membranes ([ ] rigid vs ( ) viscoelastic), pocket affinities, and co-reference chords carry the reading.`
+    d3_dec_29_biology_soil = `Run component-cluster-biology-audit C1.1-C1.2 read-only sensors + CSS soil cleanup (f1-f6 :root html[...] and zero-reader decomposer audit).`
+    d4_dec_30_quest_handoff = `Wire spw.quest <-> spwashi.com <-> factshift.center return-leg handoff (#spw64= / ?line= four-tap card loop and compact static shelf).`
+    d5_dec_31_newyear_threshold = `Pair /newyear/ and /topics/film/after/ ("thirteen new years in 2027", held breath) with one shareable intermediate card for New Year's Eve tables.`
+    d6_jan_01_lore_alignment = `Advance lore.land support bridge: character alignment algebra (membrane adhesion + @focal_realm) and fortnightly Chapter 1 ("Boof and the frozen furrow") output-substrate prep.`
+    d7_jan_02_workbench_intake = `Package the cohesive FileFactsIR + parseExpression() container parity + decomposer plugin fixtures as ready-to-run probes for the first 2027 spw-workbench cut.`
+  }[reg=facet]
+}
+
+^"claims_and_measures"{
+  claim #dimc-claim-001 {
+    layer = "pragmatic"
+    hypothesis = `Replacing raw chat dumps with the four-rung digestible-intermediate ladder (?wonder bet -> a ~ b foil -> (scene) ToM delta -> parseable #[episode]{}) keeps repo context lean while making multi-model reasoning legible to human collaborators.`
+    expression = !refuse[raw_transcript] & (session ~> { ?wonder, foil, (scene_delta), #[episode] })
+    spec_ref = ~"./digestible-intermediates-model-craft-2026-12.spw"
+    impl_ref = ~"../conventions/agent-ecology.spw#harness"
+    probe_ref = `npm run check:agents && git status --porcelain | rg -v 'codex-session-' || true`
+    falsification = `Raw multi-model transcripts accumulate in the working tree, Open-first budgets bloat past 200L/400L, or #[episode]{} blocks fail spw-seed parse().`
+    status = "active"
+  }
+
+  %precipitation_rungs {
+    kind = "structural"
+    source = "digestible-intermediates-model-craft-2026-12.spw#four_rung_precipitation"
+    value = 4
+    unit = "ordered intermediate rungs (wonder, foil, scene_delta, episode)"
+  }
+
+  %open_first_overrides {
+    kind = "objective"
+    source = "scripts/check-agent-contracts.mjs (2026-12-27)"
+    value = 0
+    unit = "grandfathered Open-first line overrides remaining"
+  }
+}[reg=facet]
+
+#>wonder_intermediate_half_life
+?["Which intermediate form survives a five-minute conversation with a technical peer outside the repo best: a bettable ?wonder card, a two-state URL foil (?fire=1000 vs ?fire=100), or a three-beat #[episode]{} receipt?"]{
+  #:depth #!experiential ~#lens(comparison)
+  ~#with: @scenes_intermediates @output_substrate @number_plates @study_turn
+  ~#hypothesis: "A two-state URL foil wins the first 30 seconds because the eye sees the delta before learning any notation; a bettable ?wonder wins minute two by inviting a prediction; the #[episode]{} receipt wins asynchronous engineering review inside git."
+  ~#tension: "If an intermediate requires knowing 12 Spw sigils upfront, outsiders bounce; if it hides the Spw line completely, the notation never earns curiosity."
+  ~#expect: "Pairing an immediate visual/sentence foil on the surface with one inspectable Spw expression underneath satisfies both cold visitors and deep collaborators without extra chrome."
+  ~#probe(run)
+  !probe{ "node --test scripts/tests/number-plates.test.mjs scripts/tests/home-studies.test.mjs" }
+  $%[url_foil.leads, wonder_bet.leads, episode_receipt.leads]
+  ~<"../scenes/intermediates/index.spw"> ~<"./design-threads-2026-12.spw">
+}
+
+^"stream"{
+  >>[2026-12-27 15:16] prime — distilled the 2026 year-end conversation into the Dinner-Table Paradox (#dimc-001), the four-rung digestible-intermediate ladder (#dimc-002), four frontier-aspiration pillars (#dimc-003), and a seven-day Dec 27 -> Jan 2 New Year development arc.
+}[reg=facet]

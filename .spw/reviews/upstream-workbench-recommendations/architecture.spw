@@ -20,7 +20,7 @@
 operation = "audit"
 fixity = "tending"
 
-expression = asks[architecture]{facts.store.scope.adapters.layers.questions.edits}<upstream>
+expression = asks[architecture]{ facts ~> store ~> { scope, adapters, layers, questions, edits, ir_spine } }<upstream>
 
 # ==============================================================================
 # 1c. ARCHITECTURE — one model under the CLI and the editor
@@ -193,5 +193,26 @@ expression = asks[architecture]{facts.store.scope.adapters.layers.questions.edit
     unlocks = #[ `move_with_citations`, `move_updates_citations` ][reg=set]
     probe: `node --import ./.spw/_workbench/node_modules/tsx/dist/loader.mjs ./.spw/_workbench/packages/spw-cli/src/main.ts refactor --help`
     question: "Should a move with unowned links refuse, or apply and list them?"
+  }[reg=facet]
+
+  ir_pipeline_cohesion: .{
+    rank = 8
+    claim: "One typed, lossless intermediate spine (TokenStream -> CST/AST -> LosslessONF -> FileFactsIR -> ResidueIR -> GeometryIR) should connect the lexer, runtime, CLI, LSP, and browser reader bundles."
+    exists: "spw-seed exports lex, parse, parseExpression, normalizeToONF, and projectONFForValue (with omission receipts); f0fb9695 added reactant pockets and bracket sides; reader.min.js bundles roles, outline, and readLine."
+    gap: "Each stage drops or re-derives structure: parse() and parseExpression() diverge on container-headed blocks (#[episode]{...}); normalizeToONF drops UTF-16 spans needed by browser canvases; spw-cli, spw-lsp, spw.quest, and factshift.center each build separate file-fact and anatomy shapes; dated browser bundles ship without .d.ts declarations for these intermediates."
+    measured: .{
+      divergent_extractors = "6 separate token/fact/anatomy extractors across CLI, LSP, site runtime, spw.quest, and factshift.center"
+      entry_split = "parse('#[episode]{ ~[scene]{ ok } }') succeeds with 0 errors while parseExpression() differs on container-headed roots"
+      span_loss = "projectONFForValue records omitted attachments, yet downstream canvases still match twin siblings by Map(kind|name) unless spans travel end-to-end"
+    }[reg=facet]
+    recommendation = #[
+      `publish one versioned IR schema + .d.ts in @spwashi/spw-seed: TokenStream (UTF-16 + bracketSide/pocket), CST/AST (unified parse/parseExpression), LosslessONF (preserved spans), FileFactsIR (sha256-keyed anchors, aliases, citations, claims, %measures, wonders, tier), ResidueIR (omissions, prose fallbacks, unread slots, zero-reader fields), and GeometryIR (span-keyed anatomy, joints, file topology)`,
+      `make every CLI command, LSP handler, and browser host consume FileFactsIR / GeometryIR rather than re-scanning source text`,
+      `require every lossy projection (ONF->Value, AST->Shelf, Spw->CSS tokens) to emit a ResidueIR receipt`,
+    ][reg=set]
+    replaces: "parallel regex selectors, duplicate recovery scanners, and silent projection drops across six tools"
+    unlocks = #[ `one_fact_model`, `fact_store_with_readiness`, `edits_from_facts`, `layered_presentation` ][reg=set]
+    probe: `node --input-type=module -e "import { parse, parseExpression } from './public/js/semantic/spw-workbench-reader.js'; console.log(Object.keys(await import('./public/js/semantic/spw-workbench-reader.js')))"`
+    question: "Should FileFactsIR and GeometryIR live directly in @spwashi/spw-seed so zero-dependency browser bundles and spw-lsp import the exact same constructors?"
   }[reg=facet]
 }

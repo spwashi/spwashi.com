@@ -21,7 +21,7 @@
 operation = "audit"
 fixity = "tending"
 
-expression = asks[language]{tokens.symbols.highlighting.navigation}<upstream>
+expression = asks[language]{ tokens ~> symbols ~> { highlighting, navigation, valence, reflection, brace_affinity } }<upstream>
 
 # ==============================================================================
 # 1d. LANGUAGE SUPPORT — tokens, symbols, highlighting, navigation
@@ -192,6 +192,28 @@ expression = asks[language]{tokens.symbols.highlighting.navigation}<upstream>
     question: "Is a land the projection on the charge, word<bone>, or a second frame the charge opens?"
     serves = "a mark says what a word is doing"
     keeps = "the chain stays ordered; the glued name stays a name; brace physics stays objective to subjective"
+  }[reg=facet]
+
+  parse_expression_and_brace_affinity: .{
+    rank = 6b
+    claim: "Standalone expression parsing and document parsing should accept the same container-headed, reordered-slot, and persona forms, while exposing brace-side and reactant-pocket affinity directly on tokens and AST nodes."
+    exists: "f0fb9695 (ab53bb9d) added reactant pockets and bracket sides in spw-seed; site expression-query.js and spw.quest /pivot read slots by brace pair in any order."
+    gap: "parse() and parseExpression() still part ways on frame-stamped blocks (#[episode]{...}), reordered slots (word<concept>(scene)[mode]{body}), prefix-operated bodies (~launch[soft]{...}<audience>), and infix persona vantages (editor@cut[rough]{...}); consumers cannot yet query a brace pair's inward/outward semantic affinity or permeability from the AST."
+    measured: .{
+      pin = "f0fb9695 (mount) vs 0bfb99e5 (bundled site reader)"
+      reordered_slots = "word<concept>(scene)[mode]{body} splits after <concept> in seed grammar while site slot readers keep it whole"
+      episode_blocks = "#[episode]{ ~[scene]{...} ![change]{...} *[verify]{...} } parses clean via parse() when interior tokens obey r7"
+    }[reg=facet]
+    recommendation = #[
+      `route parseExpression() and statement-level parse() through one container-and-postfix combinator so wordless bodies, #[frame]{...}, reordered brace pairs, prefix-operated bodies, and Persona@ forms yield one AST node`,
+      `surface f0fb9695 bracket-side (open=objective/inward, close=subjective/outward) and reactant-pocket affinity on container AST nodes so editors, linters, and canvases read boundary polarity without custom tables`,
+    ][reg=set]
+    replaces: "choosing between parse() and parseExpression() workarounds per host"
+    unlocks = #[ `tokenizer_integration`, `valence_charge` ][reg=set]
+    probe: `node --input-type=module -e "import { parse } from './public/js/semantic/spw-workbench-reader.js'; console.log(parse('#[episode]{ ~[scene]{ a } ![change]{ b } *[verify]{ c } }').errors.length)"`
+    question: "Should container attachment order stay preserved on the CST/ONF node alongside canonical slot lookup by delimiter kind?"
+    serves = "a brace names its slot wherever it sits"
+    keeps = "authored brace order survives round-trip formatting while slot queries stay order-independent"
   }[reg=facet]
 }
 

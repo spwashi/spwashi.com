@@ -30,7 +30,7 @@
 operation = "cache"
 fixity = "tending"
 
-expression = asks[plugins]{one.reading.then.one.plugin}<upstream>
+expression = asks[plugins]{ reading ~> first_plugin ~> { twinkle, wonders, biology_decomposers } }<upstream>
 
 ^"owner_questions"{
   ~#note: "Asked in @first_plugin (e53e41d); the owner decides. Facts from this side, 2026-10-27."
@@ -532,6 +532,27 @@ expression = asks[plugins]{one.reading.then.one.plugin}<upstream>
     replaces: "an editor component named in the goals and built nowhere"
     probe: `rg -n -i codemirror docs (in the workbench clone)`
     question: "Is Monaco dropped with it, or kept as the only named web editor?"
+  }[reg=facet]
+
+  biological_decomposer_and_layer_plugins: .{
+    rank = 22
+    status = #proposed
+    home = @first_plugin
+    claim: "Once the first emit plugin fails closed on unread fields, a biological decomposer and layer-stratum plugin should audit cross-layer nutrient flow (HTML data-spw-*, CSS @layer tokens, JS bus events, and commit #[episode]{} receipts) and surface biological roles in LSP hovers."
+    exists: "emit_names_its_reader (rank 8) establishes fail-closed reader checks for generated manifests; spwashi.com runs audit:module-selectors, audit:layer-flip, check-agent-contracts, and component-cluster-biology-audit as standalone site scripts."
+    gap: "LSP hovers and workspace plugins cannot yet tell an editor that a CSS token sits in soil (tokens/core.css) vs canopy (routes/), that a data-spw-* hook or custom property has zero readers (dead organic matter needing a decomposer), or that a commit's #[episode]{} block degraded to prose."
+    measured: .{
+      site_layers = "11 CSS @layer strata (reset -> ornament), 148 catalog defs, 3 uncoordinated data-spw-charge writers"
+      script_silos = "4 separate site scripts check orphan selectors, layer flips, root writes, and episode grammar outside spw-lsp"
+    }[reg=facet]
+    recommendation = #[
+      `extend consumer_adapters + plugin emit health into a decomposer check: every declared data-spw-* (matching dataset.spw*), CSS --spw-* token, and bus event names at least one writer and one reader across .spw/HTML/CSS/JS, or surfaces as compostable residue`,
+      `teach spw-lsp hover Layer 2 to report biological guild and cascade stratum (soil token, vascular contract, canopy route, charge metabolism, decomposer check) alongside writer/reader counts`,
+      `support partial compilation plugins from .spw token/biome contracts into CSS @layer custom-property ledgers with ResidueIR diffing, plus #[episode]{} grammar squiggles in git commit buffers`,
+    ][reg=set]
+    replaces: "discovering orphan data attributes, layer inversions, or broken commit episodes only in batch CI scripts"
+    probe: `npm run audit:module-selectors && npm run check:agents`
+    question: "Should zero-reader CSS tokens and data-spw-* hooks report as tending warnings in spw-lsp while failing closed only on contracted public nouns?"
   }[reg=facet]
 }
 

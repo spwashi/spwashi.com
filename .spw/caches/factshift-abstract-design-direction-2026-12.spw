@@ -14,6 +14,8 @@
 @scholarly_spw: ~"../language/scholarly-expression-utilization.spw"
 @context_inertia: ~"./factshift-context-inertia-2026-12.spw"
 @particle_animism: ~"./particle-animism-dimensional-interface-2026-12.spw"
+@brace_affinity: ~"./brace-membrane-affinity-2026-12.spw"
+@digestible_intermediates: ~"./digestible-intermediates-model-craft-2026-12.spw"
 @navigation_physics: ~"./factshift-navigation-and-physics-2026-11.spw"
 @render_season: ~"./render-season-2026-12.spw"
 @asset_prompts: ~"./asset-prompts-2026-12.spw"
@@ -162,6 +164,16 @@ summary = `A line of Spw is laid on a table. The table is a surface with its own
   n6 = `Membranes, radii and the matrix, as a choice beside today's physics.`
   n7 = `Handles: apply, discharge, reset.`
   n8 = `Probes, measures and references drawn as what they do; then lamps, projections, and telling a line step by step.`
+  n9 = `The abstract phase-space veil: words fade to translucent film on demand so brace membrane adhesion ([ ] iron collar vs { } selective dipole well vs ( ) viscoelastic sleeve vs < > collimated rim), raked mark bends, co-referent chords, and @ focal-realm stops read as pure structural art.`
+}[reg=facet]
+
+^"abstract_phase_space"{
+  .note: "the more abstract version of factshift.center, built as a reversible look choice beside slips and typeset (@brace_affinity)"
+  veil = `When slips step from paper -> film -> veil (15% ghost ink, full contrast restored on pointer/focus), English nouns stop dominating the eye and the expression's topological skeleton becomes the figure.`
+  adhesion_contours = `Each delimiter membrane draws its adhesion regime at rest: [ ] taut orthogonal collar (zero drop, rigid posture), { } +q/-q Gauss well whose wall weight reflects its 0..1 permeability share, ( ) curved viscoelastic sleeve whose boundary flexes around ~ potential radicals, and < > directional bezel projecting an outward ray.`
+  pocket_bends = `Raked field lines (view/rake.ts) and reactant-pocket berths bend by deterministic affinity A(sigil, bracket_side) and the 12x12 co-occurrence pull P = log((C + s) / (T + s)) — zero Math.random() drift, so two runs from one seed produce identical abstract drawings.`
+  focal_realms = `Stepping @ across five stops (particle <-> word <-> membrane <-> line <-> constellation) coarsens or reveals interior structure: at @constellation, whole .spw files become patches and co-reference chords; at @particle, open radical berths (foo;, foo~, persona@) show where the next token will bind.`
+  shareable_foil = `Because ?look= carries the veil and table in the URL while the Spw bytes stay untouched (r7), a maker can send two links — the literal typeset page beside its abstract phase-space contour — as a digestible intermediate (@digestible_intermediates#four_rung_precipitation).`
 }[reg=facet]
 
 ^"rules"{
@@ -294,4 +306,16 @@ summary = `A line of Spw is laid on a table. The table is a surface with its own
   ~#tension: "Moving the interface by accident while brainstorming would lose the hand, so it would have to be opted into."
   !probe{ "rg -n 'stageBtn|setHeldLine' workers/factshift-center/app/src/js/ui/prompt-card.ts" }
   $%[operads.roundtripSafeModes, operads.accidentalChromeShifts, operads.pivotDiscovery]
+}
+
+#>wonder_factshift_abstract_veil
+?["When word slips dim to a 15% film veil in an abstract phase-space look, can a reader distinguish a rigid [mode] command from an elastic (scene) catalyst and trace co-referent chords before reading a single noun?"]{
+  #:depth #!spatial ~#lens(comparison)
+  ~#with: @looks @brace_affinity @particle_animism
+  ~#taste: "Abstraction should reveal structure that words were hiding, never add decorative glow."
+  ~#hypothesis: "Combining orthogonal [ ] vs curved ( ) membrane contours, deterministic raked-line bends (view/rake.ts), and identityOf() co-reference chords makes two contrasting expressions visually distinct at rest with labels dimmed."
+  ~#expect: "LOOK_CHOICES in looks.ts currently exposes slips (paper/film) and lines (plain/raked) so adding a veil rung requires zero new routes and preserves r7."
+  ~#tension: "Dimming words below 4.5:1 violates r8 unless veil is an explicit opt-in structural lens whose focused/hovered word immediately returns to >= 4.7:1 paper contrast."
+  !probe{ "rg -n 'LOOK_CHOICES' workers/factshift-center/app/src/ts/simulation/view/looks.ts || test -f workers/factshift-center/version.json" }
+  $%[veil.structureLegible, veil.contrastRestoredOnFocus, veil.needsLabels]
 }

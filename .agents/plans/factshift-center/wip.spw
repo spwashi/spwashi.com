@@ -1,4 +1,4 @@
-# Review 2026-12-23 — the canvas became a table: paper, film, five tables, a frame, a page of type, loose words, live at app e7022b0; the look tray, the book face and pictures on words are committed in the app and wait to ship; FS7 to FS14 in PLAN.md.
+# Review 2026-12-27 — table, look tray, book face, pictures, quilt, cloths, pattern, and raked lines live at app 3c634b2; FS7 to FS15 (including opt-in abstract phase-space veil & brace adhesion contours) in PLAN.md.
 # wip — factshift-center
 #
 #>plan_factshift_center_wip
@@ -129,6 +129,7 @@ fixity = "tending"
  >>[2026-11-28 13:40] carry — app 4dd6511 with the shell's mark palette (manifest.js markPalette resolves --spw-op-<type> from peer-kit's dark material). Found by testing twelve line forms and three shelf files at 390 and 1440: the open menu hid what ↑ more sowed on a phone (now it makes way), ↓ walked out of the open file into the last one (now each kept line carries its file), each held line now fits, and every mark seat was one blue (now each mark's own colour; the site's palette gives ! and @ the same teal). The loops, arcs and pumps of both sites, what leaks and what to build next: behavior-loops-2026-11.spw.
  >>[2026-12-22 16:45] land — Carried app d9d746a + 0784b57 in 2212882ad and deployed live (version 94488ed9-7951-438b-b10c-4533224040cd): warm limestone #72706b ground + 28px dot grid, smoked-obsidian/brass corner chrome, Spw-native menus, %cluster kinship physics + 0.38 wall absorption, and 9 parse-verified component operads with [mode]/<lens> pivots, 4 algebraic joins, !stage, and >midjourney/*concept_art/.spw prompts (277/277 app tests, 444/444 worker tests). Cached abstract design direction in .spw/caches/factshift-abstract-design-direction-2026-12.spw (827229c89) and added interleaved Lane C commits FS1-FS6 in PLAN.md.
  >>[2026-12-23 10:45] align — The creator: update caches and plans for design direction. The drafting cockpit of 2026-12-22 became a table on 2026-12-23. Live at app e7022b0: words as slips, film, five tables, open, wall or mat, the empty table, the typeset page, loose words. Committed only: 0c108c6 the look tray, c4d8370 the book face, 1ccdfdf pictures on words. The direction is rewritten in place in .spw/caches/factshift-abstract-design-direction-2026-12.spw (claim fs-design-002, a reach for every setting, the matrix read against a pinned frame), the pictures it asks for are in asset-prompts-2026-12.spw canvas_tables, PLAN.md went from 394 lines to 160, and what left it is whole in HISTORY.md.
+ >>[2026-12-27 15:24] prime — Added FS15 (opt-in abstract phase-space veil, brace adhesion contours, reactant-pocket raked bends, and five-stop @focal_realm zoom) to PLAN.md and factshift-abstract-design-direction-2026-12.spw#abstract_phase_space, linking brace-membrane-affinity-2026-12.spw and digestible-intermediates-model-craft-2026-12.spw.
 }
 
 ^"open"{
@@ -150,5 +151,5 @@ fixity = "tending"
  ~#next_commit: "^[look] Let a picture of your own be the table (FS7), then ^[color] Ask a line a question in color (FS8) with FS9 on the word card"
  ~#files_hot: "workers/factshift-center/app/src/js/ui/look-tray.ts, workers/factshift-center/app/src/ts/simulation/view/tables.ts, workers/factshift-center/app/src/js/modes/spw/reading.ts, workers/factshift-center/app/src/js/modes/dataindex/mode-dataindex.ts"
  ~#gate: "nothing for FS7 to FS10; a sketch first for FS11; FS12 to FS14 arrive as choices beside what is there; every push and deploy is the creator"
- ~#last_stream: "2026-12-23"
+ ~#last_stream: "2026-12-27"
 }

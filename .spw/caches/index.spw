@@ -38,6 +38,8 @@ summary = `Come with a question, take one file, and extend it without the others
 ^"to_start_ideas"{
   what_is_open         = ~"./design-threads-2026-12.spw"
   stories_and_film     = ~"./film-treatment-2026-12.spw"
+  brace_membranes  = ~"./brace-membrane-affinity-2026-12.spw"
+  digestible_steps     = ~"./digestible-intermediates-model-craft-2026-12.spw"
   one_thing_to_pass_on = ~"./shareable-cells-2026-12.spw"
   a_line_and_its_kin   = ~"./finds-and-charged-edges-2026-12.spw"
   house_and_guest      = ~"./house-and-guest-2026-12.spw"

@@ -50,6 +50,8 @@
 @card_trajectory_fruit: ~"../caches/card-trajectory-fruit-2026-12.spw"
 @particle_animism: ~"../caches/particle-animism-dimensional-interface-2026-12.spw"
 @factshift_doc_ia: ~"../caches/factshift-document-ia-2026-12.spw"
+@brace_affinity: ~"../caches/brace-membrane-affinity-2026-12.spw"
+@digestible_intermediates: ~"../caches/digestible-intermediates-model-craft-2026-12.spw"
 @plugin_ecology: ~"../caches/plugin-ecology-improvements-2026-11.spw"
 @workbench_page: ~"../../projects/spw-workbench/index.html"
 @asks_context: ~"./upstream-workbench-recommendations/context.spw"
@@ -70,7 +72,7 @@
 operation = "align"
 fixity = "tending"
 
-expression = consumer[recommendations]{performance.cli.intermediate.culture}<upstream>
+expression = consumer[recommendations]{ { performance, cli, ir_cohesion } ~> { plugins, physics, intermediates } }<upstream>
 
 ^"operator_driven_reflection"{
   direction = "Let a writer point to a question, move the question mark, and ask what they are questioning now. Let the next operator take that very act of questioning as its subject."
@@ -677,6 +679,30 @@ expression = consumer[recommendations]{performance.cli.intermediate.culture}<ups
   ][reg=set]
   ~#taste: "When humans and agents co-author live Spw across editor, guide, and canvas, the index must wake on disk writes, lenses must read claims and measures rather than tags, and one portable reader must carry lines, prosody, and topology across all three rooms."
   consume = `Keep consumer regex recovery in spw-genre-checks.js and workers/spw-quest/src/file-reader.js until line-local >> recovery lands; prototype browser-readable .spw middleware and Spw Card / subvocal trajectory readers locally first, then delete local shims on the next reader cut.`
+}[reg=facet]
+
+^"week_2026_12_27"{
+  standing = `Measured at submodule pin f0fb9695 (reactant pockets and bracket sides, 2026-12-18) after closing the Dec 22-27 wave across 585 tracked .spw surfaces (9,744/9,744 citations resolving, 1,214/1,214 route semantic expressions parsing, 0 Open-first line overrides, and 100% spw-seed-parseable #[episode]{} commit blocks). Synthesizes year-end compiler, IR, LSP, plugin, and biological-physics priorities heading into 2027 across @asks_architecture, @asks_language, @asks_plugins, @asks_stage, @brace_affinity, and @digestible_intermediates.`
+  proposals = #[
+    `^[ir] Unify the six-stage intermediate spine (TokenStream -> CST/AST -> LosslessONF -> FileFactsIR -> ResidueIR -> GeometryIR) across spw-seed, spw-cli, spw-lsp, and dated reader.min.js + .d.ts bundles so CLI selectors, LSP hovers/lenses, spwashi.com, spw.quest, and factshift.center consume one content-hashed fact and span model :: ir[spine]{tokens; ast; onf; facts; residue; geometry}<cohesion>`,
+    `=[seed] Close the parse() vs parseExpression() divergence on container-headed and frame-stamped blocks (#[episode]{...}, {d_omega} ~ <boundary>{omega}, word<concept>(scene)[mode]{body}, editor@cut[rough]{...}) and finish stack-aware digraphs (>>, <<, ((, <=, >=, =>, // URLs), ; sequence lexing, signed/unit literals (-5, 0.1%), and line-local undated >> recovery :: parser[parity]{document ~ expression}<complete>`,
+    `+[brace] Extend f0fb9695 reactant pockets and bracket sides into a typed brace-membrane affinity descriptor (adhesion: rigid_collar | selective_chamber | elastic_sleeve | projective_conduit, permeability: 0..1, inward objective seat vs outward subjective precipitate), keeping interactive aperture (open <-> quiet <-> close) orthogonal to ChargePacket, forces.charge, and boon..honk valence :: brace[membrane]{adhesion & permeability & affinity}<physics>`,
+    `+[lsp] Share disk-persisted sha256 FileFactsIR between CLI and LSP, wake editor indexes on agent disk writes, resolve two-hop @alias and @handle#fragment links in code and prose, separate live vs archived .agents/plans/ tiers, and render hovers in three strata (consumer meaning -> biological/citation role -> parse geometry) :: lsp[facts]{warm & tiered & layered}<editor>`,
+    `+[plugin] Pair the first fail-closed emit plugin with a biological decomposer and cascade-stratum plugin family: flag zero-reader emits, orphan data-spw-* / dataset.spw* seams, unread @layer custom properties, and dead bus moods, and preview partial compilation from .spw token contracts into CSS @layer soil/canopy tokens :: plugin[biology]{decomposer & stratum & emit}<fail_closed>`,
+    `+[intermediates] Inject Spw grammar and diagnostics into commit #[episode]{} blocks, HTML data-spw-semantic-expression attributes, and Markdown spw fences, and provide spw emit --intermediate (wonder | foil | episode) so deep multi-model exploration precipitates digestible human-scale steps :: tooling[intermediates]{episode; foil; wonder}<legible>`,
+  ][reg=set]
+  measured = .{
+    pin = `f0fb9695 (ab53bb9d reactant pockets and bracket sides in spw-seed)`
+    site_corpus_2026_12_27 = `585 .spw surfaces, 9,744/9,744 pathRefs resolving, 1,214/1,214 route expressions clean, 482/482 worker tests across 19 units, 0 OPEN_FIRST_LINE_OVERRIDES`
+    ir_fragmentation = `6 divergent fact/token extractors (spw-cli selectors.ts, spw-lsp regex-first spw-selector.ts, spw.tmLanguage.json, site expression-query.js, spw-quest file-reader.js, factshift line-anatomy.ts) + parse() vs parseExpression() split on #[episode]{...}`
+    biological_seams = `11 CSS @layer strata, 3 independent data-spw-charge writers, and zero-reader detection still living in site-only scripts (audit:module-selectors, check-agent-contracts) instead of workspace plugins`
+  }[reg=facet]
+  probes = #[
+    `node --input-type=module -e "import { parse, parseExpression } from './public/js/semantic/spw-workbench-reader.js'; const s = '#[episode]{ ~[scene]{ a } ![change]{ b } *[verify]{ c } }'; console.log({ docErrors: parse(s).errors.length, exprComplete: Boolean(parseExpression(s).ast) });"`,
+    `npm run sense -- diff --run && npm run check:agents`,
+  ][reg=set]
+  ~#taste: "Cohesion is one intermediate spine that refuses silent drops: every brace knows its membrane, every emit names its reader, and every deep model turn precipitates a step another human can hold."
+  consume = `Until FileFactsIR, parseExpression() container parity, and decomposer plugins ship upstream, spwashi.com verifies #[episode]{} blocks via parse(), enforces zero Open-first overrides in check:agents, models brace membrane affinity in @brace_affinity, and contracts four-rung digestible intermediates in @digestible_intermediates.`
 }[reg=facet]
 
 ^"validation"{

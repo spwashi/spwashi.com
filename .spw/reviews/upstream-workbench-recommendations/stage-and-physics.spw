@@ -32,12 +32,13 @@
 @particle_animism: ~"../../caches/particle-animism-dimensional-interface-2026-12.spw"
 @factshift_doc_ia: ~"../../caches/factshift-document-ia-2026-12.spw"
 @card_trajectory_fruit: ~"../../caches/card-trajectory-fruit-2026-12.spw"
+@brace_affinity: ~"../../caches/brace-membrane-affinity-2026-12.spw"
 @quest_static_plan: ~"../../../.agents/plans/spw-quest-static/PLAN.md"
 
 operation = "audit"
 fixity = "tending"
 
-expression = stage[physics]{centre.rest.wave.kept.labels.line.rooms}<canvas>
+expression = stage[physics]{ { centre, rest, wave, kept } & { membranes, realms, labels, rooms } }<canvas>
 
 ^"receipts"{
   how = `factshift.center app working tree on 2026-11-11, round one (the stage mark and the lively hand, uncommitted) beside round two (this pass). Ticks driven by hand on a virtual clock, so the app's own warmth listeners ran; the browser's frame rate was not used.`
@@ -246,6 +247,25 @@ expression = stage[physics]{centre.rest.wave.kept.labels.line.rooms}<canvas>
     replaces: "isolated single-sigil pronunciation tooltips and diverging spoken-twin formatters"
     probe: `rg -n "spokenLine|pairSound|PAIR_SOUND" public/js workers/spw-quest`
     question: "Should readSubvocalTrajectory keep zero-connective slot mode (for screen-reader R1) alongside prosodic trajectory mode (for hold-peek)?"
+  }[reg=facet]
+
+  brace_membranes_adhesion_and_focal_realms: .{
+    rank = 12
+    claim: "Braces act as selective membranes with distinct adhesion modes, permeability shares, and boundary affinity, while @ shifts the observer's focal realm smoothly from micro-particle to corpus constellation."
+    exists: "f0fb9695 reactant pockets and bracket sides in spw-seed; +q/-q Gauss dipole braces in factshift particles.ts; rooms_as_laws (rank 4) and aperture_not_fifth_charge (rank 7); @brace_affinity."
+    gap: "Upstream depiction theory names bracket stay rules and open/close orientation, but does not yet connect brace adhesion regimes (rigid collar [ ] vs selective chamber { } vs elastic catalytic sleeve ( ) vs projective rim < >), 12x12 operator-brace co-occurrence affinity, or @ focal-realm scale transitions for an abstract phase-space canvas."
+    measured: .{
+      brace_regimes = "4 delimiter pairs x 2 sides (inward objective opener vs outward subjective closer) + 12 sigil polarities"
+      focal_stops = "5 zoom realms on factshift.center (particle/sigil <-> word/slip <-> brace membrane <-> line/sentence <-> file/corpus world) without a shared @focal_realm descriptor"
+    }[reg=facet]
+    recommendation = #[
+      `codify brace membrane mechanics in depiction-frames / synesthesia: [ ] annealed collar (locks alignment/invariant, zero drop), { } selective reaction well (permeability 0..1, +q/-q dipole screening), ( ) elastic midprocess sleeve (conforms to latent ~ potential and catalyzes transitions), < > projective rim/beam (couples inner reading outward across realms)`,
+      `pair f0fb9695 reactant pockets with an inspectable affinity matrix (operator x brace side) so an abstract phase-space mode on factshift.center can dim literal words into translucent film and render pure membrane tension, field bends, and co-referent tethers deterministically`,
+      `formalize @ as the focal-realm operator across scales (particle, character/face, table, room, constellation) so lore.land chapters and factshift.center camera stops share one reversible address`,
+    ][reg=set]
+    replaces: "treating braces solely as static boxes and camera zoom as an unaddressed pixel scale"
+    probe: `npm run sense -- spw .spw/caches/brace-membrane-affinity-2026-12.spw`
+    question: "In an abstract phase-space view where words recede to film, which three visual invariants (brace curvature/adhesion, operator vector bend, co-reference chord) are enough to read the expression's law before reading its nouns?"
   }[reg=facet]
 }
 

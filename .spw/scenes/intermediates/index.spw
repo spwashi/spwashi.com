@@ -11,6 +11,7 @@
 @scenes: ~"../index.spw"
 @output_substrate: ~"./output-substrate.spw"
 @semantic_braces: ~"../../conventions/semantic-braces.spw"
+@digestible_intermediates: ~"../../caches/digestible-intermediates-model-craft-2026-12.spw"
 
 operation = "prime"
 fixity = "experimental"
@@ -32,4 +33,5 @@ fixity = "experimental"
 
 dispatch: .{
   output_substrate = @output_substrate
+  digestible_intermediates = @digestible_intermediates
 }

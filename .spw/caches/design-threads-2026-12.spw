@@ -22,6 +22,8 @@
 @cauldron_theory: ~"./cauldron-design-theory-2026-11.spw"
 @collectible_theory: ~"./collectible-chip-typographic-ecology-2026-12.spw"
 @factshift_direction: ~"./factshift-abstract-design-direction-2026-12.spw"
+@brace_affinity: ~"./brace-membrane-affinity-2026-12.spw"
+@digestible_intermediates: ~"./digestible-intermediates-model-craft-2026-12.spw"
 @texture_plan: ~"../../.agents/plans/texture-website/PLAN.md"
 @day_seed: ~"../../public/js/kernel/day-seed.js"
 @door_turn: ~"../../public/js/modules/home/door-turn.js"
@@ -53,6 +55,7 @@ summary = `A page is a made ground with cut paper on it, under one light. It ope
 contents = #[
   ~"./design-threads-2026-12.spw#ideas",
   ~"./design-threads-2026-12.spw#threads",
+  ~"./design-threads-2026-12.spw#new_year_week",
   ~"./design-threads-2026-12.spw#traps",
   ~"./design-threads-2026-12.spw#asks_first",
 ][reg=set]
@@ -162,13 +165,22 @@ contents = #[
     next = `Point at a specimen when asking for more like it, in a prompt or in a review. Bring the odd ones out back to their siblings. /design/ itself is long and should become a hub of rooms.`
   }
   canvas = {
-    state = `factshift.center lays a line on a table. Its own cache holds the order and, since 2026-12-24, a place to begin for each piece.`
-    open_first = @factshift_direction
+    state = `factshift.center lays a line on a table (3c634b2 live). Its direction cache now adds the opt-in abstract phase-space veil (FS15: words dimmed to translucent film so brace adhesion contours, raked mark bends, co-reference chords, and @focal_realm stops carry the figure).`
+    open_first = #[ @factshift_direction, @brace_affinity ]
   }
   sticker_table = {
     state = `texture.website, designed and not built: whatever is picked up takes the material.`
     open_first = @texture_plan
   }
+}[reg=facet]
+
+^"new_year_week"{
+  .note: "Dec 27, 2026 -> Jan 2, 2027: ship one bounded slice a day, and precipitate one 30-second digestible intermediate (@digestible_intermediates) with each"
+  w1_table_and_veil = `factshift.center FS7 (your own render as the table) + FS15 prototype (?look=veil abstract phase-space foil comparing [collar] rigid collar vs (sleeve) viscoelastic sleeve from @brace_affinity).`
+  w2_soil_and_biology = `component-cluster-biology-audit C1.1-C1.2 read-only baselines + CSS soil flatness repair (f1-f6 in @season, keeping paper under hover and forced-colors dignity intact).`
+  w3_four_tap_roundtrip = `spwashi.com cauldron <-> spw.quest/pivot <-> factshift.center #spw64= / ?line= return leg, plus Craft/Math/RPG wonder-door rows.`
+  w4_lore_and_newyear = `lore.land Chapter 1 output-substrate bridge (Boof and the frozen furrow, membrane character alignment, @focal_realm stops) alongside the thirteen 2027 New Years (/newyear/ and /topics/film/after/).`
+  w5_workbench_cut = `hand upstream spw-workbench the six-stage FileFactsIR / GeometryIR fixtures, parseExpression() container parity repros, and fail-closed biological decomposer plugin spec.`
 }[reg=facet]
 
 ^"traps"{

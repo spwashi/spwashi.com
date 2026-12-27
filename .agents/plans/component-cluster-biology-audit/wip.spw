@@ -1,4 +1,4 @@
-# Review 2026-12-22 — coupled biological organ review to visual:germs Foil/chroma receipts, figure-plates (835899943), and CSS soil defects f1-f6 (render-season-2026-12.spw); C1.1 starts in W1.
+# Review 2026-12-27 — coupled biological guilds to brace membrane adhesion (brace-membrane-affinity-2026-12.spw), CSS @layer soil->vascular->canopy->metabolism strata, and week_2026_12_27 fail-closed decomposer plugin asks; Status trimmed <900 chars; C1.1 next.
 # wip — component-cluster-biology-audit
 #>plan_component_cluster_biology_audit_wip
 #:operation #!audit
@@ -19,6 +19,7 @@ fixity = "experimental"
   >>[2026-12-06 07:55] observe — Opened component-cluster-biology-audit as a standalone audit plan strictly separated from page-cluster-ontology-audit. Models components as biological guilds (soil, canopy, brace/chip charge metabolism, glyph-room, decomposers) with three workbench/compiler/LSP plugin wonders.
   >>[2026-12-06 07:57] revise — Split C1-C4 into 10 atomic planned commits (C1.1-C1.3, C2.1-C2.3, C3.1-C3.2, C4.1-C4.2), enforcing one Spw operation, one seam, and one sensor gate per commit.
   >>[2026-12-22 18:26] align — Coupled component-biology review with germ-factory-development visual:germs receipts, figure-plates.css 12 operator materials (835899943), Spw-line lens switches (state-semantics.css), and CSS soil defects f1-f6 (:root html[...] nesting and 0.010 mean chroma in render-season-2026-12.spw); promoted C1.1 and C1.2 into Wave 1.
+  >>[2026-12-27 15:26] align — Connected biological organ anatomy to selective brace-membrane adhesion ([ ] collar, { } dipole well, ( ) viscoelastic sleeve, < > conduit in brace-membrane-affinity-2026-12.spw), mapped CSS @layer cascade strata onto soil -> vascular -> canopy -> metabolism, filed rank 22 biological decomposer/hover plugin asks in upstream-workbench-recommendations/plugins-and-tooling.spw, and trimmed PLAN.md Status under 900 chars.
 }
 
 ^"open"{
@@ -32,5 +33,5 @@ fixity = "experimental"
   ~#next_commit: "C1.1 — ?[components] Measure selector depth, writers, and locality (W1 · Lane D)"
   ~#files_hot: ".agents/plans/component-cluster-biology-audit/PLAN.md, .spw/conventions/component-biome.spw, public/css/tokens/core.css, public/css/handles/operators/state-semantics.css"
   ~#gate: "nothing for C1.1-C1.3 read-only sensors; pair C2 specimens with visual:germs receipts"
-  ~#last_stream: "2026-12-22"
+  ~#last_stream: "2026-12-27"
 }

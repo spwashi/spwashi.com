@@ -1,5 +1,5 @@
-# Review 2026-11-08 — what lore.land's plans can teach this site.
-# lore.land plans (2026-11-08) — prime: five theories, one grain each
+# Review 2026-12-27 — bridges lore.land PLAN.A-F with 2027 fortnightly chapter substrates ($prose/$picture/$route), character alignment via membrane adhesion, and five-stop @focal_realm transitions.
+# lore.land plans (2026-11-08, refreshed 2026-12-27) — prime: five theories, membrane alignment, and 2027 chapter substrates
 #
 # A reading of lore.land's PLAN.A through PLAN.E, taken on 2026-11-08.
 # PLAN.C's synthesis and PLAN.D's Firefox track were left unread.
@@ -12,7 +12,7 @@
 #:fixity #!tending
 #:layer #!pragmatics
 
-expression = plans[lore_land]{theory.grain.wonder}<reading>
+expression = plans[lore_land]{ { theory, alignment, focal_realm } ~> grain }<2027>
 
 summary = #[
   `Five theories came back: one row, a public bet, words in the light, a glide that narrates, six seats over three clocks.`,
@@ -29,6 +29,7 @@ contents = #[
   ~"./lore-land-plans.spw#owners",
   ~"./lore-land-plans.spw#grains",
   ~"./lore-land-plans.spw#value",
+  ~"./lore-land-plans.spw#direction_2027",
   ~"./lore-land-plans.spw#relay",
 ][reg=set]
 
@@ -60,6 +61,11 @@ contents = #[
 @motion_plan: ~"../color-motion/PLAN.md"
 @still_plan: ~"../screenshot-semantics/PLAN.md"
 @brace_plan: ~"../brace-semantics/PLAN.md"
+@brace_affinity: ~"../../../.spw/caches/brace-membrane-affinity-2026-12.spw"
+@film_treatment: ~"../../../.spw/caches/film-treatment-2026-12.spw"
+@scenes_intermediates: ~"../../../.spw/scenes/intermediates/index.spw"
+@output_substrate: ~"../../../.spw/scenes/intermediates/output-substrate.spw"
+@digestible_intermediates: ~"../../../.spw/caches/digestible-intermediates-model-craft-2026-12.spw"
 
 ^"words"{
   ~#note: "House words for this reading. The four wiring words are lore.land's, from PLAN.B, read 2026-11-08."
@@ -151,6 +157,14 @@ contents = #[
 ^"unread"{
   plan_c = `PLAN.C's synthesis and governance tail was left. Claims in this file stop before that tail.`
   plan_d = `PLAN.D's Firefox track and its final adoption matrix were left. Claims in this file stop before that track.`
+}[reg=facet]
+
+^"direction_2027"{
+  ~#note: "Year-end synthesis (2026-12-27) guiding lore.land <-> spwashi.com support into 2027 without writing to lore.land's repo from here."
+  fortnightly_chapters = `Pair the 2027 13th/26th calendar stones with explicit @output_substrate projections ($prose[page]{reader_time} for chapter interiority, $picture[timebase]{crew} for blocking/light on /topics/film/treatment/, and $route[dual_read]{browser} for playable inspectability), starting with Chapter 1 (Boof digging the warm egg / unspent wish from the frozen furrow in @film_treatment).`
+  character_alignment = `Replace static moral grids across lore.land chapters and /play/rpg-wednesday/ with @brace_affinity#character_alignment_algebra: persona@realm[collar](sleeve){ .ground ~> ~temptation ~> !move }<share> — coupling boon (what it could become), bane (what holding the boundary costs), and bone (what remains after opening the boundary before one witness).`
+  focal_realms = `Share one five-stop @ focal-realm ladder (@particle <-> @face <-> @table <-> @room <-> @constellation) across lore.land rooms.spw stay rules (window [ ], minute room { }, gathering ( ), passage < >) and factshift.center camera stops.`
+  portable_reader_bridge = `Retire lore.land's 133 KB gzip full spw-seed bundle and four parallel operator tables in favor of the 27 KB dated reader.min.js + upstream operator_table + #spw64= handoff envelope (@digestible_intermediates) so a line gathered in a lore.land chapter opens directly on spw.quest/pivot or factshift.center.`
 }[reg=facet]
 
 ^"relay"{

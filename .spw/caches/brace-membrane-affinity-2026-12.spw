@@ -1,0 +1,220 @@
+# Brace Membrane Affinity, Particle Magic, and Focal Realms (2026-12-27) — prime
+#
+# Operation: prime
+# Relates rigid and viscoelastic boundaries to Spw brace semantics,
+# reactant pockets, character alignment, and focal realms.
+
+#>brace_membrane_affinity_2026_12
+#:cache #!prime #!physics #!braces #!character #!factshift #!lore
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!semantics
+
+@semantic_braces: ~"../conventions/semantic-braces.spw"
+@operator_semantics: ~"../conventions/operator-semantics.spw"
+@charge_cycle: ~"../conventions/charge-cycle.spw"
+@scholarly_utilization: ~"../language/scholarly-expression-utilization.spw"
+@particle_animism: ~"./particle-animism-dimensional-interface-2026-12.spw"
+@factshift_direction: ~"./factshift-abstract-design-direction-2026-12.spw"
+@keepers_cache: ~"./keepers-2026-12.spw"
+@scenes_intermediates: ~"../scenes/intermediates/index.spw"
+@rpg_tropes: ~"../../play/rpg-wednesday/tropes/index.html"
+@character_sheet: ~"../../tools/character-sheet/index.html"
+@lore_plans: ~"../../.agents/plans/ecosystem-architecture/lore-land-plans.spw"
+@workbench_stage: ~"../reviews/upstream-workbench-recommendations/stage-and-physics.spw"
+
+operation = "prime"
+fixity = "experimental"
+source = "creator reflection on boundary stiffness, selective permeability, and directional brace affinity"
+
+expression = persona@room[collar]{ .impulse ~> !release } ~ persona@room(sleeve){ .impulse ~> !release }
+
+boundary = `Do not overload the 5-way charge homonym (@charge_cycle#disambiguation): keep brace membrane adhesion and permeability distinct from ChargePacket, forces.charge repulsion, document attention charge, and boon..honk valence. Do not add HTML attributes without .spw/site.spw governance or mutate .spw/_workbench.`
+
+summary = #[
+  `A rigid collar holds internal tension and channels release through a defined outlet. A viscoelastic sleeve conforms to changing contours, admitting ambient cues and distributing release across the scene.`,
+  `In Spw, the four brace pairs are selective membranes around a subject: [ ] annealed collar (posture/alignment lock), { } +q/-q dipole reaction well (gathers objective ground at { and precipitates subjective synthesis at }), ( ) elastic catalytic sleeve (stages midprocess transformations without being consumed), and < > collimated rim/conduit (projects interior pressure across realms).`,
+  `Semantic affinity emerges at the reactant pockets (spw-seed f0fb9695): opener pockets ({ [ ( <) carry inward/objective affinity for ?, ~, @, and #:; interior seams (., ,, ;, ~>, &) govern particle coordination; closer pockets (} ] ) >) carry outward/subjective affinity for !, *, ^, and %.`,
+  `Character alignment ceases to be a static 3x3 moral grid and becomes membrane coupling across @ focal realms: how a persona's chosen membrane couples an unhealed ground (.scar / bone) to an outward act or gift (! / boon) across @particle, @face, @table, @room, and @constellation.`,
+][reg=set]
+
+contents = #[
+  ~"./brace-membrane-affinity-2026-12.spw#adhesion_poles",
+  ~"./brace-membrane-affinity-2026-12.spw#brace_membrane_affinity",
+  ~"./brace-membrane-affinity-2026-12.spw#particle_magic_regimes",
+  ~"./brace-membrane-affinity-2026-12.spw#character_alignment_algebra",
+  ~"./brace-membrane-affinity-2026-12.spw#focal_realms",
+  ~"./brace-membrane-affinity-2026-12.spw#claims_and_measures",
+  ~"./brace-membrane-affinity-2026-12.spw#wonder_brace_adhesion",
+][reg=set]
+
+^"adhesion_poles"{
+  insight #maba-001 {
+    title = `Two Regimes of Membrane Adhesion`
+    operation = "prime"
+    fixity = "experimental"
+    claim = `Membrane adhesion describes how a boundary holds to what it encloses. Permeability describes what crosses. A boundary can hold tightly and still admit exchange.`
+    poles = .{
+      rigid_collar = .{
+        specimen = `persona@room[collar]{ .impulse ~> !release }`
+        adhesion = `High stiffness holds the boundary in a fixed shape.`
+        permeability = `Admits explicit inputs and channels release through a defined outlet.`
+        magic_signature = `A stable lattice with a narrow outgoing field.`
+        cost = `The boundary retains tension when there is no outlet.`
+      }[reg=facet]
+      viscoelastic_sleeve = .{
+        specimen = `persona@room(sleeve){ .impulse ~> !release }`
+        adhesion = `The boundary follows the enclosed material as it deforms and relaxes over time.`
+        permeability = `Admits ambient cues and spreads release across nearby elements.`
+        magic_signature = `A curved wake that spreads outward from the seam.`
+        cost = `Nearby elements can absorb the effects of the release.`
+      }[reg=facet]
+      tabletop_hinge = .{
+        specimen = `keeper@table{ [closed]{ !command }; (open){ .tell_one_witness ~> ^mutual_aid } }`
+        reads = `Opening the boundary before one witness lets a private difficulty become a request for help.`
+      }[reg=facet]
+    }[reg=facet]
+  }
+}
+
+^"brace_membrane_affinity"{
+  insight #maba-002 {
+    title = `Brace Semantic Affinity, Reactant Pockets, and Boundary Charge`
+    operation = "prime"
+    fixity = "experimental"
+    claim = `Each Spw brace pair is a membrane species with distinct adhesion stiffness, selective permeability, and directional pocket affinity (extending spw-seed f0fb9695 without mutating Coulomb repulsion).`
+    membranes = .{
+      collar_brackets = .{
+        pair = `[ ]`
+        material = `annealed collar / rigid boundary (@semantic_braces)`
+        adhesion = `rigid — locks onto the head word's posture, variant, or invariant frame`
+        permeability = `0.00 to free drops on factshift.center; admits only explicit mode edits`
+        pocket_affinity = `inward [ binds #:layer, =pin, and posture tokens; outward ] stabilizes downstream { } law`
+      }[reg=facet]
+      chamber_braces = .{
+        pair = `{ }`
+        material = `selective reaction well / +q to -q dipole vessel (@particle_animism#padi-001)`
+        adhesion = `dipole_seal — screens interior parts by 1/d Gauss closure; unclosed { is a charged radical ion seeking }`
+        permeability = `0.00..1.00 tunable share (@factshift_direction#membrane_physics); folded {…} becomes a 0D impermeable capsule`
+        pocket_affinity = `opener { (objective seat) attracts .ground, ~potential, and reactant sets; closer } (subjective seat) precipitates *value, !action, and ^lift`
+      }[reg=facet]
+      sleeve_parens = .{
+        pair = `( )`
+        material = `elastic catalytic sleeve / midprocess stage (@scenes_intermediates)`
+        adhesion = `viscoelastic — wraps word + body together (2fb7184) and stretches with temporal beats without consuming the catalyst`
+        permeability = `0.75 — lets ambient context, observer timing, and light pass into the reaction`
+        pocket_affinity = `opener ( couples @perspective and ~counterfactuals; closer ) hands kinetic momentum into > or ~>`
+      }[reg=facet]
+      conduit_angles = .{
+        pair = `< >`
+        material = `collimated rim / projective lens`
+        adhesion = `directional_bezel — couples the whole reading to an external domain, realm, or conserved invariant`
+        permeability = `one-way passage (lore.land rooms.spw: pass through, never camp inside)`
+        pocket_affinity = `opener < gathers conceptual curvature; closer > projects beam or dual coupling (~ <boundary>{omega})`
+      }[reg=facet]
+    }[reg=facet]
+    affinity_coupling = .{
+      rule = `Boundary affinity A(sigil, bracket_side) governs resting berth distance, curvature tension, and vector-field bend on the abstract table — never random noise.`
+      high_inward = `{ ?[probe], ~{potential}, @{perspective}, #:{stratum} } ~> low activation barrier at opener`
+      high_outward = `{ {practice}!, {work}*, {parts}^, {sample}% } ~> clean precipitation at closer`
+      frustrated_tension = `=[rigid]{ ~vapor & !discharge } ~> stored arc tension`
+    }[reg=facet]
+  }
+}
+
+^"particle_magic_regimes"{
+  insight #maba-003 {
+    title = `Particle Magic as Phase Transitions Across Syntax Membranes`
+    operation = "prime"
+    fixity = "experimental"
+    claim = `Magical or physical particle systems become legible in Spw when every visual spark, wake, or lattice corresponds to a conserved syntactic transition rather than decorative emitters.`
+    regimes = .{
+      collimated_ward = `#[ward]{ =lattice & !beam }<shield> — rigid crystalline boundary emits coherent, straight-line vector rays only through explicit <conduit> apertures.`
+      catalytic_vortex = `(spin){ ~impulse; ~gag; *prop }! — elastic sleeve converts comma/semicolon potential radicals into high-angular-momentum wake trails that condense into concrete *value props on stop.`
+      resonant_entanglement = `{d_omega} ~ <boundary>{omega} — co-referent particles share phase across separate membranes via identityOf() chords; perturbing one shifts its twin without heating unrelated neighbors.`
+      sublimated_veil = `~[film]{ words ~> fields } — on the abstract factshift.center table, lexical labels fade to translucent film so only membrane curvature, pocket affinity arcs, and seam flows remain visible.`
+    }[reg=facet]
+  }
+}
+
+^"character_alignment_algebra"{
+  insight #maba-004 {
+    title = `Character Alignment as Membrane Coupling Rather Than a 3x3 Moral Grid`
+    operation = "prime"
+    fixity = "experimental"
+    claim = `Static Lawful-to-Chaotic / Good-to-Evil grids miss why characters fascinate us; Spw models alignment as the live coupling between hidden ground, chosen membrane, focal witness, and who absorbs the cost.`
+    formula = `persona@realm[collar](sleeve){ .ground ~> ~temptation ~> !move }<share>`
+    axes = .{
+      a1_ground = `What sits under the membrane (.impulse, .1pi_unspilled, .frozen_egg, .oath) — Bone or Bane at rest.`
+      a2_adhesion = `How tightly the membrane seals: rigid [title] (refuses help, maximizes command), porous {practice/keeper} (trades gift and upkeep), or elastic (joke/improvisation) (amplifies impulse, risks spill).`
+      a3_witness = `Who is in the @focal_realm when the seam opens: nobody, a crowd reacting as one, or one named peer.`
+      a4_entropy_sink = `Where the residue lands: retained as internal tension, splashed across the room as comic collision (Bonk/Honk), or shared as durable repair (Boon -> Bone).`
+    }[reg=facet]
+    cross_host_use = #[
+      `spwashi.com (/play/rpg-wednesday/character/ and /tools/character-sheet/): expresses closed and open boundaries and boonhonk mixes as one playable line`,
+      `lore.land (@lore_plans): bridges the three story questions (boon what it could become, bane what it will cost, bone what remains) with chapter character turns`,
+      `factshift.center: lets a writer toggle a character line between [collar] and (sleeve) and watch the interior particles stiffen into a ward or loosen into an eddy`,
+    ][reg=set]
+  }
+}
+
+^"focal_realms"{
+  insight #maba-005 {
+    title = `The @ Focal Realm Ladder: From Micro-Particle to Mythic Constellation`
+    operation = "prime"
+    fixity = "experimental"
+    claim = `Using @ to name the active focal realm aligns cinematic shot design, tabletop silence (#move-held-breath), lore.land room transitions, and factshift.center zoom stops on one five-rung scale ladder.`
+    ladder = .{
+      r0_particle = `sigil@particle — reactant pocket, open radical stub (foo~, foo;), +q/-q brace pole, subvocal breath onset.`
+      r1_face = `persona@face — expression, breath, and the tension of holding or releasing an impulse, single-word typographic effect (/design/specimens/).`
+      r2_table = `hand@table — slips on paper/linen (factshift.center held line), a hand laid flat for one slow breath (@rpg_tropes#move-held-breath), cauldron three-card order.`
+      r3_room = `ensemble@room — the ensemble and its surroundings, lore.land chapter room stay rules, 390px vs 1440px framing crop (attention.productions).`
+      r4_constellation = `corpus@constellation — whole .spw file topology, 9,312-journey topic map, thirteen 2027 New Years, cross-domain lore.land <-> spwashi.com bridges.`
+    }[reg=facet]
+    invariance_rule = `Stepping @ across r0..r4 changes what is resolved into figure versus condensed into membrane ground, while the authored Spw bytes and UTF-16 spans stay invariant.`
+  }
+}
+
+^"claims_and_measures"{
+  claim #maba-claim-001 {
+    layer = "semantic"
+    hypothesis = `Separating brace membrane adhesion ([ ] rigid, { } selective dipole, ( ) viscoelastic catalyst, < > directional conduit) from aperture (open/quiet/close) and boon..honk valence lets one Spw expression model both physical particle fields and dramatic character alignment without homonym collision.`
+    expression = brace[membrane]{ adhesion & permeability & pocket_affinity } & ~!homonym[charge]
+    spec_ref = ~"./brace-membrane-affinity-2026-12.spw"
+    impl_ref = ~"../conventions/semantic-braces.spw"
+    probe_ref = `npm run sense -- spw .spw/caches/brace-membrane-affinity-2026-12.spw && node -e 'import("./public/js/semantic/spw-workbench-reader.js").then(m => { for (const s of ["persona@room[collar]{ .impulse ~> !release }", "persona@room(sleeve){ .impulse ~> !release }"]) { const r = m.parse(s); if (r.errors.length) throw new Error(s); } console.log("specimens clean"); })'`
+    falsification = `Adhesion or pocket affinity requires inventing a sixth valence word, mutating forces.charge repulsion, or degrading specimen expressions to prose in spw-seed.`
+    status = "active"
+  }
+
+  %membrane_species {
+    kind = "structural"
+    source = ".spw/conventions/semantic-braces.spw + spw-seed f0fb9695"
+    value = 4
+    unit = "orthogonal delimiter membranes ([ ], { }, ( ), < >) x 2 directional reactant pockets"
+  }
+
+  %focal_realm_stops {
+    kind = "structural"
+    source = "brace-membrane-affinity-2026-12.spw#focal_realms"
+    value = 5
+    unit = "reversible @ focal realms (particle, face, table, room, constellation)"
+  }
+}[reg=facet]
+
+#>wonder_brace_adhesion
+?["With the same impulse inside a rigid collar and a viscoelastic sleeve, can readers tell which boundary channels release and which spreads it from a still image with faded labels?"]{
+  #:depth #!experiential ~#lens(comparison)
+  ~#with: @semantic_braces @particle_animism @factshift_direction @rpg_tropes
+  ~#hypothesis: "An orthogonal angular collar [ ] that holds interior particles in a high-tension geometric lattice contrasts unmistakably at rest with a curved viscoelastic sleeve ( ) whose boundary breathes with ~ radicals, even when word labels fade to 15% film."
+  ~#tension: "If abstract membrane geometry relies on continuous animation rather than resting curvature and vector bends, reduced-motion readers and captured stills lose the distinction."
+  ~#expect: "Both persona@room[collar]{ .impulse ~> !release } and persona@room(sleeve){ .impulse ~> !release } parse with zero errors in spw-workbench-reader.js and distinguish collar vs sleeve slots in readLine()."
+  ~#probe(run)
+  !probe{ "node --input-type=module -e 'import { parse, readLine } from \"./public/js/semantic/spw-workbench-reader.js\"; for (const s of [\"persona@room[collar]{ .impulse ~> !release }\", \"persona@room(sleeve){ .impulse ~> !release }\"]) { console.log(s, parse(s).errors.length, readLine(s).whole); }'" }
+  $%[collar_vs_sleeve.legible_at_rest, requires.motion, collapses.without_labels]
+  ~<"./factshift-abstract-design-direction-2026-12.spw"> ~<"../../play/rpg-wednesday/tropes/index.html">
+}
+
+^"stream"{
+  >>[2026-12-27 15:12] prime — connected rigid and viscoelastic boundaries to four brace membranes (#maba-001, #maba-002), particle phase transitions (#maba-003), character alignment (#maba-004), and five focal realms (#maba-005).
+}[reg=facet]
