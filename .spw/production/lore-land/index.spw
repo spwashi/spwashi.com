@@ -33,6 +33,15 @@ fixity = "experimental"
 
 expression = @series[november]{ chapters & @scratch } ~> ~lore_land <held>
 
+^"furrow_live"{
+  stage = ~"./furrow/study.html"
+  source = ~"../../../topics/film/treatment/index.html#chapter-1"
+  improvisation = finder[tracks]{ clue } ~> listener[echo]{ word } ~> appraiser[thaw]{ claim } ~> finder[map]{ name }
+  backdrops = #[~"./furrow/warm-egg.jpg", ~"./furrow/echo-grove.jpg", ~"./furrow/open-gate.jpg"][reg=set]
+  materials = #[~"./furrow/brass-curl.webp", ~"./furrow/spiral-light.webp"][reg=set]
+  credit = `OpenAI ImageGen, 2026-12-27. Three 941 × 1672 portrait scenes and two 1536 × 1024 landscape studies. Spwashi’s original folios remain linked separately. The broken shell is a possible turn for live play.`
+}
+
 ^"chapters"{
   note = `Ordered 00-12 along the lore.land thirteen-operator spine (@series#spine). Moments are counted via npm run moments.`
   ch00_potential = @ch00
