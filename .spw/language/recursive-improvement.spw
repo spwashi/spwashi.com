@@ -26,7 +26,7 @@ fixity = "tending"
   claim #lang-ri-thesis {
     layer = "semantic"
     hypothesis = `Language recursive improvement walks Spw features (operators, braces, claims, fixity, stems) and v04 pillars; site recursive-improvement walks runtime packs and CSS/JS boot — run both when the task spans language and application, but never merge their inventories.`
-    expression = improve[language]{operators.braces.claims.v04}<loop>
+    expression = improve[language]{ operators, braces, ^claims, v04 }<loop>
     ~site_peer = @site_recursive
     *evidence = `Dual ecology scripts: ecology vs ecology:language`
     probe_ref = `test -f .spw/language/feature-utilization.spw && npm run ecology:language`
@@ -36,7 +36,7 @@ fixity = "tending"
 }[reg=facet]
 
 ^"loop"{
-  expression = loop[language]{inventory.read.cache.patch.validate.promote}<recursive>
+  expression = loop[language]{ inventory; read; cache; patch; validate; promote }<recursive>
 
   (scene) {
     step_1 {
@@ -88,11 +88,11 @@ fixity = "tending"
   }
   [pillar] {
     *do = `one v04 pillar owner_claim + its probe_ref`
-    expression = thoroughness[pillar]{claim.probe}<depth>
+    expression = thoroughness[pillar]{ ^claim ~> !probe }<depth>
   }
   [atlas] {
     *do = `operator-semantics + semantic-braces + operator-site-projection`
-    expression = thoroughness[atlas]{operators.braces.projection}<wide>
+    expression = thoroughness[atlas]{ (operators & braces) ~> projection }<wide>
   }
   [upstream] {
     *do = `submodule_bridge + workbench docs/specs alignment`

@@ -41,4 +41,15 @@ summary = `Seven classes on a word that is already in the sentence. The mark is 
   next = `Each new one is a mark that has no word yet. A second effect for a mark that has one makes the first harder to learn.`
 }[reg=facet]
 
->>[2026-12-24] cache — thirty words on twenty-two pages; seven effects; heights equal at 1200 and 390.
+^"measures"{
+  %marked_heading_words {
+    kind = "objective"
+    source = "scripts/tests/words-that-do.test.mjs (98afafbe2, 2026-12-24)"
+    value = 30
+    unit = "words across 22 pages (7 effects, 0px line-height delta at 390 and 1200)"
+  }
+}
+
+^"stream"{
+  >>[2026-12-24 17:06] cache — thirty words on twenty-two pages; seven effects; heights equal at 1200 and 390.
+}

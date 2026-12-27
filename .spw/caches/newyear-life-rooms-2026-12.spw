@@ -69,5 +69,33 @@ expression = year[month]{wish;notice;tend;share;write}<habit>
   pictures = `The month windows can take the creator's own scans. A scan replaces a ground only when it was made in that month.`
 }[reg=facet]
 
+^"measures"{
+  %printed_pages {
+    kind = "objective"
+    source = "workers/newyear-life/carry.mjs (2026-12-26)"
+    value = 17
+    unit = "static pages (/, /year/, 12 months, /boon/, /table/, /summary/, /reasons/, /between/)"
+  }
+  %new_years_2027 {
+    kind = "objective"
+    source = "workers/newyear-life/year.mjs (2026-12-25)"
+    value = 13
+    unit = "sourced cultural new years in 2027"
+  }
+  %breath_seconds_per_daylight_hour {
+    kind = "objective"
+    source = "workers/newyear-life/assets/breath.js (2026-12-26)"
+    value = 0.7
+    unit = "seconds per Chicago daylight hour on the 21st"
+  }
+}
+
 #>wonder_newyear_life_rooms
-?["Which month's habit did you keep without being asked?"]
+?["Which month's habit did you keep without being asked?"]{
+  #:depth #!experiential ~#lens(memory)
+  ~#with: @holiday @gift_relatives
+  ~#hypothesis: "Two- or three-word concrete imperatives tied to a windowsill, table, or threshold ('open it', 'knock', 'add a chair') are recalled at year's end without streaks, accounts, or notifications."
+  ~#expect: "All 12 months in workers/newyear-life/year.mjs expose the same five-part order (wish; notice; tend; share; write) and zero server storage."
+  !probe{ "node --test workers/newyear-life/test/*.test.mjs" }
+  $%[month.fivePartParity, habit.zeroStorage]
+}

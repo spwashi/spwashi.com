@@ -2,7 +2,7 @@
 
 **Status 2026-12-21.** `sense` is the one door. It reads the diff, names the instruments that can judge it, runs the quick ones together and searches every npm script and the Open first table (`scripts/lib/instruments.mjs` holds the table). With that knowledge in a tool, `AGENTS.md` went from 2717 to about 1,130 words and `.agents/MEMORY.md` from 821 to 369. `CLAUDE.md` and `GEMINI.md` now import `AGENTS.md`; before this their hosts never loaded it. `check:agents` holds the lower budgets, the imports, and the words the `AGENTS.md` Words table retires. Next: A4 waits on a browser look at one promptable route.
 
-**Related:** [history-reflow](../history-reflow/PLAN.md) · [agentic-dev-contracts](../agentic-dev-contracts/PLAN.md) (archive candidate) · [spw-architecture-ecology](../archive/spw-architecture-ecology/PLAN.md) (wave H absorbed 2026-10-10).
+**Related:** [history-reflow](../history-reflow/PLAN.md) · [agentic-dev-contracts](../archive/agentic-dev-contracts/PLAN.md) (archived 2026-12-27) · [spw-architecture-ecology](../archive/spw-architecture-ecology/PLAN.md) (wave H absorbed 2026-10-10).
 
 ## Public Goal
 

@@ -43,8 +43,8 @@
 workbench: .{
  # Pin tracks submodule HEAD (see git submodule status .spw/_workbench).
  version = `0.3.0`
- workbench_pin = `bcf0da18b840`
- pin_note = `bcf0da18 (2026-11-16): seed builds no rule trace when nothing keeps it (eventPolicy none or diagnostics); trees, tokens, errors and warnings are unchanged, and the default stays trace. The move from 9ef3d22 also brings 45 more commits: numbers read through one scanner (percent, measured quantities, settings lines with dimensions), only %-led terms read as quantities, brace labels read from either end, fragments read with what surrounds them, every name kept through a pivot, the spoken line and brace sounds, and CLI renames that keep the old names as aliases.`
+ workbench_pin = `f0fb96953a91`
+ pin_note = `f0fb9695 (2026-12-18): lists a reactant's pockets and the side its brackets stand on (ab53bb9d), records the 2026.12.13 cut (0c91568b), and gates PRs on build, lint and test (4b533589). Builds on bcf0da18 (2026-11-16): seed skips rule trace under eventPolicy none/diagnostics, unified number scanner, %-led quantities, dual-end brace labels, pivot name preservation, spoken line and brace sounds.`
  canon = @canon
  canon_mount = @canon_mount
  workspace = @workbench_workspace
@@ -159,13 +159,13 @@ invariants: #[
   }
 }[reg=facet]
 
-expression = mount[bridge]{ground.potential.engage.subject}<consumer>
+expression = mount[bridge]{ .ground & (~potential ~> [engage]) & &subject }<consumer>
 
 ^"owner_claim"{
   claim #mount-bridge-001 {
     layer = "pragmatic"
     hypothesis = `A healthy mount keeps consumer authority (.spw/* minus _workbench) while engage keys and resolve paths name workbench instruments that actually exist under the pin.`
-    expression = authority[consumer]{engage.instruments}<bridge>
+    expression = authority[consumer]{ [engage] ~> ~instruments }<bridge>
     spec_ref = @workbench_submodule
     impl_ref = #[~"./mount.spw", ~"./workspace.spw", ~"./README.md"][reg=set]
     probe_ref = `npm run spw:doctor && test -f .spw/_workbench/.spw/surfaces/surface-archetypes.spw && rg 'surfaces\\.surface-archetypes|conventions\\.submodule' .spw/mount.spw`

@@ -1,42 +1,42 @@
-# Review 2026-11-06 — archive as landed; check:local is the door, every live plan names it, and both wonders are answered from the tree.
+# Review 2026-12-27 — archived as landed; check:local is the door across every live plan and both wonders are answered from the tree.
 # Plan Index — agentic-dev-contracts
 
 #>plan_agentic_dev_contracts_index
 #:index #!plan
-#:operation #!contract
-#:fixity #!stable
+#:operation #!archive
+#:fixity #!cold
 #:layer #!pragmatics
 
 expression = #>agentic_dev_contracts[contract]{check_local.manifest}(scripts)<one_door>
 
-operation = "contract"
-fixity = "stable"
+operation = "archive"
+fixity = "cold"
 
-@plans_root: ~"../../../.agents/plans/index.spw"
-@package_json: ~"../../../package.json"
-@plan_agent_optimization: ~"../agent-optimization/index.spw"
-@plan_typescript_integration: ~"../archive/typescript-integration/wip.spw"
-@plan_spw_architecture_ecology: ~"../archive/spw-architecture-ecology/index.spw"
-@plan_spw_inquiry_loop: ~"../spw-inquiry-loop/index.spw"
-@workbench_report: ~"../../../.spw/workbench-report.spw"
-@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
-@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
-@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+@plans_root: ~"../../../../.agents/plans/index.spw"
+@package_json: ~"../../../../package.json"
+@plan_agent_optimization: ~"../../agent-optimization/index.spw"
+@plan_typescript_integration: ~"../typescript-integration/wip.spw"
+@plan_spw_architecture_ecology: ~"../spw-architecture-ecology/index.spw"
+@plan_spw_inquiry_loop: ~"../../spw-inquiry-loop/index.spw"
+@workbench_report: ~"../../../../.spw/workbench-report.spw"
+@plan_index_convention: ~"../../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../../.spw/language/scholarly-expression-utilization.spw"
 @plan: ~"./PLAN.md"
-@site_contracts: ~"../../../scripts/site-contracts.mjs"
-@generate_route_runtime_manifest: ~"../../../scripts/generate-route-runtime-manifest.mjs"
-@check_site: ~"../../../scripts/check-site.mjs"
-@public_js_site_js: ~"../../../public/js/site.js"
-@spw_site_spw: ~"../../../.spw/site.spw"
-@index: ~"../../../.spw/conventions/index.spw"
-@agentic_development_2026_07: ~"../../../.spw/audits/agentic-development-2026-07/"
-@ts: ~"../../../scripts/ts"
-@scripts_dir: ~"../../../scripts/"
-@agents_state_dir: ~"../../../.agents/state/"
-@plan_ecology_semantics: ~"../../../.spw/audits/plan-ecology-semantics-2026-07.spw"
-@commit_skill_induction_2026_07: ~"../../../.spw/audits/commit-skill-induction-2026-07/index.spw"
-@spw_architecture_ecology: ~"../../../.spw/conventions/spw-architecture-ecology.spw"
-@tooling_output_2026_11: ~"../../../.spw/caches/tooling-output-2026-11.spw"
+@site_contracts: ~"../../../../scripts/site-contracts.mjs"
+@generate_route_runtime_manifest: ~"../../../../scripts/generate-route-runtime-manifest.mjs"
+@check_site: ~"../../../../scripts/check-site.mjs"
+@public_js_site_js: ~"../../../../public/js/site.js"
+@spw_site_spw: ~"../../../../.spw/site.spw"
+@index: ~"../../../../.spw/conventions/index.spw"
+@agentic_development_2026_07: ~"../../../../.spw/audits/agentic-development-2026-07/"
+@ts: ~"../../../../scripts/ts"
+@scripts_dir: ~"../../../../scripts/"
+@agents_state_dir: ~"../../../../.agents/state/"
+@plan_ecology_semantics: ~"../../../../.spw/audits/plan-ecology-semantics-2026-07.spw"
+@commit_skill_induction_2026_07: ~"../../../../.spw/audits/commit-skill-induction-2026-07/index.spw"
+@spw_architecture_ecology: ~"../../../../.spw/conventions/spw-architecture-ecology.spw"
+@tooling_output_2026_11: ~"../../../../.spw/caches/tooling-output-2026-11.spw"
 
 intent: .{
   owner = #agentic_dev_contracts
@@ -91,6 +91,14 @@ dispatch: .{
 ^"connection_points"{
   owner_rail = #self
   related_plans = { @plan_agent_optimization, @plan_typescript_integration, @plan_spw_architecture_ecology, @plan_spw_inquiry_loop, #site_source_layout }
+  superseded_by = @plan_agent_optimization
+}[reg=facet]
+
+^"archive_status"{
+  status = "archived"
+  archive_note = ~"./PLAN.md"
+  retain_reason = `Direct citation target for generated route-runtime manifest and check:local offline gate.`
+  research_pointer = @tooling_output_2026_11
 }[reg=facet]
 
 ^"owner_claim"{
@@ -99,10 +107,10 @@ dispatch: .{
   expression = { @generate_route_runtime_manifest, @site_contracts } ~> check_local<one_door>
   hypothesis = "A generated route manifest with a stamped search index and check:local gate verifies site contracts without network calls."
   spec_ref = ~"./PLAN.md"
-  impl_ref = ~"../../../scripts/site-contracts.mjs"
+  impl_ref = ~"../../../../scripts/site-contracts.mjs"
   probe_ref = `node scripts/generate-route-runtime-manifest.mjs && npm run check:local`
   falsification = "Route metadata requires ad-hoc HTML scraping, check:local invokes network audit, or stale index stamps pass unnoticed."
-  status = "active"
+  status = "confirmed"
 }[reg=facet]
 
 ^"contracts_algebra"{
@@ -152,7 +160,7 @@ dispatch: .{
   !probe{ `node -e 'import fs from "node:fs"; const scripts = JSON.parse(fs.readFileSync("package.json","utf8")).scripts; const need = ["check:local","manifest:staged","atlas","wonder","spw:integrity","audit:portable","typecheck","ecology:language"]; const missing = need.filter((name) => !scripts[name]); if (missing.length || !scripts.check.includes("audit") || scripts["check:local"].includes("audit")) process.exit(1)'` }
   $%[script.door, script.audit, script.visible]
   ~#answer: "script.door (2026-11-06). check:local is the door: package.json gives it no audit step, 04f58309 moved the last twenty plan validations onto it, and no live plan names the bare check script. check is check:local after npm audit, kept for dependency changes (AGENTS.md, Validation). The instruments stay visible beside it as their own scripts."
-  ~<"../agent-optimization/index.spw"> ~<"../archive/typescript-integration/wip.spw">
+  ~<"../../agent-optimization/index.spw"> ~<"../typescript-integration/wip.spw">
 }
 
 #>wonder_plan_stamp
@@ -167,5 +175,5 @@ dispatch: .{
   !probe{ `rg -n "stagedConsistent|manifest-stamp.mjs --staged" scripts/ts/check-site.mts scripts/githooks/pre-commit` }
   $%[stamp.staged, stamp.disk, stamp.hook]
   ~#answer: "stamp.hook (2026-11-06). A green check:local reads stamp.disk and, since da9ff415, forgives drift that lives only in unstaged pages once the staged index matches the staged routes. Only the pre-commit hook (scripts/lib/manifest-stamp.mjs --staged, ee230e19) asks of this commit alone. The tension's last case stays human: a page the session forgot to stage is invisible to all three."
-  ~<"../site-source-layout/wip.spw">
+  ~<"../../site-source-layout/wip.spw">
 }

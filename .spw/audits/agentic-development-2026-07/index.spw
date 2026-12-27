@@ -17,7 +17,7 @@
 @gaps: ~"./gaps-and-directions.spw"
 @hygiene: ~"./hygiene-roadmap.spw"
 
-@agentic_contracts: ~"../../../.agents/plans/agentic-dev-contracts/PLAN.md"
+@agentic_contracts: ~"../../../.agents/plans/archive/agentic-dev-contracts/PLAN.md"
 @agent_optimization: ~"../../../.agents/plans/agent-optimization/PLAN.md"
 @site_workflow: ~"../../../.agents/skills/_shared/site-workflow.md"
 @csi: ~"../commit-skill-induction-2026-07/index.spw"

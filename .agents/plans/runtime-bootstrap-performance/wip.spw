@@ -1,4 +1,4 @@
-# Review 2026-12-22 — recorded December CSS/DOM/figure-plate cuts (59eb0ec42, 89154751f, 835899943) and queued interleaved Lane A commits RBP1-RBP5 in PLAN.md.
+# Review 2026-12-27 — core modules mount in one frame (102ebed69, About 8.2s -> 3.4s), unread contextual-ui writes dropped (42153b9b7), and arrival CLS is near 0 across Dec 26 passes; next is 7s scroll idle work and Home's late day pictures.
 # wip — runtime-bootstrap-performance
 #
 #>plan_runtime_bootstrap_performance_wip
@@ -28,6 +28,7 @@ fixity = "tending"
  >>[2026-11-17 09:24] align — Re-verified B1 at navigation-spells.js:390-397 (applyNavigationSpellRecord writes data-spw-operator-geometry and shellReader deletes it immediately) and aligned Phase 2/3 with motion-and-marks-2026-11.spw (first-paint CLS stability) and modern-web-guidance INP/CRP standards (50ms task slicing with scheduler.yield(), progressive live paste-door sync on edit).
  >>[2026-11-17 09:38] land — B1 shipped in navigation-spells.js + link-copy.js (operatorGeometry=false option avoids writing/deleting spwOperatorGeometry on shellReader nav links), frame-size-memory.js stops warming frames above the viewport or forcing layout inside expired/active frames, and semantic-chrome.js scroll/resize listeners are passive; unit tests in change-only-writes.test.mjs pass.
  >>[2026-12-22 18:20] align — Linked December CSS/DOM performance cuts (59eb0ec42 -28.5 KiB core + @layer handles + folio containment, 89154751f -650L hub DOM trim, 835899943 feature-scoped figure-plates.css) and structured remaining runtime slices as interleaved Lane A commits RBP1-RBP5 in PLAN.md (B3 unread context weights, --gesture scroll root-write sensor, K4a .header-sigil boot rotation removal, B2 hash-link single writer, and B4 idle pulse consumer narrowing).
+ >>[2026-12-27 09:12] verify — Synced with 2026-12-24..26 landings: 102ebed69 fetched and mounted immediate core modules in one frame (throttled About 8.2s -> 3.4s, picture width batching 981ms -> 17ms, long-frame sensor gating visible/idle queues); 42153b9b7 dropped the unread contextual-ui.js custom-property writes (closing RBP1); f2d640257, 2d0b8706c, d9f44e1b1, and acb134f7e stabilized arrival CLS near zero and brought Home's wonder doors from 9s to 2.5s. Remaining open work: idle chunk contention when scrolling ~7s in, and Home's late day-picture strip arrival.
 }
 
 ^"open"{
@@ -36,8 +37,8 @@ fixity = "tending"
 
 ^"cache"{
  ~#status: "implementing"
- ~#next_commit: "RBP1 — =[perf] Drop six unread --spw-context-* host writes in contextual-ui.js, then RBP2 — +[sense] Add --gesture scroll mode to root-write-census.mjs (W1 · Lane A)"
- ~#files_hot: "public/js/interface/contextual-ui.js, scripts/root-write-census.mjs, public/js/runtime/arrival/module-effects.js, scripts/tests/change-only-writes.test.mjs"
- ~#gate: "nothing for RBP1, RBP2, or RBP4; 390/1280 arrival check for RBP3; creator sensation demo for RBP5 (wonder_runtime_bootstrap_performance_idle_pulse)"
- ~#last_stream: "2026-12-22"
+ ~#next_commit: "![runtime] Yield idle queue chunks across active scroll windows and earlier-mount Home's day-picture feed"
+ ~#files_hot: "public/js/runtime/orchestration/loader.js, scripts/root-write-census.mjs, public/js/modules/design/image-tour.js"
+ ~#gate: "nothing for scroll-window idle yielding or --gesture scroll sensor; creator demo for RBP5 idle pulse narrowing"
+ ~#last_stream: "2026-12-27"
 }

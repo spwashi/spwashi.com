@@ -48,4 +48,21 @@ summary = `The index gives a line its place. Holding it shows its company and on
   judge = `The creator reaches for it during a live without being reminded that it exists.`
 }[reg=facet]
 
->>[2026-12-24] cache — the lines the pages say, indexed with their rooms; corners on frames, panels and cards that carry a line; charge from use.
+^"measures"{
+  %indexed_lines {
+    kind = "objective"
+    source = "scripts/lib/line-index.mjs (0544894a9, 2026-12-24)"
+    value = 1026
+    unit = "unique Spw lines across 162 rooms"
+  }
+  %full_charge_uses {
+    kind = "objective"
+    source = "public/js/semantic/cauldron/uses.js (FULL_CHARGE)"
+    value = 8
+    unit = "uses to close the double-edge gap to minimum separation"
+  }
+}
+
+^"stream"{
+  >>[2026-12-24 19:04] cache — the lines the pages say, indexed with their rooms; corners on frames, panels and cards that carry a line; charge from use.
+}

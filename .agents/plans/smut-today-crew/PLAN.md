@@ -1,6 +1,6 @@
 # Plan: smut-today-crew
 
-**2026-12-12 · align · tending.** The existing four fictional rooms now have illustrated covers and revised openings and endings. Mood links select the lead on the server and keep the other three rooms available. Verify with `node --test workers/smut-today/test/*.test.mjs` and follow each mood into a story and back. The crew proposal below remains separate.
+**Status 2026-12-27.** The four fictional rooms ship with illustrated covers, revised openings and endings, and server-side mood selection (`2026-12-12`); verify with `node --test workers/smut-today/test/*.test.mjs` and follow each mood into a story and back. The crew-world expansion below remains gated on the creator's five answers in `index.spw`.
 
 **Historical status 2026-11-06.** The creator set a new direction for smut.today: a crew world, its staff as the leads, a story you can put together, daily variance with pins, and no attachment to the current URLs. Nothing is built yet. The 2026-10-12 copy pass (b6d6a1df) is what shipped at the October 13 close, and the worker has not changed since (`workers/smut-today/src/index.js`, 874 lines). Slice 1 was aimed at the October 26 close, which passed with the five questions unanswered, so it now has no date. It is gated on the creator's answers (`index.spw`, five wonders), and every draft gets an identifiability read-back.
 

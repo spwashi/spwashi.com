@@ -7,10 +7,11 @@
 # Counts belong to their source context. See @positional for the difference
 # between reading a line alone and wrapping it in an assignment.
 #
-# The corpus does not use most of this. 440 of 441 authored expressions are a
-# plain `subject[mode]{parts}`; none is compound, none carries a projection.
-# That is the gap this folder exists to close, and the refusal from
-# @compound_expressions still holds: do not backfill. Grow where a coupling is.
+# When this folder opened, 440 of 441 authored HTML expressions were a plain
+# `subject[mode]{parts}`; by 2026-12-27 the site holds 1,334 HTML expressions
+# (including 70 relational joins across five hubs in e51953a88) and 1,214
+# container-sequence parses in .spw. The refusal from @compound_expressions
+# still holds: do not backfill. Grow where a coupling is.
 
 #>spw_expression_formations
 #:index #!language #!grammar #!formations
@@ -33,7 +34,7 @@
 operation = "prime"
 fixity = "experimental"
 
-expression = formations[herbarium]{stable.exotic.compound}<grow>
+expression = formations[herbarium]{ (stable ~ exotic) ~> &compound }<grow>
 
 ^"method"{
   ~#note: "How an entry earns its place."

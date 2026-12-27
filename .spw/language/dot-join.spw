@@ -21,6 +21,8 @@
 operation = "prime"
 fixity = "tending"
 
+expression = join[algebra]{ {common, peers} & {ordinal; steps} & ({crawl}.{next}) & (source ~> edge) }<justified>
+
 ^"thesis"{
   claim = `Every connector must be justified. Tight mill.laminate.cure is one IDENTIFIER. Crawl is {mill}.{laminate}.{cure}. Comma is common. Semicolon is a schedule. ~> is a path. Opening { leans objective; closing } leans subjective.`
   refuse = `There is nothing that is cure about laminate about mill. Do not split a qualified identifier as a lifestyle list, and do not infer crawl from tight dots.`
@@ -43,8 +45,17 @@ fixity = "tending"
   preprocess = `npm run manifest:expressions — parse() then join from tokens.`
   layout = `Authored data-spw-join on specimens. Manifest join plans PE. Hydration must not infer crawl from tight dots.`
   challenge = `__SPW_SITE__.parser.parse(source) — compare join and kernel.`
-  workbench = `Pin 75d8f9d2. Version stays 0.3.0. Do not bump cache.layer/1 or call this v0.4. Offerings wait for a real gap, not an impulse.`
+  workbench = `Pin f0fb9695 (mount.spw). Version stays 0.3.0. Do not bump cache.layer/1 or call this v0.4. Offerings wait for a real gap, not an impulse.`
 }[reg=facet]
+
+^"measures"{
+  %parsed_container_sequences {
+    kind = "objective"
+    source = "npm run spw:integrity (2026-12-27)"
+    value = 1214
+    unit = "expressions parsed cleanly (70 relational joins added across 5 hubs in e51953a88)"
+  }
+}
 
 validation: #[
   `rg 'dot_join' .spw/language/index.spw`,

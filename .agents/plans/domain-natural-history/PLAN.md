@@ -1,6 +1,6 @@
 # Domain Natural History: first passage
 
-**Status 2026-12-04.** In progress. Operation: align; fixity: tending.
+**Status 2026-12-27.** Material pairings across Home's `?both=` studies (`63740fb8a`), Dregg's six-material mark walk (`/design/logos/dregg/`, `0320a518d`), and `attention.productions`'s pinned framing bench (`10f1f2372`) are live. Next slice: complete one reversible material-to-shot handoff between `texture.website` and `attention.productions` with matching Spw handles. Operation: align; fixity: tending.
 
 ## Public goal
 Make the relationships between the creator's tools legible through a real, reversible material-to-shot handoff and copy whose Spw handles match their destinations.

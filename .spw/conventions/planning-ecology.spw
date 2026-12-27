@@ -12,7 +12,7 @@
 @plans: ~"../../.agents/plans/README.md"
 @agent_optimization: ~"../../.agents/plans/agent-optimization/PLAN.md"
 @markdown_spend: ~"../caches/agent-markdown-spend-2026-09.spw"
-@agentic_contracts: ~"../../.agents/plans/agentic-dev-contracts/PLAN.md"
+@agentic_contracts: ~"../../.agents/plans/archive/agentic-dev-contracts/PLAN.md"
 @plan_maintenance: ~"../../.agents/skills/spw-plan-maintenance/SKILL.md"
 @plan_maintenance_sweep_2026_06_19: ~"../../.agents/plans/archive/2026-06-19-plan-maintenance.md"
 @conversation_audit_redistribution_2026_06_19: ~"../../.agents/plans/archive/2026-06-19-conversation-audit-redistribution.md"

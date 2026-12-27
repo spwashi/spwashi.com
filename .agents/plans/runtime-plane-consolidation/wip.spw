@@ -1,4 +1,4 @@
-# Review 2026-12-22 — folded duplicate 2026-07-26 prose facets (kept in PLAN.md) to bring wip.spw under 160L and queued interleaved Lane A commits RPC1-RPC5.
+# Review 2026-12-27 — synced with 2026-12-24 Status (102ebed69 one-frame core mount, f4d87910c bus.hear, eleven non-portable modules queued next).
 # wip — runtime-plane-consolidation
 #
 #>plan_runtime_plane_consolidation_wip
@@ -46,6 +46,7 @@ fixity = "tending"
  >>[2026-11-06 12:29] probe — wonder_runtime_plane_consolidation_file_ceiling: haptics.js 1,452L, shell-disclosure.js 1,249L, shared.js 1,528L.
  >>[2026-11-17 09:38] land — P1 (a22227fb) and P2 (ab684d0d..85115abb) landed: positioning-orchestration.js, spatial-gravity.js, and frame-size-memory.js consume kernel/viewport.js; frame-size-memory warm() yields during active input and skips frames above viewportHeight * 1.1; audit:portable reached 45/71/32 across 1739fcb1..18dd9afd.
  >>[2026-12-22 18:20] plan — Folded duplicate 2026-07-26 prose facets out of wip.spw (491L -> <100L, keeping all baselines in PLAN.md) and structured remaining work into five interleaved Lane A commits RPC1-RPC5 (modules/ writeDatasetValue + audit:js-tree ratchet, cached root token snapshots for 13 getComputedStyle callers, disclosure-a11y extract, experiential catalog split, and route-runtime-manifest + ctx.routeFamily scheduling).
+ >>[2026-12-27 09:12] verify — Synced with Status 2026-12-24: immediate core batching (102ebed69), bus.hear four-mood consolidation (f4d87910c), and kernel/progression.js single build-rate authority (768f693d1) landed; eleven non-portable modules remain the next untangling target alongside RPC1 modules/ writeDatasetValue adoption.
 }
 
 ^"open"{
@@ -55,10 +56,10 @@ fixity = "tending"
 
 ^"cache"{
  ~#status: "implementing"
- ~#next_commit: "RPC1 — =[runtime] Convert observer-bound modules/ dataset writes to writeDatasetValue and ratchet audit:js-tree (W1 · Lane A)"
- ~#files_hot: "public/js/modules/, scripts/tests/change-only-writes.test.mjs, public/js/runtime/shell/shell-disclosure.js, public/js/runtime/experiential/experiential.js, public/js/runtime/orchestration/loader.js"
- ~#gate: "nothing for RPC1-RPC3; browser demo for RPC4 (experiential catalog split) and RPC5 (wonder_runtime_plane_consolidation_arrival_lever)"
- ~#last_stream: "2026-12-22"
+ ~#next_commit: "=[runtime] Untangle the first of the eleven non-portable modules (npm run audit:portable) and convert observer-bound modules/ dataset writes to writeDatasetValue"
+ ~#files_hot: "public/js/modules/, scripts/portable-audit.mjs, scripts/tests/change-only-writes.test.mjs, public/js/runtime/orchestration/loader.js"
+ ~#gate: "nothing for portable-module untangling or RPC1-RPC3; browser demo for RPC4 and RPC5"
+ ~#last_stream: "2026-12-27"
 }
 
 invariants: #[

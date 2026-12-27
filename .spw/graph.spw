@@ -38,14 +38,14 @@ fixity = "stable"
   goal = `Make relationships do editorial work: locate authority, expose dependency, preserve projections, route readers, and connect claims to evidence.`
   audience = #[`human editors`, `agents`, `language contributors`][reg=set]
   public_boundary = `This graph documents the site-local authoring ecology. It does not redefine workbench canon or public route behavior.`
-  expression = documentation[route]{node.edge.claim}<relation>
+  expression = documentation[graph]{ (#>node ~> edge) & ^claim }<relation>
 }[reg=facet]
 
 ^"dimensions"{
-  practice_depth = "reading | observation | tending | contract"
-  semantic_layer = "semantics | pragmatics | editor_inspectability"
-  collaboration_phase = "initiation | exchange | tending | succession"
-  memory_tier = "warm"
+  practice_depth = { reading, observation, tending, contract }
+  semantic_layer = { semantics, pragmatics, editor_inspectability }
+  collaboration_phase = { initiation; exchange; tending; succession }
+  memory_tier = #!warm
 }[reg=facet]
 
 ^"relational_principles"{
@@ -428,18 +428,27 @@ fixity = "stable"
 }[reg=facet]
 
 ^"open_seams"{
+  #>wonder_graph_missing_owner_edge
   ?["Which recurring cross-document relation still lacks an owner or observable consequence?"]{
-    #:open
+    #:depth #!computational ~#lens(constraint)
+    ~#hypothesis: "Document pairs mutually cited in three or more surfaces without a relationship_edges entry mark implicit architectural dependencies waiting for an explicit owner."
+    ~#expect: "Fewer than 10 high-degree .spw pairs lack a declared relationship_edges entry or coordinator bridge."
     !probe{ "list pairs of .spw documents that cite each other (@ reference or ~ path) in three or more files outside graph.spw, skipping _workbench; a pair with no relationship_edges entry, or whose edge has no consequence, answers the question" }
     $%[spw.citation_pair, graph.edge, edge.consequence]
   }
+  #>wonder_graph_dormant_edge
   ?["Which active edge can be removed because it no longer changes routing, validation, or editing decisions?"]{
-    #:open
+    #:depth #!computational ~#lens(memory)
+    ~#hypothesis: "An edge whose id has zero external readers and zero commits over 90 days carries archival history rather than live routing force."
+    ~#expect: "At least two early July edges have been absorbed by owner-registry.spw and can retire without breaking spw:integrity."
     !probe{ "for each active edge, look for a reader of its id outside graph.spw (rg <edge id> .spw .agents scripts) and for a commit that cites it in the last ninety days (git log -S <edge id> --since=90.days); an edge with neither changes no decision, and removing it leaves npm run spw:integrity green" }
     $%[graph.edge.id, edge.readers, edge.last_cited]
   }
+  #>wonder_graph_local_slice_promotion
   ?["Should a repeated local relation become a slice contract instead of another global graph edge?"]{
-    #:open
+    #:depth #!semantic ~#lens(comparison)
+    ~#hypothesis: "Relations whose source and target co-reside inside one slice or plan belong in that slice's local contract so the root graph stays under 400 lines."
+    ~#expect: "Moving intra-slice edges out of graph.spw keeps spw:integrity at 0 errors while reducing root graph degree."
     !probe{ "find edges whose source and target both live under one .spw/slices/<name>/ folder or one plan; move one into that slice's contract, and keep the move if npm run spw:integrity stays green and nothing outside the slice cited the edge" }
     $%[edge.locality, slice.contract, graph.global_readers]
   }

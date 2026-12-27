@@ -1,0 +1,31 @@
+# Review 2026-12-27 — Town Atlas origin and four exclusive arrivals stand in town/index.html#town-origin; next is browser check at desktop and phone widths.
+# wip — town-library-renewal
+#
+#>plan_town_library_renewal_wip
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@plan: ~"./PLAN.md"
+@index: ~"./index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@town_html: ~"../../../town/index.html"
+
+operation = "cache"
+fixity = "tending"
+
+^"stream"{
+ >>[2026-12-27 09:12] verify — town/index.html#town-origin holds the gift-or-find origin and four exclusive <details name="town-arrival"> panels (3bd94591), while RPG Wednesday opened story, week, forge, studio, eggs, and keepers rooms (2026-12-24..26). Slice 1 (browser look at the four arrivals at desktop and 390px phone width) is next; library guide reasons and the small quarter's name wait on the creator.
+}
+
+^"open"{
+ small_quarter_rule = ~"./index.spw#wonder_small_quarter_rule"
+}
+
+^"cache"{
+ ~#status: "implementing"
+ ~#next_commit: "=[town] Verify the four town-arrival panels at 1280px and 390px and align outgoing RPG room links"
+ ~#files_hot: "town/index.html, play/rpg-wednesday/library/index.html"
+ ~#gate: "nothing for Slice 1 browser look; the creator for new guide words and small-quarter name"
+ ~#last_stream: "2026-12-27"
+}

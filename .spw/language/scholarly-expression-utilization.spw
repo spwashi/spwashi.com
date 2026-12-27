@@ -160,6 +160,59 @@ expression = .ground{ axioms, citations } ~> ^theory{ claims & %measures } ~> ?i
   }
 }
 
+^"receipt_2026_12_27"{
+  ~#note: "Measured via npm run ecology:language and npm run spw:integrity after the December room, relation-expression, and scholarly-alignment passes."
+
+  %authored_spw_files {
+    kind = "objective"
+    source = "npm run ecology:language (2026-12-27, excluding 275 .spw/gen projections)"
+    value = 602
+    unit = "files"
+  }
+  %resolved_path_refs {
+    kind = "objective"
+    source = "npm run spw:integrity (2026-12-27, 585 surfaces)"
+    value = 9596
+    unit = "resolved path references (0 broken)"
+  }
+  %parsed_semantic_expressions {
+    kind = "objective"
+    source = "npm run spw:integrity (2026-12-27)"
+    value = 1214
+    unit = "container-sequence parses (100% pass)"
+  }
+  %html_semantic_expressions {
+    kind = "objective"
+    source = "npm run ecology:language (2026-12-27, across 611 HTML files)"
+    value = 1334
+    unit = "data-spw-semantic-expression attributes"
+  }
+  %owner_claims_2026_12 {
+    kind = "objective"
+    source = "npm run ecology:language (2026-12-27)"
+    value = 238
+    unit = "claims (+44 since 2026-12-06)"
+  }
+  %probe_to_hypothesis_2026_12 {
+    kind = "objective"
+    source = "npm run ecology:language (2026-12-27)"
+    value = 1.10
+    unit = "ratio (181 probe_ref / 165 hypothesis)"
+  }
+  %unknown_operator_hosts {
+    kind = "objective"
+    source = "npm run ecology:language (2026-12-27)"
+    value = 0
+    unit = "HTML hosts with unknown data-spw-operator (down from 145)"
+  }
+  %boilerplate_plan_prompts {
+    kind = "objective"
+    source = "plan index boilerplate census (2026-12-27)"
+    value = 0
+    unit = "active plan indexes with boilerplate editor_prompts (down from 44)"
+  }
+}
+
 ^"authoring_rules"{
   r1_no_trapped_expressions = `Parseable relations belong in live Spw expressions (a ~> b), never trapped inside backtick strings.`
   r2_quarantine_upstream_syntax = `Unimplemented syntax (coproduct |, intervals a..b, -> keys) stays quoted in @upstream_recommendations so spw:integrity stays 0-error.`

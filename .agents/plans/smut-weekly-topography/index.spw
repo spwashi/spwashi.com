@@ -1,0 +1,80 @@
+# Review 2026-12-27 — optional 7-day local beat memory for smut.today with explicit forget and full scripts-off parity.
+# Plan Index — smut-weekly-topography
+
+#>plan_smut_weekly_topography_index
+#:index #!plan
+#:operation #!align
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = #>smut_weekly_topography[align]{room.choice.memory}(worker)<seven_days>
+
+operation = "align"
+fixity = "tending"
+
+@plans_root: ~"../index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+@plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
+@worker: ~"../../../workers/smut-today/src/index.js"
+@plan_crew: ~"../smut-today-crew/PLAN.md"
+@plan_kit: ~"../workers-wonder-kit/PLAN.md"
+
+intent: .{
+  owner = #smut_weekly_topography
+  kind = #!plan
+  bucket = #!active_backlog
+  artifacts = { @plan, @wip }
+  goal = (room ~> choice ~> next_room) & ~memory[local_7d, forgettable]<return>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, tending }
+  layer = { semantics, pragmatics }
+  phase = #!tending
+  memory = #!hot
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = (scene[scripts_off] & choice[editorial]) ~> ~memory[rolling_7d]{ reason & forget }<privacy>
+  concepts = { story_beat, rolling_week, local_memory, explicit_forget }
+  surfaces = { @worker }
+  fixity = #!tending
+}[reg=facet]
+
+dispatch: .{
+  plan = @plan
+  wip = @wip
+  worker = @worker
+  plan_crew = @plan_crew
+  plan_kit = @plan_kit
+}[reg=facet]
+
+^"connection_points"{
+  owner_rail = @plan_kit
+  related_plans = { @plan_crew, @plan_kit }
+}[reg=facet]
+
+^"owner_claim"{
+  claim_id = "plan-smut_weekly_topography-001"
+  layer = "pragmatic"
+  expression = (@worker[scripts_off] & ~memory[local_7d]) ~> !forget[one_action]<zero_tracking>
+  hypothesis = "A rolling seven-day local beat preference can suggest a reader's next room with its reason shown, while leaving every room readable without storage and erasable in one action."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = @worker
+  probe_ref = `node --test workers/smut-today/test/*.test.mjs`
+  falsification = "Choices leak into third-party requests or query-string history, persist past seven days, or gate rooms when memory is off."
+  status = "active"
+}[reg=facet]
+
+#>wonder_smut_weekly_csp_boundary
+?["How does a seven-day beat memory coexist with smut.today's default-src 'none' scripts-off room baseline?"]{
+  #:depth #!computational ~#lens(constraint)
+  ~#with: @worker @plan_crew
+  ~#hypothesis: "Keeping beat continuation in the existing opt-in /settle/ cookie with a 7-day Max-Age and explicit forget button preserves CSP default-src 'none' without adding client scripts."
+  ~#expect: "workers/smut-today/src/index.js already serves four mood-selectable rooms and /settle/ cookie controls with zero client JS."
+  !probe{ "node --test workers/smut-today/test/*.test.mjs" }
+  $%[worker.cspNone, memory.maxAgeDays, memory.forgetAction]
+}

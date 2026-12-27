@@ -65,8 +65,14 @@ claim #page-length-001 {
   }
   %rooms_opened {
     kind = "objective"
-    source = "git log, 2026-12-24"
-    value = 22
-    unit = "new addresses"
+    source = "git log, 2026-12-24 to 2026-12-26"
+    value = 26
+    unit = "new addresses (including /settings/{dials,state}/, /topics/film/{after,crew}/, /play/rpg-wednesday/{eggs,keepers}/)"
+  }
+  %over_limit_2026_12_27 {
+    kind = "objective"
+    source = "npm run audit:page-length (2026-12-27)"
+    value = 12
+    unit = "pages over 2500 words across 250 routes (down from 18; /settings/ retired from over-limit list)"
   }
 }

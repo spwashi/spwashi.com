@@ -21,6 +21,8 @@
 operation = "contract"
 fixity = "tending"
 
+expression = registry[owners]{ #>stem ~> (plan ~ ^convention) & (!probe & falsification) }<authority>
+
 ^"thesis"{
  claim: "Every durable concept has exactly one sequencing owner plan and one contract surface. An agent resolves ownership by reading one registry row, not by reconstructing authority from file names or 200 plan folders."
  seed_sources: #[@operational_semantics, `ecology coordinators`, `plans/index.spw semantic_rails`][reg=set]
@@ -60,6 +62,11 @@ fixity = "tending"
  recursive_improvement: .{ concept = "recursive-improvement" ; owner_plan = "none" ; owner_convention = ~"./recursive-improvement.spw" ; probe_ref = `npm run ecology` ; falsification = `A thoroughness loop is invented beside recursive-improvement.spw, or the July cache is treated as the live loop.` ; status = "active" }[reg=facet]
  commit_grammar: .{ concept = "commit-grammar" ; owner_plan = "history-reflow" ; owner_convention = ~"../../.agents/plans/history-reflow/PLAN.md" ; probe_ref = `git log -1 --format=%B` ; falsification = `A commit lands without a closing #[episode]{} — no local check catches this.` ; status = "active" }[reg=facet]
  settings_writes: .{ concept = "root-dataset-settings" ; owner_plan = "none" ; owner_convention = ~"../surfaces/page-model.spw" ; probe_ref = `rg 'setDatasetEntries' public/js` ; falsification = `Canonical settings writes bypass site-settings-engine.js via ad hoc localStorage.` ; status = "active" }[reg=facet]
+ bus_events: .{ concept = "bus-event-moods" ; owner_plan = "module-contract-overhaul" ; owner_convention = ~"./bus-events.spw" ; probe_ref = `npm run audit:bus` ; falsification = `Events ship without family:form mood (request|done|state|reading), or listeners read the raw DOM Event instead of bus.hear detail.` ; status = "active" }[reg=facet]
+ page_length: .{ concept = "page-room-length" ; owner_plan = "none" ; owner_convention = ~"./page-length.spw" ; probe_ref = `npm run audit:page-length` ; falsification = `A non-scroll route grows past 2,500 words without splitting into addressable rooms that preserve old anchors.` ; status = "active" }[reg=facet]
+ word_sets: .{ concept = "ordered-word-sets" ; owner_plan = "homonym-renaming" ; owner_convention = ~"./word-sets.spw" ; probe_ref = `rg 'word-sets' .spw` ; falsification = `Coordinate words change in route copy or runtime before being updated in word-sets.spw.` ; status = "active" }[reg=facet]
+ unit_stances: .{ concept = "worker-unit-stances" ; owner_plan = "workers-wonder-kit" ; owner_convention = ~"./unit-stances.spw" ; probe_ref = `npm run check:workers` ; falsification = `A peer worker departs from conformance without a declared @departure or ?owed stance in unit-stances.spw.` ; status = "active" }[reg=facet]
+ scholarly_algebra: .{ concept = "scholarly-spw-expressions" ; owner_plan = "spw-inquiry-loop" ; owner_convention = ~"../language/scholarly-expression-utilization.spw" ; probe_ref = `npm run spw:integrity && npm run ecology:language` ; falsification = `New contracts trap parseable relations in backtick strings, omit %measure metadata, or flatten distinct joins into tight-dot identifiers.` ; status = "active" }[reg=facet]
 }
 
 ^"owner_claim"{

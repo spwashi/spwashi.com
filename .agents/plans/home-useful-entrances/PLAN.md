@@ -1,6 +1,6 @@
 # Home and Now: useful entrances
 
-**Status 2026-12-06.** Operation: align. Fixity: tending. Focus: first-visit orientation. Element: air.
+**Status 2026-12-27.** Home and Now gained the cut-paper tree (`b9f09b507`), word-filtered wonder doors (`acb134f7e`), the standing 13th/26th close rule (`81add5acf`), and turnable `?both=` painting/material pairs plus the nine-room five-picture tour (`63740fb8a`). Next slice: align one direct commission/canvas entrance on Home with what is new on `/now/`. Operation: align. Fixity: tending.
 
 Give visitors a clear way from Spwashi's work to an expression, a material, a story, or a commission, and give returning readers a dated account of the latest canvas work.
 

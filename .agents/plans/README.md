@@ -115,8 +115,7 @@ What each folder owns. Its next step is in [index.spw](./index.spw). Open a plan
 - `modular-experience-slices/` — slice contracts; holds dimensional navigation.
 - `reference-assignment-template/` — canonical; intern-sized briefs plus the insight-cache and tending templates; holds the ergonomics from `daily-kernel-development`.
 - `comb-the-tree/` — one module, one page and one `.spw` file a day, and the record of which pages the creator has read.
-- `agent-optimization/` — the agent gate.
-- `agentic-dev-contracts/` — one validation entrypoint and one manifest.
+- `agent-optimization/` — the agent gate; holds the route/runtime manifest and `check:local` door from archived `agentic-dev-contracts/`.
 - `history-reflow/` — commit grammar and the reflow method.
 
 ## Archived Notes

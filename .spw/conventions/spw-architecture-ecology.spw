@@ -18,7 +18,7 @@
 @surface_normalization_plan: ~"../../.agents/plans/archive/spw-surface-normalization/PLAN.md"
 @surface_normalization_review: ~"../reviews/spw-surface-normalization.spw"
 @agent_optimization: ~"../../.agents/plans/agent-optimization/PLAN.md"
-@agentic_contracts: ~"../../.agents/plans/agentic-dev-contracts/PLAN.md"
+@agentic_contracts: ~"../../.agents/plans/archive/agentic-dev-contracts/PLAN.md"
 @modular_experience_slices: ~"../../.agents/plans/modular-experience-slices/PLAN.md"
 @spw_language_v04: ~"../language/v04/index.spw"
 @spw_metaphysical_language: ~"../../.agents/plans/spw-metaphysical-language/PLAN.md"

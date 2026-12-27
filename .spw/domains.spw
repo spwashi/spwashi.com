@@ -53,13 +53,13 @@ boundary: .{
   }
 }[reg=facet]
 
-expression = domains[identity]{host.valence.archetype}<publish>
+expression = domains[identity]{ (#>host & *valence) ~ @archetype }<publish>
 
 ^"owner_claim"{
   claim #domains-identity-001 {
     layer = "semantic"
     hypothesis = `Domain identity (hostname + valence + host path) stays site-owned; workbench surface-archetypes supply optional interaction quality without binding deployment form.`
-    expression = identity[domain]{archetype.optional}<boundary>
+    expression = identity[domain]{ (#>host & *valence) & ~@archetype }<boundary>
     *evidence = `active_surfaces list hostnames; archetype fields cite orienting_hub / installable_book / … keys from surface-archetypes.spw`
     probe_ref = `rg 'archetype =' .spw/domains.spw && test -f .spw/_workbench/.spw/surfaces/surface-archetypes.spw && rg 'orienting_hub|installable_book|exploratory_biome' .spw/_workbench/.spw/surfaces/surface-archetypes.spw`
     falsification = `A domain invents an archetype string missing from surface-archetypes, or a workbench file re-lists hostnames as canon domains.`
@@ -81,7 +81,7 @@ active_surfaces: .{
  `factshift.center` = .{
    status = linked
    role = examination
-   note = `Extends the factshift.com prototype by asking which concepts a particular set of physics can represent. Hesitance to engage with AI is understood and, for the engineer, not minded. Agentic development is how the examination adds cohesion and performance.`
+   note = `Extends the factshift.com prototype as a material table (2026-12-23): words on slips of film or paper, five rendered grounds, loose words on double-tap, a typeset page layout with live drag reflow, quilt seams, and raked lines bent by each mark.`
    hosted = `about/domains/factshift.center/`
    href = `https://factshift.center`
    worker = `workers/factshift-center/`
@@ -101,11 +101,20 @@ active_surfaces: .{
  `spw.quest` = .{
    status = linked
    role = guide
-   note = `A paced path into Spw: the sigils a mark at a time, thirty-eight example files across seven groups (Bench, Study, Board, Stage, Trial, Team, Practice), a line taken apart and put back. Moved here from the unlinked set on 2026-11-12; it was already linked from the footer and the domain register.`
+   note = `A paced path into Spw: opens on one acorn and twelve marks under one light, ten two-perspective picture readings, thirty-eight example files across seven groups, and /pivot opening on tap-ready handles with two-way round-trip to /spw/cauldron/.`
    hosted = `about/domains/spw.quest/`
    href = `https://spw.quest`
    worker = `workers/spw-quest/`
    archetype = `guided_curriculum`
+ }[reg=facet]
+ `newyear.life` = .{
+   status = linked
+   role = `seasonal-almanac`
+   note = `Twelve daylight-scaled breaths across the year behind you, a two-faced dielectric folded card, seventeen printed pages (thirteen 2027 new years and twelve months), wish rings (/boon/), dinner invitations (/table/), twelve-line summaries (/summary/), and /between/ for people between homes. Files only; writing stays after # in the link.`
+   href = `https://newyear.life`
+   worker = `workers/newyear-life/`
+   model = ~"./caches/newyear-life-rooms-2026-12.spw"
+   archetype = `reflective_feedback`
  }[reg=facet]
  `lore.land` = .{
    status = linked
@@ -136,10 +145,12 @@ active_surfaces: .{
  `attention.productions` = .{
    status = linked
    role = pictures
-   note = `Soft launch for the production season, October 1 through New Year 2026. A feature is due in 2027. The page names the season, the backing card, and the film paths. It does not promise a credit. The frame theory (mutex, the three lands, physics queries) is @host_frame_2026_09.`
+   note = `Soft launch for the production season, October 1 through New Year 2026, with a pinned viewport framing bench (crop preview, high-contrast selection, full-screen #fill) and a feature due in 2027. The frame theory (mutex, the three lands, physics queries) is @host_frame_2026_09.`
    href = `https://attention.productions/`
+   worker = `workers/attention-productions/`
    season = `2026-10-01/new-year`
    backing = `/cards/#back-the-film`
+   archetype = `analytic_engine`
  }[reg=facet]
 }[reg=facet]
 

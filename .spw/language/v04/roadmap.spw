@@ -18,19 +18,19 @@ operation = "prime"
 fixity = "tending"
 
 ^"dimensions"{
-  temporal_rhythm = "specification | sedimentation"
-  practice_depth = "reading | contract | tending"
-  semantic_layer = "semantics | pragmatics"
-  collaboration_phase = "initiation"
-  memory_tier = "warm"
-  priority_horizon = "v0.4.0"
+  temporal_rhythm = { specification, sedimentation }
+  practice_depth = { reading, contract, tending }
+  semantic_layer = { semantics, pragmatics }
+  collaboration_phase = #!initiation
+  memory_tier = #!warm
+  priority_horizon = `v0.4.0`
 }[reg=facet]
 
 ^"thesis"{
   claim #v04-roadmap-thesis {
     layer = "semantic"
     hypothesis = `Spw should become a compiler for meaning: profiles for file shapes, typed refs for indexing, claims with probes for falsification, stems for cross-language projection, registers for multi-sink precipitates.`
-    expression = language[v04]{compiler.for.meaning}<prime>
+    expression = language[v04]{ {profiles, refs, ^claims, stems, $registers} ~> meaning }<prime>
     risk = `If improvements stay essay-level conventions, agents will keep re-learning dialects per folder.`
     method = `Express each improvement as a pillar artifact with dimensions, owner_claim, probes, and upstream bridge before changing the workbench submodule.`
     *substance = #[`profiles`, `typed refs`, `claims+probes`, `stems`, `registers/precipitates`][reg=set]
@@ -45,7 +45,7 @@ fixity = "tending"
   claim #spw-language-v04-roadmap-001 {
     layer = "semantic"
     hypothesis = `A v0.4 pillar set can guide workbench grammar work without blocking public site copy and inspection.`
-    expression = pillar[set]{guide.without.block}<site>
+    expression = pillar[set]{ guide & ~!(block[site]) }<site>
     spec_ref = ~"../../../.agents/plans/spw-inquiry-loop/PLAN.md"
     impl_ref = ~"./index.spw"
     probe_ref = `rg 'spw_language_v04' .spw/language`
@@ -85,7 +85,7 @@ fixity = "tending"
 ^"utilization_bridge"{
   ~see = #[@feature_utilization, @recursive][reg=set]
   !rule = `Roadmap pillars feed language recursive improvement; they do not replace runtime feature packs.`
-  expression = roadmap[v04]{pillars} ~ loop[language]{ecology.cache.patch}<bridge>
+  expression = roadmap[v04]{pillars} ~ loop[language]{ ecology; cache; patch }<bridge>
 }[reg=facet]
 
 # ==============================================================================
@@ -121,7 +121,7 @@ fixity = "tending"
   claim #v04-revised-thesis {
     layer = "pragmatic"
     hypothesis = `Spw on this site is a medium for marks, citations, expressions and questions, and its next version is the loop closing: a question carries a probe, the probe runs, and its answer lands on a claim with a receipt. The marks exist; the runner and the readings that make two answers comparable do not.`
-    expression = language[v04]{mark.cite.ask.answer}<receipt>
+    expression = language[v04]{ (mark & ~cite) ~> (?ask ~> !probe ~> ^answer) }<receipt>
     probe_ref = `npm run -s wonder 2>&1 | grep 'site wonders'`
     falsification = `The runner closes wonders and nobody reads, cites or acts on the answers it records.`
     status = "active"
@@ -134,13 +134,13 @@ fixity = "tending"
     contract = `inquiry.loop/1`
     state = "proposed"
     consumer = `scripts/wonder.mjs, which harvests the contour today`
-    next = `run the 55 runnable probes, write ~#answer with the run's receipt, and let an answered wonder become a claim or retire`
+    next = `run the runnable probes, write ~#answer with the run's receipt, and let an answered wonder become a claim or retire`
     upstream = `wonder_harvest in .spw/reviews/upstream-workbench-recommendations/corpus-and-cli.spw`
   }[reg=facet]
   citation_resolve = .{
     contract = `citation.resolve/1`
     state = "realized"
-    receipt = `spw:integrity 6,334 of 6,334; upstream unresolved citations on this site 1,688 to 267 (55e79d2)`
+    receipt = `spw:integrity 9,596 of 9,596 across 585 surfaces (2026-12-27); upstream unresolved citations on this site 1,688 to 267 (55e79d2)`
   }[reg=facet]
   header_axes = .{
     contract = `header.axes/1 (operation, fixity, layer)`
@@ -206,6 +206,7 @@ fixity = "tending"
 ?["Is a wonder answered with a receipt the same unit as a claim confirmed, so one loop serves both?"]{
   #:depth #!computational ~#lens(projection)
   ~#hypothesis: "A wonder already carries a hypothesis, a probe and the slots its answer fills; a claim carries a hypothesis, a probe and a falsification. An answer recorded on the wonder is the claim's receipt."
+  ~#expect: "wonder --contour reports runnable read-only probes alongside unanswered wonders, while template claims lack recorded run receipts."
   ~#tension: "198 claim units are written from a template and would close on nothing; a loop that counts them as answered would launder a template into evidence."
   ~#unblocks: "inquiry_loop in ../../reviews/upstream-workbench-recommendations/capabilities.spw, which asks the workbench for one vocabulary"
   ~#probe(run)
@@ -217,7 +218,8 @@ fixity = "tending"
 ?["Should the site's fixity, a stability tier, keep its name beside upstream's fixity, an operator's position?"]{
   #:depth #!pragmatics ~#lens(comparison)
   ~#hypothesis: "Two meanings of one word in one toolchain will be read as one; the homonym-renaming plan is where such a pair is settled."
-  ~#tension: "The site's word is in 388 .spw headers and every plan index; upstream's is in its normalizer and flow protocol."
+  ~#expect: "Over 500 authored .spw files declare #:fixity #!<tier>, making an uncoordinated rename expensive without spw refactor."
+  ~#tension: "The site's word is in 500+ .spw headers and every plan index; upstream's is in its normalizer and flow protocol."
   ~#unblocks: "axis_canon in ../../reviews/upstream-workbench-recommendations/capabilities.spw, and any rename in the homonym-renaming plan"
   ~#probe(run)
   !probe{ "rg -l '#:fixity #!' .spw -g '*.spw' -g '!**/_workbench/**' | wc -l" }

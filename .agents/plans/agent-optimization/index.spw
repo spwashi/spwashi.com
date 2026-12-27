@@ -19,7 +19,7 @@ fixity = "stable"
 @plan: ~"./PLAN.md"
 @plan_expressive_layout_tropes_fidget_manuscript: ~"../archive/expressive-layout-tropes-fidget-manuscript/index.spw"
 @plan_spw_surface_normalization: ~"../archive/spw-surface-normalization/index.spw"
-@plan_agentic_dev_contracts: ~"../agentic-dev-contracts/index.spw"
+@plan_agentic_dev_contracts: ~"../archive/agentic-dev-contracts/index.spw"
 @plan_runtime_bootstrap_performance: ~"../runtime-bootstrap-performance/index.spw"
 @plan_modular_experience_slices: ~"../modular-experience-slices/index.spw"
 @plan_state_satchel_card_gesture_fixes: ~"../archive/state-satchel-card-gesture-fixes/index.spw"
@@ -207,7 +207,7 @@ dispatch: .{
   ~#probe(run)
   !probe{ `rg -c '>>\[20' -g wip.spw -g '!**/archive/**' .agents/plans | grep -c ':1$'` }
   $%[plan.sibling, plan.probe, plan.wip]
-  ~<"../agentic-dev-contracts/index.spw"> ~<"../archive/typescript-integration/wip.spw"> ~<"../site-source-layout/wip.spw"> ~<"../../../.spw/conventions/wip-notebook.spw">
+  ~<"../archive/agentic-dev-contracts/index.spw"> ~<"../archive/typescript-integration/wip.spw"> ~<"../site-source-layout/wip.spw"> ~<"../../../.spw/conventions/wip-notebook.spw">
 }
 
 #>wonder_plan_two_doors

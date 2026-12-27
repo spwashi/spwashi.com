@@ -117,7 +117,7 @@ Without this priming, the model is more likely to recommend:
 - `.agents/plans/archive/svg-aesthetic-depth-pass/PLAN.md`
 - `.agents/plans/archive/svg-surface-integration/PLAN.md`
 - `.agents/plans/archive/svg-surface-integration/svg-surface-integration.spw`
-- `.agents/plans/agentic-dev-contracts/PLAN.md`
+- `.agents/plans/archive/agentic-dev-contracts/PLAN.md`
 - `public/css/spw-shell.css`
 - `public/css/effects/wonder.css`
 - `public/css/spw-chrome.css`

@@ -1,5 +1,7 @@
 # Story paths through the week
 
+**Status 2026-12-27.** Operation: align; fixity: tending. Next slice: author the bounded seven-day local beat-memory module and forget button beside `workers/smut-today/src/index.js` without disturbing its scripts-off room baseline or daily mood links.
+
 Operation: align. Fixity: tending. Focus: a reader's next step. Element: water.
 
 A reader arriving from a daily link or the installed app can choose a story's next beat and, if they ask, carry their preferences between visits for seven days.

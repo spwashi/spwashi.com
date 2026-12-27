@@ -21,6 +21,7 @@ Archived notes:
 
 Archived plan folders (moved here in ref-safe passes):
 
+- `agentic-dev-contracts/` - Landed 2026-11-10, moved 2026-12-27: `npm run check:local` and the stamped route/runtime manifest are the single validation door across every live plan, and both wonders are answered; `agent-optimization` remains the live agent gate.
 - `november-dispatch/` - Landed 2026-11-27 in `1d08fde0d`.
 - `workbench-glyph-consumers/` - Landed 2026-12-05 in `ffffe4857`; the reader's pin is owned by `spw-inquiry-loop`.
 - `spw-css-architecture/` - Landed 2026-07-02: the modular `public/css/` tree, layer-order kernel in `style-core.css`, and operator/brace handle contracts realize this plan's end state.

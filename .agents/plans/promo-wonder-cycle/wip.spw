@@ -65,6 +65,7 @@ promo_wonder_cycle:
  >>[2026-11-13 11:31] plan — wonder_promo_wonder_cycle_live_value holds "psychologically easy" in both readings (to give, to ask) and sets the live work beside the figure as facts. No rate and no price is put on it; L7 would start from the plan's own anchors ($20 a question answered, $75 one fix shipped).
  >>[2026-11-17 21:13] land — 2695d825 added /tiktok/ (Fan Heart Me + Subscriber + non-TikTok doors); 60ec8391 added readPageRelevanceTokens() and scoreNoticeRelevance() in discovery-notices.js so intent notices exclude currentPath and stay silent without context overlap.
  >>[2026-11-17 21:55] align — Synced PLAN.md Status to 2026-11-17 and added integrated psychology/pricing/wonder-promo guidance across features, onboarding, and community; bridged to .spw/caches/streaming-attention-rooms-2026-11.spw#sa-007_wonder_promo_psychology_and_pricing and .spw/conventions/model-guided-refinement.spw#creative_marketing_engine.
+ >>[2026-12-27 09:12] verify — Synced with Dec 23-26 landings: 81add5acf replaced hand-typed close dates on Home and /now/ with the standing 13th/26th rule, fixed describeCloseCadence to count real calendar months, and rotated promo-wonder-cycle.json onto "What kept you warm?"; 9dea5d755 placed Services pricing beside what you say above the five-door parcel street; 4a6d9d67d cached offer-ratios-2026-12.spw. P1 (notice counter) remains next behind the 9b149fec notice demo look.
 }
 
 ^"open"{
@@ -78,5 +79,5 @@ promo_wonder_cycle:
  ~#next_commit: "P1 (notice counter), L3 (Services top Scope Card door), or L8 (career + website-wonder entries in promo-wonder-cycle.json)"
  ~#files_hot: "public/js/interface/discovery-notices.js, public/data/promo-wonder-cycle.json, tiktok/index.html, services/index.html"
  ~#gate: "the creator's browser approval of the 9b149fec demo (P1); topic-building-blocks H1/H2 (L8); wonder_promo_wonder_cycle_gifts_out (L6)"
- ~#last_stream: "2026-11-17"
+ ~#last_stream: "2026-12-27"
 }

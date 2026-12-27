@@ -30,20 +30,25 @@
 @wonder_architecture: ~"./conventions/wonder-architecture.spw"
 
 public_routes: .{
- index = .{ path = ~"../index.html", role = hub, bridge = `entry surface into the wider grammar` }[reg=facet]
- about = .{ path = ~"../about/index.html", role = `identity register`, bridge = `public register of domains, trajectory, and adjacent surfaces` }[reg=facet]
- care = .{ path = ~"../care/index.html", role = `care interface`, bridge = `non-clinical translation layer for language, cards, peer witness, privacy, and escalation boundaries before or alongside formal support` }[reg=facet]
+ index = .{ path = ~"../index.html", role = hub, bridge = `entry surface: cut-paper tree, dealt wonder doors, turnable painting/material pairs, and standing 13/26 close rule` }[reg=facet]
+ now = .{ path = ~"../now/index.html", role = `season log`, bridge = `what changed this cycle, dealt five-picture room tour, and the 13th/26th close rule` }[reg=facet]
+ about = .{ path = ~"../about/index.html", role = `identity register`, bridge = `public register of domains, trajectory, and doors into /boonhonk/, /about/work/, /about/direction/, and /about/colophon/` }[reg=facet]
+ boonhonk = .{ path = ~"../boonhonk/index.html", role = `genre room`, bridge = `five combinatoric transforms and live wheel mixer in its own addressable room` }[reg=facet]
+ care = .{ path = ~"../care/index.html", role = `care interface`, bridge = `non-clinical translation layer for language, cards, peer witness, privacy, and /care/workbook/ thirteen sittings` }[reg=facet]
  website_field_guide = .{ path = ~"../about/website/index.html", role = `media field guide`, bridge = `public translation layer for the site's PWA shell, frame navigation, Spw surfaces, Pretext lab, and cognitive-surface direction` }[reg=facet]
  contact = .{ path = ~"../contact/index.html", role = `contact route`, bridge = `direct path for conversation and collaboration` }[reg=facet]
  membership = .{ path = ~"../membership/index.html", role = `membership register`, bridge = `participatory roles, continuity, and non-platform support paths` }[reg=facet]
- services = .{ path = ~"../services/index.html", role = `services ladder`, bridge = `three-layer pricing (anchors, media, conversation), Scope Card ($250-$750), and scope sketch composer` }[reg=facet]
+ services = .{ path = ~"../services/index.html", role = `services ladder`, bridge = `five-door parcel street (build, draw, introduce, tend, publish), three-layer pricing, and Scope Card ($250-$750)` }[reg=facet]
  tiktok = .{ path = ~"../tiktok/index.html", role = `tiktok entry`, bridge = `TikTok Live Fan (Heart Me) and Subscriber onboarding plus direct non-TikTok doors into projects, folios, and services` }[reg=facet]
- software = .{ path = ~"../topics/software/index.html", role = `grammar surface`, bridge = `public syntax, interaction grammar, and workbench-facing translation layer` }[reg=facet]
+ software = .{ path = ~"../topics/software/index.html", role = `grammar surface`, bridge = `hub opening onto /spw/why/, /spw/forms/, /topics/software/codebase/, and text-editing practice` }[reg=facet]
+ spw_rooms = .{ path = ~"../spw/index.html", role = `language rooms`, bridge = `addressable rooms for Spw why, forms, practice, voice, changes, and /spw/cauldron/ round-trips` }[reg=facet]
  spw_operator_atlas = .{ path = ~"../topics/software/spw/index.html", role = `operator atlas`, bridge = `one public route per operator, translating Spw grammar into interaction semantics, brace physics, and inspectable metaphysics` }[reg=facet]
  pretext = .{ path = ~"../topics/software/pretext/index.html", role = `probe surface`, bridge = `live lab that projects grammar into a concrete device-oriented interface` }[reg=facet]
+ design_specimens = .{ path = ~"../design/specimens/index.html", role = `specimen cabinet`, bridge = `twelve living component specimens measured against nineteen component kinds site-wide (npm run audit:specimens)` }[reg=facet]
  play = .{ path = ~"../play/index.html", role = `world surface`, bridge = `creative and game-facing routes shaped by the same operator logic` }[reg=facet]
- rpg_wednesday = .{ path = ~"../play/rpg-wednesday/index.html", role = `local gameplay surface`, bridge = `table-facing RPG route with private localStorage registers for scene, initiative, clocks, notes, and session seeds` }[reg=facet]
- recipes = .{ path = ~"../recipes/index.html", role = `craft domain`, bridge = `social kitchen and hosting grammar as a developable expertise domain — skills, progression, practice, and projection into ritual/annual planning` }[reg=facet]
+ rpg_wednesday = .{ path = ~"../play/rpg-wednesday/index.html", role = `local gameplay surface`, bridge = `table-facing RPG hub with story, week, forge, studio, eggs, keepers, and tropes rooms` }[reg=facet]
+ recipes = .{ path = ~"../recipes/index.html", role = `craft domain`, bridge = `social kitchen hub with garden, season, table, pantry, box, and plate rooms plus stove-step paper painting` }[reg=facet]
+ film = .{ path = ~"../topics/film/index.html", role = `film hub`, bridge = `lore.land as twenty-six fortnightly title cards (/topics/film/treatment/), After the movie (/topics/film/after/), and One shot, nine jobs (/topics/film/crew/)` }[reg=facet]
  topics = .{
   path = ~"../topics/index.html"
   role = `topic atlas`
@@ -75,7 +80,7 @@ public_routes: .{
  math = .{
   path = ~"../topics/math/index.html"
   role = `topic atlas`
-  bridge = `the math half of a computer-science curriculum, beside its software neighbors`
+  bridge = `the math half of a computer-science curriculum, with zero-dependency interactive plates on probability, forecasting, and visualization`
   keeps = `abstraction grounded in something you can taste or touch; breadth is the cluster list, and depth is one lab you can hold`
   status = "proposed"
  }[reg=facet]
@@ -90,15 +95,20 @@ canon_alignment: .{
  # Soft map: public route roles → workbench archetypes (identity still local).
  archetype_hints = .{
   index = `orienting_hub`
+  now = `orienting_hub`
   about = `orienting_hub`
+  boonhonk = `exploratory_biome`
   care = `reflective_feedback`
   website_field_guide = `guided_curriculum`
   software = `guided_curriculum`
+  spw_rooms = `guided_curriculum`
   spw_operator_atlas = `guided_curriculum`
   pretext = `exploratory_biome`
+  design_specimens = `analytic_engine`
   play = `exploratory_biome`
   rpg_wednesday = `exploratory_biome`
   recipes = `guided_curriculum`
+  film = `installable_book`
   membership = `orienting_hub`
   services = `orienting_hub`
   tiktok = `orienting_hub`
@@ -151,13 +161,13 @@ invariants: #[
   }
 }[reg=facet]
 
-expression = surfaces[route]{path.role.archetype}<publish>
+expression = surfaces[route]{ (#>path & role) ~ [archetype] }<publish>
 
 ^"owner_claim"{
   claim #surfaces-routes-001 {
     layer = "pragmatic"
     hypothesis = `Public routes in this registry remain the authority for site URLs; archetype_hints and canon refs inform without relocating path ownership to workbench.`
-    expression = publish[route]{archetype.hint}<local>
+    expression = publish[route]{ (#>path & role) ~> ~[archetype] }<local>
     ~menu = @menu_field
     probe_ref = `rg 'path = ~\"\\.\\./' .spw/surfaces.spw | head && rg 'archetype_hints|claim #surfaces-routes-001' .spw/surfaces.spw && test -f topics/software/spw/index.html`
     falsification = `A public_routes entry loses its path, or archetype strings replace host/route identity in domains or mount.`
@@ -169,8 +179,11 @@ expression = surfaces[route]{path.role.archetype}<publish>
 ?["Should a route's .spw tree become the source its <spw-page> block is built from, so the HTML holds the copy and the tree holds what the page is?"]{
   #:depth #!computational ~#lens(projection)
   ~#with: @spw_routes @template @site_semantics
-  ~#tension: "The creator reads a tree more easily than the attribute block, and @spw_routes already prints one per route from the HTML. Each route already says its surface, wonder, family, role and modes twice, in <spw-page> and again on its source <body> (191 of 208 on 2026-10-25, identical in all 191), and scripts such as page-reasons read the body copy. A tree as the source could retire both copies through renderTemplate, or it could become a third."
+  ~#hypothesis: "Authoring a route's metadata once in its .spw tree and projecting <spw-page> + <body> attributes through renderTemplate retires duplicated page attributes without adding a runtime dependency."
+  ~#expect: "Across 250 public pages (2026-12-27), <spw-page> and source <body> attributes remain byte-identical when projected from one tree."
+  ~#tension: "The creator reads a tree more easily than the attribute block, and @spw_routes already prints one per route from the HTML. A tree as the source could retire both copies through renderTemplate, or it could become a third."
   !probe{ "Author /topics/slop/'s page fields as a tree, let renderTemplate read it, and diff the built page against today's. The projection is honest when the bytes match." }
+  $%[route.metadataCopies, route.templateByteParity]
   ~<"../scripts/spw-routes.mjs"> ~<"../scripts/template.mjs"> ~<"../topics/slop/index.html">
 }
 
@@ -178,8 +191,11 @@ expression = surfaces[route]{path.role.archetype}<publish>
 ?["Where would a route's own tree read as copy: its section#wonder-kin drawn from the tree's kin and near facets, a line that says what the page keeps, or the page shown as Spw?"]{
   #:depth #!experiential ~#lens(comparison)
   ~#with: @spw_routes @wonder_architecture @site_semantics
-  ~#tension: "A projection that lands in copy has to read with JS off and stay in the page's voice. A block of Spw on a reading page can also read as schema rather than as the page talking. Kin by two shared types is loose (median 26 routes each), so a kin strip needs the near facet's shared subject before it can choose."
+  ~#hypothesis: "Intersecting shared wonder types with the near facet's shared subject yields 3–5 kin doors that read as the page speaking, whereas raw two-type overlap (median 26 routes) reads as a directory."
+  ~#expect: "A build-time wonder-kin projection holds static height with scripts off and matches the voice of hand-authored wonder-doors."
+  ~#tension: "A projection that lands in copy has to read with JS off and stay in the page's voice. A block of Spw on a reading page can also read as schema rather than as the page talking."
   !probe{ "Render /topics/slop/'s near and reached kin as its wonder-kin section in a local build, read it beside today's page in the browser, and keep it only if it reads as the page talking." }
+  $%[route.kinMedian, route.nearFilteredCount, route.jsOffParity]
   ~<"../scripts/spw-routes.mjs"> ~<"./conventions/wonder-architecture.spw"> ~<"../topics/slop/index.html">
 }
 

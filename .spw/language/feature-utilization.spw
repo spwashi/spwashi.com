@@ -47,13 +47,13 @@ fixity = "tending"
 
   <language_features>{
     *substance = #[`operators`, `braces`, `scenes`, `modes`, `lenses`, `claims`, `probes`, `stems`, `fixity tiers`, `registers`, `precipitates`, `sigils`][reg=set]
-    expression = language[features]{positional.force.queryable.claims}<inspect>
+    expression = language[features]{ (force[positional] & queryable) ~> ^claims }<inspect>
     owner = @operator_semantics
   }[reg=facet]
 
   <runtime_features>{
     *substance = `body[data-spw-features] tokens (operators navigator console …)`
-    expression = runtime[packs]{gate.css.js}<presence>
+    expression = runtime[packs]{ gate ~> (css & js) }<presence>
     owner = @site_feature_utilization
   }[reg=facet]
 
@@ -78,7 +78,7 @@ fixity = "tending"
   claim #lang-util-thesis {
     layer = "semantic"
     hypothesis = `Utilization of Spw language is measured by whether surfaces use operators and braces as positional force (not mere color), whether expressions are queryable (data-spw-semantic-expression / data-spw-operator), and whether durable claims carry probe_ref.`
-    expression = utilization[language]{force.expression.claim}<inspect>
+    expression = utilization[language]{ (force & expression) ~> ^claim }<inspect>
     *evidence = `Recursive language improvement walks v04 pillars, not npm package features.`
     probe_ref = `npm run ecology:language && rg 'probe_ref' .spw/language`
     falsification = `Operators appear only as hue; claims lack probe_ref; semantic-expression never pairs with operator chips.`
@@ -91,7 +91,7 @@ fixity = "tending"
     ~source = @operator_semantics
     ~alignment = @operator_alignment
     ~projection = @operator_site_projection
-    *runtime = `OPERATOR_DEFINITIONS in shared.js; data-spw-operator; operator-chip; sigils`
+    *runtime = `OPERATOR_DEFINITIONS in shared.js; data-spw-operator; a.spw-chip[data-spw-operator]; sigils`
 
     teachable {
       #frame = `#> address / anchor / stage`
@@ -150,7 +150,7 @@ fixity = "tending"
     ~runtime = @expression_geometry
     ~navigation = @cognitive_navigation
     ~plan = @semantic_navigation_plan
-    expression = authored[expression]{scan.forms.operators}<present>
+    expression = authored[expression]{ scan ~> { forms, operators } }<present>
     supported = #[`operators`, `[] frame`, `{}` body, `()` scope, `<> capsule`, `<> couple`, `<<>> stream`, `quoted opacity`][reg=set]
     boundary = `Browser projection is surface geometry only; mounted parser owns AST / ONF / canonicalization / evaluation.`
     utilization = `Use the projection when a visible consequence teaches structure: bare markup wrapping or a quiet navigation syntax wake.`
@@ -161,7 +161,7 @@ fixity = "tending"
     ~tool = @literal_parser_tool
     ~runtime = @literal_parser_runtime
     ~parser = @literal_parser_bundle
-    expression = literal[source]{tokens.ast.diagnostics.reconstruction}<app>
+    expression = literal[source]{ tokens; ast; diagnostics; reconstruction }<app>
     authority = `Generated browser artifact from the mounted workbench parser entrypoint; not a parallel site grammar.`
     utilization = `Use the public tool when proof requires literal AST semantics, token spans, malformed-source diagnostics, or an exact reconstruction check.`
     distinction = `Navigation and bare-markup projection remain intentionally small. The full parser is demand-loaded only by the parser tool route.`
@@ -236,9 +236,38 @@ fixity = "tending"
   }
 
   gap {
-    expression = force[operator]{chip} without expression[brace]{formula}
+    expression = force[operator]{chip} & ~!(expression[brace]{formula})
     claim_gap = `Many .spw claims lack probe_ref`
     html_gap = `Many HTML operators lack paired semantic-expression`
+  }
+}[reg=facet]
+
+^"probe_2026_12_language"{
+  ~note = `Live receipts from npm run ecology:language on 2026-12-27 (611 HTML files, 602 authored .spw files).`
+
+  %operators_top_2026_12 {
+    kind = "objective"
+    source = "npm run ecology:language (2026-12-27)"
+    value = #[`potential`, `frame`, `wonder`, `value`, `integration`, `action`, `perspective`, `concept-edge`, `mode`, `ground`][reg=set]
+    unit = "top-10 known operators (0 unknown)"
+  }
+  %semantic_expressions_2026_12 {
+    kind = "objective"
+    source = "npm run ecology:language (2026-12-27)"
+    value = 1334
+    unit = "hits (+830 since 2026-07; 70 lines upgraded to explicit joins in e51953a88)"
+  }
+  %claims_in_spw_2026_12 {
+    kind = "objective"
+    source = "npm run ecology:language (2026-12-27, excluding 275 .spw/gen)"
+    value = 238
+    unit = "owner-claim markers (+61 since 2026-07)"
+  }
+  %probe_ref_density_2026_12 {
+    kind = "objective"
+    source = "npm run ecology:language (probe_ref / hypothesis, 2026-12-27)"
+    value = 1.10
+    unit = "ratio (181 / 165)"
   }
 }[reg=facet]
 
@@ -273,18 +302,18 @@ fixity = "tending"
   [inspect] {
     operators = #[`frame`, `ref`, `probe`, `integrate`, `stream`, `surface`][reg=set]
     forms = `semantic-expression on lab clusters`
-    expression = pack[inspect]{query.formula}<lab>
+    expression = pack[inspect]{ ?query ~> formula }<lab>
   }
 
   [play] {
     operators = #[`scene`, `mode`, `action`, `probe`][reg=set]
     forms = `(scene) + [mode] on hooks; liminality named`
-    expression = pack[play]{scene.mode.action}<practice>
+    expression = pack[play]{ (scene) & [mode] ~> !action }<practice>
   }
 
   claim_surface {
     *substance = `.spw artifacts with owner_claim + validation probes`
-    expression = pack[claim]{owner.probe}<falsify>
+    expression = pack[claim]{ ^owner ~> !probe }<falsify>
   }
 
   scholarly_algebra {
@@ -307,7 +336,7 @@ fixity = "tending"
   claim #lang-util-bridge-001 {
     layer = "pragmatic"
     hypothesis = `Bridge surfaces (mount, workspace, domains, surfaces, index, site) participate in language utilization when they declare expression + owner_claim with probe_ref — not only path alias lists.`
-    expression = bridge[site]{expression.claim.probe}<utilize>
+    expression = bridge[site]{ (expression & ^claim) ~> !probe }<utilize>
     *evidence = `claim #mount-bridge-001 … #site-convention-use-001 family`
     probe_ref = `rg 'claim #mount-bridge-001|claim #workspace-roots-001|claim #domains-identity-001|claim #surfaces-routes-001|claim #site-index-001|claim #site-convention-use-001' .spw`
     falsification = `Bridge files remain prose+@refs only after an align pass that claimed workbench integration.`
@@ -316,7 +345,7 @@ fixity = "tending"
   claim #lang-util-surface-geometry-001 {
     layer = "semantic"
     hypothesis = `A bounded expression-geometry reader can project existing language features into public navigation without collapsing site runtime into the full workbench parser.`
-    expression = language[geometry]{authoritative.source.bounded.projection}<navigate>
+    expression = language[geometry]{ .source[authoritative] ~> projection[bounded] }<navigate>
     spec_ref = @cognitive_navigation
     impl_ref = @expression_geometry
     probe_ref = `node --import ./scripts/tests/setup-dom-globals.mjs --import ./scripts/tests/register-public-imports.mjs --test scripts/tests/spw-expression-geometry.test.mjs`

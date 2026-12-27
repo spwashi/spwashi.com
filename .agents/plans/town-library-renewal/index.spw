@@ -1,0 +1,84 @@
+# Review 2026-12-27 — Town Atlas origin and four native exclusive arrivals landed (3bd94591); next is browser check at both widths, then library and cast reasons.
+# Plan Index — town-library-renewal
+
+#>plan_town_library_renewal_index
+#:index #!plan
+#:operation #!align
+#:fixity #!experimental
+#:layer #!pragmatics
+
+expression = #>town_library_renewal[align]{town.arrivals.library}(world)<gift_or_find>
+
+operation = "align"
+fixity = "experimental"
+
+@plans_root: ~"../index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+@plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
+@town_html: ~"../../../town/index.html"
+@library_html: ~"../../../play/rpg-wednesday/library/index.html"
+@pantry: ~"../../../.spw/caches/pantry-ingredients-2026-11.spw"
+@small_quarter: ~"../../../.spw/scenes/brainstorms/small-quarter.spw"
+@plan_spellcraft: ~"../spellcraft-authoring/PLAN.md"
+
+intent: .{
+  owner = #town_library_renewal
+  kind = #!plan
+  bucket = #!public_route_proof_genre
+  artifacts = { @plan, @wip }
+  goal = @town_html[arrivals]{ dawn, noon, night, wednesday } ~> @library_html & cast[reasons]<renewal>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, tending }
+  layer = { semantics, pragmatics }
+  phase = #!tending
+  memory = #!hot
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = (gift ~ find) ~> @town_html[exclusive_details] ~> { @library_html, @plan_spellcraft, settings_looks }<world>
+  concepts = { gift_or_find, exclusive_arrivals, mutual_reason, small_quarter }
+  surfaces = { @town_html, @library_html, @pantry, @small_quarter }
+  fixity = #!experimental
+}[reg=facet]
+
+dispatch: .{
+  plan = @plan
+  wip = @wip
+  town_html = @town_html
+  library_html = @library_html
+  pantry = @pantry
+  small_quarter = @small_quarter
+  plan_spellcraft = @plan_spellcraft
+}[reg=facet]
+
+^"connection_points"{
+  owner_rail = @plan_spellcraft
+  related_plans = { @plan_spellcraft }
+}[reg=facet]
+
+^"owner_claim"{
+  claim_id = "plan-town_library_renewal-001"
+  layer = "pragmatic"
+  expression = @town_html[details_exclusive] ~> doors{ @library_html, character, spellcraft, settings }<scripts_off>
+  hypothesis = "Native exclusive <details name='town-arrival'> panels stage four temporal doors out of /town/ with zero JS required and zero new data-spw-* families."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = @town_html
+  probe_ref = `npm run audit:page-structure && npm run audit:copy:accessor`
+  falsification = "Arrivals require JS to open/close exclusively, introduce unowned data-spw-* attributes, or point to broken anchors after the RPG room split."
+  status = "active"
+}[reg=facet]
+
+#>wonder_small_quarter_rule
+?["Does the Town Atlas take Post-Nut Clarity's salvage rule (built from what humans discard or set out) or keep a distinct Starlock law?"]{
+  #:depth #!semantic ~#lens(comparison)
+  ~#with: @town_html @small_quarter @pantry
+  ~#hypothesis: "Keeping gift-vs-find as the Town Atlas's own table law lets Starlock/eggs/keepers stay independent of Post-Nut Clarity's city dragon (@egg_ecologies_2026_12#separate)."
+  ~#expect: "town/index.html#town-origin carries four <details name='town-arrival'> doors whose outgoing RPG links resolve cleanly after the Dec 24-26 RPG room split."
+  !probe{ "rg -n 'name=\"town-arrival\"' town/index.html" }
+  $%[town.arrivalCount, town.outgoingLinksValid]
+}

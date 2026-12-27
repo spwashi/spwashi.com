@@ -155,22 +155,65 @@ expression = ^season[2026_12]{ ground(render) & figure(hand) & light(one) }<foli
   doors = `Nine pages open on a question and a scan, three a day from one deck of forty. The scan is chosen for what is drawn on it.`
   tray = `The reference packets draw from the shelf of scans and renders on the page itself. The built site first showed them on 2026-12-24; before that the shelf's address was wrong.`
   retired = `Nine stored palettes and the full-screen wash. A room's color now comes from the place table alone.`
+  eggs_and_keepers = `Sixteen Christmas renders placed across /play/rpg-wednesday/eggs/, /world/, /design/logos/dregg/, and /keepers/ (torch-ants, five thermal keepers, and five-floor lamp out-states).`
+  film_rooms = `/topics/film/after/ (seven ride-home questions with raising curtain) and /topics/film/crew/ (nine crew jobs around one frozen-furrow shot, with two of the creator's paintings).`
+  benches_and_turns = `Home's eight ?both= painting/material pairs and nine-room five-picture tour; /topics/ 97-topic shortest-path skyline map; three hand-tried number drawings; stove-step paper painting on /recipes/; newyear.life twelve daylight breaths across seventeen printed pages.`
 }[reg=facet]
+
+^"measures"{
+  %season_distinct_prompts {
+    kind = "objective"
+    source = "season-2026-12 render download log (2026-12-22)"
+    value = 205
+    unit = "prompts (194 Midjourney v9, 11 v8.2)"
+  }
+  %christmas_renders {
+    kind = "objective"
+    source = "season-2026-12-25 render download log (2026-12-25)"
+    value = 170
+    unit = "renders (18 placed across RPG and Dregg rooms)"
+  }
+  %subthreshold_texts_before {
+    kind = "objective"
+    source = "painted-pixel contrast walk across 16 rooms (2026-12-23, before 1cb6f32e9)"
+    value = 153
+    unit = "texts under 4.5:1 out of 3,548"
+  }
+  %subthreshold_texts_after {
+    kind = "objective"
+    source = "painted-pixel contrast walk across 20 rooms (2026-12-23, after 1cb6f32e9)"
+    value = 5
+    unit = "texts under 4.5:1 out of 3,407 (two at 4.49)"
+  }
+}
 
 ^"queue"{
   q1 = `Done 2026-12-23: openings on home, craft and services, the lens as a line of Spw, the teal house retired`
-  q2 = `Done 2026-12-23: section materials and one light. Contrast is read from painted pixels, and across sixteen rooms text below the line went from 153 places to 5.`
-  q3 = `Part done. The cutouts are upright, and home and craft use them as figures. Next: hub pages where a cutout asks a question and grains lead to its door. The questions are drafts for the creator.`
-  q4 = `Done 2026-12-23: the new year page and the film's reading room. The film's lines, its cast of genres and its open questions wait for the creator.`
+  q2 = `Done 2026-12-23: section materials and one light. Contrast is read from painted pixels, and across twenty rooms text below the line went from 153 places to 5.`
+  q3 = `Part done. The cutouts are upright, and home, topics and craft use them as figures. Next: more hub pages where a cutout asks a question and grains lead to its door. The questions are drafts for the creator.`
+  q4 = `Done 2026-12-23..26: the new year page, newyear.life's seventeen rooms and twelve breaths, and the film rooms (/treatment/, /after/, /crew/). The film's lines, its cast of genres and its open questions wait for the creator.`
   q5 = `Next for texture.website: the table, where whatever is selected takes the material. Designed in .agents/plans/texture-website/PLAN.md; nothing built.`
-  q6 = `Under way on factshift.center. The direction moved to factshift-abstract-design-direction-2026-12.spw: a table, words on film, and a reach for every setting.`
+  q6 = `Under way on factshift.center (live at app 3c634b2 with tables, typeset page, quilt and raked lines). Next in factshift-abstract-design-direction-2026-12.spw: a picture of your own as the table (FS7).`
   q6_threads = `Where every open piece stands, with a file to begin in: design-threads-2026-12.spw.`
-  q7 = `Refresh older Midjourney pictures from the season; bring multimodal theory from v8.2 to v9`
+  q7 = `Refresh older Midjourney pictures from the season (/tools/midjourney/ updated to V9 default in b7818f064); bring multimodal-midjourney-svg-spw-theory-2026-12.spw from v8.2 to v9.`
 }[reg=facet]
 
-^"probes"{
-  #>wonder_ground_or_figure
-  ?["Cover the creator's piece: does the page still look like anyone's?"]
-  #>wonder_grey
-  ?["In a greyscale capture, can you still tell which sheet is nearest the lamp?"]
+#>wonder_ground_or_figure
+?["Cover the creator's piece: does the page still look like anyone's?"]{
+  #:depth #!experiential ~#lens(comparison)
+  ~#with: @october_lettering @asset_management
+  ~#hypothesis: "When a page's figure is a hand-cut scan and the render stays strictly in the ground or rim, masking the figure leaves a quiet material table rather than generic AI stock art."
+  ~#expect: "Home, About, Topics, Craft, and Services each place a creator cutout or painting in the opening viewport above any standalone render."
+  !probe{ "rg -n 'cutout-|folios/' index.html about/index.html topics/index.html topics/craft/index.html services/index.html" }
+  $%[page.openingHandFigure, page.groundOnlyRender]
+}
+
+#>wonder_grey
+?["In a greyscale capture, can you still tell which sheet is nearest the lamp?"]{
+  #:depth #!experiential ~#lens(constraint)
+  ~#with: @material_reference
+  ~#hypothesis: "Value separation between ground, veil, and 97%-solid paper carries depth independently of hue, so greyscale stills preserve foreground/background hierarchy."
+  ~#expect: "Paper sheets maintain >= 4.5:1 luminance contrast for body ink and distinct lightness step above the room's ground tile in both light and dark modes."
+  !probe{ "node --test scripts/tests/paper-holds.test.mjs" }
+  $%[sheet.luminanceStep, ink.greyscaleContrast]
 }

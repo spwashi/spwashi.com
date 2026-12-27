@@ -23,6 +23,7 @@ fixity = "tending"
  >>[2026-11-06 12:32] probe — wonder_smut_crew_existing: six slugs, the two stories, the letter and three pitches.
  >>[2026-11-06 12:32] probe — wonder_smut_crew_limits: PLAN.md's Guards (line 74) hold the site's rules; no list of hard limits in the creator's words.
  >>[2026-11-06 12:33] probe — the five wonders, each run: three authored bodies, no generated text (prose); SETTLE holds pace, type and move and no story slots (assembly); two invented first names with pronouns and a role (names); six slugs, the stories, the letter and three pitches (existing); and no list of hard limits in the creator's words (limits). Each now has ~#expect and an answer set drawn from its own question.
+ >>[2026-12-27 09:12] verify — workers/smut-today/src/index.js (162 KB, updated 2026-12-12) now ships four illustrated rooms with revised openings/endings and server-side mood links; verify with node --test workers/smut-today/test/*.test.mjs. The crew-world expansion remains gated on the creator's five answers in index.spw.
 }
 
 ^"open"{
@@ -34,9 +35,9 @@ fixity = "tending"
 }
 
 ^"cache"{
- ~#status: "waiting"
- ~#next_commit: "+[smut] Open the village: the crew's roster, and the day turning at the reader's own midnight"
- ~#files_hot: "workers/smut-today/src/index.js"
- ~#gate: "the creator's answers to the five open questions; every draft gets an identifiability read-back"
- ~#last_stream: "2026-11-06"
+ ~#status: "tending"
+ ~#next_commit: "=[smut] Follow each mood link into a room and back, then await crew answers"
+ ~#files_hot: "workers/smut-today/src/index.js, workers/smut-today/test/"
+ ~#gate: "nothing for four-room mood verification; the creator's five answers for crew-world expansion"
+ ~#last_stream: "2026-12-27"
 }

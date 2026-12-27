@@ -21,7 +21,7 @@
 @cluster_creative_copy: ~"./clusters/creative-media-and-copy.spw"
 @cluster_agents_history: ~"./clusters/agents-history-and-planning.spw"
 
-expression = caches[six_branches]{ language; factshift; components; hosts; media; history }<one_idea>
+expression = caches[six_branches]{ language, factshift, components, hosts, media, history }<one_idea>
 summary = `Come with a question, take one file, and extend it without the others. Each file opens on its own expression and says what would judge it.`
 
 ^"clusters"{
@@ -36,11 +36,15 @@ summary = `Come with a question, take one file, and extend it without the others
 # The three things the creator says the site is for, and the files to begin in.
 
 ^"to_start_ideas"{
-  what_is_open       = ~"./design-threads-2026-12.spw"
-  stories_and_film   = ~"./film-treatment-2026-12.spw"
+  what_is_open         = ~"./design-threads-2026-12.spw"
+  stories_and_film     = ~"./film-treatment-2026-12.spw"
   one_thing_to_pass_on = ~"./shareable-cells-2026-12.spw"
-  a_line_and_its_kin = ~"./finds-and-charged-edges-2026-12.spw"
-  house_and_guest    = ~"./house-and-guest-2026-12.spw"
+  a_line_and_its_kin   = ~"./finds-and-charged-edges-2026-12.spw"
+  house_and_guest      = ~"./house-and-guest-2026-12.spw"
+  newyear_rooms        = ~"./newyear-life-rooms-2026-12.spw"
+  egg_keeping          = ~"./egg-ecologies-2026-12.spw"
+  keepers              = ~"./keepers-2026-12.spw"
+  trajectory_2027      = ~"./episodic-commit-history-2027-2026-12.spw"
 }[reg=facet]
 
 ^"type_and_theme"{
@@ -72,6 +76,19 @@ summary = `Come with a question, take one file, and extend it without the others
   r5 = `Mount engage keys and site.spw workbench aliases must name paths that exist under the pinned submodule (npm run spw:doctor + pathRef walk).`
   r6 = `Register every new cache in one branch under .spw/caches/clusters/, with what it says in one line. scripts/tests/comb.test.mjs names any file that is in none or in two.`
   r7 = `Type no counts here. A count in a comment was wrong within a week; ls has it.`
+}[reg=facet]
+
+^"owner_claim"{
+  claim #caches-index-001 {
+    layer = "pragmatic"
+    hypothesis = `Partitioning flat .spw/caches/ files across six thematic cluster sub-indexes while leading with the creator's three uses routes sessions to one open thread without breaking flat citations.`
+    expression = .entry[caches]{ {inspire, type_and_theme, renders} ~> ^clusters[six] }<flat_paths>
+    spec_ref = ~"./index.spw"
+    impl_ref = ~"../../scripts/tests/comb.test.mjs"
+    probe_ref = `node --test scripts/tests/comb.test.mjs && npm run audit:spw-tree -- --home=caches`
+    falsification = `A cache under .spw/caches/ is omitted from clusters/, filed in two clusters, or audit:spw-tree reports unindexed cache warnings.`
+    status = "active"
+  }
 }[reg=facet]
 
 validation = #[

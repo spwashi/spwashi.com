@@ -181,7 +181,7 @@ validation: #[
 @signals: ~"../../scripts/lib/check-signals.mjs"
 @format: ~"../../scripts/lib/check-format.mjs"
 @workers: ~"../../scripts/check-workers.mjs"
-@plan: ~"../../.agents/plans/agentic-dev-contracts/PLAN.md"
+@plan: ~"../../.agents/plans/archive/agentic-dev-contracts/PLAN.md"
 @wonder_arch: ~"../conventions/wonder-architecture.spw"
 @wonder_script: ~"../../scripts/wonder.mjs"
 @wonder_memory: ~"../../public/js/runtime/memory/wonder-memory.js"

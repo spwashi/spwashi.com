@@ -87,8 +87,8 @@ reading_order: ?<
 >[reg=stream]
 
 ^"expression"{
-  inventory = language[index]{propose.inspect.bridge}<site>
-  loop = improve[language]{ecology.read.cache.patch.validate}<recursive>
+  inventory = language[index]{ propose ~> ?inspect ~> bridge }<site>
+  loop = improve[language]{ ecology; read; cache; patch; validate }<recursive>
 }[reg=facet]
 
 invariants: #[

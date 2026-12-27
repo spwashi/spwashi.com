@@ -346,5 +346,5 @@ fixity = "tending"
   ~#tension: "check:local answers did I break the site. Typecheck answers did I break the contract. One commit that does both spreads across bins the layout plan is trying to keep apart."
   !probe{ `node -e 'import fs from "node:fs"; const typecheck = JSON.parse(fs.readFileSync("package.json","utf8")).scripts.typecheck; if (!typecheck || !typecheck.includes("typescript/bin/tsc")) process.exit(1)'` }
   $%[typecheck.door, folder.scripts, commit.expression]
-  ~<"../../site-source-layout/wip.spw"> ~<"../../agentic-dev-contracts/index.spw"> ~<"../language-ladder-runtime-instrumentation/wip.spw">
+  ~<"../../site-source-layout/wip.spw"> ~<"../agentic-dev-contracts/index.spw"> ~<"../language-ladder-runtime-instrumentation/wip.spw">
 }

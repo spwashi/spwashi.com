@@ -193,7 +193,7 @@ Read these before writing:
 - `.agents/state/svg-aesthetic-depth-pass-memo.md`
 - `.agents/plans/archive/svg-surface-integration/PLAN.md`
 - `.agents/plans/archive/svg-surface-integration/svg-surface-integration.spw`
-- `.agents/plans/agentic-dev-contracts/PLAN.md`
+- `.agents/plans/archive/agentic-dev-contracts/PLAN.md`
 - `scripts/site-contracts.mjs`
 - `scripts/generate-route-runtime-manifest.mjs`
 - `public/css/spw-shell.css`

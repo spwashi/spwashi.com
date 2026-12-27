@@ -1,0 +1,82 @@
+# Review 2026-12-27 — active alignment track for reversible material-to-shot handoffs and signature studies across Home, Now, Texture, Attention, and Logo Studio.
+# Plan Index — domain-natural-history
+
+#>plan_domain_natural_history_index
+#:index #!plan
+#:operation #!align
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = #>domain_natural_history[align]{material.shot.signature}(domains)<handoff>
+
+operation = "align"
+fixity = "tending"
+
+@plans_root: ~"../index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+@plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
+@cache: ~"../../../.spw/caches/domain-natural-history-2026-12.spw"
+@dregg_logos: ~"../../../design/logos/dregg/index.html"
+@plan_texture: ~"../texture-website/PLAN.md"
+@plan_ecosystem: ~"../ecosystem-architecture/PLAN.md"
+
+intent: .{
+  owner = #domain_natural_history
+  kind = #!plan
+  bucket = #!active_backlog
+  artifacts = { @plan, @wip }
+  goal = (material@texture_website ~> shot@attention_productions ~> material@texture_website) & signature[family]<legible>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, observation, tending }
+  layer = { semantics, pragmatics }
+  phase = #!tending
+  memory = #!hot
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = (material[prompt] ~> shot[frame] ~> return[material]) & signature[motions]<handoff>
+  concepts = { domain_membrane, material_handoff, signature_family, handle_parity }
+  surfaces = { @cache, @dregg_logos, @plan_texture }
+  fixity = #!tending
+}[reg=facet]
+
+dispatch: .{
+  plan = @plan
+  wip = @wip
+  cache = @cache
+  dregg_logos = @dregg_logos
+  plan_texture = @plan_texture
+  plan_ecosystem = @plan_ecosystem
+}[reg=facet]
+
+^"connection_points"{
+  owner_rail = @plan_ecosystem
+  related_plans = { @plan_texture, @plan_ecosystem }
+}[reg=facet]
+
+^"owner_claim"{
+  claim_id = "plan-domain_natural_history-001"
+  layer = "pragmatic"
+  expression = material@texture_website ~> shot@attention_productions ~> material@texture_website
+  hypothesis = "A material handed from texture.website into an attention.productions shot and back retains its URL-encoded state and matches its authored Spw handle."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = @cache
+  probe_ref = `npm run check:workers && npm run audit:operator-controls`
+  falsification = "Cross-host links drop material or framing parameters on return, or chip handles disagree with destination vocabulary."
+  status = "active"
+}[reg=facet]
+
+#>wonder_domain_natural_history_return_leg
+?["Which URL fields survive a texture.website -> attention.productions -> texture.website round-trip without rewriting host vocabulary?"]{
+  #:depth #!computational ~#lens(projection)
+  ~#with: @cache @plan_texture
+  ~#hypothesis: "Carrying material slug and light ratio in query keys while keeping host-specific framing words local lets each tool speak its own vocabulary across a lossless return leg."
+  ~#expect: "check:workers and worker round-trip tests pass with zero server storage."
+  !probe{ "npm run check:workers" }
+  $%[handoff.retainedFields, handoff.returnParity]
+}

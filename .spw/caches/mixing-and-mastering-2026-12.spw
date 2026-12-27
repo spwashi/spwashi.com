@@ -17,7 +17,7 @@ operation = "cache"
 fixity = "experimental"
 source = "creator, 2026-12-22: reflect on mixing and mastering as a concept and aim for more performant visual depth"
 
-expression = depth[page]{ ground & sheet & figure }<one last pass>
+expression = depth[page]{ (ground & sheet & figure) ~> !master }<one_pass>
 
 summary = `Mixing gives every layer one job. Mastering is a single pass over the whole, done last and done the same way on every page. The site had been adding an effect to each layer and never making the pass.`
 
@@ -39,9 +39,25 @@ summary = `Mixing gives every layer one job. Mastering is a single pass over the
 
 ^"measured_2026_12_22"{
   .note: "three interleaved runs each; drawn in software, so read the ratio and not the milliseconds"
-  blur = `Blurring behind sheets that were already 97 percent solid cost 68 ms a frame. Without it the same scroll drew in 23 ms.`
+  %frame_ms_with_blur {
+    kind = "objective"
+    source = "software raster scroll benchmark, 3 interleaved runs (2026-12-22)"
+    value = 68
+    unit = "ms per frame (backdrop blur behind 97% solid sheets)"
+  }
+  %frame_ms_without_blur {
+    kind = "objective"
+    source = "software raster scroll benchmark, 3 interleaved runs (2026-12-22)"
+    value = 23
+    unit = "ms per frame (one lamp, three shadow heights, no backdrop blur)"
+  }
+  %mean_first_screen_chroma_before {
+    kind = "objective"
+    source = "12 first screens at 1280px day (2026-12-22)"
+    value = 0.010
+    unit = "OKLCH chroma (92% grey before section grounds)"
+  }
   overlays = `Gloss, resting rings and seam rails cost nothing that could be measured. They left because they said nothing.`
-  before = `Twelve first screens: mean chroma 0.010, 92 percent grey.`
 }[reg=facet]
 
 ^"cheap_depth"{
@@ -57,9 +73,22 @@ summary = `Mixing gives every layer one job. Mastering is a single pass over the
   type_page = `On a page of type there is no paper at all. Size, weight and margin carry the level, which is mixing with type alone.`
 }[reg=facet]
 
-^"probes"{
-  #>wonder_mute
-  ?["Mute one layer at a time. Which one does nobody miss?"]
-  #>wonder_album
-  ?["Lay twelve first screens side by side. Is one of them shouting, and is it the one that should?"]
+#>wonder_mute
+?["Mute one layer at a time. Which one does nobody miss?"]{
+  #:depth #!computational ~#lens(constraint)
+  ~#with: @place_table @material_physics
+  ~#hypothesis: "Removing a decorative layer (blur, resting ring, seam rail, gloss) before adding a new cue lowers paint time while sharpening figure-ground hierarchy."
+  ~#expect: "perf:layer-ablation confirms paper + veil + single shadow carries legibility without backdrop-filter."
+  !probe{ "rg -n 'backdrop-filter' public/css --glob '!**/bundles/**'" }
+  $%[layer.paintMs, layer.ablationNoticeability]
+}
+
+#>wonder_album
+?["Lay twelve first screens side by side. Is one of them shouting, and is it the one that should?"]{
+  #:depth #!experiential ~#lens(comparison)
+  ~#with: @place_table @render_season
+  ~#hypothesis: "Sharing one top lamp and surface-token table across twenty rooms keeps route transitions feeling like rooms in one building rather than unrelated microsites."
+  ~#expect: "All twenty rooms in tokens/surfaces.css resolve light-dark() ground, sheet, and signal pairs from one table."
+  !probe{ "rg -c 'data-spw-surface' public/css/tokens/surfaces.css" }
+  $%[rooms.sharedLamp, rooms.chromaSpread]
 }

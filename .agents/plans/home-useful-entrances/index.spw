@@ -1,0 +1,84 @@
+# Review 2026-12-27 — aligns Home and Now entrances after the cut-paper tree, dealt wonder doors, standing 13/26 close rule, and ?both= art turns.
+# Plan Index — home-useful-entrances
+
+#>plan_home_useful_entrances_index
+#:index #!plan
+#:operation #!align
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = #>home_useful_entrances[align]{home.now.folios}(entrances)<first_visit>
+
+operation = "align"
+fixity = "tending"
+
+@plans_root: ~"../index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+@plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
+@home_html: ~"../../../index.html"
+@now_html: ~"../../../now/index.html"
+@design_threads: ~"../../../.spw/caches/design-threads-2026-12.spw"
+@plan_landing: ~"../landing-visual-hierarchy/PLAN.md"
+@plan_screenshots: ~"../screenshot-semantics/PLAN.md"
+
+intent: .{
+  owner = #home_useful_entrances
+  kind = #!plan
+  bucket = #!public_route_proof_genre
+  artifacts = { @plan, @wip }
+  goal = visitor@home_html ~> { expression, material, story, commission } & @now_html[parity]<entrance>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { reading, tending }
+  layer = { semantics, pragmatics }
+  phase = #!tending
+  memory = #!hot
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = (@home_html[entrance] ~ @now_html[release_log]) ~> { tool, folio, service }<orientation>
+  concepts = { first_visit_door, season_parity, close_rule, commission_path }
+  surfaces = { @home_html, @now_html, @design_threads }
+  fixity = #!tending
+}[reg=facet]
+
+dispatch: .{
+  plan = @plan
+  wip = @wip
+  home_html = @home_html
+  now_html = @now_html
+  design_threads = @design_threads
+  plan_landing = @plan_landing
+  plan_screenshots = @plan_screenshots
+}[reg=facet]
+
+^"connection_points"{
+  owner_rail = @plan_landing
+  related_plans = { @plan_landing, @plan_screenshots }
+}[reg=facet]
+
+^"owner_claim"{
+  claim_id = "plan-home_useful_entrances-001"
+  layer = "pragmatic"
+  expression = (@home_html & @now_html) ~> { expression, material, story, commission }<zero_cls>
+  hypothesis = "Pairing Home's entrances with Now's current cycle record gives first-time and returning visitors a direct door to live tools and commissions without arrival shift or hand-dated decay."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = @home_html
+  probe_ref = `npm run audit:copy:clock && npm run audit:copy:accessor`
+  falsification = "Home or Now carries a decayed hand-typed close date, or Now announces a room with no matching entrance from Home."
+  status = "active"
+}[reg=facet]
+
+#>wonder_home_now_entrance_parity
+?["Which room newly logged on /now/ lacks a one-click entrance from Home's opening or dealt doors?"]{
+  #:depth #!experiential ~#lens(comparison)
+  ~#with: @home_html @now_html @design_threads
+  ~#hypothesis: "Keeping at least one direct link or dealt wonder-door on Home for the newest studio note on /now/ turns the season log and front page into one coherent issue."
+  ~#expect: "audit:copy:clock reports zero decayed dates on both / and /now/, and their shared five-picture tour strip uses identical turn controls."
+  !probe{ "npm run audit:copy:clock" }
+  $%[home.nowLinkOverlap, copy.decayedDates]
+}

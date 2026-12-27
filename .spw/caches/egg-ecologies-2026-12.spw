@@ -74,10 +74,31 @@ expression = keep[one]{change(size); change(material); change(owner)}<law>
 }[reg=facet]
 
 #>wonder_egg_name_in_the_hat
-?["There is a name sewn inside the hat on the steps of the fire utility. Is it Starlock?"]
+?["There is a name sewn inside the hat on the steps of the fire utility. Is it Starlock?"]{
+  #:depth #!experiential ~#lens(inquiry)
+  ~#with: @eggs @gift_or_find
+  ~#hypothesis: "An object that is neither a gift set out nor a find thrown away ('someone is coming back') gives a table an immediate obligation without scripting a plot."
+  ~#expect: "The page leaves three open table questions unanswered until a Wednesday session plays them."
+  !probe{ "rg -n 'hat|Starlock' play/rpg-wednesday/eggs/index.html" }
+  $%[lore.openQuestions, lore.tableCanon]
+}
 
 #>wonder_egg_sixth_family
-?["Which shell has no family yet: the obsidian one with a button, or the cream one somebody mended with gold staples?"]
+?["Which shell has no family yet: the obsidian one with a button, or the cream one somebody mended with gold staples?"]{
+  #:depth #!semantic ~#lens(comparison)
+  ~#with: @image_assets
+  ~#hypothesis: "A sixth family earns a place only if its thermal mechanism differs physically from carry, steady, seal, radiate, and huddle (for example, kintsugi mend holding heat along seams)."
+  ~#expect: "Five families currently map 1:1 onto the five keepers on /play/rpg-wednesday/keepers/."
+  !probe{ "rg -c 'data-keeper' play/rpg-wednesday/keepers/index.html" }
+  $%[families.thermalMechanisms, drawer.unplacedEggs]
+}
 
 #>wonder_egg_walls
-?["If Starlock's plaster is burnt eggshell, do the luckwrights know whose?"]
+?["If Starlock's plaster is burnt eggshell, do the luckwrights know whose?"]{
+  #:depth #!experiential ~#lens(memory)
+  ~#with: @world @dregg_place
+  ~#hypothesis: "Architectural lime burned from old shells ties town building material directly to dragon lineage without requiring living dragons onstage."
+  ~#expect: "Both /play/rpg-wednesday/world/#past-starlock and /play/rpg-wednesday/eggs/ mark unplayed lore explicitly as draft."
+  !probe{ "rg -n 'past-starlock' play/rpg-wednesday/world/index.html" }
+  $%[world.analogLaws, world.draftMarkers]
+}

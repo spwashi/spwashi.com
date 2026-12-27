@@ -22,7 +22,7 @@ fixity = "tending"
 source = "creator, 2026-12-26: enhanced RPG mechanics that use psychological, theatrical or thematic awareness; think of enhancements to the character development and environmental physics or ecological integration"
 standing = "A draft for the creator and the table. Nothing here is canon until it is played."
 
-expression = person[kept]{carry; steady; hold; give; share}<move>
+expression = person[kept]{ carry, steady, hold, give, share } ~> !move<session>
 
 ^"one_rule"{
   rule = `An egg keeps what keeps it warm. So does a person, and so does a place.`
@@ -67,10 +67,31 @@ expression = person[kept]{carry; steady; hold; give; share}<move>
 }[reg=facet]
 
 #>wonder_keepers_thread
-?["One gold thread runs through every floor. Boof ties us together. Is she the thread?"]
+?["One gold thread runs through every floor. Boof ties us together. Is she the thread?"]{
+  #:depth #!experiential ~#lens(comparison)
+  ~#with: @keepers @eggs
+  ~#hypothesis: "A five-story keystone diagram where extinguishing one lamp re-voices the other four floors teaches trophic interdependence through pure CSS state."
+  ~#expect: "Extinguishing any of the five lamps on /play/rpg-wednesday/keepers/ causes zero layout shift because italic lines are pre-sized."
+  !probe{ "rg -n 'lamp|floor' play/rpg-wednesday/keepers/index.html" }
+  $%[keepers.floors, keepers.lampShiftPx]
+}
 
 #>wonder_keepers_starlock
-?["Which of the five kept Starlock?"]
+?["Which of the five kept Starlock?"]{
+  #:depth #!semantic ~#lens(choice)
+  ~#with: @character @eggs
+  ~#hypothesis: "Passing the chosen keeper from /keepers/ into /play/rpg-wednesday/character/ via URL query seeds character temperament from physical heat transfer rather than class stats."
+  ~#expect: "Each of the five keepers links directly into the character lab with its question."
+  !probe{ "rg -n '/play/rpg-wednesday/character/' play/rpg-wednesday/keepers/index.html" }
+  $%[keepers.characterLinks]
+}
 
 #>wonder_keepers_two
-?["What does somebody do who was kept by two, on the night the two disagree?"]
+?["What does somebody do who was kept by two, on the night the two disagree?"]{
+  #:depth #!experiential ~#lens(inquiry)
+  ~#with: @table_moves @after_the_movie
+  ~#hypothesis: "Holding two incompatible thermal instincts (e.g., pine's sealed patience vs ground's audible crack) generates dramatic table tension without extra dice rules."
+  ~#expect: "Table moves remain four self-contained cards on /play/rpg-wednesday/tropes/#table-moves."
+  !probe{ "rg -n 'table-moves' play/rpg-wednesday/tropes/index.html" }
+  $%[keepers.dualTension, tropes.tableMoves]
+}

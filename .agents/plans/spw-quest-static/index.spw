@@ -1,0 +1,82 @@
+# Review 2026-12-27 — standalone static edition exporter for spw.quest (../spw.quest), synced through acorn stage, picture readings, and /pivot reader.
+# Plan Index — spw-quest-static
+
+#>plan_spw_quest_static_index
+#:index #!plan
+#:operation #!align
+#:fixity #!tending
+#:layer #!pragmatics
+
+expression = #>spw_quest_static[align]{export.adapter.shell}(edition)<standalone>
+
+operation = "align"
+fixity = "tending"
+
+@plans_root: ~"../index.spw"
+@plan_index_convention: ~"../../../.spw/conventions/plan-index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@scholarly_utilization: ~"../../../.spw/language/scholarly-expression-utilization.spw"
+@plan: ~"./PLAN.md"
+@wip: ~"./wip.spw"
+@exporter: ~"../../../workers/spw-quest/export-edition.mjs"
+@carry_pivot: ~"../../../workers/spw-quest/carry-pivot.mjs"
+@plan_quest: ~"../spw-quest/PLAN.md"
+@plan_kit: ~"../workers-wonder-kit/PLAN.md"
+
+intent: .{
+  owner = #spw_quest_static
+  kind = #!plan
+  bucket = #!active_backlog
+  artifacts = { @plan, @wip }
+  goal = source@plan_quest ~> @exporter ~> edition[static, offline_shell]<standalone>
+}[reg=facet]
+
+^"dimensions"{
+  practice = { tending, contract }
+  layer = #!pragmatics
+  phase = #!tending
+  memory = #!hot
+}[reg=facet]
+
+^"conceptual_model"{
+  thesis = (@exporter & @carry_pivot) ~> { html[static], shell_digest, pin_guard }<standalone_host>
+  concepts = { static_edition, slashless_html, shell_pin, query_adapter }
+  surfaces = { @exporter, @carry_pivot }
+  fixity = #!tending
+}[reg=facet]
+
+dispatch: .{
+  plan = @plan
+  wip = @wip
+  exporter = @exporter
+  carry_pivot = @carry_pivot
+  plan_quest = @plan_quest
+  plan_kit = @plan_kit
+}[reg=facet]
+
+^"connection_points"{
+  owner_rail = @plan_quest
+  related_plans = { @plan_quest, @plan_kit }
+}[reg=facet]
+
+^"owner_claim"{
+  claim_id = "plan-spw_quest_static-001"
+  layer = "pragmatic"
+  expression = @exporter[pin_checked] ~> edition[json_digests] & ~!(checkout_inside_repo)
+  hypothesis = "workers/spw-quest/export-edition.mjs keeps the sibling ../spw.quest static repository current and pin-verified without overwriting edition-owned browser adapter or service-worker files."
+  spec_ref = ~"./PLAN.md"
+  impl_ref = @exporter
+  probe_ref = `node --check workers/spw-quest/export-edition.mjs && npm run check:workers`
+  falsification = "The exporter omits a reader pin check, overwrites edition-owned sw.js/browser.js, or places ../spw.quest inside this tree."
+  status = "active"
+}[reg=facet]
+
+#>wonder_spw_quest_static_query_routes
+?["Which query-driven spw.quest routes can hydrate cleanly in static/browser.js without duplicating server renderers?"]{
+  #:depth #!computational ~#lens(projection)
+  ~#with: @exporter @carry_pivot @plan_quest
+  ~#hypothesis: "Bundling pure state+render modules the way carry-pivot.mjs bundles /pivot's ?line= reader lets /specimens and /physics answer query strings on a static file host."
+  ~#expect: "carry-pivot.mjs already keeps /pivot's client script digest-locked in check:workers (6cd2060c4)."
+  !probe{ "node --test workers/spw-quest/test/*.test.mjs" }
+  $%[edition.queryRoutes, edition.bundleBytes]
+}

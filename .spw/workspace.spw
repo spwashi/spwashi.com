@@ -163,13 +163,13 @@ invariants: #[
   }
 }[reg=facet]
 
-expression = workspace[roots]{authored.semantic.pragmatic.generated}<kernel>
+expression = workspace[roots]{ .authored ~> semantic ~> pragmatic ~> $generated }<kernel>
 
 ^"owner_claim"{
   claim #workspace-roots-001 {
     layer = "pragmatic"
     hypothesis = `The ^"roots" frame makes every durable cluster addressable by sigil without enumerating _workbench as consumer content.`
-    expression = roots[sigil]{consumer.first}<address>
+    expression = roots[sigil]{ consumer & ~!(~workbench[content]) }<address>
     probe_ref = `npm run spw:roots && rg '@workbench: ~\"\\./_workbench\"' .spw/workspace.spw && rg 'scan_exclusion' .spw/workspace.spw`
     falsification = `roots omits conventions/language/surfaces, or lists workbench internals as peer consumer roots without infrastructure role.`
     status = "active"

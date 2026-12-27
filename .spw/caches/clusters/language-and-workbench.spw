@@ -49,9 +49,9 @@ fixity = "tending"
 
 expression = ^cluster[language]{ syntax & operads & memory & topography }<workbench>
 
-# Moved from caches/index.spw on 2026-12-24.
+# Moved from caches/index.spw on 2026-12-24; pin refreshed 2026-12-27.
 ^"workbench_align_2026_07"{
-  pin = `submodule at 3eaab63 (a valence modifier chain rides the expression as a charge-sign; mount.spw pin_note). 14b4b47 before it landed fingerprint, resolve, lint, walk isolation, query --stats, the ~> project-join token, and the lattice colon species; f2e5b61 before that. Copy verification did not need those bumps — @copy_hypermedia_key_2026_09#hk-007.`
+  pin = `submodule at f0fb9695 (reactant pockets and bracket sides, 2026.12.13 cut, PR CI; mount.spw pin_note), after bcf0da18 (trace-free diagnostics, unified number scanner, %-led quantities, dual-end brace labels), 3eaab63 (valence charge-sign), 14b4b47 (fingerprint, resolve, lint, ~> project-join), and f2e5b61. Copy verification did not need those bumps — ~"../copy-hypermedia-key-2026-09.spw#hk-007".`
   bridge_files = #[
     `mount.spw engage + orientation_contract`,
     `workspace.spw boundary + LSP roots`,

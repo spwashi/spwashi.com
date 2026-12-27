@@ -120,14 +120,29 @@ for (const [name, places] of firstAnchor) {
   for (const place of places.slice(1)) add(place.file, place.line, 'warn', `first anchor #>${name} also opens ${rel(places[0].file)}`);
 }
 
-/* An index names a file when its basename or its path from the index appears in it.
+/* An index names a file when its basename or its path from the index appears in it,
+   or in a clusters/*.spw sub-index that the index cites.
    A folder x/ beside a document x.spw is that document's; x.spw naming a file counts too. */
 const indexes = files.filter((file) => path.basename(file) === 'index.spw');
+const subIndexes = new Map();
+for (const idx of indexes) {
+  const dir = path.dirname(idx);
+  const subs = [];
+  for (const match of texts.get(idx).matchAll(/~"\.\/(clusters\/[^"#]+\.spw)"/g)) {
+    const sub = path.join(dir, match[1]);
+    if (texts.has(sub)) subs.push(sub);
+  }
+  if (subs.length) subIndexes.set(idx, subs);
+}
 const names = (holder, dir, file) => texts.has(holder) && holder !== file
   && (texts.get(holder).includes(path.basename(file)) || texts.get(holder).includes(path.relative(dir, file).split(path.sep).join('/')));
 const namedBy = (file) => {
   for (let dir = path.dirname(file); dir.startsWith(TREE); dir = path.dirname(dir)) {
-    if (names(path.join(dir, 'index.spw'), dir, file)) return true;
+    const idx = path.join(dir, 'index.spw');
+    if (names(idx, dir, file)) return true;
+    for (const sub of subIndexes.get(idx) ?? []) {
+      if (names(sub, path.dirname(sub), file) || names(sub, dir, file)) return true;
+    }
     if (dir !== TREE && names(`${dir}.spw`, path.dirname(dir), file)) return true;
   }
   return false;

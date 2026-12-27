@@ -1,4 +1,4 @@
-# Design threads, open for other hands (2026-12-24)
+# Design threads, open for other hands (2026-12-27)
 #
 # operation: cache | fixity: tending
 # One entry for each piece of design work that is under way: where it stands,
@@ -44,9 +44,9 @@
 
 operation = "cache"
 fixity = "tending"
-source = "creator direction in session, 2026-12-22 to 2026-12-24"
+source = "creator direction and landed sessions, 2026-12-22 to 2026-12-26"
 
-expression = threads[open]{ doors & rooms & cauldron & words & settings & specimens & canvas & table }<hands>
+expression = threads[open]{ {doors, rooms, cauldron, words, settings, specimens} & {canvas, table, map, numbers, framing} }<hands>
 
 summary = `A page is a made ground with cut paper on it, under one light. It opens with something to do, keeps the long parts in rooms with names worth remembering, and changes a little each day without ever moving under a reader.`
 
@@ -70,11 +70,11 @@ contents = #[
 
 ^"threads"{
   doors_and_rotation = {
-    state = `Built 2026-12-24. Nine pages, fifty-nine doors, three a day. Since 2026-12-26 Home's row takes a word: today, why, how, when, who, what.`
+    state = `Built 2026-12-24, deepened 2026-12-26. Nine pages, seventy-eight+ doors (including eleven from /topics/film/after/ and /topics/film/crew/ and three from the number plates), three a day. Home's row takes a word (today, why, how, when, who, what) and mounts in 2.5s; 24 doors and 7 rooms declare seasonal windows via data-door-days.`
     open_first = @door_turn
-    extend = `Write a door in the page's own HTML, in the row or in its template; name the rooms it may open in data-doors-to; then npm run wonder:doors.`
+    extend = `Write a door in the page's own HTML, in the row or in its template; name the rooms it may open in data-doors-to (and optional data-door-days); then npm run wonder:doors.`
     judge = `scripts/tests/wonder-doors.test.mjs reads every answer in its room`
-    next = `Craft, Math, RPG Wednesday and the blog have no doors yet. Other strips that could be dealt instead of fixed: the living terms, the reference packets, the specimens.`
+    next = `Craft, Math, RPG Wednesday and the blog have no doors row of their own yet. Other strips that could be dealt instead of fixed: the living terms, the reference packets, the specimens.`
     waits = `the creator's eye on sixteen questions written on 2026-12-24`
   }
   topic_map = {
@@ -86,10 +86,10 @@ contents = #[
     waits = `whether the way is drawn stop by stop. That is motion, so it is asked first.`
   }
   framing_bench = {
-    state = `Built 2026-12-26 on attention.productions. The frame stays in view while its words are tuned, on every screen: pinned over the words on a phone, a tablet and a desk, whole beside them on a phone held sideways. A crop draws another screen's shape inside the frame and says whether the focus survives it. The frame can fill the screen, and Back closes it.`
+    state = `Built 2026-12-26 on attention.productions (10f1f2372, be67f3411). The frame stays in view while its words are tuned, on every screen: pinned over the words on a phone, a tablet and a desk, whole beside them on a phone held sideways. A crop draws another screen's shape inside the frame and says whether the focus survives it. Chosen words wear the reader's own selection colors under high contrast / forced colors.`
     open_first = #[ @framing_page, @framing_style ]
     extend = `The frame's box is a strut that takes no shape from the shot, so a ratio never moves a word. Anything that would float over the frame or the words stands in the page instead. A guide that should stay out of a picture is hidden under data-still.`
-    judge = `workers/attention-productions/test/framing.test.mjs, then a finger: drag the ring, the lamp and the bar on a phone and see the page hold still`
+    judge = `workers/attention-productions/test/framing.test.mjs (34 tests), then a finger and forced-colors mode: drag the ring, the lamp and the bar on a phone and see the page hold still`
     next = `a crop that slides to follow the focus, as an editor would place it; and spwashi.com/topics/film/crew/ linking a shot with its phone crop drawn`
   }
   art_by_hand = {
@@ -104,21 +104,21 @@ contents = #[
     waits = `the creator's eye on the eight words, on which painting stands with which material, and on the nine names`
   }
   numbers_by_hand = {
-    state = `Built 2026-12-26. Three topic pages made a claim about numbers and had nothing to try. Probability now has a thousand kitchens and the alarms that ring in them; Forecasting has a made-up bakery and the room it leaves; Visualization has the same two numbers as a length, an area and a color, and asks how many times more. A choice is a few plain words, the answer is one drawing and one sentence, and both stand in the page before any script runs. A choice goes into the address: /topics/math/probability/?fire=1000&toast=10#alarms`
+    state = `Built 2026-12-26 (35b730add, be67f3411). Probability has a thousand kitchens and the alarms that ring in them; Forecasting has a made-up bakery and the room it leaves (with four-line room reserved at 320px); Visualization has the same two numbers as a length, an area and a color, and asks how many times more. Chosen words take the reader's selection colors in high contrast, and a choice goes into the address: /topics/math/probability/?fire=1000&toast=10#alarms`
     open_first = #[ @number_plates, @number_labs ]
     extend = #[
       `Find a page that makes a claim a hand could test. Say it as a scene (a kitchen, a bakery), then one or two questions with two or three answers each, then the sentence. If the sentence needs the drawing explained, change the drawing.`,
       `The drawing goes in PLATES with its resting state, the section in the page, and node scripts/math-plates.mjs --write puts the drawing there.`,
     ]
-    judge = `scripts/tests/number-plates.test.mjs holds the sums and the words at rest. For the drawing: somebody says what changed without reading the sentence.`
+    judge = `scripts/tests/number-plates.test.mjs holds the sums and the words at rest. For the drawing: somebody says what changed without reading the sentence, and 320px high-contrast holds height across every choice.`
     next = `film editing: some shots in a fixed time, one held longer. That page is still a stub that asks for a beat map.`
     waits = `the creator's eye on the scenes and on every sentence`
   }
   rooms = {
-    state = `Twenty-two rooms opened on 2026-12-24, Software and Recipes last. The counts are kept in the convention.`
+    state = `Twenty-six rooms opened 2026-12-24..26 (including /settings/dials/ and /settings/state/ in 768f693d1, /play/rpg-wednesday/eggs/ and /keepers/, /topics/film/after/ and /crew/). Pages over 2,500 words dropped from 18 to 12 across 250 routes.`
     open_first = @page_length
-    next = #[ `/settings/`, `/design/components/`, `/services/ (its long page is the buying page: take care)`, `/play/rpg-wednesday/`, `/design/`, `/`, `/play/pie/`, `/curriculum/` ]
-    judge = `Compare the old page's words and ids with the new rooms together. Nothing may be missing.`
+    next = #[ `/design/components/ (5,192w)`, `/services/ (5,088w — buying page: take care)`, `/play/rpg-wednesday/ (4,907w)`, `/design/ (4,852w)`, `/ (4,400w)`, `/about/website/ (4,047w)`, `/play/pie/ (3,854w)`, `/curriculum/ (2,994w)` ]
+    judge = `Compare the old page's words and ids with the new rooms together, and run npm run audit:page-length. Nothing may be missing.`
   }
   cauldron = {
     state = `Rebuilt 2026-12-24 in three steps: what you hold, the line it makes, take it with you. A held thing is one card everywhere it is shown.`
@@ -152,8 +152,9 @@ contents = #[
     waits = `the creator's eye, and whether any of them should move`
   }
   settings_page = {
-    state = `Next in line. About 5,700 words, the longest page left.`
-    direction = `Settings grouped by where they sit: this word, this page, this device. Each says what it will change before it is pressed.`
+    state = `Split on 2026-12-24 (768f693d1): the shelf stays at /settings/, every dial is at /settings/dials/, what is on right now is at /settings/state/, and kernel/progression.js holds the build-rate dials.`
+    direction = `Each dial shows what it will change beside itself before it is pressed (.agents/plans/settings-ornament-resonance/PLAN.md), grouped by reach: this word, this page, this device.`
+    waits = `the shelf's words, and whether presets go live at /settings/#presets`
   }
   design_and_germs = {
     state = `/design/specimens/ keeps one living example of twelve kinds; npm run audit:specimens counts nineteen kinds across the site and lists the odd ones out.`
@@ -179,7 +180,25 @@ contents = #[
   hidden_by_depth = `data-spw-copy-depth can hide a passage from most readers. Several good ones had never been seen.`
   place_wins = `A room's color comes from one table (@surfaces). Before adding a rule, find out which one is winning.`
   flex_not_grid = `Some page bodies are a wrapped row and not a grid, so grid-column does nothing there. A wide section needs flex: 1 0 100%.`
+  import_stamp_cascade = `When the build stamps a shared script and rewrites importers, every edited importer must take a new content-stamped filename too (piecesToRename in @site_build, 4df1e1a30), or a 20-minute cache window runs two site scripts at once.`
+  paper_under_hover = `Words sit on paper, never on bare tile. A hover/charge rule on a frame or [data-spw-semantic-expression] must tint via box-shadow or background-image, never replace background (scripts/tests/paper-holds.test.mjs, 58fefdbcd).`
+  forced_colors_chosen = `High-contrast / forced-colors mode strips fills and shadows. Mark a chosen word with SelectedItem / SelectedItemText or an explicit border/shape change, and reserve 4-line sentence room at 320px (be67f3411).`
 }[reg=facet]
+
+^"measures"{
+  %topic_map_journeys {
+    kind = "objective"
+    source = "scripts/tests/topic-map.test.mjs (2026-12-26)"
+    value = 9312
+    unit = "verified shortest-path topic journeys across 97 topics and 571 links"
+  }
+  %pages_over_2500w {
+    kind = "objective"
+    source = "npm run audit:page-length (2026-12-27)"
+    value = 12
+    unit = "pages over 2500 words across 250 routes (down from 18)"
+  }
+}
 
 ^"asks_first"{
   .note: "the creator's to decide; bring a demo, not a landing"
@@ -193,13 +212,19 @@ contents = #[
 ?["Does a page that is different tomorrow bring someone back, or does it make them doubt they are in the same place?"]{
   #:depth #!experiential ~#lens(comparison)
   ~#with: @day_seed @wonder
-  ~#hypothesis: "Small dealt rows on a page whose bones never move read as a place someone lives in."
-  ~#tension: "A door seen yesterday cannot be found today, except by turning."
+  ~#hypothesis: "Small dealt rows on a page whose bones never move read as a place someone lives in, especially when every dealt state carries a shareable URL parameter."
+  ~#expect: "Dealt strips on Home and Now (doors, ?both= pairs, 9-room tour) hold identical pixel height across every turn (CLS <= 0.006)."
+  ~#tension: "A door seen yesterday cannot be found today, except by turning or following its question-word link."
+  !probe{ "node --test scripts/tests/wonder-doors.test.mjs scripts/tests/home-studies.test.mjs" }
+  $%[deal.heightParity, deal.addressableState, deal.returnRate]
 }
 
 #>wonder_word_that_does_it
 ?["If a word does what it says, how many such words can a page hold before the page is about the words?"]{
   #:depth #!cognitive ~#lens(inquiry)
-  ~#with: @word_sets
-  ~#hypothesis: "One to a paragraph, and none in a paragraph that explains something."
+  ~#with: @word_sets @words_that_do
+  ~#hypothesis: "At most one marked word per heading and zero inside explanatory paragraphs keeps the mark teaching the sentence rather than competing with it."
+  ~#expect: "All 30 words-that-do placements across 22 pages sit inside headings with zero line-height delta at 390px and 1200px."
+  !probe{ "node --test scripts/tests/words-that-do.test.mjs" }
+  $%[words.perHeading, words.inParagraphs, words.lineHeightDelta]
 }

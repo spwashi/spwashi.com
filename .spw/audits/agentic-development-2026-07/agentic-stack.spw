@@ -7,7 +7,7 @@
 #:layer #!pragmatics
 
 @index: ~"./index.spw"
-@contracts_plan: ~"../../../.agents/plans/agentic-dev-contracts/PLAN.md"
+@contracts_plan: ~"../../../.agents/plans/archive/agentic-dev-contracts/PLAN.md"
 @optimization_plan: ~"../../../.agents/plans/agent-optimization/PLAN.md"
 
 ^"layers"{

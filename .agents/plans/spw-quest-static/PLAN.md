@@ -1,5 +1,7 @@
 # Static spw.quest
 
+**Status 2026-12-27.** `workers/spw-quest/export-edition.mjs` stands current through the December 23–24 acorn stage, ten picture readings, and `/pivot` reader script (`carry-pivot.mjs`, `6cd2060c4`). Next slice: carry stateful query handling for `/specimens` and `/physics` in the standalone browser adapter, while keeping the checkout at `../spw.quest` outside this tree.
+
 - Goal: keep an independent, hostable static spw.quest repository (spwashi/spw.quest) current with its source, so its routes can stand alone.
 - Boundaries: publish only the standalone site; preserve existing projects and in-progress changes; no host names or deploy mechanics in either repository's docs.
 - Surface: `workers/spw-quest/export-edition.mjs` renders each address from the source and writes the generated files, listed with digests in the edition's `edition.json`. The edition owns its adapter (`static/browser.js`), shell (`sw.js`), preview server, tests and `AGENTS.md`; the export never writes those.

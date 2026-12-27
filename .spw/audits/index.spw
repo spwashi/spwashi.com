@@ -212,7 +212,7 @@ fixity = "tending"
 }
 
 ^"reading_orders"{
-  expression = audit[order]{cascade.theme}<thorough>
+  expression = audit[order]{ ?<cascade> ~ ^theme }<thorough>
 
   performance_cascade = ?<
     @build_runtime_performance,
@@ -351,40 +351,40 @@ fixity = "tending"
 ^"thoroughness_minimum"{
   before_broad_refactor {
     *do = `Read performance_cascade + layout_device + page_spacing_runtime_cascade`
-    expression = thoroughness[refactor]{performance.layout.page_spacing.runtime}<gate>
+    expression = thoroughness[refactor]{ performance & layout & page_spacing & runtime }<gate>
   }
   before_feature_work {
     *do = `Read page_memory_features + run npm run ecology`
-    expression = thoroughness[features]{page.memory.ecology}<gate>
+    expression = thoroughness[features]{ (page & $memory) ~> !ecology }<gate>
   }
   before_agent_ops {
     *do = `Read agent_editor + recursive_improvement`
-    expression = thoroughness[agents]{editor.recursive}<gate>
+    expression = thoroughness[agents]{ editor; recursive }<gate>
   }
   before_plan_ecology_work {
     *do = `Read plan_ecology_semantics + planning-ecology#research_bridge_map`
-    expression = thoroughness[plans]{ecology.semantics.archive}<gate>
+    expression = thoroughness[plans]{ (ecology & semantics) ~> archive }<gate>
   }
   before_history_orientation {
     *do = `Read commit_history_deep — epochs + volume before skill-induction lens`
-    expression = thoroughness[history]{git.epochs.cadence}<gate>
+    expression = thoroughness[history]{ git; epochs; cadence }<gate>
   }
   before_language_work {
     *do = `Read language_operators + npm run ecology:language`
-    expression = thoroughness[language]{operators.claims.v04}<gate>
+    expression = thoroughness[language]{ (operators, ^claims, v04) ~> !ecology_language }<gate>
     ~see = @language_utilization
   }
   before_copy_work {
     *do = `Read vocabulary_metaphor_cascade`
-    expression = thoroughness[copy]{vocabulary.metaphor.growth}<gate>
+    expression = thoroughness[copy]{ vocabulary ~> metaphor ~> growth }<gate>
   }
   before_nav_interaction_research {
     *do = `Read metaphor_primitive_research_cascade`
-    expression = thoroughness[research]{navigation.interaction.rendering}<gate>
+    expression = thoroughness[research]{ navigation & interaction & rendering }<gate>
   }
   before_audit_session_land {
     *do = `Read @working_tree_index + registry_groups; git status --short .spw/`
-    expression = thoroughness[audit]{working_tree.registry}<gate>
+    expression = thoroughness[audit]{ working_tree; registry }<gate>
   }
   $cache_rule {
     rule = `New audit insights → semantic capacity cache or audits/index registry before HTML/CSS/JS sprawl`
@@ -405,7 +405,7 @@ fixity = "tending"
     `plan: read the Status line against the tree; add a >>[date] entry and a fresh ^"cache" to wip.spw (wip-notebook.spw)`
   ][reg=set]
   cooling = `An audit with no sensor and nothing dated in 60 days shows "cool?". Cooling (fixity cold, operation archive) is the creator's call; the queue names candidates and changes nothing.`
-  expression = tending[queue]{audit.plan}<oldest>
+  expression = tending[queue]{ ?audit ~ ~plan }<oldest>
   ~see = ~"../conventions/wip-notebook.spw"
 }[reg=facet]
 

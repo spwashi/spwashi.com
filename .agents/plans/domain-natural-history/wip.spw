@@ -1,0 +1,31 @@
+# Review 2026-12-27 — hot notes for texture.website <-> attention.productions material-to-shot round-trip after Dec 26 framing bench and Home ?both= pairs.
+# wip — domain-natural-history
+#
+#>plan_domain_natural_history_wip
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@plan: ~"./PLAN.md"
+@index: ~"./index.spw"
+@wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
+@cache: ~"../../../.spw/caches/domain-natural-history-2026-12.spw"
+
+operation = "cache"
+fixity = "tending"
+
+^"stream"{
+ >>[2026-12-27 09:12] verify — Home's eight ?both= painting/material pairs (63740fb8a), /design/logos/dregg/'s six-material walk (0320a518d), and attention.productions's pinned framing bench (10f1f2372, be67f3411) are live. Next slice is one explicit reversible material-to-shot link pair between texture.website and attention.productions verified by worker round-trip tests.
+}
+
+^"open"{
+ return_leg = ~"./index.spw#wonder_domain_natural_history_return_leg"
+}
+
+^"cache"{
+ ~#status: "implementing"
+ ~#next_commit: "=[domains] Wire one reversible material-to-shot link pair between texture.website and attention.productions"
+ ~#files_hot: "workers/texture-website/, workers/attention-productions/, .spw/caches/domain-natural-history-2026-12.spw"
+ ~#gate: "nothing"
+ ~#last_stream: "2026-12-27"
+}

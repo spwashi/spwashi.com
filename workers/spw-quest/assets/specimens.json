@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1325,
+  "count": 1329,
   "specimens": [
     {
       "id": "h-capsule",
@@ -6508,13 +6508,6 @@
       "line": "#>agent_optimization[contract]{census.budget.gate}(agents)<smaller_read>"
     },
     {
-      "id": "p-agentic-dev-contracts",
-      "source": "plans",
-      "name": "agentic-dev-contracts",
-      "file": ".agents/plans/agentic-dev-contracts/index.spw",
-      "line": "#>agentic_dev_contracts[contract]{check_local.manifest}(scripts)<one_door>"
-    },
-    {
       "id": "p-blog-blob-spw",
       "source": "plans",
       "name": "blog-blob-spw",
@@ -6613,6 +6606,13 @@
       "line": "#>designer_conversation_canvas[prime]{annotation.specimen}(design)<named_review>"
     },
     {
+      "id": "p-domain-natural-history",
+      "source": "plans",
+      "name": "domain-natural-history",
+      "file": ".agents/plans/domain-natural-history/index.spw",
+      "line": "#>domain_natural_history[align]{material.shot.signature}(domains)<handoff>"
+    },
+    {
       "id": "p-ecosystem-architecture",
       "source": "plans",
       "name": "ecosystem-architecture",
@@ -6667,6 +6667,13 @@
       "name": "history-reflow",
       "file": ".agents/plans/history-reflow/index.spw",
       "line": "#>history_reflow[prime]{episode.symbols}(commits)<readable_history>"
+    },
+    {
+      "id": "p-home-useful-entrances",
+      "source": "plans",
+      "name": "home-useful-entrances",
+      "file": ".agents/plans/home-useful-entrances/index.spw",
+      "line": "#>home_useful_entrances[align]{home.now.folios}(entrances)<first_visit>"
     },
     {
       "id": "p-homonym-renaming",
@@ -6851,6 +6858,13 @@
       "line": "#>smut_today_crew[prime]{crew.draw.pins}(smut.today)<daily_world>"
     },
     {
+      "id": "p-smut-weekly-topography",
+      "source": "plans",
+      "name": "smut-weekly-topography",
+      "file": ".agents/plans/smut-weekly-topography/index.spw",
+      "line": "#>smut_weekly_topography[align]{room.choice.memory}(worker)<seven_days>"
+    },
+    {
       "id": "p-spellcraft-authoring",
       "source": "plans",
       "name": "spellcraft-authoring",
@@ -6879,6 +6893,13 @@
       "line": "#>spw_quest[prime]{guide.pivot.build}(worker)<clarity>"
     },
     {
+      "id": "p-spw-quest-static",
+      "source": "plans",
+      "name": "spw-quest-static",
+      "file": ".agents/plans/spw-quest-static/index.spw",
+      "line": "#>spw_quest_static[align]{export.adapter.shell}(edition)<standalone>"
+    },
+    {
       "id": "p-state-block-projections",
       "source": "plans",
       "name": "state-block-projections",
@@ -6891,6 +6912,13 @@
       "name": "topic-building-blocks",
       "file": ".agents/plans/topic-building-blocks/index.spw",
       "line": "#>topic_building_blocks[align]{course.shelf.figures}(topics)<path>"
+    },
+    {
+      "id": "p-town-library-renewal",
+      "source": "plans",
+      "name": "town-library-renewal",
+      "file": ".agents/plans/town-library-renewal/index.spw",
+      "line": "#>town_library_renewal[align]{town.arrivals.library}(world)<gift_or_find>"
     },
     {
       "id": "p-workers-wonder-kit",

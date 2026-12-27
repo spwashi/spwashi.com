@@ -30,7 +30,7 @@
 @plan_typescript_integration: ~"../archive/typescript-integration/PLAN.md"
 @wip_typescript_integration: ~"../archive/typescript-integration/wip.spw"
 @wip_notebook: ~"../../../.spw/conventions/wip-notebook.spw"
-@plan_agentic_dev_contracts: ~"../agentic-dev-contracts/index.spw"
+@plan_agentic_dev_contracts: ~"../archive/agentic-dev-contracts/index.spw"
 @plan_spw_architecture_ecology: ~"../archive/spw-architecture-ecology/index.spw"
 @package_json: ~"../../../package.json"
 @skill_typescript: ~"../../skills/spw-typescript-affordances/SKILL.md"
@@ -186,7 +186,7 @@ status = "ready_for_M0 once the creator decides the vite import method"
   ~#probe(run)
   !probe{ `node -e 'import fs from "node:fs"; const scripts = JSON.parse(fs.readFileSync("package.json","utf8")).scripts; if (!scripts["plans:index:check"] || !scripts["check:local"]) process.exit(1)'` }
   $%[folder.bin, folder.blast, script.door]
-  ~<"../agent-optimization/index.spw"> ~<"../archive/typescript-integration/wip.spw"> ~<"../agentic-dev-contracts/index.spw">
+  ~<"../agent-optimization/index.spw"> ~<"../archive/typescript-integration/wip.spw"> ~<"../archive/agentic-dev-contracts/index.spw">
 }
 
 ^["stream"]{

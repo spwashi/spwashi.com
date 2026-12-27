@@ -1,7 +1,7 @@
-# Episodic Commit History and 2027 Trajectory Ledger (2026-12-22)
+# Episodic Commit History and 2027 Trajectory Ledger (2026-12-27)
 #
 # operation: cache | fixity: tending
-# Distills the repository's 2,718-commit episodic arc across 2024–2026 into
+# Distills the repository's 2,825-commit episodic arc across 2024–2026 into
 # named developmental phases, objective %measures, durable lessons, and
 # operational guardrails for 2027.
 
@@ -26,12 +26,12 @@ expression = { .foundation(apr_may) }.{ ^grammar(jun_jul) }.{ ~expansion(aug_sep
 ^"thesis"{
   claim #history-2027-001 {
     layer = "pragmatic"
-    hypothesis = `Across 2,718 commits and 1,927 structured #[episode] records, durable compounding came from small-kernel contracts, automated sense instruments, ejected domain workers, and periodic 13/26 closes — whereas velocity spikes without pruning created CSS bloat, duplicated route boilerplate, and flat index sprawl.`
+    hypothesis = `Across 2,825 commits and 2,086 structured episode blocks, durable compounding came from small-kernel contracts, automated sense instruments, ejected domain workers, and periodic 13/26 closes — whereas velocity spikes without pruning created CSS bloat, duplicated route boilerplate, and flat index sprawl.`
     expression = trajectory[2026_to_2027]{ (sense & small_kernel & cadence_13_26) ~> !refuse[monolith_churn] }<readiness>
-    *evidence = `git log census (2026-12-22): 2,718 commits (1,927 with #[episode] blocks); peak churn in 2026-09 (622 commits) and 2026-11 (493 commits); top scopes runtime (193), css (145), plans (132), quest (100), spw (94), copy (85), workers (78), factshift (77).`
+    *evidence = `git log census (2026-12-27): 2,825 commits (2,086 carrying #[...] episode blocks); peak churn in 2026-09 (622 commits), 2026-11 (493 commits), and the 2026-12 synthesis close (403 commits through Dec 26).`
     spec_ref = ~"./episodic-commit-history-2027-2026-12.spw"
     impl_ref = ~"../../AGENTS.md"
-    probe_ref = `git rev-list --count HEAD && git log --grep='#\\[episode\\]' --oneline | wc -l`
+    probe_ref = `git rev-list --count HEAD && git log --grep='#\\[' --oneline | wc -l`
     falsification = `2027 passes recreate monolithic route clones, drop #[episode] verification receipts, or ship unlayered CSS/JS without sense checks.`
     status = "active"
   }
@@ -81,24 +81,30 @@ expression = { .foundation(apr_may) }.{ ^grammar(jun_jul) }.{ ~expansion(aug_sep
 
   e6_december_synthesis_and_cut = .{
     span = "2026-12"
-    commits = 296
-    anchors = #[`6159750e2`, `4cd3763a8`, `eae0be8a1`, `59eb0ec42`, `89154751f`, `2212882ad`][reg=set]
-    pattern = !synthesis{ living_material_jazz; mutex_seed_forge; core_css_cut; hub_trim_650L; operad_cockpit }
+    commits = 403
+    anchors = #[`6159750e2`, `59eb0ec42`, `e463e059e`, `03d414e44`, `7621f3bb9`, `102ebed69`, `f4d87910c`, `4df1e1a30`, `81799fbd9`, `35b730add`, `be67f3411`][reg=set]
+    pattern = !synthesis{ section_grounds_and_cutouts; retire_9_palettes; 26_addressable_rooms; bus_four_moods; arrival_cls_zero; hand_tried_benches }
   }[reg=facet]
 }[reg=facet]
 
 ^"measures"{
   %total_commits {
     kind = "objective"
-    source = "git rev-list --count HEAD (2026-12-22)"
-    value = 2718
+    source = "git rev-list --count HEAD (2026-12-27)"
+    value = 2825
     unit = "commits"
   }
   %structured_episodes {
     kind = "objective"
-    source = "git log --grep='#\\[episode\\]' --oneline | wc -l (2026-12-22)"
-    value = 1927
-    unit = "commits (70.9% episode coverage)"
+    source = "git log --grep='#\\[' --oneline | wc -l (2026-12-27)"
+    value = 2086
+    unit = "commits carrying structured #[name]{ ~[scene] ![change] *[verify] } blocks (73.8%)"
+  }
+  %december_2026_close {
+    kind = "objective"
+    source = "git log --since=2026-12-01 --oneline | wc -l (2026-12-27)"
+    value = 403
+    unit = "commits in 2026-12 (including 107 commits across Dec 22-26 close)"
   }
   %monthly_peak_2026_09 {
     kind = "objective"

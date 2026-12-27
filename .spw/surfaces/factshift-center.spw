@@ -5,7 +5,7 @@
 #:fixity #!tending
 #:layer #!pragmatics
 
-expression = factshift[center]{ground.tool.line.node.page}<examination>
+expression = factshift[center]{ (.ground & @tool) ~> (line ~> node ~> #>page) }<examination>
 
 summary = #[
   `factshift.com is the prototype; factshift.center examines which concepts a particular set of physics can represent. A held line of Spw is the specimen.`,
@@ -42,7 +42,7 @@ contents = #[
   bottom_right = `what you hold: the held line, and on an entered page the way back up (↑ and the parent line).`
   edge_rails = `Carried in dbdb3364 (edge-scrub.ts): the page's left margin is the where rail (thread) and the right margin is the how rail (parts). Ending in the dead zone commits nothing.`
   frame = `the work: the canvas, and the open tool held by its handle.`
-  table = `Since 2026-12-23 the canvas fills the window and is one of five materials, each with its own ink and light (view/tables.ts). A word is written on film the table shows through, the less the more the word weighs; the line's own word and whatever is picked are on paper.`
+  table = `Since 2026-12-23 (app 3c634b2) the canvas fills the window and is one of five materials, a quilt of five prints, twelve cloths by hand, a paper pattern, or a raked table whose lines each mark bends (view/tables.ts). A word is written on film the table shows through, the less the more the word weighs; the line's own word and whatever is picked are on paper. A line can also be set as a page of type in Newsreader with live drag reflow.`
   edge = `open, none; box, a wall what is on it stays inside; mat, a border what has left the line lies behind (canvas-edge.ts). A link can say all of a look: ?look=husk.mat.book.typeset.`
 }[reg=facet]
 
@@ -190,7 +190,7 @@ contents = #[
 # About this file
 operation = "align"
 fixity = "tending"
-updated = "2026-12-23, against the app at 1ccdfdf: the table, its edge, the creator's December words, and the loose word that can now join"
+updated = "2026-12-27, against the app at 3c634b2: the table, typeset page layout, loose-word slips, quilt, cloths by hand, raked lines, and empty-list [ ] guard"
 source = "creator, 2026-10-30: expand on the factshift ui model in the .spw tree related to these plans. Read against the app at 99c10e6 (gitignored here; its source paths are named in backticks, not cited)."
 
 # Handles, by role. Declared last.

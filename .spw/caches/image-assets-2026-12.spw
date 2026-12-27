@@ -80,13 +80,54 @@ expression = ~drawer[2026_12]{ grounds & cutouts & scenes & strips }<page>
 
 ^"wanted"{
   particles = `Single small things on a plain ground, to be cut: a crumb, a seed, a pollen grain, a spark, a sequin, a paper dot. One for each Spw mark, so a trail of them can lead from a title to its first door.`
-  fasteners = `Tape, thread, a brass brad, a pin, a stitch. Cutouts need something that holds them down.`
-  night_grounds = `Lime plaster, raw silk, nacre and corn husk by lamplight. The pale tiles go muddy under a dark veil.`
-  curtains = `The painted stage with its curtain closed, parted, and tied back, for the film room.`
+  fasteners = `First sheet of twelve fastenings (tape, brad, bead, thread) placed on /design/components/#remix-edges (0320a518d, generated and marked in sidecar); individual die-cut fasteners for arbitrary cutout pinning remain open.`
+  night_grounds = `First four night-ground studies shown on /design/components/#remix-edges (0320a518d) plus 5e0d6657 dark teal scale tiles; dedicated lamplight tiles for lime plaster, raw silk, nacre and corn husk remain open.`
+  curtains = `A CSS curtain-raise landed in /topics/film/after/ (4d097d2e4); three rendered states of the painted stage curtain (closed, parted, tied back) remain open.`
   canvas = `Frames with ornament in the corners only, light on a bare wall, quiet grounds seen from above. The prompts are in asset-prompts-2026-12.spw, canvas_tables.`
   brief = `Flat view, one soft light from above, no words, no people, one material per picture. Say in the sidecar who made it and with what.`
 }[reg=facet]
 
-?["Which two pictures in the drawer are the same place on different days?"]
-?["What would a page look like if its only decoration were one strip of six panels?"]
-?["Which cutout asks a question that its door does not answer yet?"]
+^"measures"{
+  %seamless_grounds {
+    kind = "objective"
+    source = "public/images/assets/grounds/ (2026-12-23)"
+    value = 22
+    unit = "seamless section ground tiles"
+  }
+  %october_cutouts {
+    kind = "objective"
+    source = "public/images/assets/cutouts/ (2026-12-23)"
+    value = 39
+    unit = "upright hand-lettered cutouts with sidecars"
+  }
+}
+
+#>wonder_drawer_same_place_days
+?["Which two pictures in the drawer are the same place on different days?"]{
+  #:depth #!experiential ~#lens(comparison)
+  ~#with: @render_season
+  ~#hypothesis: "Pairing two renders that share an architectural or natural armature across seasons lets a turn control teach time passing without moving layout geometry."
+  ~#expect: "Home's ?both= study pairs and image-tour rooms hold identical frame height across swaps."
+  !probe{ "node --test scripts/tests/home-studies.test.mjs scripts/tests/image-tour.test.mjs" }
+  $%[drawer.pairedPlaces, drawer.turnHeightDelta]
+}
+
+#>wonder_drawer_six_panel_strip
+?["What would a page look like if its only decoration were one strip of six panels?"]{
+  #:depth #!experiential ~#lens(constraint)
+  ~#with: @asset_management
+  ~#hypothesis: "A single six-panel strip changing one property left-to-right teaches a transformation without caption chrome or runtime scripts."
+  ~#expect: "Strips in scenes_not_placed.dividers_seven_to_one (7:1 aspect) fit a full-bleed frame break at both 390px and 1280px with zero CLS."
+  !probe{ "rg -n 'dividers_seven_to_one' .spw/caches/image-assets-2026-12.spw" }
+  $%[strip.panelCount, strip.aspectRatio]
+}
+
+#>wonder_drawer_unanswered_cutout
+?["Which cutout asks a question that its door does not answer yet?"]{
+  #:depth #!semantic ~#lens(inquiry)
+  ~#with: @render_season
+  ~#hypothesis: "Every cutout sidecar carries a draft question; cutouts whose question has no matching wonder-door mark the next room or bench worth opening."
+  ~#expect: "39 cutout sidecars exist under public/images/assets/cutouts/, while fewer than half currently headline a route opening."
+  !probe{ "ls public/images/assets/cutouts/*.spw 2>/dev/null | wc -l" }
+  $%[cutout.sidecars, cutout.unplacedQuestions]
+}
