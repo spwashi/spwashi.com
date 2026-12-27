@@ -29,6 +29,15 @@ operation: align (what a mark is said to do with something you can watch it do)
 
 SQ5 is done. The first four rows are the newest and come first; SQ1 to SQ4 keep the numbers they were given in [ecosystem-architecture](../ecosystem-architecture/PLAN.md#interleaved-implementation-matrix-2026-12---2027-q1), so their rows still name a wave.
 
+## Follow one occurrence through /pivot
+
+Start with [the paired turn](../../../.spw/caches/dimensional-ast-physics-compilation-2026-12.spw#paired_turn). The entry line survives. The nine current suggestions in `workers/spw-quest/src/pivot.js` each lose the second peer.
+
+- **SQ10** Select the left branch and preview its reversal in place. Show the source, changed delimiters and unchanged peer together. Suppress a suggestion that loses a peer. Repeat on the right and reverse twice. Compare worker HTML and the carried browser edition.
+- **SQ11** Offer the two [adjacent marks](../../../.spw/conventions/charge-cycle.spw#implied_cycles_and_pivots) for a charged atom. Explain what changes when a possibility becomes a question. Keep direct mark choice available.
+- **SQ12** Offer Fill only on an explicitly chosen hole. Show the replacement span, require a complete parse and retain the original for Undo. Try repeated nouns, a quoted comma, an emoji and an incomplete closing brace.
+- **SQ13** Carry committed turns in the existing `line`, `from` and repeated `t` parameters. Use URLSearchParams so & survives. Preview and depth changes stay local. Test reload, Back, a direct link with no trail, and [FS19](../factshift-center/PLAN.md) returning to the same peer.
+
 ## Slices still open
 
 Each is one session and one commit. None deploys; deploy is the creator's.

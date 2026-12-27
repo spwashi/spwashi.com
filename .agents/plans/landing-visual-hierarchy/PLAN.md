@@ -23,6 +23,14 @@ Coordinated in [ecosystem-architecture](../ecosystem-architecture/PLAN.md#interl
 | **LV5** | W4 | `^[services] Make the picture the menu: five doors on one block` | Landed `9dea5d755` (2026-12-23). `#three-paths` and `#pricing` come before `#services-tuning`; the opening is `services-wrapped-street`, a render as the ground with the creator's cut paper as its signs. | seen in Chrome by day, by night, at 390 and 1280 |
 | **LV6** | W4 | `^[hubs] Let a cutout ask the question a hub answers` | Topics, Play, Design, Tools: upright cutouts with grains leading to the door each one asks about, after home's tree. The pictures are midjourney-design-concepts' **MJ11**; the seat on the page is this plan's. Gate: the creator reads the questions, one hub first. | `npm run check:local`, and the page |
 
+## LV7 — take a question from the opening
+
+Keep the introduction and the authored first pair. Try one tool beside [a spiral](/?both=a+spiral). Let a visitor take `~spiral[hold]` to [Quest](../spw-quest/PLAN.md) as a possibility or turn it to `?spiral[hold]` first. Show the line before leaving. Carry only the chosen line to Factshift via `?spw=`.
+
+**LV8** Expand one region to the viewport using its existing heading and fragment. Keep the next and previous headings reachable. On collapse restore the opener and scroll position. With scripts off the fragment still lands on the heading. Compare the pocket and wide openings with the tool reached by keyboard.
+
+**LV9** Try [the same theme at three distances](../midjourney-design-concepts/PLAN.md). A shared address wins over the daily deal. Return visits can offer a fresh neighbor beside a pinned choice. Test a second tab, a day boundary and a storage-free visit before proposing persistence.
+
 ## Next slices — 2026-11-06
 
 1. **Take B's before.** Moot since 2026-12-23: the page was reordered and its opening replaced in one commit (`9dea5d755`). LV1 records what stands there now.

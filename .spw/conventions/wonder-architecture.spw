@@ -89,6 +89,13 @@ fixity = "stable"
   kin = `Two routes are kin when their body types share two or more words. Core routes close with section#wonder-kin; the form follows page role from existing components (hub: route-bridge cards; reading register: reason strip; control or play surface: chip run with bracket stems, >craft[respond.differ]). Links carry the shared words on data-spw-wonder and say the questions in copy (where am I, what responds, what differs). One key, three forms; do not add a kin attribute.`
 }[reg=facet]
 
+^"layered_navigation"{
+  model = line[order] ~> peers[plane] ~> shell[depth] ~> visit[return]
+  specimen = ~"../caches/dimensional-ast-physics-compilation-2026-12.spw#paired_turn"
+  rule = `Keep the same expression while varying one context. Ask which token comes next, which side changed, which parent encloses it, or which choice survived return. Record the selected occurrence and the expected answer before changing views.`
+  evidence = `A runnable probe can settle byte preservation. A reader task can settle recognition. Keep the latter open when only parsing has passed. Tie each answer to the view, input method and specimen tested.`
+}
+
 ^"closed_questions"{
   from = @wonder_vocabulary
   q_new_tokens = `Which expanded words become data-spw-*? None. They stay copy tokens. Authored types live on data-spw-wonder. Runtime state already has wonder-state / field-wonder / wonder-memory.`

@@ -76,12 +76,12 @@ expression = container[formation]{ { nest, join, chain } ~> symmetry }<1d_to_4d>
 }
 
 ^"symmetry_and_dimensions"{
-  ~#note: "Verified 2026-12-27 in spw-seed parse(): concentric 4-shell duals, typed subject holes (<&>), and 1D-4D projection contexts."
+  ~#note: "The reader accepts both shells. The fill operation is a proposed interpretation of this specimen."
   concentric_dual_pair: .{
     form = `<({[a]})>,{[(<&>)]}`
     parse = `Sq:2 (Cp>Sc>Bd>Fr(a) , Bd>Fr>Sc>Cp(&)) — 0 errors, 0 warnings`
     from = `three_deep`
-    note = `Block-swap concentric duality: outer field (< > then ( )) wrapping inner vessel ({ } then [ ]) around atom a, paired across comma with inner vessel ({ } then [ ]) wrapping outer field (( ) then < >) around typed subject-hole &.`
+    note = `Permutation 3421 with a separate nucleus substitution: outer field (< > then ( )) wrapping inner vessel ({ } then [ ]) around atom a, paired across comma with inner vessel ({ } then [ ]) wrapping outer field (( ) then < >) around the proposed hole &.`
   }[reg=facet]
   resonant_shell_bridge: .{
     form = `<({[a]})> ~ {[(<&>)]}`

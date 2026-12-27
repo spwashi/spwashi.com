@@ -46,6 +46,14 @@ Raw exports stay in the gitignored `public/images/renders/_raw/`. Grounds live i
 
 The files each row names are in HISTORY.md, *Proposed Commits*.
 
+## Follow a theme through spwashi.com
+
+- **MJ13** Start at [a spiral](/?both=a+spiral). Trace the curl across the original panel, refracted glass and one candidate light on a section ground. [The picture drawer](../../../.spw/caches/image-assets-2026-12.spw#theme_depth) holds the route and control pair. First compare existing derivatives.
+- **MJ14** When a role is missing, render the [matched light studies](../../../.spw/caches/asset-prompts-2026-12.spw#theme_light) from one reference. Compare contact sheets at phone and wide crops. Keep a cut only if the curl survives both and the creator’s figure still leads. Follow the intake above.
+- **MJ15** Integrate one chosen study through [LV7–LV9](../landing-visual-hierarchy/PLAN.md). Check direct links, day rollover, scripts off, failed decode, focus and back navigation. Compare [FS20](../factshift-center/PLAN.md) with the same material confined to a rim.
+
+**MJ16 — fit the ornament to the job.** Compare [three frame studies](../../../.spw/caches/asset-prompts-2026-12.spw#frame_studies) against a plain rule. Keep corners fixed, let the side rails repeat and preserve the original art’s proportions. A 7:1 strip at 350 px has only 50 px of height. If the gesture disappears, try a two-panel detail at 7:3 with the complete strip one link away. Reserve each ratio before decode. Test the 2:3 frame on a narrow reading page and the 4:3 mat around a pair. Record which corner survives [larger type and side light](../../../.spw/caches/render-season-2026-12.spw#wonder_light_type_edge).
+
 ## Garden Bed Atlas and Cauldron Marks — session 2026-09-17
 
 `assets/illustrations/garden-bed-atlas` came from this session and is placed once, on Home `#living-concepts`. The other seven groups stayed reference. The whole note, with two prompts for later, is in HISTORY.md under the same heading.

@@ -63,6 +63,14 @@ $[html]{single} ~[idle]{enhance-rhythm}
 - **R3 — the audit's own receipt.** *Landed 2026-11-12.* A pass prints `276 held · 284 at birth · 42 in shared files · 11 shared tokens · 148 modules`; the birth counts are a dated constant that names the command to reproduce them. A new write prints with its file, line and source text, and the import path from the module's entry file; the verdict comes last. As first written: Proposal: when the audit passes, its headline names the baseline's distance from empty (`276 held · 284 at birth · 11 shared tokens`). When a new undeclared write fails, it prints that write in full with its stack. The verdict comes last. Ungated; it changes output only.
 - **R4 — `renderIfChanged` (Phase 4).** *Landed 2026-12-06.* Added `renderIfChanged(host, signature, render, options)` and `resetRenderSignature(host, slot)` in `public/js/kernel/dom-contracts.js` (re-exported by `dom-render.js` and `compose.js`), adopted in `spatial-gravity.js`, `smart-console.js`, and `cognitive-surface.js`, and extended `scripts/lib/change-only-paths.mjs` to flag unguarded `innerHTML =` writes on repeat paths unless wrapped in `renderIfChanged(...)`.
 
+### Read the same module in different rooms
+
+Use the [mood studies](../../../.spw/caches/render-season-2026-12.spw#mood_score) to extend the runtime atlas view. Start from [the image tour](/design/runtime/?spw-atlas=image-tour#runtime-atlas). Keep the catalog id stable. For each instance show the host, selector, selected motif, reason for selection and active readers beside the existing derived contract. Separate authored capabilities from observed state.
+
+1. Compare `study-turn` (immediate on Home) with `image-tour` and `folio-day` (visible on Home and Now). Record the route salt, direct request or day that chose each image. Use the declared updates to flag a changed picture with stale text or destination.
+2. Preview the same motif with diffuse light, then with a decorated edge. Scope the preview to one region. Unmount and verify that the old crop, focus and settings return. Reuse the settings engine for any explicit site choice.
+3. Feed [the page comparison](../page-cluster-ontology-audit/PLAN.md) from the existing atlas. A proposed catalog field needs a named consumer and a case the derived view cannot express.
+
 ## Human Decisions (sensation gates)
 
 - Facet/operator mapping above, before any authored Spw contract strings land in the catalog.

@@ -14,6 +14,8 @@
 @scholarly_spw: ~"../language/scholarly-expression-utilization.spw"
 @context_inertia: ~"./factshift-context-inertia-2026-12.spw"
 @particle_animism: ~"./particle-animism-dimensional-interface-2026-12.spw"
+@optics: ~"./factshift-optical-resonance-brand-handle-2026-12.spw"
+@turn: ~"./dimensional-ast-physics-compilation-2026-12.spw#paired_turn"
 @brace_affinity: ~"./brace-membrane-affinity-2026-12.spw"
 @digestible_intermediates: ~"./digestible-intermediates-model-craft-2026-12.spw"
 @navigation_physics: ~"./factshift-navigation-and-physics-2026-11.spw"
@@ -170,6 +172,7 @@ summary = `A line of Spw is laid on a table. The table is a surface with its own
 ^"abstract_phase_space"{
   .note: "the more abstract version of factshift.center, built as a reversible look choice beside slips and typeset (@brace_affinity)"
   veil = `When slips step from paper -> film -> veil (15% ghost ink, full contrast restored on pointer/focus), English nouns stop dominating the eye and the expression's topological skeleton becomes the figure.`
+  compare = `FS15 controls label emphasis. FS16 changes shape. Start with @turn at full ink on the same ground, vary one choice at a time, then test @optics inlays. Keep source order, depth and camera independent of shape.`
   adhesion_contours = `Each delimiter membrane draws its adhesion regime at rest: [ ] taut orthogonal collar (zero drop, rigid posture), { } +q/-q Gauss well whose wall weight reflects its 0..1 permeability share, ( ) curved viscoelastic sleeve whose boundary flexes around ~ potential radicals, and < > directional bezel projecting an outward ray.`
   pocket_bends = `Raked field lines (view/rake.ts) and reactant-pocket berths bend by deterministic affinity A(sigil, bracket_side) and the 12x12 co-occurrence pull P = log((C + s) / (T + s)) — zero Math.random() drift, so two runs from one seed produce identical abstract drawings.`
   focal_realms = `Stepping @ across five stops (particle <-> word <-> membrane <-> line <-> constellation) coarsens or reveals interior structure: at @constellation, whole .spw files become patches and co-reference chords; at @particle, open radical berths (foo;, foo~, persona@) show where the next token will bind.`
@@ -276,7 +279,7 @@ summary = `A line of Spw is laid on a table. The table is a surface with its own
 
 #>wonder_factshift_render_grain
 ?["If the lines on a table followed the grain of the picture under it, would a reader still see which bends the marks made?"]{
-  #:depth #!spatial ~#lens(comparison)
+  #:depth #!experiential ~#lens(comparison)
   ~#with: @looks @render_season
   ~#taste: "A mark's bend must stay the strongest thing in the field. The picture only sets where the lines were going before a word was laid down."
   ~#hypothesis: "One direction for each picture is enough. A field that turns with every vein would hide what the marks do."
@@ -314,8 +317,9 @@ summary = `A line of Spw is laid on a table. The table is a surface with its own
   ~#with: @looks @brace_affinity @particle_animism
   ~#taste: "Abstraction should reveal structure that words were hiding, never add decorative glow."
   ~#hypothesis: "Combining orthogonal [ ] vs curved ( ) membrane contours, deterministic raked-line bends (view/rake.ts), and identityOf() co-reference chords makes two contrasting expressions visually distinct at rest with labels dimmed."
-  ~#expect: "LOOK_CHOICES in looks.ts currently exposes slips (paper/film) and lines (plain/raked) so adding a veil rung requires zero new routes and preserves r7."
-  ~#tension: "Dimming words below 4.5:1 violates r8 unless veil is an explicit opt-in structural lens whose focused/hovered word immediately returns to >= 4.7:1 paper contrast."
-  !probe{ "rg -n 'LOOK_CHOICES' workers/factshift-center/app/src/ts/simulation/view/looks.ts || test -f workers/factshift-center/version.json" }
+  ~#expect: "A reader can distinguish the rigid and flexible boundaries with the labels covered."
+  ~#unblocks: "FS15 contour design before FS16 changes the silhouette"
+  ~#probe(read)
+  !probe{ "Compare collar and sleeve stills at identical scale with labels covered. Ask which contains the impulse. Reveal the accessible text by focus and by tap, then check the answer." }
   $%[veil.structureLegible, veil.contrastRestoredOnFocus, veil.needsLabels]
 }

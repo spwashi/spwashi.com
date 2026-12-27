@@ -10,6 +10,10 @@
 #:fixity #!tending
 #:layer #!pragmatics
 
+@studies: ~"../../public/js/modules/home/study-turn.js"
+@tour: ~"../../public/js/modules/design/image-tour.js"
+@day: ~"../../public/js/kernel/day-seed.js"
+@prompts: ~"./asset-prompts-2026-12.spw"
 @render_season: ~"./render-season-2026-12.spw"
 @asset_management: ~"../conventions/asset-management.spw"
 @region_materials: ~"./region-ecology-materials.spw"
@@ -78,6 +82,16 @@ expression = ~drawer[2026_12]{ grounds & cutouts & scenes & strips }<page>
   leave = `Files named held-* wait for their release. Some of the painted squares are the community's: feature the ones that are plainly the creator's. Keep Midjourney account codes out of every file.`
 }[reg=facet]
 
+^"theme_depth"{
+  spiral = spiral[panel]{ arch ~> glass ~> light }<curl>
+  river = river[panel]{ hill ~> weave ~> thread }<line>
+  near = `Home /?both=a+spiral pairs panel-teal-spiral-arch with material-refracted-glass-study. The artist supplies the curve. The study lets a reader find it again in a different substance.`
+  across = `Follow the first link to /design/folios/#panel-teal-spiral-arch or the second to caustic ripples on texture.website. Try the same journey from /?both=a+river with panel-grey-river-dark-hill and the brass weave. Keep both destination links attached to their own pictures.`
+  deep = `Try the curve as a light at the edge of a later region (@prompts#theme_light). Let the same material mark one cluster in Factshift. Keep motif, material and placement separately addressable in the study notes.`
+  time = `@studies already deals the order by local day and turns on request. @tour deals rooms separately. Test a weekly theme across both using floor(dayNumber / 7) with a fixed epoch, then let each route pick a different detail. Use the 13th and 26th to curate the next set. Freeze the visible pair until a reader acts.`
+  fallback = `An explicit both link wins. Keep the authored pair for scripts off or missing assets. When changing a pair, check source, alt, destination and provenance together. Keep a failed replacement out of the next deal.`
+}
+
 ^"wanted"{
   particles = `Single small things on a plain ground, to be cut: a crumb, a seed, a pollen grain, a spark, a sequin, a paper dot. One for each Spw mark, so a trail of them can lead from a title to its first door.`
   fasteners = `First sheet of twelve fastenings (tape, brad, bead, thread) placed on /design/components/#remix-edges (0320a518d, generated and marked in sidecar); individual die-cut fasteners for arbitrary cutout pinning remain open.`
@@ -103,13 +117,15 @@ expression = ~drawer[2026_12]{ grounds & cutouts & scenes & strips }<page>
 }
 
 #>wonder_drawer_same_place_days
-?["Which two pictures in the drawer are the same place on different days?"]{
-  #:depth #!experiential ~#lens(comparison)
-  ~#with: @render_season
-  ~#hypothesis: "Pairing two renders that share an architectural or natural armature across seasons lets a turn control teach time passing without moving layout geometry."
-  ~#expect: "Home's ?both= study pairs and image-tour rooms hold identical frame height across swaps."
-  !probe{ "node --test scripts/tests/home-studies.test.mjs scripts/tests/image-tour.test.mjs" }
-  $%[drawer.pairedPlaces, drawer.turnHeightDelta]
+?["Can someone recognize the same place across two changes of light without the caption?"]{
+  #:depth #!experiential ~#lens(memory)
+  ~#with: @studies @tour @prompts
+  ~#hypothesis: "Keeping the arc and moving the light gives the reader a landmark across visits."
+  ~#expect: "A reader pairs the two glass studies and traces the same curve back to the panel."
+  ~#unblocks: "MJ14 second render and MJ15 weekly theme"
+  ~#probe(read)
+  !probe{ "Mix the two light crops with the river study. Ask which two belong together, then ask where the curve appeared on Home. Repeat at pocket width." }
+  $%[drawer.match_and_recall, drawer.match_only, drawer.missed]
 }
 
 #>wonder_drawer_six_panel_strip
@@ -117,9 +133,11 @@ expression = ~drawer[2026_12]{ grounds & cutouts & scenes & strips }<page>
   #:depth #!experiential ~#lens(constraint)
   ~#with: @asset_management
   ~#hypothesis: "A single six-panel strip changing one property left-to-right teaches a transformation without caption chrome or runtime scripts."
-  ~#expect: "Strips in scenes_not_placed.dividers_seven_to_one (7:1 aspect) fit a full-bleed frame break at both 390px and 1280px with zero CLS."
-  !probe{ "rg -n 'dividers_seven_to_one' .spw/caches/image-assets-2026-12.spw" }
-  $%[strip.panelCount, strip.aspectRatio]
+  ~#expect: "At 350 px a 7:1 strip leaves 50 px of height. A detail showing two folds makes the thread easier to trace."
+  ~#unblocks: "MJ16 full strip or two-fold detail"
+  ~#probe(read)
+  !probe{ "Compare the same six folds at 350 and 1260 px. Point to the fold where the weave reverses. Repeat with the two-fold crop and verify the full image is reachable." }
+  $%[strip.whole, strip.detail, strip.neither]
 }
 
 #>wonder_drawer_unanswered_cutout

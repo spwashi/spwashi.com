@@ -14,6 +14,7 @@
 #:fixity #!tending
 #:layer #!pragmatics
 
+@turn: ~"../../caches/dimensional-ast-physics-compilation-2026-12.spw#paired_turn"
 @hub: ~"../upstream-workbench-recommendations.spw"
 @positions: ~"../../language/expressions/positional-sets.spw"
 @joins: ~"../../language/dot-join.spw"
@@ -206,6 +207,9 @@ expression = asks[language]{ tokens ~> symbols ~> { highlighting, navigation, va
     }[reg=facet]
     recommendation = #[
       `route parseExpression() and statement-level parse() through one container-and-postfix combinator so wordless bodies, #[frame]{...}, reordered brace pairs, prefix-operated bodies, and Persona@ forms yield one AST node`,
+      `Use @turn as a shared CLI, LSP and browser fixture. Expose ordered children, join spans and parameter metadata through a common view. Preserve native frame parameters. Report an unconsumed suffix explicitly when a single-line projection covers only a prefix.`,
+      `Key a selection by document revision, peer ordinal and child path with half-open UTF-16 spans. Expand selection through the four enclosing shells before the pair. Offer reverse as a preview edit. Reparse the result and refuse stale versions. Keep & as a binding until a fill target is explicitly chosen.`,
+      `Cache immutable syntax by content and reader version. Keep hover, camera and visit salience per view. Invalidate dependent alias facts on a target edit even when the referring file stays byte-identical.`,
       `surface f0fb9695 bracket-side (open=objective/inward, close=subjective/outward) and reactant-pocket affinity on container AST nodes so editors, linters, and canvases read boundary polarity without custom tables`,
     ][reg=set]
     replaces: "choosing between parse() and parseExpression() workarounds per host"

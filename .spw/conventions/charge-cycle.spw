@@ -144,23 +144,23 @@ expression = { charge; hold; transfer; discharge } ~> $residue(return) <revisibl
 
 ^"implied_cycles_and_pivots"{
   ~#note: "Concise expressions imply cyclical phase neighbors across 1D-4D contexts (@dimensional_physics#contexts_1d_to_4d_and_charge_cycles) without mutating the 5-way disambiguation above."
-  operational_cycle = `.ground ~> ~potential ~> ?wonder ~> !action ~> *value ~> ^integration ~> .ground`
-  valence_cycle = `boon ~> bone ~> bane ~> bonk ~> honk ~> boon`
-  concise_pivot_rule = `Any single-mark atom (e.g. ~concept[seed]) implies its upstream ground (.concept[seed]) and downstream inquiry/commit turns (?concept[seed], !concept[seed]) as zero-LLM structural pivots; any valence prefix (boon.bone) implies its unstated cost (bane) and collision probe (bonk).`
-  inter_visit_flux = `Across 4D return visits, committed charge decays along an exponential hysteresis crease into grounded memory (charged ~> grounded ~> quiet seed), so returning visitors feel continuity + fresh dealt potential rather than frozen state.`
+  operational_cycle = .ground ~> ~potential ~> ?wonder ~> !action ~> *value ~> ^integration ~> .ground
+  valence_cycle = valence[path]{ boon; bone; bane; bonk; honk; boon }
+  example = .seed[hold] ~> ~seed[hold] ~> ?seed[hold]
+  choice = `SQ11 offers neighbors on a proposed reading path. Preserve the noun and every slot. Let the reader skip to ! or choose another mark. Valence has its own path. Neither path writes document attention phases.`
+  memory = `LV7 carries only a chosen expression. Model time since selection separately from its authored marks. A cooler suggestion still opens the exact original.`
 }[reg=facet]
 
 #>wonder_charge_cycle_implied_pivots
-?["When a reader inspects a concise charged expression like ~concept[seed]{flux}, does surfacing its two adjacent cycle neighbors (.concept[seed] behind, ?concept[seed] ahead) teach the operational phase machine faster than a static 12-operator legend?"]{
-  #:depth #!experiential ~#lens(comparison)
-  ~#with: @charge_field_runtime @brace_pivots_runtime @dimensional_physics
-  ~#hypothesis: "Showing only the immediate predecessor and successor on the operational wheel (. ~> ~ ~> ? ~> ! ~> * ~> ^) keeps cognitive load to two choices while revealing that every mark sits in a conserved cycle."
-  ~#tension: "Some transitions jump across the wheel (~potential straight to *value or !action); offering adjacent cycle neighbors must not block direct random-access operator keys."
-  ~#expect: "charge-cycle.spw defines 8 phases and 10 operator-consequence mappings today without an ordered 1-step neighbor helper in public/js/kernel/."
-  ~#unblocks: "implied cycle pivot suggestions in spw.quest SQ11, Home hero concept seed LV7, and cauldron card turns"
-  ~#probe(run)
-  !probe{ "rg -n 'CHARGE_CYCLE|phase_machine' .spw/conventions/charge-cycle.spw public/js/" }
-  $%[cycle.adjacent_neighbors_teach, cycle.full_palette_needed, cycle.valence_separate]
+?["Can a reader predict the next mark on ~seed[hold] after seeing two neighboring turns?"]{
+  #:depth #!educational ~#lens(comparison)
+  ~#with: @brace_pivots_runtime @dimensional_physics
+  ~#hypothesis: "A pair of examples helps a reader transfer the turn to another noun."
+  ~#expect: "The reader chooses ?rain[hold] and preserves the slot."
+  ~#unblocks: "SQ11 and LV7 choice of first controls"
+  ~#probe(read)
+  !probe{ "Show the seed example or the full legend, alternate order across readers. Ask how to turn ~rain[hold] into a question. Record first choice and whether hold survives." }
+  $%[cycle.neighbors, cycle.legend, cycle.tie]
 }
 
 ^"dispatch"{

@@ -32,6 +32,19 @@ App commits land in the app's own repository first, one piece at a time, each lo
 
 Smaller things seen and not done: about sixty tool rules still name the browser's own monospace and not the page's; a kept settings document that names a table wins over the tray at the next load; at 320 by 640 the open tray covers most of the line; the tray, the faces and the pictures have not been looked at in Safari, in Firefox or on a real phone; the book face and loose words have no painted-contrast reading yet.
 
+## After FS15 — compare the same line at rest
+
+Use the [Quest pair](../../../.spw/caches/dimensional-ast-physics-compilation-2026-12.spw#paired_turn) and [optical study](../../../.spw/caches/factshift-optical-resonance-brand-handle-2026-12.spw). Each question can be tested separately.
+
+| Slice | Change one thing | Decision |
+|---|---|---|
+| FS16 | Place slips then discs on the same grey stage in a burgundy frame. | At 390 and 1440 px compare parent lookup and transcription. Preserve centers and text. |
+| FS17 | Change a single ratio from 1:1 to 3:2. | Step halfway and home. Can someone predict both rims without motion or color? |
+| FS18 | Apply the [nine channels](../../../.spw/caches/dimensional-ast-physics-compilation-2026-12.spw#compiled_snippet_to_node_kernel) to a file, then override one sleeve. | Repeat a fixed pulse. Count crossings on the rail and drift outside the sleeve against a control. |
+| FS19 | Enter the selected shell, retaining its parent on the rim. | Compare keyboard, touch and pointer. Cancel a two-node preview and return four levels with the same camera, focus and source. |
+| FS20 | Try [one material](../midjourney-design-concepts/PLAN.md) in the disc, then under the cluster, then on the frame. | Keep the grey channel clear. Compare unassisted reading and exact screenshot transcription separately. |
+| FS21 | Put Make, See, Keep and Tune under the focal square. | Give a teammate the same view with a different menu order. Check whether both can find Tune, compare the ratio and undo it. Preserve command names and keyboard order within each group. |
+
 ## FS7, worked out (2026-12-23, nothing written yet)
 
 - **The word is `yours`.** `TABLES` stays the five drawn ones, which tests hold to their files; the look's choice becomes those plus `yours`.

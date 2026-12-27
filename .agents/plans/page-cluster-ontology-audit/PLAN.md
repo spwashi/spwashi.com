@@ -36,6 +36,19 @@ Each slice splits into atomic commits: **one Spw operation**, **one bounded seam
 | **P4.1** | `~[plugins] Specify spw emit page-cluster reader-health spec` | `prime` | Define CLI/surface plugin registration (`readers`, `effect.l0.measure`, `#>[residue]{}`) per [plugin-ecology-improvements](../../../.spw/caches/plugin-ecology-improvements-2026-11.spw). |
 | **P4.2** | `~[plugins] Specify LSP HTML-injection and Vite route lenses` | `prime` | Define cross-host HTML `data-spw-semantic-expression` LSP lens and `vite.config.ts` dev diagnostics (`Accept: text/html` `.spw` browsing). |
 
+## Compare one theme across pages
+
+Use [MJ13–16](../midjourney-design-concepts/PLAN.md) as the P1.3 route sample. Record a plain and a decorated still at the same width for each row. Hold the palette and text fixed, then change one at a time.
+
+| Place | What the extra dimension buys | What would rule it out |
+|---|---|---|
+| Home | A shared curve lets a reader turn a painting into a material study. | A slower first picture, a displaced link or a changed heading wrap. |
+| Now | An image can recall the week while the daily selection changes. | A repeated Home strip crowds out the latest entry. |
+| Plans | A question leads to a specimen and back to its owner. | A reader loses their question after returning from the example. |
+| Type preview | A familiar passage reveals the effect of width. | An ornament narrows the measured line or obscures focus. |
+
+Compare transferred bytes, layout shift, lines per heading and actions to return separately. Record the winning choice per route in its existing plan. [Module identity](../module-contract-overhaul/PLAN.md) supplies the writer for each observed change.
+
 ## Boundaries & Guards
 
 - **Does not own component internals:** Slot anatomy, CSS soil, `:has()` channels, `MODULE_DEFS`, and JS writer audits belong to [component-cluster-biology-audit](../component-cluster-biology-audit/PLAN.md).

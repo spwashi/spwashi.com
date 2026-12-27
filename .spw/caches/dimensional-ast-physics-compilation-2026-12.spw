@@ -3,7 +3,7 @@
 # Operation: prime
 # Advances Spw's AST container symmetry, memory model, 1D-4D expression
 # contexts, implied charge cycles, and theoretical brace physics — showing how
-# any Spw snippet or .spw file compiles into a deterministic per-node simulation
+# a proposed compiler maps a Spw snippet or file to a deterministic per-node simulation
 # law (including horizontal laminar rigidity that repels parasitic eddies).
 #
 # Boundary: mutates nothing in .spw/_workbench, introduces no runtime eval() or
@@ -27,6 +27,9 @@
 @brace_affinity: ~"./brace-membrane-affinity-2026-12.spw"
 @particle_animism: ~"./particle-animism-dimensional-interface-2026-12.spw"
 @brace_hysteresis: ~"./brace-hysteresis-crease-2026-09.spw"
+@optics: ~"./factshift-optical-resonance-brand-handle-2026-12.spw"
+@quest: ~"../../workers/spw-quest/src/pivot.js"
+@reader: ~"../../public/js/semantic/spw-workbench-reader.js"
 @upstream_recs: ~"../reviews/upstream-workbench-recommendations.spw"
 
 operation = "prime"
@@ -41,7 +44,7 @@ summary = #[
   `Probing <({[a]})>,{[(<&>)]} against spw-workbench-reader.js exposes three concrete structural seams that explain why /pivot feels disconnected from scholarly algebra without needing an LLM: (1) spw-seed splits four container AST nodes across three incompatible child fields (Capsule.interior, Scope.sequence, Body.sequence, Frame.content Parameter[]), (2) readLine() misclassifies the top-level comma as word: ",", and (3) pivotsOf() emits only one inner wall swap instead of recognizing concentric shell duality and <&> typed-hole unification.`,
   `Refining Spw's memory model adds an explicit 4D inter-visit hysteresis layer ($flux) atop @memory_topography ($arena, $manifold, @sheaf, %neighborhood): L0 capacitive proximity (0 writes), L1 session @sheaf carry (#spw64= / ?concept=), L2 exponential salience crease (exp(-dt / tau_13d) cooling yesterday's holds into bone seeds while dealing fresh daily turns), and L3 immutable sha256 AST/episode receipts.`,
   `Every Spw expression projects cleanly across 1D-4D contexts: 1D subvocal/laminar stream, 2D planar affinity & optical-transmittance sheet, 3D concentric Z-shell & capacitive touch stack (<({[a]})>), and 4D diachronic charge/pivot cycles.`,
-  `Under Helmholtz-Hodge decomposition on syntax graphs, brace and operator expressions compile directly into a deterministic 9-float NodeFieldKernel runnable on every node at 60Hz: ; and ~> compile to an irrotational horizontal gradient + vorticity damper that creates expressive horizontal rigidity and actively repels backward loops/eddies, while ~ and ( ) bound solenoidal eddy pockets inside closed +q/-q Gauss membranes.`,
+  `Test a nine-channel physics profile on a fixed clock. Measure horizontal alignment, leakage and local circulation independently.`,
 ][reg=set]
 
 contents = #[
@@ -56,10 +59,10 @@ contents = #[
 
 ^"ast_symmetry_and_typed_holes"{
   insight #dapc-001 {
-    title = `Uniform Container Spine and <({[a]})>,{[(<&>)]} Dihedral Shell Algebra`
+    title = `Uniform Container Spine and <({[a]})>,{[(<&>)]} Shell Navigation`
     operation = "prime"
     fixity = "experimental"
-    claim = `Unifying the four container AST nodes under one UniformContainer interface and exposing their symmetry group unlocks algebraic navigation, dual inversion, and typed-hole unification with zero LLM dependency.`
+    claim = `Unifying the four container AST nodes under one UniformContainer interface and exposing ordered child spans unlocks algebraic navigation, dual inversion, and typed-hole unification with zero LLM dependency.`
     empirical_probe = .{
       specimen = `<({[a]})>,{[(<&>)]}`
       seed_parse = `0 errors, 0 warnings in parse() and parseExpression(); AST emits Sequence of two concentric 4-shell expressions.`
@@ -69,8 +72,8 @@ contents = #[
     }[reg=facet]
     algebraic_structure = .{
       shell_vector = `Represent concentric wrapping around nucleus x as W(s_1 s_2 ... s_k; x) where each s_i in { <>, (), {}, [] }. Left term = W(< ( { [; a); right term = W({ [ ( <; &).`
-      klein_four_duality = `Observe that (<, (, {, [) -> ({, [, (, <) is the exact block-swap involution (outer field (<, () <-> inner vessel ({, [)), whereas full reversal (<, (, {, [) -> ([, {, (, <) is inside-out inversion. Together with cyclic shift C(s_1 s_2 s_3 s_4) = (s_2 s_3 s_4 s_1), these generate deterministic, reversible symmetry pivots on any nested expression.`
-      typed_subject_hole = `<&> is a typed hole seeking a subject inside a <concept> rim (spw-quest Slice Q). Applying left to right performs algebraic beta-plugging: <({[a]})> & {[(<&>)]} ~> {[(<({[a]})>)]} (full coat-transfer) or nucleus-plugging ~> {[(<a>)]} (peeling the donor coat as residue).`
+      shell_permutation = `Read outside in. Rotation sends 1234 to 2341. Reversal sends 1234 to 4321. The specimen targets 3421, a half-turn followed by swapping the last two positions. It has order four. Its inverse reads positions 4312. Keep this permutation separate from the dihedral turns.`
+      typed_subject_hole = `In an explicit fill preview, designate the right & as a hole. Preserve its angle brackets and replace only & with a. Keep the donor intact. Elsewhere & retains its binding role.`
       uniform_ast_contract = `Every container node in CST/ONF should expose { kind: 'capsule' | 'scope' | 'body' | 'frame', open, close, openLabel, closeLabel, sequence: Sequence, shellDepth: number, pocketAffinity } while keeping Frame parameter sugar as a derived view.`
     }[reg=facet]
   }
@@ -116,13 +119,13 @@ contents = #[
     title = `Theoretical Brace Physics and Horizontal Laminar Rigidity Repelling Eddies`
     operation = "prime"
     fixity = "experimental"
-    claim = `Aligning brace expressions with continuum field decomposition (Helmholtz-Hodge + 2D Gauss dipoles) yields simulations that combine expressive horizontal rigidity along causal paths with strictly bounded vortex pockets.`
+    claim = `Test whether rank springs reduce line crossings while a local tangential force keeps circulation inside a sleeve.`
     field_decomposition = .{
-      law = `Decompose total node acceleration into three orthogonal terms: F(x, v) = -grad(Phi_laminar) + curl(Psi_eddy) + H_membrane.`
-      laminar_horizontal_rail = `For ordinal ; and morphism ~> chains (flow[laminar]{ .inlet ~> =channel ~> !outlet }): set Phi_laminar(x, y) = -alpha_x * (x - x_rank) + 0.5 * k_y * (y - y_rail)^2 and add local Kelvin-vorticity damping F_damp = -gamma_curl * (dv_y/dx - dv_x/dy) * n_perp. Result: strong horizontal flow rigidity that snaps sequence steps onto one clean left-to-right streamline and actively repels backward loops, crossings, and parasitic eddies.`
-      bounded_eddy_sleeves = `For ~ potential and ( ) catalytic sleeves: set gamma_curl = 0 and Psi_eddy != 0 inside the ( ) radius only, permitting gentle orbital circulation for brainstorming and commutative peers without disturbing outer laminar rails.`
-      gauss_dipole_screening = `For { } wells and [ ] collars (@brace_affinity): +q opener at left horizontal seat and -q closer at right horizontal seat form a directed dipole moment p = q * d * x_hat that aligns nested expressions along the horizontal axis while screening internal forces (0.0px outside leakage at rest).`
-      noether_invariants = `Symmetry -> Conservation: invariant [ ] collar -> conserved y_rail alignment; closed { } -> conserved net internal momentum; & co-reference -> coupled harmonic phase (omega_a = omega_b).`
+      law = `Trial field F = rail + circulation + boundary response. Measure each term separately. A Hodge decomposition would also require a specified graph, inner product and boundary conditions.`
+      laminar_horizontal_rail = `For rank i use acceleration kx*(x_i_target - x_i) - cx*vx and ky*(y_rail - y_i) - cy*vy with positive gains. Count adjacent rank inversions and measure transverse displacement after a pulse. A constant horizontal drive alone cannot restore rank.`
+      bounded_eddy_sleeves = `Inside radius R add w*(1-r²/R²)²*(-dy, dx) with offsets from the sleeve center. Outside, set the term to zero. Compare signed circulation with w=0 under the same fixed steps.`
+      gauss_dipole_screening = `Let opener and closer define orientation. Multiply cross-boundary forces by permeability. Test a sealed chamber by perturbing an interior node and comparing exterior traces with an untouched run.`
+      momentum_check = `Check momentum only for isolated equal-and-opposite pair forces. Anchors and damping exchange momentum with the stage.`
     }[reg=facet]
   }
 }
@@ -132,18 +135,19 @@ contents = #[
     title = `Compiling Any Spw Snippet or File into a Universal Per-Node Simulation Kernel`
     operation = "prime"
     fixity = "experimental"
-    claim = `Any parsed Spw snippet or .spw file can compile in <1ms into a fixed 9-float NodeFieldKernel (Float32Array) that parameterizes every node's mass, optical transmittance, laminar rail stiffness, eddy repulsion, and resonance harmonic.`
+    claim = `Benchmark whether a cached file summary can compile in under 1 ms into a fixed 9-float NodeFieldKernel (Float32Array) that parameterizes every node's mass, optical transmittance, laminar rail stiffness, eddy repulsion, and resonance harmonic.`
     compiler_pipeline = `Source (.spw) ~> parse() ~> FileFactsIR (operator histogram, join ratios, max shellDepth, brace balance) ~> compileSpwPhysics() ~> Float32Array[9]`
+    defaults = `Use total token count for N and zero for absent ratios. Empty or failed input returns the resting profile. Clamp permeability and transmittance to [0,1]. Require positive finite p and q. Keep local overrides sparse over the file profile. Benchmark parsing separately from updating nine floats.`
     kernel_channels = .{
       k0_mass = `base_mass * (1 + count(=, *, .) / N_tokens) — grounds and values resist jitter.`
       k1_transmittance = `clamp(0.20, 0.90, 0.35 + 0.50 * count(~, ?, @) / N_tokens) — potential/probe snippets turn round nodes into translucent optical lenses.`
       k2_rail_stiffness_y = `k_y * ratio(;, ~>, .) — high ordinal/morphism density enforces crisp horizontal laminar alignment.`
       k3_drift_drive_x = `v_0 * ratio(~>, !) — forward horizontal advection along reading order.`
-      k4_eddy_repulsion = `gamma_curl * (ratio(=, [], ;, ~>) - 0.5 * ratio(~, ())) — positive values actively damp and repel rotational loops/eddies; negative values permit local ( ) swirl.`
+      k4_eddy_repulsion = `gamma_curl * (ratio(=, [], ;, ~>) - 0.5 * ratio(~, ())) — clamp positive damping to a stable range. Negative scores enable bounded sleeve circulation with nonnegative damping.`
       k5_membrane_permeability = `share in [0, 1] from ratio((), <>) vs ratio([], {}) — governs cross-brace force transmission.`
       k6_harmonic_ratio = `(p / q) derived from dominant operator pair or explicit %ratio[3/2] — sets optical interference ring cadence between coupled nodes.`
       k7_capacitive_gain = `touch sensitivity across T0..T3 tiers scaled by ? and ! density.`
-      k8_ cooling_rate = `per-frame alpha decay from ratio(., =) — fast crystalline settle vs long ~ contemplation.`
+      k8_cooling_rate = `Use a rate per second. Multiply amplitude by exp(-rate * dt) so frame frequency does not set the lifetime.`
     }[reg=facet]
     composability = `Two ways to apply: (1) Global Stage Shader — drop any .spw file (e.g. render-season.spw or a metabolic pathway) onto the physics slot so every node on the canvas moves under that file's compiled temperament; (2) Local Node Genome — each node compiles its own held sub-expression into its own Float32Array[9], so rigid =channel nodes form a horizontal laminar pipe that deflects swirling ~vapor nodes around its walls!`
   }
@@ -152,12 +156,12 @@ contents = #[
 ^"claims_and_measures"{
   claim #dapc-claim-001 {
     layer = "semantic"
-    hypothesis = `Unifying the four container AST nodes, fixing top-level comma/morphism splitting in readLine(), and compiling AST operator/brace ratios into a 9-float Helmholtz NodeFieldKernel enables deterministic symmetry pivots (<({[a]})> ~ {[(<&>)]}) and eddy-repelling horizontal laminar simulations without LLMs or eval().`
+    hypothesis = `A selected shell can reverse twice while preserving both peer spans and the join.`
     expression = (ast[uniform_shells] & readLine[top_joins]) ~> (pivots[symmetry_group] & $kernel[float32_9]{ laminar & ~!eddy })
     spec_ref = ~"./dimensional-ast-physics-compilation-2026-12.spw"
-    impl_ref = ~"../language/expressions/container-formations.spw"
-    probe_ref = `node --input-type=module -e 'import { parse } from "./public/js/semantic/spw-workbench-reader.js"; for (const s of ["<({[a]})>,{[(<&>)]}", "<({[a]})> ~ {[(<&>)]}", "flow[laminar]{ .inlet ~> =channel ~> !outlet } & ~!(eddy)"]) { const r = parse(s, { eventPolicy: "diagnostics" }); if (r.errors.length || r.warnings.length) throw new Error(s); } console.log("3 dimensional/physics specimens clean");'`
-    falsification = `Symmetry pivots require stochastic LLM calls, <({[a]})>,{[(<&>)]} fails spw-seed parse(), or compiled node kernels require runtime eval() or leak heat across closed { } dipoles.`
+    impl_ref = @quest
+    probe_ref = `Compare the two turns in paired_turn and run its replay against @quest to count preserved peers.`
+    falsification = `Either turn changes the right peer or the second turn fails to recover the source.`
     status = "active"
   }
 
@@ -183,18 +187,28 @@ contents = #[
   }
 }[reg=facet]
 
+^"paired_turn"{
+  source = <({[a]})>,{[(<&>)]}
+  reverse = [{(<a>)}],{[(<&>)]}
+  fill = <({[a]})>,{[(<a>)]}
+  address = source[revision]{ peer, path, span } ~> preview[turn]{ before, after } ~> undo[revision]
+  offsets = `Half-open UTF-16 offsets in the source above. Left [0,9), a [4,5), comma [9,10), right [10,19), & [14,15). Recompute offsets after every edit. Reject stale selections.`
+  trace = `Reverse twice to recover the exact source. Fill replaces one span and keeps its prior text for undo. Test repeated a and a non-BMP nucleus to catch name lookup and offset drift.`
+  baseline = `2026-12-27. @reader returns one pivot and reads the comma as a word. @quest preserves the line on entry but all nine suggestions lose the right peer. Compare these producers independently.`
+  replay = `node --input-type=module -e 'import {pivotsOf,pivotState} from "./workers/spw-quest/src/pivot.js"; import * as reader from "./public/js/semantic/spw-workbench-reader.js"; const line="<({[a]})>,{[(<&>)]}", state=pivotState(new URLSearchParams({line})), turns=pivotsOf(state.line); console.log(state.line===line, reader.readLine(line).word?.text, reader.pivotsOf(line).length, turns.length, turns.filter(t=>t.line.endsWith(line.slice(9))).length)'`
+  handoff = `SQ10 owns the edit. FS16 draws the same pair (@optics). FS19 changes depth while keeping the source and selected peer. LV7 can carry the line explicitly.`
+}
+
 #>wonder_concentric_shell_duality
-?["When a reader holds <({[a]})>,{[(<&>)]} on spw.quest/pivot or factshift.center, which deterministic symmetry turn teaches nested container roles fastest: full inside-out inversion ([{a}] -> <{a}>), block-swap duality (<({[ -> {[(<), or plugging a into the typed subject hole <&>?"]{
-  #:depth #!mathematical ~#lens(comparison)
-  ~#with: @container_formations @positional_sets @upstream_recs
-  ~#hypothesis: "Plugging a into <&> ({[(<a>)]}) makes the functional job of the right-hand dual immediately tangible, while block-swap duality (<({[ <-> {[(<) teaches why outer context (< >, ( )) differs from inner commitment ({ }, [ ])."
-  ~#tension: "Exposing all 24 permutations of S_4 at once overwhelms a phone screen; restricting turns to the 4 dihedral generators (swap-adjacent, invert-all, rotate-outward, plug-hole) keeps the ring learnable."
-  ~#expect: "parse('<({[a]})>,{[(<&>)]}') succeeds with 0 errors today while pivotsOf() emits only 1 wall candidate and readLine() assigns word.text = ','."
-  ~#unblocks: "spw-quest SQ10 symmetry pivots, factshift FS19 Z-peel portals, and upstream UniformContainer + readLine comma/morphism parity"
-  ~#probe(run)
-  !probe{ "node --input-type=module -e 'import { parse, readLine, pivotsOf } from \"./public/js/semantic/spw-workbench-reader.js\"; const s = \"<({[a]})>,{[(<&>)]}\"; console.log({ errors: parse(s).errors.length, word: readLine(s).word.text, pivots: pivotsOf(s).length });'" }
-  $%[turn.plug_typed_hole, turn.block_swap_dual, turn.inside_out_invert]
-  ~<"../language/expressions/container-formations.spw"> ~<"../../.agents/plans/spw-quest/PLAN.md">
+?["After reversing the left branch, can a reader point to the unchanged peer and predict the result of filling &?"]{
+  #:depth #!educational ~#lens(comparison)
+  ~#with: @quest @reader @optics
+  ~#hypothesis: "Keeping both peers visible lets readers distinguish reordering shells from replacing one atom."
+  ~#expect: "The reader predicts that a stays inside four shells and only & changes on fill."
+  ~#unblocks: "SQ10 turn labels and FS19 parent navigation"
+  ~#probe(read)
+  !probe{ "Show paired_turn.source and reverse side by side. Hide fill, ask for the next line, then uncover it and ask which span to undo." }
+  $%[turn.both, turn.reverse_only, turn.fill_only, turn.neither]
 }
 
 ^"stream"{

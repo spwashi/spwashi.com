@@ -187,6 +187,30 @@ expression = ^season[2026_12]{ ground(render) & figure(hand) & light(one) }<foli
   }
 }
 
+^"mood_score"{
+  examples = ~"./image-assets-2026-12.spw#theme_depth"
+  frames = ~"./asset-prompts-2026-12.spw#frame_studies"
+  catalog = ~"../../public/js/runtime/catalog/feature.js"
+  type = ~"../conventions/typography-packing.spw"
+  trace = mood[trace]{ spiral, grazing, corner }<study>
+  read = mood[read]{ river, diffuse, margin }<passage>
+  compare = mood[compare]{ pair, even, plain }<measure>
+  resolve = `Trial input is one chosen motif, route role and available width. Output a crop, edge and light. Reserve the text measure first. A reader’s palette and type choices outrank the score. In forced colors drop the light and retain a visible boundary. A missed image leaves the same reading order.`
+  timing = `Keep the selected motif across region hops. Home can make a turn, Now can show a related detail, a reading page can use one quiet divider. Test changing light alone before changing the type or crop. No clock-driven turn while reading.`
+}
+
+#>wonder_light_type_edge
+?["Does a bright corner pull the eye away from the first line when the heading wraps?"]{
+  #:depth #!stylistic ~#lens(comparison)
+  ~#with: @asset_management @material_reference
+  ~#hypothesis: "A plain margin keeps the first line easier to find when the heading wraps."
+  ~#expect: "At pocket width readers locate the first word sooner with the plain margin."
+  ~#unblocks: "MJ16 corner placement and the first line in LV7"
+  ~#probe(read)
+  !probe{ "Hold the type and crop fixed. Compare plain and decorated corners at 390 and 1440 px. Ask for the first word, record heading lines, then repeat with larger type." }
+  $%[edge.plain, edge.decorated, edge.tie]
+}
+
 ^"queue"{
   q1 = `Done 2026-12-23: openings on home, craft and services, the lens as a line of Spw, the teal house retired`
   q2 = `Done 2026-12-23: section materials and one light. Contrast is read from painted pixels, and across twenty rooms text below the line went from 153 places to 5.`
