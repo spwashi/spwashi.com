@@ -35,10 +35,11 @@ fixity = "tending"
 
 ^"routing"{
  owner_plan: "agent-optimization"
- satellite_plans: #[`agentic-dev-contracts`, `plan-wip-index-conventions`, `context-sensitive-variants-and-agent-qa`][reg=set]
- conventions: #[`planning-ecology`, `plan-index`, `wip-notebook`, `codebase-perusal`, `skill-invocation`, `harness`][reg=set]
- precipitates: #[`.agents/state/plans-index.json`, `.agents/state/skills-index.json`, `.agents/state/agent-preference.spw`, `.spw/caches/history-conflict-strands-2026-09.spw`, `.spw/caches/agent-markdown-spend-2026-09.spw`][reg=set]
- invalidation_rule: "Regenerate precipitates when plan index, SKILL.md, or owner-registry changes. Preference ledger is hand-appended, not generated."
+ archived_satellites: #[`agentic-dev-contracts`, `plan-wip-index-conventions`, `context-sensitive-variants-and-agent-qa`][reg=set]
+ conventions: #[`planning-ecology`, `plan-index`, `wip-notebook`, `codebase-perusal`, `skill-invocation`, `owner-registry`, `harness`][reg=set]
+ precipitates: #[`.agents/state/agent-preference.spw`, `.spw/caches/history-conflict-strands-2026-09.spw`, `.spw/caches/agent-markdown-spend-2026-09.spw`, `.spw/caches/digestible-intermediates-model-craft-2026-12.spw`][reg=set]
+ live_inventories: #[`npm run plans:next`, `npm run census:json`, `npm run ecology:json`, `npm run wonder:json`][reg=set]
+ invalidation_rule: "Inventories run on stdout via live instruments (plans-index.json and skills-index.json were retired 2026-10-10). Preference ledger is hand-appended, not generated."
  first_read: "planning-ecology.spw for buckets; skill-invocation.spw#focuses, #introspection, #roles, and #shunt; this file #harness for write-deny; scholarly-expression-utilization.spw for .spw authoring (r1-r7); wonder-architecture.spw for Astra (prime, not a fifth adapter); history-conflict-strands-2026-09.spw for recurring bonds; agent-markdown-spend-2026-09.spw for always-on I/O."
  plan_ecology_pass: @plan_ecology_semantics
 }
@@ -46,9 +47,9 @@ fixity = "tending"
 ^"owner_claim"{
  claim_id = "ecology-agent-001"
  layer = "pragmatic"
- hypothesis = `Agent routing uses ecology hubs and precipitated indexes instead of full tree scans.`
- probe_ref = `test -f .agents/state/plans-index.json || rg 'agent-ecology|planning-ecology' .spw/conventions`
- falsification = `Agents still required to read >80 site.spw @ refs to find plan owners after wave H.`
+ hypothesis = `Agent routing uses ecology hubs, owner-registry, and stdout sense instruments instead of full tree scans or stale committed JSON dumps.`
+ probe_ref = `test -f .spw/conventions/owner-registry.spw && npm run -s plans:next | head -n 2`
+ falsification = `Agents still required to read >80 site.spw @ refs to find plan owners after wave H, or Open-first targets exceed their line cap.`
  status = "active"
 }
 
@@ -62,6 +63,7 @@ fixity = "tending"
   write_deny = `Explore/plan do not write.`
   always_on_sense = #[`npm run audit:copy:accessor`, `npm run audit:module-selectors`, `npm run sense -- ink <still-id>`, `npm run check:agents`][reg=set]
   spw_authoring = `Follow @scholarly_utilization (r1-r7: live algebra, atomic tokens, typed %measures, falsifiable claims) and parse touched .spw files with npm run sense -- spw (@workbench_reader).`
+  digestible_intermediates = `Never dump raw multi-model chat logs into repo markdown. Precipitate deep model intrigue into one of four digestible rungs: (1) a falsifiable wonder (?["..."]{ ~#expect !probe }), (2) a bounded .spw cache insight (#id), (3) a compare foil / 1-drawing plate / scene intermediate (.spw/scenes/intermediates/), or (4) a spw-seed-parseable #[episode]{ ~[scene]{} ![change]{} *[verify]{} } commit block.`
   cheap_visual = `npm run sense -- ink <still-id> — recipe id (home-opening), not fixture family (home-hook). Same instrument as visual:checks -- --ids=. One pocket still, not the pack.`
   dx = `npm run sense reads the diff and names its instruments; sense -- diff --run answers the quick ones together; sense -- find searches every script and the Open first table. The table is scripts/lib/instruments.mjs. Ink without an id lists stills instead of starting the full pack.`
   sleep = `npm run sense -- sleep re-runs the read-only probes, compares with last night, and writes one note under .spw/gen. npm run sense -- wake prints it, and nothing runs. It settles and forgets; it never asks, and a verdict stays a reader's. Measured by answered rising or open falling.`

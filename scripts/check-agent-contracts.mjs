@@ -47,9 +47,7 @@ export const openFirstLineBudget = (file) => (String(file).endsWith('.spw') ? SP
  * ratchet, not amnesty: each cap sits just above today's count, so growth
  * fails. Reduce toward the default; delete the entry once the file fits.
  */
-export const OPEN_FIRST_LINE_OVERRIDES = Object.freeze({
-  '.agents/plans/css-architecture-readability/PLAN.md': 405,
-});
+export const OPEN_FIRST_LINE_OVERRIDES = Object.freeze({});
 
 export const ADAPTER_MAX_WORDS = 120;
 

@@ -89,7 +89,7 @@ An instrument beats a rule. `npm run sense -- list` has them all; four are easy 
 
 ## Commits
 
-`symbol[scope] short claim`, then prose, then one closing `#[episode]{ ~[scene]{} ![change]{} *[verify]{} }`. Read a full recent body first (`git log -1 --format=%B`); no check reads this grammar. When a page changes, stage it, run `npm run manifest:staged`, and commit the search index, its stamp and the expression list with it.
+`symbol[scope] short claim`, then prose, then one closing `#[episode]{ ~[scene]{} ![change]{} *[verify]{} }` written in clean Spw algebra (atomic tokens and quoted receipts, parseable by `spw-workbench-reader.js`). Read a full recent body first (`git log -1 --format=%B`). Precipitate multi-model reasoning into falsifiable wonders, `.spw` caches, or scene intermediates—never raw chat dumps. When a page changes, stage it, run `npm run manifest:staged`, and commit the search index, its stamp and the expression list with it.
 
 ## Markup and style
 

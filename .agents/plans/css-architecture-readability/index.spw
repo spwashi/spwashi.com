@@ -1,4 +1,4 @@
-# Review 2026-11-06 — keep as the canonical CSS maintenance rail; PLAN.md cut from 807 to 400 lines (landed and handed-off patches collapsed, Patch 9 settled by 09713d0d); the debug sheet's section banners landed 2026-11-12 (slice 2, comments only); next is the compact overlay, and its two creator questions are wonders.
+# Review 2026-12-27 — keep as the canonical CSS maintenance rail; PLAN.md trimmed from 388 to <120 lines (historical Patch 1-9 ledgers preserved in HISTORY.md, retiring the last OPEN_FIRST_LINE_OVERRIDES entry in check-agent-contracts.mjs); next is Slice 1 compact overlay.
 # Plan Index — CSS Architecture Readability Series
 
 #>plan_css_architecture_readability_index
