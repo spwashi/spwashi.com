@@ -1,0 +1,189 @@
+# FactShift Optical Resonance, Oxblood-Grey Staging, Capacitive Touch, and Brand Handle Portability (2026-12-27) — prime
+#
+# Operation: prime
+# Addresses why recent rectangular-slip / formal-table passes on factshift.center
+# lost some of the spatial freedom of round nodes on a neutral grey floor inside
+# a maroon/oxblood frame — and synthesizes a deeper optical, tactile, mathematical,
+# multimodal (Midjourney + Grok Imagine), and brand-portable architecture.
+#
+# Boundary: deletes none of the five material tables or typeset/quilt modes;
+# stages oxblood_grey + round optical-transmittance lenses as an iconic first-class
+# look posture, adds no runtime dependencies, and edits nothing in .spw/_workbench.
+
+#>factshift_optical_resonance_brand_handle_2026_12
+#:cache #!prime #!factshift #!physics #!optics #!touch #!mathematics #!brand #!menus
+#:operation #!prime
+#:fixity #!tending
+#:layer #!semantics
+
+@factshift_direction: ~"./factshift-abstract-design-direction-2026-12.spw"
+@dimensional_physics: ~"./dimensional-ast-physics-compilation-2026-12.spw"
+@brace_affinity: ~"./brace-membrane-affinity-2026-12.spw"
+@particle_animism: ~"./particle-animism-dimensional-interface-2026-12.spw"
+@render_season: ~"./render-season-2026-12.spw"
+@multimodal_theory: ~"./multimodal-midjourney-svg-spw-theory-2026-12.spw"
+@plan: ~"../../.agents/plans/factshift-center/PLAN.md"
+@tools_doc: ~"../../.agents/plans/factshift-center/TOOLS.md"
+@interaction_doc: ~"../../.agents/plans/factshift-center/INTERACTION.md"
+@quest_plan: ~"../../.agents/plans/spw-quest/PLAN.md"
+
+operation = "prime"
+fixity = "tending"
+source = "creator reflection 2026-12-27 on factshift.center feeling overly rigid/formal under rectangular word slips, missing the burgundy/maroon frame with the grey staging area and round nodes, simulated optical resonance with variable transparencies, multi-tier capacitive touch, Grok Imagine word-from-image reading, creative Midjourney integration, custom mathematical resonance, team-engaging menus, nested frame ergonomics, and Oreo-like brand portability of the focal square and handle"
+
+expression = stage[oxblood_grey]{ @node(disc)[%transmittance] & !touch[T0_to_T3] & #>focal_square[brand] }<resonance>
+
+boundary = `Keep the five material tables and typeset/quilt views intact as looks; restore the oxblood/burgundy frame + neutral middle-grey floor + round translucent nodes as the low-viscosity spatial abstraction posture. Do not require WebGL packages; SVG/Canvas2D optical blending + CSS tokens come first.`
+
+summary = #[
+  `Why factshift.center felt overly rigid and formal: rectangular word-slips on textured tablecloths treat every concept as typeset stationery, forcing the eye to read linear English labels before feeling spatial topology. Returning round translucent nodes onto a calm neutral middle-grey staging floor inside the classic burgundy/oxblood bezel restores freedom through abstraction — nodes lead as physical/optical bodies while labels orbit, tuck, or wake on capacitive approach.`,
+  `Simulated Optical Resonance turns round nodes into variable-transmittance lenses (tau in [0.18, 0.92]): overlapping or co-referent discs exhibit Beer-Lambert spectral filtering and harmonic Airy/Fabry-Perot interference rings when tuned to rational frequency ratios (p:q = 1:1, 3:2, 2:1, phi), making mathematical relationships (inner products, commutators, dual shells, prime ratios) visually discoverable.`,
+  `Creative Midjourney + Grok Imagine Loop: instead of formal full-bleed tablecloths that compete with node locality, Midjourney renders inhabit refractive circular node lenses, settled territory islands, and carved oxblood mat cartouches — leaving the neutral grey staging floor clean so Grok Imagine accurately reads the high-contrast anchor words, optical discs, and focal-square glyph directly from screenshots.`,
+  `Multi-tier capacitive touch (T0 proximity fringe -> T1 feather prime -> T2 two-finger dielectric resonance bridge -> T3 Z-peel nested-frame portal) pairs with the "Oreo Font" principle for the Focal Square + Corner Handle: a modular geometric brand primitive ([·]↘) that can frame any word, operator, or team menu preset across every site in the ecosystem.`,
+][reg=set]
+
+contents = #[
+  ~"./factshift-optical-resonance-brand-handle-2026-12.spw#oxblood_grey_and_freedom",
+  ~"./factshift-optical-resonance-brand-handle-2026-12.spw#optical_resonance_and_math",
+  ~"./factshift-optical-resonance-brand-handle-2026-12.spw#capacitive_touch_and_nested_frames",
+  ~"./factshift-optical-resonance-brand-handle-2026-12.spw#midjourney_optics_and_grok_imagine",
+  ~"./factshift-optical-resonance-brand-handle-2026-12.spw#focal_square_brand_and_team_menus",
+  ~"./factshift-optical-resonance-brand-handle-2026-12.spw#claims_and_measures",
+  ~"./factshift-optical-resonance-brand-handle-2026-12.spw#wonder_optical_disc_vs_slip",
+][reg=set]
+
+^"oxblood_grey_and_freedom"{
+  insight #forb-001 {
+    title = `The Oxblood Bezel + Neutral Grey Stage: Freedom Through Round Abstraction`
+    operation = "prime"
+    fixity = "tending"
+    claim = `A neutral middle-grey staging well (#76787c / L* ~54, zero chroma bias) framed by a deep burgundy/oxblood architectural bezel (#4a151b -> #2f0c11 with warm wheat #f3e5ab hairline) gives round translucent nodes maximum optical range and cognitive freedom.`
+    why_slips_stiffened = .{
+      rectangular_bias = `Rectangles imply axial rows, margins, and finished prose; dragging a rectangle feels like rearranging index cards on a desk rather than steering a continuous field.`
+      label_dominance = `When the word label *is* the opaque slip, two concepts cannot partially overlap without looking like a layout collision bug.`
+      formal_grounds = `Full-screen plaster/linen/husk photographs add high-frequency surface grain everywhere, forcing opaque backing behind words (@render_season) and suppressing delicate alpha-transmittance physics.`
+    }[reg=facet]
+    restored_posture = .{
+      bezel_and_well = `Outer burgundy/oxblood mat anchors brand memory and holds edge gestures (pull-refresh, history step, kept frames); inner neutral grey stage acts like an optical bench / 18% grey studio card where both dark ink shadows and luminous caustic rims read effortlessly.`
+      round_first_labels_second = `Nodes render as isotropic circles (slips: discs) with radial freedom in 360 degrees. Short stems sit quietly at 1-gap orbit or faint center watermark; secondary labels tuck while in motion and sharpen to >= 4.7:1 contrast on T0 proximity, selection, or screenshot capture.`
+    }[reg=facet]
+  }
+}
+
+^"optical_resonance_and_math"{
+  insight #forb-002 {
+    title = `Simulated Optical Resonance, Variable Transmittance, and Mathematical Learning`
+    operation = "prime"
+    fixity = "experimental"
+    claim = `Modeling round nodes as optical resonators with tunable transmittance (tau), refractive rim thickness, and rational harmonic frequency (omega = p/q) turns spatial play into an intuitive laboratory for mathematical structure.`
+    optical_mechanics = .{
+      transmittance_by_operator = `Base alpha/transmittance follows semantic fixity (@dimensional_physics#dapc-005): = and . dense smoked glass (tau ~ 0.22), * and ^ warm amber/emerald lens (tau ~ 0.48), ~ and ? high-clarity quartz film (tau ~ 0.82) that reveals everything beneath.`
+      beer_lambert_overlap = `When two round discs overlap on the neutral grey stage, their intersection computes subtractive/multiplicative spectral transmittance T_12 = T_1 * T_2 + R_interference(delta_phi), creating a crisp lenticular vesica piscis rather than muddy opacity.`
+      custom_node_resonance = `Every node carries a customizable resonance tuple (p : q, phase, damping) editable on its reflex/feel ring or via two-finger capacitive bridge. Co-referent nodes (identityOf) default to 1:1 phase lock; dual shells (<({[a]})> vs {[(<&>)]}) lock at inverse ratio q:p; orthogonal/non-commuting probes (?[commute]{A; B}) display crossed nodal diameters (Chladni lines) inside the circle!`
+    }[reg=facet]
+    mathematical_lessons = .{
+      harmonic_intervals = `1:1 unison (standing halo), 2:1 octave (concentric double ring), 3:2 fifth / 4:3 fourth (Lissajous petal rim), coprime p:q mod m (modular clock teeth matching /topics/math/number-theory/).`
+      inner_product_vesica = `Overlap area normalized by disc radii directly visualizes |<psi | phi>|^2 (cosine similarity / projection overlap): disjoint discs = orthogonal (0), tangent = threshold, concentric = eigenstate (1).`
+      graph_laplacian_modes = `Tapping %measure on a connected cluster colors node transmittances by the Fiedler vector (second smallest eigenvector of L = D - A), instantly revealing the natural bottleneck cut of any Spw expression graph.`
+    }[reg=facet]
+  }
+}
+
+^"capacitive_touch_and_nested_frames"{
+  insight #forb-003 {
+    title = `Multi-Tier Capacitive Touch (T0-T3) and Ergonomic Nested-Frame Z-Peel`
+    operation = "prime"
+    fixity = "experimental"
+    claim = `Stratifying touch/pointer input into four capacitive coupling tiers resolves gesture collisions and makes deep concentric realities like <({[a]})>,{[(<&>)]} navigable in place without disorienting page reloads.`
+    capacitive_tiers = .{
+      t0_proximity_field = `Hover / Stylus hover / Near-finger halo (<16px outside rim, L0): wakes optical rim caustic and full label contrast; zero force perturbation.`
+      t1_feather_tap_glide = `Quick contact (<140ms) or single-finger free glide (L0 -> L1): selects or glides node smoothly across the grey stage while laminar rail neighbors hold their seats.`
+      t2_dielectric_bridge = `Two-finger touch spanning Node A and Node B (or sustained 180-420ms chord, L1): forms a visible capacitive field arc between the two circles; sliding fingers closer/apart tunes their custom resonance ratio (p:q) and coupling charge with a live mathematical readout (<A|B>, ratio, join law).`
+      t3_z_peel_portal = `Deep hold (>420ms) or outward two-finger spread on a nested disc (<({[a]})>, L1 -> L2): peels the outermost brace shell open radially into an iris/bezel ring around the local staging well.`
+    }[reg=facet]
+    nested_frame_ergonomics = .{
+      concentric_bezel_rings = `Instead of navigating away to a blank ?frame= page that hides the parent context, entering <({[a]})> expands < > onto the inner lip of the oxblood frame as a clickable concentric ring, leaving ({[a]}) live in the grey well. Each deeper step peels ( ), then { }, then [ ] onto stacked thin iris rings at the perimeter — tapping any outer ring peels back out in 180ms with full spatial memory!`
+      dual_tunneling = `When <({[a]})> and {[(<&>)]} sit side by side, dragging nucleus a into the <&> portal ring animates coat-inversion along the connecting bridge and previews {[(<a>)]} before release.`
+    }[reg=facet]
+  }
+}
+
+^"midjourney_optics_and_grok_imagine"{
+  insight #forb-004 {
+    title = `Midjourney Inside the Optics and Grok Imagine Word-Legible Stills`
+    operation = "prime"
+    fixity = "tending"
+    claim = `Midjourney renders elevate cognitive locality and screenshot value most when inlaid as optical materials inside nodes, islands, and bezels rather than carpeting the entire staging floor — optimizing screenshots for Grok Imagine's word-and-form vision parser.`
+    midjourney_placements = .{
+      p1_refractive_node_cores = `Clip Midjourney material derivatives (amber resin, cicada wing, dark basalt, prism glass, foliage) inside circular node discs at 35-65% optical blend with a subtle SVG radial specular rim, so moving a node shifts the light over its internal material.`
+      p2_oxblood_mat_cartouche = `Dress the outer burgundy/oxblood frame with subtle carved-paper or brass-filigree Midjourney border strips while keeping the central grey staging well 100% calm and grain-quiet.`
+      p3_territory_islands = `When %cluster gathers a settled group of nodes, render a soft-edged Midjourney landmass/patchwork island strictly underneath that cluster's convex hull (with >= 48px neutral grey channel between islands), turning cognitive neighborhoods into memorable archipelago landmarks.`
+    }[reg=facet]
+    grok_imagine_contract = .{
+      observation = `Grok Imagine reads and semantically processes rendered words inside uploaded screenshots alongside circular optical geometry.`
+      three_part_still = `(1) High-contrast lexical anchor words (Newsreader/JetBrains Mono >= 7:1 pill or clean grey-floor halo, zero overlapping tool chrome, <= 9 visible words at capture rung); (2) translucent overlapping circular lenses showing real vesica/harmonic structure; (3) the corner Focal Square + Handle cartouche stamping the expression's head sigil and brand identity.`
+    }[reg=facet]
+  }
+}
+
+^"focal_square_brand_and_team_menus"{
+  insight #forb-005 {
+    title = `The "Oreo Font" Principle: Focal Square + Handle Portability and Team-Engaging Menus`
+    operation = "prime"
+    fixity = "tending"
+    claim = `Just as Oreo's wafer-and-creme geometry lets any word be set in "the Oreo font" with instant brand recognition, the Focal Square + Corner Handle ([·]↘) provides a modular typographic/UI silhouette across all Spw sites — while turning menus into collaborative role decks.`
+    focal_square_silhouette = .{
+      invariant_anatomy = `1:1 architectural square (rounded 2px outer chamfer, sharp inner aperture), oxblood/obsidian bezel, warm wheat/grey inner stage, and one tactile Corner Nub seated on the active quadrant edge.`
+      brand_alphabet = `Any operator sigil, monogram, or short word can be set as a strip of coupled Focal Squares ("Focal-Square Type"): the sigil rides the corner nub, the brace kind shapes the inner aperture notch (< diamond chamfer, ( rounded pill well, [ crisp square step, { cusp notch), and the word sits in the creme/grey window. Works at 18px favicon, 36px rail handle, social sticker, or hero banner across spwashi.com, spw.quest, factshift.center, lore.land, and attention.productions.`
+    }[reg=facet]
+    team_engagement_menus = .{
+      why_menus_matter = `Menus are where a team discovers what the instrument actually values. A flat 14-item hotkey list feels solitary; a role-tuned, receipt-speaking menu invites a collaborator to play.`
+      playable_menu_grammar = `Group [...] into four tactile studio acts (=menu{make; see; keep; tune}) plus switchable Team Role Decks (=menu@designer, =menu@mathematician, =menu@storyteller, =menu@editor). Hovering or stepping a row previews its dashed effect on the grey stage before pressing; pressing leaves a polite *receipt line and a one-tap Copy Deck Link (?menu=...) so a teammate opens the exact same workbench posture.`
+    }[reg=facet]
+  }
+}
+
+^"claims_and_measures"{
+  claim #forb-claim-001 {
+    layer = "semantic"
+    hypothesis = `Pairing the oxblood bezel + neutral middle-grey floor with round variable-transmittance nodes, T0-T3 capacitive bridges, concentric Z-peel frame rings, and the modular Focal-Square silhouette restores spatial freedom while raising Grok Imagine word-and-diagram legibility.`
+    expression = stage[oxblood_grey]{ disc[%tau] & bridge[p_over_q] & ring[z_peel] & square[portable_brand] }
+    spec_ref = ~"./factshift-optical-resonance-brand-handle-2026-12.spw"
+    impl_ref = @plan
+    probe_ref = `npm run check:workers && npm run sense -- spw .spw/caches/factshift-optical-resonance-brand-handle-2026-12.spw`
+    falsification = `Round optical discs drop word contrast below 4.5:1 when focused/captured, Z-peel loses parent expression bytes, or Midjourney node inlays obscure co-reference and harmonic rings.`
+    status = "active"
+  }
+
+  %capacitive_tiers {
+    kind = "structural"
+    source = "factshift-optical-resonance-brand-handle-2026-12.spw#capacitive_touch_and_nested_frames"
+    value = 4
+    unit = "ordered capacitive touch tiers (T0 proximity, T1 feather, T2 dielectric bridge, T3 Z-peel)"
+  }
+
+  %neutral_stage_lightness {
+    kind = "structural"
+    source = "factshift-optical-resonance-brand-handle-2026-12.spw#oxblood_grey_and_freedom"
+    value = 54
+    unit = "CIE L* neutral middle-grey staging floor inside oxblood bezel"
+  }
+}[reg=facet]
+
+#>wonder_optical_disc_vs_slip
+?["On the restored oxblood-bezel + neutral-grey stage, when should a concept wear a round translucent optical disc versus a rectangular paper slip so makers keep spatial freedom during brainstorming and crisp sentence alignment during editing?"]{
+  #:depth #!experiential ~#lens(comparison)
+  ~#with: @factshift_direction @plan @dimensional_physics
+  ~#hypothesis: "Defaulting spatial/physics exploration to round translucent discs (with orbiting/proximity labels and vesica overlap rings) while reserving rectangular slips for explicit typeset/page-editing mode gives each cognitive phase its honest geometry."
+  ~#tension: "Switching node geometry mid-session can jolt spatial memory unless disc centers (x, y) and radii map continuously to slip baselines and widths."
+  ~#expect: "LOOK_CHOICES in workers/factshift-center/app currently separates layout (free/typeset/quilt) from slips (paper/film), allowing slips: disc (or optical) to compose orthogonally with table: oxblood_grey."
+  ~#unblocks: "factshift-center FS16 oxblood-grey + round optical-disc look and Grok Imagine screenshot presets"
+  ~#probe(run)
+  !probe{ "test -f workers/factshift-center/version.json && rg -n 'FS15|LOOK_CHOICES' .agents/plans/factshift-center/PLAN.md .spw/caches/factshift-abstract-design-direction-2026-12.spw" }
+  $%[geometry.discs_for_field_slips_for_typeset, geometry.discs_always, geometry.hybrid_by_operator]
+  ~<"./factshift-abstract-design-direction-2026-12.spw"> ~<"../../.agents/plans/factshift-center/PLAN.md">
+}
+
+^"stream"{
+  >>[2026-12-27 17:34] prime — synthesized the oxblood-bezel + neutral-grey staging posture and round optical-transmittance nodes (#forb-001, #forb-002), T0-T3 capacitive touch + concentric Z-peel portals for <({[a]})> (#forb-003), refractive Midjourney node/island/bezel inlays + Grok Imagine word-legible stills (#forb-004), and the "Oreo Font" portable Focal-Square brand grammar + team-role menu decks (#forb-005).
+}[reg=facet]

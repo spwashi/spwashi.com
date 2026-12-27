@@ -1,0 +1,202 @@
+# Dimensional AST Symmetry, Four-Tier Flux Memory, and Compiled Node Physics (2026-12-27) — prime
+#
+# Operation: prime
+# Advances Spw's AST container symmetry, memory model, 1D-4D expression
+# contexts, implied charge cycles, and theoretical brace physics — showing how
+# any Spw snippet or .spw file compiles into a deterministic per-node simulation
+# law (including horizontal laminar rigidity that repels parasitic eddies).
+#
+# Boundary: mutates nothing in .spw/_workbench, introduces no runtime eval() or
+# new data-spw-* HTML attribute family, and keeps all five senses of charge
+# disambiguated (@charge_cycle#disambiguation).
+
+#>dimensional_ast_physics_compilation_2026_12
+#:cache #!prime #!ast #!memory #!physics #!dimensions #!symmetry #!factshift #!quest
+#:operation #!prime
+#:fixity #!experimental
+#:layer #!semantics
+
+@scholarly_spw: ~"../language/scholarly-expression-utilization.spw"
+@container_formations: ~"../language/expressions/container-formations.spw"
+@positional_sets: ~"../language/expressions/positional-sets.spw"
+@operator_balance: ~"../language/operator-balance-physics.spw"
+@charge_cycle: ~"../conventions/charge-cycle.spw"
+@semantic_braces: ~"../conventions/semantic-braces.spw"
+@wonder_architecture: ~"../conventions/wonder-architecture.spw"
+@memory_topography: ~"./workbench-memory-topography-2026-12.spw"
+@brace_affinity: ~"./brace-membrane-affinity-2026-12.spw"
+@particle_animism: ~"./particle-animism-dimensional-interface-2026-12.spw"
+@brace_hysteresis: ~"./brace-hysteresis-crease-2026-09.spw"
+@upstream_recs: ~"../reviews/upstream-workbench-recommendations.spw"
+
+operation = "prime"
+fixity = "experimental"
+source = "creator inquiry 2026-12-27 on AST and memory refinements, <({[a]})>,{[(<&>)]} symmetry navigation, 1-4D expression contexts, implied linguistic charge cycles, theoretical brace physics, horizontal laminar rigidity repelling eddies, and compiling a Spw snippet or file into per-node simulation physics"
+
+expression = <({[a]})> ~ {[(<&>)]} ~> $physics[node]{ laminar_rail & ~!(eddy) & %transmittance }<1d_to_4d>
+
+boundary = `Never compile Spw physics through dynamic JavaScript eval(); compile AST counts, brace depth, and operator ratios into a fixed-length numeric kernel vector. Never collapse open/close brace aperture, Coulomb forces.charge, ChargePacket, document attention charge, and boon/bone/bane/bonk/honk valence.`
+
+summary = #[
+  `Probing <({[a]})>,{[(<&>)]} against spw-workbench-reader.js exposes three concrete structural seams that explain why /pivot feels disconnected from scholarly algebra without needing an LLM: (1) spw-seed splits four container AST nodes across three incompatible child fields (Capsule.interior, Scope.sequence, Body.sequence, Frame.content Parameter[]), (2) readLine() misclassifies the top-level comma as word: ",", and (3) pivotsOf() emits only one inner wall swap instead of recognizing concentric shell duality and <&> typed-hole unification.`,
+  `Refining Spw's memory model adds an explicit 4D inter-visit hysteresis layer ($flux) atop @memory_topography ($arena, $manifold, @sheaf, %neighborhood): L0 capacitive proximity (0 writes), L1 session @sheaf carry (#spw64= / ?concept=), L2 exponential salience crease (exp(-dt / tau_13d) cooling yesterday's holds into bone seeds while dealing fresh daily turns), and L3 immutable sha256 AST/episode receipts.`,
+  `Every Spw expression projects cleanly across 1D-4D contexts: 1D subvocal/laminar stream, 2D planar affinity & optical-transmittance sheet, 3D concentric Z-shell & capacitive touch stack (<({[a]})>), and 4D diachronic charge/pivot cycles.`,
+  `Under Helmholtz-Hodge decomposition on syntax graphs, brace and operator expressions compile directly into a deterministic 9-float NodeFieldKernel runnable on every node at 60Hz: ; and ~> compile to an irrotational horizontal gradient + vorticity damper that creates expressive horizontal rigidity and actively repels backward loops/eddies, while ~ and ( ) bound solenoidal eddy pockets inside closed +q/-q Gauss membranes.`,
+][reg=set]
+
+contents = #[
+  ~"./dimensional-ast-physics-compilation-2026-12.spw#ast_symmetry_and_typed_holes",
+  ~"./dimensional-ast-physics-compilation-2026-12.spw#stratified_flux_memory_model",
+  ~"./dimensional-ast-physics-compilation-2026-12.spw#contexts_1d_to_4d_and_charge_cycles",
+  ~"./dimensional-ast-physics-compilation-2026-12.spw#helmholtz_brace_physics_and_laminar_rigidity",
+  ~"./dimensional-ast-physics-compilation-2026-12.spw#compiled_snippet_to_node_kernel",
+  ~"./dimensional-ast-physics-compilation-2026-12.spw#claims_and_measures",
+  ~"./dimensional-ast-physics-compilation-2026-12.spw#wonder_concentric_shell_duality",
+][reg=set]
+
+^"ast_symmetry_and_typed_holes"{
+  insight #dapc-001 {
+    title = `Uniform Container Spine and <({[a]})>,{[(<&>)]} Dihedral Shell Algebra`
+    operation = "prime"
+    fixity = "experimental"
+    claim = `Unifying the four container AST nodes under one UniformContainer interface and exposing their symmetry group unlocks algebraic navigation, dual inversion, and typed-hole unification with zero LLM dependency.`
+    empirical_probe = .{
+      specimen = `<({[a]})>,{[(<&>)]}`
+      seed_parse = `0 errors, 0 warnings in parse() and parseExpression(); AST emits Sequence of two concentric 4-shell expressions.`
+      ast_asymmetry = `Capsule (<>) stores children on .interior; Scope (()) stores .sequence + .raw; Body ({}) stores .sequence; Frame ([]) stores .content as Parameter[] rather than Sequence — forcing four bespoke tree branches for every shell transform.`
+      readline_seam = `readLine('<({[a]})>,{[(<&>)]}') returns word.text === ',' (offset 9..10), misreading the left 4-shell as a lead <concept> on ',' and the right 4-shell as the {body} of ','; readLine('@node[lens]{ %opacity } ~> !resonate') stops early with rest: ' ~> !resonate'.`
+      pivot_poverty = `pivotsOf('<({[a]})>,{[(<&>)]}') returns 1 candidate (<({<a>})>,{[(<&>)]}), missing shell inversion, cyclic shell rotation, peer separation, and a -> <&> hole substitution.`
+    }[reg=facet]
+    algebraic_structure = .{
+      shell_vector = `Represent concentric wrapping around nucleus x as W(s_1 s_2 ... s_k; x) where each s_i in { <>, (), {}, [] }. Left term = W(< ( { [; a); right term = W({ [ ( <; &).`
+      klein_four_duality = `Observe that (<, (, {, [) -> ({, [, (, <) is the exact block-swap involution (outer field (<, () <-> inner vessel ({, [)), whereas full reversal (<, (, {, [) -> ([, {, (, <) is inside-out inversion. Together with cyclic shift C(s_1 s_2 s_3 s_4) = (s_2 s_3 s_4 s_1), these generate deterministic, reversible symmetry pivots on any nested expression.`
+      typed_subject_hole = `<&> is a typed hole seeking a subject inside a <concept> rim (spw-quest Slice Q). Applying left to right performs algebraic beta-plugging: <({[a]})> & {[(<&>)]} ~> {[(<({[a]})>)]} (full coat-transfer) or nucleus-plugging ~> {[(<a>)]} (peeling the donor coat as residue).`
+      uniform_ast_contract = `Every container node in CST/ONF should expose { kind: 'capsule' | 'scope' | 'body' | 'frame', open, close, openLabel, closeLabel, sequence: Sequence, shellDepth: number, pocketAffinity } while keeping Frame parameter sugar as a derived view.`
+    }[reg=facet]
+  }
+}
+
+^"stratified_flux_memory_model"{
+  insight #dapc-002 {
+    title = `Four-Tier Memory Model with Inter-Visit Charge Hysteresis ($flux)`
+    operation = "prime"
+    fixity = "experimental"
+    claim = `A living semantic environment needs memory that neither forgets everything on navigation nor freezes stale clutter forever: coupling immutable content arenas with decaying hysteresis creases creates natural flux between visits.`
+    tiers = .{
+      t0_capacitive_fringe = `$fringe[l0]{ pointer_proximity & optical_preview & tau_280ms } — zero storage writes; leaving restores exact resting field (@operator_balance#photon_by_operator).`
+      t1_visit_sheaf = `@visit[l1]{ held_concept & aperture_stack & #spw64_envelope } — carries an abstract concept of the moment across pages and sibling sites (spwashi.com <-> spw.quest <-> factshift.center) without clobbering another tab's observer (@memory_topography#m3_sheaf_perspective).`
+      t2_hysteresis_crease = `$flux[l2]{ salience * exp(-dt / tau_13d) & @brace_hysteresis } — on a return visit days later, previously active concepts have cooled from volatile ! / ~ foreground into quiet . / bone seeds at the margin while kernel/day-seed.js deals fresh doors in the center, producing felt inter-visit flux rather than static repetition or thirteen orphan nodes blocking arrival.`
+      t3_canon_arena = `$arena[l3]{ sha256(source) ~> FileFactsIR & #[episode]{} } — deterministic, content-addressed parse and commit receipts.`
+    }[reg=facet]
+  }
+}
+
+^"contexts_1d_to_4d_and_charge_cycles"{
+  insight #dapc-003 {
+    title = `1D-4D Spw Expression Contexts and Implied Linguistic Charge Cycles`
+    operation = "prime"
+    fixity = "experimental"
+    claim = `One concise Spw expression simultaneously inhabits four dimensional contexts and implies its next operational and valence pivots without verbose state declarations.`
+    dimensional_contexts = .{
+      d1_linear_rail = `1D (Stream / Subvocal Rail): a; b ~> c — character offset, spoken prosody, caret walk, and strict horizontal laminar precedence (left-to-right causal time).`
+      d2_planar_sheet = `2D (Table / Optical Affinity Plane): {a, b} & (c ~ d) — lateral peer rings, 12x12 mark co-occurrence pulls, round optical-transmittance disc overlaps, and Grok Imagine screenshot composition.`
+      d3_concentric_stack = `3D (Shell Depth / Capacitive Z-Reality): <({[a]})> — coaxial membrane depth (rim < > outside sleeve ( ) outside well { } outside collar [ ]), foreground/stage/bezel parallax, and Z-peel portal navigation.`
+      d4_diachronic_flux = `4D (Temporal Return & Phase Cycle): seed@t_0 ~> crease@t_1 — inter-visit salience decay, 13/26 fortnightly calendar stones, parser-release motion diffs, and implied charge turns.`
+    }[reg=facet]
+    implied_charge_cycles = .{
+      operational_wheel = `.ground ~> ~potential ~> ?probe ~> !action ~> *value ~> ^integration ~> .ground`
+      valence_pentad = `boon[arrival] ~> bone[scaffold] ~> bane[cost] ~> bonk[collision_test] ~> honk[broadcast_signal] ~> boon[arrival]`
+      concise_implication = `Writing a single marked atom such as ~seed[hold] implies its backward ground (.seed[hold]), its immediate inquiry turn (?seed[hold]), and its commitment discharge (!seed[hold]); writing boon.bone frame{...} implies the unanswered bane cost and bonk falsification test as one-tap Ghost Pivots in spw.quest and factshift.center.`
+    }[reg=facet]
+  }
+}
+
+^"helmholtz_brace_physics_and_laminar_rigidity"{
+  insight #dapc-004 {
+    title = `Theoretical Brace Physics and Horizontal Laminar Rigidity Repelling Eddies`
+    operation = "prime"
+    fixity = "experimental"
+    claim = `Aligning brace expressions with continuum field decomposition (Helmholtz-Hodge + 2D Gauss dipoles) yields simulations that combine expressive horizontal rigidity along causal paths with strictly bounded vortex pockets.`
+    field_decomposition = .{
+      law = `Decompose total node acceleration into three orthogonal terms: F(x, v) = -grad(Phi_laminar) + curl(Psi_eddy) + H_membrane.`
+      laminar_horizontal_rail = `For ordinal ; and morphism ~> chains (flow[laminar]{ .inlet ~> =channel ~> !outlet }): set Phi_laminar(x, y) = -alpha_x * (x - x_rank) + 0.5 * k_y * (y - y_rail)^2 and add local Kelvin-vorticity damping F_damp = -gamma_curl * (dv_y/dx - dv_x/dy) * n_perp. Result: strong horizontal flow rigidity that snaps sequence steps onto one clean left-to-right streamline and actively repels backward loops, crossings, and parasitic eddies.`
+      bounded_eddy_sleeves = `For ~ potential and ( ) catalytic sleeves: set gamma_curl = 0 and Psi_eddy != 0 inside the ( ) radius only, permitting gentle orbital circulation for brainstorming and commutative peers without disturbing outer laminar rails.`
+      gauss_dipole_screening = `For { } wells and [ ] collars (@brace_affinity): +q opener at left horizontal seat and -q closer at right horizontal seat form a directed dipole moment p = q * d * x_hat that aligns nested expressions along the horizontal axis while screening internal forces (0.0px outside leakage at rest).`
+      noether_invariants = `Symmetry -> Conservation: invariant [ ] collar -> conserved y_rail alignment; closed { } -> conserved net internal momentum; & co-reference -> coupled harmonic phase (omega_a = omega_b).`
+    }[reg=facet]
+  }
+}
+
+^"compiled_snippet_to_node_kernel"{
+  insight #dapc-005 {
+    title = `Compiling Any Spw Snippet or File into a Universal Per-Node Simulation Kernel`
+    operation = "prime"
+    fixity = "experimental"
+    claim = `Any parsed Spw snippet or .spw file can compile in <1ms into a fixed 9-float NodeFieldKernel (Float32Array) that parameterizes every node's mass, optical transmittance, laminar rail stiffness, eddy repulsion, and resonance harmonic.`
+    compiler_pipeline = `Source (.spw) ~> parse() ~> FileFactsIR (operator histogram, join ratios, max shellDepth, brace balance) ~> compileSpwPhysics() ~> Float32Array[9]`
+    kernel_channels = .{
+      k0_mass = `base_mass * (1 + count(=, *, .) / N_tokens) — grounds and values resist jitter.`
+      k1_transmittance = `clamp(0.20, 0.90, 0.35 + 0.50 * count(~, ?, @) / N_tokens) — potential/probe snippets turn round nodes into translucent optical lenses.`
+      k2_rail_stiffness_y = `k_y * ratio(;, ~>, .) — high ordinal/morphism density enforces crisp horizontal laminar alignment.`
+      k3_drift_drive_x = `v_0 * ratio(~>, !) — forward horizontal advection along reading order.`
+      k4_eddy_repulsion = `gamma_curl * (ratio(=, [], ;, ~>) - 0.5 * ratio(~, ())) — positive values actively damp and repel rotational loops/eddies; negative values permit local ( ) swirl.`
+      k5_membrane_permeability = `share in [0, 1] from ratio((), <>) vs ratio([], {}) — governs cross-brace force transmission.`
+      k6_harmonic_ratio = `(p / q) derived from dominant operator pair or explicit %ratio[3/2] — sets optical interference ring cadence between coupled nodes.`
+      k7_capacitive_gain = `touch sensitivity across T0..T3 tiers scaled by ? and ! density.`
+      k8_ cooling_rate = `per-frame alpha decay from ratio(., =) — fast crystalline settle vs long ~ contemplation.`
+    }[reg=facet]
+    composability = `Two ways to apply: (1) Global Stage Shader — drop any .spw file (e.g. render-season.spw or a metabolic pathway) onto the physics slot so every node on the canvas moves under that file's compiled temperament; (2) Local Node Genome — each node compiles its own held sub-expression into its own Float32Array[9], so rigid =channel nodes form a horizontal laminar pipe that deflects swirling ~vapor nodes around its walls!`
+  }
+}
+
+^"claims_and_measures"{
+  claim #dapc-claim-001 {
+    layer = "semantic"
+    hypothesis = `Unifying the four container AST nodes, fixing top-level comma/morphism splitting in readLine(), and compiling AST operator/brace ratios into a 9-float Helmholtz NodeFieldKernel enables deterministic symmetry pivots (<({[a]})> ~ {[(<&>)]}) and eddy-repelling horizontal laminar simulations without LLMs or eval().`
+    expression = (ast[uniform_shells] & readLine[top_joins]) ~> (pivots[symmetry_group] & $kernel[float32_9]{ laminar & ~!eddy })
+    spec_ref = ~"./dimensional-ast-physics-compilation-2026-12.spw"
+    impl_ref = ~"../language/expressions/container-formations.spw"
+    probe_ref = `node --input-type=module -e 'import { parse } from "./public/js/semantic/spw-workbench-reader.js"; for (const s of ["<({[a]})>,{[(<&>)]}", "<({[a]})> ~ {[(<&>)]}", "flow[laminar]{ .inlet ~> =channel ~> !outlet } & ~!(eddy)"]) { const r = parse(s, { eventPolicy: "diagnostics" }); if (r.errors.length || r.warnings.length) throw new Error(s); } console.log("3 dimensional/physics specimens clean");'`
+    falsification = `Symmetry pivots require stochastic LLM calls, <({[a]})>,{[(<&>)]} fails spw-seed parse(), or compiled node kernels require runtime eval() or leak heat across closed { } dipoles.`
+    status = "active"
+  }
+
+  %container_child_shapes_today {
+    kind = "objective"
+    source = "spw-workbench-reader.js AST probe on <({[a]})>,{[(<&>)]} (2026-12-27)"
+    value = 3
+    unit = "divergent AST child field shapes (.interior, .sequence, .content Parameter[]) across 4 brace pairs"
+  }
+
+  %dimensional_contexts {
+    kind = "structural"
+    source = "dimensional-ast-physics-compilation-2026-12.spw#contexts_1d_to_4d_and_charge_cycles"
+    value = 4
+    unit = "coupled expression dimensions (1D rail, 2D sheet, 3D Z-shell, 4D flux)"
+  }
+
+  %compiled_kernel_channels {
+    kind = "structural"
+    source = "dimensional-ast-physics-compilation-2026-12.spw#compiled_snippet_to_node_kernel"
+    value = 9
+    unit = "deterministic Float32 per-node physics channels"
+  }
+}[reg=facet]
+
+#>wonder_concentric_shell_duality
+?["When a reader holds <({[a]})>,{[(<&>)]} on spw.quest/pivot or factshift.center, which deterministic symmetry turn teaches nested container roles fastest: full inside-out inversion ([{a}] -> <{a}>), block-swap duality (<({[ -> {[(<), or plugging a into the typed subject hole <&>?"]{
+  #:depth #!mathematical ~#lens(comparison)
+  ~#with: @container_formations @positional_sets @upstream_recs
+  ~#hypothesis: "Plugging a into <&> ({[(<a>)]}) makes the functional job of the right-hand dual immediately tangible, while block-swap duality (<({[ <-> {[(<) teaches why outer context (< >, ( )) differs from inner commitment ({ }, [ ])."
+  ~#tension: "Exposing all 24 permutations of S_4 at once overwhelms a phone screen; restricting turns to the 4 dihedral generators (swap-adjacent, invert-all, rotate-outward, plug-hole) keeps the ring learnable."
+  ~#expect: "parse('<({[a]})>,{[(<&>)]}') succeeds with 0 errors today while pivotsOf() emits only 1 wall candidate and readLine() assigns word.text = ','."
+  ~#unblocks: "spw-quest SQ10 symmetry pivots, factshift FS19 Z-peel portals, and upstream UniformContainer + readLine comma/morphism parity"
+  ~#probe(run)
+  !probe{ "node --input-type=module -e 'import { parse, readLine, pivotsOf } from \"./public/js/semantic/spw-workbench-reader.js\"; const s = \"<({[a]})>,{[(<&>)]}\"; console.log({ errors: parse(s).errors.length, word: readLine(s).word.text, pivots: pivotsOf(s).length });'" }
+  $%[turn.plug_typed_hole, turn.block_swap_dual, turn.inside_out_invert]
+  ~<"../language/expressions/container-formations.spw"> ~<"../../.agents/plans/spw-quest/PLAN.md">
+}
+
+^"stream"{
+  >>[2026-12-27 17:28] prime — empirically probed <({[a]})>,{[(<&>)]} in spw-workbench-reader.js (uncovering the 3 container child-field shapes, readLine word: "," misread, and 1-pivot ceiling), formulated dihedral shell symmetry + <&> typed-hole plugging (#dapc-001), added $flux inter-visit hysteresis to the 4-tier memory model (#dapc-002), mapped 1D-4D expression contexts + implied charge cycles (#dapc-003), and specified Helmholtz horizontal laminar eddy-repulsion + 9-float per-node physics compilation (#dapc-004, #dapc-005).
+}[reg=facet]

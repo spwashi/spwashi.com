@@ -16,7 +16,7 @@
 operation = "prime"
 fixity = "experimental"
 
-expression = container[formation]{nest.join.chain}<hold>
+expression = container[formation]{ { nest, join, chain } ~> symmetry }<1d_to_4d>
 
 ^"stable"{
   ~#note: "The formations to grow from. Boring on purpose; everything exotic below is a departure from one of these."
@@ -73,6 +73,34 @@ expression = container[formation]{nest.join.chain}<hold>
   transdimensional_microinteraction: .{ form = `<input>{gesture} (( !action ~> $result )) <destination>[reg=sink@"state"]`,
     from = `projected`,
     note = `Transdimensional microinteraction expression. Bounds an input capsule prefix, gesture direction, transformation scene (( )), destination postfix, and perspective/register state.` }[reg=facet]
+}
+
+^"symmetry_and_dimensions"{
+  ~#note: "Verified 2026-12-27 in spw-seed parse(): concentric 4-shell duals, typed subject holes (<&>), and 1D-4D projection contexts."
+  concentric_dual_pair: .{
+    form = `<({[a]})>,{[(<&>)]}`
+    parse = `Sq:2 (Cp>Sc>Bd>Fr(a) , Bd>Fr>Sc>Cp(&)) — 0 errors, 0 warnings`
+    from = `three_deep`
+    note = `Block-swap concentric duality: outer field (< > then ( )) wrapping inner vessel ({ } then [ ]) around atom a, paired across comma with inner vessel ({ } then [ ]) wrapping outer field (( ) then < >) around typed subject-hole &.`
+  }[reg=facet]
+  resonant_shell_bridge: .{
+    form = `<({[a]})> ~ {[(<&>)]}`
+    parse = `Op:1 Cp:2 Sc:2 Bd:2 Fr:2 — 0 errors, 0 warnings`
+    from = `induct_join`
+    note = `Couples a 4-deep concentric donor shell to its inverted receptor hole via ~ induction; plugging a into <&> yields {[(<a>)]} or full coat transfer.`
+  }[reg=facet]
+  laminar_channel: .{
+    form = `flow[laminar]{ .inlet ~> =channel ~> !outlet } & ~!(eddy)`
+    parse = `Op:5 Fr:1 Bd:1 Sc:1 — 0 errors, 0 warnings`
+    from = `subject_join`
+    note = `Expressive horizontal rigidity: ordinal/morphism channel coupled with negated (eddy) scope.`
+  }[reg=facet]
+  contexts_1d_to_4d = .{
+    d1_stream = `1D linear rail — subvocal prosody, caret step, horizontal laminar sequence (a; b ~> c)`
+    d2_plane = `2D affinity table — peer commas, ~ / & chords, round optical disc overlap`
+    d3_shells = `3D concentric stack — coaxial Z-depth (<({[a]})>) and capacitive Z-peel portals`
+    d4_flux = `4D diachronic return — inter-visit salience decay and implied charge/valence cycles`
+  }[reg=facet]
 }
 
 ^"validation"{

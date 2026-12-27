@@ -22,6 +22,7 @@ expression = { charge; hold; transfer; discharge } ~> $residue(return) <revisibl
 @charge_bridge: ~"../_workbench/docs/theory/spw/charge-valence-brace-bridge.spw"
 @ecosystem_audit: ~"../audits/ecosystem-planes-pivots-ontologies-2026-11.spw"
 @aperture_cache: ~"../caches/factshift-aperture-rederivation-2026-11.spw"
+@dimensional_physics: ~"../caches/dimensional-ast-physics-compilation-2026-12.spw"
 @word_sets: ~"./word-sets.spw"
 
 ^"thesis"{
@@ -140,6 +141,27 @@ expression = { charge; hold; transfer; discharge } ~> $residue(return) <revisibl
   not_charge_packet = `Upstream workbench ChargePacket (G6_discharge_homonym in @charge_bridge) stays an upstream theory model until reconciled.`
   writer_gap = `Three runtime modules on spwashi.com (@brace_gestures_runtime, @haptics_runtime, @brace_pivots_runtime) currently write element data-spw-charge independently, and brace:* arming events do not feed @charge_field_runtime. Unifying those three writers and bridging brace:* arming is queued in interaction-grammar.`
 }[reg=facet]
+
+^"implied_cycles_and_pivots"{
+  ~#note: "Concise expressions imply cyclical phase neighbors across 1D-4D contexts (@dimensional_physics#contexts_1d_to_4d_and_charge_cycles) without mutating the 5-way disambiguation above."
+  operational_cycle = `.ground ~> ~potential ~> ?wonder ~> !action ~> *value ~> ^integration ~> .ground`
+  valence_cycle = `boon ~> bone ~> bane ~> bonk ~> honk ~> boon`
+  concise_pivot_rule = `Any single-mark atom (e.g. ~concept[seed]) implies its upstream ground (.concept[seed]) and downstream inquiry/commit turns (?concept[seed], !concept[seed]) as zero-LLM structural pivots; any valence prefix (boon.bone) implies its unstated cost (bane) and collision probe (bonk).`
+  inter_visit_flux = `Across 4D return visits, committed charge decays along an exponential hysteresis crease into grounded memory (charged ~> grounded ~> quiet seed), so returning visitors feel continuity + fresh dealt potential rather than frozen state.`
+}[reg=facet]
+
+#>wonder_charge_cycle_implied_pivots
+?["When a reader inspects a concise charged expression like ~concept[seed]{flux}, does surfacing its two adjacent cycle neighbors (.concept[seed] behind, ?concept[seed] ahead) teach the operational phase machine faster than a static 12-operator legend?"]{
+  #:depth #!experiential ~#lens(comparison)
+  ~#with: @charge_field_runtime @brace_pivots_runtime @dimensional_physics
+  ~#hypothesis: "Showing only the immediate predecessor and successor on the operational wheel (. ~> ~ ~> ? ~> ! ~> * ~> ^) keeps cognitive load to two choices while revealing that every mark sits in a conserved cycle."
+  ~#tension: "Some transitions jump across the wheel (~potential straight to *value or !action); offering adjacent cycle neighbors must not block direct random-access operator keys."
+  ~#expect: "charge-cycle.spw defines 8 phases and 10 operator-consequence mappings today without an ordered 1-step neighbor helper in public/js/kernel/."
+  ~#unblocks: "implied cycle pivot suggestions in spw.quest SQ11, Home hero concept seed LV7, and cauldron card turns"
+  ~#probe(run)
+  !probe{ "rg -n 'CHARGE_CYCLE|phase_machine' .spw/conventions/charge-cycle.spw public/js/" }
+  $%[cycle.adjacent_neighbors_teach, cycle.full_palette_needed, cycle.valence_separate]
+}
 
 ^"dispatch"{
   @explore_anatomy: ~"../../.agents/plans/archive/explore-anatomy/PLAN.md"
