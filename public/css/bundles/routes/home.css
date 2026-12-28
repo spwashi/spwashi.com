@@ -254,40 +254,48 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
   [data-spw-feature="home-kernel-entry"] .home-tagline,
   [data-spw-feature="home-kernel-entry"] [data-spw-textual-role="tagline"]
 ) {
-  /* "I [build software]-(and)-[make art]." Two boxed terms and the plaque that
-     joins them, laid out as one line of type so the bars meet the boxes. */
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  row-gap: 0.3em;
-  max-inline-size: 100%;
   margin: 0;
-  color: color-mix(in srgb, var(--home-accent-ink) 88%, var(--ink-soft, rgba(27, 31, 35, 0.68)) 12%);
-  font-family: var(--site-editorial-font, "Newsreader", Georgia, serif);
-  font-optical-sizing: auto;
-  font-size: clamp(1.35rem, 1.05rem + 1.2vw, 1.85rem);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: -0.012em;
+  color: var(--home-accent-ink);
+  font: italic 400 min(11cqi, 5rem)/1.08 var(--site-editorial-font, Georgia, serif);
+  letter-spacing: -0.035em;
 }
 
-/* "and make art." wraps as one piece, so the plaque always has its box. */
-.home-tagline__joined {
-  display: inline-flex;
-  align-items: center;
+/* A stepped couplet, measured against the column even on a wide page. */
+.home-masthead .home-tagline__joined {
+  display: block;
+  text-align: end;
+  margin-block-start: 0.22em;
 }
 
-:where([data-spw-feature="home-kernel-entry"] .home-tagline) .spw-living-term {
-  padding: 0.12em 0.4em 0.2em;
-  border-width: 2px;
-  background: color-mix(in oklab, var(--emphasis-ink, var(--teal)) 7%, transparent);
+.home-masthead .home-tagline .spw-living-term {
+  font: inherit;
   font-style: normal;
-  font-weight: 600;
+  font-weight: 650;
+  letter-spacing: inherit;
+  padding: 0 0.08em;
+  border: 0;
+  border-radius: 0;
+  border-block-end: 0.045em solid var(--home-accent-primary);
+  background: none;
 }
 
-:where([data-spw-feature="home-kernel-entry"] .home-tagline) > .spw-living-term:first-child {
-  margin-inline-start: 0.34em;
+.home-masthead .home-tagline__joined .spw-living-term {
+  color: var(--home-accent-primary);
+  font-style: italic;
+}
+
+.home-masthead .home-tagline .joining-word {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.63em;
+}
+
+.home-masthead .home-tagline .joining-word::before,
+.home-masthead .home-tagline .joining-word::after {
+  content: none;
 }
 
 /* A finger's height from the start; a script makes these buttons later on. */
@@ -315,19 +323,6 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
 }
 
 @media (max-width: 32rem) {
-  :where([data-spw-feature="home-kernel-entry"] .home-tagline) {
-    font-size: clamp(1.15rem, 5.65vw, 1.35rem);
-  }
-
-  /* The plaque starts the second row here, so only its right bar has a box to meet. */
-  :where([data-spw-feature="home-kernel-entry"] .home-tagline) .joining-word {
-    margin-inline-start: 0;
-  }
-
-  :where([data-spw-feature="home-kernel-entry"] .home-tagline) .joining-word::before {
-    content: none;
-  }
-
   [data-spw-feature="home-kernel-entry"] .home-masthead > .frame-operators > .spw-chip {
     inline-size: 100%;
     justify-content: center;
@@ -667,19 +662,6 @@ html[data-spw-hydration="ready"] [data-spw-feature="home-kernel-entry"] .frame-t
   align-content: start;
   gap: var(--home-gap-lg);
   margin: 0;
-  min-width: 0;
-}
-
-/* Uniform gap flattened the hierarchy: kicker/headline/thesis read as three
-   equally-weighted siblings. The masthead identity pairs the calligraphic
-   Spwashi mark directly beside the name so the logo anchors first paint on
-   every viewport width. */
-:where([data-spw-feature="home-kernel-entry"] .home-masthead__identity) {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(0.65rem, 1.8vw, 1.05rem);
-  margin-block-start: calc(var(--home-gap-lg) * -0.45);
   min-width: 0;
 }
 
@@ -2493,6 +2475,87 @@ body[data-spw-surface="home"] .frame-topline .spw-component-tag {
    built bundles, so the frame sets its own rhythm here. */
 :where(body[data-spw-surface="home"] #home-folios) > .frame-actions {
   margin-block-start: 0.4rem;
+}
+
+/* Studio cover. The signature is drawn at 2.48 em wide. */
+.home-cauldron {
+  margin-inline-start: auto;
+  padding: 0.45rem 0;
+  font: 600 0.8rem/1.4 var(--site-mono-font, monospace);
+  color: var(--home-accent-primary);
+  text-underline-offset: 0.25em;
+}
+
+.home-masthead > hgroup {
+  container-type: inline-size;
+  position: relative;
+  gap: 0.85rem;
+  padding-block-end: 1.4rem;
+  border-block-end: 1px solid var(--home-accent-primary);
+}
+
+.home-masthead > hgroup > [data-spw-textual-role="kicker"] {
+  margin: 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  box-sizing: border-box;
+  padding: 0.75rem 3rem 0.75rem 0;
+  background: none;
+  border: 0;
+  font-size: clamp(0.68rem, 2.6cqi, 0.86rem);
+  letter-spacing: 0.13em;
+}
+
+.home-masthead .home-masthead__identity {
+  display: block;
+  margin: 0;
+}
+
+.home-masthead .home-masthead__mark {
+  position: absolute;
+  inset: 0 0 auto auto;
+  inline-size: 2.75rem;
+  padding: 0.25rem;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.home-masthead #home-title {
+  display: flex;
+  align-items: baseline;
+  margin: 0;
+  gap: 0;
+  font-size: 8cqi;
+  line-height: 1;
+}
+
+#home-title .signature {
+  font-size: 31cqi;
+  color: var(--home-accent-primary);
+  margin-inline-start: 0.04em;
+}
+
+#home-title .small-words {
+  font: italic 450 8cqi/1 var(--site-editorial-font, Georgia, serif);
+}
+
+.home-masthead .home-masthead__titles {
+  gap: 1rem;
+}
+
+.home-masthead > [data-spw-textual-role="lede"] {
+  font: 400 clamp(1.16rem, 1rem + 0.65vw, 1.6rem)/1.35 var(--site-editorial-font, Georgia, serif);
+  max-inline-size: 38ch;
+}
+
+.home-rooms [data-spw-expression-key="home-seed-expression"] {
+  display: block;
+  padding: 0.9em;
+  font: 500 1rem/1.65 var(--site-mono-font, monospace);
+  border: 0;
+  border-inline-start: 0.25rem solid var(--home-accent-primary);
+  overflow-wrap: anywhere;
 }
 }
 

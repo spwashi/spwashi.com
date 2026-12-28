@@ -769,18 +769,32 @@ html:has(.spw-cauldron-dialog[open]) {
 }
 
 .site-footer__cauldron .site-footer__cauldron-live-expression {
-  font: 500 1.15rem/1.35 var(--site-mono-font, monospace);
+  display: block;
+  min-inline-size: 0;
+  inline-size: 100%;
+  box-sizing: border-box;
+  padding: 0.75em;
+  border-inline-start: 0.22rem solid var(--op-frame-color, currentColor);
+  background: color-mix(in oklab, var(--op-frame-color, currentColor) 7%, transparent);
+  font: 500 1rem/1.55 var(--site-mono-font, monospace);
   font-variant-ligatures: none;
-  overflow-wrap: normal;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
-.cauldron-line__part,
-.cauldron-line__join {
-  white-space: nowrap;
+.site-footer__cauldron-live-expression [data-cauldron-live-parts] {
+  display: block;
+  padding-inline-start: 1.5ch;
 }
+
+.cauldron-line__part {
+  white-space: normal;
+}
+
 
 /* The joiner is the part the reader chose, so it is the part that shows. */
 .cauldron-line__join {
+  white-space: nowrap;
   color: var(--op-action-color, currentColor);
   font-weight: 800;
 }
@@ -793,7 +807,7 @@ html:has(.spw-cauldron-dialog[open]) {
 
 .cauldron-join:not([hidden]) {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.4rem;
   min-inline-size: 0;
   margin: 0;
@@ -877,4 +891,48 @@ html:has(.spw-cauldron-dialog[open]) {
 /* The way in from the page is the lead when nothing is held. */
 .site-footer__cauldron[data-spw-cauldron-held="true"] .cauldron-pick {
   margin-block-start: 0.25rem;
+}
+
+/* Keep the source and its live result in sight together. */
+.spw-cauldron-dialog .held-card:not(.held-card--art) {
+  --held-figure: 2.75rem;
+  column-gap: 0.55rem;
+}
+
+.spw-cauldron-dialog .held-card__source {
+  align-items: center;
+}
+
+.spw-cauldron-dialog .held-card__modes {
+  flex-basis: auto;
+}
+
+.spw-cauldron-dialog .cauldron-pick .spw-chip {
+  min-block-size: 2.75rem;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 56rem) {
+  .spw-cauldron-dialog:has([data-spw-cauldron-held="true"]) {
+    inline-size: min(68rem, calc(100% - 3rem));
+  }
+
+  .spw-cauldron-dialog [data-spw-cauldron-held="true"] .site-footer__cauldron-body {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 2rem;
+  }
+
+  .spw-cauldron-dialog .cauldron-step:first-child {
+    grid-row: span 2;
+  }
+
+  .spw-cauldron-dialog .cauldron-step--line {
+    padding-block-start: 0;
+    border: 0;
+  }
+
+  .spw-cauldron-dialog .cauldron-scene-drawer {
+    grid-column: 1 / -1;
+  }
 }

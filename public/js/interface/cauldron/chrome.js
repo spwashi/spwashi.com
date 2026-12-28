@@ -48,7 +48,16 @@ export function harvestRoomGatherables(room, max = HERE_MAX) {
     out.push({ expression, label: preferExpression ? expression : (concept || shortText || expression), element: el });
   };
   if (room.hasAttribute?.('data-spw-semantic-expression')) take(room, true);
-  room.querySelectorAll(GATHERABLE_SELECTOR).forEach((el) => take(el));
+  // Offer the words a reader can also hold by hand before incidental metadata.
+  const candidates = Array.from(room.querySelectorAll(GATHERABLE_SELECTOR));
+  for (const el of candidates) {
+    if (out.length >= max) break;
+    if (el.hasAttribute('data-spw-living-term') && el.hasAttribute('data-spw-concept')) take(el);
+  }
+  for (const el of candidates) {
+    if (out.length >= max) break;
+    take(el);
+  }
   return out;
 }
 
@@ -72,11 +81,11 @@ function syncCauldronHere(dialog, room) {
   const shelf = dialog.querySelector('[data-cauldron-pick]');
   if (!shelf) return;
   const held = new Set(ingredients.map((ing) => ing.expression));
-  const gatherables = harvestRoomGatherables(room);
+  const gatherables = harvestRoomGatherables(room).filter(item => !held.has(item.expression));
   shelf.hidden = gatherables.length === 0;
   const title = document.createElement('p');
   title.className = 'cauldron-pick__title';
-  title.textContent = `Or pick up something from ${roomLabel(room) || 'this page'}:`;
+  title.textContent = `Add from ${roomLabel(room) || 'this page'}`;
   shelf.replaceChildren(title, ...gatherables.map(({ expression, label }) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -84,10 +93,7 @@ function syncCauldronHere(dialog, room) {
     button.dataset.cauldronGather = expression;
     button.dataset.spwOperator = 'potential';
     button.title = expression;
-    const isHeld = held.has(expression);
-    button.setAttribute('aria-pressed', isHeld ? 'true' : 'false');
-    button.disabled = isHeld;
-    button.textContent = isHeld ? `${label}, held` : label;
+    button.textContent = label;
     return button;
   }));
 }
@@ -107,7 +113,6 @@ function gatherFromHere(button, dialog) {
     origin: document.body?.dataset?.spwSurface || globalThis.location?.pathname || 'page',
     originLabel: roomLabel(room) || globalThis.location?.pathname || 'page',
   });
-  syncCauldronHere(dialog, room);
   // The shelf is rebuilt, so hand focus to the next thing to gather.
   (dialog.querySelector('[data-cauldron-gather]:not(:disabled)') || dialog.querySelector('#spw-cauldron-title'))
     ?.focus({ preventScroll: true });
@@ -128,7 +133,7 @@ function ensureCauldronDialog() {
   dialog.innerHTML = `
     <header class="spw-cauldron-dialog__header">
       <div><h2 id="spw-cauldron-title" tabindex="-1" autofocus>Cauldron</h2>
-      <p id="spw-cauldron-purpose">Pick things up on any page. Together they make one line you can use.</p></div>
+      <p id="spw-cauldron-purpose">Pick two things to see how they fit together in Spw.</p></div>
       <button type="button" class="spw-cauldron-dialog__close" aria-label="Close cauldron">Close <span aria-hidden="true">×</span></button>
     </header>`;
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
@@ -183,7 +188,7 @@ export function openCauldronDialog(trigger = document.activeElement) {
   }
   if (dialog.open) return;
   // Read the room before the modal covers the page.
-  openedFrom = readActiveRoom();
+  openedFrom = trigger?.closest?.('main section, main article') || readActiveRoom();
   restorePanel?.();
   restorePanel = null;
   const placeholder = document.createComment('cauldron home');
@@ -206,6 +211,8 @@ export function openCauldronDialog(trigger = document.activeElement) {
   dialog.append(host);
   guardCall(syncCauldronHere, 'cauldron:here')(dialog, openedFrom);
   dialog.showModal();
+  const stopSync = bus.on('cauldron:updated', () => syncCauldronHere(dialog, openedFrom));
+  dialog.addEventListener('close', stopSync, { once: true });
   openListeners.forEach((listener) => guardCall(listener, 'cauldron:opened')());
   dialog.scrollTop = 0;
   safeSyncFloatingChip();

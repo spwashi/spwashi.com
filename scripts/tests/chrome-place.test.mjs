@@ -48,3 +48,12 @@ test('the shelf leads with the section line, skips repeats, bare heads and chrom
   ]);
   assert.deepEqual(harvestRoomGatherables(null), []);
 });
+
+test('a named living term is offered after the room line, ahead of metadata', () => {
+  const children = [
+    el({ 'data-spw-semantic-expression': 'kernel[entry]{orient}' }),
+    el({ 'data-spw-living-term': '', 'data-spw-concept': 'software' }, 'build software'),
+  ];
+  const room = { ...el({ 'data-spw-semantic-expression': 'home{art}' }), querySelectorAll: () => children };
+  assert.deepEqual(harvestRoomGatherables(room, 2).map(item => item.expression), ['home{art}', 'software']);
+});
