@@ -23,6 +23,12 @@ describe('cauldron live expression', () => {
     assert.equal(ready.text, '*cauldron{costume, seed_card}');
     assert.equal(ready.operator, 'value');
     assert.equal(composeLiveExpression(held('costume', 'seed card', 'ink')).text, '*cauldron{costume, seed_card, ink}');
+    assert.equal(composeLiveExpression(held('costume', 'seed card')).prompt, 'costume and seed card');
+    assert.equal(composeLiveExpression(held('Roll for initiative')).prompt, 'roll for initiative');
+    assert.equal(composeLiveExpression([]).prompt, '');
+    assert.equal(composeLiveExpression(held('a', 'b'), { intent: 'compare' }).prompt, 'a against b');
+    assert.equal(composeLiveExpression(held('a', 'b'), { intent: 'sequence' }).prompt, 'a, then b');
+    assert.equal(composeLiveExpression(held('a', 'b'), { intent: 'apply' }).prompt, 'a becoming b');
   });
 
   it('lifts to ^ only while a mix of two or more is showing', () => {

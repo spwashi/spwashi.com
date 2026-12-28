@@ -61,6 +61,26 @@ function wrapContainer(open, inner, close) {
   return `${open}${pad}${inner}${pad}${close}`;
 }
 
+/** The join, said so an image model can read the relation. The Spw line stays the line. */
+const SPOKEN_JOIN = Object.freeze({
+  ', ': ' and ',
+  ' <> ': ' against ',
+  '; ': ', then ',
+  ' ~> ': ' becoming ',
+});
+
+function speakPart(part) {
+  if (SPW_SHAPE.test(part)) return part;
+  return part.replaceAll('_', ' ');
+}
+
+/** Shown parts as plain words. Underscores open into spaces; a Spw part stays whole. */
+export function promptReading({ parts = [], joiner = ', ', more = 0 } = {}) {
+  if (!parts.length) return '';
+  const body = parts.map(speakPart).join(SPOKEN_JOIN[joiner] || ', ');
+  return more > 0 ? `${body}, +${more}` : body;
+}
+
 /** A held label as an expression part: lower case, words joined by underscores. */
 export function expressionPart(label = '') {
   return String(label)
@@ -139,22 +159,29 @@ export function composeLiveExpression(ingredients = [], { mixed = false, intent 
     text: `${prefix}cauldron${modeSlot}${wrappedShown}`,
     // The carried line holds every part, so canvas / quest / parser get all of them.
     line: `${prefix}cauldron${modeSlot}${wrappedLine}`,
+    prompt: promptReading({ parts: shown, joiner, more }),
     label: `${count} held, ${state.word}: ${state.hint}`,
   };
 }
 
 /** A held part, its mark kept beside the word it marks when the line wraps. */
 function partNodes(part, doc) {
+  const token = doc.createElement('span');
+  token.className = 'cauldron-line__part';
   const head = /^[^\w\s]{1,2}\w{1,16}/.exec(part)?.[0] || '';
-  if (!head) return [doc.createTextNode(part)];
+  if (!head) {
+    token.textContent = part;
+    return [token];
+  }
   const kept = doc.createElement('span');
   kept.className = 'held-card__head';
   kept.textContent = head;
-  return [kept, doc.createTextNode(part.slice(head.length))];
+  token.append(kept, doc.createTextNode(part.slice(head.length)));
+  return [token];
 }
 
 /** The inside of the line with each joiner in its own span, so the choice can be seen working. */
-function joinedNodes({ inner, parts, joiner }, doc) {
+function joinedNodes({ inner, parts, joiner, operator }, doc) {
   const nodes = [];
   let at = 0;
   parts.forEach((part) => {
@@ -162,6 +189,7 @@ function joinedNodes({ inner, parts, joiner }, doc) {
     if (start > at) {
       const join = doc.createElement('span');
       join.className = 'cauldron-line__join';
+      join.dataset.spwOperator = operator || '';
       join.textContent = inner.slice(at, start);
       nodes.push(join);
     }
@@ -170,6 +198,17 @@ function joinedNodes({ inner, parts, joiner }, doc) {
   });
   if (at < inner.length) nodes.push(doc.createTextNode(inner.slice(at)));
   return joiner ? nodes : [doc.createTextNode(inner)];
+}
+
+/** Write the shown parts into a host. Same text and same join color stay put. */
+export function fillExpressionParts(node, expression, doc = document) {
+  if (!node) return;
+  const marked = node.querySelector('.cauldron-line__join');
+  const same = node.textContent === expression.inner
+    && (!expression.inner || node.querySelector('.cauldron-line__part'))
+    && (!expression.inner || (marked?.dataset.spwOperator || '') === (expression.operator || ''));
+  if (same) return;
+  node.replaceChildren(...joinedNodes(expression, doc));
 }
 
 export function renderLiveExpression(ingredients = [], options = {}, doc = document) {
@@ -190,8 +229,12 @@ export function renderLiveExpression(ingredients = [], options = {}, doc = docum
     }
     if (openNode && openNode.textContent !== expression.open) openNode.textContent = expression.open;
     if (closeNode && closeNode.textContent !== expression.close) closeNode.textContent = expression.close;
-    if (parts.textContent !== expression.inner) parts.replaceChildren(...joinedNodes(expression, doc));
+    fillExpressionParts(parts, expression, doc);
     host.title = expression.label;
+  });
+  doc.querySelectorAll('[data-cauldron-live-prompt]').forEach((gloss) => {
+    if (gloss.textContent !== expression.prompt) gloss.textContent = expression.prompt;
+    gloss.hidden = !expression.prompt;
   });
   // The line travels: to factshift.center's canvas, spw.quest's pivot,
   // and the site's literal Spw parser — all from one expression line.

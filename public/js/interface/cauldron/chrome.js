@@ -3,7 +3,7 @@ import { appendToDocument, guardCall } from '/public/js/kernel/dom-render.js';
 import { readViewportBox } from '/public/js/kernel/viewport.js';
 import { applyCauldronState, computeCauldronPhase } from '/public/js/semantic/cauldron/contract.js';
 import { getCauldron } from '/public/js/semantic/cauldron/storage.js';
-import { composeLiveExpression, readJoin } from '/public/js/interface/cauldron/live-expression.js';
+import { composeLiveExpression, fillExpressionParts, readJoin } from '/public/js/interface/cauldron/live-expression.js';
 import { heldMark } from '/public/js/interface/cauldron/held-card.js';
 import { questPivotHref } from '/public/js/kernel/ecosystem-links.js';
 import { landOn } from '/public/js/kernel/landing.js';
@@ -236,7 +236,7 @@ function createFloatingChip() {
   // (. ~ * ^), the braces hold what is held. No verb rides beside it; the
   // operator is the move (.spw/conventions/word-sets.spw#cauldron_progress).
   chip.innerHTML = `
-    <span class="spw-cauldron-chip__expression" aria-hidden="true"><span class="spw-cauldron-chip__sigil" data-spw-cauldron-chip-op data-spw-operator="ground">.</span><span class="spw-cauldron-chip__word">cauldron</span><span class="spw-cauldron-chip__mode" data-spw-cauldron-chip-mode hidden></span><span class="spw-cauldron-chip__word">{</span><span class="spw-cauldron-chip__parts" data-spw-cauldron-chip-parts></span><span class="spw-cauldron-chip__word">}</span></span>
+    <span class="spw-cauldron-chip__expression" aria-hidden="true"><span class="spw-cauldron-chip__sigil" data-spw-cauldron-chip-op data-spw-operator="ground">.</span><span class="spw-cauldron-chip__word">cauldron</span><span class="spw-cauldron-chip__mode" data-spw-cauldron-chip-mode hidden></span><span class="spw-cauldron-chip__word" data-half="open" data-spw-cauldron-chip-open>{</span><span class="spw-cauldron-chip__parts" data-spw-cauldron-chip-parts></span><span class="spw-cauldron-chip__word" data-half="close" data-spw-cauldron-chip-close>}</span></span>
   `;
   annotateFloatingChromeElement(chip, {
     role: 'cauldron-chip',
@@ -279,6 +279,8 @@ function syncFloatingChip() {
   const expression = composeLiveExpression(ingredients, { intent, lens });
   const opNode = chip.querySelector('[data-spw-cauldron-chip-op]');
   const modeNode = chip.querySelector('[data-spw-cauldron-chip-mode]');
+  const openNode = chip.querySelector('[data-spw-cauldron-chip-open]');
+  const closeNode = chip.querySelector('[data-spw-cauldron-chip-close]');
   const partsNode = chip.querySelector('[data-spw-cauldron-chip-parts]');
   if (opNode && opNode.textContent !== expression.prefix) opNode.textContent = expression.prefix;
   if (opNode) opNode.dataset.spwOperator = expression.operator;
@@ -287,8 +289,9 @@ function syncFloatingChip() {
     if (modeNode.textContent !== modeText) modeNode.textContent = modeText;
     modeNode.hidden = !modeText;
   }
-  const inner = expression.text.slice(expression.text.indexOf('{') + 1, -1);
-  if (partsNode && partsNode.textContent !== inner) partsNode.textContent = inner;
+  if (openNode && openNode.textContent !== expression.open) openNode.textContent = expression.open;
+  if (closeNode && closeNode.textContent !== expression.close) closeNode.textContent = expression.close;
+  fillExpressionParts(partsNode, expression, document);
   const name = `Open the cauldron: ${expression.label}`;
   if (chip.getAttribute('aria-label') !== name) chip.setAttribute('aria-label', name);
   if (chip.title !== expression.text) chip.title = expression.text;
