@@ -1364,20 +1364,24 @@ const SEED_BY_LIGHT = { lamplight: "lantern", "raking dawn": "lantern", "sodium 
  * shot, held on the canvas, taken apart on spw.quest, captioned on the stripes.
  */
 function joinTheSet(vocab, url) {
+  const currentSnippet = () => (vocab ? spwLine(stateOf(url, vocab)) : "");
   mountSetRing("texture.website", () => {
     if (!vocab) return {};
     const state = stateOf(url, vocab);
     const line = spwLine(state);
     const words = state.layers.map(({ material }) => material.word).join(" · ");
     const seed = SEED_BY_LIGHT[state.ladders.light] ?? "ledger";
+    const questHref = !line.includes("\n") && line.length <= 200
+      ? `https://spw.quest/pivot?line=${encodeURIComponent(line)}`
+      : `https://spw.quest/build#spw64=${spw64(line)}`;
     return {
       "attention.productions": { href: shotHrefOf(state), says: `${words}, framed as a shot at this distance and light` },
       "factshift.center": { href: `https://factshift.center/?spw=${encodeURIComponent(line)}`, says: "this composition's line, held on the canvas" },
-      "spw.quest": { href: `https://spw.quest/build#spw64=${spw64(line)}`, says: "this line, taken apart a slot at a time" },
+      "spw.quest": { href: questHref, says: "this line, to pivot and develop a slot at a time" },
       "tealstripesvibes.com": { href: `https://tealstripesvibes.com/${seed}?say=${encodeURIComponent(words.slice(0, 60))}`, says: `${seed}'s stripes, captioned "${words}"` },
     };
-  });
-  // Two fingers on the words size them, as on every site in the set; the stage keeps the browser's own zoom.
+  }, { getSnippet: currentSnippet });
+  // Opt-in copy pinch via Tune; explicit Copy controls scale text independently of the material stage.
   mountTextScale(document.querySelector("main"), { ignore: ".stage" });
 }
 
@@ -1970,17 +1974,12 @@ async function main() {
   render();
   attachPinch([stageEl], {
     plane: "stage",
-    toward: (direction) => {
-      if (stageEl.classList.contains("split")) return null;
-      const next = stepScale(stateOf(url, vocab).ladders.scale, direction);
-      return next ?? (direction === "out" && hasSetRing() ? "the set" : null);
-    },
+    toward: (direction) => (stageEl.classList.contains("split") ? null : stepScale(stateOf(url, vocab).ladders.scale, direction)),
     go: (direction) => {
-      if (stepStageScale(direction)) return;
-      if (direction === "out") openSetRing();
+      stepStageScale(direction);
     },
   });
-  mountCleanStill({ key: "p", idleMs: 4500 });
+  mountCleanStill({ key: "p", idleMs: 4500, getSnippet: () => (vocab ? spwLine(stateOf(url, vocab)) : "") });
   joinTheSet(vocab, url);
   keepOffline();
 }

@@ -1,33 +1,34 @@
-/* Shared clean-still capture bar (workers/lib/clean-still.js).
-   Each host defines what hides in :root[data-still="plate"] (prompt-ready)
-   and :root[data-still="pure"] (visual only); this sheet styles the quiet
-   corner toggle and fades it out automatically during still captures. */
+/* Shared clean-still capture bar + studio Tune popover (workers/lib/clean-still.js).
+   Locked to px sizing so scaling reading copy (`data-text-scale`) never bloats
+   chrome or crowds the artwork stage; respects `data-ui-fit` (`compact`/`roomy`)
+   and phone safe areas. */
 
 .still-bar {
   position: fixed;
   left: max(12px, env(safe-area-inset-left));
   bottom: max(12px, env(safe-area-inset-bottom));
-  z-index: 40;
+  z-index: 41;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   padding: 4px;
   border-radius: 999px;
-  border: 1px solid rgba(128, 128, 128, 0.32);
-  background: rgba(14, 14, 16, 0.78);
+  border: 1px solid rgba(128, 128, 128, 0.34);
+  background: rgba(14, 14, 16, 0.82);
   color: #f4f4f6;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  font: 600 11.5px/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  letter-spacing: 0.04em;
+  font: 600 var(--set-ctrl-font, 11.5px)/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  letter-spacing: 0.03em;
   transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
-.still-bar button {
+.still-bar > button {
   display: inline-flex;
   align-items: center;
-  min-height: 28px;
-  padding: 0 10px;
+  justify-content: center;
+  min-height: var(--set-ctrl-h, 28px);
+  padding: 0 var(--set-ctrl-pad, 10px);
   border: 1px solid transparent;
   border-radius: 999px;
   background: transparent;
@@ -36,9 +37,10 @@
   letter-spacing: inherit;
   text-transform: none;
   cursor: pointer;
+  white-space: nowrap;
 }
 
-.still-bar button:hover {
+.still-bar > button:hover {
   border-color: rgba(255, 255, 255, 0.35);
 }
 
@@ -48,17 +50,142 @@
 }
 
 .still-bar .still-btn[aria-pressed="true"],
-.still-bar .still-auto[aria-pressed="true"] {
+.still-bar .still-auto[aria-pressed="true"],
+.still-bar .still-tune-btn[aria-expanded="true"] {
   background: #f4f4f6;
   color: #111114;
 }
 
-.still-bar .still-auto {
-  opacity: 0.78;
+.still-bar .still-auto,
+.still-bar .still-tune-btn {
+  opacity: 0.84;
 }
 
-.still-bar .still-auto[aria-pressed="true"] {
+.still-bar .still-auto[aria-pressed="true"],
+.still-bar .still-tune-btn[aria-expanded="true"] {
   opacity: 1;
+}
+
+/* Collapsible Tune popover: floats cleanly above (or below when top-anchored) without covering the stage. */
+.still-tune {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  width: min(296px, calc(100vw - 24px));
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(14, 14, 18, 0.94);
+  color: #f4f4f6;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  display: grid;
+  gap: 8px;
+  font: 500 11.5px/1.3 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.still-tune[hidden] {
+  display: none;
+}
+
+.still-tune-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.still-tune-label {
+  color: rgba(244, 244, 246, 0.7);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+}
+
+.still-tune-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.still-tune-group button {
+  min-height: max(26px, calc(var(--set-ctrl-h, 28px) - 2px));
+  min-width: 28px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 600 11px/1 inherit;
+  cursor: pointer;
+}
+
+.still-tune-group button:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.still-tune-group button[aria-pressed="true"] {
+  background: #f4f4f6;
+  color: #111114;
+}
+
+.still-tune-val {
+  min-width: 44px;
+  opacity: 0.92;
+}
+
+.still-tune-snippet {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.still-tune-snippet code {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: #d7e5ef;
+  user-select: all;
+}
+
+.still-tune-snippet button {
+  flex: 0 0 auto;
+  min-height: 26px;
+  padding: 0 9px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f4f6;
+  font: 600 10.5px/1 inherit;
+  cursor: pointer;
+}
+
+.still-tune-snippet button:hover {
+  background: #f4f4f6;
+  color: #111114;
+}
+
+/* Top-anchored hosts (e.g. attention.productions' top-right corner) open downward. */
+#corner .still-bar {
+  position: relative;
+  left: auto;
+  bottom: auto;
+}
+
+#corner .still-tune {
+  left: auto;
+  right: 0;
+  bottom: auto;
+  top: calc(100% + 10px);
 }
 
 /* During a clean still capture, the toggle itself fades out so it never enters the screenshot. */
@@ -75,9 +202,35 @@
 }
 
 @media (pointer: coarse) {
-  .still-bar button {
-    min-height: 40px;
-    padding: 0 12px;
+  .still-bar > button {
+    min-height: var(--set-ctrl-h, 38px);
+    padding: 0 var(--set-ctrl-pad, 10px);
+  }
+  .still-tune-group button {
+    min-height: 34px;
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  .still-bar {
+    gap: 2px;
+    padding: 3px;
+    font-size: 11px;
+  }
+  .still-bar > button {
+    padding: 0 8px;
+  }
+  .still-tune {
+    position: fixed;
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 52px);
+    width: auto;
+  }
+  #corner .still-tune {
+    bottom: auto;
+    top: calc(max(12px, env(safe-area-inset-top)) + 52px);
   }
 }
 

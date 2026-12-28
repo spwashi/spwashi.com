@@ -1,11 +1,11 @@
 // The set's ring: a small ring in a corner of each page in the set, a dot for
-// each site, the one you are on lit. Opened, each site says in a line what you
-// would carry there from here (the vibe as a shot, the shot as stripes, the
-// lock as a line on the canvas), and its link carries it; going, your dot runs
-// round the ring to the site before the page leaves. Each unit's carry copies
-// this file and set-ring.css into its assets byte for byte; each page passes
-// what it carries (mountSetRing). The tables below are checked against their
-// sources (workers/attention-productions/test/set-ring.test.mjs).
+// each site, the one you are on lit. Opened, it shows the active Spw snippet,
+// a contextual return leg if you arrived from a peer (`?from=` or referrer),
+// and each peer's role in evolving perspective on the subject (frame, surface,
+// palette, space, snippet, hold, measure). Each unit's carry copies this file
+// and set-ring.css into its assets byte for byte; each page passes what it
+// carries (mountSetRing). The tables below are checked against their sources
+// (workers/lib/test/set-ring.test.mjs).
 
 /** The set, in the order the ring draws it. */
 export const SET = Object.freeze([
@@ -17,6 +17,17 @@ export const SET = Object.freeze([
   { host: "wap.mom", name: "wap.mom", colour: "#f4efe4" },
   { host: "texture.website", name: "texture.website", colour: "#d9b38c" },
 ]);
+
+/** Each host's perspective role in the subject-evolution loop. */
+export const SET_ROLES = Object.freeze({
+  "attention.productions": "@ frame",
+  "mutex.buzz": "! hold",
+  "tealstripesvibes.com": "* palette",
+  "factshift.center": "{} space",
+  "spw.quest": "? snippet",
+  "wap.mom": "% measure",
+  "texture.website": "~ surface",
+});
 
 /** attention.productions' lights, by their key colour (its src/vocabulary.js SHAPES.light). */
 export const LIGHTS = Object.freeze({ "golden hour": "#f4b45c", "raking dawn": "#ffc4a0", noon: "#fffbef", overcast: "#c9d0d8", "window light": "#f2efe6", lamplight: "#ffb36b", candlelight: "#ffce78", "sodium night": "#ff9930", neon: "#ff5ad9" });
@@ -42,14 +53,49 @@ export function spw64(text) {
 /** Words as an address path: lower case, hyphens for spaces. */
 export const slug = (text) => String(text ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
 
+/** Attach `via=<here>` to an outbound peer URL without disturbing `#spw64=`, `from=` (lamp/pivot), or an existing `via=`. */
+export function withFromParam(href, here) {
+  if (!href || !here) return href;
+  try {
+    const url = new URL(href);
+    if (url.hostname === here || url.searchParams.has("via")) return href;
+    url.searchParams.set("via", here);
+    return url.toString();
+  } catch {
+    return href;
+  }
+}
+
+/** Resolve a contextual return peer from `?via=` or `document.referrer`. */
+export function readReturnPeer(search, referrer, here) {
+  try {
+    const params = new URLSearchParams(search || "");
+    const rawVia = (params.get("via") || "").trim().toLowerCase();
+    const byParam = SET.find((site) => site.host === rawVia && site.host !== here);
+    if (byParam) {
+      const refUrl = referrer ? new URL(referrer) : null;
+      const href = refUrl && refUrl.hostname === byParam.host ? refUrl.toString() : `https://${byParam.host}/`;
+      return { ...byParam, href };
+    }
+    if (referrer) {
+      const refUrl = new URL(referrer);
+      const byRef = SET.find((site) => site.host === refUrl.hostname && site.host !== here);
+      if (byRef) return { ...byRef, href: refUrl.toString() };
+    }
+  } catch {
+    // Ignore malformed query or referrer strings.
+  }
+  return null;
+}
+
 const SVG = "http://www.w3.org/2000/svg";
 const R = 15;
 const at = (i) => { const a = (i / SET.length) * Math.PI * 2 - Math.PI / 2; return [22 + R * Math.cos(a), 22 + R * Math.sin(a)]; };
 
-/** Whether the page has the ring, so a pinch out past its widest step can name the set. */
+/** Whether the page has the ring, so keyboard or explicit navigation can open the set. */
 export const hasSetRing = () => Boolean(document.getElementById("set-ring"));
 
-/** Open the ring, as a pinch out past a page's widest step does; false when there is no ring on the page. */
+/** Open the ring explicitly; false when there is no ring on the page. */
 export function openSetRing() {
   const button = document.querySelector("#set-ring .set-ring-button");
   if (!button) return false;
@@ -59,12 +105,12 @@ export function openSetRing() {
 
 /**
  * Mount the ring on a page. `here` is this site's host; `carry()` returns, for
- * the other hosts it can carry to, { href, says }; a host it leaves out is a
- * plain way there. It is asked when the ring opens, so it carries what is on
- * the page now. `corner` puts it at the bottom left (the default) or the top
- * left, where a page keeps something of its own in the bottom corners.
+ * the other hosts it can carry to, { href, says } (and optional `_snippet`);
+ * a host it leaves out is a plain way there. `corner` puts it at the bottom
+ * left (default) or top left; `getSnippet` optionally returns the live Spw
+ * snippet so the ring shows the evolving perspective line before you hop.
  */
-export function mountSetRing(here, carry = () => ({}), { corner = "bottom" } = {}) {
+export function mountSetRing(here, carry = () => ({}), { corner = "bottom", getSnippet = null } = {}) {
   if (document.getElementById("set-ring")) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const box = document.createElement("div");
@@ -75,7 +121,7 @@ export function mountSetRing(here, carry = () => ({}), { corner = "bottom" } = {
   button.className = "set-ring-button";
   button.setAttribute("aria-expanded", "false");
   button.setAttribute("aria-controls", "set-ring-list");
-  button.title = "The set: carry this to another site";
+  button.title = "The set: carry this perspective to another site";
   const svg = document.createElementNS(SVG, "svg");
   svg.setAttribute("viewBox", "0 0 44 44");
   svg.setAttribute("aria-hidden", "true");
@@ -129,20 +175,64 @@ export function mountSetRing(here, carry = () => ({}), { corner = "bottom" } = {
   const draw = () => {
     const carried = carry() ?? {};
     list.replaceChildren();
+
+    // Contextual return leg when arriving from a peer host.
+    const ret = readReturnPeer(window.location.search, document.referrer, here);
+    if (ret) {
+      const back = document.createElement("a");
+      back.className = "set-ring-return";
+      back.href = ret.href;
+      back.textContent = `← Return to ${ret.name}`;
+      list.append(back);
+    }
+
+    // Active Spw snippet being carried across perspectives.
+    const snippetText = String((typeof getSnippet === "function" ? getSnippet() : carried._snippet) ?? "").trim();
+    if (snippetText) {
+      const bar = document.createElement("div");
+      bar.className = "set-ring-snippet";
+      const code = document.createElement("code");
+      code.textContent = snippetText;
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.textContent = "Copy";
+      copy.addEventListener("click", async (event) => {
+        event.stopPropagation();
+        try {
+          await navigator.clipboard?.writeText(snippetText);
+          copy.textContent = "Copied";
+          setTimeout(() => { copy.textContent = "Copy"; }, 1200);
+        } catch {
+          // Clipboard refused; snippet stays selectable.
+        }
+      });
+      bar.append(code, copy);
+      list.append(bar);
+    }
+
     const ul = document.createElement("ul");
     SET.forEach((site, i) => {
       if (site.host === here) return;
       const way = carried[site.host] ?? { href: `https://${site.host}/`, says: "" };
       const li = document.createElement("li");
       const a = document.createElement("a");
-      a.href = way.href;
+      a.href = withFromParam(way.href, here);
       a.dataset.index = String(i);
       const dot = document.createElement("span");
       dot.className = "set-ring-swatch";
       dot.style.setProperty("--dot", site.colour);
+      const head = document.createElement("span");
+      head.className = "set-ring-head";
       const name = document.createElement("strong");
       name.textContent = site.name;
-      a.append(dot, name);
+      head.append(name);
+      if (SET_ROLES[site.host]) {
+        const role = document.createElement("span");
+        role.className = "set-ring-role";
+        role.textContent = SET_ROLES[site.host];
+        head.append(role);
+      }
+      a.append(dot, head);
       if (way.says) {
         const says = document.createElement("span");
         says.className = "set-ring-says";

@@ -888,29 +888,30 @@ if (svg) {
   render();
   if (window.location.hash === "#fill") setFill(true);
   // The set's ring: what this shot becomes on each of the other sites.
+  const shotSnippet = () => spwOf(shot);
   mountSetRing("attention.productions", () => {
     const seed = nearestSeed(SHAPES.light[shot.light].key);
+    const spw = shotSnippet();
+    const questHref = !spw.includes("\n") && spw.length <= 200
+      ? `https://spw.quest/pivot?line=${encodeURIComponent(spw)}`
+      : `https://spw.quest/build#spw64=${spw64(spw)}`;
     return {
       "tealstripesvibes.com": { href: `https://tealstripesvibes.com/${seed}?say=${encodeURIComponent(shot.subject.slice(0, 60))}`, says: `this shot as ${seed}'s stripes, captioned "${shot.subject}"` },
       "factshift.center": { href: canvasHrefOf(shot), says: "this shot's lines and its prompt, held on the canvas" },
       "mutex.buzz": { href: "https://mutex.buzz/", says: "what holds the frame this cycle" },
-      "spw.quest": { href: `https://spw.quest/build#spw64=${spw64(spwOf(shot))}`, says: "this shot's Spw, to take apart a slot at a time" },
+      "spw.quest": { href: questHref, says: "this shot's Spw, to pivot and develop a slot at a time" },
       "texture.website": shot.material
         ? { href: textureReturnOf(shot, cameBack), says: `its surface, ${shot.material.word}, at this distance and light` }
         : { href: textureReturnOf(shot, cameBack), says: "a surface for this distance and light" },
     };
-  }, { corner: "top" });
-  // The set's pinch: in is a tighter shot, out a wider one, and out past establishing is the set.
+  }, { corner: "top", getSnippet: shotSnippet });
+  // Pinch defaults to smooth framing scale (tunable to octave shot jumps or off in Tune); never yanks open the set ring.
   attachPinch(svg, {
     plane: "shot",
-    toward: (direction) => stepShot(shot, direction) ?? (direction === "out" && hasSetRing() ? "the set" : null),
+    toward: (direction) => stepShot(shot, direction),
     go: (direction) => {
       const next = stepShot(shot, direction);
-      if (next) { commit({ shot: next }); showVfHud(`@shot · ${next} · ${shot.lens}`); return; }
-      // The set opens where it stands; from further down the page, or from a full screen, it opens at the top of the window.
-      if (filled) toggleFill();
-      document.documentElement.toggleAttribute("data-set-far", ($("corner")?.getBoundingClientRect().bottom ?? 0) < 0);
-      openSetRing();
+      if (next) { commit({ shot: next }); showVfHud(`@shot · ${next} · ${shot.lens}`); }
     },
   });
 }
@@ -918,9 +919,9 @@ if (svg) {
 let centring = 0;
 window.addEventListener("resize", () => { cancelAnimationFrame(centring); centring = requestAnimationFrame(centreLadders); }, { passive: true });
 
-// spwashi.com's pinch on the words sizes them; the viewfinder keeps its own pinch (text-scale.js).
+// spwashi.com's pinch on the words is opt-in via Tune; explicit Copy controls scale reading text apart from framing.
 mountTextScale(document.querySelector("main"), { ignore: ".pinchable" });
-mountCleanStill({ key: "p", idleMs: 4500 });
+mountCleanStill({ key: "p", idleMs: 4500, getSnippet: () => spwOf(shot) });
 // Both stand in the page, at its top right, so nothing floats over the frame or the words under a hand.
 const corner = $("corner");
 corner?.append(...[".still-bar", "#set-ring"].map((sel) => document.querySelector(sel)).filter(Boolean));

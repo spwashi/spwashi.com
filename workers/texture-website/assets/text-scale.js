@@ -1,25 +1,78 @@
-// spwashi.com's pinch for text, on the set's pages. Two fingers on the words
-// step the text along the site's ladder (70% to 120%) as they move, and the
-// step is kept on the device. The gesture is spwashi.com's own
-// (public/js/kernel/pinch-text-scale.js), carried into each unit's /peer/ by
-// scripts/build-peer-kit.mjs and named by the page's
-// <link rel="modulepreload" id="text-pinch">. text-scale-head.js puts the kept
-// step on <html> before the page paints, and text-scale.css turns it into a
-// size: rem-based pages scale with <html>'s font size, as spwashi.com does, and
-// a px-built surface takes --text-scale as its zoom. The picture keeps its own
-// pinch (pinch.js): pinch the words to size them, pinch the picture to step it.
+// Copy scale and device-mindful control fit across the host set.
+//
+// Keeps reading copy (`data-text-scale`, 70%–120%) strictly separate from both
+// canvas/stage framing (`pinch.js`) and control chrome density (`data-ui-fit`).
+// Touch two-finger pinch on copy is opt-in (`set.text-pinch/1`) so it never
+// ambushes native zoom or fights stage pinch; explicit Copy − / 100% / +
+// controls work on every device (desktop and phone) via the studio Tune panel.
 // Each unit's carry copies this file, text-scale-head.js and text-scale.css
 // into its assets.
 
 /** spwashi.com's text-size ladder (public/js/runtime/attention/shared.js FONT_SCALE_STEPS). */
 export const TEXT_STEPS = Object.freeze(["70", "80", "90", "100", "110", "120"]);
-/** Where a device keeps its step: each site's own storage, under the same name. */
+/** Where a device keeps its text step: each site's own storage, under the same name. */
 export const TEXT_KEY = "set.text-scale/1";
+/** Opt-in flag for touch two-finger pinch on copy (off by default to avoid zoom collisions). */
+export const TEXT_PINCH_KEY = "set.text-pinch/1";
+/** Control chrome density modes kept independently of reading copy and canvas scale. */
+export const UI_FIT_MODES = Object.freeze(["auto", "compact", "roomy"]);
+export const UI_FIT_KEY = "set.ui-fit/1";
 
-const current = () => {
-  const step = document.documentElement.getAttribute("data-text-scale");
+export const getTextScale = () => {
+  const step = typeof document !== "undefined" ? document.documentElement.getAttribute("data-text-scale") : null;
   return TEXT_STEPS.includes(step) ? step : "100";
 };
+
+export function isTextPinchEnabled() {
+  try {
+    return typeof localStorage !== "undefined" && localStorage.getItem(TEXT_PINCH_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function setTextPinchEnabled(enabled) {
+  const on = Boolean(enabled);
+  try {
+    if (typeof localStorage !== "undefined") {
+      if (on) localStorage.setItem(TEXT_PINCH_KEY, "1");
+      else localStorage.removeItem(TEXT_PINCH_KEY);
+    }
+  } catch {
+    // Storage refused; hold for this visit.
+  }
+  if (typeof window !== "undefined" && typeof CustomEvent === "function") {
+    window.dispatchEvent(new CustomEvent("set:text-pinch", { detail: on }));
+  }
+  return on;
+}
+
+export function getUiFit() {
+  try {
+    const saved = typeof localStorage !== "undefined" ? localStorage.getItem(UI_FIT_KEY) : null;
+    if (saved && UI_FIT_MODES.includes(saved)) return saved;
+  } catch {
+    // Storage refused.
+  }
+  return "auto";
+}
+
+export function setUiFit(mode) {
+  const next = UI_FIT_MODES.includes(mode) ? mode : "auto";
+  if (typeof document !== "undefined") {
+    if (next === "auto") document.documentElement.removeAttribute("data-ui-fit");
+    else document.documentElement.setAttribute("data-ui-fit", next);
+  }
+  try {
+    if (typeof localStorage !== "undefined") {
+      if (next === "auto") localStorage.removeItem(UI_FIT_KEY);
+      else localStorage.setItem(UI_FIT_KEY, next);
+    }
+  } catch {
+    // Storage refused.
+  }
+  return next;
+}
 
 let badge = null;
 let badgeTimer = 0;
@@ -50,28 +103,54 @@ export function setTextScale(step) {
   } catch {
     // Storage refused: the step holds for this visit.
   }
-  say(`Text ${step}%`);
+  say(`Copy ${step}%`);
+}
+
+/** Step copy scale along TEXT_STEPS by delta (-1 or +1). */
+export function stepTextScale(delta) {
+  const idx = TEXT_STEPS.indexOf(getTextScale());
+  const next = TEXT_STEPS[Math.max(0, Math.min(TEXT_STEPS.length - 1, idx + delta))];
+  if (next) setTextScale(next);
+  return next;
 }
 
 /**
- * Bind spwashi.com's pinch over `main`, the page's words. `ignore` names what
- * keeps its own two fingers (the picture). Where there is no touch, or no
- * carried gesture, nothing binds and the browser's zoom is as it was.
+ * Optionally bind spwashi.com's touch pinch over `main` when the user opts into
+ * `set.text-pinch/1`. Leaving touch copy-pinch opt-in avoids accidental zoom
+ * collisions with artwork framing and native browser zoom while keeping the
+ * carried module preload ready for immediate activation.
  */
 export async function mountTextScale(main, { ignore = "" } = {}) {
   const href = document.getElementById("text-pinch")?.getAttribute("href");
   if (!main || !href) return;
-  try {
-    const { bindPinchTextScale, supportsPinchTextScaleInput, PINCH_IGNORE } = await import(href);
-    if (!supportsPinchTextScaleInput()) return;
-    bindPinchTextScale({
-      main,
-      steps: TEXT_STEPS,
-      getScale: current,
-      setScale: setTextScale,
-      ignore: [PINCH_IGNORE, ignore].filter(Boolean).join(", "),
-    });
-  } catch {
-    // Without the carried gesture, the browser's own zoom stands.
-  }
+  let bound = false;
+  let cleanup = null;
+
+  const sync = async () => {
+    const want = isTextPinchEnabled();
+    if (!want) {
+      if (typeof cleanup === "function") cleanup();
+      cleanup = null;
+      bound = false;
+      return;
+    }
+    if (bound) return;
+    try {
+      const { bindPinchTextScale, supportsPinchTextScaleInput, PINCH_IGNORE } = await import(href);
+      if (!supportsPinchTextScaleInput()) return;
+      bound = true;
+      cleanup = bindPinchTextScale({
+        main,
+        steps: TEXT_STEPS,
+        getScale: getTextScale,
+        setScale: setTextScale,
+        ignore: [PINCH_IGNORE, ignore].filter(Boolean).join(", "),
+      }) ?? null;
+    } catch {
+      // Without the carried gesture, explicit controls and native zoom stand.
+    }
+  };
+
+  window.addEventListener("set:text-pinch", () => { void sync(); });
+  await sync();
 }

@@ -157,12 +157,12 @@ if (dial) {
       "spw.quest": { href: `https://spw.quest/build#spw64=${spw64($("lock-spw")?.textContent ?? "")}`, says: "the rule, taken apart a slot at a time" },
       "texture.website": { href: syn.links.texture, says: `${syn.material} + ${syn.companion} seeded by beat ${syn.seed}` },
     };
-  });
-  // The set's pinch: in is the holder, filling the frame; out is the set.
+  }, { getSnippet: () => $("lock-spw")?.textContent ?? "" });
+  // Pinch defaults to smooth dial framing scale (or octave jump into /now/ when Jump mode is chosen); never hijacks into the set ring.
   attachPinch(dial, {
     plane: "lock",
-    toward: (direction) => (direction === "in" ? "the holder" : hasSetRing() ? "the set" : null),
-    go: (direction) => (direction === "in" ? goTo("/now/") : openSetRing()),
+    toward: (direction) => (direction === "in" ? "the holder" : null),
+    go: (direction) => { if (direction === "in") goTo("/now/"); },
   });
 }
 

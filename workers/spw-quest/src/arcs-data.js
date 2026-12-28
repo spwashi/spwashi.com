@@ -1,16 +1,16 @@
 // Written by workers/spw-quest/carry-arcs.mjs from the site's history; do not edit by hand.
 // Refresh it by running the carry; the page in assets/arcs/ is rendered from it (src/arcs.js).
 export const ARCS = Object.freeze({
-  "asOf": "2026-12-27",
+  "asOf": "2026-12-28",
   "windows": [
     7,
     30,
     90
   ],
   "total": [
-    445,
+    423,
     1267,
-    1477
+    1443
   ],
   "lenses": [
     {
@@ -38,7 +38,7 @@ export const ARCS = Object.freeze({
     {
       "key": "reading",
       "counts": [
-        4,
+        1,
         16,
         20
       ],
@@ -80,26 +80,15 @@ export const ARCS = Object.freeze({
       "rising": true
     },
     {
-      "key": "practice",
-      "counts": [
-        5,
-        10,
-        13
-      ],
-      "example": "website[practice]{typography & semantics}",
-      "route": "/",
-      "rising": true
-    },
-    {
       "key": "play",
       "counts": [
-        5,
+        3,
         10,
         12
       ],
       "example": "website[play]{scene, texture, item, character}",
       "route": "/about/",
-      "rising": true
+      "rising": false
     },
     {
       "key": "genre",
@@ -110,6 +99,17 @@ export const ARCS = Object.freeze({
       ],
       "example": "routing[genre]{thought ~> { page, video, card }}",
       "route": "/about/",
+      "rising": true
+    },
+    {
+      "key": "practice",
+      "counts": [
+        5,
+        10,
+        10
+      ],
+      "example": "website[practice]{typography & semantics}",
+      "route": "/",
       "rising": true
     },
     {
@@ -139,23 +139,12 @@ export const ARCS = Object.freeze({
     {
       "key": "now",
       "counts": [
-        1,
+        0,
         8,
         11
       ],
       "example": "!dispatch(dec_21){ crossings; lenses; seeds }<now>",
       "route": "/now/",
-      "rising": false
-    },
-    {
-      "key": "receipt",
-      "counts": [
-        2,
-        7,
-        8
-      ],
-      "example": "claim[meaning]{relation;witness;check}<receipt>",
-      "route": "/about/direction/",
       "rising": false
     },
     {
@@ -170,6 +159,17 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
+      "key": "receipt",
+      "counts": [
+        1,
+        7,
+        7
+      ],
+      "example": "claim[meaning]{relation;witness;check}<receipt>",
+      "route": "/about/direction/",
+      "rising": false
+    },
+    {
       "key": "explore",
       "counts": [
         0,
@@ -181,20 +181,9 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
-      "key": "record",
-      "counts": [
-        0,
-        5,
-        11
-      ],
-      "example": "site[practice]{write; measure; claim}<record>",
-      "route": "/projects/spwashi-com/",
-      "rising": false
-    },
-    {
       "key": "shelf",
       "counts": [
-        1,
+        0,
         5,
         11
       ],
@@ -214,9 +203,20 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
+      "key": "record",
+      "counts": [
+        0,
+        5,
+        7
+      ],
+      "example": "site[practice]{write; measure; claim}<record>",
+      "route": "/projects/spwashi-com/",
+      "rising": false
+    },
+    {
       "key": "paragraph",
       "counts": [
-        1,
+        0,
         5,
         6
       ],
@@ -262,7 +262,7 @@ export const ARCS = Object.freeze({
     {
       "key": "!",
       "counts": [
-        1,
+        0,
         11,
         14
       ],
@@ -284,7 +284,7 @@ export const ARCS = Object.freeze({
     {
       "key": "^",
       "counts": [
-        1,
+        0,
         9,
         17
       ],
@@ -365,7 +365,7 @@ export const ARCS = Object.freeze({
       "counts": [
         7,
         30,
-        48
+        41
       ],
       "example": "workbench[target]{path, force, wonder}",
       "route": "/spw/practice/",
@@ -398,7 +398,7 @@ export const ARCS = Object.freeze({
       "counts": [
         0,
         22,
-        40
+        31
       ],
       "example": "#>folio[scan]{hold{season}}",
       "route": "/projects/",
@@ -413,18 +413,7 @@ export const ARCS = Object.freeze({
       ],
       "example": "cauldron[lens]{terms}<projection>",
       "route": "/spw/cauldron/",
-      "rising": false
-    },
-    {
-      "key": "spell",
-      "counts": [
-        1,
-        16,
-        24
-      ],
-      "example": "spell[trope]{cast ~> consequence}",
-      "route": "/rpg/forge/",
-      "rising": false
+      "rising": true
     },
     {
       "key": "learning",
@@ -438,9 +427,20 @@ export const ARCS = Object.freeze({
       "rising": false
     },
     {
+      "key": "spell",
+      "counts": [
+        1,
+        16,
+        16
+      ],
+      "example": "spell[trope]{cast ~> consequence}",
+      "route": "/rpg/forge/",
+      "rising": false
+    },
+    {
       "key": "attention",
       "counts": [
-        12,
+        11,
         14,
         15
       ],
@@ -464,9 +464,9 @@ export const ARCS = Object.freeze({
     {
       "key": "word[lens]{body}",
       "counts": [
-        324,
+        320,
         678,
-        721
+        705
       ],
       "example": "shell[season]{add; reach; shed}",
       "route": "/play/rpg-wednesday/keepers/",
@@ -475,9 +475,9 @@ export const ARCS = Object.freeze({
     {
       "key": "word[lens]{body}<point>",
       "counts": [
-        53,
+        37,
         247,
-        322
+        314
       ],
       "example": "movie[after]{why; job; room; gift; hush; line; table}<family>",
       "route": "/topics/film/after/",
@@ -510,7 +510,7 @@ export const ARCS = Object.freeze({
       "counts": [
         1,
         46,
-        85
+        75
       ],
       "example": "culture[context]{input;dose;condition;consequence}(cook)<residue>",
       "route": "/recipes/garden/",
@@ -536,7 +536,7 @@ export const ARCS = Object.freeze({
       ],
       "example": "brace{transform}",
       "route": "/spw/cauldron/",
-      "rising": false
+      "rising": true
     },
     {
       "key": "word[lens]{body}(scene)",

@@ -224,28 +224,35 @@ if (place.kind === "unknown") {
     say(chip.classList.contains("on") ? `${name} from the teal ground.` : `${name} from ${place.seed}.`);
   });
   // The set's ring, top left (the card keeps the bottom right): what this vibe becomes on each of the other sites.
+  const currentSnippet = () => {
+    const v = current();
+    const p = shown();
+    return expressionOf(p.seed, p.mask, p.filters, v, stampOf(p.tuning));
+  };
   mountSetRing("tealstripesvibes.com", () => {
     const v = current();
     const p = shown();
     const light = nearestLight(v.palette[1]);
     const expression = expressionOf(p.seed, p.mask, p.filters, v, stampOf(p.tuning));
+    const questHref = !expression.includes("\n") && expression.length <= 200
+      ? `https://spw.quest/pivot?line=${encodeURIComponent(expression)}`
+      : `https://spw.quest/build#spw64=${spw64(expression)}`;
     return {
       "attention.productions": { href: `https://attention.productions/${pathWord(SEEDS[p.seed].mood)}?light=${pathWord(light)}&shot=wide&ratio=widescreen`, says: `this vibe as a shot of "${SEEDS[p.seed].mood}", lit by ${light}` },
       "factshift.center": { href: `https://factshift.center/?spw=${encodeURIComponent(expression)}`, says: "this vibe's line, held on the canvas" },
       "mutex.buzz": { href: "https://mutex.buzz/", says: "the lock that /@lock here follows" },
-      "spw.quest": { href: `https://spw.quest/build#spw64=${spw64(expression)}`, says: "this vibe's line, taken apart a slot at a time" },
+      "spw.quest": { href: questHref, says: "this vibe's line, to pivot and develop a slot at a time" },
       // texture.website reads attention's light words as its own nearest light.
       "texture.website": { href: `https://texture.website/?light=${pathWord(light)}&scale=room&format=tile`, says: `today's two surfaces under ${light}, as a tile` },
     };
-  }, { corner: "top" });
-  // The set's pinch: in, one more of the seed's facets comes through (in their order); out, the last one goes back to the ground; out past the ground is the set.
+  }, { corner: "top", getSnippet: currentSnippet });
+  // Pinch defaults to smooth stripe framing scale (tunable to octave facet jumps or off in Tune); never yanks open the set ring.
   attachPinch([$("field"), $("gl")], {
     plane: "vibe",
-    toward: (direction) => { if (held) return null; const mask = maskStep(place.mask, direction); return mask === null ? (direction === "out" && hasSetRing() ? "the set" : null) : `${place.seed}/${maskLabel(mask)}`; },
+    toward: (direction) => { if (held) return null; const mask = maskStep(place.mask, direction); return mask === null ? null : `${place.seed}/${maskLabel(mask)}`; },
     go: (direction) => {
       const mask = maskStep(place.mask, direction);
-      if (mask === null) return openSetRing();
-      setMask(mask);
+      if (mask !== null) setMask(mask);
     },
   });
 }
@@ -972,11 +979,16 @@ keepButton.addEventListener("click", async () => {
 });
 addEventListener("appinstalled", () => { keepButton.hidden = true; });
 
-// spwashi.com's pinch on the card's words sizes them; the stripes keep their own pinch (text-scale.js).
+// Opt-in copy pinch via Tune; explicit Copy controls scale card reading text apart from stripe framing.
 mountTextScale(document.getElementById("card"));
 mountCleanStill({
   key: "p",
   idleMs: 4500,
+  getSnippet: () => {
+    const v = current();
+    const p = shown();
+    return expressionOf(p.seed, p.mask, p.filters, v, stampOf(p.tuning));
+  },
   onChange: (mode) => {
     if (mode === "pure") { clearTimeout(sleepTimer); setUi("held"); }
     else if (mode === "plate") { clearTimeout(sleepTimer); setUi("awake"); }

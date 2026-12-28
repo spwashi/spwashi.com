@@ -238,11 +238,11 @@ export const PEER_GESTURES = Object.freeze({
 
 /** Canonical two-stage depth and text-scale pinch thresholds. */
 export const PEER_PINCH = Object.freeze({
-  "enter": 1.35,
-  "keep": 1.16,
-  "near": 0.82,
-  "up": 0.65,
-  "wheel": 200,
+  "enter": 2,
+  "keep": 1.5,
+  "near": 0.67,
+  "up": 0.5,
+  "wheel": 320,
   "textStepLog2": 0.12
 });
 
@@ -283,9 +283,9 @@ export const PEER_FONTS = Object.freeze([
 export const PEER_SCRIPTS = Object.freeze([
   {
     "name": "pinch-text-scale",
-    "file": "pinch-text-scale.1c2ad61442.js",
-    "bytes": 3758,
-    "sha256": "1c2ad61442f279a1e38a54b09773f18e3f3b3487043cb1078c52ec2be0bccca6",
+    "file": "pinch-text-scale.aa5b2ea8f4.js",
+    "bytes": 3753,
+    "sha256": "aa5b2ea8f442254cad0fc4d179aa4af3b1e5b03d302ebb281eafcb365b7edad2",
     "source": "public/js/kernel/pinch-text-scale.js"
   }
 ]);

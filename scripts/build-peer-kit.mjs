@@ -206,7 +206,7 @@ async function kernelContracts() {
       fail(`workers/lib/pinch.js PINCH.${key} (${PINCH[key]}) drifted from PINCH_MEASURE.${key} (${PINCH_MEASURE[key]})`);
     }
   }
-  for (const scale of [0.6, 0.8, 1.0, 1.2, 1.35]) {
+  for (const scale of [0.45, 0.65, 1.0, 1.6, 2.05]) {
     if (JSON.stringify(thresholdOf(scale, 'in', 'out')) !== JSON.stringify(pinchThresholdOf(scale, 'in', 'out'))) {
       fail(`workers/lib/pinch.js thresholdOf(${scale}) drifted from gesture-measure.js pinchThresholdOf`);
     }

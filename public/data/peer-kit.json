@@ -231,11 +231,11 @@
     "tapSwallowMs": 360
   },
   "pinch": {
-    "enter": 1.35,
-    "keep": 1.16,
-    "near": 0.82,
-    "up": 0.65,
-    "wheel": 200,
+    "enter": 2,
+    "keep": 1.5,
+    "near": 0.67,
+    "up": 0.5,
+    "wheel": 320,
     "textStepLog2": 0.12
   },
   "scrubCommitModes": [

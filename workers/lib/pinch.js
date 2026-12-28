@@ -1,22 +1,58 @@
-// One pinch for the set, as factshift.center pinches (its
-// src/js/simulation/pinch.ts and src/js/ui/scale-cue.ts). What is pinched
-// scales with the fingers. Spread past ×1.16 and the cue says what is in
-// (#>keep · close-up); past ×1.35 it goes (#>enter · close-up). Close past
-// ×0.82 and the cue says what is out (^near · wide); past ×0.65 it goes
-// (^up · wide). Let go short of a step and it settles back. A trackpad's pinch
-// over it (a wheel with ctrl, or Safari's gesture) scales the same way, and
-// + and −, with nothing being typed, take one step. Each page says what in and
-// out are on it; past a page's widest step, out is the set (its ring).
+// One pinch for the visual set (attention.productions, texture.website,
+// tealstripesvibes.com, mutex.buzz), aligned with factshift.center's octave
+// thresholds (`PINCH_MEASURE` in public/js/kernel/gesture-measure.js).
 //
-// It listens only on the artwork it is given; the page's words keep
-// spwashi.com's pinch, which sizes them (text-scale.js). Each unit's carry copies this file
-// and pinch.css into its assets; workers/attention-productions/test/pinch.test.mjs
-// holds the thresholds to factshift's.
+// Three tunable modes kept in localStorage (`set.pinch-mode/1`):
+//   "scale" (default) — continuous framing scale (0.65×–2.2×) that holds where
+//     you release and resets on double-tap or `0`, without accidental step jumps.
+//   "jump"  — logarithmic octave jumps: previews at 1.5× / 0.67×, arms at a
+//     full octave (2.0× in / 0.5× out), and commits on lift so backing off
+//     never misfires mid-gesture.
+//   "off"   — hands off touch/trackpad pinch so native browser zoom applies.
+//
+// `+` and `−` keys (outside text inputs) still take one explicit step; `0`
+// resets held scale zoom back to 1.00×. Each unit's carry copies this file and
+// pinch.css into its assets; workers/lib/test/pinch.test.mjs holds thresholds
+// in lockstep with factshift.center and gesture-measure.js.
 
-/** factshift.center's thresholds: a spread to `enter` goes in and a close to `up` goes out; `keep` and `near` only say so. A wheel's deltaY scales by e^(−deltaY / wheel). */
-export const PINCH = Object.freeze({ enter: 1.35, keep: 1.16, near: 0.82, up: 0.65, wheel: 200 });
+/** Octave depth-pinch thresholds: `keep`/`near` preview, `enter`/`up` arm commit-on-lift. */
+export const PINCH = Object.freeze({ enter: 2, keep: 1.5, near: 0.67, up: 0.5, wheel: 320 });
+export const PINCH_MODES = Object.freeze(["scale", "jump", "off"]);
+export const PINCH_MODE_KEY = "set.pinch-mode/1";
 
-/** What a pinch at a scale says, and whether it goes, given the words for in and out (null where there is no step that way). */
+/** Read the persisted pinch behavior mode (`scale` by default). */
+export function getPinchMode() {
+  try {
+    const saved = typeof localStorage !== "undefined" ? localStorage.getItem(PINCH_MODE_KEY) : null;
+    if (saved && PINCH_MODES.includes(saved)) return saved;
+  } catch {
+    // Storage refused; stay on default scale mode for this visit.
+  }
+  return "scale";
+}
+
+/** Persist the pinch behavior mode and broadcast to mounted surfaces. */
+export function setPinchMode(mode) {
+  const next = PINCH_MODES.includes(mode) ? mode : "scale";
+  try {
+    if (typeof localStorage !== "undefined") {
+      if (next === "scale") localStorage.removeItem(PINCH_MODE_KEY);
+      else localStorage.setItem(PINCH_MODE_KEY, next);
+    }
+  } catch {
+    // Storage refused; hold in DOM attribute for this visit.
+  }
+  if (typeof document !== "undefined") {
+    if (next === "scale") document.documentElement.removeAttribute("data-pinch-mode");
+    else document.documentElement.setAttribute("data-pinch-mode", next);
+  }
+  if (typeof window !== "undefined" && typeof CustomEvent === "function") {
+    window.dispatchEvent(new CustomEvent("set:pinch-mode", { detail: next }));
+  }
+  return next;
+}
+
+/** What a pinch at a scale says, and whether it arms a jump, given the words for in and out (null where there is no step that way). */
 export function thresholdOf(scale, inward, outward) {
   if (inward && scale >= PINCH.enter) return { direction: "in", action: `#>enter · ${inward}`, armed: true };
   if (inward && scale >= PINCH.keep) return { direction: "in", action: `#>keep · ${inward}`, armed: false };
@@ -28,8 +64,9 @@ export function thresholdOf(scale, inward, outward) {
 /** The cue's words, in factshift's form: @shot · ×1.24 → #>keep · close-up. */
 export const cueOf = (plane, scale, action) => `@${plane} · ×${scale.toFixed(2)}${action ? ` → ${action}` : ""}`;
 
-const SHOWN = [0.55, 1.5];
-const QUIET = 260;
+const SCALE_BOUNDS = [0.65, 2.2];
+const JUMP_SHOWN = [0.45, 2.25];
+const QUIET = 280;
 let cue = null;
 let cueTimer = 0;
 let lastPinch = 0;
@@ -58,56 +95,115 @@ function quiet(after = 900) {
   cueTimer = setTimeout(() => cue?.classList.remove("on"), after);
 }
 
+const clamp = (value, [min, max]) => Math.min(max, Math.max(min, value));
+
 /**
- * Pinch the artwork. `surfaces` is an element or a list of them (they scale
- * together); `plane` names it in the cue (shot, lock, vibe); `toward(direction)`
- * returns the words for where "in" or "out" lands, or null when there is no
- * step that way; `go(direction)` takes the step.
+ * Attach logical framing pinch to artwork surfaces.
+ * - In "scale" mode (default): smoothly scales the artwork and holds the chosen
+ *   visual zoom without hijacking into discrete navigation; double-tap or `0`
+ *   resets to 1.00×.
+ * - In "jump" mode: previews octave steps and commits on release when armed.
+ * - In "off" mode: leaves touch/trackpad pinch to the browser.
  */
 export function attachPinch(surfaces, { plane, toward, go }) {
   const els = [surfaces].flat().filter(Boolean);
   if (!els.length) return;
   for (const el of els) el.classList.add("pinchable");
-  let words = null;
-  let gone = false;
 
-  const begin = () => {
-    words = { in: toward("in"), out: toward("out") };
-    gone = false;
-    for (const el of els) el.setAttribute("data-pinching", "");
-  };
-  const scaleTo = (scale, at) => {
-    if (!words || gone) return;
-    const shown = Math.min(SHOWN[1], Math.max(SHOWN[0], scale));
+  let activeMode = "scale";
+  let words = null;
+  let heldScale = 1;
+  let baseScale = 1;
+  let latestScale = 1;
+  let latestAt = null;
+  let armedStep = null;
+
+  const paintScale = (value, at) => {
     for (const el of els) {
-      const box = el.getBoundingClientRect();
-      el.style.setProperty("--pinch-scale", shown.toFixed(3));
-      el.style.setProperty("--pinch-x", `${Math.round(at.x - box.left)}px`);
-      el.style.setProperty("--pinch-y", `${Math.round(at.y - box.top)}px`);
+      el.style.setProperty("--pinch-scale", value.toFixed(3));
+      if (at) {
+        const box = el.getBoundingClientRect();
+        el.style.setProperty("--pinch-x", `${Math.round(at.x - box.left)}px`);
+        el.style.setProperty("--pinch-y", `${Math.round(at.y - box.top)}px`);
+      }
+      el.toggleAttribute("data-pinch-zoomed", Math.abs(value - 1) > 0.03);
     }
-    const step = thresholdOf(scale, words.in, words.out);
-    if (step.armed) {
-      gone = true;
-      settle();
-      say(step.action, at, true);
-      quiet();
-      go(step.direction);
-      return;
-    }
-    say(cueOf(plane, scale, step.action), at, false);
   };
-  const settle = () => {
-    lastPinch = performance.now();
+
+  const resetScale = (announce = false) => {
+    heldScale = 1;
+    baseScale = 1;
+    latestScale = 1;
     for (const el of els) {
       el.removeAttribute("data-pinching");
+      el.removeAttribute("data-pinch-zoomed");
       el.style.setProperty("--pinch-scale", "1");
     }
-    if (!gone) quiet(300);
+    if (announce) {
+      say(`@${plane} · ×1.00`, null, false);
+      quiet(700);
+    }
   };
+
+  window.addEventListener("set:pinch-mode", () => {
+    if (Math.abs(heldScale - 1) > 0.03 && getPinchMode() !== "scale") resetScale(false);
+  });
+
+  const begin = () => {
+    activeMode = getPinchMode();
+    if (activeMode === "off") return false;
+    words = activeMode === "jump" ? { in: toward("in"), out: toward("out") } : { in: null, out: null };
+    baseScale = activeMode === "scale" ? heldScale : 1;
+    latestScale = 1;
+    armedStep = null;
+    for (const el of els) el.setAttribute("data-pinching", "");
+    return true;
+  };
+
+  const scaleTo = (factor, at) => {
+    if (!words || activeMode === "off") return;
+    latestAt = at;
+    if (activeMode === "scale") {
+      const next = clamp(baseScale * factor, SCALE_BOUNDS);
+      const snapped = Math.abs(next - 1) < 0.04 ? 1 : next;
+      latestScale = snapped;
+      paintScale(snapped, at);
+      say(cueOf(plane, snapped, snapped === 1 ? "fit" : "2× tap to reset"), at, false);
+      return;
+    }
+    // Logarithmic jump mode: preview continuously and arm at a full octave; never fire mid-gesture.
+    latestScale = factor;
+    const shown = clamp(factor, JUMP_SHOWN);
+    paintScale(shown, at);
+    const step = thresholdOf(factor, words.in, words.out);
+    armedStep = step.armed ? step : null;
+    say(cueOf(plane, factor, step.action), at, step.armed);
+  };
+
   const end = () => {
     if (!words) return;
-    settle();
+    lastPinch = performance.now();
+    for (const el of els) el.removeAttribute("data-pinching");
+    if (activeMode === "scale") {
+      heldScale = latestScale;
+      paintScale(heldScale, null);
+      quiet(700);
+      words = null;
+      return;
+    }
+    // Jump mode commits only if still armed on release; backing off cancels cleanly.
+    const commit = armedStep;
+    const at = latestAt;
+    armedStep = null;
     words = null;
+    resetScale(false);
+    if (commit) {
+      say(commit.action, at, true);
+      quiet();
+      go(commit.direction);
+    } else {
+      quiet(300);
+    }
   };
 
   // Two fingers on the artwork. One finger still scrolls the page.
@@ -118,8 +214,8 @@ export function attachPinch(surfaces, { plane, toward, go }) {
   for (const el of els) {
     el.addEventListener("touchstart", (event) => {
       if (event.touches.length !== 2) return;
+      if (!begin()) return;
       startGap = Math.max(gap(pair(event)), 1);
-      begin();
     }, { passive: true });
     el.addEventListener("touchmove", (event) => {
       if (event.touches.length !== 2 || !words) return;
@@ -131,29 +227,55 @@ export function attachPinch(surfaces, { plane, toward, go }) {
     el.addEventListener("touchend", lift);
     el.addEventListener("touchcancel", lift);
 
-    // A trackpad's pinch: Chrome and Firefox send a wheel with ctrl, so over the artwork it scales it instead of the page.
+    // Double-tap resets held framing scale back to 1.00×.
+    el.addEventListener("dblclick", () => {
+      if (Math.abs(heldScale - 1) > 0.03) resetScale(true);
+    });
+
+    // Trackpad pinch (wheel with ctrl): follows the same tunable mode.
     let wheeled = 1;
     let wheelTimer = 0;
     el.addEventListener("wheel", (event) => {
       if (!event.ctrlKey) return;
+      if (getPinchMode() === "off") return;
       event.preventDefault();
-      if (!words) { begin(); wheeled = 1; }
+      if (!words) {
+        if (!begin()) return;
+        wheeled = 1;
+      }
       wheeled *= Math.exp(-event.deltaY / PINCH.wheel);
       scaleTo(wheeled, { x: event.clientX, y: event.clientY });
       clearTimeout(wheelTimer);
       wheelTimer = setTimeout(end, QUIET);
     }, { passive: false });
 
-    // Safari's trackpad pinch is a gesture with its own scale.
-    el.addEventListener("gesturestart", (event) => { event.preventDefault(); begin(); });
-    el.addEventListener("gesturechange", (event) => { event.preventDefault(); scaleTo(event.scale, { x: event.clientX, y: event.clientY }); });
-    el.addEventListener("gestureend", (event) => { event.preventDefault(); end(); });
+    // Safari trackpad pinch gesture events.
+    el.addEventListener("gesturestart", (event) => {
+      if (getPinchMode() === "off") return;
+      event.preventDefault();
+      begin();
+    });
+    el.addEventListener("gesturechange", (event) => {
+      if (!words) return;
+      event.preventDefault();
+      scaleTo(event.scale, { x: event.clientX, y: event.clientY });
+    });
+    el.addEventListener("gestureend", (event) => {
+      if (!words) return;
+      event.preventDefault();
+      end();
+    });
   }
 
-  // + and −, with nothing being typed: one step.
+  // + and − take one explicit step; 0 resets held framing scale.
   addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.target?.isContentEditable || /input|textarea|select/i.test(event.target?.tagName ?? "")) return;
+    if (event.key === "0" && Math.abs(heldScale - 1) > 0.03) {
+      event.preventDefault();
+      resetScale(true);
+      return;
+    }
     const direction = event.key === "+" || event.key === "=" ? "in" : event.key === "-" || event.key === "_" ? "out" : null;
     if (!direction) return;
     const where = toward(direction);

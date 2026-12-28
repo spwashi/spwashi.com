@@ -32,13 +32,16 @@ export const SLOT_SCRUB_COMMIT_MODES = /* @__PURE__ */ Object.freeze([
 /**
  * Shared pinch thresholds across reading text scale (pinch-text-scale.js) and
  * spatial/optical depth planes (factshift.center, workers/lib/pinch.js).
+ *
+ * Octave thresholds (`2.0` in / `0.5` out) keep ordinary resizing (`0.67`–`1.5`)
+ * free of accidental navigation hiccups; `keep`/`near` preview before arming.
  */
 export const PINCH_MEASURE = /* @__PURE__ */ Object.freeze({
-  enter: 1.35,
-  keep: 1.16,
-  near: 0.82,
-  up: 0.65,
-  wheel: 200,
+  enter: 2,
+  keep: 1.5,
+  near: 0.67,
+  up: 0.5,
+  wheel: 320,
   textStepLog2: 0.12,
 });
 

@@ -41,8 +41,8 @@ test('worker slot-scrub and pinch measures match the site kernel and peer-kit ex
   }
   assert.equal(stepLadderIndex(0, 5, -1, { wrap: true }), kernelStepLadder(0, 5, -1, { wrap: true }));
   assert.equal(stepLadderIndex(4, 5, 1, { clamp: true }), kernelStepLadder(4, 5, 1, { clamp: true }));
-  assert.deepEqual(thresholdOf(1.22, 'close-up', 'wide'), pinchThresholdOf(1.22, 'close-up', 'wide'));
-  assert.equal(cueOf('shot', 1.22, '#>keep · close-up'), pinchCueOf('shot', 1.22, '#>keep · close-up'));
+  assert.deepEqual(thresholdOf(1.6, 'close-up', 'wide'), pinchThresholdOf(1.6, 'close-up', 'wide'));
+  assert.equal(cueOf('shot', 1.6, '#>keep · close-up'), pinchCueOf('shot', 1.6, '#>keep · close-up'));
 });
 
 test('each unit that carries the scrub binds it, and says when a scrub commits in a mode the kit knows', () => {

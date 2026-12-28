@@ -37,11 +37,11 @@ test('pinch measures align across text scale and spatial/optical planes', () => 
   assert.equal(PINCH_MEASURE.near, PINCH.near);
   assert.equal(PINCH_MEASURE.up, PINCH.up);
   assert.equal(PINCH_MEASURE.wheel, PINCH.wheel);
-  assert.deepEqual(pinchThresholdOf(1.2, 'close-up', 'wide'), thresholdOf(1.2, 'close-up', 'wide'));
-  assert.deepEqual(pinchThresholdOf(1.4, 'close-up', 'wide'), thresholdOf(1.4, 'close-up', 'wide'));
-  assert.deepEqual(pinchThresholdOf(0.8, 'close-up', 'wide'), thresholdOf(0.8, 'close-up', 'wide'));
-  assert.deepEqual(pinchThresholdOf(0.6, 'close-up', 'wide'), thresholdOf(0.6, 'close-up', 'wide'));
-  assert.equal(pinchCueOf('shot', 1.24, '#>keep · close-up'), cueOf('shot', 1.24, '#>keep · close-up'));
+  assert.deepEqual(pinchThresholdOf(1.6, 'close-up', 'wide'), thresholdOf(1.6, 'close-up', 'wide'));
+  assert.deepEqual(pinchThresholdOf(2.05, 'close-up', 'wide'), thresholdOf(2.05, 'close-up', 'wide'));
+  assert.deepEqual(pinchThresholdOf(0.65, 'close-up', 'wide'), thresholdOf(0.65, 'close-up', 'wide'));
+  assert.deepEqual(pinchThresholdOf(0.45, 'close-up', 'wide'), thresholdOf(0.45, 'close-up', 'wide'));
+  assert.equal(pinchCueOf('shot', 1.64, '#>keep · close-up'), cueOf('shot', 1.64, '#>keep · close-up'));
 });
 
 test('stepLadderIndex handles bounded, clamped, and wrapping ladders', () => {
