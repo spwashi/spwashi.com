@@ -1,0 +1,19 @@
+#>asset_metadata
+#:layer #!materials
+
+^"spirit"{
+  whimsy_name: "material-layered-vellum-study"
+  description: "Teal, amber, plum and sage paper meet around an open center."
+}
+
+^"usage"{
+  surface: "illustrations"
+  role: "material study"
+  alt_text: "Translucent teal, amber, plum and sage paper meet around an open center."
+}
+
+^"provenance"{
+  generator: "OpenAI ImageGen"
+  source: "workers/texture-website/assets/layered-vellum-style.jpg"
+  note: "Generated study, 2026-12-27."
+}

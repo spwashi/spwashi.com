@@ -1398,6 +1398,22 @@
       "url": "https://texture.website/honeycomb-wax-style.jpg",
       "sw": 250
     },
+    "layered-vellum": {
+      "label": "layered vellum",
+      "sigil": "~",
+      "preview": "/layered-vellum-preview.webp",
+      "note": "teal, plum, amber and sage sheets around an open field; OpenAI ImageGen study",
+      "url": "https://texture.website/layered-vellum-style.jpg",
+      "sw": 250
+    },
+    "memory-impression": {
+      "label": "memory impression",
+      "sigil": "@",
+      "preview": "/memory-impression-preview.webp",
+      "note": "indigo and plum paper with fading copper traces; OpenAI ImageGen study",
+      "url": "https://texture.website/memory-impression-style.jpg",
+      "sw": 250
+    },
     "random": {
       "label": "random",
       "sigil": "?",

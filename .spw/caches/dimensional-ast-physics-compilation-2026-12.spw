@@ -199,6 +199,25 @@ contents = #[
   handoff = `SQ10 owns the edit. FS16 draws the same pair (@optics). FS19 changes depth while keeping the source and selected peer. LV7 can carry the line explicitly.`
 }
 
+^"chamber_crawl"{
+  source = { #>seal ~ ^tray }.{ ~loom ~> .field & ^vessel }.{ @reticle & *rack & !cabinet }<field>
+  observation = `2026-12-27. The site reader parses the complete source without errors or warnings. readLine returns a nonempty suffix beginning at the closing brace before the third group. Factshift shows that suffix as unread. Preserve the full source and its ordered groups while investigating; do not treat the rendered illustration as a parse receipt.`
+  compare = `The accompanying material study gives the two left chambers and right vessel their own surfaces and keeps the live thread distinct from the diagonal background thread. At narrow widths the same groups need an order that remains legible without losing the last group.`
+  probe = `Compare parse() diagnostics, readLine().rest, and Factshift line anatomy for the exact source. Then test repeated atoms, nested braces and UTF-16 spans. A passing drawing contains all three groups with no unread remainder and round-trips the source.`
+}
+
+#>wonder_chamber_crawl
+?["When three chambers form a crawl, can a reader follow every group without confusing a background thread for a live connection?"]{
+  #:depth #!experiential ~#lens(comparison)
+  ~#with: @container_formations @reader @quest
+  ~#hypothesis: "A low-contrast ground and one distinct connection help readers trace the sequence."
+  ~#expect: "The reader identifies all three groups in order at phone and desktop sizes."
+  ~#unblocks: "Factshift line anatomy and the material treatment for connected chambers"
+  ~#probe(read)
+  !probe{ "Show the same expression on a plain ground and on the chamber material. Ask a reader to point to each group and identify which lines respond to selection." }
+  $%[crawl.plain, crawl.material, crawl.neither]
+}
+
 #>wonder_concentric_shell_duality
 ?["After reversing the left branch, can a reader point to the unchanged peer and predict the result of filling &?"]{
   #:depth #!educational ~#lens(comparison)

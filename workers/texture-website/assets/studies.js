@@ -79,5 +79,37 @@ export const STUDY_INGREDIENTS = [
     "cut": "cell",
     "light": "lamplight",
     "src": "/honeycomb-wax-style.jpg"
+  },
+  {
+    "id": "layered-vellum",
+    "label": "layered vellum",
+    "sigil": "~",
+    "preview": "/layered-vellum-preview.webp",
+    "note": "teal, plum, amber and sage sheets around an open field; OpenAI ImageGen study",
+    "cut": "pane",
+    "light": "overcast",
+    "palette": [
+      "#897e79",
+      "#a4a49a",
+      "#d2bc9f",
+      "#f4e8d7"
+    ],
+    "src": "/layered-vellum-style.jpg"
+  },
+  {
+    "id": "memory-impression",
+    "label": "memory impression",
+    "sigil": "@",
+    "preview": "/memory-impression-preview.webp",
+    "note": "indigo and plum paper with fading copper traces; OpenAI ImageGen study",
+    "cut": "seam",
+    "light": "lamplight",
+    "palette": [
+      "#1b1226",
+      "#392037",
+      "#603040",
+      "#a9585d"
+    ],
+    "src": "/memory-impression-style.jpg"
   }
 ];

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T21:52:56.036Z",
+  "generatedAt": "2026-12-28T00:56:34.416Z",
   "sourceRoot": "/public/images/",
-  "count": 2290,
+  "count": 2291,
   "concepts": [
     "about",
     "algorithm",
@@ -9466,6 +9466,17 @@
       "role": "thumbnail",
       "concepts": [],
       "swapHint": "Use /public/images/assets/illustrations/material-brass-weave-study-thumb.webp when a thumbnail visual needs a stable tracked asset."
+    },
+    {
+      "id": "material-layered-vellum-study",
+      "title": "Material Layered Vellum Study",
+      "path": "/public/images/assets/illustrations/material-layered-vellum-study-display.webp",
+      "directory": "public/images/assets/illustrations",
+      "format": "webp",
+      "bytes": 5246,
+      "role": "display",
+      "concepts": [],
+      "swapHint": "Use /public/images/assets/illustrations/material-layered-vellum-study-display.webp when a display visual needs a stable tracked asset."
     },
     {
       "id": "material-plum-diffusion-study",

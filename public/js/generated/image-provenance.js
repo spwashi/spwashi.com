@@ -68,6 +68,7 @@ export const IMAGE_PROVENANCE_RECORDS = Object.freeze([
   Object.freeze({"stem":"/public/images/assets/illustrations/lore-land-og-card","kind":"generated","tool":null}),
   Object.freeze({"stem":"/public/images/assets/illustrations/lore-seed-pod-nebula","kind":"generated","tool":"Midjourney"}),
   Object.freeze({"stem":"/public/images/assets/illustrations/material-brass-weave-study","kind":"generated","tool":null}),
+  Object.freeze({"stem":"/public/images/assets/illustrations/material-layered-vellum-study","kind":"generated","tool":"OpenAI ImageGen"}),
   Object.freeze({"stem":"/public/images/assets/illustrations/material-plum-diffusion-study","kind":"generated","tool":"OpenAI image generation"}),
   Object.freeze({"stem":"/public/images/assets/illustrations/material-refracted-glass-study","kind":"generated","tool":null}),
   Object.freeze({"stem":"/public/images/assets/illustrations/material-tidal-enamel-study","kind":"generated","tool":"OpenAI image generation"}),

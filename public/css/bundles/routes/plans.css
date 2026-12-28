@@ -331,6 +331,21 @@ body[data-spw-surface="plans"] {
   z-index: 1;
 }
 
+/* A material can be opened as a study without resizing the card on arrival. */
+[data-spw-surface="plans"] .plan-material {
+  display: block;
+  margin-top: .9rem;
+  overflow: hidden;
+  border-radius: 6px;
+  aspect-ratio: 3 / 2;
+}
+[data-spw-surface="plans"] .plan-material img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 [data-spw-surface="plans"] .plan-header {
   display: flex;
   flex-wrap: wrap;
