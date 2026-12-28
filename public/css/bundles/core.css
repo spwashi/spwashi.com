@@ -1988,23 +1988,23 @@ html[data-spw-reduce-motion="on"] *::after {
 
   /* Page/region timing aliases. Keep JS-readable values concrete. */
   --spw-page-arrival-step-1-delay: 0ms;
-  --spw-page-arrival-step-2-delay: 64ms;
-  --spw-page-arrival-step-3-delay: 148ms;
-  --spw-page-arrival-duration: 280ms;
-  --spw-page-return-duration: 180ms;
+  --spw-page-arrival-step-2-delay: 32ms;
+  --spw-page-arrival-step-3-delay: 72ms;
+  --spw-page-arrival-duration: 160ms;
+  --spw-page-return-duration: 120ms;
   /* Settle declaration bounds: guard settles a born-entering page if boot
      never conducts the arc; quiet-window is the evidence quiescence required
      to declare settled; max-delay bounds the whole declaration. */
   --spw-page-arrival-guard-delay: 1600ms;
   --spw-page-settle-quiet-window: 160ms;
   --spw-page-settle-max-delay: 2400ms;
-  --spw-region-profile-refresh-duration: 220ms;
+  --spw-region-profile-refresh-duration: 120ms;
   --spw-region-profile-intensity: 1;
   --spw-layout-cascade-hold: 0;
   --spw-layout-shift-guard: 1px;
   --spw-region-outline-reserve: 0px;
   --spw-component-arrival-transition: 140ms var(--ease-settle);
-  --spw-component-settle-transition: 220ms var(--ease-settle);
+  --spw-component-settle-transition: 120ms var(--ease-settle);
 
   /* Loading ecology + site rhythm — root-owned tokens that page-state, signals,
      substrate-ecology, and runtime-states spend during prefetch/measure/settle. */
@@ -18068,8 +18068,8 @@ html[data-spw-color-mode="dark"] :where(
   html[data-spw-page-settling="true"]
 ) :where(main > .spw-frame, main > article > .spw-frame) {
   transition:
-    opacity var(--component-transition-arrival),
-    transform var(--component-transition-arrival);
+    opacity var(--duration-fast, 140ms) var(--ease-mechanical, ease),
+    transform var(--duration-fast, 140ms) var(--ease-mechanical, ease);
 }
 
 :where(html[data-spw-page-arrival-step="1"]) :where(main > .spw-frame, main > article > .spw-frame):not(:target):not(:focus-within) {
@@ -18113,39 +18113,39 @@ html[data-spw-color-mode="dark"] :where(
 
 /* Page-level tempo field mirrors region profiler cascade timing when JS has not yet written inline tokens. */
 :where(html[data-spw-page-tempo="snap"], html[data-spw-tempo-field~="snap"]:not([data-spw-page-tempo])) {
-  --spw-page-arrival-step-2-delay: 36ms;
-  --spw-page-arrival-step-3-delay: 84ms;
-  --spw-page-arrival-duration: 200ms;
-  --spw-page-return-duration: 140ms;
-  --spw-settle-stagger-step: 10ms;
-  --spw-region-profile-refresh-duration: 160ms;
+  --spw-page-arrival-step-2-delay: 24ms;
+  --spw-page-arrival-step-3-delay: 48ms;
+  --spw-page-arrival-duration: 120ms;
+  --spw-page-return-duration: 90ms;
+  --spw-settle-stagger-step: 6ms;
+  --spw-region-profile-refresh-duration: 100ms;
 }
 
 :where(html[data-spw-page-tempo="fast"], html[data-spw-tempo-field~="fast"]:not([data-spw-page-tempo])) {
-  --spw-page-arrival-step-2-delay: 48ms;
-  --spw-page-arrival-step-3-delay: 108ms;
-  --spw-page-arrival-duration: 220ms;
-  --spw-page-return-duration: 160ms;
-  --spw-settle-stagger-step: 12ms;
-  --spw-region-profile-refresh-duration: 180ms;
+  --spw-page-arrival-step-2-delay: 28ms;
+  --spw-page-arrival-step-3-delay: 60ms;
+  --spw-page-arrival-duration: 140ms;
+  --spw-page-return-duration: 110ms;
+  --spw-settle-stagger-step: 8ms;
+  --spw-region-profile-refresh-duration: 120ms;
 }
 
 :where(html[data-spw-page-tempo="deliberate"], html[data-spw-tempo-field~="deliberate"]:not([data-spw-page-tempo])) {
-  --spw-page-arrival-step-2-delay: 88ms;
-  --spw-page-arrival-step-3-delay: 196ms;
-  --spw-page-arrival-duration: 340ms;
-  --spw-page-return-duration: 220ms;
-  --spw-settle-stagger-step: 24ms;
-  --spw-region-profile-refresh-duration: 280ms;
+  --spw-page-arrival-step-2-delay: 48ms;
+  --spw-page-arrival-step-3-delay: 96ms;
+  --spw-page-arrival-duration: 200ms;
+  --spw-page-return-duration: 140ms;
+  --spw-settle-stagger-step: 12ms;
+  --spw-region-profile-refresh-duration: 160ms;
 }
 
 :where(html[data-spw-page-tempo="settle"], html[data-spw-tempo-field~="settle"]:not([data-spw-page-tempo])) {
-  --spw-page-arrival-step-2-delay: 104ms;
-  --spw-page-arrival-step-3-delay: 232ms;
-  --spw-page-arrival-duration: 400ms;
-  --spw-page-return-duration: 260ms;
-  --spw-settle-stagger-step: 28ms;
-  --spw-region-profile-refresh-duration: 320ms;
+  --spw-page-arrival-step-2-delay: 40ms;
+  --spw-page-arrival-step-3-delay: 90ms;
+  --spw-page-arrival-duration: 180ms;
+  --spw-page-return-duration: 140ms;
+  --spw-settle-stagger-step: 10ms;
+  --spw-region-profile-refresh-duration: 140ms;
 }
 
 :where([data-spw-box-settle-phase="step-1"], [data-spw-box-settle-phase="entering"]) {
@@ -21508,11 +21508,11 @@ html[data-spw-font-size-scale="120"] [data-spw-vocab]) {
     - (var(--interaction-excitement, 0) * 1px)
   ));
   transition:
-    background var(--component-transition-deliberate),
-    border-color var(--component-transition-base),
-    box-shadow var(--component-transition-deliberate),
-    opacity var(--component-transition-arrival),
-    transform var(--component-transition-arrival);
+    background var(--duration-fast) var(--ease-mechanical),
+    border-color var(--duration-fast) var(--ease-mechanical),
+    box-shadow var(--duration-fast) var(--ease-mechanical),
+    opacity var(--duration-fast) var(--ease-mechanical),
+    transform var(--duration-fast) var(--ease-mechanical);
 }
 
 /* Reflow / first-paint: let the browser skip layout + paint of frames that are
@@ -21706,7 +21706,7 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
   gap: var(--gap-block-tight, var(--space-xs, 0.5rem)) var(--spw-slot-gap, var(--surface-gap));
   min-width: 0;
   z-index: var(--material-layer-overlay, 2);
-  transition: transform var(--component-transition-base);
+  transition: transform var(--duration-fast) var(--ease-mechanical);
 }
 
 :where(.frame-topline > .spw-component-meta, .frame-heading > .spw-component-meta) {
@@ -21733,7 +21733,7 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
   gap: var(--surface-gap);
   min-width: 0;
   z-index: var(--material-layer-content, 1);
-  transition: opacity var(--component-transition-deliberate), transform var(--component-transition-deliberate);
+  transition: opacity var(--duration-fast) var(--ease-mechanical), transform var(--duration-fast) var(--ease-mechanical);
 }
 
 .frame-actions {
@@ -21745,7 +21745,7 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
   padding-top: var(--surface-gap);
   border-top: 1px solid var(--line-quiet, rgba(0, 0, 0, 0.05));
   z-index: var(--material-layer-overlay, 2);
-  transition: transform var(--component-transition-base), opacity var(--component-transition-base);
+  transition: transform var(--duration-fast) var(--ease-mechanical), opacity var(--duration-fast) var(--ease-mechanical);
 }
 
 /* Title → first body paragraph: keep the lede glued to the heading. */
@@ -31173,29 +31173,32 @@ html[data-spw-explore-posture="workshop"], html[data-spw-layout-posture="worksho
 }
 
 /* Main column spends the shell frame (rem), not prose measure (ch).
-   Duration tracks layout-selection micro pulse when the tuner changes. */
+   The shell writes max-width. This layer also writes max-inline-size.
+   Posture changes either one, so both settle on the fast mechanical beat. */
 :where(main, [data-spw-page-role="content"]) {
   max-inline-size: min(
     100%,
     var(--spw-shell-frame-max, var(--spw-real-estate-frame, var(--page-width)))
   );
   transition:
-    max-inline-size var(--spw-layout-selection-duration, 280ms) var(--ease-settle, ease);
+    max-inline-size var(--duration-fast, 140ms) var(--ease-mechanical, ease),
+    max-width var(--duration-fast, 140ms) var(--ease-mechanical, ease);
 }
 
 :where(
-  main :where(p, .frame-copy, .prose, [data-reading-region]),
+  main :where(p, .spw-prose, .frame-copy, .prose, [data-reading-region]),
   [data-spw-region="read"],
   [data-spw-region-role="reading"]
 ) {
   transition:
-    max-inline-size var(--spw-layout-selection-duration, 280ms) var(--ease-settle, ease);
+    max-inline-size var(--duration-fast, 140ms) var(--ease-mechanical, ease),
+    max-width var(--duration-fast, 140ms) var(--ease-mechanical, ease);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :where(main, [data-spw-page-role="content"]),
   :where(
-    main :where(p, .frame-copy, .prose, [data-reading-region]),
+    main :where(p, .spw-prose, .frame-copy, .prose, [data-reading-region]),
     [data-spw-region="read"],
     [data-spw-region-role="reading"]
   ) {
@@ -45890,7 +45893,10 @@ html[data-spw-numericity-emphasis="cauldron-first"] .spw-living-term[data-spw-co
     position: relative;
     transition:
         border-color var(--spw-fold-duration) var(--spw-fold-ease),
-        background-color var(--spw-fold-duration) var(--spw-fold-ease);
+        background-color var(--spw-fold-duration) var(--spw-fold-ease),
+        box-shadow var(--spw-fold-duration) var(--spw-fold-ease),
+        opacity var(--spw-fold-duration) var(--spw-fold-ease),
+        transform var(--spw-fold-duration) var(--spw-fold-ease);
 }
 
 :where(.spw-frame:hover) {

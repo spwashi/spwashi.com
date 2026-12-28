@@ -167,8 +167,8 @@
   html[data-spw-page-settling="true"]
 ) :where(main > .spw-frame, main > article > .spw-frame) {
   transition:
-    opacity var(--component-transition-arrival),
-    transform var(--component-transition-arrival);
+    opacity var(--duration-fast, 140ms) var(--ease-mechanical, ease),
+    transform var(--duration-fast, 140ms) var(--ease-mechanical, ease);
 }
 
 :where(html[data-spw-page-arrival-step="1"]) :where(main > .spw-frame, main > article > .spw-frame):not(:target):not(:focus-within) {
@@ -212,39 +212,39 @@
 
 /* Page-level tempo field mirrors region profiler cascade timing when JS has not yet written inline tokens. */
 :where(html[data-spw-page-tempo="snap"], html[data-spw-tempo-field~="snap"]:not([data-spw-page-tempo])) {
-  --spw-page-arrival-step-2-delay: 36ms;
-  --spw-page-arrival-step-3-delay: 84ms;
-  --spw-page-arrival-duration: 200ms;
-  --spw-page-return-duration: 140ms;
-  --spw-settle-stagger-step: 10ms;
-  --spw-region-profile-refresh-duration: 160ms;
+  --spw-page-arrival-step-2-delay: 24ms;
+  --spw-page-arrival-step-3-delay: 48ms;
+  --spw-page-arrival-duration: 120ms;
+  --spw-page-return-duration: 90ms;
+  --spw-settle-stagger-step: 6ms;
+  --spw-region-profile-refresh-duration: 100ms;
 }
 
 :where(html[data-spw-page-tempo="fast"], html[data-spw-tempo-field~="fast"]:not([data-spw-page-tempo])) {
-  --spw-page-arrival-step-2-delay: 48ms;
-  --spw-page-arrival-step-3-delay: 108ms;
-  --spw-page-arrival-duration: 220ms;
-  --spw-page-return-duration: 160ms;
-  --spw-settle-stagger-step: 12ms;
-  --spw-region-profile-refresh-duration: 180ms;
+  --spw-page-arrival-step-2-delay: 28ms;
+  --spw-page-arrival-step-3-delay: 60ms;
+  --spw-page-arrival-duration: 140ms;
+  --spw-page-return-duration: 110ms;
+  --spw-settle-stagger-step: 8ms;
+  --spw-region-profile-refresh-duration: 120ms;
 }
 
 :where(html[data-spw-page-tempo="deliberate"], html[data-spw-tempo-field~="deliberate"]:not([data-spw-page-tempo])) {
-  --spw-page-arrival-step-2-delay: 88ms;
-  --spw-page-arrival-step-3-delay: 196ms;
-  --spw-page-arrival-duration: 340ms;
-  --spw-page-return-duration: 220ms;
-  --spw-settle-stagger-step: 24ms;
-  --spw-region-profile-refresh-duration: 280ms;
+  --spw-page-arrival-step-2-delay: 48ms;
+  --spw-page-arrival-step-3-delay: 96ms;
+  --spw-page-arrival-duration: 200ms;
+  --spw-page-return-duration: 140ms;
+  --spw-settle-stagger-step: 12ms;
+  --spw-region-profile-refresh-duration: 160ms;
 }
 
 :where(html[data-spw-page-tempo="settle"], html[data-spw-tempo-field~="settle"]:not([data-spw-page-tempo])) {
-  --spw-page-arrival-step-2-delay: 104ms;
-  --spw-page-arrival-step-3-delay: 232ms;
-  --spw-page-arrival-duration: 400ms;
-  --spw-page-return-duration: 260ms;
-  --spw-settle-stagger-step: 28ms;
-  --spw-region-profile-refresh-duration: 320ms;
+  --spw-page-arrival-step-2-delay: 40ms;
+  --spw-page-arrival-step-3-delay: 90ms;
+  --spw-page-arrival-duration: 180ms;
+  --spw-page-return-duration: 140ms;
+  --spw-settle-stagger-step: 10ms;
+  --spw-region-profile-refresh-duration: 140ms;
 }
 
 :where([data-spw-box-settle-phase="step-1"], [data-spw-box-settle-phase="entering"]) {

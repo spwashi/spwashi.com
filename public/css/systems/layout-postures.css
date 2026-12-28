@@ -62,29 +62,32 @@ html[data-spw-explore-posture="workshop"], html[data-spw-layout-posture="worksho
 }
 
 /* Main column spends the shell frame (rem), not prose measure (ch).
-   Duration tracks layout-selection micro pulse when the tuner changes. */
+   The shell writes max-width. This layer also writes max-inline-size.
+   Posture changes either one, so both settle on the fast mechanical beat. */
 :where(main, [data-spw-page-role="content"]) {
   max-inline-size: min(
     100%,
     var(--spw-shell-frame-max, var(--spw-real-estate-frame, var(--page-width)))
   );
   transition:
-    max-inline-size var(--spw-layout-selection-duration, 280ms) var(--ease-settle, ease);
+    max-inline-size var(--duration-fast, 140ms) var(--ease-mechanical, ease),
+    max-width var(--duration-fast, 140ms) var(--ease-mechanical, ease);
 }
 
 :where(
-  main :where(p, .frame-copy, .prose, [data-reading-region]),
+  main :where(p, .spw-prose, .frame-copy, .prose, [data-reading-region]),
   [data-spw-region="read"],
   [data-spw-region-role="reading"]
 ) {
   transition:
-    max-inline-size var(--spw-layout-selection-duration, 280ms) var(--ease-settle, ease);
+    max-inline-size var(--duration-fast, 140ms) var(--ease-mechanical, ease),
+    max-width var(--duration-fast, 140ms) var(--ease-mechanical, ease);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :where(main, [data-spw-page-role="content"]),
   :where(
-    main :where(p, .frame-copy, .prose, [data-reading-region]),
+    main :where(p, .spw-prose, .frame-copy, .prose, [data-reading-region]),
     [data-spw-region="read"],
     [data-spw-region-role="reading"]
   ) {

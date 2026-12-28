@@ -45,11 +45,11 @@
     - (var(--interaction-excitement, 0) * 1px)
   ));
   transition:
-    background var(--component-transition-deliberate),
-    border-color var(--component-transition-base),
-    box-shadow var(--component-transition-deliberate),
-    opacity var(--component-transition-arrival),
-    transform var(--component-transition-arrival);
+    background var(--duration-fast) var(--ease-mechanical),
+    border-color var(--duration-fast) var(--ease-mechanical),
+    box-shadow var(--duration-fast) var(--ease-mechanical),
+    opacity var(--duration-fast) var(--ease-mechanical),
+    transform var(--duration-fast) var(--ease-mechanical);
 }
 
 /* Reflow / first-paint: let the browser skip layout + paint of frames that are
@@ -243,7 +243,7 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
   gap: var(--gap-block-tight, var(--space-xs, 0.5rem)) var(--spw-slot-gap, var(--surface-gap));
   min-width: 0;
   z-index: var(--material-layer-overlay, 2);
-  transition: transform var(--component-transition-base);
+  transition: transform var(--duration-fast) var(--ease-mechanical);
 }
 
 :where(.frame-topline > .spw-component-meta, .frame-heading > .spw-component-meta) {
@@ -270,7 +270,7 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
   gap: var(--surface-gap);
   min-width: 0;
   z-index: var(--material-layer-content, 1);
-  transition: opacity var(--component-transition-deliberate), transform var(--component-transition-deliberate);
+  transition: opacity var(--duration-fast) var(--ease-mechanical), transform var(--duration-fast) var(--ease-mechanical);
 }
 
 .frame-actions {
@@ -282,7 +282,7 @@ html[data-spw-high-contrast="on"] :where(.spw-frame, [data-spw-kind="frame"]) {
   padding-top: var(--surface-gap);
   border-top: 1px solid var(--line-quiet, rgba(0, 0, 0, 0.05));
   z-index: var(--material-layer-overlay, 2);
-  transition: transform var(--component-transition-base), opacity var(--component-transition-base);
+  transition: transform var(--duration-fast) var(--ease-mechanical), opacity var(--duration-fast) var(--ease-mechanical);
 }
 
 /* Title → first body paragraph: keep the lede glued to the heading. */

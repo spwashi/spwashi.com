@@ -154,8 +154,8 @@ export const SPW_PAGE_STATE_CONTRACT = Object.freeze({
 
 const PAGE_ARRIVAL_STEP_SEQUENCE = Object.freeze([
   { step: '1', token: '--spw-page-arrival-step-1-delay', fallback: 0 },
-  { step: '2', token: '--spw-page-arrival-step-2-delay', fallback: 64 },
-  { step: '3', token: '--spw-page-arrival-step-3-delay', fallback: 148 },
+  { step: '2', token: '--spw-page-arrival-step-2-delay', fallback: 32 },
+  { step: '3', token: '--spw-page-arrival-step-3-delay', fallback: 72 },
 ]);
 
 const FLOATING_CHROME_SELECTOR = '.skip-link, .spw-section-handle, .spw-section-handle-shell';
@@ -228,15 +228,15 @@ const readRootTimeToken = (name, fallback = 0) => {
 };
 
 const computeArrivalSettleDelay = (arrival = PAGE_ARRIVAL.ENTERING) => {
-  const step3 = readRootTimeToken('--spw-page-arrival-step-3-delay', 148);
+  const step3 = readRootTimeToken('--spw-page-arrival-step-3-delay', 72);
   const arrivalDuration = readRootTimeToken(
     arrival === PAGE_ARRIVAL.RETURNING || arrival === PAGE_ARRIVAL.RESTORED
       ? '--spw-page-return-duration'
       : '--spw-page-arrival-duration',
-    arrival === PAGE_ARRIVAL.RETURNING || arrival === PAGE_ARRIVAL.RESTORED ? 180 : 280,
+    arrival === PAGE_ARRIVAL.RETURNING || arrival === PAGE_ARRIVAL.RESTORED ? 120 : 160,
   );
-  const regionRefresh = readRootTimeToken('--spw-region-profile-refresh-duration', 220);
-  const staggerStep = readRootTimeToken('--spw-settle-stagger-step', 18);
+  const regionRefresh = readRootTimeToken('--spw-region-profile-refresh-duration', 120);
+  const staggerStep = readRootTimeToken('--spw-settle-stagger-step', 8);
   const cascadeTail = step3 + regionRefresh + (staggerStep * 2);
   return Math.max(arrivalDuration, cascadeTail);
 };

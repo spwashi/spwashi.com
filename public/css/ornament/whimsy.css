@@ -65,7 +65,10 @@
     position: relative;
     transition:
         border-color var(--spw-fold-duration) var(--spw-fold-ease),
-        background-color var(--spw-fold-duration) var(--spw-fold-ease);
+        background-color var(--spw-fold-duration) var(--spw-fold-ease),
+        box-shadow var(--spw-fold-duration) var(--spw-fold-ease),
+        opacity var(--spw-fold-duration) var(--spw-fold-ease),
+        transform var(--spw-fold-duration) var(--spw-fold-ease);
 }
 
 :where(.spw-frame:hover) {
