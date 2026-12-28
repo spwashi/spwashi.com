@@ -4,7 +4,7 @@
 
 **Direction:** [factshift-abstract-design-direction-2026-12](../../../.spw/caches/factshift-abstract-design-direction-2026-12.spw) owns it: what the creator asked for, the one idea the next pieces share (a reach for every setting), the rules learned, and the matrix, membrane and handle proposals. Pictures to render for it are in [asset-prompts-2026-12](../../../.spw/caches/asset-prompts-2026-12.spw), `canvas_tables`. This plan holds the order, the pins and how it ships. What was here before 2026-12-23 is whole in [HISTORY.md](./HISTORY.md).
 
-**Related:** [the UI model](../../../.spw/surfaces/factshift-center.spw) (decisions apart from readings, and known gaps) · [staging & memory physics](../../../.spw/caches/factshift-staging-and-memory-physics-2026-12.spw) (five memory strata, reset boundaries, thermal isolation) · [INTERACTION.md](./INTERACTION.md) · [TOOLS.md](./TOOLS.md) · [hub.spw](./hub.spw) (the canvas's side of the set of sites; [HUB.md](./HUB.md) is only its door) · [aperture re-derivation](../../../.spw/caches/factshift-aperture-rederivation-2026-11.spw) · [render season](../../../.spw/caches/render-season-2026-12.spw) · [spw-quest](../spw-quest/PLAN.md) · [texture-website](../texture-website/PLAN.md) · [spw-inquiry-loop](../spw-inquiry-loop/PLAN.md) (parser releases) · [brace-semantics](../brace-semantics/PLAN.md) · [ecosystem-architecture](../ecosystem-architecture/PLAN.md) (peers).
+**Related:** [the UI model](../../../.spw/surfaces/factshift-center.spw) (decisions apart from readings, and known gaps) · [staging & memory physics](../../../.spw/caches/factshift-staging-and-memory-physics-2026-12.spw) (five memory strata, reset boundaries, thermal isolation) · [combinatorics & physics arc](../../../.spw/caches/factshift-combinatorics-and-physics-arc-2026-12.spw) (Spw-native control grammar, cognitive arcs, preliminary refactor, brace/document/layout physics) · [INTERACTION.md](./INTERACTION.md) · [TOOLS.md](./TOOLS.md) · [hub.spw](./hub.spw) (the canvas's side of the set of sites; [HUB.md](./HUB.md) is only its door) · [aperture re-derivation](../../../.spw/caches/factshift-aperture-rederivation-2026-11.spw) · [render season](../../../.spw/caches/render-season-2026-12.spw) · [spw-quest](../spw-quest/PLAN.md) · [texture-website](../texture-website/PLAN.md) · [spw-inquiry-loop](../spw-inquiry-loop/PLAN.md) (parser releases) · [brace-semantics](../brace-semantics/PLAN.md) · [ecosystem-architecture](../ecosystem-architecture/PLAN.md) (peers).
 
 operation: align (the app's canvas with the workbench's reading of a line)
 
@@ -19,6 +19,9 @@ App commits land in `workers/factshift-center/app` first, one piece at a time, t
 | **FS0** | `^[reader] Upgrade Factshift reader and mount to 2026.12.27 (2600f46d)` | Advance `.spw/_workbench` and `src/js/vendor/spw-reader/` to `2026.12.27`; wire `readLineGroups` so `chamber_crawl` and `paired_turn` read whole with zero unread remainder (`6138bec`). | done |
 | **FS16** | `^[look] Restore neutral optical bench, oxblood bezel, and round translucent discs` | Make `bench` (calm neutral-grey optical well `#5e6166`, oxblood bezel `#4a151b` with wheat hairline) + `disc` (round operator-transmittance optical nodes with crisp caption pills) the default first-load posture (`eed4d36`). | done |
 | **FS15** | `^[look] Add opt-in veil label emphasis and demote tables/quilts in the look tray` | Add `veil` (quiet labels at rest, full contrast on focus/hover/selection) and tuck photographic tables, patchwork quilts, and raked lines under a collapsed "Tables & textiles" disclosure in the look tray (`eed4d36`, `278a13d`). | done |
+| **FS22** | `=[refactor] Preliminary refactor: unify Spw control grammar and brace/field physics profiles` | Extract pure `src/ts/ui/control-grammar.ts` (sigil grammar, cognitive arcs, look/feel postures) and `src/ts/simulation/brace-physics-profile.ts` (per-brace stiffness, local-law & lens profiles) with zero behavior change before feature edits (`8d391d6`). | done |
+| **FS23** | `^[ui] Spw-native labeling, cognitive-arc option combinatorics, and coherent relocation` | Apply `^posture -> axes (= % @ ~) -> fine ({} .spw)` across `#look-tray`, `#node-card-feel`, and `#document-nav`; relocate palette/contrast and brace/reading controls into coherent combinatoric shelves; add `^feel` posture strip (`2b9ee97`). | done |
+| **FS24** | `^[physics] Harmonize document, node, brace, and layout physics` | Wire per-brace stiffness (`[ ] > { } > ( ) > < >`) into `particles.ts`, couple `document-field.ts` to `@scene` tune and brace richness, and scale container bounds with `=scale` in `layout-profile.ts` (`ee7fcb8`). | done |
 | **FS1** | `=[spw] Unify anatomy-drop preview/release & per-occurrence UTF-16 spans` | Use `onfSpans` / `ancestryAtOffset` so move-vs.-rewrite is unmistakable before release and repeated occurrences keep distinct spans. | part |
 | **FS2** | `=[ui] Arbitrate horizontal gestures via claimedPointer and corner-only resize` | P0 below. Gate: a touch probe at 390px. | open |
 | **FS8 + FS9** | `^[color+card] Ask a line a question in color, and show what a word wears` | One card naming a word's reach, rules, and color; swatches answer one question at a time. | open |
@@ -92,13 +95,14 @@ Changed on 2026-12-23. The rest of the grammar is as [HISTORY.md](./HISTORY.md#g
 
 ```text
 pins 2026-12-28 (app hashes resolve in workers/factshift-center/app; HISTORY.md has the earlier ones)
-live, carried  d388635  recentered optical instrument: reader 2026.12.27 (6138bec), bench + oxblood bezel +
+live, carried  ee7fcb8  recentered optical instrument: reader 2026.12.27 (6138bec), bench + oxblood bezel +
                         round discs + veil (eed4d36), look-tray detour demotion (278a13d), Node 23.1 harness (0365a0c),
                         octave pinch scale/jump separation (460f391), interpretive d3 Document Field (bbcde28),
                         floating panel minimization (bb3161b), Spw editor brace/reload fidelity (c799094, d388635),
-                        five-stratum memory & canvas reset clarity (57bccd2)
+                        five-stratum memory & canvas reset clarity (57bccd2), preliminary refactor (8d391d6),
+                        Spw-native labeling & combinatorics (2b9ee97), harmonized stage physics (ee7fcb8)
 before it      6fb58b8  raked lines & tables detour (3c634b2..6fb58b8; earlier 1ccdfdf..0784b57 in HISTORY.md)
-local only     d388635  (unpushed in workers/factshift-center/app until creator asks)
+local only     ee7fcb8  (unpushed in workers/factshift-center/app until creator asks)
 app reader     src/js/vendor/spw-reader, release 2026.12.27 (2600f46d)
 ```
 

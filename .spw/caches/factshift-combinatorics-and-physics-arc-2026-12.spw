@@ -1,0 +1,83 @@
+# Spw-Native Control Combinatorics, Cognitive Arcs, and Unified Stage Physics (2026-12-28)
+#
+# Operation: prime+align. Defines the Spw-native interface labeling grammar,
+# the 3-step cognitive arc shared by Appearance, Physics, and Document controls,
+# the preliminary refactor boundary before feature edits, and the coordinated
+# document/node/brace/layout physics updates.
+
+#>factshift_combinatorics_and_physics_arc_2026_12
+#:cache #!factshift #!ui #!combinatorics #!physics #!refactor
+#:operation #!prime
+#:fixity #!tending
+#:layer #!pragmatics
+
+@control_alignment: ~"./factshift-control-alignment-2026-11.spw"
+@staging_memory: ~"./factshift-staging-and-memory-physics-2026-12.spw"
+@brace_membrane: ~"./brace-membrane-affinity-2026-12.spw"
+@design_direction: ~"./factshift-abstract-design-direction-2026-12.spw"
+@look_tray: ~"../../workers/factshift-center/app/src/js/ui/look-tray.ts"
+@physics_params: ~"../../workers/factshift-center/app/src/js/ui/physics-params.ts"
+@document_outline: ~"../../workers/factshift-center/app/src/js/modes/spw/document-outline.ts"
+@reading: ~"../../workers/factshift-center/app/src/js/modes/spw/reading.ts"
+@particles: ~"../../workers/factshift-center/app/src/ts/simulation/particles.ts"
+@local_forces: ~"../../workers/factshift-center/app/src/ts/simulation/local-forces.ts"
+@document_field: ~"../../workers/factshift-center/app/src/ts/simulation/document-field.ts"
+@layout_profile: ~"../../workers/factshift-center/app/src/ts/simulation/layout-profile.ts"
+
+operation = "prime"
+fixity = "tending"
+source = `Creator request (2026-12-28): improve Spw-native interface labeling and option combinatorics, relocate options toward coherence, mind cognitive arcs for selecting and tuning appearance or physics, update document/node/brace/layout physics, and run a preliminary refactor pass before feature edits.`
+
+expression = ^instrument[arc]{
+  ^posture[select] ~> (=shape & %force & @lens) ~> {}[fine] ~> ~source[.spw]
+}<combinatorics>
+
+^"labeling_grammar"{
+  rule = `Every control label names both its Spw operator role and its plain subject so a reader learns the notation through the instrument instead of decoding two separate vocabularies.`
+  posture = `^ — holistic starting posture (e.g. ^bench, ^veil, ^typeset; ^field, ^hush, ^crisp, ^lively)`
+  config = `= — discrete structural/appearance configuration (=frame, =nodes, =palette, =contrast, =layout, =scale, =inertia, =depth, =marks)`
+  measure = `% — continuous or stepped physical magnitude (%spacing, %flow, %gather, %ties, %nested, %tension)`
+  potential = `~ — gesture/flow/open-field behavior (~pinch, ~field, ~references)`
+  perspective = `@ — interpretive lens or scene atmosphere (@scene, @topology, @altitude, @cadence, @resonance)`
+  brace = `{} — container/brace representation and local body law ({} braces, {} box-cue)`
+  ground = `. — neutral reset or return (.fit, .stage, .handle)`
+}[reg=facet]
+
+^"cognitive_arc"{
+  arc = `Selecting and tuning appearance or physics follows one repeatable 3-step arc across #look-tray, #node-card-feel, and #document-nav:`
+  step_1_posture = `1. Posture (^): choose a coherent whole gesture first (one tap sets a harmonious combination of axes without requiring 6 micro-edits).`
+  step_2_axes = `2. Primary axes (= / % / @ / ~): adjust the 3 to 5 load-bearing orthogonal dimensions directly beneath the posture strip, each wearing its Spw sigil and concise state.`
+  step_3_fine = `3. Fine disclosure & source ({} / .spw): reveal secondary combinatorics (edges, type, marks, brace view, depth, nested attenuation, tables/textiles, editable .spw settings doc) only when refining further.`
+}[reg=facet]
+
+^"option_relocation"{
+  appearance_surface = `#look-tray owns visual appearance and brace/layout reading: ^postures (^bench, ^veil, ^typeset), primary axes (=frame, =nodes, =palette, =contrast, ~pinch), a collapsed {} Brace & layout disclosure (=layout, =scale, {} braces, =depth, =labels, =marks, =edges, =type), and the demoted Tables & textiles disclosure.`
+  physics_surface = `#node-card-feel owns kinetic & semantic physics: ^feel postures (^field, ^hush, ^crisp, ^lively), primary force axes (%spacing, %flow, %gather, %ties, @scene, =inertia), a brace/tie physics group ({} braces, %nested, ~references), and the live .spw settings fold.`
+  document_surface = `#document-nav owns multi-line document field navigation: collapsed pill (@<lens> · N lines), expanded drawer with @lens selector (@topology, @altitude, @cadence, @resonance), =order <-> ~field tension dial, ~field/^sheet mode switch, and .fit / >read.`
+  deduplication = `Reading toggles previously hidden only in [...] (=particles, =depth, =labels, =references, %nested) stay reachable as hotkeys while also sitting in their coherent visual/physics home so combinatorics can be composed without hunting across panels.`
+}[reg=facet]
+
+^"preliminary_refactor"{
+  principle = `Extract pure typed owners before mutating UI or physics behavior so feature edits touch one source of truth with zero behavioral drift during the structural cut.`
+  owner_1 = `src/ts/ui/control-grammar.ts — canonical Spw control descriptors (sigil, key, arc, domain, says), LOOK_POSTURES, and FEEL_POSTURES.`
+  owner_2 = `src/ts/simulation/brace-physics-profile.ts — per-brace dipole stiffness ([ ] collar 1.25x, { } well 1.0x, ( ) sleeve 0.78x, < > rim 0.68x), operator local-law descriptors, and document-field lens metadata.`
+  gate = `Pure refactor commit must pass tsc --noEmit and all existing tests before feature edits land.`
+}[reg=facet]
+
+^"physics_updates"{
+  brace_physics = `particles.ts consumes BRACE_PAIR_PROFILES so [ ] collars grip tightly, { } wells balance evenly, ( ) sleeves breathe viscoelastically, and < > rims stay open; local-forces.ts uses shared law descriptors and smooth radial settling.`
+  document_physics = `document-field.ts incorporates brace container richness into derived disc mass/radius and couples applyFieldDial to the active @scene tune (cohesion, reach, damp) so tuning Feel harmonizes single-line and multi-line document physics.`
+  layout_physics = `layout-profile.ts scales nestedMinW, nestedMaxW, and container definitionX inset proportionally with =scale[close|room|wide] so wider nodes gain matching container breathing room instead of cramping static boxes.`
+}[reg=facet]
+
+?["Does pairing a Spw sigil with each control label (=frame, %spacing, @scene, {} braces) improve recall of .spw settings syntax without slowing first-time scanning?"]{
+  ~#expect: "Consistent sigil prefixes across trays and the settings .spw box turn everyday tuning into passive fluency with the notation."
+  !probe{ "Compare the labels in #look-tray and #node-card-feel against currentSettingsLine() output and verify every primary control maps 1:1 to a settings token." }
+  $%[ui.sigil_consistency, combinatorics.reach, settings.roundtrip]
+}
+
+?["Do distinct per-brace pair stiffnesses ([ ] > { } > ( ) > < >) make brace-particle mode read as four distinct tactile materials in motion?"]{
+  ~#expect: "Giving [ ] collars 1.25x pull and < > rims 0.68x pull differentiates rigid mode binding from open conceptual reach on the first tick."
+  !probe{ "Enable {} braces = particles on home[mode]{a, b}(scene)<concept> and compare settling tightness across all four pairs." }
+  $%[particles.collar_tightness, particles.rim_openness, layout.scale_harmony]
+}
