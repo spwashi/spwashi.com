@@ -1,6 +1,6 @@
 # factshift.center
 
-**Status 2026-12-28.** Recentering `factshift.center` on its primary spatial/optical instrument posture: a calm neutral slate-grey optical bench (`bench`) inside the oxblood architectural bezel (`mat`) with round variable-transmittance `disc` nodes and opt-in `veil` label emphasis, backed by workbench **`2026.12.27` (`2600f46d`)**. The December photographic tables, quilts, sewing patterns, and raked lines stay available as an opt-in "Tables & textiles" detour inside the look tray rather than leading first load or the roadmap. Next in the app: upgrade vendored reader + `.spw/_workbench` to `2026.12.27` (`readLineGroups`, `readPairedShells`, `UniformContainer`), ship `bench` + `disc` + `veil` as the default spatial posture (**FS15** + **FS16**), demote tables/quilts in the look tray, then carry the snapshot here and run **FS1** / **FS2** / **FS9**.
+**Status 2026-12-28.** Recentered `factshift.center` on its primary spatial/optical instrument posture and carried app `0365a0c` into the site snapshot: a calm neutral slate-grey optical bench (`bench`) inside the oxblood architectural bezel (`mat`) with round variable-transmittance `disc` nodes and opt-in `veil` label emphasis, backed by workbench **`2026.12.27` (`2600f46d`)**. The December photographic tables, quilts, sewing patterns, and raked lines stay available as a collapsed opt-in "Tables & textiles" disclosure inside the look tray rather than leading first load or the roadmap. Next in the app: **FS1** / **FS2** / **FS9** and resting optical comparisons (**FS17–FS21**).
 
 **Direction:** [factshift-abstract-design-direction-2026-12](../../../.spw/caches/factshift-abstract-design-direction-2026-12.spw) owns it: what the creator asked for, the one idea the next pieces share (a reach for every setting), the rules learned, and the matrix, membrane and handle proposals. Pictures to render for it are in [asset-prompts-2026-12](../../../.spw/caches/asset-prompts-2026-12.spw), `canvas_tables`. This plan holds the order, the pins and how it ships. What was here before 2026-12-23 is whole in [HISTORY.md](./HISTORY.md).
 
@@ -16,9 +16,9 @@ App commits land in `workers/factshift-center/app` first, one piece at a time, t
 
 | ID | Proposed subject | What it does | State |
 |---|---|---|---|
-| **FS0** | `^[reader] Upgrade Factshift reader and mount to 2026.12.27 (2600f46d)` | Advance `.spw/_workbench` and `src/js/vendor/spw-reader/` to `2026.12.27`; wire `readLineGroups` and `readPairedShells` so `chamber_crawl` and `paired_turn` read whole with zero unread remainder. | next |
-| **FS16** | `^[look] Restore neutral optical bench, oxblood bezel, and round translucent discs` | Make `bench` (calm neutral-grey optical well `#5e6166`, oxblood bezel `#4a151b` with wheat hairline) + `disc` (round operator-transmittance optical nodes with crisp caption pills) the default first-load posture. | next |
-| **FS15** | `^[look] Add opt-in veil label emphasis and demote tables/quilts in the look tray` | Add `veil` (quiet labels at rest, full contrast on focus/hover/selection) and tuck photographic tables, patchwork quilts, and raked lines under a collapsed "Tables & textiles" disclosure in the look tray. | next |
+| **FS0** | `^[reader] Upgrade Factshift reader and mount to 2026.12.27 (2600f46d)` | Advance `.spw/_workbench` and `src/js/vendor/spw-reader/` to `2026.12.27`; wire `readLineGroups` so `chamber_crawl` and `paired_turn` read whole with zero unread remainder (`6138bec`). | done |
+| **FS16** | `^[look] Restore neutral optical bench, oxblood bezel, and round translucent discs` | Make `bench` (calm neutral-grey optical well `#5e6166`, oxblood bezel `#4a151b` with wheat hairline) + `disc` (round operator-transmittance optical nodes with crisp caption pills) the default first-load posture (`eed4d36`). | done |
+| **FS15** | `^[look] Add opt-in veil label emphasis and demote tables/quilts in the look tray` | Add `veil` (quiet labels at rest, full contrast on focus/hover/selection) and tuck photographic tables, patchwork quilts, and raked lines under a collapsed "Tables & textiles" disclosure in the look tray (`eed4d36`, `278a13d`). | done |
 | **FS1** | `=[spw] Unify anatomy-drop preview/release & per-occurrence UTF-16 spans` | Use `onfSpans` / `ancestryAtOffset` so move-vs.-rewrite is unmistakable before release and repeated occurrences keep distinct spans. | part |
 | **FS2** | `=[ui] Arbitrate horizontal gestures via claimedPointer and corner-only resize` | P0 below. Gate: a touch probe at 390px. | open |
 | **FS8 + FS9** | `^[color+card] Ask a line a question in color, and show what a word wears` | One card naming a word's reach, rules, and color; swatches answer one question at a time. | open |
@@ -91,14 +91,12 @@ Changed on 2026-12-23. The rest of the grammar is as [HISTORY.md](./HISTORY.md#g
 - The app is TypeScript and Vite, with a d3 v7 force simulation drawn in SVG, in its own repository at `workers/factshift-center/app`.
 
 ```text
-pins 2026-12-23 (app hashes resolve in workers/factshift-center/app; HISTORY.md has the earlier ones)
-live, carried  3c634b2  raked lines; with it since 1ccdfdf: reading fixes 8b7d019, the quilt 88e0f06,
-                        cloth on a word's card and a rule's reach cc7bc46, the paper pattern 555f0d0
-before it      1ccdfdf  pictures on words; with it since 0784b57: paper 67f4136, film 1fe2c00, tables 47568b3,
-                        edge aa50d57, empty table 443f801, typeset 12723a9, loose words e7022b0,
-                        the look tray and ?look= 0c108c6, the book face c4d8370
-local only     nothing
-app reader     src/js/vendor/spw-reader, release 2026.12.17
+pins 2026-12-28 (app hashes resolve in workers/factshift-center/app; HISTORY.md has the earlier ones)
+live, carried  0365a0c  recentered optical instrument: reader 2026.12.27 (6138bec), bench + oxblood bezel +
+                        round discs + veil (eed4d36), look-tray detour demotion (278a13d), Node 23.1 harness (0365a0c)
+before it      6fb58b8  raked lines & tables detour (3c634b2..6fb58b8; earlier 1ccdfdf..0784b57 in HISTORY.md)
+local only     0365a0c  (unpushed in workers/factshift-center/app until creator asks)
+app reader     src/js/vendor/spw-reader, release 2026.12.27 (2600f46d)
 ```
 
 ## Refreshing the snapshot
