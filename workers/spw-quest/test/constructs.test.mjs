@@ -10,7 +10,18 @@ import { OPERATORS, CONTAINERS } from '../src/guide.js';
 import { PIVOT_LIMIT, familiesOf, lineFrom, pivotState, pivotsOf, withBodyPart, withFrontMark } from '../src/pivot.js';
 import { SPECIMENS } from '../src/specimens.js';
 import { BASE_SECURITY } from '../../lib/shell.js';
-import { SPW_PARSER_BUILD, formatSpw, parse, parseExpression, partTable } from '../src/workbench.js';
+import {
+  SPW_PARSER_BUILD,
+  ancestryAtOffset,
+  extractFileFacts,
+  formatSpw,
+  parse,
+  parseExpression,
+  partTable,
+  readLineGroups,
+  readPairedShells,
+  reverseShells,
+} from '../src/workbench.js';
 
 const get = (path, options) => worker.fetch(new Request(`https://spw.quest${path}`, options));
 const text = async (path) => (await get(path)).text();
@@ -217,8 +228,8 @@ test('into a line and between lines: its parts as handles, the operators primed 
   assert.match(page, /<input type="radio" name="join" value="ordinal" checked>/, 'the body\'s own link is the one offered first');
 });
 
-test('workbench f0fb9695 reader keeps glued arrows, hyphenated boolean names, EOF strings, bare ~#, zero-parse hashOf, and attached act chains', () => {
-  assert.equal(SPW_PARSER_BUILD.commit, 'f0fb96953a91');
+test('workbench 2600f46d reader keeps glued arrows, hyphenated boolean names, EOF strings, bare ~#, zero-parse hashOf, attached act chains, paired shells, chamber crawls, and FileFactsIR', () => {
+  assert.equal(SPW_PARSER_BUILD.commit, '2600f46dc07d');
 
   const glued = parse('#>entry->page', { eventPolicy: 'none' });
   assert.equal(glued.success, true);
@@ -251,6 +262,29 @@ test('workbench f0fb9695 reader keeps glued arrows, hyphenated boolean names, EO
     assert.equal(res.success, true, chain);
   }
   assert.equal(formatSpw('remember{rain}?', 'remember{rain} ?'), 'remember{rain}?');
+
+  const paired = '<({[a]})>,{[(<&>)]}';
+  const pairedSeq = parse(paired, { eventPolicy: 'none' }).ast.expression;
+  const shells = readPairedShells(pairedSeq);
+  assert.equal(shells.peers.length, 2);
+  assert.equal(shells.joinSpans[0].span.start.offset, 9);
+  const rev = reverseShells(paired, pairedSeq, 0);
+  assert.equal(rev.after, '[{(<a>)}],{[(<&>)]}');
+  const rev2 = reverseShells(rev.after, parse(rev.after, { eventPolicy: 'none' }).ast.expression, 0);
+  assert.equal(rev2.after, paired);
+  assert.deepEqual(
+    ancestryAtOffset(pairedSeq, 4).selectionLadder.map((step) => step.nodeType),
+    ['Identifier', 'Frame', 'Body', 'Scope', 'Capsule', 'Sequence'],
+  );
+
+  const crawl = '{ #>seal ~ ^tray }.{ ~loom ~> .field & ^vessel }.{ @reticle & *rack & !cabinet }<field>';
+  const groups = readLineGroups(crawl);
+  assert.equal(groups.groups.length, 3);
+  assert.equal(groups.rest, '');
+
+  const facts = extractFileFacts('@paired: ~"./paired-shells.spw"\n#>chamber_crawl\n');
+  assert.equal(facts.aliases.length, 1);
+  assert.equal(facts.anchors.length, 1);
 });
 
 test('a line in the address of the served pivot page is read in the browser', async () => {

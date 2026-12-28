@@ -1,0 +1,12 @@
+#>paired_shells
+#:study #!symmetry
+@contours: ~"./contours.spw#contour_field"
+
+source = <({[a]})>,{[(<&>)]}
+reversed = [{(<a>)}],{[(<&>)]}
+filled = <({[a]})>,{[(<a>)]}
+
+?["After reversing the left branch, which peer and nucleus stay unchanged?"]{
+  ~#expect: "the right peer keeps {[(<&>)]} intact until & is explicitly filled"
+  !probe{ "reverse the left branch twice and compare byte for byte with source" }
+}

@@ -46,7 +46,7 @@
 /sw.js
   Cache-Control: public, max-age=60
   X-Content-Type-Options: nosniff
-  X-Spw-Shell: 6
+  X-Spw-Shell: 7
 
 /robots.txt
   Cache-Control: public, max-age=3600

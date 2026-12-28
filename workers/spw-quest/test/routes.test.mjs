@@ -13,7 +13,7 @@ import { EXAMPLES, exampleById, workedExample } from '../src/examples.js';
 import { FILE_DATA, fileKit, outlineFile, paintFile, readFile } from '../src/file-reader.js';
 import { readLine } from '../src/reader.js';
 import { PINNED_READER } from '../src/shell-pin.js';
-import { parse as parsePinned, readReactant, keyAffinity } from '../assets/parser/2026.12.17/reader.min.js';
+import { parse as parsePinned, readReactant, keyAffinity } from '../assets/parser/2026.12.27/reader.min.js';
 import { PEER_FONTS, PEER_SCRIPTS } from '../../lib/peer-kit.js';
 import { BASE_SECURITY, escapeHtml } from '../../lib/shell.js';
 import { QUEST_SHEET, QUEST_SHEET_CSS } from '../src/page.js';
@@ -620,7 +620,7 @@ test('the Bench examples match the published reader’s pockets, key choice and 
 
 test('worked edits open the published variation in Build and link back to its original', async () => {
   const samples = EXAMPLES.filter(item => item.edit);
-  assert.equal(samples.length, 13);
+  assert.equal(samples.length, 15);
   for (const item of samples) {
     assert.equal(item.script.split(item.edit[0]).length, 2, item.id);
     const script = workedExample(item);

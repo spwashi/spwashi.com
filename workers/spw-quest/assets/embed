@@ -677,7 +677,7 @@ const kit = (function fileKit(data) {
       } else if (n.type === "Binding" && n.key && n.key.type === "Reference") {
         const ref = nodesIn(n.value).find((m) => m.type === "PathRef");
         if (ref && ref.path && ref.path.token) reading.links.push({ name: n.key.raw || "", path: unquote(ref.path.token.value) });
-      } else if (n.type === "Bullet" && n.marker && n.marker.kind === ">>" && n.item) {
+      } else if (n.type === "Bullet" && n.marker && (n.marker.kind === ">>" || n.marker.kind === ">>-undated") && n.item) {
         const line = squash(n.item.text || spanText(text, n.item));
         const m = line.match(ENTRY);
         reading.entries.push(m ? { date: m[1], time: m[2] || "", kind: (m[3] || "").toLowerCase(), text: m[4] } : { date: "", time: "", kind: "", text: line });

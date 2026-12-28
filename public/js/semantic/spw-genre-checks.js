@@ -81,7 +81,7 @@ export function readGenre(output, source = '') {
     if (node.type === 'Particle' && node.name) {
       if (node.aim === '>') names.push(node.name.value);
       else if (node.aim === ':') layers.push(node.name.value);
-    } else if (node.type === 'Bullet' && node.marker && node.marker.kind === '>>' && node.item) {
+    } else if (node.type === 'Bullet' && node.marker && (node.marker.kind === '>>' || node.marker.kind === '>>-undated') && node.item) {
       const match = squash(node.item.text || spanText(text, node.item)).match(ENTRY);
       entries.push({ whole: Boolean(match && match[1] && match[3]), line: lineOf(node) });
     }

@@ -744,6 +744,56 @@ garden[care]{seed, water}(after_rain)<review>
 }`,
   },
   {
+    id: "paired-shells",
+    canvasSnippet: "<({[a]})>,{[(<&>)]}",
+    group: "Snippets",
+    tab: "Paired shells",
+    file: "paired-shells.spw",
+    says: "Two four-shell expressions sit across a comma. Reversing the left branch turns its four braces inside out while keeping its peer intact; filling & replaces only the chosen target.",
+    try: "Reverse the left branch to [{(<a>)}],{[(<&>)]}. Check that the right peer keeps all four of its braces and & stays bound.",
+    edit: ["<({[a]})>,{[(<&>)]}", "[{(<a>)}],{[(<&>)]}"],
+    asks: "Inspect both branches side by side. Reverse the left branch twice to confirm it returns to the exact source, and keep & as a binding until a fill target is explicitly chosen.",
+    script: `#>paired_shells
+#:study #!symmetry
+@contours: ~"./contours.spw#contour_field"
+
+source = <({[a]})>,{[(<&>)]}
+reversed = [{(<a>)}],{[(<&>)]}
+filled = <({[a]})>,{[(<a>)]}
+
+?["After reversing the left branch, which peer and nucleus stay unchanged?"]{
+  ~#expect: "the right peer keeps {[(<&>)]} intact until & is explicitly filled"
+  !probe{ "reverse the left branch twice and compare byte for byte with source" }
+}`,
+  },
+  {
+    id: "chamber-crawl",
+    canvasSnippet: "{ #>seal ~ ^tray }.{ ~loom ~> .field & ^vessel }.{ @reticle & *rack & !cabinet }<field>",
+    group: "Snippets",
+    tab: "Chamber crawl",
+    file: "chamber-crawl.spw",
+    says: "Three chambers joined by dots end in a shared <field>. Multi-group reading walks all three in order with zero unread tail.",
+    try: "Swap .field for .bench in the middle chamber. Check that all three chambers and the trailing <field> stay intact.",
+    edit: [".field & ^vessel", ".bench & ^vessel"],
+    asks: "Follow the crawl from the first chamber through the loom into the cabinet. Check that the third group stays legible at narrow widths with no unread remainder.",
+    script: `#>chamber_crawl
+#:study #!groups
+@paired: ~"./paired-shells.spw#paired_shells"
+
+crawl = { #>seal ~ ^tray }.{ ~loom ~> .field & ^vessel }.{ @reticle & *rack & !cabinet }<field>
+
+^"groups"{
+  count = 3
+  join = \`.\`
+  tail = \`<field>\`
+}[reg=facet]
+
+?["Can a reader trace all three dot-joined chambers in order without losing the final group?"]{
+  ~#expect: "readLineGroups reads all three groups with an empty unread suffix"
+  !probe{ "check group count, dot join spans, and unread remainder across phone and desktop widths" }
+}`,
+  },
+  {
     id: "pipeline",
     group: "Team",
     tab: "Data pipeline",

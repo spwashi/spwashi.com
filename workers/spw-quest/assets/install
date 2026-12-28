@@ -163,7 +163,7 @@
       <figcaption><span>Shell</span><button type="button" data-copy="set-shell">Copy commands</button></figcaption>
       <pre id="set-shell">test -d .git || git init
 git submodule add https://github.com/spwashi/spw-workbench .spw/_workbench
-git -C .spw/_workbench checkout f0fb96953a91dd68270c5d28243fc321bcc46ef6
+git -C .spw/_workbench checkout 2600f46dc07df5242e074bac0a49948f83694260
 npm --prefix .spw/_workbench ci --ignore-scripts
 npm --prefix .spw/_workbench run spw:init -- ../.. --preset quest
 npm --prefix .spw/_workbench run spw:doctor -- ../..
@@ -239,7 +239,7 @@ git diff --check
     <figcaption><span><a href="/git.txt">git.txt</a> · <a href="/git.md">git.md</a></span><button type="button" data-copy="git-copy">Copy</button></figcaption>
     <pre id="git-copy">test -d .git || git init
 git submodule add https://github.com/spwashi/spw-workbench .spw/_workbench
-git -C .spw/_workbench checkout f0fb96953a91dd68270c5d28243fc321bcc46ef6
+git -C .spw/_workbench checkout 2600f46dc07df5242e074bac0a49948f83694260
 git submodule update --init -- .spw/_workbench
 git diff --check
 </pre>
@@ -267,7 +267,7 @@ Record evidence under consumer-owned .spw/audits/ with consumer and workbench re
 Keep this repository's own CSS nouns, copy, and framework.</pre>
   </figure>
 </section>
-<p><a href="/">What Spw is</a> · <a href="/init">Full recipe</a> · <a href="/prompts.json">Prompts</a> · <a href="/quest.json">quest.json</a> · <a href="https://github.com/spwashi/spw-workbench/blob/f0fb96953a91dd68270c5d28243fc321bcc46ef6/docs/runtime/md/quick-start.md">Upstream quick start</a> · <a href="https://autonomous.feedback/spw.quest?at=/install">What was hard to follow</a></p>
+<p><a href="/">What Spw is</a> · <a href="/init">Full recipe</a> · <a href="/prompts.json">Prompts</a> · <a href="/quest.json">quest.json</a> · <a href="https://github.com/spwashi/spw-workbench/blob/2600f46dc07df5242e074bac0a49948f83694260/docs/runtime/md/quick-start.md">Upstream quick start</a> · <a href="https://autonomous.feedback/spw.quest?at=/install">What was hard to follow</a></p>
     <footer>
       <p>Made by Spwashi. <a href="https://spwashi.com/">spwashi.com</a></p>
     </footer>

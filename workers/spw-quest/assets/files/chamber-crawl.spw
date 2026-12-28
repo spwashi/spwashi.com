@@ -1,0 +1,16 @@
+#>chamber_crawl
+#:study #!groups
+@paired: ~"./paired-shells.spw#paired_shells"
+
+crawl = { #>seal ~ ^tray }.{ ~loom ~> .field & ^vessel }.{ @reticle & *rack & !cabinet }<field>
+
+^"groups"{
+  count = 3
+  join = `.`
+  tail = `<field>`
+}[reg=facet]
+
+?["Can a reader trace all three dot-joined chambers in order without losing the final group?"]{
+  ~#expect: "readLineGroups reads all three groups with an empty unread suffix"
+  !probe{ "check group count, dot join spans, and unread remainder across phone and desktop widths" }
+}

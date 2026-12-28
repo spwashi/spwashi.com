@@ -134,6 +134,15 @@ export const STARTERS = Object.freeze([
     build: "A surface tracking disclosed part slots, monotonic phases, and zero-parse staleness.",
     open: "memory",
   }),
+  Object.freeze({
+    id: "shells",
+    setting: "Paired shells",
+    line: "^shells(pair)[reverse]{outer ~> inner ~> nucleus}<symmetry>",
+    ask: "When the left branch reverses, which peer and nucleus stay untouched?",
+    talk: "Turn reverse to fill and name the exact UTF-16 span that changes.",
+    build: "A symmetry sheet keeping paired shells, reversible turns, and typed-hole fills apart.",
+    open: "paired-shells",
+  }),
 ]);
 
 /**

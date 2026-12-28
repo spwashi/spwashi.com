@@ -109,7 +109,9 @@ describe('Spw highlighting shared by code blocks and the parser tool', () => {
     assert.deepEqual(bracePairAt(streamTokens, braceOpen), [braceOpen, braceClose], 'orphan stream bullet >> does not close {');
     const nOpen = stream.indexOf('((');
     const nClose = stream.indexOf('))');
-    assert.deepEqual(bracePairAt(streamTokens, nOpen), [nOpen, nClose]);
+    // Since workbench 151a45c2, ((inner)) defaults to nested scopes: outer ( pairs with outer ), inner ( with inner ).
+    assert.deepEqual(bracePairAt(streamTokens, nOpen), [nOpen, nClose + 1]);
+    assert.deepEqual(bracePairAt(streamTokens, nOpen + 1), [nOpen + 1, nClose]);
   });
 
   it('mounts on exactly the blocks it highlights', () => {
