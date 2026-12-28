@@ -27,6 +27,7 @@ import { formatModuleContractSpwLines } from '../catalog/contract-spw.js';
 import {
   annotateModuleDescribesTarget,
   parseModuleDescribes,
+  pictureConsequence,
 } from '../catalog/describes-contract.js';
 import {
   annotateModuleUpdatesTarget,
@@ -356,6 +357,7 @@ function listModuleDefinitions(ctx) {
       effectScope: normalizeModuleIntentValue(def.effectScope),
       describes: def.describes || null,
       describesContract: parseModuleDescribes(def.describes),
+      picture: pictureConsequence(def.describes),
       updates: normalizeModuleUpdates(def.updates),
       updatesSummary: summarizeModuleUpdates(def.updates),
       updatesDescribe: describeModuleUpdates(def.updates),
@@ -381,6 +383,7 @@ function snapshotRuntimeModules(ctx) {
     reason: record.reason,
     describes: record.describes || null,
     describesContract: parseModuleDescribes(record.describes),
+    picture: record.picture || pictureConsequence(record.describes),
     updates: normalizeModuleUpdates(record.updates),
     updatesSummary: summarizeModuleUpdates(record.updates),
     updatesDescribe: describeModuleUpdates(record.updates),
@@ -1047,6 +1050,7 @@ async function mountDefinition(def, ctx, root = null, index = 0, loaded = null) 
     effectiveWhen,
     reason,
     consequence: describeMountConsequence(def),
+    picture: pictureConsequence(def.describes),
     selector: def.selector || null,
     describes: def.describes || null,
     describesContract: parseModuleDescribes(def.describes),

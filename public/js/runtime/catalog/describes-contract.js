@@ -101,10 +101,62 @@ export function formatModuleDescribesSpell(value = '') {
   return parseModuleDescribes(value).spell || '';
 }
 
+const PICTURE_WORD = new Set([
+  'paper', 'linen', 'harlequin', 'wash', 'resin', 'cicada', 'mycelium', 'honeycomb',
+  'glitch', 'lift', 'edge', 'ink', 'vellum', 'brass', 'grain', 'lamplight', 'chalk',
+  'pastel', 'kintsugi', 'gold', 'leaf', 'light', 'shadow', 'gesture', 'material',
+  'picture', 'mark', 'painting', 'color', 'colour', 'scene', 'film', 'lamp',
+  'cloth', 'silk', 'wool', 'stone', 'wood', 'glass', 'metal', 'ceramic', 'pigment',
+]);
+const PICTURE_MACHINE = /[{}[\]<>+]|->|=>|::|:|data-spw|https?:|\/\/|projects-state|geometry-stays|handlers-only|leaves-residue/;
+const PICTURE_INSTRUCTION = /\b(button|parser|settings|console|download|localStorage|dataset|module|runtime|storage|controls|page|reader|click|hover|press|defaults|file|browser|message|save|fill|open|type|tap|preview)\b/i;
+
+function namesPicture(text = '') {
+  return String(text).toLowerCase().split(/[^a-z]+/).some((word) => PICTURE_WORD.has(word));
+}
+
+function pictureGloss(gloss = '') {
+  const text = String(gloss || '').replace(/\s+/g, ' ').trim().replace(/[.]+$/, '');
+  if (!text) return '';
+  const words = text.split(' ');
+  if (words.length < 3 || words.length > 18 || text.length > 140) return '';
+  if (PICTURE_MACHINE.test(text) || PICTURE_INSTRUCTION.test(text) || !namesPicture(text)) return '';
+  return text;
+}
+
+function picturePhrases(parsed) {
+  const phrases = [];
+  for (const raw of [...parsed.directions, ...parsed.capsules]) {
+    if (/:|data-/.test(raw)) continue;
+    for (const segment of String(raw).split(/[,;|+\.]/)) {
+      const words = segment.trim().split(/\s+/).filter(Boolean);
+      if (!words.length || words.length > 3) continue;
+      if (words.some((word) => !/^[A-Za-z][A-Za-z-]{1,22}$/.test(word))) continue;
+      if (!words.every((word) => PICTURE_WORD.has(word.toLowerCase()))) continue;
+      const phrase = words.join(' ');
+      if (!phrases.includes(phrase)) phrases.push(phrase);
+    }
+  }
+  const kept = phrases.slice(0, 12);
+  if (kept.length === 1 && !kept[0].includes(' ')) return [];
+  return kept;
+}
+
+/**
+ * The phrase a picture can use. The gloss wins when it is language.
+ * Otherwise the nouns in the braces. Machine labels and long instructions stay out.
+ */
+export function pictureConsequence(value = '') {
+  const parsed = parseModuleDescribes(value);
+  const gloss = pictureGloss(parsed.gloss);
+  if (gloss) return gloss;
+  return picturePhrases(parsed).join(', ');
+}
+
 export const SPW_MODULE_DESCRIBES_CONTRACT = Object.freeze({
   grades: MODULE_DESCRIBES_GRADES,
   portableUse:
-    'describes is one or more subject[mode]{direction}<capsule> clauses. Trailing English is gloss. parseModuleDescribes() grades expression|mixed|prose so inspectors can group by subject instead of treating the string as copy.',
+    'describes is one or more subject[mode]{direction}<capsule> clauses. Trailing English is gloss. parseModuleDescribes() grades expression|mixed|prose so inspectors can group by subject instead of treating the string as copy. pictureConsequence() is the short phrase a picture can use: that gloss when it is language, otherwise the nouns in the braces.',
   dialect: Object.freeze([
     'cauldron[gather|mix|garden] force[operator] emergence[composition]',
     'texture[slice]{paper.linen.harlequin.wash.auto}<glitch.lift.screenshot>',

@@ -2,6 +2,7 @@ import { bus } from '/public/js/kernel/bus.js';
 import { insertAfterFrameSignature } from '/public/js/kernel/dom-contracts.js';
 import { serializeLatticeToSpw } from '/public/js/semantic/lattice.js';
 import { getSiteSettings, getSiteSettingModifiers } from '/public/js/kernel/site-settings.js';
+import { pictureConsequence } from '/public/js/runtime/catalog/describes-contract.js';
 
 const DEFAULTS = Object.freeze({
     frameSelector: '.site-frame[data-spw-promptability="visible"]',
@@ -276,6 +277,10 @@ function registerDefaultSignalProviders(runtime) {
         }
         return { lattice };
     });
+
+    runtime.signalProviders.set('module-picture', (_, source) => {
+        return { modulePictures: readModulePictures(source) };
+    });
 }
 
 function registerDefaultNormalizers(runtime) {
@@ -356,7 +361,7 @@ function registerDefaultSerializers(runtime) {
     });
 
     runtime.serializers.set(promptTargets.midjourney_prompt, (context) => {
-        return `${serializeImagePrompt(context)}, hyper-detailed, cinematic composition, 8k, --ar 16:9`;
+        return joinMidjourneyPrompt(serializeImagePrompt(context), context.modulePictures);
     });
 
     runtime.serializers.set(promptTargets.prompt_bundle_json, (context) => {
@@ -694,6 +699,61 @@ function serializeWonderPrompt(context) {
         'technical art',
         'diagrammatic atmosphere',
     ].filter(Boolean).join(', ');
+}
+
+const PICTURE_FIRST = new Set([
+    'paper', 'linen', 'harlequin', 'wash', 'resin', 'cicada', 'mycelium', 'honeycomb',
+    'glitch', 'ink', 'vellum', 'brass', 'grain', 'lamplight', 'chalk', 'pastel',
+    'kintsugi', 'gold', 'leaf', 'light', 'shadow', 'gesture', 'material',
+]);
+
+function isPromptElement(value) {
+    return typeof Element === 'function' && value instanceof Element;
+}
+
+function readModulePictures(source = {}) {
+    const root = isPromptElement(source?.surface)
+        ? source.surface
+        : (isPromptElement(source?.frame) ? source.frame : document);
+    if (!root?.querySelectorAll) return [];
+    const nodes = [];
+    if (isPromptElement(root) && root.matches?.('[data-spw-module-describes]')) nodes.push(root);
+    nodes.push(...root.querySelectorAll('[data-spw-module-describes]'));
+    const pictures = [];
+    for (const node of nodes) {
+        const picture = pictureConsequence(node.getAttribute?.('data-spw-module-describes') || '');
+        if (!picture || pictures.includes(picture)) continue;
+        pictures.push(picture);
+    }
+    return orderModulePictures(pictures);
+}
+
+/** Material, light, and gesture phrases lead. At most three. */
+export function orderModulePictures(pictures = []) {
+    const seen = [];
+    for (const picture of pictures) {
+        const phrase = String(picture || '').replace(/\s+/g, ' ').trim();
+        if (!phrase || seen.includes(phrase)) continue;
+        seen.push(phrase);
+    }
+    return seen.sort((a, b) => pictureFirst(a) - pictureFirst(b)).slice(0, 3);
+}
+
+function pictureFirst(phrase) {
+    const words = String(phrase).toLowerCase().split(/[^a-z]+/);
+    return words.some((word) => PICTURE_FIRST.has(word)) ? 0 : 1;
+}
+
+/** Image line, then up to three module pictures. No house style tag. */
+export function joinMidjourneyPrompt(imagePrompt = '', pictures = []) {
+    const seen = [];
+    for (const picture of pictures) {
+        const phrase = String(picture || '').replace(/\s+/g, ' ').trim();
+        if (!phrase || seen.includes(phrase)) continue;
+        seen.push(phrase);
+        if (seen.length === 3) break;
+    }
+    return [String(imagePrompt || '').trim(), ...seen].filter(Boolean).join(', ');
 }
 
 function serializeImagePrompt(context) {

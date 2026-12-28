@@ -5,7 +5,9 @@ import { MODULE_DEFS } from '../../public/js/runtime/catalog/index.js';
 import { listModuleCatalogIndex } from '../../public/js/runtime/catalog/normalize.js';
 import {
   parseModuleDescribes,
+  pictureConsequence,
 } from '../../public/js/runtime/catalog/describes-contract.js';
+import { joinMidjourneyPrompt, orderModulePictures } from '../../public/js/interface/prompt-utils.js';
 
 test('catalog hosts use current public nouns without compatibility aliases', () => {
   for (const def of MODULE_DEFS) {
@@ -51,6 +53,63 @@ test('catalog index groups modules by describes subject', () => {
   const cauldron = index.modules.find((row) => row.id === 'cauldron');
   assert.equal(cauldron.describesGrade, 'expression');
   assert.ok(cauldron.describesSubjects.includes('cauldron'));
+});
+
+test('a picture reads the gloss, or the nouns in the braces', () => {
+  const texture = MODULE_DEFS.find((def) => def.id === 'texture-slice');
+  const provenance = MODULE_DEFS.find((def) => def.id === 'image-provenance');
+  assert.equal(
+    pictureConsequence(texture.describes),
+    'paper, linen, harlequin, wash, resin, cicada, mycelium, honeycomb, glitch, lift, edge',
+  );
+  assert.equal(
+    pictureConsequence(provenance.describes),
+    'one mark per picture from where it is kept',
+  );
+  assert.equal(
+    pictureConsequence('texture[slice]{paper.linen.harlequin.wash.auto}<glitch.lift.screenshot>'),
+    'paper, linen, harlequin, wash, glitch, lift',
+  );
+  assert.equal(
+    pictureConsequence('sigil[anatomy]{hydrate.split} raw fused text -> operand elements'),
+    '',
+  );
+  assert.equal(
+    pictureConsequence('projects-state spend:none updates:{dom} visual:inspect'),
+    '',
+  );
+  assert.equal(
+    pictureConsequence('pair[both]{turn; look}<painting material> two pictures that share something; a button names what the next two share, and the day deals the order'),
+    'painting material',
+  );
+  assert.equal(
+    pictureConsequence('profile[name|role] fill the fields and the card previews itself; presets load from the page'),
+    '',
+  );
+});
+
+test('a Midjourney line uses those pictures and leaves the house tag off', () => {
+  const line = joinMidjourneyPrompt('a quiet window, high detail', [
+    'one mark per picture from where it is kept',
+    'paper, linen, wash',
+    'one mark per picture from where it is kept',
+    'ink on vellum',
+    'a fifth that waits',
+  ]);
+  assert.equal(
+    line,
+    'a quiet window, high detail, one mark per picture from where it is kept, paper, linen, wash, ink on vellum',
+  );
+  assert.doesNotMatch(line, /hyper-detailed|cinematic composition|8k|--ar 16:9/);
+  assert.equal(joinMidjourneyPrompt('high detail', []), 'high detail');
+  assert.deepEqual(
+    orderModulePictures([
+      'one mark per picture from where it is kept',
+      'paper, linen, wash',
+      'one mark per picture from where it is kept',
+    ]),
+    ['paper, linen, wash', 'one mark per picture from where it is kept'],
+  );
 });
 
 test('catalog describes stay mostly expression or mixed, not prose comments', () => {
