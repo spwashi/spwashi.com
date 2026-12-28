@@ -36,7 +36,7 @@ source = "creator direction in session, 2026-12-22 and 2026-12-23"
 
 expression = table[material]{ word(film) & picture(caption) & frame(edge) }<reach>
 
-summary = `A line of Spw is laid on a table. The table is a surface with its own ink and light, a word is written on film the table shows through, and the window may end in a frame, which is what the table comes out of. Whatever a reader changes has a reach, says where it sits, and can be taken off again.`
+summary = `Recentered 2026-12-28: factshift.center returns to a calm neutral-grey optical bench inside an oxblood architectural bezel with round translucent nodes and opt-in veil label emphasis, backed by workbench 2026.12.27. The December photographic tables, quilts, sewing patterns, and raked lines stay available as a demoted opt-in look detour while keeping their invariants (r4, r5, r7, reach, URL portability, and painted-pixel contrast).`
 
 ^"thesis"{
   claim #fs-design-002 {
@@ -158,15 +158,14 @@ summary = `A line of Spw is laid on a table. The table is a surface with its own
 }[reg=facet]
 
 ^"order"{
-  n1 = `Your own picture as the table: its ink chosen from how light it is, and the picture quieted only as far as the words need.`
-  n2 = `Color as a question, with its reach and when it shows.`
-  n3 = `What a word wears, said on its card.`
-  n4 = `The sheet saved as a picture in set shapes, then type sizes and line length as words.`
-  n5 = `The ground as one drawn surface. The raked lines already work out its height at every place, flat at a word and sloped by the marks; this would light it.`
-  n6 = `Membranes, radii and the matrix, as a choice beside today's physics.`
-  n7 = `Handles: apply, discharge, reset.`
-  n8 = `Probes, measures and references drawn as what they do; then lamps, projections, and telling a line step by step.`
-  n9 = `The abstract phase-space veil: words fade to translucent film on demand so brace membrane adhesion ([ ] iron collar vs { } selective dipole well vs ( ) viscoelastic sleeve vs < > collimated rim), raked mark bends, co-referent chords, and @ focal-realm stops read as pure structural art.`
+  .note: "recentered 2026-12-28: spatial/optical instrument and 2026.12.27 reader lead; photographic tables, quilts, and grids move behind an opt-in disclosure"
+  n1 = `Upgrade vendored reader and .spw/_workbench to 2026.12.27 (2600f46d), adopting readLineGroups and readPairedShells for chamber_crawl and paired_turn.`
+  n2 = `Restore bench (neutral slate-grey optical well inside oxblood architectural mat) and round variable-transmittance disc nodes as the default first-load posture, with veil label emphasis beside it.`
+  n3 = `Demote photographic tables, patchwork quilts, and raked lines under a collapsed "Tables & textiles" disclosure in the look tray while preserving every ?look= address.`
+  n4 = `Unify anatomy-drop preview/release and per-occurrence UTF-16 spans (FS1) plus horizontal gesture arbitration (FS2).`
+  n5 = `What a word wears on its card (FS9) and color as a question with its reach (FS8).`
+  n6 = `Membranes, radii, matrix physics, and script handles (FS12-FS14) plus optical ratio/Z-peel trials (FS17-FS21).`
+  n7 = `Demoted detour (revisit only if needed): custom table pictures (FS7), print sheet shapes (FS10), lit ground relief (FS11).`
 }[reg=facet]
 
 ^"abstract_phase_space"{

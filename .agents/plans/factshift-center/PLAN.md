@@ -1,6 +1,6 @@
 # factshift.center
 
-**Status 2026-12-27.** The canvas is a table (see *pins* below): five materials, words on film, frame edges (`open | wall | mat`), the look tray, Newsreader/mono book face, local word pictures, quilt patchwork + cloths + cut pattern, and raked field lines around words and marks. Next in the app: your own picture as the table (**FS7**), color as a question (**FS8** + **FS9**), membranes/matrix/handles (**FS12**–**FS14**), and the opt-in abstract phase-space veil (**FS15**, [brace-membrane-affinity-2026-12](../../../.spw/caches/brace-membrane-affinity-2026-12.spw)).
+**Status 2026-12-28.** Recentering `factshift.center` on its primary spatial/optical instrument posture: a calm neutral slate-grey optical bench (`bench`) inside the oxblood architectural bezel (`mat`) with round variable-transmittance `disc` nodes and opt-in `veil` label emphasis, backed by workbench **`2026.12.27` (`2600f46d`)**. The December photographic tables, quilts, sewing patterns, and raked lines stay available as an opt-in "Tables & textiles" detour inside the look tray rather than leading first load or the roadmap. Next in the app: upgrade vendored reader + `.spw/_workbench` to `2026.12.27` (`readLineGroups`, `readPairedShells`, `UniformContainer`), ship `bench` + `disc` + `veil` as the default spatial posture (**FS15** + **FS16**), demote tables/quilts in the look tray, then carry the snapshot here and run **FS1** / **FS2** / **FS9**.
 
 **Direction:** [factshift-abstract-design-direction-2026-12](../../../.spw/caches/factshift-abstract-design-direction-2026-12.spw) owns it: what the creator asked for, the one idea the next pieces share (a reach for every setting), the rules learned, and the matrix, membrane and handle proposals. Pictures to render for it are in [asset-prompts-2026-12](../../../.spw/caches/asset-prompts-2026-12.spw), `canvas_tables`. This plan holds the order, the pins and how it ships. What was here before 2026-12-23 is whole in [HISTORY.md](./HISTORY.md).
 
@@ -10,25 +10,22 @@ operation: align (the app's canvas with the workbench's reading of a line)
 
 **Open, the creator's:** whether the title feed for mutex.buzz stays (it was built from a misread request), and every push and deploy.
 
-## Order of work
+## Order of work (recentered 2026-12-28)
 
-App commits land in the app's own repository first, one piece at a time, each looked at in Chrome at a desk and a phone width, then carry here (*Refreshing the snapshot*). What changes how something feels in motion arrives as a choice beside what is there.
+App commits land in `workers/factshift-center/app` first, one piece at a time, then carry here (*Refreshing the snapshot*). Invariants kept from the December table pass: `r4`/`r5` (dashed previews, hover tries / press keeps), `r7` (presentation never mutates Spw bytes), `^"reach"`, URL-carried looks, and painted-pixel contrast (`>= 4.5:1`).
 
 | ID | Proposed subject | What it does | State |
 |---|---|---|---|
-| **FS7** | `^[look] Let a picture of your own be the table` | Drop a picture on the table button. Its ink is chosen from how light it is, and it is quieted only as far as the words need. Kept in the browser. Lets a new render be tried under a line with no build. | next |
-| **FS8** | `^[color] Ask a line a question in color` | Mark, same word, depth, order, weight, or painted by hand. The swatches answer with names and counts. The same question can choose a quilt's cloth, which today is asked of the braces, or of the marks through `?shader=swatches`. Painted color belongs to its word and outlasts an edit. | then |
-| **FS9** | `^[card] Say what a word wears, and take it off there` | One place that names a word's picture, color and rules, and where each comes from: the word, the line or the canvas. | with FS8 |
-| **FS10** | `^[sheet] Save the table as a picture` | Ground, line and frame in set shapes (window, 1:1, 4:5, 9:16, 16:9). Type sizes and line length as words. Takes in FS3, the clean still. | open |
-| **FS11** | `^[ground] Draw the ground as one surface` | Takes a little color from the words, dips under heavy ones, is lit by its own relief. `view/rake.ts` already works out a height for every place on the table and draws its level lines; this would light the same surface. Today's picture stays as the fallback. Try it as a sketch before promising it. | open |
-| **FS12** | `^[physics] Let braces hold an effect in, and give each mark a radius` | Membranes and radii, off until chosen. Takes in FS4, the halos. | open |
-| **FS13** | `^[physics] Pull marks by how often they are written together` | The matrix read against a pinned frame. Pure, seeded, fixed steps, with tests that replay a run. | open |
-| **FS14** | `^[handles] Lay scripts on, then discharge or reset them` | A local environment as a stack a link can say. | open |
-| **FS15** | `^[look] Add abstract phase-space veil, adhesion contours & @focal_realm stops` | Opt-in `veil` look rung (`?look=`) where nouns recede to translucent film (restoring `≥4.7:1` ink on focus/hover) so brace adhesion contours (`[ ]` rigid collar, `{ }` selective dipole well, `( )` viscoelastic sleeve, `< >` directional rim), raked affinity bends, co-reference chords, and five `@` focal-realm stops read as pure structural art. | open |
-| **FS1** | `=[spw] Unify anatomy-drop preview/release & per-occurrence UTF-16 spans` | On a page of type the preview already is the release. The other layouts, and spans per occurrence, are open. | part |
+| **FS0** | `^[reader] Upgrade Factshift reader and mount to 2026.12.27 (2600f46d)` | Advance `.spw/_workbench` and `src/js/vendor/spw-reader/` to `2026.12.27`; wire `readLineGroups` and `readPairedShells` so `chamber_crawl` and `paired_turn` read whole with zero unread remainder. | next |
+| **FS16** | `^[look] Restore neutral optical bench, oxblood bezel, and round translucent discs` | Make `bench` (calm neutral-grey optical well `#5e6166`, oxblood bezel `#4a151b` with wheat hairline) + `disc` (round operator-transmittance optical nodes with crisp caption pills) the default first-load posture. | next |
+| **FS15** | `^[look] Add opt-in veil label emphasis and demote tables/quilts in the look tray` | Add `veil` (quiet labels at rest, full contrast on focus/hover/selection) and tuck photographic tables, patchwork quilts, and raked lines under a collapsed "Tables & textiles" disclosure in the look tray. | next |
+| **FS1** | `=[spw] Unify anatomy-drop preview/release & per-occurrence UTF-16 spans` | Use `onfSpans` / `ancestryAtOffset` so move-vs.-rewrite is unmistakable before release and repeated occurrences keep distinct spans. | part |
 | **FS2** | `=[ui] Arbitrate horizontal gestures via claimedPointer and corner-only resize` | P0 below. Gate: a touch probe at 390px. | open |
-| **FS5** | `+[ui] Per-frame heat clocks` | P1 below. Its other half, material grounds, landed as the five tables. | part |
-| **FS6** | `+[spw] Add opt-in =bind[reflexive] operad roundtrip` | Gate: `wonder_factshift_self_modifying_operads`. Its other half, a material for each pair of braces, landed: every container has the shape of its own braces. | part |
+| **FS8 + FS9** | `^[color+card] Ask a line a question in color, and show what a word wears` | One card naming a word's reach, rules, and color; swatches answer one question at a time. | open |
+| **FS17–FS21** | `~[optics] Harmonic ratios, 9-channel pulse, Z-peel, localized inlays, team menu` | See *After FS15* below; each gated on the previous resting comparison. | open |
+| **FS12–FS14** | `^[physics+handles] Membranes, co-occurrence matrix, script stack` | Opt-in structural physics and reversible rule stacks. | open |
+| **FS5–FS6** | `+[ui+spw] Per-frame heat clocks and opt-in =bind[reflexive] operads` | P1 below + `wonder_factshift_self_modifying_operads`. | part |
+| **FS7, FS10, FS11** | `.[demoted] Custom table image, print sheet export, lit ground relief` | Demoted from the primary rail with the photographic-table/quilt detour; revisit only if the optical instrument needs them. | demoted |
 
 Smaller things seen and not done: about sixty tool rules still name the browser's own monospace and not the page's; a kept settings document that names a table wins over the tray at the next load; at 320 by 640 the open tray covers most of the line; the tray, the faces and the pictures have not been looked at in Safari, in Firefox or on a real phone; the book face and loose words have no painted-contrast reading yet.
 
