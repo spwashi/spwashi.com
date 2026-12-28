@@ -1,0 +1,63 @@
+# Staging and Memory Physics — Five Strata of Persistence and Reset (2026-12-28)
+#
+# Operation: prime+align. Names the five distinct memory strata on factshift.center,
+# separates thermal/kinetic staging physics from durable storage, and records the
+# exact reset boundary each stratum owns.
+
+#>factshift_staging_and_memory_physics_2026_12
+#:cache #!factshift #!memory #!staging #!physics #!reset
+#:operation #!align
+#:fixity #!tending
+#:layer #!pragmatics
+
+@document_ia: ~"./factshift-document-ia-2026-12.spw"
+@context_inertia: ~"./factshift-context-inertia-2026-12.spw"
+@aperture: ~"./factshift-aperture-rederivation-2026-11.spw"
+@catalog: ~"../../workers/factshift-center/app/src/ts/memory/catalog.ts"
+@kept: ~"../../workers/factshift-center/app/src/js/modes/debug/kept.ts"
+@reset_handler: ~"../../workers/factshift-center/app/src/js/init/hotkeys/handlers/reset-interface.ts"
+@clear_stage: ~"../../workers/factshift-center/app/src/js/init/hotkeys/handlers/clear-active-nodes.ts"
+@held_line: ~"../../workers/factshift-center/app/src/js/modes/spw/held-line.ts"
+@line_paint: ~"../../workers/factshift-center/app/src/js/modes/spw/line-paint.ts"
+
+operation = "align"
+fixity = "tending"
+source = `Creator observation (2026-12-28): the layers of memory when attempting to reset the canvas were unclear, floating panels crowded the stage, and reloading expressions often mangled them.`
+
+expression = ^memory[strata]{
+  .stage[S0] ~> ~visit[S1] ~> =page[S2] ~> #>corpus[S3] ~> @habits[S4]
+}<staging_physics>
+
+^"strata"{
+  s0_stage = `Live stage (in-memory d3 simulation, focal bloom, selection, camera transform, active document field, current held line). Hot and zero-inertia: !empty clears the live stage immediately, strips ?spw=/#spw64=, and returns to the quiet optical bench without touching page saves, authored docs, or habits.`
+  s1_visit = `This visit (workbench session registers, remembered parts, active semantic contours, activation trail, sessionStorage panel folds). Warm and volatile: clears automatically on tab reload; trimmable by register budget or forgettable as one layer in Debug -> Kept.`
+  s2_page = `This page (<page>@parameters.nodes-input, <page>@nodes, <page>@parameters.spw-parse-field, factshift.regions, factshift.pins, title-scoped saved frames). Anchored and address-scoped: !clear removes both nodes and parameters.nodes-input (fixing the gap where =save survived !clear) plus moved container frames and word pins, leaving authored docs and habits untouched.`
+  s3_corpus = `Authored corpus (factshift.talk, factshift.lines, factshift.kept, factshift.spw-tree.v1, factshift.contours, factshift.saved-at). Durable user authorship: !clear-docs removes these stores together with parameters.spw-parse-field and strips ?spw=/#spw64= before reloading so cleared expressions never re-seed the thread on arrival.`
+  s4_habits = `Instrument habits (factshift.settings, factshift.pinch, factshift.reading.*, factshift.menu.*, factshift.drag/tap/tie/hand/lens/title/stage-mark/folds). Slow ergonomic posture: !reset clears all preference stores including factshift.settings and factshift.pinch while preserving ?spw=/#spw64= so resetting look or gestures never destroys the expression on stage.`
+}[reg=facet]
+
+^"staging_physics"{
+  thermal_isolation = `Lower-stratum motion (panning, zooming, minimizing a floating tool panel, scrubbing a document field lens) must never heat or mutate higher strata (S2..S4). Only an explicit commitment (=save, pin, keep, run, habit toggle) promotes state upward.`
+  no_silent_resurrection = `Startup hydration must agree on one key before reading or writing: initParameterKey() runs before initRoot(), #spw64= wins over delayed ?spw= hydration, retain:true map views never wipe parameters.spw-parse-field, lines past SPW_LINE_LIMIT (400) promote automatically to #spw64=, and SPW_QUERY_READ_LIMIT (4000) prevents mid-brace URL slicing.`
+  deliberate_promotion = `A concept or spatial arrangement moves deliberately across strata: live play (S0) -> visit register or fold (S1) -> page arrangement =save / pin (S2) -> kept comparison or authored thread (S3) -> standing .spw settings habit (S4). Demotion and reset walk back down one named stratum at a time.`
+  spatial_inertia = `Physics cooling (velocityDecay, per-frame settlement) mirrors memory persistence: loose S0 nodes drift and cool to rest; pinned S2 anchors hold across redraws with distinct visual mass; S3 comparison lines carry perspective tint without rewriting S0 geometry.`
+  chrome_weight = `Floating chrome stays collapsible to single-line pills (tool-window-bar minimize, #document-nav collapsed pill, look-tray Fine controls disclosure, clean-still fold toggle) so inspecting or staging memory never competes with the optical bench.`
+}[reg=facet]
+
+^"next_staging_moves"{
+  m1 = `Surface a tiny stratum badge or thermal ring cue on pinned S2 nodes vs loose S0 nodes so the stage itself tells you what survives !empty or reload before you press it.`
+  m2 = `Add an explicit promote/demote handoff between S0 live stage and S2 page snapshot (preview diff before overwriting =save, one-tap restore from Debug -> Kept).`
+  m3 = `Couple per-frame local heat clocks (PLAN.md P1) to S1 visit contours so cooling one frame settles its own memory pressure without waking sibling frames.`
+}[reg=facet]
+
+?["Should live stage clearing (!empty) offer a one-tap undo toast in S1 visit memory for 10 seconds before letting the cleared stage go?"]{
+  ~#expect: "A brief S1 visit undo buffer lets people experiment with !empty fearlessly while keeping S0 -> S1 -> S2 boundaries strictly orthogonal."
+  !probe{ "Hold a line, press !empty, confirm the bench clears and ?spw= drops while page saves and habits stay, then check whether a brief undo receipt helps recovery." }
+  $%[reset.stratum_clarity, stage.resurrection_bugs, reload.expression_fidelity]
+}
+
+?["Can node weight and settling heat communicate memory stratum visually (loose S0 vs pinned S2 vs kept-perspective S3) without adding text labels?"]{
+  ~#expect: "Subtle rim solidity and damping differences let the eye read persistence directly from the optical disc instead of opening Debug -> Kept."
+  !probe{ "Place a loose node, a =pin node, and a =word global pin on the bench and compare whether a reader can predict which ones survive !empty and reload." }
+  $%[disc.stratum_legibility, physics.thermal_isolation, bench.quietness]
+}

@@ -31,6 +31,7 @@
 @factshift_representation_challenge_2026_12: ~"../factshift-representation-challenge-2026-12.spw"  # cache: Quest examples opened on desktop Chrome at 10b3725 to challenge what the canvas's layout can represent
 @factshift_scrub_tuning_2026_12: ~"../factshift-scrub-tuning-2026-12.spw"  # cache: edge scrubs and the kinds of tuning; each stop says whether lift leans, holds for the visit, or keeps
 @factshift_selection_surface_force_2026_12: ~"../factshift-selection-surface-force-2026-12.spw"  # cache: selection, surfaces, edges and forces as the code draws them; not yet a claim about what a reader perceives
+@factshift_staging_and_memory_physics_2026_12: ~"../factshift-staging-and-memory-physics-2026-12.spw"  # align: five memory strata (S0 stage, S1 visit, S2 page, S3 corpus, S4 habits), orthogonal reset verbs, reload fidelity, and thermal staging physics
 @factshift_substrate_frames_2026_11: ~"../factshift-substrate-frames-2026-11.spw"  # prime: the monospace line and the canvas are different instruments. A document, a reading, and a snippet are different times. Each face name
 @factshift_theory_of_mind_2026_11: ~"../factshift-theory-of-mind-2026-11.spw"  # cache: what each reader (phone, desk, image model, agent, performer, learner) predicts a hand does; three axes (breadth across, depth by pin
 @factshift_tool_palette_attention_2026_12: ~"../factshift-tool-palette-attention-2026-12.spw"  # cache: hypothesis from source: the tool palette may hide available actions behind the active tool, most without hover

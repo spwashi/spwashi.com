@@ -57,8 +57,30 @@
 }
 
 .still-bar .still-auto,
-.still-bar .still-tune-btn {
+.still-bar .still-tune-btn,
+.still-bar .still-fold-btn {
   opacity: 0.84;
+}
+
+.still-bar .still-fold-btn {
+  min-width: var(--set-ctrl-h, 28px);
+  padding: 0 7px;
+}
+
+.still-bar.collapsed {
+  padding: 2px;
+  gap: 0;
+  opacity: 0.72;
+}
+
+.still-bar.collapsed:hover,
+.still-bar.collapsed:focus-within {
+  opacity: 1;
+}
+
+.still-bar.collapsed > .still-btn,
+.still-bar.collapsed > .still-tune-btn {
+  display: none;
 }
 
 .still-bar .still-auto[aria-pressed="true"],

@@ -1,10 +1,10 @@
 # factshift.center
 
-**Status 2026-12-28.** Recentered `factshift.center` on its primary spatial/optical instrument posture and carried app `0365a0c` into the site snapshot: a calm neutral slate-grey optical bench (`bench`) inside the oxblood architectural bezel (`mat`) with round variable-transmittance `disc` nodes and opt-in `veil` label emphasis, backed by workbench **`2026.12.27` (`2600f46d`)**. The December photographic tables, quilts, sewing patterns, and raked lines stay available as a collapsed opt-in "Tables & textiles" disclosure inside the look tray rather than leading first load or the roadmap. Next in the app: **FS1** / **FS2** / **FS9** and resting optical comparisons (**FS17–FS21**).
+**Status 2026-12-28.** Recentered `factshift.center` on its primary spatial/optical instrument posture, added the interpretive d3 Document Field (`bbcde28`), collapsible floating panels (`bb3161b`), Spw editor multi-line brace highlighting + reload fidelity, and explicit five-stratum memory & canvas reset boundaries (backed by workbench **`2026.12.27` (`2600f46d`)**). The December photographic tables, quilts, sewing patterns, and raked lines stay available as a collapsed opt-in "Tables & textiles" disclosure inside the look tray. Staging and memory physics live in [factshift-staging-and-memory-physics-2026-12](../../../.spw/caches/factshift-staging-and-memory-physics-2026-12.spw). Next in the app: **FS1** / **FS2** / **FS9** and resting optical comparisons (**FS17–FS21**).
 
 **Direction:** [factshift-abstract-design-direction-2026-12](../../../.spw/caches/factshift-abstract-design-direction-2026-12.spw) owns it: what the creator asked for, the one idea the next pieces share (a reach for every setting), the rules learned, and the matrix, membrane and handle proposals. Pictures to render for it are in [asset-prompts-2026-12](../../../.spw/caches/asset-prompts-2026-12.spw), `canvas_tables`. This plan holds the order, the pins and how it ships. What was here before 2026-12-23 is whole in [HISTORY.md](./HISTORY.md).
 
-**Related:** [the UI model](../../../.spw/surfaces/factshift-center.spw) (decisions apart from readings, and known gaps) · [INTERACTION.md](./INTERACTION.md) · [TOOLS.md](./TOOLS.md) · [hub.spw](./hub.spw) (the canvas's side of the set of sites; [HUB.md](./HUB.md) is only its door) · [aperture re-derivation](../../../.spw/caches/factshift-aperture-rederivation-2026-11.spw) · [render season](../../../.spw/caches/render-season-2026-12.spw) · [spw-quest](../spw-quest/PLAN.md) · [texture-website](../texture-website/PLAN.md) · [spw-inquiry-loop](../spw-inquiry-loop/PLAN.md) (parser releases) · [brace-semantics](../brace-semantics/PLAN.md) · [ecosystem-architecture](../ecosystem-architecture/PLAN.md) (peers).
+**Related:** [the UI model](../../../.spw/surfaces/factshift-center.spw) (decisions apart from readings, and known gaps) · [staging & memory physics](../../../.spw/caches/factshift-staging-and-memory-physics-2026-12.spw) (five memory strata, reset boundaries, thermal isolation) · [INTERACTION.md](./INTERACTION.md) · [TOOLS.md](./TOOLS.md) · [hub.spw](./hub.spw) (the canvas's side of the set of sites; [HUB.md](./HUB.md) is only its door) · [aperture re-derivation](../../../.spw/caches/factshift-aperture-rederivation-2026-11.spw) · [render season](../../../.spw/caches/render-season-2026-12.spw) · [spw-quest](../spw-quest/PLAN.md) · [texture-website](../texture-website/PLAN.md) · [spw-inquiry-loop](../spw-inquiry-loop/PLAN.md) (parser releases) · [brace-semantics](../brace-semantics/PLAN.md) · [ecosystem-architecture](../ecosystem-architecture/PLAN.md) (peers).
 
 operation: align (the app's canvas with the workbench's reading of a line)
 
@@ -92,11 +92,13 @@ Changed on 2026-12-23. The rest of the grammar is as [HISTORY.md](./HISTORY.md#g
 
 ```text
 pins 2026-12-28 (app hashes resolve in workers/factshift-center/app; HISTORY.md has the earlier ones)
-live, carried  bbcde28  recentered optical instrument: reader 2026.12.27 (6138bec), bench + oxblood bezel +
+live, carried  d388635  recentered optical instrument: reader 2026.12.27 (6138bec), bench + oxblood bezel +
                         round discs + veil (eed4d36), look-tray detour demotion (278a13d), Node 23.1 harness (0365a0c),
-                        octave pinch scale/jump separation (460f391), interpretive d3 Document Field (bbcde28)
+                        octave pinch scale/jump separation (460f391), interpretive d3 Document Field (bbcde28),
+                        floating panel minimization (bb3161b), Spw editor brace/reload fidelity (c799094, d388635),
+                        five-stratum memory & canvas reset clarity (57bccd2)
 before it      6fb58b8  raked lines & tables detour (3c634b2..6fb58b8; earlier 1ccdfdf..0784b57 in HISTORY.md)
-local only     bbcde28  (unpushed in workers/factshift-center/app until creator asks)
+local only     d388635  (unpushed in workers/factshift-center/app until creator asks)
 app reader     src/js/vendor/spw-reader, release 2026.12.27 (2600f46d)
 ```
 

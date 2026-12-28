@@ -23,6 +23,7 @@ const PINCH_MODES = ["scale", "jump", "off"];
 const PINCH_MODE_KEY = "set.pinch-mode/1";
 const UI_FIT_MODES = ["compact", "auto", "roomy"];
 const UI_FIT_KEY = "set.ui-fit/1";
+const COLLAPSED_KEY = "set.still-bar-collapsed/1";
 
 /** Step to the next capture state in the ring: studio -> plate -> pure -> studio. */
 export function nextStillMode(current) {
@@ -74,6 +75,7 @@ export function mountCleanStill({
   let autoArmed = autoDefault;
   let autoSlept = false;
   let tuneOpen = false;
+  let collapsed = readKey(COLLAPSED_KEY, "0") === "1";
   let idleTimer = 0;
   let chromeTimer = 0;
 
@@ -95,7 +97,7 @@ export function mountCleanStill({
   const autoBtn = document.createElement("button");
   autoBtn.type = "button";
   autoBtn.className = "still-auto";
-  autoBtn.textContent = "Auto";
+  autoBtn.textContent = "off";
   autoBtn.title = "Auto-hide controls into clean plate after a pause";
 
   const tuneBtn = document.createElement("button");
@@ -103,7 +105,15 @@ export function mountCleanStill({
   tuneBtn.className = "still-tune-btn";
   tuneBtn.textContent = "Tune";
   tuneBtn.setAttribute("aria-expanded", "false");
-  tuneBtn.title = "Tune pinch behavior, copy scale, control density, and Spw snippet";
+  tuneBtn.title = "Tune pinch behavior, copy scale, control density, auto-still, and Spw snippet";
+
+  const foldBtn = document.createElement("button");
+  foldBtn.type = "button";
+  foldBtn.className = "still-fold-btn";
+  foldBtn.textContent = "‹";
+  foldBtn.setAttribute("aria-label", "Minimize studio bar");
+  foldBtn.setAttribute("aria-expanded", "true");
+  foldBtn.title = "Minimize or expand floating studio bar";
 
   const panel = document.createElement("div");
   panel.className = "still-tune";
@@ -210,6 +220,7 @@ export function mountCleanStill({
     mkRow("Copy", [copyDown, copyVal, copyUp]),
     mkRow("Controls", fitBtns),
     mkRow("Copy pinch", [textPinchBtn]),
+    mkRow("Auto still", [autoBtn]),
   );
 
   // 5. Optional Spw snippet strip for screenshot prompting & sharing
@@ -238,8 +249,19 @@ export function mountCleanStill({
     panel.append(snipRow);
   }
 
-  bar.append(panel, modeBtn, autoBtn, tuneBtn);
+  bar.append(panel, modeBtn, tuneBtn, foldBtn);
   document.body.append(bar);
+
+  function setCollapsed(next) {
+    collapsed = Boolean(next);
+    if (collapsed && tuneOpen) setTuneOpen(false);
+    bar.classList.toggle("collapsed", collapsed);
+    foldBtn.textContent = collapsed ? "⋯" : "‹";
+    foldBtn.setAttribute("aria-expanded", String(!collapsed));
+    foldBtn.setAttribute("aria-label", collapsed ? "Expand studio bar" : "Minimize studio bar");
+    foldBtn.title = collapsed ? "Expand Still & Tune controls" : "Minimize floating studio bar";
+    writeKey(COLLAPSED_KEY, collapsed ? "1" : "0", "0");
+  }
 
   function syncTune() {
     const pinchMode = readKey(PINCH_MODE_KEY, "scale");
@@ -251,6 +273,8 @@ export function mountCleanStill({
     const tp = readKey(TEXT_PINCH_KEY, "0") === "1";
     textPinchBtn.textContent = tp ? "on" : "off";
     textPinchBtn.setAttribute("aria-pressed", String(tp));
+    autoBtn.textContent = autoArmed ? "on" : "off";
+    autoBtn.setAttribute("aria-pressed", String(autoArmed));
     if (snippetCode && typeof getSnippet === "function") {
       const text = String(getSnippet() ?? "").trim();
       snippetCode.textContent = text || "(none)";
@@ -259,6 +283,7 @@ export function mountCleanStill({
 
   function setTuneOpen(open) {
     tuneOpen = Boolean(open);
+    if (tuneOpen && collapsed) setCollapsed(false);
     panel.hidden = !tuneOpen;
     tuneBtn.setAttribute("aria-expanded", String(tuneOpen));
     bar.classList.toggle("tuning", tuneOpen);
@@ -270,6 +295,7 @@ export function mountCleanStill({
     else root.removeAttribute("data-still");
     modeBtn.textContent = stillLabel(mode);
     modeBtn.setAttribute("aria-pressed", String(Boolean(mode)));
+    autoBtn.textContent = autoArmed ? "on" : "off";
     autoBtn.setAttribute("aria-pressed", String(autoArmed));
     if (mode && tuneOpen) setTuneOpen(false);
     onChange?.(mode);
@@ -354,6 +380,11 @@ export function mountCleanStill({
     setTuneOpen(!tuneOpen);
   });
 
+  foldBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setCollapsed(!collapsed);
+  });
+
   for (const type of ["pointermove", "pointerdown", "touchstart", "wheel", "focusin"]) {
     window.addEventListener(type, onActivity, { passive: true });
   }
@@ -383,6 +414,7 @@ export function mountCleanStill({
     onActivity(event);
   });
 
+  setCollapsed(collapsed);
   syncUi();
   scheduleIdle();
 
@@ -393,5 +425,6 @@ export function mountCleanStill({
     isAuto: () => autoArmed,
     setAuto,
     setTuneOpen,
+    setCollapsed,
   };
 }

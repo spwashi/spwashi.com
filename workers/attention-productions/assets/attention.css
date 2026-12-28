@@ -170,6 +170,12 @@ h1 { font-size: clamp(1.7rem, 4.2vw, 2.35rem); line-height: 0.95; letter-spacing
 /* The take: subject editor, prompt copy, expression scrub, and explicit action strip. */
 .take, .slip { min-width: 0; }
 .subject-rows { display: grid; gap: 0.5rem; }
+.try-disclosure { font: 0.76rem/1.35 var(--mono); }
+.try-disclosure > summary { list-style: none; display: inline-flex; align-items: center; gap: 0.35rem; color: var(--muted); cursor: pointer; user-select: none; padding: 0.15rem 0; }
+.try-disclosure > summary::-webkit-details-marker { display: none; }
+.try-disclosure > summary::after { content: "▾"; opacity: 0.7; }
+.try-disclosure[open] > summary::after { content: "▴"; }
+.try-disclosure[open] > .subject-choices { margin-top: 0.35rem; }
 .subject-bar, .subject-choices { display: flex; align-items: center; gap: 0.3rem; }
 .subject-choices { flex-wrap: wrap; gap: 0.35rem 0.7rem; font: 0.78rem/1.4 var(--mono); }
 .subject-choices .subject-label { margin-inline-end: -0.4rem; }

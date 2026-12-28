@@ -205,10 +205,13 @@ async function page(c, v) {
             <label class="subject-label" for="subject-input">subject</label>
             <input id="subject-input" class="subject-input" type="text" maxlength="80" value="${escapeHtml(shot.subject)}" placeholder="Describe the subject" autocomplete="off">
           </div>
-          <nav class="subject-choices" aria-label="Subject starting points">
-            <span class="subject-label">try</span>
-            ${v.SUBJECTS.map(({ label, subject }) => `<a href="${escapeHtml(c.addressOf({ ...shot, subject, layers: null }))}" data-subject="${escapeHtml(subject)}">${escapeHtml(label)}</a>`).join("")}
-          </nav>
+          <details class="try-disclosure">
+            <summary>try a subject</summary>
+            <nav class="subject-choices" aria-label="Subject starting points">
+              <span class="subject-label">try</span>
+              ${v.SUBJECTS.map(({ label, subject }) => `<a href="${escapeHtml(c.addressOf({ ...shot, subject, layers: null }))}" data-subject="${escapeHtml(subject)}">${escapeHtml(label)}</a>`).join("")}
+            </nav>
+          </details>
         </div>
         <nav class="ladders" aria-label="The words of the shot">
           ${ladders(c, v, shot)}

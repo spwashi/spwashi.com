@@ -75,6 +75,13 @@ body.composed[data-view="minimalist"] .slide-head .title { letter-spacing: -0.03
 .fold-print:empty { display: none; }
 .fold-print svg { width: 100%; height: 100%; display: block; }
 .fold-print[data-tiled="1"] { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); padding: 0; }
+.fold-disclosure { margin: 0 auto; border: 1px solid var(--faint); border-top: 0; background: var(--paper-lift); }
+.fold-disclosure > summary { list-style: none; display: flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.38rem 0.75rem; font: 500 0.64rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); cursor: pointer; user-select: none; }
+.fold-disclosure > summary::-webkit-details-marker { display: none; }
+.fold-disclosure > summary::after { content: "▾"; opacity: 0.65; }
+.fold-disclosure[open] > summary::after { content: "▴"; }
+.fold-disclosure > .fold-rail { border: 0; border-top: 1px solid var(--faint); }
+:root[data-still] .fold-disclosure { display: none; }
 .fold-rail { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.45rem 0.9rem; margin: 0 auto; padding: 0.5rem 0.85rem; border: 1px solid var(--faint); border-top: 0; background: var(--paper-lift); font: 500 0.66rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.09em; font-variant-numeric: tabular-nums; color: var(--muted); }
 .fold-rail label { display: inline-flex; align-items: center; gap: 0.42rem; }
 .fold-rail select { font: 500 0.74rem/1.2 var(--mono); text-transform: none; letter-spacing: 0; color: var(--ink); background: var(--ground); border: 1px solid var(--rule-soft); border-radius: 2px; padding: 0.28rem 0.48rem; min-height: 32px; font-variant-numeric: tabular-nums; cursor: pointer; }
