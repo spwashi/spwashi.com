@@ -2336,9 +2336,9 @@
       "line": "year[2026]{ january; april; september; december }<rooms>"
     },
     {
-      "id": "r-98d7b59a",
+      "id": "r-f7a1a631",
       "source": "routes",
-      "line": "!dispatch(dec_21){ crossings; lenses; seeds }<now>"
+      "line": "!dispatch(dec_28){ bench; field; strata }<now>"
     },
     {
       "id": "r-d9a760e5",
@@ -2346,9 +2346,9 @@
       "line": "(live)stream[tiktok]{ fan, subscriber }<door>"
     },
     {
-      "id": "r-db6dce4a",
+      "id": "r-05941050",
       "source": "routes",
-      "line": "^receipt(dec_21){ crossings; lenses }<close>"
+      "line": "^receipt(dec_28){ bench; field }<close>"
     },
     {
       "id": "r-6403f1e4",
