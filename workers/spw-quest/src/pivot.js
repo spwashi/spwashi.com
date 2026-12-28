@@ -13,6 +13,7 @@ import { masthead, QUEST_HEAD, questLayout } from "./page.js";
 
 import { readSpecimen } from "./specimen-reading.js";
 import { SPECIMENS, findSpecimens, nameOf, readQuery, specimenById, standsText, whereOf } from "./specimens.js";
+import { fillTypedHole, quietParse, readPairedShells, reverseShells } from "./workbench.js";
 
 /** The longest line the page takes; a pivot is one line, not a file. */
 export const PIVOT_LIMIT = 200;
@@ -103,10 +104,102 @@ export function lineFrom(slots, { sceneFirst = false, subjectLast = false, order
   return slots.join && slots.with ? `${left} ${slots.join.split(" ")[0]} ${slots.with}` : left;
 }
 
+const parsesClean = (text) => {
+  const result = quietParse(text);
+  return Boolean(result.success && !result.errors?.length && !result.completeness?.proseFallback && !(result.completeness?.holes?.length));
+};
+
+const peerName = (index, total) => (total === 2 ? (index === 0 ? "left branch" : "right branch") : `branch ${index + 1}`);
+const shellWrap = (shells) => `${shells.map((s) => s.open).join("")}…${[...shells].reverse().map((s) => s.close).join("")}`;
+
+/**
+ * Paired-shell turns (SQ10 + SQ12): when a line is a multi-peer shell sequence
+ * such as `<({[a]})>,{[(<&>)]}`, reverse individual or paired concentric shells
+ * in place and fill explicit typed holes (`<&>`) without ever dropping a peer.
+ */
+function pairedShellPivots(line) {
+  const parsed = quietParse(line);
+  if (!parsed.success || parsed.completeness?.proseFallback || parsed.ast?.expression?.type !== "Sequence") return null;
+  const seq = parsed.ast.expression;
+  const view = readPairedShells(seq);
+  if (view.peers.length < 2 || !view.peers.some((peer) => peer.shells.length >= 2)) return null;
+  const peerText = (peer) => line.slice(peer.span.start.offset, peer.span.end.offset);
+  const out = [];
+  const multiIndices = [];
+  for (let i = 0; i < view.peers.length; i += 1) {
+    const stack = view.peers[i];
+    if (stack.shells.length < 2) continue;
+    multiIndices.push(i);
+    const reversed = reverseShells(line, seq, i);
+    if (!reversed || flat(reversed.after) === flat(line) || !parsesClean(reversed.after)) continue;
+    const unchanged = view.peers.filter((_, j) => j !== i).map(peerText).join(", ");
+    const before = shellWrap(stack.shells);
+    const after = shellWrap([...stack.shells].reverse());
+    out.push({
+      slot: "join",
+      kind: "turn",
+      label: `reverse ${peerName(i, view.peers.length)} shells`,
+      line: reversed.after,
+      why: `${before} → ${after}; kept peer ${unchanged}`,
+      source: "",
+    });
+  }
+  if (multiIndices.length >= 2) {
+    let current = line;
+    let ok = true;
+    for (const index of multiIndices) {
+      const stepParse = quietParse(current);
+      if (!stepParse.success || stepParse.ast?.expression?.type !== "Sequence") { ok = false; break; }
+      const step = reverseShells(current, stepParse.ast.expression, index);
+      if (!step) { ok = false; break; }
+      current = step.after;
+    }
+    if (ok && flat(current) !== flat(line) && parsesClean(current)) {
+      out.push({
+        slot: "join",
+        kind: "turn",
+        label: multiIndices.length === 2 ? "reverse both branches" : "reverse all branches",
+        line: current,
+        why: "every concentric shell branch reversed in place; peers stay paired",
+        source: "",
+      });
+    }
+  }
+  // SQ12: offer Fill only on an explicitly typed `<&>` hole, keeping the donor peer intact.
+  for (let targetIndex = 0; targetIndex < view.peers.length; targetIndex += 1) {
+    const targetStack = view.peers[targetIndex];
+    const inner = targetStack.shells[targetStack.shells.length - 1];
+    if (!inner || inner.kind !== "capsule" || !targetStack.nucleus) continue;
+    const targetSpan = { start: targetStack.nucleus.span.start.offset, end: targetStack.nucleus.span.end.offset };
+    if (line.slice(targetSpan.start, targetSpan.end).trim() !== "&") continue;
+    for (let donorIndex = 0; donorIndex < view.peers.length; donorIndex += 1) {
+      if (donorIndex === targetIndex) continue;
+      const donorStack = view.peers[donorIndex];
+      if (!donorStack.nucleus) continue;
+      const donorSpan = { start: donorStack.nucleus.span.start.offset, end: donorStack.nucleus.span.end.offset };
+      const donorText = line.slice(donorSpan.start, donorSpan.end).trim();
+      if (!donorText || donorText === "&") continue;
+      const filled = fillTypedHole(line, { peerIndex: targetIndex, span: targetSpan }, { peerIndex: donorIndex, span: donorSpan });
+      if (!filled || flat(filled.after) === flat(line) || !parsesClean(filled.after)) continue;
+      out.push({
+        slot: "join",
+        kind: "fill",
+        label: `fill <&> in ${peerName(targetIndex, view.peers.length)} with ${donorText}`,
+        line: filled.after,
+        why: `span [${targetSpan.start}..${targetSpan.end}) ← ${donorText}; kept donor ${peerName(donorIndex, view.peers.length)}`,
+        source: "",
+      });
+    }
+  }
+  return out.length ? out : null;
+}
+
 /** Every pivot of a line, grouped by the slot it turns. */
 export function pivotsOf(line) {
   const reading = readSpecimen(line);
   if (reading.file) return [];
+  const paired = pairedShellPivots(line);
+  if (paired) return paired;
   const slots = { ...reading.slots };
   const shape = layoutOf(line, slots);
   const turn = (changes) => lineFrom({ ...slots, ...changes }, shape);
@@ -332,7 +425,7 @@ function slotHandles(reading, pivots, state) {
   const alts = {};
   for (const slot of GROUP_ORDER) {
     // The walls turn first, so a first tap on a part turns its pair (the < & > move); a swipe dials on through the rest.
-    const turns = [...pivots.filter((pivot) => pivot.slot === slot && pivot.kind === "walls"), ...pivots.filter((pivot) => pivot.slot === slot && ["swap", "turn", "mark"].includes(pivot.kind))];
+    const turns = [...pivots.filter((pivot) => pivot.slot === slot && pivot.kind === "walls"), ...pivots.filter((pivot) => pivot.slot === slot && ["swap", "turn", "mark", "fill"].includes(pivot.kind))];
     const drop = pivots.find((pivot) => pivot.slot === slot && pivot.kind === "drop");
     if (turns.length || drop) {
       alts[slot] = {
@@ -342,8 +435,8 @@ function slotHandles(reading, pivots, state) {
       };
     }
   }
-  const items = GROUP_ORDER.filter((slot) => reading.slots[slot]).map((slot) => {
-    const face = `<code>${escapeHtml(DELIMITED[slot](reading.slots[slot]))}</code><span class="says">${escapeHtml(SLOT_SAYS[slot] || slot)}</span>`;
+  const items = GROUP_ORDER.filter((slot) => reading.slots[slot] || (slot === "join" && turned.has("join"))).map((slot) => {
+    const face = `<code>${escapeHtml(reading.slots[slot] ? DELIMITED[slot](reading.slots[slot]) : state.line)}</code><span class="says">${escapeHtml(SLOT_SAYS[slot] || slot)}</span>`;
     return turned.has(slot) ? `<li><a href="#turn-${escapeHtml(slot)}" data-slot="${escapeHtml(slot)}">${face}</a></li>` : `<li><span>${face}</span></li>`;
   });
   if (!items.length) return "";
@@ -418,6 +511,8 @@ const GROUP_ORDER = Object.freeze(["charge", "subject", "mode", "body", "scope",
 
 /** One pair of walls around the subject operator: every part of a line is this form with something inside. */
 const BASE_FORM = "<&>";
+/** Two concentric shell branches paired across a comma, one holding an explicit `<&>` hole. */
+const PAIRED_FORM = "<({[a]})>,{[(<&>)]}";
 const STARTS = Object.freeze(["r-e6f488e3", "h-capsule", "h-induct_join", "r-e9dc9b1e", "h-probe", "r-755c824b"]);
 
 function form(state) {
@@ -446,7 +541,8 @@ export function pivotBody(state, lens = null, lensBar = "") {
 </section>${lensBar && !state.line ? `\n${lensBar}` : ""}`;
   if (!state.line) {
     const base = `<li class="base-form"><a href="${escapeHtml(pivotHref(BASE_FORM))}"><code>${readSpecimen(BASE_FORM).paint}</code></a> <span class="says">the base form: one pair of walls around &amp;, the subject. Tap the walls to turn them.</span></li>`;
-    const starts = [base, ...STARTS.map(specimenById).filter(Boolean).map((specimen) => `<li><a href="/pivot?s=${escapeHtml(specimen.id)}"><code>${specimen.reading.paint}</code></a></li>`)].join("\n    ");
+    const paired = `<li class="paired-form"><a href="${escapeHtml(pivotHref(PAIRED_FORM))}"><code>${readSpecimen(PAIRED_FORM).paint}</code></a> <span class="says">the paired turn: reverse either shell branch in place or fill the &lt;&amp;&gt; hole without losing a peer.</span></li>`;
+    const starts = [base, paired, ...STARTS.map(specimenById).filter(Boolean).map((specimen) => `<li><a href="/pivot?s=${escapeHtml(specimen.id)}"><code>${specimen.reading.paint}</code></a></li>`)].join("\n    ");
     return `${opening}
 <section class="band" aria-labelledby="starts-title">
   <h2 id="starts-title">Start from one of these</h2>

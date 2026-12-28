@@ -287,6 +287,44 @@ test('workbench 2600f46d reader keeps glued arrows, hyphenated boolean names, EO
   assert.equal(facts.anchors.length, 1);
 });
 
+test('paired-shell lines reverse each branch in place, fill explicit <&> holes, and never drop a peer (SQ10 + SQ12)', async () => {
+  const line = '<({[a]})>,{[(<&>)]}';
+  const pivots = pivotsOf(line);
+  assert.ok(pivots.length >= 4, 'offers left, right, both reversals and explicit hole fill');
+  // SQ10: no suggestion loses a peer.
+  for (const pivot of pivots) {
+    const parsed = parse(pivot.line, { eventPolicy: 'none' });
+    assert.equal(parsed.success, true, pivot.label);
+    assert.equal(parsed.ast.expression.type, 'Sequence', pivot.label);
+    assert.equal(readPairedShells(parsed.ast.expression).peers.length, 2, `preserves both peers: ${pivot.label}`);
+  }
+  const revLeft = pivots.find((p) => p.label === 'reverse left branch shells');
+  const revRight = pivots.find((p) => p.label === 'reverse right branch shells');
+  const revBoth = pivots.find((p) => p.label === 'reverse both branches');
+  const fillHole = pivots.find((p) => p.kind === 'fill');
+  assert.equal(revLeft?.line, '[{(<a>)}],{[(<&>)]}');
+  assert.equal(revRight?.line, '<({[a]})>,<([{&}])>');
+  assert.equal(revBoth?.line, '[{(<a>)}],<([{&}])>');
+  // Reversing left twice recovers exact source.
+  const backLeft = pivotsOf(revLeft.line).find((p) => p.label === 'reverse left branch shells');
+  assert.equal(backLeft?.line, line);
+  // Reversing right twice recovers exact source.
+  const backRight = pivotsOf(revRight.line).find((p) => p.label === 'reverse right branch shells');
+  assert.equal(backRight?.line, line);
+  // Both branches reversed keeps both peers intact.
+  assert.ok(revBoth && revBoth.line.startsWith('[{(<a>)}],'));
+  // SQ12: explicit fill replaces only the <&> hole with `a` and keeps the left donor intact.
+  assert.equal(fillHole?.line, '<({[a]})>,{[(<a>)]}');
+  // Non-hole paired shells do not offer fill.
+  assert.equal(pivotsOf('<({[a]})>,{[(<b>)]}').some((p) => p.kind === 'fill'), false);
+  // Worker HTML renders balanced paired-shell turn cards and preserves `&` in query links.
+  const html = await text(`/pivot?line=${encodeURIComponent(line)}`);
+  assertBalanced(html);
+  assert.match(html, /reverse left branch shells/);
+  assert.match(html, /fill &lt;&amp;&gt; in right branch with a/);
+  assert.match(html, /%3C%26%3E/, 'URLSearchParams encodes & so the hole survives navigation');
+});
+
 test('a line in the address of the served pivot page is read in the browser', async () => {
   const bare = await (await get('/pivot')).text();
   assert.match(bare, /import\("\/pivot\.js"\)/, 'the page served as a file asks for its reader');

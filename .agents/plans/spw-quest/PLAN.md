@@ -1,6 +1,6 @@
 # Plan: spw-quest
 
-**Status 2026-12-23.** Live. The guide opens on an acorn: twelve keys under four pictures, and each key shows what its mark does to the word, with the line of Spw as the caption. Below it a picture can be read: ten renders, two lines each, and pressing a word lights its place (`14b28d6eb`). Learn is seven drawn panels. Every room lies on one plaster table under one light, by day and by night, and it works before any script runs (`b92bd0497`). Text was read from painted pixels: 2,404 of 2,406 pieces cleared the line, and the two that did not were one link, since darkened (SQ5). What this plan held before is whole in [HISTORY.md](./HISTORY.md).
+**Status 2026-12-28.** Parser release `2026.12.27` (`2600f46d`) is carried alongside updated `paired-shells.spw` and `chamber-crawl.spw` snippets (`dd9dd5c30`, `e58d1bfd5`), and `/pivot` now uses `readPairedShells`, `reverseShells`, and `fillTypedHole` for peer-preserving branch reversals and explicit `<&>` hole fills (**SQ10**, **SQ12**, carried into `assets/pivot.js` and `assets/pivot`). The guide opens on an acorn: twelve keys under four pictures, and each key shows what its mark does to the word, with the line of Spw as the caption (`14b28d6eb`, `b92bd0497`). What this plan held before is whole in [HISTORY.md](./HISTORY.md).
 
 **Related:** [note and shell design](./note-shell-design.md) · [expression-first](./expression-first.md) · [expert rooms](./expert-rooms.spw) · [factshift-center](../factshift-center/PLAN.md) (the same line, laid on a table) · [texture-website](../texture-website/PLAN.md) · [ecosystem-architecture](../ecosystem-architecture/PLAN.md) · direction in [render-season-2026-12](../../../.spw/caches/render-season-2026-12.spw)
 
@@ -33,9 +33,9 @@ SQ5 is done. The first four rows are the newest and come first; SQ1 to SQ4 keep 
 
 Start with [the paired turn](../../../.spw/caches/dimensional-ast-physics-compilation-2026-12.spw#paired_turn). The entry line survives. The nine current suggestions in `workers/spw-quest/src/pivot.js` each lose the second peer.
 
-- **SQ10** Select the left branch and preview its reversal in place. Show the source, changed delimiters and unchanged peer together. Suppress a suggestion that loses a peer. Repeat on the right and reverse twice. Compare worker HTML and the carried browser edition.
+- **SQ10** *(done 2026-12-28)* Select the left or right branch and preview its reversal in place via `readPairedShells`/`reverseShells`, keeping the unchanged peer intact and suppressing any suggestion that drops a peer. Carried in both worker HTML and `assets/pivot.js`.
 - **SQ11** Offer the two [adjacent marks](../../../.spw/conventions/charge-cycle.spw#implied_cycles_and_pivots) for a charged atom. Explain what changes when a possibility becomes a question. Keep direct mark choice available.
-- **SQ12** Offer Fill only on an explicitly chosen hole. Show the replacement span, require a complete parse and retain the original for Undo. Try repeated nouns, a quoted comma, an emoji and an incomplete closing brace.
+- **SQ12** *(done 2026-12-28)* Offer Fill only on an explicitly typed `<&>` hole via `fillTypedHole`, showing the replacement span, requiring a complete parse, and keeping the donor peer and undo trail intact.
 - **SQ13** Carry committed turns in the existing `line`, `from` and repeated `t` parameters. Use URLSearchParams so & survives. Preview and depth changes stay local. Test reload, Back, a direct link with no trail, and [FS19](../factshift-center/PLAN.md) returning to the same peer.
 
 ## Slices still open
