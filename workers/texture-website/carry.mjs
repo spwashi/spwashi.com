@@ -81,7 +81,7 @@ A plate or sheet is shown in its scene (a wall, a floor running to the horizon, 
 
 It writes a Midjourney prompt (with --tile or an aspect ratio by format), the same prompt with its materials' images in front (--sref), a plain prompt for any model, a CSS background snippet, a Spw line, and direct links to frame the surface on attention.productions (the material and the light), arrange that same line on factshift.center (?spw=), or open it on spw.quest (/build?script=, which still reads the query). Its card takes the composition as .txt, .spw, .json, .md, or a square .svg that marks the day.
 
-Readings: /vocabulary.json (classes, materials, ladders, phrases, techniques, pivots, views), /{material}.png (a seamless 384px tile, open to any origin, to hand an image model as an image prompt or style reference), /{material}.txt (prompt starters with that image's address), /{material}.spw (the material as a line), /images.json (each image's hash).
+Readings: /vocabulary.json (classes, materials, ladders, phrases, techniques, pivots, views), /laws.json (the shared 9-mark relation law table for peer instruments), /{material}.png (a seamless 384px tile, open to any origin, to hand an image model as an image prompt or style reference), /{material}.txt (prompt starters with that image's address), /{material}.spw (the material as a line), /images.json (each image's hash).
 
 Classes: ${Object.keys(CLASSES).join(", ")}
 `;
@@ -203,6 +203,7 @@ function headersFile() {
   cache("/*-style.jpg", "public, max-age=86400", ["  Cross-Origin-Resource-Policy: cross-origin", "  Access-Control-Allow-Origin: *"]);
   cache("/fonts/*", "public, max-age=31536000, immutable", ["  Content-Type: font/woff2"]);
   cache("/vocabulary.json", "public, max-age=300", ["  Access-Control-Allow-Origin: *"]);
+  cache("/laws.json", "public, max-age=300", ["  Access-Control-Allow-Origin: *"]);
   cache("/sw.js", "no-cache");
   cache("/manifest.webmanifest", "public, max-age=300", ["  Content-Type: application/manifest+json; charset=UTF-8"]);
   cache("/favicon.svg", "public, max-age=86400", ["  Content-Type: image/svg+xml"]);
@@ -242,7 +243,7 @@ const MANIFEST = `${JSON.stringify({
  * cache named for their own hashes, so a deploy that leaves the images alone
  * leaves the kept copies alone; the page asks for all of them once it is idle.
  */
-const SHELL = ["/", "/folio-pattern.js", "/fonts.css", ...PEER_FONTS.map((f) => `/fonts/${f.file}`), "/texture.css", "/texture.js", "/daily.js", "/craft.js", "/study-library.js", "/studies.js", "/filters.js", "/shader.js", "/lib/near-word.js", ...SET_FILES.map((file) => `/${file}`), PINCH_TEXT, "/vocabulary.json", "/favicon.svg", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"];
+const SHELL = ["/", "/folio-pattern.js", "/fonts.css", ...PEER_FONTS.map((f) => `/fonts/${f.file}`), "/texture.css", "/texture.js", "/daily.js", "/craft.js", "/study-library.js", "/studies.js", "/filters.js", "/shader.js", "/lib/near-word.js", ...SET_FILES.map((file) => `/${file}`), PINCH_TEXT, "/vocabulary.json", "/laws.json", "/favicon.svg", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png"];
 
 function serviceWorker(version, picturesVersion) {
   return `// Written by workers/texture-website/carry.mjs. The day's picture is chosen in the page, so this shell opens it with no network.
@@ -338,12 +339,14 @@ self.addEventListener("message", (event) => {
 
 export async function carried() {
   const vocabulary = { site: "texture.website", note: "the science notes are drafts; parameters change between Midjourney versions, so each technique says where to check", classes: CLASSES, materials: MATERIALS.map((m) => ({ ...m, image: `/${m.slug}.png` })), tile: TILE, ladders: LADDERS, near: NEAR, palettes: PALETTES, lightFrom: LIGHT_FROM, phrases: PHRASES, formats: FORMATS, relations: RELATIONS, techniques: TECHNIQUES, styleRefs: STYLE_REFS, postures: POSTURES, pivots: PIVOTS, views: VIEWS };
+  const laws = { site: "texture.website", note: "shared 9-mark relation law table for peer instruments (factshift.center, spw.quest, attention.productions)", marks: Object.keys(RELATIONS).filter(Boolean), laws: Object.fromEntries(Object.entries(RELATIONS).filter(([mark]) => mark)), plain: RELATIONS[""] };
   const shared = await Promise.all([...SET_FILES, "near-word.js"].map(async (file) => [file === "near-word.js" ? `lib/${file}` : file, await readFile(path.join(HERE, "../lib", file), "utf8")]));
   return [
     ...MATERIALS.flatMap((m) => [[`${m.slug}.txt`, starter(m)], [`${m.slug}.spw`, line(m)]]),
     ...shared,
     ["fonts.css", `${peerFontFaces("/fonts/")}\n`],
     ["vocabulary.json", `${JSON.stringify(vocabulary, null, 2)}\n`],
+    ["laws.json", `${JSON.stringify(laws, null, 2)}\n`],
     ["studies.js", `// Generated from src/studies.js.\nexport const STUDY_INGREDIENTS = ${JSON.stringify(STUDIES.map((item) => ({ ...item, src: `/${item.id}-style.jpg` })), null, 2)};\n`],
     ["folio-pattern.js", await readFile(path.join(HERE, "../lib/folio-pattern.js"), "utf8")],
     ["index.html", PAGE],

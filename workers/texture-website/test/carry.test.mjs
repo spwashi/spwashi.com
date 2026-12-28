@@ -112,7 +112,12 @@ test('the page installs: a manifest, a home-screen mark, and a shell that keeps 
   }
   const sw = readFileSync(path.join(assets, 'sw.js'), 'utf8');
   assert.match(sw, /const CACHE = "texture-[0-9a-f]{12}";/);
-  assert.ok(sw.includes('"/vocabulary.json"') && sw.includes('"/daily.js"') && sw.includes('"/texture.js"'));
+  assert.ok(sw.includes('"/vocabulary.json"') && sw.includes('"/laws.json"') && sw.includes('"/daily.js"') && sw.includes('"/texture.js"'));
+  const laws = JSON.parse(readFileSync(path.join(assets, 'laws.json'), 'utf8'));
+  assert.equal(laws.marks.join(''), '.^*~=@?!%');
+  assert.deepEqual(laws.plain, RELATIONS['']);
+  for (const mark of laws.marks) assert.deepEqual(laws.laws[mark], RELATIONS[mark], `laws.json matches RELATIONS[${mark}]`);
+  assert.match(readFileSync(path.join(assets, '_headers'), 'utf8'), /^\/laws\.json\n  Cache-Control: public, max-age=300\n  Access-Control-Allow-Origin: \*$/m);
   assert.match(readFileSync(path.join(assets, 'texture.js'), 'utf8'), /serviceWorker\.register\("\/sw\.js"\)/);
   assert.match(readFileSync(path.join(assets, '_headers'), 'utf8'), /^\/sw\.js\n  Cache-Control: no-cache$/m);
 });

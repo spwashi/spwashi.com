@@ -27,6 +27,6 @@ A plate or sheet is shown in its scene (a wall, a floor running to the horizon, 
 
 It writes a Midjourney prompt (with --tile or an aspect ratio by format), the same prompt with its materials' images in front (--sref), a plain prompt for any model, a CSS background snippet, a Spw line, and direct links to frame the surface on attention.productions (the material and the light), arrange that same line on factshift.center (?spw=), or open it on spw.quest (/build?script=, which still reads the query). Its card takes the composition as .txt, .spw, .json, .md, or a square .svg that marks the day.
 
-Readings: /vocabulary.json (classes, materials, ladders, phrases, techniques, pivots, views), /{material}.png (a seamless 384px tile, open to any origin, to hand an image model as an image prompt or style reference), /{material}.txt (prompt starters with that image's address), /{material}.spw (the material as a line), /images.json (each image's hash).
+Readings: /vocabulary.json (classes, materials, ladders, phrases, techniques, pivots, views), /laws.json (the shared 9-mark relation law table for peer instruments), /{material}.png (a seamless 384px tile, open to any origin, to hand an image model as an image prompt or style reference), /{material}.txt (prompt starters with that image's address), /{material}.spw (the material as a line), /images.json (each image's hash).
 
 Classes: paper, textile, stone, wood, metal, glass, ceramic, pigment, polymer, organic, phenomenon

@@ -34,6 +34,10 @@
   Cache-Control: public, max-age=300
   Access-Control-Allow-Origin: *
 
+/laws.json
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+
 /sw.js
   Cache-Control: no-cache
 
