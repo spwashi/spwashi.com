@@ -92,11 +92,11 @@ Changed on 2026-12-23. The rest of the grammar is as [HISTORY.md](./HISTORY.md#g
 
 ```text
 pins 2026-12-28 (app hashes resolve in workers/factshift-center/app; HISTORY.md has the earlier ones)
-live, carried  460f391  recentered optical instrument: reader 2026.12.27 (6138bec), bench + oxblood bezel +
+live, carried  bbcde28  recentered optical instrument: reader 2026.12.27 (6138bec), bench + oxblood bezel +
                         round discs + veil (eed4d36), look-tray detour demotion (278a13d), Node 23.1 harness (0365a0c),
-                        octave pinch scale/jump separation (460f391)
+                        octave pinch scale/jump separation (460f391), interpretive d3 Document Field (bbcde28)
 before it      6fb58b8  raked lines & tables detour (3c634b2..6fb58b8; earlier 1ccdfdf..0784b57 in HISTORY.md)
-local only     460f391  (unpushed in workers/factshift-center/app until creator asks)
+local only     bbcde28  (unpushed in workers/factshift-center/app until creator asks)
 app reader     src/js/vendor/spw-reader, release 2026.12.27 (2600f46d)
 ```
 
