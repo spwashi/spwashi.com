@@ -210,7 +210,7 @@ export function promptOf(shot) {
     surfaceOf(shot),
     shot.process ? SURFACE_PHRASES.process[shot.process] : "",
     shot.palette ? SURFACE_PHRASES.palette[shot.palette] : "",
-    "cinematic film still",
+    shot.material || shot.process || shot.palette ? "" : "cinematic film still",
   ].filter(Boolean).join(", ");
   const ref = shot.sref ? STYLE_REFS[shot.sref] : null;
   const srefList = [];

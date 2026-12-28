@@ -71,7 +71,9 @@ test('a hostile path is words, an unknown word is the day\'s, and an unlisted ma
 test('the prompt is film language with Midjourney\'s parameters, and the plain prompt has none', () => {
   const shot = readShot('/a-laminated-folio', '?shot=close-up&lens=85mm&light=lamplight&from=left&move=still&ratio=scope&focus=left-third&material=vellum&tempo=1.5', DAY);
   const { midjourney, plain } = promptOf(shot);
-  assert.equal(plain, 'close-up shot of a laminated folio, subject on the left third, 85mm lens, shallow depth of field, warm practical lamplight, key light from the left, vellum surfaces, cinematic film still');
+  assert.equal(plain, 'close-up shot of a laminated folio, subject on the left third, 85mm lens, shallow depth of field, warm practical lamplight, key light from the left, vellum surfaces');
+  const bare = readShot('/a-laminated-folio', '?shot=close-up&lens=85mm&light=lamplight&from=left&move=still&ratio=scope&focus=left-third', DAY);
+  assert.match(promptOf(bare).plain, /cinematic film still$/);
   assert.equal(midjourney, `${plain} --ar 239:100 --sref https://texture.website/vellum.png --sw 250 --no text, letters, logo, watermark`);
   assert.doesNotMatch(plain, /--/);
   // Superliminal posture, curated style reference, and Midjourney v8.2/raw/seed flags roundtrip through the address.

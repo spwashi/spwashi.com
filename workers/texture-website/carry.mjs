@@ -147,7 +147,7 @@ const PAGE = `<!doctype html>
         <label>Cut<select name="pattern"><option value="">Plain</option></select></label>
         <label>Repeats<select name="order"></select></label>
         <label>Contours<select name="depth"></select></label>
-        <button type="button" class="fold-next">Vary seed</button>
+        <button type="button" class="fold-next" title="Another seed">seed</button>
       </div>
       <div class="shader-console" aria-label="Midjourney study ingredients and optical gradients" hidden></div>
       <div class="still-context" aria-label="Active composition context"></div>

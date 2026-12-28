@@ -12,13 +12,13 @@
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --serif: "Newsreader", "Iowan Old Style", Charter, Georgia, serif;
   --sans: Inter, "Helvetica Neue", Helvetica, system-ui, sans-serif;
-  --mode-dur: 220ms;
+  --mode-dur: 140ms;
   --mode-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   color-scheme: light dark;
 }
-body[data-view="minimalist"] { --mode-dur: 340ms; --mode-ease: cubic-bezier(0.22, 0.61, 0.36, 1); }
+body[data-view="minimalist"] { --mode-dur: 180ms; --mode-ease: cubic-bezier(0.32, 0, 0, 1); }
 body[data-view="prompt-engineer"] { --mode-dur: 120ms; --mode-ease: cubic-bezier(0.32, 0, 0, 1); }
-body[data-view="story-designer"] { --mode-dur: 300ms; --mode-ease: cubic-bezier(0.4, 0, 0.2, 1); }
+body[data-view="story-designer"] { --mode-dur: 160ms; --mode-ease: cubic-bezier(0.32, 0, 0, 1); }
 @media (prefers-reduced-motion: reduce) {
   :root, body[data-view] { --mode-dur: 0ms; }
 }

@@ -117,6 +117,23 @@ function surfaceSelect(shot) {
 }
 
 /** Each ladder as a row of links; each link is the address of the shot with that word. */
+const RISING = [
+  ["gold-leaf", "gold leaf"],
+  ["kintsugi", "kintsugi"],
+  ["ink-bloom", "ink"],
+  ["watercolour-wash", "wash"],
+  ["chalk-pastel", "pastel"],
+];
+
+function risingLine(c, shot) {
+  const links = RISING.map(([slug, label]) => {
+    const material = TEXTURE_MATERIALS.find((item) => item.slug === slug);
+    if (!material) return "";
+    return `<a href="${escapeHtml(c.addressOf({ ...shot, material }))}">${escapeHtml(label)}</a>`;
+  }).filter(Boolean);
+  return links.length ? `<p class="ladder-note">rising ${links.join(" · ")}</p>` : "";
+}
+
 function ladders(c, v, shot) {
   const row = (key, words, label = key, note = "") => `<div class="ladder" data-key="${key}"><span class="key">${escapeHtml(label)}</span>${words.map(([word, value, href]) => `<a href="${escapeHtml(href)}" data-word="${escapeHtml(value)}"${value === (key === "material" ? shot.material?.slug ?? "" : shot[key] ?? "") ? ' aria-current="true"' : ""}>${escapeHtml(word)}</a>`).join("")}</div>${note ? `<div class="ladder-note">${note}</div>` : ""}`;
   const rows = Object.entries(v.LADDERS).map(([key, words]) => row(key, words.map((word) => [word, word, c.addressOf({ ...shot, [key]: word })])));
@@ -196,12 +213,13 @@ async function page(c, v) {
         <nav class="ladders" aria-label="The words of the shot">
           ${ladders(c, v, shot)}
         </nav>
+        ${risingLine(c, shot)}
       </div>
       <div class="take">
         <div class="slip">
           <p class="prompt"><code id="prompt">${escapeHtml(midjourney)}</code></p>
           <div class="expr" id="expr">${c.expressionHtml(shot)}</div>
-          <button type="button" class="dock-toggle" id="dock-toggle" aria-expanded="false" aria-controls="mj-dock">style, posture, flags <span class="dock-now" id="dock-now">auto · plain</span></button>
+          <button type="button" class="dock-toggle" id="dock-toggle" aria-expanded="false" aria-controls="mj-dock">look <span class="dock-now" id="dock-now">auto · plain</span></button>
           <div class="mj-dock" id="mj-dock" aria-label="Style references, optical postures, and Midjourney flags">
             <div class="mj-row" role="group" aria-label="Style references">
               <span class="act-label">sref</span>
@@ -224,10 +242,10 @@ async function page(c, v) {
           </div>
           <div class="slip-actions">
             <div class="act-group" role="group" aria-labelledby="act-copy"><span class="act-label" id="act-copy">copy</span>
-              <button type="button" id="copy-mj">Midjourney</button>
-              <button type="button" id="copy-plain">Plain</button>
-              <button type="button" id="copy-spw">Spw</button>
-              <button type="button" id="copy-sref" title="Copy --sref parameter">sref</button>
+              <button type="button" id="copy-mj" title="Copy the Midjourney prompt">MJ</button>
+              <button type="button" id="copy-plain" title="Copy the sentence">plain</button>
+              <button type="button" id="copy-spw" title="Copy the Spw">Spw</button>
+              <button type="button" id="copy-sref" title="Copy --sref">sref</button>
             </div>
             <div class="act-group" role="group" aria-labelledby="act-shot"><span class="act-label" id="act-shot">shot</span>
               <button type="button" id="undo-shot" aria-keyshortcuts="Meta+Z Control+Z" title="The shot before this one (⌘Z)" disabled>↶ undo</button>
@@ -236,11 +254,11 @@ async function page(c, v) {
               <button type="button" id="today-shot" title="The day's own words, keeping the subject and the surface">today</button>
             </div>
             <div class="act-group act-out" role="group" aria-labelledby="act-open"><span class="act-label" id="act-open">open</span>
-              <a class="action-link" id="beat-canvas" href="${escapeHtml(c.beatHrefOf(shot))}">3-shot beat ↗</a>
+              <a class="action-link" id="beat-canvas" href="${escapeHtml(c.beatHrefOf(shot))}" title="Three shots, one beat">beat ↗</a>
             </div>
           </div>
         </div>
-        <details class="more"><summary>Plain</summary><p><code id="plain">${escapeHtml(plain)}</code></p></details>
+        <details class="more"><summary>plain</summary><p><code id="plain">${escapeHtml(plain)}</code></p></details>
         <div class="takes" id="takes" aria-label="Recent takes" hidden></div>
       </div>
     </section>

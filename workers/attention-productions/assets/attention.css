@@ -89,7 +89,7 @@ h1 { font-size: clamp(1.7rem, 4.2vw, 2.35rem); line-height: 0.95; letter-spacing
   background: var(--well);
   cursor: crosshair;
   touch-action: manipulation;
-  transition: --key 0.9s ease, --fill 0.9s ease, --second 0.9s ease;
+  transition: --key 160ms var(--ease-mechanical, cubic-bezier(0.32, 0, 0, 1)), --fill 160ms var(--ease-mechanical, cubic-bezier(0.32, 0, 0, 1)), --second 160ms var(--ease-mechanical, cubic-bezier(0.32, 0, 0, 1));
 }
 .viewfinder:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
 .viewfinder .ground { fill: var(--well); }
@@ -104,16 +104,16 @@ h1 { font-size: clamp(1.7rem, 4.2vw, 2.35rem); line-height: 0.95; letter-spacing
 .sheet[data-depth="3"] rect { fill: color-mix(in srgb, var(--key) 13%, transparent); }
 .sheet[data-depth="0"] rect { fill: color-mix(in srgb, var(--second) 15%, transparent); }
 .sheet.subject > rect:first-child { fill: color-mix(in srgb, var(--key) 30%, transparent); stroke-opacity: 0.85; }
-.surface { fill: url(#surface); opacity: 0; transition: opacity 0.6s ease; }
+.surface { fill: url(#surface); opacity: 0; transition: opacity 160ms var(--ease-mechanical, cubic-bezier(0.32, 0, 0, 1)); }
 .viewfinder[data-surface] .surface { opacity: 0.6; }
 .point { fill: var(--key); filter: drop-shadow(0 0 5px var(--key)); }
 .b1 { filter: url(#b1); }
 .b2 { filter: url(#b2); }
 .b3 { filter: url(#b3); }
-.bokeh ellipse { fill: var(--key); opacity: 0.3; transition: opacity 0.6s ease; }
+.bokeh ellipse { fill: var(--key); opacity: 0.3; transition: opacity 160ms var(--ease-mechanical, cubic-bezier(0.32, 0, 0, 1)); }
 .bokeh ellipse:nth-child(even) { fill: var(--second); }
 .bokeh .off { opacity: 0; }
-.flare { stroke: var(--second); stroke-width: 2; opacity: 0.55; transition: opacity 0.6s ease; }
+.flare { stroke: var(--second); stroke-width: 2; opacity: 0.55; transition: opacity 160ms var(--ease-mechanical, cubic-bezier(0.32, 0, 0, 1)); }
 .flare.off { opacity: 0; }
 .streaks line { stroke: color-mix(in srgb, var(--key) 70%, #fff); stroke-width: 1.5; stroke-linecap: round; opacity: 0; }
 .grain { filter: url(#grain); opacity: 0.08; mix-blend-mode: overlay; pointer-events: none; }
@@ -131,7 +131,7 @@ h1 { font-size: clamp(1.7rem, 4.2vw, 2.35rem); line-height: 0.95; letter-spacing
 .viewfinder.dragging, .viewfinder.dragging .ring, .viewfinder.dragging .handle { cursor: grabbing; }
 /* What a hand can take hold of around a handle: a disc of one size on the screen, however small the drawing is. */
 .viewfinder .reach { fill: none; stroke: transparent; stroke-width: 0; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: none; cursor: grab; touch-action: none; }
-.lamp .knob { fill: var(--key); stroke: var(--well); stroke-width: 3; filter: drop-shadow(0 0 8px var(--key)); transition: fill 0.9s ease; }
+.lamp .knob { fill: var(--key); stroke: var(--well); stroke-width: 3; filter: drop-shadow(0 0 8px var(--key)); transition: fill 160ms var(--ease-mechanical, cubic-bezier(0.32, 0, 0, 1)); }
 .lamp path { stroke: var(--key); stroke-width: 2.5; stroke-linecap: round; }
 .beat .knob { fill: var(--lime); stroke: var(--well); stroke-width: 3; }
 .handle:focus-visible { outline: none; }
@@ -338,8 +338,8 @@ footer a { text-decoration: none; }
 footer a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* The viewfinder keeps its light's easing as it takes the set's pinch (pinch.css). */
-.viewfinder.pinchable { touch-action: pan-x pan-y; transition: --key 0.9s ease, --fill 0.9s ease, --second 0.9s ease, scale 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
-.viewfinder.pinchable[data-pinching] { transition: --key 0.9s ease, --fill 0.9s ease, --second 0.9s ease; }
+.viewfinder.pinchable { touch-action: pan-x pan-y; transition: --key 160ms var(--ease-mechanical, cubic-bezier(0.32, 0, 0, 1)), --fill 160ms var(--ease-mechanical, cubic-bezier(0.32, 0, 0, 1)), --second 160ms var(--ease-mechanical, cubic-bezier(0.32, 0, 0, 1)), scale 180ms cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+.viewfinder.pinchable[data-pinching] { transition: --key 160ms var(--ease-mechanical, cubic-bezier(0.32, 0, 0, 1)), --fill 160ms var(--ease-mechanical, cubic-bezier(0.32, 0, 0, 1)), --second 160ms var(--ease-mechanical, cubic-bezier(0.32, 0, 0, 1)); }
 
 /* Clean still capture (clean-still.js): strip unselected options and drag chrome for prompt-ready screenshots. */
 :root[data-still] .head,

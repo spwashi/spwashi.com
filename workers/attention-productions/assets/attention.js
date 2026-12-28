@@ -380,16 +380,16 @@ async function copyWithReceipt(button, text) {
   button.dataset.label = original;
   try {
     await navigator.clipboard.writeText(text);
-    button.textContent = "Copied";
+    button.textContent = "copied";
   } catch {
-    button.textContent = "Select prompt";
+    button.textContent = "select";
   }
   button.dataset.copied = "";
   clearTimeout(button._copyTimer);
   button._copyTimer = setTimeout(() => {
     button.textContent = original;
     delete button.dataset.copied;
-  }, 1400);
+  }, 640);
 }
 
 /**

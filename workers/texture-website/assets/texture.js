@@ -852,7 +852,7 @@ function drawPanel(vocab, state, onStep, onCycleView, onParam, stageGl, onPair) 
     ]) : "";
     const refInput = node("input", { type: "text", class: "reference-input", placeholder: "Paste a URL, style code or Midjourney prompt", value: state.params.srefCustom ?? "", "aria-label": "Public Midjourney image URL, style code or prompt" });
     const refStatus = node("span", { class: "dock-note", role: "status" }, ["Use a public HTTPS image or a numeric style code. External references appear in the prompt, not the preview."]);
-    const refForm = node("form", { class: "reference-form" }, [refInput, node("button", { type: "submit" }, ["use reference"]), refStatus]);
+    const refForm = node("form", { class: "reference-form" }, [refInput, node("button", { type: "submit", title: "Use this reference" }, ["use"]), refStatus]);
     refForm.addEventListener("submit", (event) => {
       event.preventDefault();
       const changes = parseMidjourneyInput(refInput.value);
@@ -879,8 +879,8 @@ function drawPanel(vocab, state, onStep, onCycleView, onParam, stageGl, onPair) 
   }, [document.body.classList.contains("studio-open") ? "picture" : "studio"]);
   actions.hidden = false;
   actions.replaceChildren(
-    copyButton("copy Midjourney", midjourney),
-    ...(srefFlag ? [copyButton("copy --sref", srefFlag)] : []),
+    copyButton("MJ", midjourney, "Copy the Midjourney prompt"),
+    ...(srefFlag ? [copyButton("sref", srefFlag, "Copy --sref")] : []),
     studio,
   );
 }
@@ -1050,11 +1050,11 @@ function applyPivot(vocab, state, url, p) {
 /* ── the card: one composition across its modes ──────────────── */
 
 /** A button that copies, and says so for a moment. */
-function copyButton(label, text) {
-  const button = node("button", { type: "button", class: "action" }, [label]);
+function copyButton(label, text, title = "") {
+  const button = node("button", { type: "button", class: "action", ...(title ? { title } : {}) }, [label]);
   button.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(text); button.textContent = "copied"; } catch { button.textContent = "select it"; }
-    setTimeout(() => { button.textContent = label; }, 1400);
+    try { await navigator.clipboard.writeText(text); button.textContent = "copied"; } catch { button.textContent = "select"; }
+    setTimeout(() => { button.textContent = label; }, 640);
   });
   return button;
 }
@@ -1413,21 +1413,21 @@ function drawCard(vocab, state, url, address, onStep, onCycleView, onCommit) {
     ]),
     ...drawStyleCard(vocab, state, url, address, name, onCommit),
     node("div", { class: "card-actions" }, [
-      copyButton("midjourney", midjourney),
-      ...(images.length ? [copyButton("midjourney + images", prompts(vocab, state, images).midjourney)] : []),
-      copyButton("prompt", plain), copyButton("spw", line),
-      ...(cssSnippet ? [copyButton("css", cssSnippet)] : []),
-      copyButton("link", address),
+      copyButton("MJ", midjourney, "Copy the Midjourney prompt"),
+      ...(images.length ? [copyButton("MJ+img", prompts(vocab, state, images).midjourney, "Copy the prompt with image urls")] : []),
+      copyButton("prompt", plain, "Copy the sentence"), copyButton("spw", line, "Copy the Spw"),
+      ...(cssSnippet ? [copyButton("css", cssSnippet, "Copy the CSS")] : []),
+      copyButton("link", address, "Copy the address"),
     ]),
     node("div", { class: "card-doors" }, [
       node("span", { class: "key" }, ["open in"]),
-      node("a", { href: shotHref, title: "Carry the material and supported light, wear, process and palette into a shot" }, ["attention.productions (frame shot) ↗"]),
-      node("a", { href: canvasHref }, ["factshift.center (canvas) ↗"]),
-      node("a", { href: questHref }, ["spw.quest (build) ↗"]),
+      node("a", { href: shotHref, title: "Frame this material as a shot" }, ["attention ↗"]),
+      node("a", { href: canvasHref, title: "Open on the canvas" }, ["factshift ↗"]),
+      node("a", { href: questHref, title: "Open in the builder" }, ["quest ↗"]),
     ]),
     node("p", { class: "card-address" }, ["A shot carries the material and supported light, wear, process and palette. Your return link keeps the texture address; local images stay in this browser."]),
     images.length ? node("div", { class: "images" }, [node("span", { class: "key" }, ["images"]), ...state.layers.filter(({ material }) => material.cls).map(({ material }) =>
-      node("span", { class: "image-link" }, [node("img", { src: `/${material.slug}.png`, alt: "", width: 40, height: 40 }), node("a", { href: `/${material.slug}.png` }, [material.word]), copyButton("copy image link", imageOf(material))]))]) : "",
+      node("span", { class: "image-link" }, [node("img", { src: `/${material.slug}.png`, alt: "", width: 40, height: 40 }), node("a", { href: `/${material.slug}.png` }, [material.word]), copyButton("img", imageOf(material), "Copy the image link")]))]) : "",
     node("footer", { class: "card-foot" }, [
       node("div", { class: "take" }, [node("span", { class: "key" }, ["take it as"]), takeAs("txt", name, `${plain}\n\n${midjourney}\n`, "text/plain"), takeAs("spw", name, spwFile, "text/plain"), takeAs("json", name, json, "application/json"), takeAs("md", name, md, "text/markdown"), takeAs("svg", `${name}-${state.day}`, styleCardSvg(vocab, state, address), "image/svg+xml")]),
       node("div", { class: "readings" }, [node("span", { class: "key" }, ["each material"]), ...state.layers.filter(({ material }) => material.cls).map(({ material }) => node("span", { class: "reading" }, [material.word, " ", node("a", { href: `/${material.slug}.png` }, [".png"]), " ", node("a", { href: `/${material.slug}.txt` }, [".txt"]), " ", node("a", { href: `/${material.slug}.spw` }, [".spw"])]))]),
