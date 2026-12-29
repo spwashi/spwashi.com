@@ -310,3 +310,14 @@ test('canonical operator aliases match operator-detection.js and heal split kin 
   assert.deepEqual(gObject.kin.map((k) => k.germId), ['region/d-integration@pocket']);
   assert.ok(gObject.kin[0].shared.includes('operator:integration'));
 });
+
+test('a germ preserves authored choices in reading order for the next design', () => {
+  const destinations = [
+    { operator: 'probe', label: 'Try a review', href: '/about/work/#team-memory' },
+    { operator: 'action', label: 'Request a quote', href: '/contact/#fastest-routes' },
+  ];
+  const [germ] = buildGerms([still({ germContext: { destinations } })]);
+  assert.deepEqual(germ.subject.destinations, [{ ...destinations[0], operator: 'wonder' }, destinations[1]]);
+  assert.match(germ.prompts.connect, /Try a review → .*team-memory.*Request a quote → .*fastest-routes/);
+  assert.deepEqual(buildGerms([still()])[0].subject.destinations, []);
+});

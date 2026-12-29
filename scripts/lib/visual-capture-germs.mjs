@@ -196,6 +196,19 @@ export const GERM_CONTEXT_READ_EXPRESSION = `async function readGermContext(el, 
     : null;
   return {
     ancestry,
+    // Copy belongs to this host. Reference the authored unit without copying
+    // its prose or inheriting another region's personal context.
+    copyUnit: servedTwin?.getAttribute('data-spw-copy-unit') || null,
+    // Keep the first few local choices in reading order, before runtime decoration.
+    destinations: servedTwin ? [...servedTwin.querySelectorAll('a[href]')]
+      .filter((link) => !link.closest('[hidden]'))
+      .map((link) => ({
+        operator: link.getAttribute('data-spw-operator'),
+        href: link.getAttribute('href'),
+        label: (link.getAttribute('aria-label') || link.textContent).trim().replace(/\\s+/g, ' ').slice(0, 120),
+      }))
+      .filter(({ href }) => /^(?:#.|\\/(?!\\/))/.test(href) && !href.includes('?'))
+      .slice(0, 8) : [],
     authoredLine,
     within,
     holds,
@@ -284,6 +297,10 @@ function subjectOf(capture = {}) {
     chapter: capture.chapter || null,
     liminality: capture.liminality || null,
     expression: capture.componentExpression || null,
+    copyUnit: context.copyUnit || null,
+    destinations: (context.destinations || []).map((link) => ({
+      ...link, operator: canonicalOperatorType(link.operator),
+    })),
     // A read's answer stands, even when it found no line; only a pack read
     // before germs falls back to the live attribute, which scripts may have written.
     authoredLine: capture.germContext
@@ -439,6 +456,9 @@ export function germPrompts(germ) {
     germ.holds.length ? `It holds ${itemList(germ.holds.map((h) => h.label))}.` : null,
     germ.kin.length
       ? `Its kin: ${itemList(germ.kin.map((k) => `${k.label} (${k.shared.join(', ')})`), 3)}.`
+      : null,
+    subject.destinations?.length
+      ? 'Keep these paths usable: ' + subject.destinations.map(({ label, href }) => label + ' → ' + href).join(' · ')
       : null,
     'Design a variation where those relationships still read at a glance.',
   ].filter(Boolean).join(' ');

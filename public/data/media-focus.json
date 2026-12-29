@@ -53,7 +53,7 @@
       "operator": "*",
       "title": "Signal register",
       "summary": "A few warm routes gather near the surface: one for the week, one for the day, and a handful of useful handles.",
-      "href": "/about/website/#publishing-register",
+      "href": "/about/website/publishing/#publishing-register",
       "cta": "Follow the signal"
     },
     "saturday": {
@@ -115,7 +115,7 @@
       "operator": "$",
       "title": "Attention has handles",
       "summary": "A frame can invite inspection without grabbing the whole room by the collar.",
-      "href": "/about/website/#machine-register",
+      "href": "/about/website/machine/#machine-register",
       "tag": "attention"
     },
     {

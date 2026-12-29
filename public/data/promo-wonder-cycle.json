@@ -56,7 +56,7 @@
         "@"
       ],
       "title": "Ask about a laminated folio",
-      "summary": "Choose a scan or bring a character, place, or motif. New, legacy, and integrated folios have guide prices around $8–$14.",
+      "summary": "Choose a scan or bring a character, place, or motif. Working sheets are about $8–$14. A print or a show original is quoted with the piece.",
       "href": "/design/folios/#collect-a-folio",
       "cta": "Explore the folios",
       "why": "I’ll confirm the piece, price, and shipping in my reply.",
@@ -65,8 +65,8 @@
       "promotion": {
         "kind": "release",
         "audience": "readers, players, and collectors interested in the worktable",
-        "offer": "Ask about a laminated folio with working guide prices around $8–$14",
-        "proof": "The folio shelf shows scans and offers a request card for individual pieces.",
+        "offer": "Ask about a laminated folio. Working sheets are about $8–$14. A print or a show original is quoted with the piece.",
+        "proof": "The shelf names a working sheet, a print, a show original, and a custom collage, and offers a request card.",
         "objection": "Availability, exact price, and shipping are confirmed before an order.",
         "urgency": "The shelf is open to browse and discuss.",
         "tone": "clear",
@@ -247,7 +247,7 @@
           "@"
         ],
         "title": "Ask about a laminated folio",
-        "summary": "Choose a scan or bring a motif. New, legacy, and integrated pieces have working guide prices around $8–$14.",
+        "summary": "Choose a scan or bring a motif. Working sheets are about $8–$14. A print or a show original is quoted with the piece.",
         "href": "/design/folios/#collect-a-folio",
         "cta": "Explore the folios",
         "why": "I’ll confirm the piece, availability, price, and shipping before an order.",

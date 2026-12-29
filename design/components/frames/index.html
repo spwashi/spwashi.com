@@ -1,0 +1,333 @@
+<spw-page
+    title="Spwashi • Frames, hooks, and chips"
+    description="Frames, hooks, and chips. Dense Cards, Disclosure, and Sponsor Slots, Frame Internals, Hook Region Anatomy, Chips &amp; Strips."
+    canonical="https://spwashi.com/design/components/frames/"
+    og_title="Frames, hooks, and chips"
+    og_description="Frames, hooks, and chips. Dense Cards, Disclosure, and Sponsor Slots, Frame Internals, Hook Region Anatomy, Chips &amp; Strips."
+
+
+    breadcrumb_label="Frames"
+    header_current="Frames"
+    header_current_href="/design/components/frames/"
+    header_indicator="components"
+    surface="website"
+    page_family="spec"
+    page_role="design-reference"
+    page_modes="reading inspect compare design"
+    wonder="projection orientation locality"
+    route_family="editorial design systems"
+    features="operators navigator console themes field-guide inspectability promptability"
+    related_routes="/design/components/|/design/components/regions/|/design/components/frames/|/design/components/lenses/|/design/components/playground/|/design/components/recipes/"
+    stylesheet_mode="scoped"
+    layout="wide"
+></spw-page>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <spw-site-head></spw-site-head>
+    <link rel="stylesheet" href="/public/css/routes/regional-remixes.css">
+    <style>@import url("/public/css/effects/texture-slice.css") layer(effects);</style>
+    <link rel="stylesheet" href="/public/css/routes/region-library.css">
+</head>
+<body
+    data-spw-surface="website"
+    data-spw-stylesheet-mode="scoped"
+    data-spw-features="operators navigator console themes field-guide inspectability promptability"
+    data-spw-route-family="editorial design systems"
+    data-spw-context="analysis"
+    data-spw-wonder="projection orientation locality"
+    data-spw-page-family="spec"
+    data-spw-page-modes="reading inspect compare design"
+    data-spw-page-seed="page_design_components_index_html_frames"
+    data-spw-page-role="design-reference"
+    data-spw-layout="wide"
+    data-spw-related-routes="/design/components/|/design/components/regions/|/design/components/frames/|/design/components/lenses/|/design/components/playground/|/design/components/recipes/"
+    data-spw-display-layer="reader">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<spw-site-header
+    current="Frames"
+    current_href="/design/components/frames/"
+    indicator="components"
+    nav_items="Home:/|Components:/design/components/|Frames:/design/components/frames/"
+></spw-site-header>
+<main id="main-content" tabindex="-1">
+    <p><a href="/design/components/">Component glossary</a></p>
+    <h1>Frames, hooks, and chips</h1>
+<section class="spw-frame" id="disclosure-sponsor-specimens" aria-labelledby="disclosure-sponsor-specimens-title" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-liminality="threshold" data-spw-region="disclosure">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#disclosure-sponsor-specimens" data-spw-operator="frame">#&gt;"dense_disclosure_sponsor"</a>
+                    <h2 id="disclosure-sponsor-specimens-title">Dense Cards, Disclosure, and Sponsor Slots</h2>
+                </header>
+                <p data-spw-textual-role="note">These are useful when a route needs to stay mobile-legible, keep options collapsible, or host a sponsor/affiliate surface without blowing apart the reading flow.</p>
+                <div class="frame-grid frame-grid--dense">
+                    <details class="spw-inline-disclosure" open>
+                        <summary>Bench narrator: what if this route only needs a small expandable menu?</summary>
+                        <div class="spw-inline-disclosure__body">
+                            <p data-spw-textual-role="note">Use disclosure when the page should offer extra links, thinking handles, or supporting context without forcing every reader to pay the full cognitive cost up front.</p>
+                            <nav class="frame-operators" aria-label="Disclosure specimen links">
+                                <a class="spw-chip" data-spw-handle="true" href="/topics/software/algorithms/" data-spw-operator="frame" data-spw-action="address">#&gt;procedure</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/topics/math/statistical-analysis/" data-spw-operator="potential" data-spw-action="explore">~evidence</a>
+                                <a class="spw-chip" data-spw-handle="true" href="/topics/math/scale-intuition/" data-spw-operator="integration" data-spw-action="publish">^scope</a>
+                            </nav>
+                        </div>
+                    </details>
+
+                    <article class="frame-card frame-card--dense">
+                        <span class="frame-card-sigil">#&gt;dense_card</span>
+                        <strong>High-density reference card</strong>
+                        <span>Minimal enough for mobile, but still able to carry title, status, badges, and one useful sentence.</span>
+                        <div class="spec-strip">
+                            <span class="spec-pill">compact</span>
+                            <span class="spec-pill">screen-readable</span>
+                            <span class="spec-pill">fast scan</span>
+                        </div>
+                    </article>
+
+                    <div class="spw-sponsor-slot spw-sponsor-slot--banner" data-spw-kind="panel" data-spw-role="artifact" data-spw-context="analysis">
+                        <div>
+                            <span class="spw-sponsor-slot__label">sponsor banner slot</span>
+                            <strong>Quiet support lane</strong>
+                            <p data-spw-textual-role="note">Useful for affiliate links, sponsorships, or a clearly marked supporter module that should feel native to the page instead of bolted on.</p>
+                        </div>
+                        <a class="spw-chip" data-spw-handle="true" href="/contact/" data-spw-operator="perspective" data-spw-action="enter">@sponsor_inquiry</a>
+                    </div>
+
+                    <div class="spw-sponsor-slot spw-sponsor-slot--popover" data-spw-kind="panel" data-spw-role="artifact" data-spw-context="analysis">
+                        <span class="spw-sponsor-slot__label">sponsor popup shell</span>
+                        <strong>Popover-sized support surface</strong>
+                        <p data-spw-textual-role="note">A compact shell for time-bound offers, event support, or a politely timed ask. The infrastructure should be quiet, dismissible, and explicit about why it is present.</p>
+                    </div>
+                </div>
+            </section>
+
+<section class="spw-frame" id="frame-internals" aria-labelledby="frame-internals-title" data-spw-role="anatomy" data-spw-kind="frame" data-spw-context="analysis" data-spw-liminality="threshold" data-spw-region="frames">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#frame-internals" data-spw-operator="frame">#&gt;"frame_internals"</a>
+                    <h2 id="frame-internals-title">Frame Internals</h2>
+                </header>
+                <p data-spw-textual-role="note">Every <code>.site-frame</code> or <code>.frame-card</code> is composed from a fixed set of named slots. These are the sub-components available inside any frame-level container.</p>
+
+                <div class="frame-grid frame-grid--dense">
+
+                    <article class="spw-panel">
+                        <p data-spw-textual-role="note">topline slot</p>
+                        <h3>.frame-topline</h3>
+                        <p>The compact header row sitting above the heading. Hosts sigils, pills, breadcrumbs, or mode switches. Rendered as a flex row with tight gap.</p>
+                        <div class="frame-topline" data-spw-slot="header" style="margin-top: 0.75rem; border: 1px dashed var(--line); border-radius: var(--component-radius-tight); padding: 0.4rem 0.6rem;">
+                            <span class="frame-sigil">#&gt;</span>
+                            <div class="spec-strip">
+                                <span class="spec-pill">live specimen</span>
+                                <span class="spec-pill">topline</span>
+                            </div>
+                        </div>
+                        <div class="code-block-wrapper" style="margin-top: 0.5rem;">
+<pre><code>&lt;div class="frame-topline" data-spw-slot="header"&gt;
+  &lt;a class="frame-sigil" href="#id"&gt;#&gt;label&lt;/a&gt;
+  &lt;div class="spec-strip"&gt;
+    &lt;span class="spec-pill"&gt;pill&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </article>
+
+                    <article class="spw-panel">
+                        <p data-spw-textual-role="note">heading slot</p>
+                        <h3>.frame-heading</h3>
+                        <p>The primary heading wrapper inside a frame. Contains <code>h1</code>–<code>h3</code> and an optional sigil anchor. Adds appropriate vertical rhythm and max-width capping.</p>
+                        <div style="margin-top: 0.75rem; border: 1px dashed var(--line); border-radius: var(--component-radius-tight); padding: 0.4rem 0.6rem;">
+                            <header class="frame-heading" data-spw-slot="header">
+                                <a class="frame-sigil" href="#frame-internals" data-spw-operator="integration">^"heading_slot"</a>
+                                <h4 style="margin: 0;">Section Title</h4>
+                            </header>
+                        </div>
+                    </article>
+
+                    <article class="spw-panel">
+                        <p data-spw-textual-role="note">anchor sigil</p>
+                        <h3>.frame-sigil</h3>
+                        <p>A small monospaced anchor that links to the section's own <code>id</code>. Visually marks the operator prefix (e.g. <code>#&gt;</code>, <code>^</code>, <code>?</code>) and gets colored by the operator token system.</p>
+                        <p style="margin-top: 0.5rem;">
+                            <a class="frame-sigil" href="#frame-internals" data-spw-operator="frame">#&gt;"this_section"</a>
+                            &nbsp;&nbsp;
+                            <a class="frame-sigil" href="/design/components/playground/#operator-intent-registry" data-spw-operator="wonder">?"probe_section"</a>
+                            &nbsp;&nbsp;
+                            <a class="frame-sigil" href="/design/components/playground/#component-anatomy-slots" data-spw-operator="integration">^"object_section"</a>
+                        </p>
+                    </article>
+
+                    <article class="spw-panel">
+                        <p data-spw-textual-role="note">contextual annotation</p>
+                        <h3>.frame-note</h3>
+                        <p>A subdued <code>p</code>-level label used for role clarifiers, context hints, or sub-captions. Renders at a smaller size with reduced opacity.</p>
+                        <p data-spw-textual-role="note" style="margin-top: 0.5rem; border: 1px dashed var(--line); padding: 0.25rem 0.5rem; border-radius: 4px;">↑ this text is a live .frame-note specimen</p>
+                    </article>
+
+                    <article class="spw-panel">
+                        <p data-spw-textual-role="note">action row slot</p>
+                        <h3>.frame-actions</h3>
+                        <p>The footer action row for a frame or card. Hosts operator chips and primary commit actions. Sits at the bottom of the card slot order.</p>
+                        <footer class="frame-actions" style="margin-top: 0.75rem; border-top: 1px solid var(--line); padding-top: 0.5rem;">
+                            <button class="spw-chip" data-spw-handle="true" data-spw-operator="action">!commit</button>
+                            <button class="spw-chip" data-spw-handle="true" data-spw-operator="wonder">? inspect</button>
+                        </footer>
+                    </article>
+
+                    <article class="spw-panel">
+                        <p data-spw-textual-role="note">operator navigation row</p>
+                        <h3>.frame-operators</h3>
+                        <p>A horizontal run of operator chips — commonly placed after a section's main content as its navigation footer. Distinct from <code>.frame-actions</code> in that it navigates rather than commits.</p>
+                        <nav class="frame-operators" aria-label="Demo" style="margin-top: 0.75rem;">
+                            <a class="spw-chip" data-spw-handle="true" href="/design/" data-spw-operator="frame" data-spw-action="address">#&gt;design</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/topics/" data-spw-operator="potential" data-spw-action="explore">~topics</a>
+                        </nav>
+                    </article>
+
+                    <article class="spw-panel">
+                        <p data-spw-textual-role="note">identified narrator voice</p>
+                        <h3>Narrator specimen</h3>
+                        <p><strong>Bench narrator:</strong> “This component still wants a clearer job. If it needs three explanations, the slot order is wrong. What if we move the topic link higher and let the note become the spoken hook?”</p>
+                        <p>Some components should read like a person discovering what belongs on the page. That gives dialogue and characterization room to accumulate instead of making every surface sound like neutral documentation.</p>
+                    </article>
+
+                </div>
+            </section>
+
+<section class="spw-frame" id="hook-region-anatomy" aria-labelledby="hook-region-anatomy-title" data-spw-role="anatomy" data-spw-kind="frame" data-spw-context="analysis" data-spw-feature="hook-region-anatomy" data-spw-liminality="threshold" data-spw-region="hooks">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#hook-region-anatomy" data-spw-operator="wonder">?"hook_region"</a>
+                    <h2 id="hook-region-anatomy-title">Hook Region Anatomy</h2>
+                </header>
+                <p data-spw-textual-role="note">
+                    A hook is a nested entry peak inside a frame body — more volatile than the stable hero, more interactive than a playable line alone. It participates in page locomotion even when it lives inside <code>.frame-body</code>.
+                </p>
+
+                <div class="frame-body" data-spw-slot="body">
+                    <section
+                        id="perspective-pair"
+                        data-spw-kind="hook"
+                        data-spw-role="call"
+                        data-spw-hook-variant="perspective"
+                        data-spw-feature="perspective-pair"
+                        data-spw-operator="probe"
+                        data-spw-wonder="orientation locality consequence"
+                        data-spw-liminality="entry"
+                        data-spw-consequence="framing"
+                        data-spw-gesture-contract="tap:prime hold:inspect"
+                        class="hook-call"
+                        aria-label="Live hook specimen for component vocabulary and nested locomotion"
+                    >
+                        <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-copy-unit="design.components.specimen.hook.lede" data-spw-semantic-expression="components[specimen]{invitation;operator;handoff}(threshold)<prose>">
+                            A hook is a small machine for <span class="spw-living-term" data-spw-living-term data-spw-concept="attention-threshold">threshold attention</span>: it names the invitation, carries the operator, and hands off to deeper prose.
+                        </p>
+                        <p class="hook-sub">
+                            <span data-spw-perspective="objective">Objective terminal:</span> declare <code>data-spw-kind="hook"</code> plus role, variant, operator, and gesture contract.
+                            <span data-spw-perspective="subjective">Subjective terminal:</span> the reader should feel invited to relate, prime, and move — not only read past the top of the page.
+                        </p>
+                        <p class="hook-invitation">
+                            Nested hooks surface in the section handle as <code>data-spw-section-tier="hook"</code>. Compare with the live hook on <a href="/about/">about</a> and the design hub.
+                        </p>
+                    </section>
+
+                    <div class="frame-grid frame-grid--dense">
+                        <article class="spw-panel">
+                            <p data-spw-textual-role="note">authored contract</p>
+                            <h3>Kind + role</h3>
+                            <p>Use <code>data-spw-kind="hook"</code> with <code>data-spw-role="call|invocation|gate"</code>. Runtime mirrors to <code>data-spw-component-kind</code> so CSS and JS can share one vocabulary.</p>
+                            <div class="code-block-wrapper">
+<pre><code>&lt;section data-spw-kind="hook"
+  data-spw-role="call"
+  data-spw-hook-variant="wonder"
+  data-spw-operator="probe"
+  data-spw-gesture-contract="tap:prime hold:inspect"
+  aria-label="..."&gt;</code></pre>
+                            </div>
+                        </article>
+
+                        <article class="spw-panel">
+                            <p data-spw-textual-role="note">placement</p>
+                            <h3>Nested inside frame-body</h3>
+                            <p>Place the hook as the first interactive threshold inside <code>.frame-body</code> or directly under <code>.frame-topline</code> when the frame has no body wrapper. Avoid treating dismissable floating chrome as hook content.</p>
+                        </article>
+
+                        <article class="spw-panel">
+                            <p data-spw-textual-role="note">locomotion</p>
+                            <h3>Section handle participation</h3>
+                            <p>Nested hooks are collected by <code>HOOK_REGION_SELECTOR</code> and receive tiered locomotion state. Prev/next labels use the hook's <code>aria-label</code> or inner heading when present.</p>
+                            <p><a class="spw-chip" data-spw-handle="true" href="/design/runtime/?debug=layout#debug-presets" data-spw-operator="wonder">? locomotion</a></p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+<section class="spw-frame" id="chips-strips" aria-labelledby="chips-strips-title" data-spw-role="reference" data-spw-kind="frame" data-spw-context="analysis" data-spw-liminality="deep" data-spw-region="chips">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#chips-strips" data-spw-operator="frame">#&gt;"chips_strips"</a>
+                    <h2 id="chips-strips-title">Chips &amp; Strips</h2>
+                </header>
+                <p data-spw-textual-role="note">Inline labels, status badges, and horizontal runs of metadata. These are the smallest named vocabulary units.</p>
+
+                <div class="frame-grid frame-grid--dense">
+
+                    <article class="spw-panel">
+                        <p data-spw-textual-role="note">metadata label</p>
+                        <h3>.spec-pill</h3>
+                        <p>A small rounded badge used to annotate content type, status, or topic. Used inside <code>.spec-strip</code> for horizontal runs.</p>
+                        <p style="margin-top: 0.75rem; display: flex; gap: 0.4rem; flex-wrap: wrap;">
+                            <span class="spec-pill">reading</span>
+                            <span class="spec-pill">analysis</span>
+                            <span class="spec-pill is-active" aria-current="true">active</span>
+                        </p>
+                    </article>
+
+                    <article class="spw-panel">
+                        <p data-spw-textual-role="note">horizontal pill run</p>
+                        <h3>.spec-strip</h3>
+                        <p>A flex row of spec-pills. Used in toplines, frame headings, and card headers to annotate context without taking layout space.</p>
+                        <div class="spec-strip" style="margin-top: 0.75rem;">
+                            <span class="spec-pill">structural</span>
+                            <span class="spec-pill">vocabulary</span>
+                            <span class="spec-pill">blocks</span>
+                        </div>
+                        <div class="code-block-wrapper" style="margin-top: 0.5rem;">
+<pre><code>&lt;div class="spec-strip"&gt;
+  &lt;span class="spec-pill"&gt;label&lt;/span&gt;
+  &lt;span class="spec-pill"&gt;label&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </article>
+
+                    <article class="spw-panel">
+                        <p data-spw-textual-role="note">contextual kicker</p>
+                        <h3>.spec-kicker</h3>
+                        <p>An all-caps label above the main <code>h1</code> on hero sections. Sets tone and topic family without competing with the heading hierarchy.</p>
+                        <p class="spec-kicker" style="margin-top: 0.75rem;">Component Type / Context</p>
+                    </article>
+
+                    <article class="spw-panel">
+                        <p data-spw-textual-role="note">action verb strip</p>
+                        <h3>.plan-verb-strip</h3>
+                        <p>A strip variant focused on action verbs rather than labels. Used on planning and services pages where the reader needs to scan verbs quickly.</p>
+                        <div class="plan-verb-strip" style="margin-top: 0.75rem;">
+                            <span class="spec-pill">design</span>
+                            <span class="spec-pill">build</span>
+                            <span class="spec-pill">ship</span>
+                        </div>
+                    </article>
+
+                    <article class="spw-panel">
+                        <p data-spw-textual-role="note">inline metadata badge</p>
+                        <h3>.meta-chip &amp; .info-chip</h3>
+                        <p>Contextual badges for inline use within prose or cards. <code>.meta-chip</code> carries content metadata (dates, counts); <code>.info-chip</code> signals supplemental information.</p>
+                        <p style="margin-top: 0.75rem; display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center;">
+                            <span class="meta-chip">2026-04</span>
+                            <span class="info-chip">draft</span>
+                            <span class="page-chip">~reference</span>
+                        </p>
+                    </article>
+
+                </div>
+            </section>
+</main>
+<spw-site-footer></spw-site-footer>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<spw-page
+    title="Spwashi • Live composition"
+    description="Live composition. Live Composition Playground, Operator Intent Registry, Slot-Based Composition."
+    canonical="https://spwashi.com/design/components/playground/"
+    og_title="Live composition"
+    og_description="Live composition. Live Composition Playground, Operator Intent Registry, Slot-Based Composition."
+
+
+    breadcrumb_label="Playground"
+    header_current="Playground"
+    header_current_href="/design/components/playground/"
+    header_indicator="components"
+    surface="website"
+    page_family="spec"
+    page_role="design-reference"
+    page_modes="reading inspect compare design"
+    wonder="projection orientation locality"
+    route_family="editorial design systems"
+    features="operators navigator console themes field-guide inspectability promptability"
+    related_routes="/design/components/|/design/components/regions/|/design/components/frames/|/design/components/lenses/|/design/components/playground/|/design/components/recipes/"
+    stylesheet_mode="scoped"
+    layout="wide"
+></spw-page>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <spw-site-head></spw-site-head>
+    <link rel="stylesheet" href="/public/css/routes/regional-remixes.css">
+    <style>@import url("/public/css/effects/texture-slice.css") layer(effects);</style>
+    <link rel="stylesheet" href="/public/css/routes/region-library.css">
+</head>
+<body
+    data-spw-surface="website"
+    data-spw-stylesheet-mode="scoped"
+    data-spw-features="operators navigator console themes field-guide inspectability promptability"
+    data-spw-route-family="editorial design systems"
+    data-spw-context="analysis"
+    data-spw-wonder="projection orientation locality"
+    data-spw-page-family="spec"
+    data-spw-page-modes="reading inspect compare design"
+    data-spw-page-seed="page_design_components_index_html_playground"
+    data-spw-page-role="design-reference"
+    data-spw-layout="wide"
+    data-spw-related-routes="/design/components/|/design/components/regions/|/design/components/frames/|/design/components/lenses/|/design/components/playground/|/design/components/recipes/"
+    data-spw-display-layer="reader">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<spw-site-header
+    current="Playground"
+    current_href="/design/components/playground/"
+    indicator="components"
+    nav_items="Home:/|Components:/design/components/|Playground:/design/components/playground/"
+></spw-site-header>
+<main id="main-content" tabindex="-1">
+    <p><a href="/design/components/">Component glossary</a></p>
+    <h1>Live composition</h1>
+<section class="spw-frame" id="interactive-physics-lab" aria-labelledby="interactive-physics-lab-title" data-spw-role="lab" data-spw-kind="frame" data-spw-context="ritual" data-spw-promptability="visible" data-spw-liminality="deep" data-spw-region="physics" data-spw-prompt-host data-spw-prompt-title="component_physics_specimen" data-spw-prompt-teaser="Reveal a compact seed for the current component posture and settings.">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#interactive-physics-lab" data-spw-operator="perspective">@"interactive_physics_lab"</a>
+                    <h2 id="interactive-physics-lab-title">Live Composition Playground</h2>
+                </header>
+                <p data-spw-textual-role="note">This is the most direct-wired surface on the page. Nudge the room, watch the specimen respond, then decide whether the route wants to feel denser, calmer, sharper, or more explicitly inspectable.</p>
+
+                <dl class="context-readout" aria-label="Current playground settings">
+                    <div>
+                        <dt>theme</dt>
+                        <dd><strong data-settings-state="themePack">neutral paper</strong></dd>
+                    </div>
+                    <div>
+                        <dt>density</dt>
+                        <dd><strong data-settings-state="componentDensity">soft</strong></dd>
+                    </div>
+                    <div>
+                        <dt>memory</dt>
+                        <dd><strong data-settings-state="wonderMemory">nearby</strong></dd>
+                    </div>
+                    <div>
+                        <dt>metadata</dt>
+                        <dd><strong data-settings-state="showSemanticMetadata">off</strong></dd>
+                    </div>
+                </dl>
+
+                <div class="lab-container frame-grid frame-grid--split">
+                    <div class="lab-controls">
+                        <div class="demo-control-bank">
+                            <section class="demo-control-group">
+                                <h3>Scene</h3>
+                                <p data-spw-textual-role="note">Jump to a meaningful room before tweaking local states.</p>
+                                <div class="demo-control-row">
+                                    <button type="button" class="spw-chip" data-spw-handle="true" data-preset="hearth" data-spw-operator="potential" data-spw-action="explore">~cozy</button>
+                                    <button type="button" class="spw-chip" data-spw-handle="true" data-preset="loom" data-spw-operator="potential" data-spw-action="explore">~loom</button>
+                                    <button type="button" class="spw-chip" data-spw-handle="true" data-preset="access" data-spw-operator="potential" data-spw-action="explore">~readable</button>
+                                </div>
+                            </section>
+
+                            <section class="demo-control-group">
+                                <h3>Physical Density</h3>
+                                <p data-spw-textual-role="note">Compact flow versus more breathing room.</p>
+                                <div class="demo-control-row">
+                                    <button type="button" class="spw-chip" data-spw-handle="true" data-site-setting-set="componentDensity:dense" data-spw-operator="potential" data-spw-action="explore">~dense</button>
+                                    <button type="button" class="spw-chip" data-spw-handle="true" data-site-setting-set="componentDensity:soft" data-spw-operator="potential" data-spw-action="explore">~soft</button>
+                                    <button type="button" class="spw-chip" data-spw-handle="true" data-site-setting-set="componentDensity:roomy" data-spw-operator="potential" data-spw-action="explore">~roomy</button>
+                                </div>
+                                <spw-include src="scripts-off-tuning"></spw-include>
+                            </section>
+
+                            <section class="demo-control-group">
+                                <h3>Operator Resonance</h3>
+                                <p data-spw-textual-role="note">Decide how loudly related operators should echo.</p>
+                                <div class="demo-control-row">
+                                    <button type="button" class="spw-chip" data-spw-handle="true" data-site-setting-set="fieldResonance:local" data-spw-operator="potential" data-spw-action="explore">~local</button>
+                                    <button type="button" class="spw-chip" data-spw-handle="true" data-site-setting-set="fieldResonance:field" data-spw-operator="potential" data-spw-action="explore">~field</button>
+                                    <button type="button" class="spw-chip" data-spw-handle="true" data-site-setting-set="fieldResonance:choral" data-spw-operator="potential" data-spw-action="explore">~choral</button>
+                                </div>
+                                <spw-include src="scripts-off-tuning"></spw-include>
+                            </section>
+
+                            <section class="demo-control-group">
+                                <h3>Material Kind</h3>
+                                <p data-spw-textual-role="note">Treat the specimen as glass, paper, or matte support.</p>
+                                <div class="demo-control-row">
+                                    <button type="button" class="spw-chip" data-spw-handle="true" data-site-setting-set="baseMetamaterial:glass" data-spw-operator="potential" data-spw-action="explore">~glass</button>
+                                    <button type="button" class="spw-chip" data-spw-handle="true" data-site-setting-set="baseMetamaterial:paper" data-spw-operator="potential" data-spw-action="explore">~paper</button>
+                                    <button type="button" class="spw-chip" data-spw-handle="true" data-site-setting-set="baseMetamaterial:matte" data-spw-operator="potential" data-spw-action="explore">~matte</button>
+                                </div>
+                                <spw-include src="scripts-off-tuning"></spw-include>
+                            </section>
+                        </div>
+                    </div>
+
+                    <div class="lab-specimen" data-spw-feature="physics-lab-specimen">
+                        <article class="frame-card" data-spw-metamaterial="glass" data-spw-depth="2" data-spw-charge="idle">
+                            <header class="frame-topline" data-spw-slot="header">
+                                <span class="frame-sigil">#&gt;</span>
+                                <span class="spec-pill">active specimen</span>
+                            </header>
+                            <header class="frame-heading" data-spw-slot="header">
+                                <h3>Physics Response Test</h3>
+                            </header>
+                            <p>This specimen responds to the same settings that shape the rest of the site. The point is not only to see a card move. The point is to judge whether the interaction still means the same thing after the environment changes.</p>
+                            <p>The <code>data-site-setting-set</code> and <code>data-preset</code> attributes let an ordinary button act like a remote handle for the runtime. That keeps the demos declarative enough for later passes to extend without inventing a new widget language.</p>
+                            <footer class="frame-actions">
+                                <button type="button" class="spw-chip" data-spw-handle="true" data-spw-operator="action">!tune</button>
+                                <a class="spw-chip" data-spw-handle="true" href="/design/#promptability-studio" data-spw-operator="potential" data-spw-action="explore">~design_hub</a>
+                            </footer>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+<section class="spw-frame" id="operator-intent-registry" aria-labelledby="operator-intent-registry-title" data-spw-role="registry" data-spw-kind="frame" data-spw-context="analysis" data-spw-liminality="deep" data-spw-region="operators">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#operator-intent-registry" data-spw-operator="wonder">? "operator_intent_registry"</a>
+                    <h2 id="operator-intent-registry-title">Operator Intent Registry</h2>
+                </header>
+                <p data-spw-textual-role="note">Operators are the primary semantic markers in Spw. Each one carries a specific functional intent and a "wonder" category that drives sensory feedback (haptics, sound, and resonance).</p>
+
+                <div class="frame-grid frame-grid--dense">
+                    <table class="operator-intent-table">
+                        <thead>
+                            <tr>
+                                <th>Op</th>
+                                <th>Type</th>
+                                <th>Wonder</th>
+                                <th>Intent</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="spw-chip" data-spw-handle="true" data-spw-operator="frame" data-spw-action="address">#&gt;address</span></td>
+                                <td>frame</td>
+                                <td>orientation</td>
+                                <td>orient a stable structural unit</td>
+                            </tr>
+                            <tr>
+                                <td><span class="spw-chip" data-spw-handle="true" data-spw-operator="action" data-spw-action="publish">!publish</span></td>
+                                <td>object</td>
+                                <td>memory</td>
+                                <td>hold an inspectable structure</td>
+                            </tr>
+                            <tr>
+                                <td><span class="spw-chip" data-spw-handle="true" data-spw-operator="wonder" data-spw-action="inspect">? inspect </span></td>
+                                <td>probe</td>
+                                <td>inquiry</td>
+                                <td>open an investigation or inquiry</td>
+                            </tr>
+                            <tr>
+                                <td><span class="spw-chip" data-spw-handle="true" data-spw-operator="potential" data-spw-action="explore">~explore</span></td>
+                                <td>ref</td>
+                                <td>resonance</td>
+                                <td>point without forcing structural change</td>
+                            </tr>
+                            <tr>
+                                <td><span class="spw-chip" data-spw-handle="true" data-spw-operator="action" data-spw-action="apply">!apply</span></td>
+                                <td>action</td>
+                                <td>projection</td>
+                                <td>commit a local change or effect</td>
+                            </tr>
+                            <tr>
+                                <td><span class="spw-chip" data-spw-handle="true" data-spw-operator="concept" data-spw-action="swoop">&lt; swoop </span></td>
+                                <td>topic</td>
+                                <td>resonance</td>
+                                <td>name or relate a conceptual cluster</td>
+                            </tr>
+                            <tr>
+                                <td><span class="spw-chip" data-spw-handle="true" data-spw-operator="value" data-spw-action="materialize">*materialize</span></td>
+                                <td>stream</td>
+                                <td>resonance</td>
+                                <td>connect to an event-like flow</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+<section class="spw-frame" id="component-anatomy-slots" aria-labelledby="component-anatomy-slots-title" data-spw-role="anatomy" data-spw-kind="frame" data-spw-context="analysis" data-spw-liminality="projected" data-spw-region="slots">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#component-anatomy-slots" data-spw-operator="integration">^"component_anatomy_slots"</a>
+                    <h2 id="component-anatomy-slots-title">Slot-Based Composition</h2>
+                </header>
+                <p data-spw-textual-role="note">Most Spw components follow a strictly ordered slot contract. This consistency allows the runtime to reliably find sub-elements for animations, metadata projections, and accessibility labels.</p>
+
+                <div class="anatomy-visualizer frame-grid frame-grid--2up" data-spw-slot="body">
+                    <article class="frame-card" data-spw-overlay="fade-bottom">
+                        <header class="frame-topline" data-spw-slot="header">
+                            <span class="frame-sigil">#&gt;</span>
+                            <span class="spec-pill">header / topline slot</span>
+                        </header>
+                        <header class="frame-heading" data-spw-slot="header">
+                            <h3>Component Body Slot</h3>
+                        </header>
+                        <p>The primary content area for prose, data, or media controls. It handles text-wrap and local density.</p>
+                        <figure class="frame-figure" style="background: var(--surface-strong); border: 1px dashed var(--line); height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 4px;">
+                            <span data-spw-textual-role="note">figure / media slot</span>
+                        </figure>
+                        <footer class="frame-actions" style="margin-top: 1rem; border-top: 1px solid var(--line); padding-top: 0.5rem;">
+                            <span data-spw-textual-role="note">actions / footer slot</span>
+                        </footer>
+                    </article>
+
+                    <div class="anatomy-legend">
+                        <ol class="spw-list-numbered">
+                            <li><strong>Header:</strong> Navigation, sigils, and mode switches.</li>
+                            <li><strong>Meta:</strong> Contextual pills, timestamps, or status hints.</li>
+                            <li><strong>Body:</strong> The core legible content.</li>
+                            <li><strong>Figure:</strong> Images, SVG diagrams, or canvases.</li>
+                            <li><strong>Actions:</strong> Primary interaction chips or commit handles.</li>
+                            <li><strong>Footer:</strong> Secondary metadata or citation links.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+</main>
+<spw-site-footer></spw-site-footer>
+</body>
+</html>

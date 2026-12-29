@@ -108,3 +108,16 @@ test('the ledger is its own repository and never commits to an enclosing one', a
     await rm(outer, { recursive: true, force: true });
   }
 });
+
+test('kept Spw distinguishes local copy from an enclosing expression and retains the operator route', () => {
+  const [germ] = sampleGerms();
+  germ.subject.copyUnit = 'work.culture.practice';
+  germ.subject.authoredLine.from = 'ancestor';
+  germ.subject.destinations = [{ operator: 'wonder', href: '#practice-2016' }, { operator: null, href: '#team-memory' }];
+  const block = formatKeptBlock(stableGerm(germ));
+  assert.match(block, /copy = "work.culture.practice"/);
+  assert.match(block, /source = "ancestor"/);
+  assert.match(block, /path\[wonder\]\{ "#practice-2016" \}/);
+  assert.match(block, /path\[link\]\{ "#team-memory" \}/);
+  assert.ok(readsClean(block));
+});

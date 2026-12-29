@@ -26,7 +26,7 @@ export const PUBLIC_NAV_ITEMS = Object.freeze([
   { href: '/about/', label: 'About', token: '.about', operator: 'ground', note: 'How I work and what guides the site.' },
   { href: '/topics/', label: 'Topics', token: '<topics>', operator: 'concept', note: 'Software, math, craft, design, and related notes.' },
   { href: '/play/', label: 'Play', token: '~play', operator: 'potential', note: 'RPG Wednesday, session logs, world notes, and play.' },
-  { href: '/design/folios/', label: 'Art', token: '>folios', operator: 'concept-edge', note: 'Folios, images, and studio surfaces.' },
+  { href: '/design/folios/', label: 'Folios', token: '>folios', operator: 'concept-edge', note: 'A laminated scan you can hold.' },
   { href: '/services/', label: 'Services', token: '@services', operator: 'perspective', note: 'Systems sprints, creator commissions, and advisory.' },
   { href: '/now/', label: 'Now', token: '!now', operator: 'action', note: 'Current sprint, asks, and live notes.' },
   { href: '/settings/', label: 'Settings', token: '=settings', operator: 'binding', note: 'Tune local reading, appearance, and saved state.' },

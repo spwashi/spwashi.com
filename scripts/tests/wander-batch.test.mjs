@@ -249,7 +249,7 @@ const SPELL_FIXTURE = `<ol>
       <dt>sense</dt><dd><code>npm run sense -- wander wash</code> · still <code>recipes-hero-dark</code></dd>
     </dl>
   </li>
-  <li data-spw-spell="seats"><dl><dt>walk</dt><dd><a href="/design/components/#lens-seats">seats</a></dd><dt>sense</dt><dd>no still yet</dd></dl></li>
+  <li data-spw-spell="seats"><dl><dt>walk</dt><dd><a href="/design/components/lenses/#lens-seats">seats</a></dd><dt>sense</dt><dd>no still yet</dd></dl></li>
 </ol>`;
 
 test('a spell reads its walk, hold, cast, notice and still from the bench', () => {

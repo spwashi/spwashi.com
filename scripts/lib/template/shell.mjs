@@ -447,15 +447,37 @@ export function renderSiteHead(vars) {
   ].filter((line) => line !== '').join('\n');
 }
 
+const FOLIO_SHELF = '/design/folios/';
+
+function isFolioShelf(href) {
+  return normalizeUrlPath(normalizeRouteHref(href)) === FOLIO_SHELF;
+}
+
+/** Every primary nav offers the laminated shelf, named as itself. */
+function withFolioDoor(items) {
+  const doors = items.map((item) => ({ ...item }));
+  const shelf = doors.find((item) => isFolioShelf(item.href));
+  if (shelf) {
+    shelf.label = 'Folios';
+    return doors;
+  }
+  const namedFolios = doors.some((item) => String(item.label || '').toLowerCase() === 'folios');
+  const door = { label: namedFolios ? 'Shelf' : 'Folios', href: FOLIO_SHELF };
+  const settingsAt = doors.findIndex((item) => normalizeUrlPath(normalizeRouteHref(item.href)) === '/settings/');
+  if (settingsAt >= 0) doors.splice(settingsAt, 0, door);
+  else doors.push(door);
+  return doors;
+}
+
 export function renderSiteHeader(vars) {
   const current = firstValue(vars.current, vars.header_current, vars.nav_current, vars.breadcrumb_label);
   const currentHref = normalizeUrlPath(firstValue(vars.current_href, vars.header_current_href, vars.canonical));
   const indicator = firstValue(vars.indicator, vars.header_indicator, current).toLowerCase();
   const annotation = firstValue(vars.annotation, vars.header_annotation, vars.guide, vars.header_guide);
   const configuredNavItems = parseKeyedList(firstValue(vars.nav_items, vars.header_nav, vars.primary_nav));
-  const navSource = configuredNavItems.length
+  const navSource = withFolioDoor(configuredNavItems.length
     ? configuredNavItems.map(({ key, content }) => ({ label: key, href: content }))
-    : PUBLIC_NAV_ITEMS;
+    : PUBLIC_NAV_ITEMS);
   const relatedRoutes = firstValue(vars.related_routes, vars.spw_related_routes);
   const seed = firstValue(vars.seed, vars.header_seed);
   const contextRelevance = firstValue(vars.context_relevance, vars.header_context_relevance);

@@ -64,7 +64,7 @@
    "width": 720,
    "height": 585,
    "words": "{ } [ ] ( ) < > @ over Experiences, Memories, Interests, Ideas",
-   "home": "/design/components/#what-holds-paper"
+   "home": "/design/components/regions/#what-holds-paper"
   },
   {
    "id": "cutout-brain-play",
@@ -4418,7 +4418,7 @@
    "width": 960,
    "height": 720,
    "words": "Twelve material attachments and particles for paper compositions.",
-   "home": "/design/components/#what-holds-paper"
+   "home": "/design/components/regions/#what-holds-paper"
   },
   {
    "id": "math-vector-field-flux-fold",
@@ -4628,7 +4628,7 @@
    "width": 768,
    "height": 768,
    "words": "Lime plaster, raw silk, nacre and corn husk under lamplight.",
-   "home": "/design/components/#what-holds-paper"
+   "home": "/design/components/regions/#what-holds-paper"
   },
   {
    "id": "boon-crown-splash",
@@ -4661,7 +4661,7 @@
    "width": 720,
    "height": 720,
    "words": "Blue-green translucent cells repeat in a spiral around a warm orange core.",
-   "home": "/design/components/#region-study-cluster"
+   "home": "/design/components/regions/#region-study-cluster"
   },
   {
    "id": "region-hook-folded-aperture",
@@ -4673,7 +4673,7 @@
    "height": 560,
    "words": "A folded stack of green and translucent amber sheets opens around a lit square.",
    "recipe": "Create one elegant, wide 3:2 landscape photographic illustrative material study for an independent software artist's web component atlas. The composition is a real small handmade architectural aperture on a workbench, constructed out of overlapping…",
-   "home": "/design/components/#region-study-hook"
+   "home": "/design/components/regions/#region-study-hook"
   },
   {
    "id": "region-hub-wrapped-bundles",
@@ -4684,7 +4684,7 @@
    "width": 720,
    "height": 542,
    "words": "A grid of parcels folded from distinct leaves and sheets, each tied in its own way.",
-   "home": "/design/components/#region-study-hub"
+   "home": "/design/components/regions/#region-study-hub"
   },
   {
    "id": "region-path-unfolding-parcel",
@@ -4706,7 +4706,7 @@
    "width": 720,
    "height": 720,
    "words": "Four pools of colored ink gather in a shallow white dish of water.",
-   "home": "/design/components/#region-study-read"
+   "home": "/design/components/regions/#region-study-read"
   },
   {
    "id": "region-wide-street-cutaway",
@@ -4717,7 +4717,7 @@
    "width": 1000,
    "height": 560,
    "words": "A tree-lined city block stands above an illustrated network of underground passages and rooms.",
-   "home": "/design/components/#region-study-wide"
+   "home": "/design/components/regions/#region-study-wide"
   },
   {
    "id": "lore-seed-pod-nebula",
@@ -5090,7 +5090,7 @@
    "width": 256,
    "height": 256,
    "words": "Blue seed bead.",
-   "home": "/design/components/#what-holds-paper"
+   "home": "/design/components/regions/#what-holds-paper"
   },
   {
    "id": "fastener-study-brad",
@@ -5101,7 +5101,7 @@
    "width": 256,
    "height": 256,
    "words": "Tarnished brass brad.",
-   "home": "/design/components/#what-holds-paper"
+   "home": "/design/components/regions/#what-holds-paper"
   },
   {
    "id": "fastener-study-fold",
@@ -5172,7 +5172,7 @@
    "width": 256,
    "height": 256,
    "words": "Torn amber tape.",
-   "home": "/design/components/#what-holds-paper"
+   "home": "/design/components/regions/#what-holds-paper"
   },
   {
    "id": "fastener-study-thread",
@@ -5183,7 +5183,7 @@
    "width": 256,
    "height": 256,
    "words": "Needle with teal thread.",
-   "home": "/design/components/#what-holds-paper"
+   "home": "/design/components/regions/#what-holds-paper"
   },
   {
    "id": "fermentation-bubble-choir",

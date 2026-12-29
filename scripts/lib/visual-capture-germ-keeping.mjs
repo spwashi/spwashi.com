@@ -47,6 +47,8 @@ export function stableGerm(germ = {}) {
     line: germ.line,
     own: subject.authoredLine?.text || null,
     ownFrom: subject.authoredLine?.from || null,
+    copyUnit: subject.copyUnit || null,
+    destinations: (subject.destinations || []).map(({ operator, href }) => ({ operator, href })),
     subject: {
       kind: subject.kind || null,
       seat: subject.seat || null,
@@ -171,6 +173,10 @@ export function formatKeptBlock(entry, { note = '', kept = '' } = {}) {
   ].filter(Boolean).join('; ');
   const rows = [
     `  line = ${entry.line}`,
+    entry.copyUnit && '  copy = ' + JSON.stringify(entry.copyUnit),
+    entry.ownFrom && '  source = ' + JSON.stringify(entry.ownFrom),
+    ...(entry.destinations || []).map(({ operator, href }, index) =>
+      '  link_' + (index + 1) + ' = path[' + germName(operator, 'link') + ']{ ' + JSON.stringify(href) + ' }'),
     entry.own && `  own = \`${spwText(entry.own)}\``,
     `  route = \`${spwText(`${entry.route}${entry.selector ? ` ${entry.selector}` : ''}`)}\``,
     sits && `  sits = \`${spwText(sits)}\``,

@@ -1,0 +1,341 @@
+<spw-page
+    title="Spwashi • Recipes and capture"
+    description="Recipes and capture. Copy a recipe, then capture the evidence, Model the markup, then adapt it, Build a specimen from the component contract, Brace Grammar Forms, Data Attribute Distinction."
+    canonical="https://spwashi.com/design/components/recipes/"
+    og_title="Recipes and capture"
+    og_description="Recipes and capture. Copy a recipe, then capture the evidence, Model the markup, then adapt it, Build a specimen from the component contract, Brace Grammar Forms, Data Attribute Distinction."
+
+
+    breadcrumb_label="Recipes"
+    header_current="Recipes"
+    header_current_href="/design/components/recipes/"
+    header_indicator="components"
+    surface="website"
+    page_family="spec"
+    page_role="design-reference"
+    page_modes="reading inspect compare design"
+    wonder="projection orientation locality"
+    route_family="editorial design systems"
+    features="operators navigator console themes field-guide inspectability promptability"
+    related_routes="/design/components/|/design/components/regions/|/design/components/frames/|/design/components/lenses/|/design/components/playground/|/design/components/recipes/"
+    stylesheet_mode="scoped"
+    layout="wide"
+></spw-page>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <spw-site-head></spw-site-head>
+    <link rel="stylesheet" href="/public/css/routes/regional-remixes.css">
+    <style>@import url("/public/css/effects/texture-slice.css") layer(effects);</style>
+    <link rel="stylesheet" href="/public/css/routes/region-library.css">
+</head>
+<body
+    data-spw-surface="website"
+    data-spw-stylesheet-mode="scoped"
+    data-spw-features="operators navigator console themes field-guide inspectability promptability"
+    data-spw-route-family="editorial design systems"
+    data-spw-context="analysis"
+    data-spw-wonder="projection orientation locality"
+    data-spw-page-family="spec"
+    data-spw-page-modes="reading inspect compare design"
+    data-spw-page-seed="page_design_components_index_html_recipes"
+    data-spw-page-role="design-reference"
+    data-spw-layout="wide"
+    data-spw-related-routes="/design/components/|/design/components/regions/|/design/components/frames/|/design/components/lenses/|/design/components/playground/|/design/components/recipes/"
+    data-spw-display-layer="reader">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<spw-site-header
+    current="Recipes"
+    current_href="/design/components/recipes/"
+    indicator="components"
+    nav_items="Home:/|Components:/design/components/|Recipes:/design/components/recipes/"
+></spw-site-header>
+<main id="main-content" tabindex="-1">
+    <p><a href="/design/components/">Component glossary</a></p>
+    <h1>Recipes and capture</h1>
+<section class="spw-frame" id="component-recipes-capture" aria-labelledby="component-recipes-capture-title" data-spw-role="reference" data-spw-kind="frame" data-spw-context="making" data-spw-liminality="projected" data-spw-region="recipes">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#component-recipes-capture" data-spw-operator="frame">#&gt;"component_recipes_capture"</a>
+                    <h2 id="component-recipes-capture-title">Copy a recipe, then capture the evidence</h2>
+                </header>
+                <p data-spw-textual-role="note">These small recipes preserve the slot order and portable CSS boundary without copying the full site shell. Start with the live HTML, adapt its labels and responsibility, then compare it at phone and desktop widths.</p>
+
+                <div class="frame-grid frame-grid--2up">
+                    <article class="frame-card" data-spw-kind="card" data-spw-role="recipe" data-spw-context="making" data-spw-concept="page-craft">
+                        <header class="frame-topline" data-spw-slot="header">
+                            <span class="frame-card-sigil">#&gt;site_frame</span>
+                            <span class="spec-pill" data-spw-slot="meta">section recipe</span>
+                        </header>
+                        <div data-spw-slot="body">
+                            <h3>Start a section with named slots</h3>
+                            <p>Use the site-frame recipe for a durable page section with a heading, body, and explicit next action.</p>
+                            <details class="spw-inline-disclosure">
+                                <summary>Copy frame markup</summary>
+                                <div class="code-block-wrapper">
+<pre><code>&lt;!-- Minimal site-frame specimen: retain slots and semantic state when copying. --&gt;
+&lt;section class="spw-frame" data-spw-kind="frame" data-spw-role="reference"&gt;
+  &lt;header class="frame-heading" data-spw-slot="header"&gt;
+    &lt;span class="frame-sigil"&gt;#&amp;gt;frame&lt;/span&gt;
+    &lt;h2&gt;Component title&lt;/h2&gt;
+    &lt;span class="spw-component-tag" data-spw-slot="meta"&gt;reference&lt;/span&gt;
+  &lt;/header&gt;
+  &lt;div class="frame-body" data-spw-slot="body"&gt;
+    &lt;p&gt;One clear idea, with enough context to decide the next move.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;footer class="frame-actions" data-spw-slot="actions"&gt;
+    &lt;a class="spw-chip" data-spw-handle="true" href="#next" data-spw-operator="action"&gt;! next move&lt;/a&gt;
+  &lt;/footer&gt;
+&lt;/section&gt;</code></pre>
+                                </div>
+                            </details>
+                        </div>
+                        <footer class="frame-actions" data-spw-slot="actions">
+                            <a class="spw-chip" data-spw-handle="true" href="/design/components/snippets/site-frame.html" data-spw-operator="frame">#&gt;frame_specimen</a>
+                            <button type="button" class="spw-chip" data-spw-operator="action" data-cart-add="single-page" aria-label="Add single page build to cart" hidden>!add[single_page]</button>
+                            <a class="spw-chip" data-spw-operator="substrate" href="/shop/#cart" hidden>$cart</a>
+                        </footer>
+                    </article>
+
+                    <article class="frame-card" data-spw-kind="card" data-spw-role="recipe" data-spw-context="making" data-spw-concept="page-craft">
+                        <header class="frame-topline" data-spw-slot="header">
+                            <span class="frame-card-sigil">~frame_card</span>
+                            <span class="spec-pill" data-spw-slot="meta">card recipe</span>
+                        </header>
+                        <div data-spw-slot="body">
+                            <h3>Keep one portable thought together</h3>
+                            <p>Use the frame-card recipe for a compact reference, comparison, offer, or artifact that still explains why it exists.</p>
+                            <details class="spw-inline-disclosure">
+                                <summary>Copy card markup</summary>
+                                <div class="code-block-wrapper">
+<pre><code>&lt;!-- Minimal frame-card specimen: use for a compact route, artifact, or comparison. --&gt;
+&lt;article class="frame-card" data-spw-kind="card" data-spw-role="reference"&gt;
+  &lt;span class="frame-card-sigil" data-spw-slot="meta"&gt;~reference&lt;/span&gt;
+  &lt;h3 data-spw-slot="header"&gt;Card title&lt;/h3&gt;
+  &lt;p data-spw-slot="body"&gt;A short reason this card exists and what it offers.&lt;/p&gt;
+  &lt;a class="spw-chip" data-spw-handle="true" href="#detail" data-spw-slot="actions" data-spw-operator="frame"&gt;#&amp;gt; inspect&lt;/a&gt;
+&lt;/article&gt;</code></pre>
+                                </div>
+                            </details>
+                        </div>
+                        <footer class="frame-actions" data-spw-slot="actions">
+                            <a class="spw-chip" data-spw-handle="true" href="/design/components/snippets/frame-card.html" data-spw-operator="potential">~card_specimen</a>
+                            <button type="button" class="spw-chip" data-spw-operator="action" data-cart-add="fix" aria-label="Add one fix ($75) to cart" hidden>!add[fix]</button>
+                            <a class="spw-chip" data-spw-operator="substrate" href="/shop/#cart" hidden>$cart</a>
+                        </footer>
+                    </article>
+
+                    <article class="frame-card" data-spw-kind="card" data-spw-role="recipe" data-spw-context="making">
+                        <header class="frame-topline" data-spw-slot="header">
+                            <span class="frame-card-sigil">!tuning_strip</span>
+                            <span class="spec-pill" data-spw-slot="meta">control recipe</span>
+                        </header>
+                        <div data-spw-slot="body">
+                            <h3>Group a few related moves</h3>
+                            <p>The portable strip is a wrapping row. Its links work before enhancement; a host can later replace them with real controls when state is necessary.</p>
+                            <details class="spw-inline-disclosure">
+                                <summary>Copy strip markup</summary>
+                                <div class="code-block-wrapper">
+<pre><code>&lt;!-- Minimal tuning-strip specimen: static links work before optional stateful enhancement. --&gt;
+&lt;nav class="tuning-strip" aria-label="Choose a component view" data-spw-kind="panel" data-spw-role="navigation"&gt;
+  &lt;a class="spw-chip" data-spw-handle="true" href="#overview" data-spw-operator="frame" aria-current="location" data-site-setting-active="true"&gt;#&amp;gt; overview&lt;/a&gt;
+  &lt;a class="spw-chip" data-spw-handle="true" href="#compare" data-spw-operator="probe"&gt;? compare&lt;/a&gt;
+  &lt;a class="spw-chip" data-spw-handle="true" href="#apply" data-spw-operator="action"&gt;! apply&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+                                </div>
+                            </details>
+                        </div>
+                        <nav class="tuning-strip" aria-label="Component recipe destinations" data-spw-slot="actions">
+                            <a class="spw-chip" data-spw-handle="true" href="/design/components/playground/#component-anatomy-slots" data-spw-operator="frame" data-spw-action="address">#&gt;anatomy</a>
+                            <a class="spw-chip" data-spw-handle="true" href="#markup-model-kit" data-spw-operator="wonder" data-spw-action="inspect">? adapt</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/design/components/snippets/tuning-strip.html" data-spw-operator="action">!open[strip_specimen]</a>
+                        </nav>
+                    </article>
+
+                    <article class="frame-card" data-spw-kind="card" data-spw-role="reference" data-spw-context="analysis" data-spw-concept="page-craft">
+                        <header class="frame-topline" data-spw-slot="header">
+                            <span class="frame-card-sigil">^capture_evidence</span>
+                            <span class="spec-pill" data-spw-slot="meta">review path</span>
+                        </header>
+                        <div data-spw-slot="body">
+                            <h3>Review context, component, and template</h3>
+                            <p>Page captures show the surrounding route, component captures isolate packing, and template captures verify that a snippet still works with the portable composition bundle.</p>
+                            <p>Run <code>npm run component:screenshots -- --base &lt;preview-url&gt;</code> for a local review pack. Capture packs are evidence, not permanent pixel baselines; keep a baseline only when a repeatable visual regression makes it useful.</p>
+                        </div>
+                        <footer class="frame-actions" data-spw-slot="actions">
+                            <a class="spw-chip" data-spw-handle="true" href="/design/composition/#spatial-gravity-title" data-spw-operator="integration">^capture_ready_card</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/design/composition/" data-spw-operator="potential" data-spw-action="explore">~portable_boundary</a>
+                            <button type="button" class="spw-chip" data-spw-operator="action" data-cart-add="page-check" aria-label="Add page check ($150) to cart" hidden>!add[page_check]</button>
+                            <a class="spw-chip" data-spw-operator="substrate" href="/shop/#cart" hidden>$cart</a>
+                        </footer>
+                    </article>
+                </div>
+            </section>
+
+<section class="spw-frame" id="markup-model-kit" aria-labelledby="markup-model-kit-title" data-spw-role="modeling" data-spw-kind="frame" data-spw-context="analysis" data-spw-liminality="projected" data-spw-region="kit">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#markup-model-kit" data-spw-operator="frame">#&gt;"markup_model_kit"</a>
+                    <h2 id="markup-model-kit-title">Model the markup, then adapt it</h2>
+                </header>
+                <p data-spw-textual-role="note">When a human or external model wants to design a new component, the safest starting point is usually an existing Spw specimen. Copy the slot order, keep the same semantic family, and only change the pieces that the new job truly needs.</p>
+
+                <div class="frame-grid frame-grid--2up">
+                    <article class="spw-panel">
+                        <p data-spw-textual-role="note">what to preserve</p>
+                        <h3>Canonical structure</h3>
+                        <p>Keep <code>header</code>, <code>meta</code>, <code>body</code>, <code>figure</code>, <code>actions</code>, and <code>footer</code> in the same order unless the new component has a different responsibility. Broad selectors and runtime projections already expect that slot rhythm.</p>
+                    </article>
+
+                    <article class="spw-panel">
+                        <p data-spw-textual-role="note">what to change</p>
+                        <h3>Semantic responsibility</h3>
+                        <p>Change the <code>data-spw-kind</code>, <code>data-spw-role</code>, and route-local labels to match the actual job: route sorter, status board, product surface, commercial router, role model, kernel explanation, atlas, evidence shelf, or intake fallback.</p>
+                    </article>
+
+                    <article class="spw-panel">
+                        <p data-spw-textual-role="note">what models need</p>
+                        <h3>Readable intent</h3>
+                        <p>A component should explain itself in the markup. If the purpose is hidden in a stylesheet or script, the surface is harder to reuse, harder to review, and harder for an external model to summarize accurately.</p>
+                    </article>
+
+                    <article class="spw-panel">
+                        <p data-spw-textual-role="note">where to inspect</p>
+                        <h3>Reference surfaces</h3>
+                        <p>Use the <a href="/design/runtime/">runtime design page</a> for query presets and the <a href="/design/composition/">composition notes</a> for portable bundles. Those pages show the same contracts with a smaller shell around them.</p>
+                    </article>
+                </div>
+            </section>
+
+<section class="spw-frame" id="specimen-builder-rail" aria-labelledby="specimen-builder-rail-title" data-spw-role="builder-index" data-spw-kind="frame" data-spw-context="analysis" data-spw-liminality="projected" data-spw-region="rail" data-spw-promptability="visible" data-spw-semantic-expression="specimen-builder[component]{choose; create; carry}" data-spw-related-routes="/design/#component-ecology-specimens|/tools/character-sheet/|/tools/profile/|/cards/|/tools/midjourney/">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#specimen-builder-rail" data-spw-operator="perspective">@specimen_builder_rail</a>
+                    <h2 id="specimen-builder-rail-title">Build a specimen from the component contract</h2>
+                </header>
+                <p data-spw-textual-role="note">
+                    A specimen is not a finished component yet. It is a named trial with slots, state, visible behavior,
+                    layout posture, and a clear next surface. Start with the living specimen on the design hub, watch
+                    how it packs, reflows, and settles, then choose a builder based on what kind of artifact should carry
+                    the state forward.
+                </p>
+
+                <div class="frame-grid frame-grid--dense">
+                    <a class="frame-card" href="/design/?componentSpecimen=inspect:signal:collected:atlas#component-ecology-specimens" data-spw-kind="card" data-spw-role="builder" data-spw-context="analysis" data-spw-category-family="specimen" data-spw-semantic-expression="builder[living-component]{tune; serialize}">
+                        <span class="frame-card-sigil">~living_component</span>
+                        <strong>Tune the living specimen</strong>
+                        <span>Open the message-surface lab in an inspectable collected atlas state, then copy the Spw expression or state link.</span>
+                    </a>
+                    <a class="frame-card" href="/tools/character-sheet/" data-spw-kind="card" data-spw-role="builder" data-spw-context="making" data-spw-category-family="specimen" data-spw-semantic-expression="builder[character-card]{slot[identity]}">
+                        <span class="frame-card-sigil">^character_card</span>
+                        <strong>Create a character card</strong>
+                        <span>Use when the specimen needs identity, badge logic, RPG hooks, and a readable card anatomy.</span>
+                    </a>
+                    <a class="frame-card" href="/tools/profile/" data-spw-kind="card" data-spw-role="builder" data-spw-context="making" data-spw-category-family="specimen" data-spw-semantic-expression="builder[profile]{surface[context]}">
+                        <span class="frame-card-sigil">^profile_specimen</span>
+                        <strong>Create a profile specimen</strong>
+                        <span>Use when the specimen should become a person, project, or style packet with reusable context.</span>
+                    </a>
+                    <a class="frame-card" href="/cards/" data-spw-kind="card" data-spw-role="builder" data-spw-context="making" data-spw-category-family="specimen" data-spw-semantic-expression="builder[proof-card]{keep; share}">
+                        <span class="frame-card-sigil">^proof_card</span>
+                        <strong>Keep a proof card</strong>
+                        <span>Use when the specimen needs to become a local record, ask, offer, pledge, or screenshot-ready artifact.</span>
+                    </a>
+                    <a class="frame-card" href="/tools/midjourney/" data-spw-kind="card" data-spw-role="builder" data-spw-context="making" data-spw-category-family="specimen" data-spw-semantic-expression="builder[prompt-packet]{material, image}">
+                        <span class="frame-card-sigil">~prompt_packet</span>
+                        <strong>Create a prompt packet</strong>
+                        <span>Use when material behavior, palette, light, and identity should travel into generated image studies.</span>
+                    </a>
+                    <a class="frame-card" href="/design/experiments/svg/#svg-brand-screenshot" data-spw-kind="card" data-spw-role="builder" data-spw-context="making" data-spw-category-family="specimen" data-spw-semantic-expression="builder[svg-specimen]{capture{diagram}}">
+                        <span class="frame-card-sigil">^svg_specimen</span>
+                        <strong>Build an SVG specimen</strong>
+                        <span>Use when the component needs named nodes, screenshot resilience, and image-model-readable labels.</span>
+                    </a>
+                </div>
+            </section>
+
+<section class="spw-frame" id="brace-grammar-specimens" aria-labelledby="brace-grammar-specimens-title" data-spw-role="grammar" data-spw-kind="frame" data-spw-context="analysis" data-spw-liminality="settled" data-spw-region="cluster">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#brace-grammar-specimens" data-spw-operator="integration">^"brace_grammar_specimens"</a>
+                    <h2 id="brace-grammar-specimens-title">Brace Grammar Forms</h2>
+                </header>
+                <p data-spw-textual-role="note">The Spw language uses brace delimiters to anchor specific semantic intentions. We project these into HTML using <code>data-spw-form="brace"</code>.</p>
+
+                <div class="frame-grid frame-grid--2up">
+                    <article class="spw-panel" data-spw-form="brace" data-spw-brace="objective">
+                        <header class="frame-topline" data-spw-slot="header">
+                            <span class="frame-sigil">^</span>
+                            <span class="spec-pill">objective form</span>
+                        </header>
+                        <p>Objective braces <code>^"concept"</code> imply a stable, shared truth or a schema definition. The visual grammar uses a hard vertical rail and a more technical posture.</p>
+                        <code>data-spw-brace="objective"</code>
+                    </article>
+
+                    <article class="spw-panel" data-spw-form="brace" data-spw-brace="subjective">
+                        <header class="frame-topline" data-spw-slot="header">
+                            <span class="frame-sigil">%</span>
+                            <span class="spec-pill">subjective form</span>
+                        </header>
+                        <p>Subjective braces <code>%"opinion"</code> imply a personal trace, a poetic deviation, or a temporary state. The visual grammar suggests a more fluid, organic connection.</p>
+                        <code>data-spw-brace="subjective"</code>
+                    </article>
+                </div>
+            </section>
+
+<section class="spw-frame" id="data-attribute-decoration" aria-labelledby="data-attribute-decoration-title" data-spw-role="schema" data-spw-kind="frame" data-spw-context="analysis" data-spw-wonder="projection orientation locality" data-spw-liminality="settled" data-spw-region="decoration">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#data-attribute-decoration" data-spw-operator="integration">^"data_attribute_decoration"</a>
+                    <h2 id="data-attribute-decoration-title">Data Attribute Distinction</h2>
+                </header>
+
+                <p data-spw-textual-role="note">We rarely invent new CSS classes for state or variations. Instead, we stack <code>data-spw-*</code> attributes onto the base components defined above. This makes the surface readable to CSS selectors without bloating the HTML with ad-hoc BEM modifiers.</p>
+
+                <div class="frame-grid frame-grid--dense">
+                    <article class="spw-panel" data-spw-metamaterial="paper" data-spw-context="reading" data-spw-affordance="read">
+                        <h3>Example 1: Paper Article</h3>
+                        <p>By declaring <code>[data-spw-metamaterial="paper"]</code> and <code>[data-spw-affordance="read"]</code> on a block, the component becomes opaque, warm, and static. It tells the browser (and the reader) to settle in for uninterrupted prose reading rather than active interaction.</p>
+                        <div class="code-block-wrapper">
+<pre><code>&lt;article class="frame-card"
+  data-spw-metamaterial="paper"
+  data-spw-context="reading"
+  data-spw-affordance="read"&gt;</code></pre>
+                        </div>
+                    </article>
+
+                    <article class="spw-panel" data-spw-metamaterial="glass" data-spw-context="analysis" data-spw-affordance="inspect">
+                        <h3>Example 2: Inspectable Glass Tool</h3>
+                        <p>Using <code>[data-spw-metamaterial="glass"]</code> yields a translucent blur effect. Combined with <code>[data-spw-affordance="inspect"]</code>, the block invites hover, ready to reveal contextual traces, metadata borders, or deeper layered hints.</p>
+                        <div class="code-block-wrapper">
+<pre><code>&lt;aside class="frame-card"
+  data-spw-metamaterial="glass"
+  data-spw-context="analysis"
+  data-spw-affordance="inspect"&gt;</code></pre>
+                        </div>
+                    </article>
+
+                    <article class="spw-panel" data-spw-metamaterial="field" data-spw-context="signal" data-spw-affordance="tune">
+                        <h3>Example 3: Active Input Field</h3>
+                        <p>When an area contains active widgets or tests, tagging it with <code>[data-spw-metamaterial="field"]</code> sets high contrast bounds, while <code>[data-spw-affordance="tune"]</code> prepares the component to visibly react to direct manipulation.</p>
+                        <div class="code-block-wrapper">
+<pre><code>&lt;div class="spw-panel"
+  data-spw-metamaterial="field"
+  data-spw-context="signal"
+  data-spw-affordance="tune"&gt;</code></pre>
+                        </div>
+                    </article>
+
+                    <article class="spw-panel" data-spw-kind="panel" data-spw-role="schema" data-spw-context="analysis">
+                        <h3>Example 4: Kind mirror contract</h3>
+                        <p>Author with <code>data-spw-kind</code> when possible. Runtime backfills <code>data-spw-component-kind</code> through <code>syncComponentKindMirrors()</code> so route markers, metamaterial, haptics, and semantic tag colors stay aligned before and after hydration.</p>
+                        <div class="code-block-wrapper">
+<pre><code>&lt;article class="frame-card"
+  data-spw-kind="card"
+  data-spw-role="artifact"&gt;
+  &lt;!-- resolves to matching data-spw-component-kind --&gt;
+&lt;/article&gt;</code></pre>
+                        </div>
+                        <p data-spw-textual-role="note">Page shells (<code>body</code>, <code>main</code>) are excluded from kind-mirror selectors so route markers do not attach to the whole page.</p>
+                    </article>
+                </div>
+            </section>
+</main>
+<spw-site-footer></spw-site-footer>
+</body>
+</html>

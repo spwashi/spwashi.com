@@ -3,7 +3,7 @@ export const COMPONENT_FIXTURES = Object.freeze([
         id: 'site-frame',
         label: 'Site frame',
         selector: '#component-anatomy-slots',
-        specimenRoute: '/design/components/#component-anatomy-slots',
+        specimenRoute: '/design/components/playground/#component-anatomy-slots',
         cssOwner: 'public/css/components/foundation.css',
         snippet: 'design/components/snippets/site-frame.html',
         requiredSlots: ['header', 'body'],
