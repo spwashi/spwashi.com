@@ -6,8 +6,13 @@ import { CAPTURE_PROFILES } from '../lib/capture-profiles.mjs';
 import {
   GERM_AXIS_REALITY,
   GERM_OPERATOR_ALIASES,
+  GERM_TOKEN_DIALS,
   buildGerms,
   canonicalOperatorType,
+  classifyOptics,
+  classifyShapeRadius,
+  classifyTypeVoice,
+  diversitySignatureOf,
   formatGermsSpw,
   freeAxesFor,
   germIdFor,
@@ -15,6 +20,8 @@ import {
   germName,
   routeSubjectSelectors,
   summarizeGerms,
+  tokenIntrigueMove,
+  tokenProfileOf,
 } from '../lib/visual-capture-germs.mjs';
 import { OPERATOR_TYPE_ALIASES } from '../../public/js/kernel/operator-detection.js';
 import { parse } from '../../public/js/semantic/spw-workbench-reader.js';
@@ -320,4 +327,132 @@ test('a germ preserves authored choices in reading order for the next design', (
   assert.deepEqual(germ.subject.destinations, [{ ...destinations[0], operator: 'wonder' }, destinations[1]]);
   assert.match(germ.prompts.connect, /Try a review → .*team-memory.*Request a quote → .*fastest-routes/);
   assert.deepEqual(buildGerms([still()])[0].subject.destinations, []);
+});
+
+test('tokenProfileOf classifies shape, typography, optics, and active vs dormant @property dials', () => {
+  assert.equal(classifyShapeRadius('0px'), 'sharp');
+  assert.equal(classifyShapeRadius('2px'), 'paper');
+  assert.equal(classifyShapeRadius('5px'), 'crisp');
+  assert.equal(classifyShapeRadius('12px'), 'soft');
+  assert.equal(classifyShapeRadius('999px'), 'pill');
+  assert.equal(classifyTypeVoice('"JetBrains Mono", monospace'), 'mono');
+  assert.equal(classifyTypeVoice('"Newsreader", Georgia, serif'), 'serif');
+  assert.equal(classifyTypeVoice('system-ui, sans-serif'), 'sans');
+  assert.equal(classifyOptics({ backdropFilter: 'blur(8px)' }), 'frosted');
+  assert.equal(classifyOptics({ boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }), 'shadowed');
+  assert.equal(classifyOptics({ borderStyle: 'dashed', borderWidth: '1px' }), 'dashed');
+  assert.equal(classifyOptics({ borderStyle: 'solid', borderWidth: '1px' }), 'ruled');
+  assert.equal(classifyOptics({ borderStyle: 'none', borderWidth: '0px' }), 'flat');
+
+  const profile = tokenProfileOf(still({
+    germContext: {
+      tokens: {
+        opColor: 'hsl(180 72% 30%)',
+        shapeSurface: '2px',
+        fontFamily: '"Newsreader", Georgia, serif',
+        borderStyle: 'solid',
+        borderWidth: '1px',
+        dials: {
+          '--spw-tangibility': '0.85',
+          '--spw-coherence': '0.5',
+          '--spw-edge-tension': '0.7',
+          '--spw-accent-strength': '1',
+          '--spw-depth': '0',
+        },
+      },
+    },
+  }));
+  assert.equal(profile.read, true);
+  assert.equal(profile.shape, 'paper');
+  assert.equal(profile.typeVoice, 'serif');
+  assert.equal(profile.optics, 'ruled');
+  assert.deepEqual(profile.activeDials.map((d) => `${d.token}=${d.value}`), [
+    '--spw-tangibility=0.85',
+    '--spw-edge-tension=0.7',
+  ]);
+  assert.deepEqual(profile.dormantDials, ['--spw-coherence', '--spw-accent-strength', '--spw-depth']);
+  assert.ok(GERM_TOKEN_DIALS.length >= 6);
+});
+
+test('contrast pairs stills with productive foils while diversity tracks crowded clusters, outliers, and token moves', () => {
+  const clusterTokens = {
+    shapeSurface: '12px',
+    fontFamily: 'system-ui, sans-serif',
+    backdropFilter: 'blur(10px)',
+    dials: { '--spw-tangibility': '0.5', '--spw-edge-tension': '0', '--spw-coherence': '0.5' },
+  };
+  const crowded = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'].map((id) => still({
+    id,
+    fixtureId: id,
+    label: `Crowded ${id}`,
+    specimenRoute: `/${id}/`,
+    selector: `#${id}`,
+    seat: 'cluster',
+    semantics: { kind: 'panel', operator: 'potential', form: 'brace' },
+    germContext: {
+      within: [],
+      holds: [],
+      material: 'glass',
+      materialSource: 'root',
+      voice: { harmony: 'anchored' },
+      tokens: clusterTokens,
+      assumes: { written: [], pseudo: [] },
+    },
+  }));
+  const outlier = still({
+    id: 'ledger-card',
+    fixtureId: 'ledger-card',
+    label: 'Ledger card',
+    specimenRoute: '/design/materials/',
+    selector: '#material-ledger',
+    seat: 'cluster',
+    semantics: { kind: 'panel', operator: 'potential', form: 'square' },
+    germContext: {
+      within: [],
+      holds: [],
+      material: 'ledger',
+      materialSource: 'own',
+      voice: { harmony: 'editorial' },
+      tokens: {
+        shapeSurface: '0px',
+        fontFamily: '"JetBrains Mono", monospace',
+        borderStyle: 'solid',
+        borderWidth: '1px',
+        dials: { '--spw-tangibility': '0.9', '--spw-edge-tension': '0.75', '--spw-coherence': '0.5' },
+      },
+      assumes: { written: [], pseudo: [] },
+    },
+  });
+
+  const germs = buildGerms([...crowded, outlier]);
+  const gCrowded = germs.find((g) => g.subjectId === 'c1');
+  const gOutlier = germs.find((g) => g.subjectId === 'ledger-card');
+
+  assert.equal(gCrowded.intrigue.rarity, 'crowded');
+  assert.equal(gCrowded.intrigue.clusterSize, 6);
+  assert.equal(gOutlier.intrigue.rarity, 'unique');
+  assert.equal(gOutlier.intrigue.clusterSize, 1);
+
+  assert.deepEqual(gCrowded.contrast.map((c) => c.germId), ['region/ledger-card@pocket']);
+  assert.ok(gCrowded.contrast[0].bridge.includes('seat:cluster'));
+  assert.ok(gCrowded.contrast[0].diverges.some((d) => d.startsWith('material:')));
+  assert.ok(gCrowded.contrast[0].diverges.includes('shape:soft->sharp'));
+
+  assert.match(gCrowded.prompts.diverge, /6 subjects share this crowded register/);
+  assert.match(gCrowded.prompts.diverge, /Contrast against Ledger card/);
+  assert.match(gCrowded.prompts.diverge, /Token move:/);
+  assert.match(gOutlier.prompts.diverge, /unique in this pack/);
+  assert.match(gOutlier.prompts.diverge, /--spw-tangibility: 0\.9/);
+
+  const summary = summarizeGerms(germs);
+  assert.equal(summary.diversity.subjects, 7);
+  assert.equal(summary.diversity.uniqueSignatures, 2);
+  assert.equal(summary.diversity.crowdedClusters.length, 1);
+  assert.equal(summary.diversity.crowdedClusters[0].subjects, 6);
+  assert.deepEqual(summary.diversity.outliers, ['region/ledger-card@pocket']);
+  assert.ok(summary.diversity.underused.materials.includes('paper'));
+  assert.ok(summary.diversity.tokens.dormant.includes('--spw-coherence'));
+  assert.ok(summary.diversity.tokens.active.some((entry) => entry.token === '--spw-edge-tension' && entry.n === 1));
+  assert.deepEqual(tokenIntrigueMove(gCrowded, null), tokenIntrigueMove(gCrowded, null), 'token move is deterministic');
+  assert.ok(diversitySignatureOf(gOutlier.subject, gOutlier.tokens).includes('mat:ledger'));
 });

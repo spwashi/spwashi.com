@@ -53,14 +53,26 @@ export function stableGerm(germ = {}) {
       kind: subject.kind || null,
       seat: subject.seat || null,
       operator: subject.operator || null,
+      form: subject.form || null,
       harmony: subject.harmony || null,
       tempo: subject.tempo || null,
       canopy: subject.canopy || null,
       ownMaterial: subject.ownMaterial || null,
     },
+    tokens: {
+      opColor: germ.tokens?.opColor || null,
+      shape: germ.tokens?.shape || null,
+      typeVoice: germ.tokens?.typeVoice || null,
+      optics: germ.tokens?.optics || null,
+      activeDials: (germ.tokens?.activeDials || []).map(({ token, value }) => ({ token, value })),
+    },
+    stillHash: germ.visual?.hash || null,
+    signature: germ.signature || null,
+    rarity: germ.intrigue?.rarity || null,
     within: (germ.within || []).map(ref),
     holds: (germ.holds || []).map(ref),
     kin: (germ.kin || []).map((k) => ({ germId: k.germId, shared: k.shared })),
+    contrast: (germ.contrast || []).map((c) => ({ germId: c.germId, bridge: c.bridge, diverges: c.diverges })),
     leans: {
       scripts: germ.assumes?.scripts || null,
       runtimeMade: Boolean(germ.assumes?.runtimeMade),
@@ -70,6 +82,7 @@ export function stableGerm(germ = {}) {
     free: [...new Set((germ.free || []).map((f) => f.reality))],
     restage: germ.prompts?.restage || null,
     connect: germ.prompts?.connect || null,
+    diverge: germ.prompts?.diverge || null,
   };
 }
 
@@ -80,10 +93,90 @@ export function mergeLedger(previous = [], next = [], { replace = false } = {}) 
   return [...byId.values()].sort((a, b) => a.germId.localeCompare(b.germId));
 }
 
+/** Compare two stable ledger snapshots to name exact visual and token shifts over time. */
+export function diffGermEntries(previous = [], next = [], { replace = false } = {}) {
+  const prevById = new Map((previous || []).map((entry) => [entry.germId, entry]));
+  const nextById = new Map((next || []).map((entry) => [entry.germId, entry]));
+  const added = [];
+  const removed = [];
+  const moved = [];
+  const counts = { pixels: 0, tokens: 0, signature: 0, contrast: 0, line: 0 };
+
+  for (const [germId, cur] of nextById) {
+    const old = prevById.get(germId);
+    if (!old) {
+      added.push(germId);
+      continue;
+    }
+    const changes = [];
+    if (old.stillHash && cur.stillHash && old.stillHash !== cur.stillHash) {
+      changes.push(`pixels:${old.stillHash.slice(0, 6)}->${cur.stillHash.slice(0, 6)}`);
+      counts.pixels += 1;
+    } else if (!old.stillHash && cur.stillHash) {
+      changes.push(`pixels:+${cur.stillHash.slice(0, 6)}`);
+      counts.pixels += 1;
+    }
+    const oldTok = old.tokens || {};
+    const curTok = cur.tokens || {};
+    let tokenMoved = false;
+    for (const [key, label] of [['shape', 'shape'], ['optics', 'optics'], ['typeVoice', 'type'], ['opColor', 'opColor']]) {
+      if ((oldTok[key] || null) !== (curTok[key] || null)) {
+        changes.push(`${label}:${oldTok[key] || 'none'}->${curTok[key] || 'none'}`);
+        tokenMoved = true;
+      }
+    }
+    const oldDials = new Map((oldTok.activeDials || []).map((d) => [d.token, d.value]));
+    const curDials = new Map((curTok.activeDials || []).map((d) => [d.token, d.value]));
+    for (const [token, value] of curDials) {
+      if (oldDials.get(token) !== value) {
+        changes.push(`${token}:${oldDials.has(token) ? `${oldDials.get(token)}->` : '+'}${value}`);
+        tokenMoved = true;
+      }
+    }
+    for (const token of oldDials.keys()) {
+      if (!curDials.has(token)) {
+        changes.push(`${token}:-`);
+        tokenMoved = true;
+      }
+    }
+    if ((old.subject?.ownMaterial || null) !== (cur.subject?.ownMaterial || null)) {
+      changes.push(`material:${old.subject?.ownMaterial || 'root'}->${cur.subject?.ownMaterial || 'root'}`);
+      tokenMoved = true;
+    }
+    if ((old.subject?.form || null) !== (cur.subject?.form || null)) {
+      changes.push(`form:${old.subject?.form || 'none'}->${cur.subject?.form || 'none'}`);
+      tokenMoved = true;
+    }
+    if (tokenMoved) counts.tokens += 1;
+    if ((old.signature || null) !== (cur.signature || null)) {
+      changes.push(`signature:${cur.signature || 'none'}`);
+      counts.signature += 1;
+    }
+    if ((old.line || null) !== (cur.line || null)) {
+      changes.push('line');
+      counts.line += 1;
+    }
+    const oldContrast = (old.contrast || []).map((c) => c.germId).join(',');
+    const curContrast = (cur.contrast || []).map((c) => c.germId).join(',');
+    if (oldContrast !== curContrast) {
+      changes.push('contrast');
+      counts.contrast += 1;
+    }
+    if (changes.length) moved.push({ germId, changes });
+  }
+  if (replace) {
+    for (const germId of prevById.keys()) {
+      if (!nextById.has(germId)) removed.push(germId);
+    }
+  }
+  return { added, removed, moved, counts };
+}
+
 export function formatLedgerSpw(entries = [], { profile = 'capture' } = {}) {
   const lines = [
     `# Germ ledger — ${profile}`,
     '# One line per still: ~subject[flow]{what it holds}<the realities that may re-stage it>',
+    '# Trailing comment tracks route, visual token stamp, pixel hash, and authored line over time.',
     '',
     `#>germ_ledger_${germName(profile)}`,
     '#:operation #!cache',
@@ -91,7 +184,18 @@ export function formatLedgerSpw(entries = [], { profile = 'capture' } = {}) {
     '',
   ];
   for (const entry of entries) {
-    lines.push(`${germName(entry.germId)} = ${entry.line}  # ${entry.route}${entry.own ? ` · ${entry.own}` : ''}`);
+    const tok = entry.tokens || {};
+    const visualStamp = [
+      tok.shape && `shape:${tok.shape}`,
+      tok.optics && `optics:${tok.optics}`,
+      tok.typeVoice && `type:${tok.typeVoice}`,
+      tok.opColor && `op:${tok.opColor}`,
+      ...(tok.activeDials || []).slice(0, 3).map((d) => `${d.token}=${d.value}`),
+      entry.rarity && `rarity:${entry.rarity}`,
+      entry.stillHash && `still:${entry.stillHash.slice(0, 8)}`,
+    ].filter(Boolean).join(' ');
+    const meta = [entry.route, visualStamp, entry.own].filter(Boolean).join(' · ');
+    lines.push(`${germName(entry.germId)} = ${entry.line}  # ${meta}`);
   }
   return `${lines.join('\n')}\n`;
 }
@@ -145,19 +249,27 @@ export async function recordGermLedger(root, {
   try {
     previous = JSON.parse(await readFile(jsonPath, 'utf8')).germs || [];
   } catch { /* first run for this profile */ }
-  const entries = mergeLedger(previous, germs.map((germ) => stableGerm(germ)), { replace });
+  const nextStable = germs.map((germ) => stableGerm(germ));
+  const entries = mergeLedger(previous, nextStable, { replace });
+  const diff = diffGermEntries(previous, replace ? entries : nextStable, { replace });
   await writeFile(jsonPath, `${JSON.stringify({ kind: 'germ-ledger', profile, germs: entries }, null, 2)}\n`);
   await writeFile(path.join(dir, `${name}.spw`), formatLedgerSpw(entries, { profile }));
 
   const add = ledgerGit(root, ['add', '.gitignore', LEDGER_DIR]);
   if (add.status !== 0) throw new Error(`ledger add failed: ${add.stderr.trim()}`);
   const staged = ledgerGit(root, ['diff', '--cached', '--quiet']);
-  if (staged.status === 0) return { committed: false, sha: null, entries };
-  const message = `germs ${profile}: ${run || 'rebuild'}${stamp ? ` at ${stamp}` : ''}`;
+  if (staged.status === 0) return { committed: false, sha: null, entries, diff };
+  const subject = `germs ${profile}: ${run || 'rebuild'}${stamp ? ` at ${stamp}` : ''}`;
+  const detailParts = [
+    diff.moved.length && `${diff.moved.length} moved (pixels:${diff.counts.pixels}, tokens:${diff.counts.tokens}, signature:${diff.counts.signature})`,
+    diff.added.length && `${diff.added.length} added`,
+    diff.removed.length && `${diff.removed.length} removed`,
+  ].filter(Boolean);
+  const message = detailParts.length ? `${subject}\n\n${detailParts.join(' · ')}` : subject;
   const commit = ledgerGit(root, ['commit', '-q', '-m', message]);
   if (commit.status !== 0) throw new Error(`ledger commit failed: ${(commit.stderr || commit.stdout).trim()}`);
   const sha = ledgerGit(root, ['rev-parse', '--short', 'HEAD']).stdout.trim();
-  return { committed: true, sha, entries };
+  return { committed: true, sha, entries, diff };
 }
 
 function spwText(value) {
@@ -171,6 +283,16 @@ export function formatKeptBlock(entry, { note = '', kept = '' } = {}) {
     entry.holds?.length && `holds ${entry.holds.join(', ')}`,
     entry.kin?.length && `kin ${entry.kin.map((k) => `${k.germId} (${k.shared.join(', ')})`).join('; ')}`,
   ].filter(Boolean).join('; ');
+  const tokenBits = [
+    entry.tokens?.shape && `shape:${entry.tokens.shape}`,
+    entry.tokens?.optics && `optics:${entry.tokens.optics}`,
+    entry.tokens?.typeVoice && `type:${entry.tokens.typeVoice}`,
+    ...(entry.tokens?.activeDials || []).map((d) => `${d.token}=${d.value}`),
+    entry.rarity && `rarity:${entry.rarity}`,
+  ].filter(Boolean).join(', ');
+  const contrast = entry.contrast?.length
+    ? entry.contrast.map((c) => `${c.germId} (bridge ${c.bridge.join(', ')}; differs ${c.diverges.join(', ')})`).join('; ')
+    : '';
   const rows = [
     `  line = ${entry.line}`,
     entry.copyUnit && '  copy = ' + JSON.stringify(entry.copyUnit),
@@ -179,9 +301,12 @@ export function formatKeptBlock(entry, { note = '', kept = '' } = {}) {
       '  link_' + (index + 1) + ' = path[' + germName(operator, 'link') + ']{ ' + JSON.stringify(href) + ' }'),
     entry.own && `  own = \`${spwText(entry.own)}\``,
     `  route = \`${spwText(`${entry.route}${entry.selector ? ` ${entry.selector}` : ''}`)}\``,
+    tokenBits && `  tokens = \`${spwText(tokenBits)}\``,
     sits && `  sits = \`${spwText(sits)}\``,
+    contrast && `  contrast = \`${spwText(contrast)}\``,
     entry.restage && `  restage = \`${spwText(entry.restage)}\``,
     entry.connect && `  connect = \`${spwText(entry.connect)}\``,
+    entry.diverge && `  diverge = \`${spwText(entry.diverge)}\``,
     note && `  note = \`${spwText(note)}\``,
     kept && `  kept = \`${spwText(kept)}\``,
   ].filter(Boolean);

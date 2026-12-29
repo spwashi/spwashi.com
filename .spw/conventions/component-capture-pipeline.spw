@@ -223,10 +223,12 @@
   id = `<flow>/<still id>@<frame>, e.g. region/home-hook@pocket; the still id is a fixture or recipe id, and the flow keeps a fixture's region and component stills apart`
   line = `~subject[flow]{what it holds}<the realities that may re-stage it>, e.g. ~home_hook[region]{frame, hook, measured, clearing}<room, light, motion, reading>`
   own_line = `the author's data-spw-semantic-expression, read from the served HTML: the subject's own, else the region around it, else the first inside; lines scripts write (link-copy's nav[...]) never count`
-  relations = `within and holds test every known fixture and recipe selector on the route; a whole-page still holds everything captured on its route and frame; kin share an operator, seat, region voice (harmony, tempo, canopy) or a material the subject owns, and a material inherited from the root makes no kin`
+  relations = `within and holds test every known fixture and recipe selector on the route; a whole-page still holds everything captured on its route and frame; kin share an operator, seat, region voice (harmony, tempo, canopy) or a material the subject owns, and a material inherited from the root makes no kin; contrast pairs a still with up to two foils that share one structural bridge while diverging in material, form, harmony, shape, optics, typography, or active tokens`
+  tokens = `resolved CSS design tokens read after the shutter: shape class from --shape-surface/radius, typography voice, surface optics, --active-op-color, data-spw-form, and registered @property dials split into active vs dormant against core.css initial values`
+  diversity = `each germ gets a visual signature and pack rarity (unique, rare, common, crowded) plus a deterministic token-intrigue move weighted toward underused materials, forms, and dormant @property dials; summarizeGerms().diversity surfaces crowded clusters, outliers, underused vocabularies, and dormant tokens`
   assumes = `scripts (they make it, finish it, or it reads either way), runtime-written data-spw-* attributes, claimed ::before and ::after, containment, and how far the box slid before it settled`
   free = `the wander axes the still's conditions leave open, grouped by the reality that re-binds them; a scripts-off still keeps only script-free axes`
-  prompts = `restage keeps its operator, seat, holdings and owned material and makes one deterministic move; connect says where it sits and names kin; vary says what it leans on and what is free`
+  prompts = `restage keeps its operator, seat, holdings and owned material and makes one deterministic move; connect says where it sits and names kin; diverge names its live token register, rarity, strongest foil, and a scarcity-weighted token move; vary says what it leans on and what is free`
   files = `germs.json and germs.spw beside each run's manifest.json; the gallery folds each germ under its still with copy buttons`
   commands = #[`npm run visual:germs`, `npm run visual:capture -- --rebuild-germs`, `npm run visual:keep -- <germ id> --note "why"`][reg=set]
   lib = @germs_lib
@@ -235,7 +237,8 @@
 ^"germ_keeping"{
   ledger = `design/components/captures/ (ignored by the site) is its own local git repository; each run (and each --rebuild-germs of a run kept there) commits germs/<profile>.spw and .json with the site commit in the message; a full profile run replaces its ledger, --ids, --changed and retries update their own germs; a pack written elsewhere with --out records nothing, and --no-ledger skips it; git -C design/components/captures log -p germs/germs.spw shows how a germ moved`
   shelf = `design/components/germs.spw in the site holds germs the creator chose, one block each, with an optional note; npm run visual:keep writes it and a re-keep keeps the note`
-  stable = `line, own line, route, selector, subject (kind, seat, operator, voice, owned material), within, holds, kin, leans (scripts, made, pseudo, contain), free realities, restage, connect`
+  stable = `line, own line, route, selector, stillHash (12-char pixel sha256), subject (kind, seat, operator, form, voice, owned material), tokens (opColor, shape, typeVoice, optics, activeDials), signature, rarity, within, holds, kin, contrast, leans (scripts, made, pseudo, contain), free realities, restage, connect, diverge`
+  drift = `recordGermLedger() diffs each run against the previous ledger (diffGermEntries) to name pixel, token, material, form, signature, and contrast shifts in the ledger commit message, germs/<profile>.spw comments, and the gallery changed filter`
   volatile = `attribute counts, slide and settle times, geometry and the vary prompt move with machine load, so they stay in the run`
   refuse = `No submodule: it would publish a local path or the stills. Pixels never enter the site.`
   lib = @keeping_lib

@@ -166,11 +166,11 @@ async function main() {
       return 1;
     }
     const { germs, summary } = await writeGermOutputs(dir, manifest);
-    await writeFile(path.join(dir, 'index.html'), galleryHtml(manifest, germs));
+    const ledger = await recordLedger(options, dir, manifest, germs, { replace: false });
+    await writeFile(path.join(dir, 'index.html'), galleryHtml(manifest, germs, { diff: ledger?.diff || null }));
     process.stdout.write(
       `[visual:germs] ${summary.germs} germs from ${path.relative(ROOT, dir)} · ${summary.read} read in the page · gallery ${path.join(dir, 'index.html')}\n`,
     );
-    await recordLedger(options, dir, manifest, germs, { replace: false });
     return 0;
   }
 
@@ -685,10 +685,10 @@ async function main() {
     await writeFile(path.join(options.out, 'index.json'), `${JSON.stringify(captureIndex, null, 2)}\n`);
     const { germs, summary: germSummary } = await writeGermOutputs(options.out, manifest);
     // A full profile run replaces its ledger; --ids, --changed and retries update their own germs.
-    await recordLedger(options, options.out, manifest, germs, {
+    const ledger = await recordLedger(options, options.out, manifest, germs, {
       replace: !options.ids?.length && !options.changed && !options.retryErrors,
     });
-    await writeFile(path.join(options.out, 'index.html'), galleryHtml(manifest, germs));
+    await writeFile(path.join(options.out, 'index.html'), galleryHtml(manifest, germs, { diff: ledger?.diff || null }));
     if (runLayout) {
       await writeFile(
         path.join(options.out, 'profile.json'),

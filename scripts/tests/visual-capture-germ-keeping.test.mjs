@@ -7,6 +7,7 @@ import path from 'node:path';
 import test from 'node:test';
 
 import {
+  diffGermEntries,
   ensureLedgerRepo,
   formatKeptBlock,
   formatLedgerSpw,
@@ -120,4 +121,98 @@ test('kept Spw distinguishes local copy from an enclosing expression and retains
   assert.match(block, /path\[wonder\]\{ "#practice-2016" \}/);
   assert.match(block, /path\[link\]\{ "#team-memory" \}/);
   assert.ok(readsClean(block));
+});
+
+test('kept Spw preserves stable token signature, contrast foils, and diverge prompt cleanly', () => {
+  const germs = buildGerms([
+    {
+      id: 'glass-panel', fixtureId: 'glass-panel', label: 'Glass panel', flow: 'region', viewport: 'pocket', track: 'qa',
+      file: 'captures/pocket/01-glass.jpg', specimenRoute: '/design/materials/', selector: '#material-glass', seat: 'cluster',
+      semantics: { kind: 'panel', operator: 'wonder', form: 'brace' },
+      germContext: {
+        within: [], holds: [], material: 'glass', materialSource: 'own',
+        tokens: { shapeSurface: '12px', backdropFilter: 'blur(8px)', fontFamily: 'system-ui, sans-serif', dials: { '--spw-depth': '0.6' } },
+        assumes: { written: [], pseudo: [] },
+      },
+    },
+    {
+      id: 'ledger-panel', fixtureId: 'ledger-panel', label: 'Ledger panel', flow: 'region', viewport: 'pocket', track: 'qa',
+      file: 'captures/pocket/02-ledger.jpg', specimenRoute: '/design/materials/', selector: '#material-ledger', seat: 'cluster',
+      semantics: { kind: 'panel', operator: 'wonder', form: 'square' },
+      germContext: {
+        within: [], holds: [], material: 'ledger', materialSource: 'own',
+        tokens: { shapeSurface: '0px', borderStyle: 'solid', borderWidth: '1px', fontFamily: '"JetBrains Mono", monospace', dials: { '--spw-edge-tension': '0.7' } },
+        assumes: { written: [], pseudo: [] },
+      },
+    },
+  ]);
+  const entry = stableGerm(germs[0]);
+  assert.equal(entry.tokens.shape, 'soft');
+  assert.equal(entry.tokens.optics, 'frosted');
+  assert.deepEqual(entry.contrast.map((c) => c.germId), ['region/ledger-panel@pocket']);
+  const block = formatKeptBlock(entry);
+  assert.match(block, /tokens = `.*shape:soft.*optics:frosted.*--spw-depth=0\.6.*`/);
+  assert.match(block, /contrast = `region\/ledger-panel@pocket/);
+  assert.match(block, /diverge = `/);
+  assert.ok(readsClean(block));
+});
+
+test('diffGermEntries and ledger commits track visual pixel and token changes over time', async () => {
+  const before = buildGerms([{
+    id: 'home-hook', fixtureId: 'home-hook', label: 'Home hook', flow: 'region', viewport: 'pocket', track: 'qa',
+    file: 'captures/pocket/01-home-hook.jpg', specimenRoute: '/', selector: '#home-frame', seat: 'hook',
+    sha256: 'aaaa11112222333344445555',
+    semantics: { kind: 'frame', operator: 'potential', form: 'brace' },
+    germContext: {
+      within: [], holds: [], material: 'glass', materialSource: 'root',
+      tokens: { opColor: 'hsl(180 72% 30%)', shapeSurface: '12px', backdropFilter: 'blur(8px)', fontFamily: 'system-ui, sans-serif', dials: { '--spw-edge-tension': '0' } },
+      assumes: { written: [], pseudo: [] },
+    },
+  }]);
+  const after = buildGerms([{
+    id: 'home-hook', fixtureId: 'home-hook', label: 'Home hook', flow: 'region', viewport: 'pocket', track: 'qa',
+    file: 'captures/pocket/01-home-hook.jpg', specimenRoute: '/', selector: '#home-frame', seat: 'hook',
+    sha256: 'bbbb99998888777766665555',
+    semantics: { kind: 'frame', operator: 'potential', form: 'square' },
+    germContext: {
+      within: [], holds: [], material: 'paper', materialSource: 'own',
+      tokens: { opColor: 'hsl(16 74% 38%)', shapeSurface: '2px', borderStyle: 'solid', borderWidth: '1px', fontFamily: '"Newsreader", Georgia, serif', dials: { '--spw-edge-tension': '0.65' } },
+      assumes: { written: [], pseudo: [] },
+    },
+  }]);
+
+  const diff = diffGermEntries(before.map(stableGerm), after.map(stableGerm));
+  assert.equal(diff.counts.pixels, 1);
+  assert.equal(diff.counts.tokens, 1);
+  assert.equal(diff.counts.signature, 1);
+  assert.equal(diff.moved.length, 1);
+  assert.ok(diff.moved[0].changes.includes('pixels:aaaa11->bbbb99'));
+  assert.ok(diff.moved[0].changes.includes('shape:soft->paper'));
+  assert.ok(diff.moved[0].changes.includes('optics:frosted->ruled'));
+  assert.ok(diff.moved[0].changes.includes('type:sans->serif'));
+  assert.ok(diff.moved[0].changes.includes('--spw-edge-tension:+0.65'));
+  assert.ok(diff.moved[0].changes.includes('material:root->paper'));
+  assert.ok(diff.moved[0].changes.includes('form:brace->square'));
+
+  const spw = formatLedgerSpw(after.map(stableGerm), { profile: 'germs' });
+  assert.match(spw, /shape:paper optics:ruled type:serif .*still:bbbb9999/);
+  assert.ok(readsClean(spw));
+
+  const outer = await mkdtemp(path.join(os.tmpdir(), 'germ-visual-diff-'));
+  try {
+    const git = (cwd, args) => spawnSync('git', args, { cwd, encoding: 'utf8' });
+    const root = path.join(outer, 'captures');
+    await ensureLedgerRepo(root);
+    assert.equal(git(root, ['config', '--local', 'user.name', 'Germ Ledger Test']).status, 0);
+    assert.equal(git(root, ['config', '--local', 'user.email', 'germ-ledger-test@example.invalid']).status, 0);
+    const first = await recordGermLedger(root, { profile: 'germs', run: 'runs/day-1', germs: before, replace: true, stamp: 'aaa' });
+    assert.equal(first.committed, true);
+    const second = await recordGermLedger(root, { profile: 'germs', run: 'runs/day-2', germs: after, replace: true, stamp: 'bbb' });
+    assert.equal(second.committed, true);
+    assert.equal(second.diff.counts.pixels, 1);
+    const body = git(root, ['log', '-1', '--format=%B']).stdout;
+    assert.match(body, /1 moved \(pixels:1, tokens:1, signature:1\)/);
+  } finally {
+    await rm(outer, { recursive: true, force: true });
+  }
 });
