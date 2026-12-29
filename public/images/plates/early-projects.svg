@@ -17,7 +17,7 @@
   <g transform="translate(0 0)">
     <rect width="520" height="370" fill="#f3ead4"/>
     <text x="22" y="29" class="small">HIGH SCHOOL   /   READ THROUGH SPW TODAY</text>
-    <a href="https://spwashi.com/about/work/#windmill">
+    <a href="https://spwashi.com/about/work/practice/#windmill">
       <rect class="hit" width="512" x="4" y="40" height="137"/>
       <g transform="translate(22 61)" stroke="#754724" stroke-width="2" stroke-linejoin="round">
         <title>Balsa blades, paddle-shaped first and triangular later</title>
@@ -32,7 +32,7 @@
       <text x="146" y="153" class="route">What changes with the shape?</text>
     </a>
     <path d="M22 182H498" stroke="#aea58c"/>
-    <a href="https://spwashi.com/about/work/#decorations">
+    <a href="https://spwashi.com/about/work/practice/#decorations">
       <rect class="hit" width="512" x="4" y="184" height="134"/>
       <g transform="translate(20 201)">
         <title>Custom drink tag illustrated with a string loop</title>
@@ -49,7 +49,7 @@
       <text x="146" y="271" style="font:17px monospace"><tspan fill="#913d21">plastic</tspan><tspan fill="#7a405c">[drink_tag]</tspan>{keep ~&gt; reuse}</text>
       <text x="146" y="299" class="route">Could the tag serve another guest?</text>
     </a>
-    <a href="https://spwashi.com/about/work/#spw-awareness">
+    <a href="https://spwashi.com/about/work/years/#spw-awareness">
       <rect x="0" y="322" width="520" height="48" fill="#183938"/>
       <text x="22" y="352" class="light" font-size="19">2017 · Learning from text → writing relationships in Spw</text>
     </a>

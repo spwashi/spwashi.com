@@ -139,7 +139,7 @@ export const readings = [
   ["/topics/#topics-tuning", "Tune this atlas"],
   ["/recipes/garden/#garden-register", "Garden Register"],
   ["/topics/software/lattices/#lattice-theory", "Lattice Essentials"],
-  ["/about/work/#practice-years", "How teams learn"],
+  ["/about/work/years/#practice-years", "How teams learn"],
   ["/services/creator/#pfp-drops", "PFP Drops & Identity Kits"],
   ["/about/domains/bane.land/#bane-frame", "bane.land"],
   ["/topics/software/#algorithm-scale-cluster", "Algorithm + Evidence Cluster"],

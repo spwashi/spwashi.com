@@ -487,7 +487,7 @@ export const REGION_ECOLOGY_FIXTURES = Object.freeze([
         label: 'Career connections',
         seat: 'path',
         selector: '#combine-years',
-        specimenRoute: '/about/work/',
+        specimenRoute: '/about/work/years/',
         cssOwner: 'public/css/components/practice-years.css',
         layoutScenarios: ['pocket', 'fold', 'broadsheet'],
         captureValue: 'A reading that leads to a reproducible exercise.',

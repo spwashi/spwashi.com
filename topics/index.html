@@ -1,6 +1,6 @@
 <spw-page
-    extra_styles="/public/css/components/number-lab.css|/public/css/components/reading-day.css"
-    extra_scripts="/public/js/modules/topics/offer-lab.js|/public/js/modules/topics/reading-day.js"
+    extra_styles="/public/css/components/reading-day.css"
+    extra_scripts="/public/js/modules/topics/reading-day.js"
     title="Spwashi • Topics"
     description="Topics. A question that changed shape, then the neighboring room."
     canonical="https://spwashi.com/topics/"
@@ -249,17 +249,17 @@
                         <g class="topic-map__line">
                             <use class="topic-map__fields" href="/public/data/topic-map.svg#fields"/>
                             <use class="topic-map__links" href="/public/data/topic-map.svg#links"/>
-                            <path class="topic-map__bars" d="M5.2 0V-150M15.5 0V-150M25.8 0V-150M36.1 0V-150M46.4 0V-120M56.7 0V-120M67 0V-150M77.3 0V-120M87.6 0V-150M97.9 0V-90M108.2 0V-150M118.6 0V-150M128.9 0V-150M139.2 0V-120M149.5 0V-90M159.8 0V-120M170.1 0V-90M180.4 0V-120M190.7 0V-120M201 0V-90M211.3 0V-90M221.6 0V-150M232 0V-150M242.3 0V-150M252.6 0V-150M262.9 0V-120M273.2 0V-150M283.5 0V-150M293.8 0V-150M304.1 0V-150M314.4 0V-150M324.7 0V-150M335.1 0V-150M345.4 0V-150M355.7 0V-90M366 0V-60M376.3 0V-90M386.6 0V-60M396.9 0V-90M407.2 0V-90M417.5 0V-90M427.8 0V-90M438.1 0V-90M448.5 0V-90M458.8 0V-120M469.1 0V-120M479.4 0V-120M489.7 0V-120M500 0V-90M510.3 0V-90M520.6 0V-90M530.9 0V-90M541.2 0V-90M551.5 0V-90M561.9 0V-90M572.2 0V-90M582.5 0V-60M592.8 0V-90M603.1 0V-90M613.4 0V-60M623.7 0V-90M634 0V-90M644.3 0V-30M654.6 0V-60M664.9 0V-90M675.3 0V-90M685.6 0V-60M695.9 0V-90M706.2 0V-60M716.5 0V-90M726.8 0V-60M737.1 0V-60M747.4 0V-30M768 0V-30M778.4 0V-60M788.7 0V-60M799 0V-30M809.3 0V-60M819.6 0V-60M829.9 0V-60M840.2 0V-60M850.5 0V-60M860.8 0V-60M871.1 0V-60M881.4 0V-30M891.8 0V-60M902.1 0V-60M912.4 0V-60M922.7 0V-60M933 0V-60M943.3 0V-60M953.6 0V-60M963.9 0V-60M974.2 0V-60M984.5 0V-90M994.8 0V-120"/>
+                            <path class="topic-map__bars" d="M5.1 0V-150M15.3 0V-150M25.5 0V-150M35.7 0V-150M45.9 0V-120M56.1 0V-120M66.3 0V-150M76.5 0V-120M86.7 0V-150M96.9 0V-90M107.1 0V-150M117.3 0V-150M127.6 0V-150M137.8 0V-120M148 0V-90M158.2 0V-120M168.4 0V-90M178.6 0V-120M188.8 0V-120M199 0V-90M209.2 0V-90M219.4 0V-150M229.6 0V-150M239.8 0V-150M250 0V-150M260.2 0V-120M270.4 0V-150M280.6 0V-150M290.8 0V-150M301 0V-150M311.2 0V-150M321.4 0V-150M331.6 0V-150M341.8 0V-150M352 0V-90M362.2 0V-60M372.4 0V-90M382.7 0V-60M392.9 0V-90M403.1 0V-90M413.3 0V-90M423.5 0V-90M433.7 0V-90M443.9 0V-90M454.1 0V-120M464.3 0V-120M474.5 0V-120M484.7 0V-120M494.9 0V-90M505.1 0V-90M515.3 0V-90M525.5 0V-90M535.7 0V-90M545.9 0V-60M556.1 0V-90M566.3 0V-90M576.5 0V-90M586.7 0V-90M596.9 0V-90M607.1 0V-60M617.3 0V-90M627.6 0V-90M637.8 0V-60M648 0V-30M658.2 0V-90M668.4 0V-90M678.6 0V-60M688.8 0V-90M699 0V-60M709.2 0V-60M719.4 0V-90M729.6 0V-60M739.8 0V-30M760.2 0V-60M770.4 0V-60M780.6 0V-30M790.8 0V-60M801 0V-60M811.2 0V-30M821.4 0V-60M831.6 0V-60M841.8 0V-60M852 0V-60M862.2 0V-60M872.4 0V-30M882.7 0V-60M892.9 0V-60M903.1 0V-60M913.3 0V-60M923.5 0V-60M933.7 0V-60M943.9 0V-60M954.1 0V-60M964.3 0V-60M974.5 0V-90M984.7 0V-120M994.9 0V-120"/>
                             <use class="topic-map__topics" href="/public/data/topic-map.svg#topics"/>
-                            <path class="topic-map__lead topic-map__lead--wide" d="M757.7 0V-211M644.3 -30V-211M366 -60V-298M97.9 -90V-211M56.7 -120V-298"/>
-                            <path class="topic-map__lead topic-map__lead--tall" d="M757.7 0V-170L757.7 -204M644.3 -30V-170L644.3 -204M366 -60V-170L366 -204M97.9 -90V-170L101.1 -204M56.7 -120V-170L56.7 -204"/>
-                            <path class="topic-map__under" d="M757.7 0A56.7 259.3 0 0 1 644.3 0M644.3 0A139.2 452.5 0 0 1 366 0M366 0A134 442.1 0 0 1 97.9 0M97.9 0A20.6 138.5 0 0 1 56.7 0"/>
-                            <path class="topic-map__way" d="M757.7 0A56.7 259.3 0 0 1 644.3 0M644.3 0A139.2 452.5 0 0 1 366 0M366 0A134 442.1 0 0 1 97.9 0M97.9 0A20.6 138.5 0 0 1 56.7 0"/>
-                            <path class="topic-map__stops" d="M757.7 0h.01M644.3 0h.01M366 0h.01M97.9 0h.01M56.7 0h.01"/>
+                            <path class="topic-map__lead topic-map__lead--wide" d="M750 0V-211M648 -30V-211M362.2 -60V-298M96.9 -90V-211M56.1 -120V-298"/>
+                            <path class="topic-map__lead topic-map__lead--tall" d="M750 0V-170L750 -204M648 -30V-170L648 -204M362.2 -60V-170L362.2 -204M96.9 -90V-170L100.6 -204M56.1 -120V-170L56.1 -204"/>
+                            <path class="topic-map__under" d="M750 0A51 242.9 0 0 1 648 0M648 0A142.9 459.9 0 0 1 362.2 0M362.2 0A132.7 439.3 0 0 1 96.9 0M96.9 0A20.4 137.6 0 0 1 56.1 0"/>
+                            <path class="topic-map__way" d="M750 0A51 242.9 0 0 1 648 0M648 0A142.9 459.9 0 0 1 362.2 0M362.2 0A132.7 439.3 0 0 1 96.9 0M96.9 0A20.4 137.6 0 0 1 56.1 0"/>
+                            <path class="topic-map__stops" d="M750 0h.01M648 0h.01M362.2 0h.01M96.9 0h.01M56.1 0h.01"/>
                         </g>
                     </svg>
-                    <ul class="topic-map__field-names"><li style="--u:6.7%">film</li><li style="--u:17.5%">craft</li><li style="--u:28.4%">fields</li><li style="--u:56.7%">software</li><li style="--u:84.5%">math</li></ul>
-                    <ol class="topic-map__names"><li style="--u:75.8%;--half:3.5rem;--lean:-50%;--row:0;--down:0rem">Forecasting</li><li style="--u:64.4%;--half:0rem;--lean:-100%;--row:0;--down:0rem">Visualization</li><li style="--u:36.6%;--half:5.1rem;--lean:-50%;--row:1;--down:0rem">Develop Your Sound</li><li style="--u:9.8%;--half:0rem;--lean:0%;--row:0;--down:0.1rem">Release Rhythm</li><li style="--u:5.7%;--half:2rem;--lean:-50%;--row:1;--down:0rem">Film</li></ol>
+                    <ul class="topic-map__field-names"><li style="--u:6.6%">film</li><li style="--u:17.3%">craft</li><li style="--u:28.1%">fields</li><li style="--u:56.1%">software</li><li style="--u:83.7%">math</li></ul>
+                    <ol class="topic-map__names"><li style="--u:75%;--half:3.5rem;--lean:-50%;--row:0;--down:0rem">Forecasting</li><li style="--u:64.8%;--half:0rem;--lean:-100%;--row:0;--down:0rem">Visualization</li><li style="--u:36.2%;--half:5.1rem;--lean:-50%;--row:1;--down:0rem">Develop Your Sound</li><li style="--u:9.7%;--half:0rem;--lean:0%;--row:0;--down:0.1rem">Release Rhythm</li><li style="--u:5.6%;--half:2rem;--lean:-50%;--row:1;--down:0rem">Film</li></ol>
                 </div>
                 <p class="topic-map__expr" aria-hidden="true"><code>~[way]{<b>forecasting</b> ~&gt; <b>film</b>}</code></p>
                 <figcaption>Each dot is a topic and each curve is a link between two of them. The bars count how many links away everything is from <b class="topic-map__here">Forecasting</b>. <span class="topic-map__press">Press the map to go somewhere else.</span></figcaption>
@@ -299,59 +299,10 @@
 
         <section class="spw-frame" id="practical-entrepreneurship" data-spw-kind="frame" aria-labelledby="entrepreneurship-title">
             <header class="frame-heading" data-spw-slot="header">
+                <a class="frame-sigil" href="/topics/entrepreneurship/" data-spw-operator="action">!entrepreneurship</a>
                 <h2 id="entrepreneurship-title">Practical entrepreneurship</h2>
             </header>
-            <p data-spw-copy-unit="topics.entrepreneurship.lede">What goes on the front table today? One customer, one useful result, the time you actually have. Run these three checks on one offer, or compare scales in the <a href="/tools/budgeting/#number-sense">number-sense chamber</a>.</p>
-            <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="topics-entrepreneurship-specimen" data-spw-semantic-expression="offer@afternoon{ prep &amp; capacity ~&gt; bundle }&lt;continuity&gt;" title="offer at afternoon, a path.">offer@afternoon{ prep &amp; capacity ~&gt; bundle }&lt;continuity&gt;</span></p>
-            <div class="frame-grid frame-grid--dense">
-                <article class="spw-panel" data-spw-kind="panel" id="microeconomics" data-spw-concept="studio-offer" data-spw-semantic-expression="offer[capacity]{time &amp; cost}">
-                    <h3>Microeconomics · price an afternoon</h3>
-                    <p>Suppose you have four hours. Eight $25 sketches at 30 minutes each and two $100 portraits at two hours each both gross $200 if every spot sells.</p>
-                    <p class="shop-add-inline"><button type="button" class="spw-chip" data-spw-operator="action" data-cart-add="plate" aria-label="Add Illustration plate ($250) to cart" hidden>!add[plate]</button> <a class="spw-chip" data-spw-operator="substrate" href="/shop/#cart" hidden>$cart</a></p>
-                    <details>
-                        <summary>What if each order takes 15 minutes to arrange?</summary>
-                        <p>Now you can finish five sketches ($125) or one portrait ($100). One portrait plus two sketches fits in 225 minutes and grosses $150. That leaves 15 minutes for delays.</p>
-                        <p>What if one buyer orders three sketches in a single conversation? You save 30 minutes if you can arrange them together. That’s the time to draw another sketch, provided the same buyer wants it.</p>
-                        <p>Subtract materials and fees. How many buyers can you reach today? Try the calculation with your own times and prices.</p>
-                    </details>
-                </article>
-                <article class="spw-panel" data-spw-kind="panel" data-spw-concept="page-craft">
-                    <h3>Web development · take an order</h3>
-                    <p>Put the offer on one page. Ask a friend to find the price, the next available slot and the way to book. Stay quiet and watch where they pause.</p>
-                    <p><a href="/topics/software/browser/#first-page">Build and test the page</a> · <a href="/services/?bundle=page-check,fix#compose-a-bundle">Get help with a page</a></p>
-                    <p class="shop-add-inline"><button type="button" class="spw-chip" data-spw-operator="action" data-cart-add="single-page,signup,share-images" aria-label="Add Promote an offer pack to cart" hidden>!add[offer_pack]</button> <a class="spw-chip" data-spw-operator="substrate" href="/shop/#cart" hidden>$cart</a></p>
-                </article>
-                <article class="spw-panel" data-spw-kind="panel" data-spw-concept="page-craft">
-                    <h3>Operations · run a second shift</h3>
-                    <p>Give a teammate the next order. What do they need from you before they can deliver it? Write that down. Tomorrow, try handing over two orders together and time the difference.</p>
-                    <p><a href="/about/work/#business-shapes">Choose a business shape</a> · <a href="/topics/math/scale-intuition/#team-of-thirty">Organize a team of thirty</a></p>
-                    <p class="shop-add-inline"><button type="button" class="spw-chip" data-spw-operator="action" data-cart-add="page-check,handoff" aria-label="Add Hand off a site bundle to cart" hidden>!add[handoff]</button> <a class="spw-chip" data-spw-operator="substrate" href="/shop/#cart" hidden>$cart</a></p>
-                </article>
-            </div>
-            <details id="party-reuse" class="spw-panel">
-                <summary>What does a second party cost?</summary>
-                <p>Imagine a reusable version of <a href="/about/work/#decorations">the drink tags I made in high school</a>. You bring 12 tags to a party and get 9 back. How many do you need to make for another 12 guests?</p>
-                <p>If all nine can be cleaned and relabeled, you need three more. That’s 15 tags for 24 guests across two parties. Compare the material you save with the time, water and travel it takes to collect and clean the tags. What changes if both parties happen at once?</p>
-            </details>
-            <div id="offer-lab" hidden>
-                <section class="number-lab spw-panel" aria-labelledby="offer-title">
-                    <h3 id="offer-title">What can you promise today?</h3>
-                    <p>Try a day of drawing. A sketch takes 30 minutes and a portrait takes 120. Each order also takes time to discuss, approve and deliver. These are example prices.</p>
-                    <div class="number-lab__ask">
-                        <label>Minutes available <input type="number" id="available" min="0" max="1440" value="240"></label>
-                        <label>Minutes per conversation <input type="number" id="coordination" min="0" max="1440" value="15"></label>
-                    </div>
-                    <div class="number-lab__ask">
-                        <label>Sketches <input type="number" id="sketches" min="0" max="48" value="2"></label>
-                        <label>Price per sketch ($) <input type="number" id="sketch-price" min="0" max="99999" value="25"></label>
-                        <label>Portraits <input type="number" id="portraits" min="0" max="12" value="1"></label>
-                        <label>Price per portrait ($) <input type="number" id="portrait-price" min="0" max="99999" value="100"></label>
-                    </div>
-                    <label><input type="checkbox" id="group-sketches"> One buyer approves all the sketches together</label>
-                    <output aria-live="polite"></output>
-                    <p>Before you post, subtract your costs and check demand. Who asked for this work, and how many conversations can you keep up with?</p>
-                </section>
-            </div>
+            <p data-spw-copy-unit="topics.entrepreneurship.lede">Price an afternoon, take an order, run a second shift, and test what you can promise today in <a href="/topics/entrepreneurship/">Practical entrepreneurship →</a> (with the offer lab, <a href="/topics/entrepreneurship/#microeconomics">microeconomics</a>, and <a href="/topics/entrepreneurship/#party-reuse">reuse math</a>).</p>
         </section>
 
         <aside class="spw-panel" id="working-questions" aria-labelledby="working-questions-title">

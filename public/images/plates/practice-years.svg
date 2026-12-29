@@ -58,7 +58,7 @@
     <text x="168" y="182" class="small" style="letter-spacing:0">{ SPECIMEN · PRACTICE · SETTING }</text>
 
     <g color="#945026" transform="translate(0 196)">
-      <a id="landing-2013" target="_top" href="https://spwashi.com/about/work/#practice-2013">
+      <a id="landing-2013" target="_top" href="https://spwashi.com/about/work/years/#practice-2013">
         <title>2013 · #anchor · promise[invoice]{form ~&gt; php ~&gt; sql} · Trace a promise</title>
         <rect class="hit" x="4" width="142" height="95" rx="6"/>
         <path stroke="#c9cab9" d="M19 0H501"/>
@@ -77,7 +77,7 @@
     </g>
 
     <g color="#945026" transform="translate(0 292)">
-      <a id="landing-2015" target="_top" href="https://spwashi.com/about/work/#practice-2015">
+      <a id="landing-2015" target="_top" href="https://spwashi.com/about/work/years/#practice-2015">
         <title>2015 · ?rehearse · framework[v5]{invariant ~&gt; template} · Test an idea cheaply</title>
         <rect class="hit" x="4" width="142" height="95" rx="6"/>
         <path stroke="#c9cab9" d="M19 0H501"/>
@@ -96,7 +96,7 @@
     </g>
 
     <g color="#236857" transform="translate(0 388)">
-      <a id="landing-2016" target="_top" href="https://spwashi.com/about/work/#practice-2016">
+      <a id="landing-2016" target="_top" href="https://spwashi.com/about/work/years/#practice-2016">
         <title>2016 · ~weave · shift[2016]{factshift &amp; kitchen &amp; extension} · Adapt a lesson</title>
         <rect class="hit" x="4" width="142" height="95" rx="6"/>
         <path stroke="#c9cab9" d="M19 0H501"/>
@@ -115,7 +115,7 @@
     </g>
 
     <g color="#236857" transform="translate(0 484)">
-      <a id="landing-2017" target="_top" href="https://spwashi.com/about/work/#practice-2017">
+      <a id="landing-2017" target="_top" href="https://spwashi.com/about/work/years/#practice-2017">
         <title>2017 · .orient · sbme[committees]{question ~&gt; peer_lead} · Teach a peer to lead</title>
         <rect class="hit" x="4" width="142" height="95" rx="6"/>
         <path stroke="#c9cab9" d="M19 0H501"/>
@@ -134,7 +134,7 @@
     </g>
 
     <g color="#7a405c" transform="translate(0 580)">
-      <a id="landing-2018" target="_top" href="https://spwashi.com/about/work/#practice-2018">
+      <a id="landing-2018" target="_top" href="https://spwashi.com/about/work/years/#practice-2018">
         <title>2018 · #anchor · event[id]{brand_a ~ brand_b} · Agree on a format</title>
         <rect class="hit" x="4" width="142" height="95" rx="6"/>
         <path stroke="#c9cab9" d="M19 0H501"/>
@@ -153,7 +153,7 @@
     </g>
 
     <g color="#7a405c" transform="translate(0 676)">
-      <a id="landing-2019" target="_top" href="https://spwashi.com/about/work/#practice-2019">
+      <a id="landing-2019" target="_top" href="https://spwashi.com/about/work/years/#practice-2019">
         <title>2019 · ?rehearse · craft[detail]{draft ~&gt; review ~&gt; checkout} · Follow a detail through</title>
         <rect class="hit" x="4" width="142" height="95" rx="6"/>
         <path stroke="#c9cab9" d="M19 0H501"/>
@@ -172,7 +172,7 @@
     </g>
 
     <g color="#325a88" transform="translate(0 772)">
-      <a id="landing-2022" target="_top" href="https://spwashi.com/about/work/#practice-2022">
+      <a id="landing-2022" target="_top" href="https://spwashi.com/about/work/years/#practice-2022">
         <title>2022 · ~weave · proposal[types]{untyped ~ typed} · Build agreement</title>
         <rect class="hit" x="4" width="142" height="95" rx="6"/>
         <path stroke="#c9cab9" d="M19 0H501"/>
@@ -191,7 +191,7 @@
     </g>
 
     <g color="#325a88" transform="translate(0 868)">
-      <a id="landing-stabilization" target="_top" href="https://spwashi.com/about/work/#stabilization">
+      <a id="landing-stabilization" target="_top" href="https://spwashi.com/about/work/years/#stabilization">
         <title>2022 · ^offer · map[routes]{stabilize ~&gt; decision} · Map the codebase</title>
         <rect class="hit" x="4" width="142" height="95" rx="6"/>
         <path stroke="#c9cab9" d="M19 0H501"/>
@@ -210,7 +210,7 @@
     </g>
 
     <g id="layer-early" transform="translate(0 964)">
-      <a target="_top" href="https://spwashi.com/about/work/#early-practice">
+      <a target="_top" href="https://spwashi.com/about/work/practice/#early-practice">
         <rect width="520" height="50" fill="#183938"/>
         <text x="22" y="31" class="light" font-size="15">PLTW · ACT-SO · speech · wonder[early]{make ~&gt; test} ↗</text>
       </a>
@@ -245,7 +245,7 @@
         <text x="120" y="96" font-size="17">Factshift → factshift.center · ~10 years</text>
       </g>
       <path d="M22 344H498" stroke="#87a098"/>
-      <a href="https://spwashi.com/about/work/#team-memory" target="_top">
+      <a href="https://spwashi.com/about/work/practice/#team-memory" target="_top">
         <text x="22" y="369" class="small" style="letter-spacing:0">#stay ~&gt; ~also ↗</text>
       </a>
       <g id="layer-colleagues" transform="translate(22 400)">
@@ -268,7 +268,7 @@
       <g transform="translate(0 68)" color="#236857">
         <circle cx="35" cy="0" r="7" fill="currentColor"/>
         <text x="55" y="5" class="spw">review[code]{ trace ~&gt; explain }</text>
-        <a href="https://spwashi.com/about/work/#team-memory" target="_top">
+        <a href="https://spwashi.com/about/work/practice/#team-memory" target="_top">
           <rect class="hit" x="55" y="10" width="434" height="27"/>
           <text x="55" y="30" font-size="18">What does this rule protect? ↗</text>
         </a>
@@ -276,7 +276,7 @@
       <g transform="translate(0 121)" color="#945026">
         <path d="M35 -9L44 0 35 9 26 0Z" fill="currentColor"/>
         <text x="55" y="5" class="spw">practice[careers]{ compare ~&gt; rehearse }</text>
-        <a href="https://spwashi.com/about/work/#career-alignment" target="_top">
+        <a href="https://spwashi.com/about/work/practice/#career-alignment" target="_top">
           <rect class="hit" x="55" y="10" width="434" height="27"/>
           <text x="55" y="30" font-size="18">Where do two judgments differ? ↗</text>
         </a>
@@ -284,7 +284,7 @@
       <g transform="translate(0 174)" color="#7a405c">
         <rect x="28" y="-7" width="14" height="14" fill="currentColor"/>
         <text x="55" y="5" class="spw">story[community]{ share ~&gt; listen }</text>
-        <a href="https://spwashi.com/about/work/#community-practice" target="_top">
+        <a href="https://spwashi.com/about/work/practice/#community-practice" target="_top">
           <rect class="hit" x="55" y="10" width="434" height="27"/>
           <text x="55" y="30" font-size="18">What would you tell a friend? ↗</text>
         </a>

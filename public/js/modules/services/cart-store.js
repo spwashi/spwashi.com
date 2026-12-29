@@ -17,7 +17,7 @@ const DISCOVERY_TRAILS = Object.freeze({
   empty: Object.freeze({
     prompt: 'Explore a topic first, or add items from any page:',
     links: Object.freeze([
-      { href: '/topics/#practical-entrepreneurship', label: '?topics' },
+      { href: '/topics/entrepreneurship/', label: '?entrepreneurship' },
       { href: '/design/components/recipes/', label: '#>recipes' },
     ]),
   }),
