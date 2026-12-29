@@ -26,6 +26,7 @@ export const SITE_COUPLED = Object.freeze([
 /** Interface primitives whose own closures stay free of site settings, chrome, or memory. */
 export const INTERFACE_PORTABLE = new Map([
   ['public/js/interface/arc-lifecycle.js', 'delegated gesture-loop states on semantic elements'],
+  ['public/js/interface/cauldron/held-line.js', 'relative spw-lines.json reader and daily kin deal over kernel day-seed'],
   ['public/js/interface/field-composition.js', 'standalone interactive field canvas with lazy ingredient storage'],
   ['public/js/interface/guide-badge.js', 'bus-backed collectible badge tracker over kernel storage'],
   ['public/js/interface/image-discovery-rewards.js', 'sessionStorage image reveal dispatcher over kernel utilities'],

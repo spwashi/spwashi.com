@@ -129,7 +129,7 @@ function htmlReferences() {
         stack.push(full);
       } else if (entry.name.endsWith('.html')) {
         const source = fs.readFileSync(full, 'utf8');
-        for (const match of source.matchAll(/\/public\/js\/[^"'\s)]+\.js/g)) refs.add(match[0].slice(1));
+        for (const match of source.matchAll(/\/public\/js\/[^"'\s)|]+\.js/g)) refs.add(match[0].slice(1));
       }
     }
   }
