@@ -19,7 +19,8 @@ export function clearPins() {
 }
 
 export function buildPinRecord(meta = {}, page = window.location.pathname) {
-  return {
+  const expression = typeof meta.semantic?.expression === 'string' ? meta.semantic.expression.trim() : '';
+  const record = {
     page,
     id: meta.id,
     timestamp: Date.now(),
@@ -28,6 +29,8 @@ export function buildPinRecord(meta = {}, page = window.location.pathname) {
     operator: meta.operator,
     context: meta.context,
   };
+  if (expression) record.expression = expression;
+  return record;
 }
 
 export function pinRecordKey(page = window.location.pathname, id = '') {

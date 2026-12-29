@@ -121,8 +121,28 @@ describe('template header & footer flow contracts', () => {
     assert.match(output, /href="\/contact\/"/);
     assert.match(output, /href="\/services\/#pricing"/);
     assert.match(output, /href="https:\/\/spw\.quest\/pivot"/);
+    assert.match(output, /href="\/design\/folios\/"[^>]*>Folios<\/a>/);
     assert.doesNotMatch(output, /href="\/about"/);
     assert.doesNotMatch(output, /href="\/contact"/);
+  });
+
+  it('a nav that already points at the shelf names that door Folios', async () => {
+    const source = `<spw-page title="Home" description="Home" canonical="https://spwashi.com/"></spw-page>
+<body><spw-site-header current="Home" current_href="/" nav_items="Home:/|Art:/design/folios/|Settings:/settings/"></spw-site-header></body>`;
+    const { output, warnings } = await renderTemplate(source, { sourceLabel: 'test-nav-folio-name' });
+    assert.deepEqual(warnings, []);
+    assert.match(output, /href="\/design\/folios\/"[^>]*>Folios<\/a>/);
+    assert.doesNotMatch(output, />Art<\/a>/);
+    assert.equal(output.match(/href="\/design\/folios\/"/g).length, 1);
+  });
+
+  it('a project folio door keeps its name, and the shelf takes the other', async () => {
+    const source = `<spw-page title="Projects" description="Projects" canonical="https://spwashi.com/projects/"></spw-page>
+<body><spw-site-header current="Projects" current_href="/projects/" nav_items="Home:/|Folios:/projects/folios/|Settings:/settings/"></spw-site-header></body>`;
+    const { output, warnings } = await renderTemplate(source, { sourceLabel: 'test-nav-folio-shelf' });
+    assert.deepEqual(warnings, []);
+    assert.match(output, /href="\/projects\/folios\/"[^>]*>Folios<\/a>/);
+    assert.match(output, /href="\/design\/folios\/"[^>]*>Shelf<\/a>/);
   });
 
   it('spw-site-footer resolves honest scripts-off Next links per route and honors explicit next_href/next_label', async () => {

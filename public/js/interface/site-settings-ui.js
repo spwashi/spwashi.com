@@ -399,7 +399,7 @@ const emitSettingsFeedbackCredit = (partial = {}, saved = getSiteSettings(), sou
       : saved.metacognitiveStance === 'integrator'
         ? 'References, relation bridges, and synthesis handles are more salient.'
         : saved.metacognitiveStance === 'overflow'
-          ? 'Dense semantic handles and generous traces are allowed to surface.'
+          ? 'Dense lines and generous traces are allowed to surface.'
           : 'Core reading anchors and local state cues stay quiet.';
 
   document.dispatchEvent(new CustomEvent('spw:discovery-reward', {

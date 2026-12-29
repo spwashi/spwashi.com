@@ -8,14 +8,42 @@
  * ========================================================================== */
 
 import {
+  scanSpwExpression,
   describeSpwDimensionality,
   describeSpwExpression,
 } from '/public/js/semantic/spw-expression-geometry.js';
+import { expressionPlaces, expressionReading, expressionTitle } from '/public/js/semantic/expression-places.js';
 import { writeDatasetValue } from '/public/js/kernel/dom-contracts.js';
 import { readJson, writeJson } from '/public/js/kernel/storage-utils.js';
 import { readViewportBox } from '/public/js/kernel/viewport.js';
 
 const STORAGE_KEY = 'spw-edited-expressions';
+const LINE_LIST = new URL('../../../data/spw-lines.json', import.meta.url);
+const GENERIC_TITLE = /^(Click to (inspect or edit|inspect or vary a slot|inspect or vary a station|edit or open Geometry HUD|edit or drop))$/;
+const authoredTitles = new WeakMap();
+
+let lineCatalogPromise = null;
+let lineCatalog = null;
+function askLineCatalog() {
+  lineCatalogPromise ||= fetch(LINE_LIST)
+    .then((response) => (response.ok ? response.json() : null))
+    .then((data) => {
+      lineCatalog = data;
+      return data;
+    })
+    .catch(() => null);
+  return lineCatalogPromise;
+}
+
+function paintExpressionTitle(el, source, place) {
+  if (!authoredTitles.has(el)) authoredTitles.set(el, el.getAttribute('title') || '');
+  const authored = authoredTitles.get(el);
+  if (authored && !GENERIC_TITLE.test(authored)) {
+    el.title = place?.room ? `${authored} Opens ${place.room}.` : authored;
+    return;
+  }
+  el.title = expressionTitle(source, place);
+}
 
 const KNOWN_ROUTES = Object.freeze({
   software: '/topics/software/',
@@ -37,6 +65,12 @@ const KNOWN_ROUTES = Object.freeze({
   craft: '/craft/',
   about: '/about/',
   services: '/services/',
+  shop: '/shop/',
+  cart: '/shop/#cart',
+  bundle: '/shop/#compose-a-bundle',
+  folios: '/design/folios/',
+  budgeting: '/tools/budgeting/',
+  calibration: '/research/#calibration-loops',
   plans: '/plans/',
   play: '/play/',
   settings: '/settings/',
@@ -161,7 +195,7 @@ function ensureHud() {
 
   hud.innerHTML = `
     <div class="spw-expression-hud__header">
-      <span class="spw-expression-hud__title">Geometry &amp; Boundary Lens</span>
+      <span class="spw-expression-hud__title">This line</span>
       <span class="spec-pill" data-hud="wake">unbounded</span>
     </div>
     <ol class="spw-expression-hud__dimensions" aria-label="Expression dimensions from handle to replay path">
@@ -225,7 +259,7 @@ function ensureHud() {
         <span>➔</span> <span data-hud="route-label">Navigate to Route</span>
       </a>
       <button type="button" class="spw-hud-search-btn" data-hud="search-btn">
-        <span>🔍</span> Search in Site Index
+        <span>🔍</span> <span data-hud="search-label">Search this line</span>
       </button>
     </div>
   `;
@@ -262,6 +296,35 @@ function ensureHud() {
   return hud;
 }
 
+// Custom highlights leave the plaintext editor, selection and undo stack intact.
+function paintInlineMarks(el) {
+  if (!globalThis.CSS?.highlights || !globalThis.Highlight) return;
+  const ranges = [];
+  const paint = () => {
+    for (const [group, range] of ranges) group.delete(range);
+    ranges.length = 0;
+    const node = el.firstChild;
+    if (node?.nodeType !== Node.TEXT_NODE || node.nextSibling) return;
+    for (const token of scanSpwExpression(node.data).tokens) {
+      if (token.type !== 'operator' && token.type !== 'boundary') continue;
+      const key = token.type === 'operator' ? 'spw-sigil' : token.direction === 'open' ? 'spw-open' : 'spw-close';
+      if (!CSS.highlights.has(key)) CSS.highlights.set(key, new Highlight());
+      const group = CSS.highlights.get(key);
+      const range = document.createRange();
+      range.setStart(node, token.start);
+      range.setEnd(node, token.end);
+      group.add(range);
+      ranges.push([group, range]);
+    }
+  };
+  paint();
+  el.addEventListener('input', paint);
+  return () => {
+    el.removeEventListener('input', paint);
+    for (const [group, range] of ranges) group.delete(range);
+  };
+}
+
 export function initInteractiveExpressionLab(root = document) {
   const host = root instanceof Node ? root : document;
   const elements = host.querySelectorAll?.('[data-spw-interactive-expression], .spw-interactive-expression, [data-spw-semantic-expression][data-spw-editable="true"]');
@@ -270,6 +333,7 @@ export function initInteractiveExpressionLab(root = document) {
   const stored = readStoredExpressions();
   const pagePath = location.pathname;
 
+  const cleanups = [];
   elements.forEach((el, index) => {
     if (el.dataset.spwExpressionLabBound) return;
     el.dataset.spwExpressionLabBound = 'true';
@@ -287,6 +351,7 @@ export function initInteractiveExpressionLab(root = document) {
 
     el.setAttribute('contenteditable', 'plaintext-only');
     el.setAttribute('spellcheck', 'false');
+    cleanups.push(paintInlineMarks(el));
 
     let currentGeometry = describeSpwExpression(el.textContent.trim());
 
@@ -304,34 +369,45 @@ export function initInteractiveExpressionLab(root = document) {
       currentGeometry = describeSpwExpression(text);
       activeHudGeometry = currentGeometry;
 
+      const reading = expressionReading(text);
+      const here = `${location.pathname}${location.hash}`;
+      const places = expressionPlaces(text, lineCatalog, here);
+      const place = places[0] || null;
+      paintExpressionTitle(target, text, place);
+
+      const title = activeHud.querySelector('.spw-expression-hud__title');
+      if (title) title.textContent = `${reading.who}, ${reading.how}`;
+
       const wakeLabel = activeHud.querySelector('[data-hud="wake"]');
       if (wakeLabel) wakeLabel.textContent = currentGeometry.wake || 'root';
 
       const hostContext = target.closest('section[id], article[id], main[id], body');
       const dimensionality = describeSpwDimensionality(text, {
         hostContext: hostContext?.id || hostContext?.dataset?.spwSurface || 'page',
-        runtimePath: '/settings/state/#spell-board',
+        runtimePath: place?.href || '/settings/state/#spell-board',
       });
       const currentOrder = dimensionality.authoredThrough;
+      const detail = {
+        0: reading.root || 'this line',
+        1: currentGeometry.operators[0] || 'no mark',
+        2: reading.how,
+        3: hostContext?.id || 'this page',
+        4: place?.room || 'no room yet',
+      };
 
       activeHud.querySelectorAll('[data-hud-dimension]').forEach((item) => {
         const order = Number(item.getAttribute('data-hud-dimension'));
         const dimension = dimensionality.dimensions[order];
         const status = item.querySelector('[data-hud-dimension-status]');
         const link = item.querySelector('a');
-        const labels = {
-          authored: 'in source',
-          contextual: 'host context',
-          runtime: 'replay path',
-          available: 'next layer',
-        };
 
         item.dataset.dimensionState = dimension?.state || 'available';
-        if (status) status.textContent = labels[dimension?.state] || labels.available;
+        if (status) status.textContent = detail[order] || 'next layer';
         if (link) {
           if (order === 0) {
             link.href = hostContext?.id ? `#${hostContext.id}` : `${location.pathname}${location.search}`;
           }
+          if (order === 4) link.href = place?.href || '/settings/state/#spell-board';
           if (order === currentOrder) link.setAttribute('aria-current', 'step');
           else link.removeAttribute('aria-current');
         }
@@ -344,36 +420,30 @@ export function initInteractiveExpressionLab(root = document) {
         btn.classList.toggle('is-active', isActive);
       });
 
-      // Update contextual suggestions
       const suggestionsHost = activeHud.querySelector('[data-hud="suggestions"]');
       if (suggestionsHost) {
-        suggestionsHost.innerHTML = '';
-        const primaryForm = currentGeometry.forms[0] || 'frame';
-        const config = BOUNDARY_SEMANTICS[primaryForm] || BOUNDARY_SEMANTICS.frame;
-
-        config.suggestions.forEach((suggestion) => {
-          const chip = document.createElement('button');
-          chip.type = 'button';
-          chip.className = 'spw-suggestion-chip';
-          chip.textContent = `${config.open}${suggestion}${config.close}`;
-          chip.addEventListener('click', (e) => {
-            e.preventDefault();
-            const root = currentGeometry.root || 'stem';
-            target.textContent = `${root}${config.open}${suggestion}${config.close}`;
-            target.dispatchEvent(new Event('input', { bubbles: true }));
-          });
-          suggestionsHost.appendChild(chip);
-        });
+        suggestionsHost.replaceChildren(...places.slice(1).map((next) => {
+          const link = document.createElement('a');
+          link.className = 'spw-hud-nav-link';
+          link.href = next.href;
+          link.textContent = next.room || next.href;
+          return link;
+        }));
+        suggestionsHost.hidden = places.length < 2;
       }
 
-      // Check route navigation match
-      const matchedRoute = resolveRouteForExpression(currentGeometry);
+      const matchedRoute = place
+        ? { href: place.href, label: `Open ${place.room || 'that room'}` }
+        : (() => {
+          const known = resolveRouteForExpression(currentGeometry);
+          return known ? { href: known.href, label: `Open ${known.token}` } : null;
+        })();
       const routeLink = activeHud.querySelector('[data-hud="route-link"]');
       const routeLabel = activeHud.querySelector('[data-hud="route-label"]');
       if (routeLink && routeLabel) {
         if (matchedRoute) {
           routeLink.href = matchedRoute.href;
-          routeLabel.textContent = `Jump to ${matchedRoute.token} (${matchedRoute.href})`;
+          routeLabel.textContent = matchedRoute.label;
           routeLink.hidden = false;
         } else {
           routeLink.hidden = true;
@@ -381,6 +451,9 @@ export function initInteractiveExpressionLab(root = document) {
       }
 
       // Wire search button
+      const searchLabel = activeHud.querySelector('[data-hud="search-label"]');
+      if (searchLabel) searchLabel.textContent = reading.root ? `Search ${reading.root}` : 'Search this line';
+
       const searchBtn = activeHud.querySelector('[data-hud="search-btn"]');
       if (searchBtn) {
         searchBtn.onclick = (e) => {
@@ -396,16 +469,21 @@ export function initInteractiveExpressionLab(root = document) {
     }
 
     // Focus & Input Listeners
+    paintExpressionTitle(el, el.textContent.trim(), null);
     el.addEventListener('focus', () => {
       positionHud(el);
+      askLineCatalog().then(() => {
+        if (activeHudTarget === el) updateHudDisplay(el);
+      });
     });
 
     el.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        const matched = resolveRouteForExpression(currentGeometry);
-        if (matched) {
-          location.href = matched.href;
+        const next = expressionPlaces(el.textContent.trim(), lineCatalog, `${location.pathname}${location.hash}`)[0]
+          || resolveRouteForExpression(currentGeometry);
+        if (next?.href) {
+          location.href = next.href;
         } else if (window.spwSearch?.open) {
           window.spwSearch.open({ query: currentGeometry.root || el.textContent.trim(), source: 'expression-enter' });
         }
@@ -443,7 +521,7 @@ export function initInteractiveExpressionLab(root = document) {
     });
   });
 
-  return () => {};
+  return () => cleanups.forEach((cleanup) => cleanup?.());
 }
 
 export const SPW_MODULE_EXPORT = Object.freeze({

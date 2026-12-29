@@ -1,8 +1,8 @@
 // The reader bundle carries parse with the editor's reading (roles, outline, anchors),
 // so the tool proves a source the way the editor reads it without loading the parser twice.
 import { renderSpwDoors } from './spw-doors.js';
-import { anchors, outline, parse, SPW_PARSER_BUILD } from '/public/js/semantic/spw-workbench-reader.js';
-import { bracePairAt, highlightSpw, lineStarts } from '/public/js/semantic/spw-highlight.js';
+import { anchors, indexTokenBrackets, outline, parse, SPW_PARSER_BUILD } from '/public/js/semantic/spw-workbench-reader.js';
+import { highlightSpw, lineStarts } from '/public/js/semantic/spw-highlight.js';
 import { GENRE_REASONS, readGenre } from '/public/js/semantic/spw-genre-checks.js';
 
 import {
@@ -327,7 +327,32 @@ function renderTokens(host, tokens) {
 /** Role classes are prefixed so the editor's role names never meet the site's own spw-* classes. */
 export const READER_CLASS_PREFIX = 'spw-role-';
 
-/** The source as the editor reads it: kernel-highlighted HTML (shared with Spw code blocks), the outline, and anchors. */
+/**
+ * The brace at the caret and its partner, as offsets, from the reader's
+ * bracket index. The caret just after a delimiter still counts.
+ * Returns [open, close], or null when the caret is not on a delimiter.
+ */
+function pairAt(tokens = [], offset = 0) {
+  const index = indexTokenBrackets(tokens);
+  const startOf = (token) => token?.span?.start?.offset;
+  for (const at of [offset, offset - 1]) {
+    const i = tokens.findIndex((token) => {
+      const start = startOf(token);
+      if (start == null || !token.span?.end) return false;
+      const len = token.value ? String(token.value).length : (token.span.end.offset - start);
+      return start === at || (len > 1 && start + len - 1 === at);
+    });
+    if (i < 0 || index.sideOf(i) == null) continue;
+    const other = index.pairOf(i);
+    if (other == null) continue;
+    const open = startOf(tokens[i]);
+    const close = startOf(tokens[other]);
+    return [Math.min(open, close), Math.max(open, close)];
+  }
+  return null;
+}
+
+/** The source as the editor reads it: token boundaries, this site's operator color, the outline, and anchors. */
 export function readAsEditor(source, { emphasize = null } = {}) {
   const input = String(source ?? '');
   const { tokens } = parse(input, { eventPolicy: 'none' });
@@ -659,7 +684,7 @@ function initLiteralParser(root) {
       if (read.pair) { read.pair = null; paintRead(); }
       return;
     }
-    const pair = bracePairAt(read.tokens, input.selectionStart);
+    const pair = pairAt(read.tokens, input.selectionStart);
     const same = pair && read.pair && pair[0] === read.pair[0] && pair[1] === read.pair[1];
     if (same || (!pair && !read.pair)) return;
     read.pair = pair;
@@ -686,7 +711,7 @@ function initLiteralParser(root) {
       setMetric(root, 'reconstruction', result.reconstructsExactly ? 'exact' : 'changed', result.reconstructsExactly ? 'ok' : 'error');
       setMetric(root, 'time', `${output.duration.toFixed(2)} ms`);
       read = { text: source, tokens: output.tokens, spans: output.tokens, pair: null };
-      if (document.activeElement === input) read.pair = bracePairAt(read.tokens, input.selectionStart);
+      if (document.activeElement === input) read.pair = pairAt(read.tokens, input.selectionStart);
       paintRead();
       const outlineSymbols = outline(source);
       if (outlineList instanceof HTMLElement) renderOutline(outlineList, outlineSymbols, jump);

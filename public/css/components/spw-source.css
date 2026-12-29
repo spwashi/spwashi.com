@@ -26,7 +26,7 @@
     color-scheme: dark;
     --spw-source-ink: #f9e8bf;
     --spw-source-soft: rgba(249, 232, 191, 0.72);
-    --spw-source-faint: rgba(249, 232, 191, 0.5);
+    --spw-source-faint: rgba(249, 232, 191, 0.72);
     --spw-op-frame: hsl(180 62% 62%);
     --spw-op-layer: rgba(214, 224, 220, 0.9);
     --spw-op-vibration: hsl(180 62% 62%);
@@ -119,23 +119,23 @@
     box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
   }
 
-  /* A Spw code block: its actions sit over the top corner, so the block never moves when they arrive. */
-  :where(pre:has(> code.language-spw)) {
-    position: relative;
-  }
+  /* Reading cues also work without color. Restrict geometry to static code. */
+  .language-spw .spw-role-connector { color: #f4c582; text-decoration: underline; text-underline-offset: .2em; }
+  .language-spw .spw-role-binding { color: #8ee1d1; font-weight: 700; }
+  .language-spw .spw-role-viewpoint { color: #e8baf2; font-style: italic; }
+  .language-spw .spw-role-return { background: #edc58621; border-radius: .15em; }
+  .language-spw [data-op="frame"] { font-weight: 700; }
+  .language-spw [data-op]:hover { outline: 1px solid currentColor; }
 
-  :where(.spw-code-actions) {
-    position: absolute;
-    inset-block-start: 0.35rem;
-    inset-inline-end: 0.35rem;
+  .spw-code-actions {
+    grid-area: 1 / 1;
+    margin-inline-start: 3.1rem;
     display: flex;
-    gap: 0.25rem;
-    opacity: 0;
-    transition: opacity 140ms ease;
-  }
-
-  :where(pre:hover, pre:focus-within) > :where(.spw-code-actions) {
-    opacity: 1;
+    justify-content: end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .25rem;
+    white-space: normal;
   }
 
   :where(.spw-code-actions) > :where(a, button) {
@@ -163,24 +163,11 @@
     outline-offset: 2px;
   }
 
-  /* Edit and Copy are content controls, not pocket chrome, so a thumb gets the ground-control
-     target (CLAUDE.md), not --touch-target-compact. They still overlay the corner, so the block
-     never moves. */
   @media (pointer: coarse) {
-    :where(.spw-code-actions) {
-      opacity: 1;
-    }
-
     :where(.spw-code-actions) > :where(a, button) {
       justify-content: center;
       min-block-size: var(--touch-target-min, 2.75rem);
       min-inline-size: var(--touch-target-min, 2.75rem);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    :where(.spw-code-actions) {
-      transition: none;
     }
   }
 }

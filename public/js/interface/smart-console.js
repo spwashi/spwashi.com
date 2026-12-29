@@ -17,6 +17,7 @@
  */
 
 import { escapeHtml, renderIfChanged } from '/public/js/kernel/dom-render.js';
+import { paintSpw } from '/public/js/semantic/spw-inline-paint.js';
 import { getKnowledgeMap } from '/public/js/runtime/memory/cognitive-core.js';
 import { getGroundedRegistry } from '/public/js/kernel/grounded-registry.js';
 import { LATTICE } from '/public/js/semantic/lattice.js';
@@ -240,12 +241,12 @@ function updateSmartSpwBlock() {
     const dominantSubstrate = couplings.length ? dominantValue(couplings, 'operator', 'baseline') : 'baseline';
     const dominantPhrase = couplings.length ? dominantValue(couplings, 'phrase', 'context') : 'context';
 
-    el.textContent = `^"cognitive/web"{
+    paintSpw(el, `^"cognitive/web"{
   page: "${pageMeta.path}"
   nodes: ${knowledge.length}
   traces: ${couplings.length}
   substrate: "${dominantSubstrate}"
   phrase: "${dominantPhrase}"
   history: [${knowledge.map((key) => `"${key}"`).join(', ')}]
-}`;
+}`);
 }

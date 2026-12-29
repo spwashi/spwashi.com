@@ -2,31 +2,26 @@
  * Spw code blocks on any page: `<pre><code class="language-spw">`.
  *
  * With scripts off a block is plain text. With this module it reads the way
- * the editor reads it (semantic/spw-highlight.js over the reader's roles,
- * every mark in its operator color), and two actions sit over its corner:
- * Edit, a link into the literal parser carrying this source, and Copy.
+ * the editor reads it: the reader's tokens set the boundaries, then this
+ * site's operator color on each mark. It does not scan the source itself.
+ * Two actions sit over its corner: Edit, a link into the literal parser
+ * carrying this source, and Copy.
  * Highlighting changes color only, and the actions are positioned over the
  * block, so nothing on the page moves when a block wakes.
  */
 import { ensureSpwSourceStyles } from '../../kernel/deferred-styles.js';
 import { parserHref } from '../../kernel/parser-link.js';
 import { canvasHref, questBuildHref, questPivotHref } from '../../kernel/ecosystem-links.js';
-import { highlightSpw, highlightSpwInline } from '../../semantic/spw-highlight.js';
+import { highlightSpw } from '../../semantic/spw-highlight.js';
 
 let readerLoad = null;
 const loadReader = () => (readerLoad ||= import('../../semantic/spw-workbench-reader.js'));
 const painted = new WeakSet();
 
-/** The block's own name for the parser: the first #> anchor, or nothing. */
-function nameOf(source) {
-  const anchor = source.match(/#>([A-Za-z_][\w.-]*)/);
-  return anchor ? `${anchor[1]}.spw` : '';
-}
-
-function actionsFor(code, source) {
+function actionsFor(code, source, name = '') {
   const bar = document.createElement('div');
   bar.className = 'spw-code-actions';
-  const href = parserHref(source, nameOf(source));
+  const href = parserHref(source, name ? `${name}.spw` : '');
   if (href) {
     const edit = document.createElement('a');
     edit.href = href;
@@ -36,7 +31,6 @@ function actionsFor(code, source) {
   }
   // The same block carries to the canvas, and to spw.quest: a line to its
   // pivot, where one slot turns at a time; a script to its build page.
-  const name = nameOf(source).replace(/\.spw$/, '');
   const carries = [
     ['Canvas', canvasHref(source, { name }), "Open this Spw on factshift.center's canvas"],
     ['Quest', questPivotHref(source) || questBuildHref(source, { name }), 'Turn this Spw one slot at a time on spw.quest'],
@@ -78,17 +72,16 @@ export async function mountSpwCode(code) {
   painted.add(code);
   const source = code.textContent;
   ensureSpwSourceStyles();
-  if (!code.children.length) {
-    code.innerHTML = highlightSpwInline(source);
-  }
+  let name = '';
   try {
     const reader = await loadReader();
     const { tokens } = reader.parse(source, { eventPolicy: 'none' });
     code.innerHTML = highlightSpw(source, tokens);
+    name = reader.anchors(source)[0]?.name || '';
   } catch {
-    // Synchronous inline spans stay active; action bar still attaches.
+    // The authored text stays. A scan of our own would be a second reading.
   }
-  pre.append(actionsFor(code, source));
+  pre.append(actionsFor(code, source, name));
 }
 
 export const SPW_MODULE_EXPORT = Object.freeze({

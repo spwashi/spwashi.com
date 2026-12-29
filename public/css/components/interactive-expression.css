@@ -6,20 +6,22 @@
    ========================================================================== */
 
 :where([data-spw-interactive-expression], .spw-interactive-expression) {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.2rem;
+  display: inline-block;
+  white-space: pre-wrap;
+  text-wrap: pretty;
+  font-variant-ligatures: none;
   box-sizing: border-box;
   min-inline-size: 0;
   max-inline-size: 100%;
   padding: 0.15rem 0.45rem;
   border: 1px dashed color-mix(in srgb, var(--active-op-color, #008080) 35%, var(--line, rgba(0, 0, 0, 0.15)));
-  border-radius: 5px;
+  border-inline-start: .18rem solid var(--op-direction-color, #388877);
+  border-inline-end: .18rem solid var(--op-perspective-color, #986134);
+  border-radius: .25rem;
   background: color-mix(in srgb, var(--surface-soft, rgba(0, 0, 0, 0.03)) 90%, var(--active-op-color, #008080) 10%);
   font-family: var(--site-mono-font, "JetBrains Mono", monospace);
   font-size: 0.84em;
-  line-height: 1.35;
+  line-height: 1.6;
   overflow-wrap: anywhere;
   vertical-align: middle;
   cursor: text;
@@ -325,3 +327,74 @@
     transition: none;
   }
 }
+
+/* Plain source owns its measure before the reader loads. The header becomes
+   the action row when scripts are available. Keep it out of copied text. */
+pre:has(> code.language-spw) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  background: #142525;
+  color: #faedcf;
+  border-inline-start: .22rem solid #66c8bc;
+  border-inline-end: .22rem solid #d8a664;
+  border-radius: .6rem;
+  padding: .65rem clamp(.6rem, 2vw, 1.15rem) 1rem;
+}
+pre:has(> code.language-spw)::before {
+  content: "Spw";
+  display: flex;
+  align-items: center;
+  grid-area: 1 / 1;
+  min-block-size: 2.75rem;
+  font: italic 600 1.2rem/1 var(--site-editorial-font, Georgia, serif);
+  color: #edc586;
+  user-select: none;
+}
+pre > code.language-spw {
+  grid-row: 2;
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+  background: transparent;
+  color: inherit;
+  font: .9rem/1.7 var(--site-mono-font, monospace);
+  font-variant-ligatures: none;
+  border-block-start: 1px solid #ffffff38;
+  padding: .8rem 0 0;
+}
+::highlight(spw-sigil) { color: var(--op-wonder-color, currentColor); text-decoration: underline; }
+::highlight(spw-open) { color: var(--op-direction-color, currentColor); }
+::highlight(spw-close) { color: var(--op-perspective-color, currentColor); background-color: color-mix(in srgb, currentColor 10%, transparent); }
+
+/* Two readings of one source. Either can stay open during comparison. */
+.spw-reading-paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin-block: .75rem 1.5rem;
+}
+.spw-reading-paths details {
+  min-inline-size: 0;
+  padding: .7rem .9rem;
+  border-block-start: .18rem solid var(--op-wonder-color, #9871b4);
+  background: color-mix(in srgb, currentColor 4%, transparent);
+}
+.spw-reading-paths details + details {
+  border-block-start-color: var(--op-action-color, #3b9188);
+}
+.spw-reading-paths summary {
+  display: list-item;
+  cursor: pointer;
+  font: 600 1.08rem/1.45 var(--site-editorial-font, Georgia, serif);
+}
+.spw-reading-paths summary b {
+  display: block;
+  font: 600 .78rem/1.65 var(--site-mono-font, monospace);
+  letter-spacing: .04em;
+}
+.spw-reading-paths details:focus-within { outline: 1px solid currentColor; outline-offset: .18rem; }

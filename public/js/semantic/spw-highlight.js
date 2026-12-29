@@ -92,7 +92,7 @@ const pushTokenSpan = (spans, line, char, text, role, modifiers) => {
  */
 export function tokenSpans(tokens = []) {
   const spans = [];
-  for (const token of tokens) {
+  for (const [index, token] of tokens.entries()) {
     if (!isKernelToken(token)) continue;
     const { start, end } = token.span;
     const length = token.value ? token.value.length : (end.offset - start.offset);
@@ -108,6 +108,12 @@ export function tokenSpans(tokens = []) {
         break;
       case 'IDENTIFIER':
         if (token.kind === 'commit_ref') pushTokenSpan(spans, line, char, token.value, 'commitRef', []);
+        else if (tokens[index - 1]?.value === '@') pushTokenSpan(spans, line, char, token.value, 'variable', ['viewpoint']);
+        else {
+          let next = index + 1;
+          while (tokens[next]?.type === 'WHITESPACE') next++;
+          if (tokens[next]?.value === '=') pushTokenSpan(spans, line, char, token.value, 'variable', ['binding']);
+        }
         break;
       case 'COMMENT':
         pushTokenSpan(spans, line, char, token.value, 'comment', []);
@@ -150,7 +156,7 @@ export function tokenSpans(tokens = []) {
         break;
       case 'CONTAINER_CLOSE':
       case 'CAPSULE_CLOSE':
-        pushTokenSpan(spans, line, char, token.value, 'operator', []);
+        pushTokenSpan(spans, line, char, token.value, 'operator', ['return']);
         break;
       case 'STREAM_OPEN':
       case 'STREAM_CLOSE':
@@ -167,15 +173,9 @@ export function tokenSpans(tokens = []) {
         pushTokenSpan(spans, line, char, token.value, meta.role, meta.modifiers);
         break;
       }
+      case 'ARROW':
       case 'CONNECTOR':
-        pushTokenSpan(
-          spans,
-          line,
-          char,
-          token.value,
-          token.value === '..' || token.value === '~>' ? 'operator' : 'punct',
-          [],
-        );
+        pushTokenSpan(spans, line, char, token.value, 'operator', ['connector']);
         break;
       default:
         break;

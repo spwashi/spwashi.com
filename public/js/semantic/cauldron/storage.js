@@ -133,8 +133,9 @@ export function toSpwExpression(ingredient) {
    *   {body}         where it sits — region and the shell it stood in
    *   <projection>   what it leaves behind — its consequence
    *
-   * Everything else stays on the payload. The expression is a reading, not a
-   * dump of every field capture happened to resolve.
+   * Peers inside one brace keep company with a comma. A dot would make them
+   * one name. Everything else stays on the payload. The expression is a
+   * reading, not a dump of every field capture happened to resolve.
    */
   const distinct = (values) => values
     .filter(Boolean)
@@ -145,8 +146,8 @@ export function toSpwExpression(ingredient) {
   const projection = payload.consequence || '';
 
   const text = `${sigil}${nucleus}`
-    + (frame.length ? `[${frame.join('.')}]` : '')
-    + (body.length ? `{${body.join('.')}}` : '')
+    + (frame.length ? `[${frame.join(', ')}]` : '')
+    + (body.length ? `{${body.join(', ')}}` : '')
     + (projection ? `<${projection}>` : '');
 
   const located = frame.length || body.length || projection;

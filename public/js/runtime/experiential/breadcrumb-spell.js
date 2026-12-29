@@ -45,10 +45,11 @@ export const BREADCRUMB_ROUTE_REGISTRY = Object.freeze({
   '/contact/': { label: 'Contact', note: 'Send a structured inquiry.' },
   '/curriculum/': { label: 'Curriculum', note: 'Follow learning paths and practice loops.' },
   '/design/': { label: 'Design', note: 'Open the hub for palettes, components, and labs.' },
-  '/design/folios/': { label: 'Folios', note: 'Study laminated art artifacts and visual systems.' },
+  '/design/folios/': { label: 'Folios', note: 'A laminated scan you can hold.' },
   '/play/': { label: 'Play', note: 'RPG Wednesday and experiments.' },
   '/recipes/': { label: 'Recipes', note: 'Culinary practice and technique.' },
   '/services/': { label: 'Services', note: 'Compare a collaboration path.' },
+  '/shop/': { label: 'Shop', note: 'Gallery of studio bundles, items, and live cart.' },
   '/software/': { label: 'Software', note: 'Systems, libraries, and open-source releases.' },
   '/tools/': { label: 'Tools', note: 'Interactive utilities and workbenches.' },
   '/wonder/': { label: 'Wonder', note: 'Sensory notes and architectural inquiries.' },
@@ -321,6 +322,22 @@ function describeAuthoredBridgeRoute(normalized) {
   return null;
 }
 
+const FOLIO_SHELF = '/design/folios/';
+
+/**
+ * The page keeps its own neighbors. The shelf takes the last seat when
+ * this route is not already a folio page and the shelf is not already showing.
+ */
+export function withFolioNeighbor(routes, currentPath = '') {
+  const here = normalizeRouteHref(currentPath);
+  const onShelf = here === FOLIO_SHELF || here.startsWith(`${FOLIO_SHELF}`);
+  const kept = routes.slice(0, MAX_BREADCRUMB_NEIGHBORS);
+  if (onShelf || kept.some((route) => route.href === FOLIO_SHELF)) return kept;
+  const folio = describeBreadcrumbRoute(FOLIO_SHELF);
+  if (!folio) return kept;
+  return [...kept.slice(0, MAX_BREADCRUMB_NEIGHBORS - 1), folio];
+}
+
 export function collectRelatedBreadcrumbRoutes(currentPath = '') {
   const normalizedCurrentPath = normalizeRouteHref(currentPath);
   const related = [
@@ -330,11 +347,11 @@ export function collectRelatedBreadcrumbRoutes(currentPath = '') {
     .filter(Boolean)
     .join('|');
 
-  return parseRelatedRouteList(related)
+  const routes = parseRelatedRouteList(related)
     .filter((pathname) => pathname && pathname !== normalizedCurrentPath)
     .map((pathname) => describeBreadcrumbRoute(pathname))
-    .filter(Boolean)
-    .slice(0, MAX_BREADCRUMB_NEIGHBORS);
+    .filter(Boolean);
+  return withFolioNeighbor(routes, normalizedCurrentPath);
 }
 
 /* ── Path Preference & Snapshots ────────────────────────────────────────── */

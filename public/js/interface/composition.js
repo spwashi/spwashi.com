@@ -449,7 +449,6 @@ function handleIngredientInspect(e) {
       if (deepLinkState.href) {
         ingEl.dataset.spwDeepLink = deepLinkState.href;
         ingEl.dataset.spwDeepLinkLabel = deepLinkState.label;
-        ingEl.dataset.spwSemanticExpression = deepLinkState.semanticExpression || expr;
         if (window.history?.replaceState) {
           window.history.replaceState(window.history.state, '', deepLinkState.href);
         }
@@ -600,9 +599,6 @@ function ensureElementDeepLink(element, fallbackLabel = '') {
 
   element.dataset.spwDeepLink = href;
   element.dataset.spwDeepLinkLabel = label;
-  if (!element.dataset.spwSemanticExpression && semanticExpression) {
-    element.dataset.spwSemanticExpression = semanticExpression;
-  }
 
   return { href, label, semanticExpression };
 }

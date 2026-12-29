@@ -12,6 +12,8 @@ import {
   unique,
   uniqueByKey,
 } from '/public/js/semantic/semantic-utils.js';
+import { expressionPlaces, semanticNote } from '/public/js/semantic/expression-places.js';
+import { askForLines } from '/public/js/interface/cauldron/held-line.js';
 
 const TARGET_SELECTOR = SEMANTIC_CHROME_SELECTOR;
 
@@ -200,7 +202,7 @@ function createMetaTag({ text, role = '', substrate = '', stance = '', title = '
   if (role) tag.dataset.spwRole = role;
   if (substrate) tag.dataset.spwSubstrate = substrate;
   if (stance) tag.dataset.spwStance = stance;
-  tag.title = [title, 'Click for semantic note. Hold to latch.'].filter(Boolean).join(' ');
+  tag.title = [title, 'Hold to latch.'].filter(Boolean).join(' ');
   return tag;
 }
 
@@ -214,7 +216,7 @@ function createGuideChip({ kind, text, substrate = '', stance = '' }) {
   chip.dataset.spwGuideValue = text;
   chip.setAttribute('aria-haspopup', 'dialog');
   chip.setAttribute('aria-expanded', 'false');
-  chip.title = 'Click for semantic note. Hold to latch.';
+  chip.title = 'Hold to latch.';
   if (substrate) chip.dataset.spwSubstrate = substrate;
   if (stance) chip.dataset.spwStance = stance;
   return chip;
@@ -226,6 +228,14 @@ function syncChildren(container, children) {
   updateSemanticSeamState(container.closest('.spw-semantic-seam'));
 }
 
+function hostExpression(host) {
+  return normalizeText(
+    host.getAttribute?.('data-spw-semantic-expression')
+    || host.querySelector?.('[data-spw-semantic-expression]')?.getAttribute('data-spw-semantic-expression')
+    || ''
+  );
+}
+
 function buildMetaTags(host, snapshot, stance) {
   const tags = [];
   const kindText = humanizeToken(snapshot.kind);
@@ -233,6 +243,7 @@ function buildMetaTags(host, snapshot, stance) {
   const contextText = humanizeToken(snapshot.context);
   const configText = humanizeToken(snapshot.configDomain);
   const valueLayerText = humanizeToken(snapshot.valueLayer);
+  const expression = hostExpression(host);
 
   if (kindText && !GENERIC_KIND_TEXTS.has(kindText)) {
     tags.push({
@@ -241,7 +252,7 @@ function buildMetaTags(host, snapshot, stance) {
       role: snapshot.role,
       substrate: snapshot.substrate,
       stance,
-      title: normalizeText(snapshot.meaning || snapshot.kind),
+      title: expression || normalizeText(snapshot.meaning || snapshot.kind),
     });
   }
 
@@ -252,7 +263,7 @@ function buildMetaTags(host, snapshot, stance) {
       role: snapshot.role,
       substrate: snapshot.substrate,
       stance,
-      title: normalizeText(snapshot.role),
+      title: expression || normalizeText(snapshot.role),
     });
   }
 
@@ -263,7 +274,7 @@ function buildMetaTags(host, snapshot, stance) {
       role: snapshot.role,
       substrate: snapshot.substrate,
       stance,
-      title: normalizeText(snapshot.context),
+      title: expression || normalizeText(snapshot.context),
     });
   }
 
@@ -383,10 +394,11 @@ function getAuthoredControlCount(host) {
 }
 
 function buildSemanticRows(snapshot, host) {
-  const rows = [
-    ['role', humanizeToken(snapshot.role)],
-    ['context', humanizeToken(snapshot.context)],
-  ];
+  const role = humanizeToken(snapshot.role);
+  const context = humanizeToken(snapshot.context);
+  const rows = [];
+  if (role && !GENERIC_ROLE_TEXTS.has(role)) rows.push(['role', role]);
+  if (context && !GENERIC_CONTEXT_TEXTS.has(context)) rows.push(['context', context]);
 
   if (snapshot.substrate && snapshot.substrate !== snapshot.kind) {
     rows.push(['substrate', humanizeToken(snapshot.substrate)]);
@@ -416,19 +428,30 @@ function buildSemanticRows(snapshot, host) {
   return rows.filter(([, value]) => Boolean(normalizeText(value))).slice(0, 7);
 }
 
-function buildSemanticSummary(snapshot, tokenText) {
-  const meaning = normalizeText(snapshot.meaning || '');
-  if (meaning && meaning.toLowerCase() !== normalizeText(snapshot.kind).toLowerCase()) {
-    return meaning;
-  }
+function buildSemanticSummary(snapshot, tokenText, expression = '') {
+  return semanticNote({
+    expression,
+    meaning: snapshot.meaning || '',
+    kind: humanizeToken(snapshot.kind),
+    token: tokenText,
+  });
+}
 
-  const parts = [
-    tokenText && `${tokenText} is a local semantic handle.`,
-    humanizeToken(snapshot.kind) && `It marks a ${humanizeToken(snapshot.kind)} acting as ${humanizeToken(snapshot.role)}.`,
-    humanizeToken(snapshot.context) && `The current reading climate is ${humanizeToken(snapshot.context)}.`,
-  ].filter(Boolean);
-
-  return parts.join(' ');
+function attachPlace(popover, place) {
+  if (!place?.href || [...popover.querySelectorAll('a')].some((link) => link.getAttribute('href') === place.href)) return;
+  const row = document.createElement('div');
+  const key = document.createElement('span');
+  const val = document.createElement('span');
+  const link = document.createElement('a');
+  row.className = 'spw-semantic-popover-row';
+  key.className = 'spw-semantic-popover-label';
+  val.className = 'spw-semantic-popover-value';
+  key.textContent = 'open';
+  link.href = place.href;
+  link.textContent = place.room || place.href;
+  val.append(link);
+  row.append(key, val);
+  popover.querySelector('.spw-semantic-popover-grid')?.append(row);
 }
 
 function createPopoverDismissButton(label = 'Close') {
@@ -451,6 +474,7 @@ function createSemanticPopover(token, host) {
   const grid = document.createElement('div');
   const hint = document.createElement('p');
   const tokenText = normalizeText(token.textContent || '').toLowerCase();
+  const expression = hostExpression(host);
 
   popover.className = SEMANTIC_POPOVER_CLASS;
   annotateFloatingChromeElement(popover, {
@@ -474,7 +498,7 @@ function createSemanticPopover(token, host) {
   hostLabel.textContent = getSemanticHostLabel(host, snapshot);
 
   summary.className = 'spw-semantic-popover-summary';
-  summary.textContent = buildSemanticSummary(snapshot, tokenText);
+  summary.textContent = buildSemanticSummary(snapshot, tokenText, expression);
 
   hint.className = 'spw-semantic-popover-hint';
   hint.textContent = 'Esc to close · hold tag to latch';
@@ -499,7 +523,7 @@ function createSemanticPopover(token, host) {
   headingBody.append(tokenLabel, hostLabel);
   heading.append(headingBody, dismiss);
   popover.append(heading, summary, grid, hint);
-  return { popover, dismiss };
+  return { popover, dismiss, expression };
 }
 
 function positionSemanticPopover(popover, token) {
@@ -535,6 +559,7 @@ function setSemanticTokenState(token, { charge = '', gesture = '', holdState = '
 function initSemanticTokenInteractions() {
   let popover = null;
   let activeToken = null;
+  let popoverNote = 0;
   let pressToken = null;
   let holdTimer = 0;
   let startX = 0;
@@ -550,6 +575,7 @@ function initSemanticTokenInteractions() {
 
     if (!popover) return;
 
+    popoverNote += 1;
     const current = popover;
     popover = null;
     current.classList.remove('is-visible');
@@ -570,7 +596,18 @@ function initSemanticTokenInteractions() {
 
     const created = createSemanticPopover(token, host);
     popover = created.popover;
+    const note = ++popoverNote;
     document.body.append(popover);
+    if (created.expression) {
+      const here = `${window.location.pathname}${window.location.hash}`;
+      askForLines().then((index) => {
+        if (note !== popoverNote || popover !== created.popover) return;
+        const [place] = expressionPlaces(created.expression, index, here);
+        if (!place) return;
+        attachPlace(created.popover, place);
+        positionSemanticPopover(created.popover, token);
+      });
+    }
     positionSemanticPopover(popover, token);
     created.dismiss.addEventListener('click', (event) => {
       event.preventDefault();

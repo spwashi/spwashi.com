@@ -34,6 +34,17 @@ describe('Spw highlighting shared by code blocks and the parser tool', () => {
     for (const { file, source } of blocks) assert.ok(source.trim(), file);
   });
 
+  it('keeps the career and learning examples structured when copied into the reader', () => {
+    for (const file of ['about/index.html', 'about/work/index.html', 'topics/andragogy/index.html']) {
+      const block = blocks.find((entry) => entry.file === file);
+      assert.ok(block, file);
+      const result = parse(block.source, { eventPolicy: 'none' });
+      assert.equal(result.completeness.complete, true, file);
+      assert.equal(result.completeness.proseFallback, false, file);
+      assert.deepEqual(result.warnings, [], file);
+    }
+  });
+
   it('gives every character of every block back, once and in order', () => {
     for (const { file, source } of blocks) {
       assert.equal(decode(highlightSpw(source, parseTokens(source))), source, `${file} (kernel tokens)`);
@@ -118,4 +129,14 @@ describe('Spw highlighting shared by code blocks and the parser tool', () => {
     const catalog = readFileSync(path.join(ROOT, 'public/js/runtime/catalog/feature.js'), 'utf8');
     assert.match(catalog, /id: 'spw-code',[\s\S]*?selector: 'pre > code\.language-spw',/);
   });
+});
+
+it('distinguishes a binding, viewpoint, connector and closing wall from quoted marks', () => {
+  const source = 'lesson = cue@learner{ notice ~> name }<surprise>\n"cue@learner ~> }"';
+  const html = highlightSpw(source, parseTokens(source));
+  assert.equal(decode(html), source);
+  assert.match(html, /spw-role-binding">lesson</);
+  assert.match(html, /spw-role-viewpoint">learner</);
+  assert.equal(html.match(/spw-role-connector/g)?.length, 1);
+  assert.equal(html.match(/spw-role-return/g)?.length, 2);
 });
