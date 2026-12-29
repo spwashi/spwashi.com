@@ -1,6 +1,6 @@
 // Written by workers/attention-productions/carry.mjs.
 const ROOT = "attention-productions-";
-const CACHE = ROOT + "31a241508fb4";
+const CACHE = ROOT + "a52f2acaf8d4";
 const SHELL = new Set(["/vocabulary.js","/compose.js","/materials.js","/set-ring.js","/set-ring.css","/pinch.js","/pinch.css","/text-scale.js","/text-scale.css","/text-scale-head.js","/clean-still.js","/clean-still.css","/slot-scrub.js","/slot-scrub.css","/tilt.js","/lib/near-word.js","/lib/postures.js","/","/favicon.svg","/manifest.webmanifest","/lights.css","/attention.js","/attention.css","/peer/pinch-text-scale.aa5b2ea8f4.js","/icon-180.png","/icon-192.png","/icon-512.png","/icon-maskable-512.png"]);
 
 self.addEventListener("install", (event) => {

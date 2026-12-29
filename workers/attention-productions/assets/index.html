@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Attention Productions</title>
-  <meta name="description" content="Each address is a shot, written as an image prompt.">
+  <meta name="description" content="Plan a shot for a product, performance or film. Sketch the framing and light, then share a shot link or copy the image prompt.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://attention.productions/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
   <meta name="theme-color" content="#120c16">
   <meta property="og:title" content="Attention Productions">
-  <meta property="og:description" content="Each address is a shot, written as an image prompt.">
+  <meta property="og:description" content="Plan a shot for a product, performance or film. Sketch the framing and light, then share a shot link or copy the image prompt.">
   <link rel="stylesheet" href="/attention.css">
   <link rel="stylesheet" href="/lights.css">
   <link rel="stylesheet" href="/set-ring.css">
@@ -29,6 +29,7 @@
     <header class="head">
       <p class="kicker">attention.productions</p>
       <h1>Attention Productions</h1>
+      <p class="purpose">Plan a shot for a product, performance or film. Name your subject and change the light. The diagram shows the framing. Send the link to your crew or copy the prompt.</p>
     </header>
     <section class="shot" aria-labelledby="shot-title">
       <div class="shot-head">
@@ -86,8 +87,14 @@
             <label class="subject-label" for="subject-input">subject</label>
             <input id="subject-input" class="subject-input" type="text" maxlength="80" value="a laminated folio" placeholder="Describe the subject" autocomplete="off">
           </div>
+          <div class="brief-actions" hidden id="brief-actions">
+            <button type="button" id="copy-link">Copy shot link</button>
+            <button type="button" id="copy-brief">Copy shot brief</button>
+            <span class="note" role="status" id="brief-status"></span>
+          </div>
+          <input id="brief-fallback" aria-label="Select and copy manually" readonly hidden>
           <details class="try-disclosure">
-            <summary>try a subject</summary>
+            <summary>Try a subject</summary>
             <nav class="subject-choices" aria-label="Subject starting points">
               <span class="subject-label">try</span>
               <a href="/a-threshold-between-two-rooms?shot=close-up&amp;lens=85mm&amp;light=lamplight&amp;from=right&amp;move=still&amp;ratio=scope&amp;focus=left-third" data-subject="a threshold between two rooms">a threshold</a><a href="/a-trace-left-by-a-passing-hand?shot=close-up&amp;lens=85mm&amp;light=lamplight&amp;from=right&amp;move=still&amp;ratio=scope&amp;focus=left-third" data-subject="a trace left by a passing hand">a trace</a><a href="/two-materials-meeting-at-a-seam?shot=close-up&amp;lens=85mm&amp;light=lamplight&amp;from=right&amp;move=still&amp;ratio=scope&amp;focus=left-third" data-subject="two materials meeting at a seam">a meeting</a><a href="/a-question-becoming-a-path?shot=close-up&amp;lens=85mm&amp;light=lamplight&amp;from=right&amp;move=still&amp;ratio=scope&amp;focus=left-third" data-subject="a question becoming a path">a question</a><a href="/a-ripple-crossing-a-quiet-field?shot=close-up&amp;lens=85mm&amp;light=lamplight&amp;from=right&amp;move=still&amp;ratio=scope&amp;focus=left-third" data-subject="a ripple crossing a quiet field">a ripple</a>
@@ -137,7 +144,7 @@
           </div>
           <div class="slip-actions">
             <div class="act-group" role="group" aria-labelledby="act-copy"><span class="act-label" id="act-copy">copy</span>
-              <button type="button" id="copy-mj" title="Copy the Midjourney prompt">MJ</button>
+              <button type="button" id="copy-mj" title="Copy the Midjourney prompt">Midjourney</button>
               <button type="button" id="copy-plain" title="Copy the sentence">plain</button>
               <button type="button" id="copy-spw" title="Copy the Spw">Spw</button>
               <button type="button" id="copy-sref" title="Copy --sref">sref</button>
@@ -153,7 +160,7 @@
             </div>
           </div>
         </div>
-        <details class="more"><summary>plain</summary><p><code id="plain">close-up shot of a laminated folio, subject on the left third, 85mm lens, shallow depth of field, warm practical lamplight, key light from the right, cinematic film still</code></p></details>
+        <details class="more"><summary>Read the shot brief</summary><p><code id="plain">close-up shot of a laminated folio, subject on the left third, 85mm lens, shallow depth of field, warm practical lamplight, key light from the right, cinematic film still</code></p></details>
         <div class="takes" id="takes" aria-label="Recent takes" hidden></div>
       </div>
     </section>

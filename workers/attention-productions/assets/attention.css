@@ -21,6 +21,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
 
 .head { margin-bottom: 1rem; }
+.purpose { max-width: 66ch; margin: 0.65rem 0 0; color: var(--ink); font-size: 0.95rem; }
+.brief-actions:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.brief-actions button, #brief-fallback { background: var(--well); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); padding: 0.5rem 0.75rem; min-height: 44px; font: 600 0.8rem/1.3 var(--mono); }
+.brief-actions button { cursor: pointer; }
+#copy-link { color: var(--ground); background: var(--lime); }
+#brief-fallback { width: 100%; min-width: 0; }
 .kicker, .label { font: 600 0.74rem/1 var(--mono); letter-spacing: 0.12em; margin: 0 0 0.45rem; }
 .kicker { color: var(--lime); }
 .label { color: var(--muted); margin-bottom: 0; }
@@ -42,7 +48,7 @@ h1 { font-size: clamp(1.7rem, 4.2vw, 2.35rem); line-height: 0.95; letter-spacing
 .finder::after { content: ""; position: absolute; inset: 100% 0 auto; height: 0.8rem; background: linear-gradient(var(--ground), transparent); pointer-events: none; }
 .glass { grid-area: 1 / 1; position: relative; overflow: hidden; border-radius: 10px; background: var(--well); forced-color-adjust: none; }
 /* A word brought into view by the Tab key stops below the pinned frame, not behind it. */
-.subject-rows :is(a, input), .ladders :is(a, select), .take :is(a, button, summary) { scroll-margin-top: calc(46svh + 1rem); }
+.subject-rows :is(a, input, button, summary), .ladders :is(a, select), .take :is(a, button, summary) { scroll-margin-top: calc(46svh + 1rem); }
 
 /* The set's ring and the still bar stand in the page, beside its name, so nothing floats over the frame or its words. */
 .corner { position: absolute; top: 1.75rem; right: 1rem; display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; min-height: 44px; }
@@ -182,7 +188,7 @@ h1 { font-size: clamp(1.7rem, 4.2vw, 2.35rem); line-height: 0.95; letter-spacing
 .subject-choices a { color: var(--ink); text-underline-offset: 0.2em; }
 .subject-choices a[aria-current="true"] { color: var(--key); text-decoration-thickness: 2px; }
 .subject-label { flex: 0 0 4.4rem; font: 600 0.68rem/1 var(--mono); letter-spacing: 0.06em; color: var(--muted); }
-.subject-input { flex: 1 1 auto; min-width: 0; min-height: 36px; padding: 0.35rem 0.65rem; border: 1px solid var(--line); border-radius: 8px; background: var(--well); color: var(--ink); font: 0.9rem/1.3 inherit; }
+.subject-input { flex: 1 1 auto; min-width: 0; min-height: 36px; padding: 0.35rem 0.65rem; border: 1px solid var(--line); border-radius: 8px; background: var(--well); color: var(--ink); font: inherit; }
 .subject-input:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; border-color: var(--lime); }
 .slip { background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line); border-radius: 10px; }
 .prompt { margin: 0; cursor: copy; }
@@ -280,7 +286,7 @@ h1 { font-size: clamp(1.7rem, 4.2vw, 2.35rem); line-height: 0.95; letter-spacing
   .shot .finder { grid-column: 1; grid-row: 1 / span 7; top: 0.5rem; }
   .finder::before { aspect-ratio: 3 / 2; max-height: calc(100svh - 4.2rem); }
   .finder::after { content: none; }
-  .subject-rows :is(a, input), .ladders :is(a, select), .take :is(a, button, summary) { scroll-margin-top: 0.75rem; }
+  .subject-rows :is(a, input, button, summary), .ladders :is(a, select), .take :is(a, button, summary) { scroll-margin-top: 0.75rem; }
 }
 /* Both have a narrow column of words: one row per ladder that scrolls sideways, its name pinned at the left (attention.js
    centres the word), so each ladder is one line. The dock folds behind one button so the words come sooner. */
@@ -311,7 +317,7 @@ h1 { font-size: clamp(1.7rem, 4.2vw, 2.35rem); line-height: 0.95; letter-spacing
   /* Pinned, the frame keeps a little ground above it; at rest that ground is the gap already there. */
   .finder { margin-top: -0.75rem; padding-top: 0.75rem; }
   .finder::before { max-height: 58svh; }
-  .subject-rows :is(a, input), .ladders :is(a, select) { scroll-margin-top: calc(58svh + 1.75rem); }
+  .subject-rows :is(a, input, button, summary), .ladders :is(a, select) { scroll-margin-top: calc(58svh + 1.75rem); }
   .take :is(a, button, summary) { scroll-margin-top: 0.75rem; }
 }
 /* Where the window is tall enough to hold it, the take stays too: the words pass between the frame and what they write. */

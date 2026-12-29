@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Attention Productions",
   "short_name": "Attention",
-  "description": "Each address is a shot, written as an image prompt.",
+  "description": "Plan a shot for a product, performance or film. Sketch the framing and light, then share a shot link or copy the image prompt.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

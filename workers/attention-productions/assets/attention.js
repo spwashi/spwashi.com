@@ -141,6 +141,8 @@ function render() {
   else if (slip && !scrub) slip.removeAttribute("data-holding");
   $("prompt").textContent = midjourney;
   $("plain").textContent = plain;
+  $("brief-fallback").hidden = true;
+  $("brief-status").textContent = "";
   const dock = $("mj-dock");
   if (dock) {
     for (const btn of dock.querySelectorAll("button[data-sref]")) {
@@ -750,6 +752,26 @@ function wire() {
     const chosen = event.target.value;
     commit({ material: MATERIALS.find((m) => m.slug === chosen) ?? null });
   });
+  // Share the composed shot without the current tab's full-screen state.
+  const shareBrief = async (link) => {
+    const text = link ? new URL(addressOf(shot), window.location.origin).href : promptOf(shot).plain;
+    const field = $("brief-fallback");
+    const status = $("brief-status");
+    field.hidden = true;
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = link ? "Shot link copied" : "Shot brief copied";
+    } catch {
+      field.value = text;
+      field.hidden = false;
+      field.focus();
+      field.select();
+      status.textContent = "Copy the selected text below.";
+    }
+  };
+  $("copy-link").addEventListener("click", () => shareBrief(true));
+  $("copy-brief").addEventListener("click", () => shareBrief(false));
+  $("brief-actions").hidden = false;
   $("copy-mj")?.addEventListener("click", (event) => copyWithReceipt(event.currentTarget, promptOf(shot).midjourney));
   $("copy-plain")?.addEventListener("click", (event) => copyWithReceipt(event.currentTarget, promptOf(shot).plain));
   $("copy-spw")?.addEventListener("click", (event) => copyWithReceipt(event.currentTarget, spwOf(shot)));

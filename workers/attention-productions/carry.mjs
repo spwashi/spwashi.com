@@ -27,7 +27,7 @@ import { APPLE_ICON, THEME, appManifest, serviceWorker } from "./src/pwa.js";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ASSETS = path.join(HERE, "assets");
 const ORIGIN = "https://attention.productions";
-const BLURB = "Each address is a shot, written as an image prompt.";
+const BLURB = "Plan a shot for a product, performance or film. Sketch the framing and light, then share a shot link or copy the image prompt.";
 const SHARED = ["vocabulary.js", "compose.js", "materials.js"];
 
 const MATERIALS_MODULE = `// Written by workers/attention-productions/carry.mjs from texture.website's vocabulary; do not edit.
@@ -180,6 +180,7 @@ async function page(c, v) {
     <header class="head">
       <p class="kicker">attention.productions</p>
       <h1>Attention Productions</h1>
+      <p class="purpose">Plan a shot for a product, performance or film. Name your subject and change the light. The diagram shows the framing. Send the link to your crew or copy the prompt.</p>
     </header>
     <section class="shot" aria-labelledby="shot-title">
       <div class="shot-head">
@@ -205,8 +206,14 @@ async function page(c, v) {
             <label class="subject-label" for="subject-input">subject</label>
             <input id="subject-input" class="subject-input" type="text" maxlength="80" value="${escapeHtml(shot.subject)}" placeholder="Describe the subject" autocomplete="off">
           </div>
+          <div class="brief-actions" hidden id="brief-actions">
+            <button type="button" id="copy-link">Copy shot link</button>
+            <button type="button" id="copy-brief">Copy shot brief</button>
+            <span class="note" role="status" id="brief-status"></span>
+          </div>
+          <input id="brief-fallback" aria-label="Select and copy manually" readonly hidden>
           <details class="try-disclosure">
-            <summary>try a subject</summary>
+            <summary>Try a subject</summary>
             <nav class="subject-choices" aria-label="Subject starting points">
               <span class="subject-label">try</span>
               ${v.SUBJECTS.map(({ label, subject }) => `<a href="${escapeHtml(c.addressOf({ ...shot, subject, layers: null }))}" data-subject="${escapeHtml(subject)}">${escapeHtml(label)}</a>`).join("")}
@@ -245,7 +252,7 @@ async function page(c, v) {
           </div>
           <div class="slip-actions">
             <div class="act-group" role="group" aria-labelledby="act-copy"><span class="act-label" id="act-copy">copy</span>
-              <button type="button" id="copy-mj" title="Copy the Midjourney prompt">MJ</button>
+              <button type="button" id="copy-mj" title="Copy the Midjourney prompt">Midjourney</button>
               <button type="button" id="copy-plain" title="Copy the sentence">plain</button>
               <button type="button" id="copy-spw" title="Copy the Spw">Spw</button>
               <button type="button" id="copy-sref" title="Copy --sref">sref</button>
@@ -261,7 +268,7 @@ async function page(c, v) {
             </div>
           </div>
         </div>
-        <details class="more"><summary>plain</summary><p><code id="plain">${escapeHtml(plain)}</code></p></details>
+        <details class="more"><summary>Read the shot brief</summary><p><code id="plain">${escapeHtml(plain)}</code></p></details>
         <div class="takes" id="takes" aria-label="Recent takes" hidden></div>
       </div>
     </section>
