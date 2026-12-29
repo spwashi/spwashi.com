@@ -25,15 +25,29 @@ fixity = "experimental"
 
 ^"verified_public_history"{
   source = @services_systems
+  practice = @work_history
+  transfer = @business_shapes
+  andragogy = @andragogy_route
+  family_lineage = `Three of my grandparents were teachers. Teaching is a source of culture. Keep teaching subjects and school levels unspecified. The résumé carries only the practice. Keep other family relationships private; the 2013 work is a family business. With Learning and Education Studies (Applied Learning Science) at UIUC, that climate grounds a pragmatic philosophy, team handoff, and tooling.`
   timeline = #[
-    `High school: PLTW courses and C++`,
-    `2013: production code contributions to business software`,
-    `2015: built a PHP framework`,
-    `2016: founded Factshift (public repo reference: github.com/factshift/app)`,
-    `2017: founded Student Body for Meaningful Education`,
+    `2010 through high school: PLTW courses. Learned C++ in high school.`,
+    `High school: ACT-SO windmill blade efficiency, possibly three consecutive years. Balsa wood blades were paddle-shaped first, then triangular. Difficulty manufacturing with plastic. Curiosity about aerodynamics, materials and motors.`,
+    `Senior year of high school: made customizable plastic drink tags for an entrepreneurship project. Similar in purpose to flower tags. The prototype may have resembled a luggage tag with a string. Ecological redesign is a present interest.`,
+    `2013: PHP, JavaScript, SQL and business software with three other developers and a CEO`,
+    `Studied learning before beginning to explore Factshift around 2015–16`,
+    `2015 anchor: five PHP framework iterations and a hackathon attempt with a friend`,
+    `2016: led Factshift exploration with three others (public repo reference: github.com/factshift/app)`,
+    `2016–2017: The Bread Company and web development at University of Illinois Extension`,
+    `2017: founded Student Body for Meaningful Education (SBME), three committees and about three other members`,
+    `2018: EnsembleIQ, another developer, data scientist, project manager, SEO and analytics, Director of Technology. Events and brand mergers across offices and departments.`,
+    `2019: working with about a dozen other developers at zZounds taught me about care of craft and depth of process`,
     `2019: developed the Spw parser alongside factshift phenomenology`,
-    `2022: hired as Senior Frontend Engineer`,
+    `2022 team one only: sole Senior Software Engineer. Proposed TypeScript without team agreement.`,
+    `2022 team two: Site Stabilization (SEO). Role limited meeting access. Architectural input might have been relevant. One original member of three remained during CEO and CTO transition. Shared understanding and quick stabilization were goals.`,
+    `2023–2026: public practice on TikTok, GitHub and X, alongside bot maintenance`,
   ][reg=set]
+  tone = `Lead with curiosity, care and what carried forward. Give the seven career anchors priority. Keep PLTW, ACT-SO and speech in the timeline. Ask how technology helps someone practice, contribute or teach the next round. Name the project confidently in headings. Keep uncertainty local to the specific detail and describe illustrative choices as such. Tell the family business story through learning to code and noticing what could become reusable software. Leave judgments about whose advice was adopted out of public copy. Distinguish recollection, present interpretation and imagined exercises.`
+  team_memory = `Across roles, colleagues included engineers with more than a decade at one company and engineers with professional relationships spanning decades. Keep both observations undated.`
   posture = `Cite only facts already verified on public routes or repository files. Situate situated work honestly without turning identity into SEO keywords (per @resume_record).`
 }[reg=facet]
 
@@ -220,8 +234,11 @@ fixity = "experimental"
 }
 
 # Handles, by role.
+@work_history: ~"../../about/index.html#about-years"
+@business_shapes: ~"./business-shapes-2026-12.spw"
 @services_systems: ~"../../services/systems/index.html"
 @research_route: ~"../../research/index.html"
+@andragogy_route: ~"../../topics/andragogy/index.html"
 @curriculum: ~"../../curriculum/index.html"
 @resume_record: ~"../conventions/resume-record.spw"
 @what_im_learning: ~"../conventions/what-im-learning.spw"
@@ -235,3 +252,18 @@ fixity = "experimental"
 @spawner_prime: ~"./spw-dimensional-spawners-2026-12.spw"
 @spw_reader: ~"../../public/js/semantic/spw-workbench-reader.js"
 @audit_tree: ~"../../scripts/audit-spw-tree.mjs"
+
+^"practice_across_years"{
+  @map: ~"../../about/work/index.html#combine-years"
+  @reading: ~"../../topics/index.html#reading-year"
+  practice[team]{ try ~> compare ~> teach }
+  transfer[2013, 2015, 2018]{ receipt ~> template ~> ticket }
+  feedback[2016, 2019]{ checklist ~> review ~> revision }
+  forces[2017, 2022]{ committee & stabilization }
+  ?[limit]{ "Who can redraw the boundary? A deadline and trust have no common unit." }
+  ~#tone: "A year opens a question. Keep other contributors visible. Name a proposed exercise as a proposal. Never turn a repeated draft into evidence of a value, an outcome or a rule."
+  ~#grace: "Spw can depict a loop and invite a different reading. No expression guarantees understanding."
+  ~#projection: "Carry a practice into another setting. Resolve copy at the destination. Personal context from a neighboring essay stays there."
+  memory[artifact]{ notice ~> vary[one_detail] ~> compare ~> remake }
+  genre[output]{ cue_sheet, diagram, voice_note, short_film }
+}[reg=facet]

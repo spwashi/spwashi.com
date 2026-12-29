@@ -1,0 +1,216 @@
+# Business shapes and the work to promote today
+# operation: cache
+# Years record recollections. Roles are fictional exercises. Prices below are examples.
+
+#>business_shapes_2026_12
+#:cache #!career #!entrepreneurship #!practice
+#:operation #!cache
+#:fixity #!tending
+#:layer #!pragmatics
+
+@years: ~"../../about/index.html#about-years"
+@roles: ~"../../about/work/index.html#business-shapes"
+@exercise: ~"../../topics/index.html#practical-entrepreneurship"
+@team: ~"../../topics/math/scale-intuition/index.html#team-of-thirty"
+@web: ~"../../topics/software/browser/index.html#first-page"
+@camera: ~"../../topics/film/index.html#shot-brief"
+@offers: ~"../../services/index.html#compose-a-bundle"
+
+^"anchors"{
+  ~[2010..2014]{ school[PLTW] }
+  ~[2013]{ business[PHP, JavaScript, SQL] ~> team[developers(4), CEO] }
+  ~[2015]{ framework[PHP]{ iterations[5] ~> trial[hackathon, friend] } }
+  ~[2016]{ Factshift[lead, collaborators(3)] }
+  ~[2017]{ SBME[committees(3), others(approximate(3))] }
+  ~[2016..2017]{
+    kitchen["The Bread Company"]{ prep ~> service ~> reset }
+    extension["University of Illinois Extension"]{ web[community_economic_development] }
+  }
+  ~[2018]{ workplace[EnsembleIQ] }
+  ~[2019]{ workplace[zZounds] ~> craft[care, process_depth] }
+  ~[2019]{ laboratory[factshift] ~> parser[Spw] }
+  ~[2022]{ team[1]{ senior[1] ~> proposal[TypeScript] } team[2]{ SEO[stabilization] ~> question[access, architecture] } }
+  ~[2023..2026]{ stage[TikTok] & progress[GitHub, X] & maintenance[bots] }
+  ~[undated]{ leadership[several_teams] ~> approximate[30<people>] }
+}
+
+^"fantasy_career"{
+  @toolsmith{ house & workshop ~> prototype[one_decision] }
+  @quartermaster{ kitchen & agency ~> prepare[before_the_live] }
+  @cartographer{ extension & guild ~> trace[order, approver, customer] }
+  @showrunner{ laboratory & stage ~> demonstrate[one_uncertainty] }
+  ?[craft]{ "What can a second person change without asking for help?" }
+  ?[speed]{ "What can an owner try this afternoon?" }
+  ?[resolve]{ "What evidence would justify another week?" }
+}
+
+^"examples"{
+  time[afternoon] = 4<hr> = 240<min>
+  sketch[25<usd>]{ 30<min> + 15<min> = 45<min> }
+  portrait[100<usd>]{ 120<min> + 15<min> = 135<min> }
+  mix[1, 2]{
+    used = 135<min> + 2 * 45<min> = 225<min>
+    used + slack[15<min>] = 240<min>
+    gross = 100<usd> + 2 * 25<usd> = 150<usd>
+  }
+  crews[5, 6]{
+    possible = 30 * 29 / 2 = 435
+    internal = 5 * 15 = 75
+    internal + across[360] = 435
+    ?[trace]{ "Which pairs actually need to speak about one late order?" }
+  }
+}
+
+^"daily_choice"{
+  @morning{ check[ready_work, buyer_requests, time, costs] }
+  ?[stuck]{ existing_page ~> bundle["page-check,fix"] }
+  ?[launch]{ existing_site & mailing_list ~> bundle["single-page,signup,share-images"] }
+  ?[handoff]{ new_editor ~> bundle["page-check,handoff"] }
+  ![promote]{ one_result ~> demonstration ~> one_link }
+  @close{ compare[requests, completed_orders, minutes_left] ~> prepare[tomorrow] }
+  ~#owner: "The services composer owns selection IDs, prices and deal calculations."
+}
+
+@practice: ~"../../about/work/index.html#practice-years"
+@drawing: ~"../../public/images/plates/practice-years.svg"
+@agreement: ~"../../services/index.html#project-deposit"
+@capacity: ~"../../topics/index.html#offer-lab"
+
+^"practice_by_year"{
+  ~#reading: "The year anchors the exercise. Questions are imagined and skills can recur."
+  @voices[customer, coworker, owner]
+  ~[2013..2015]{ payment[trace] ~> signal[translate] ~> prototype[test] }
+  ~[2016..2018]{ lesson[adapt] ~> peer[lead] ~> format[agree] }
+  ~[2019..2022]{ detail[trace, review] ~> fault[reproduce] ~> revision[show] ~> agreement[proposal, map] }
+  ~[2023..2026]{ demonstration[public] ~> update[channels] ~> bot[oversight] ~> release[crews] }
+}
+
+^"freelance"{
+  @earlier{ client ~> maker }
+  @today{
+    inquiry ~> agree[scope, channel, approver]
+    ~[usual]{ deposit ~> begin }
+    channel{ brief ~> feedback ~> approval ~> handoff }
+  }
+  ?[bundle]{ "Can one buyer approve several drawings in one conversation?" }
+  grouped{ 3 * 30<min> + 120<min> + 2 * 15<min> = 240<min> }
+}
+
+^"concept_forces"{
+  @canvas{ lesson[linked_sections] ~> Spw[relationships] ~> canvas["factshift.center"] }
+  @origin{ study[learning] ~> exploration[Factshift, "around 2015–16"] }
+  ?[container]{ "What gives the same skill room to grow?" }
+  @shift{ ready[recheck(ticket_change), serve(queue)] }
+  @release{ ready[recheck(failed_test), publish(deadline)] }
+  ![exercise]{ name[pressure, person] ~> move[authority] ~> redraw[decision] }
+}
+
+^"team_memory"{
+  @reflection: ~"../../about/work/index.html#team-memory"
+  ~[undated]{
+    colleagues[engineers]{ tenure[more_than(10<years>), one_company] }
+    colleagues[engineers]{ professional_relationships[decades] }
+  }
+  @craft[2019]{ zZounds ~> review[detail, process] }
+  @stabilization[2022]{ remaining[1, original(3)] ~> goal[shared_map] }
+  ?[continuity]{ "How do two longtime coworkers bring a third person into a decision?" }
+  ~#boundary: "Duration alone tells us nothing about how peers worked together."
+  @alignment[months]{ careers[software_engineering] ~> ?practice[judgment] }
+  @community["$DREGG"]{ observation[less_promotion] & question[who_retells] }
+  ~#boundary: "The author stepped back and saw less promotion. No causal or market claim."
+  ![transfer]{
+    review[code]{ trace ~> explain }
+    practice[careers]{ compare ~> rehearse }
+    story[community]{ share ~> listen }
+  }
+  ~#boundary: "Tenure and professional relationships are undated. The redirect is a practice example."
+  ![practice]{ redirect[old_link]{ trace ~> record[expected_destination, reason] ~> handoff[test] } }
+}
+
+^"return"{
+  @windmill: ~"../../about/work/index.html#windmill"
+  @decorations: ~"../../about/work/index.html#decorations"
+  @reuse: ~"../../topics/index.html#party-reuse"
+  ~[high_school]{ ACT_SO[windmill]{ recall["possibly three consecutive years"] } }
+  ?[rotation]{ aerodynamics ~> material[balsa, plastic] ~> motor ~> question }
+  @senior_year{ entrepreneurship[customizable_plastic_drink_tags]{ recall["possibly a string like a luggage tag"] } }
+  ?[today]{ drink_tag[reuse]{ compare[material, collection, cleaning, storage, time] } }
+  ~#reading: "The blade shapes are in order. Individual years and performance results are unspecified. The string loop illustrates a possible attachment. Reuse and erasable names are redesign ideas."
+}
+
+^"field"{
+  @reading: ~"../../about/work/index.html#spw-awareness"
+  @origin: ~"../../about/website/arc/index.html#spw-arc"
+  ~#time: "Spw begins in 2017. The school examples are retrospective readings."
+  balsa[blade]{paddle ~> triangle}
+  plastic[drink_tag]{keep ~> reuse}
+  ?[transfer]{ "How does the same arrow read as a memory in one field and a possibility in another?" }
+}
+
+^"learning_loop"{
+  @mark: ~"../../public/images/logo/spw-mark.svg"
+  @teams: ~"../../about/work/index.html#practice-years"
+  @architecture: ~"../../about/work/index.html#stabilization"
+  practice[team]{try ~> compare ~> teach}
+  practice[committee]{try ~> compare ~> teach}
+  ?[evidence]{ "Who can lead the next round?" }
+  @arc{ compare[expected, observed] }
+  @action{ teach[peer] ~> return[peer_as_lead] }
+}
+
+^"kitchen_rhythm"{
+  @station_view: ~"../../about/work/index.html#kitchen-stations"
+  @number_sense: ~"./studio-number-sense-2026-12.spw"
+  @wisdom: ~"./working-wisdom-calibration-2026-12.spw"
+  ~#reading: "Eight stations from 2016-2017 restaurant work read as somatic systems primitives for a web studio."
+  stations = {
+    dishes[recovery]{ throughput ~ clean_capacity };
+    prep[morning]{ anticipate[demand] ~> ready_line };
+    bread[slice]{ loaf[1] ~> servings[many] };
+    coffee[repeat]{ small_ritual ~> returning_guest };
+    sandwich[custom]{ choice & bounded_inventory };
+    orders[run]{ ticket & timing ~> table };
+    transition[evening]{ same_room ~> evening_posture };
+    tables[clear]{ close[visit] ~> ready[next_guest] }
+  }
+  ?[studio_bridge]{ "Which part of a page prepares the room before a visitor arrives, and which part clears the table for the next one?" }
+}[reg=facet]
+
+^"entrusted_role"{
+  @college_years: ~"../../about/index.html#about-years"
+  ~#boundary: "Keep personal conduct specifics in private memory; publish only the transferable reflection on training, stewardship, and institutional rules."
+  arc = training[community_steward] ~> notice[floor_signals] ~> conflict[conduct, policy] ~> loss[position] ~> carry[care & facilitation]
+  ?[stewardship]{ "What does training teach you to notice in a shared building, and which responsibilities survive losing an official title?" }
+}[reg=facet]
+
+^"case_specimens"{
+  ~#privacy: "Abstracted operational shapes from prior roles and collaborations; zero raw export counts or client financial figures (@offer_ratios)."
+  @offer_ratios: ~"./offer-ratios-2026-12.spw"
+  covenant_office   = office[13<yr>]{ books & promises ~> readable_source }
+  civic_extension   = extension[10<yr>]{ economic_guides ~> static_html }
+  multi_carrier     = press[canon]{ editorial_source ~> { print, portal, newsletter, card } }
+  craft_counter     = shop[16<ms>]{ one_of_one_spec & repair_bench & lessons ~> human_specialist }
+  week_one_spine    = discovery[15<min>]{ dialogue ~> shape_seed ~> static_spine[1<wk>] }
+  glassbox_worker   = instrument[offline]{ local_parse & zero_network ~> creator_trust }
+  effort_mirrors    = journal[local]{ dated_passes ~> { echo_13wk, echo_52wk } }
+}[reg=facet]
+
+^"developmental_atmosphere"{
+  @atmosphere_card: ~"../../about/work/index.html#atmospheric-development"
+  @andragogy: ~"../../topics/andragogy/index.html#developmental-lineage"
+  @climate_dials: ~"../../settings/dials/index.html#climate-settings"
+  culture = {
+    teaching{ explain ~> practice ~> step_back };
+    spwashi[learning_science]{ adult_learning & spw }
+  }
+  year_climates = {
+    #anchor[2013]{ promise[invoice]{form ~> php ~> sql} };
+    ?rehearse[2015]{ framework[v5]{invariant ~> template} };
+    ~weave[2016]{ shift[2016]{factshift & kitchen & extension} };
+    .orient[2017]{ sbme[committees]{question ~> peer_lead} };
+    #anchor[2018]{ event[id]{brand_a ~ brand_b} };
+    ?rehearse[2019]{ craft[detail]{draft ~> review ~> checkout} };
+    ~weave[2022]{ proposal[types]{untyped ~ typed} };
+    ^offer[2022]{ map[routes]{stabilize ~> decision} }
+  }
+}[reg=facet]

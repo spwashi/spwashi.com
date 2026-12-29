@@ -3,6 +3,7 @@
  * ---------------------------------------------------------------------------
  * Local-only funding gauge, tier unlocks, and cauldron priming for budgeting.
  */
+import { paintSpw } from '/public/js/semantic/spw-inline-paint.js';
 
 const STORAGE_KEY = 'spw-budget-state:v1';
 const MAX_TIER_COST = 18000;
@@ -626,6 +627,190 @@ export function initBudgetingBench(ctx, root = document) {
     loadTimeState();
 
     loadState();
+
+    // Lived Number Sense & Daily Promotion Chamber (#number-sense)
+    const nsRoot = document.getElementById('number-sense-root');
+    if (nsRoot) {
+        const dayInput = document.getElementById('ns-day-anchor');
+        const workdaysInput = document.getElementById('ns-workdays');
+        const pulseInput = document.getElementById('ns-weekly-pulse');
+        const coordInput = document.getElementById('ns-coord-mins');
+        const paritySummary = document.getElementById('ns-parity-summary');
+        const eqBody = document.getElementById('ns-equivalents-body');
+        const rungsBody = document.getElementById('ns-rungs-body');
+
+        const invSelect = document.getElementById('ns-inventory');
+        const demSelect = document.getElementById('ns-demand');
+        const capSelect = document.getElementById('ns-capacity');
+        const clusterSelect = document.getElementById('ns-cluster');
+        const promoteAdvice = document.getElementById('ns-promote-advice');
+        const promoteSpw = document.getElementById('ns-promote-spw');
+        const doorCanvas = document.getElementById('ns-door-canvas');
+        const doorPivot = document.getElementById('ns-door-pivot');
+        const btnPrimeToday = document.getElementById('btn-prime-number-sense');
+
+        const PRICE_RUNGS = [
+            { price: 5, shape: 'Self-serve or live tip circuit only' },
+            { price: 13, shape: 'Pre-made folio or cohort drop' },
+            { price: 26, shape: 'Packed-once bundle (1 + 0.5 + 0.5)' },
+            { price: 50, shape: 'Afternoon batch with shared prep' },
+            { price: 100, shape: 'Focused custom session or portrait' },
+            { price: 200, shape: 'Scoped diagnostic or single deliverable' },
+        ];
+
+        const CLUSTER_NOTES = {
+            website_spine: 'Website Spine bundle: one conversation reuses the same headline and artwork across page and link preview.',
+            creative_session: 'Creative Session bundle: conversation, sketch, and character seed move together while administrative overhead stays small.',
+            publishing_pack: 'Publishing Pack: one authored piece travels across prose, plate, and formatted issue from shared prep.',
+            learning_walkthrough: 'Learning Bench: one mechanism, boundary test, and takeaway artifact that equips the visitor tomorrow.',
+        };
+
+        function makeRow(cells) {
+            const tr = document.createElement('tr');
+            cells.forEach((text) => {
+                const td = document.createElement('td');
+                td.textContent = text;
+                tr.append(td);
+            });
+            return tr;
+        }
+
+        function updateNumberSense() {
+            const dayAnchor = Math.max(1, Number.parseFloat(dayInput?.value || '200') || 200);
+            const workdays = Math.min(7, Math.max(1, Number.parseFloat(workdaysInput?.value || '5') || 5));
+            const pulse = Math.max(1, Number.parseFloat(pulseInput?.value || '130') || 130);
+            const coordMins = Math.max(0, Number.parseFloat(coordInput?.value || '15') || 0);
+
+            const weekAnchor = dayAnchor * workdays;
+            const pulsePct = (pulse / weekAnchor) * 100;
+            const dayShare = pulse / dayAnchor;
+
+            if (paritySummary) {
+                paritySummary.textContent = `${workdays} ${workdays === 1 ? 'workday' : 'workdays'} × ${formatCurrency(dayAnchor)}/day = ${formatCurrency(weekAnchor)}/wk · ${formatCurrency(pulse)}/wk studio pulse is ${pulsePct.toFixed(1)}% of the week (${dayShare.toFixed(2)} workdays).`;
+            }
+
+            const referencePanel = document.getElementById('reference-scale');
+            const scalePill = document.getElementById('ns-scale-pill');
+            const scaleState = pulsePct > 25 ? 'stretched' : 'balanced';
+            if (referencePanel) {
+                referencePanel.dataset.state = scaleState;
+            }
+            if (scalePill) {
+                paintSpw(scalePill, `%${scaleState}`);
+            }
+
+            if (eqBody) {
+                const monthlyEnvelope = Math.round((pulse * 52) / 12);
+                eqBody.replaceChildren(
+                    makeRow([`Remembered ${formatCurrency(dayAnchor)} workdays`, `${(weekAnchor / dayAnchor).toFixed(1)} days`]),
+                    makeRow([`${formatCurrency(pulse)} weekly studio pulses`, `${(weekAnchor / pulse).toFixed(2)} weeks`]),
+                    makeRow([`${formatCurrency(monthlyEnvelope)} monthly studio envelopes`, `${(weekAnchor / Math.max(1, monthlyEnvelope)).toFixed(2)} months`]),
+                    makeRow(['$50 recurring slots', `${(weekAnchor / 50).toFixed(1)} slots`]),
+                    makeRow(['$13 increments', `${(weekAnchor / 13).toFixed(2)} increments`]),
+                );
+            }
+
+            if (rungsBody) {
+                rungsBody.replaceChildren(...PRICE_RUNGS.map(({ price, shape }) => {
+                    const orders = Math.max(1, Math.ceil(dayAnchor / price));
+                    const gross = orders * price;
+                    const chatMins = orders * coordMins;
+                    const fitNote = chatMins > 240 ? `${shape} (exceeds 4h if arranged separately)` : shape;
+                    const row = makeRow([formatCurrency(price), String(orders), formatCurrency(gross), `${chatMins}m`, fitNote]);
+                    row.dataset.rungLoad = chatMins > 240 ? 'overloaded' : chatMins > 60 ? 'busy' : 'calm';
+                    return row;
+                }));
+            }
+        }
+
+        function currentPromoteLine() {
+            const inv = invSelect?.value || 'folios_and_demos';
+            const dem = demSelect?.value || 'page_repair_asks';
+            const cap = capSelect?.value || 'afternoon_4h_3_orders';
+            const cluster = clusterSelect?.value || 'website_spine';
+            return {
+                inv,
+                dem,
+                cap,
+                cluster,
+                line: `studio@today{ inventory[${inv}] & demand[${dem}] & capacity[${cap}] ~> !promote[${cluster}] }<tomorrow>`,
+            };
+        }
+
+        function updatePromoteToday() {
+            const { cap, cluster, line } = currentPromoteLine();
+            const promotePanel = document.getElementById('promote-today');
+            const promotePill = document.getElementById('ns-promote-pill');
+            const nextState = cap === 'recovery_day_0_admin'
+                ? 'recovery'
+                : cap === 'high_creative_low_admin'
+                    ? 'creative'
+                    : 'active';
+            if (promotePanel) {
+                promotePanel.dataset.state = nextState;
+            }
+            if (promotePill) {
+                const expr = nextState === 'recovery' ? '.recovery' : nextState === 'creative' ? '?creative' : '!active';
+                paintSpw(promotePill, expr);
+            }
+            if (promoteSpw) {
+                paintSpw(promoteSpw, line, { shapeEl: document.getElementById('ns-promote-shape') });
+            }
+            if (promoteAdvice) {
+                const prefix = cap === 'recovery_day_0_admin'
+                    ? 'Recovery shift: let existing pre-made shelves carry today and protect dish-washing/reset time. Next active slot — '
+                    : cap === 'high_creative_low_admin'
+                        ? 'High creative energy, low admin appetite: batch shared prep and cap separate chats. Focus — '
+                        : 'Today’s proportion check points toward ';
+                promoteAdvice.textContent = prefix + (CLUSTER_NOTES[cluster] || CLUSTER_NOTES.website_spine);
+            }
+            const encoded = encodeURIComponent(line);
+            if (doorCanvas) doorCanvas.href = `https://factshift.center/?spw=${encoded}`;
+            if (doorPivot) doorPivot.href = `https://spw.quest/pivot?line=${encoded}`;
+        }
+
+        [dayInput, workdaysInput, pulseInput, coordInput].forEach((el) => {
+            el?.addEventListener('input', updateNumberSense);
+        });
+        [invSelect, demSelect, capSelect, clusterSelect].forEach((el) => {
+            el?.addEventListener('change', updatePromoteToday);
+        });
+
+        let primeResetTimer = null;
+        btnPrimeToday?.addEventListener('click', () => {
+            try {
+                const bus = window.__SPW_SITE__?.bus || window.bus;
+                const { cluster, line } = currentPromoteLine();
+                const dayAnchor = Math.max(1, Number.parseFloat(dayInput?.value || '200') || 200);
+                if (bus && typeof bus.emit === 'function') {
+                    bus.emit('spell:capture', {
+                        expression: line,
+                        label: `Promote today: ${cluster.replace(/_/g, ' ')} (${formatCurrency(dayAnchor)}/day reference)`,
+                        type: 'numerical',
+                        value: dayAnchor,
+                        unit: 'usd-day-anchor',
+                        origin: 'budgeting-number-sense',
+                        wonder: 'proportion-capacity',
+                        primedBy: 'number-sense-prime',
+                    });
+                }
+                if (primeResetTimer) clearTimeout(primeResetTimer);
+                btnPrimeToday.dataset.primeState = 'primed';
+                btnPrimeToday.textContent = '*primed[today]';
+                if (promoteAdvice) {
+                    promoteAdvice.textContent = `Carried into the cauldron: ${line}`;
+                }
+                primeResetTimer = setTimeout(() => {
+                    delete btnPrimeToday.dataset.primeState;
+                    btnPrimeToday.textContent = '!prime_today_to_cauldron';
+                    primeResetTimer = null;
+                }, 2200);
+            } catch (_) {}
+        });
+
+        updateNumberSense();
+        updatePromoteToday();
+    }
 
     // Progressive macro indicator (improves discoverability of the higher-order query string capability)
     if (appliedMacro && appliedMacro.dimensions && appliedMacro.dimensions.length) {

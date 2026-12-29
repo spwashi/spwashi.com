@@ -1,0 +1,155 @@
+# Working Wisdom and Metacognitive Calibration (2026-12)
+#
+# operation: cache | fixity: experimental
+# Five scales of awareness, language as synchronization, two-level monitoring
+# and control ($monitor / !control), four calibration traps, and executable
+# studio loops grounded in lived work history.
+
+#>working_wisdom_calibration_2026_12
+#:cache #!wisdom #!metacognition #!learning #!judgment
+#:operation #!cache
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@business_shapes: ~"./business-shapes-2026-12.spw"
+@number_sense: ~"./studio-number-sense-2026-12.spw"
+@career_dimensions: ~"./career-academic-dimensions-2026-12.spw"
+@scholarly_spw: ~"../language/scholarly-expression-utilization.spw"
+@wonder_arch: ~"../conventions/wonder-architecture.spw"
+@research_ladder: ~"../../research/index.html#wisdom-ladder"
+@research_calibration: ~"../../research/index.html#calibration-loops"
+@work_language: ~"../../about/work/index.html#career-register"
+@work_atmosphere: ~"../../about/work/index.html#atmospheric-development"
+@andragogy_lineage: ~"../../topics/andragogy/index.html#developmental-lineage"
+@curriculum_dream: ~"../../curriculum/index.html#dream-on-it"
+
+operation = "cache"
+fixity = "experimental"
+
+expression = ?wisdom[practice]{ experience ~> $monitor[cue] ~> !control[decision] } ~> ^receipt{ consequence }<revisitable>
+
+summary = `Wisdom on this site is practiced judgment that leaves a checkable receipt. It connects five scales of awareness — personal experience, interpersonal recognition, organizational learning, philosophical ground, and technical preservation — to a two-level monitoring-and-control loop that prefers runnable week-one artifacts and structural cues over fluent talk.`
+
+^"scales_of_awareness"{
+  ~#note: "From synchronization across spiritual upbringings to team software and portable notation."
+
+  ladder = {
+    personal[experience]{ "What am I actually experiencing?" } ;
+    interpersonal[recognition]{ "Can another person recognize what I mean?" } ;
+    organizational[handoff]{ "Can a team or business learn from that recognition?" } ;
+    philosophical[ground]{ "Which assumptions distinguish the source from our local lens?" } ;
+    technical[custody]{ "Can plain text and deterministic tools preserve it across years?" }
+  }
+
+  projection_law = ~source ~> *lens[local]
+  embodiment_law = care[embodied] = structure_preserved_in_practice
+}[reg=facet]
+
+^"atmospheric_development"{
+  ~#note: "A practical philosophy: readiness unfolds in a climate a team can share and a tool can hand on. Three of my grandparents were teachers."
+  teaching_culture = {
+    grandparents{ teachers }<3> ~>
+    spwashi[learning_science]{ adult_practice & spw_climate }
+  }
+  climate_cycle = climate{ .orient ~> #anchor ~> ~weave ~> ?rehearse ~> ^offer }
+  principle = `People do not develop as isolated credential rows; readiness unfolds when the surrounding atmosphere holds enough safety, structure, and shared language for a person to try, miss, compare, and resume.`
+}[reg=facet]
+
+^"two_level_circuit"{
+  ~#note: "Metacognitive monitoring (Flavell 1979; Nelson & Narens 1990) paired with studio invariants."
+
+  circuit = { object[make] ; $monitor[structural_cue] ; meta[calibrate] ; !control[adjust_scope] }
+  valid_cues = { parsed_diff, week_1_static_spine, pulse_share_13, paired_depth_and_reach }
+  fluency_decoys = { smooth_chat, syntax_paint_alone, unshipped_notes, single_day_spike }
+}[reg=facet]
+
+^"calibration_traps"{
+  explanatory_depth = .{
+    hazard = dialogue_without_artifact[13<wk>] ~> unshipped_atlas
+    cure   = dialogue[15<min>] ~> shape_seed ~> live_static_spine[1<wk>]
+    anchor = `Rozenblit & Keil (2002) illusion of explanatory depth; cured by shipping a touchable static page in week one.`
+  }[reg=facet]
+
+  fluency_illusion = .{
+    hazard = perceptual_ease ~> inflated_confidence
+    cure   = ?guess[expect] ~> !probe[run] ~> *delta[compare]
+    anchor = `Koriat (1997) and Thiede (2003); enacted on /curriculum/#dream-on-it and .wonder-doors.`
+  }[reg=facet]
+
+  productive_failure = .{
+    hazard = passive_walkthrough ~> fragile_transfer
+    cure   = !attempt[first] ~> *compare[expected, observed] ~> ^teach[next_lead]
+    anchor = `Slamecka & Graf (1978), Chi (1994), Kornell (2009); enacted in practice[team]{try ~> compare ~> teach}.`
+  }[reg=facet]
+
+  narrow_demo = .{
+    hazard = single_locked_script ~> zero_exploration
+    cure   = low_floor & wide_walls & vary_one_slot
+    anchor = `Resnick & Silverman (2005) and Chen & Klahr (1999); enacted by playable Spw slots in each chamber.`
+  }[reg=facet]
+}[reg=facet]
+
+^"studio_loops"{
+  day_one_spine = {
+    clock = #day
+    flow  = ~dialogue[15<min>] ~> !emit[shape_spw] ~> *static_page[1<wk>] ~> @owner_tries
+  }[reg=facet]
+
+  predict_then_reveal = {
+    clock = #turn
+    flow  = ?expect[guess] ~> !probe[check_twice] ~> *explain_delta
+  }[reg=facet]
+
+  disclosure_gate = {
+    clock = #turn
+    flow  = ~private_recollection ~> !allowlist[tier] ~> *public_principle
+  }[reg=facet]
+
+  beat_13_audit = {
+    clock = #close
+    flow  = *echo[13<wk>, 52<wk>] ~> %check[pulse_13_percent] ~> ?retire_or_promote ~> ^re_aim
+  }[reg=facet]
+}[reg=facet]
+
+^"thesis"{
+  claim #wwc-001 {
+    layer = "pragmatic"
+    hypothesis = `Pairing every major historical reflection or studio decision with a structural monitor cue (a week-1 static spine, a pre-registered ~#expect, or a 13% weekly pulse ratio) prevents narrative fluency from masquerading as settled capability.`
+    expression = ?claim{ ~expect & !probe } ~> $monitor[structural_cue] ~> !control[ship_or_pare]<receipt>
+    spec_ref = ~"./working-wisdom-calibration-2026-12.spw"
+    impl_ref = @research_calibration
+    probe_ref = `npm run spw:integrity && rg 'calibration-loops' research/index.html`
+    falsification = `Discovery notes or strategy caches multiply across weeks without producing a testable static page, executable check, or bounded offer.`
+    status = "active"
+  }
+}
+
+#>wonder_working_wisdom_week_one_spine
+?["How small can a week-one static spine be while still exposing misunderstandings between an owner, a coworker, and a customer?"]{
+  #:depth #!experiential ~#lens(constraint)
+  ~#with: @business_shapes @research_ladder
+  ~#hypothesis: "One route with real offer nouns, one booking action, and three explicit Customer/Coworker/Owner questions surfaces missing operational decisions faster than a multi-week discovery deck."
+  ~#expect: "An owner testing one live URL flags missing handoff or pricing assumptions in the first 15-minute review."
+  ~#probe(read)
+  !probe{ "Compare week_one_spine in .spw/caches/business-shapes-2026-12.spw with /topics/software/browser/#first-page and /research/#calibration-loops." }
+  ~#unblocks: "day-one static spine deliverable card on /services/systems/"
+  $%[spine.one_route_three_voices, spine.wireframe_deck]
+}
+
+#>wonder_working_wisdom_echo_cadence
+?["At the 13th and 26th closes, what pairing of a 13-week echo and the 13% pulse ratio keeps self-monitoring honest without turning studio review into a vanity scoreboard?"]{
+  #:depth #!pragmatics ~#lens(memory)
+  ~#with: @number_sense @curriculum_dream
+  ~#hypothesis: "Showing one kept artifact from 13 weeks ago beside one conservation check and one retired assumption rewards transferable structure rather than raw post volume."
+  ~#expect: "A three-line close receipt (kept artifact, pulse share, next falsifiable question) fits in one screen without streak anxiety."
+  ~#probe(read)
+  !probe{ "Read beat_13_audit in .spw/caches/working-wisdom-calibration-2026-12.spw alongside /now/#current-sprint." }
+  ~#unblocks: "compact beat-13 echo receipt template"
+  $%[echo.artifact_plus_ratio, echo.raw_activity_totals]
+}
+
+validation = #[
+  `npm run sense -- spw .spw/caches/working-wisdom-calibration-2026-12.spw`,
+  `node --test scripts/tests/comb.test.mjs`,
+  `npm run spw:integrity`,
+][reg=set]

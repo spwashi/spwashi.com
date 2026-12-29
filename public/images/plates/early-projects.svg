@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 370" aria-labelledby="title desc">
+  <title id="title">Two early design projects read through Spw</title>
+  <desc id="desc">Balsa blades changed from paddle-shaped to triangular. A drink tag suggests a future redesign.</desc>
+  <style>
+    text { fill:#172f30; font-family:Georgia,serif }
+    .small { font: bold 13px ui-monospace,monospace; letter-spacing:1.4px }
+    .date { font: bold 19px ui-monospace,monospace; fill:currentColor }
+    .skill { font-size:24px }
+    .route { font: 17px system-ui,sans-serif; fill:#425953 }
+    .dot { fill:#fff8e9; stroke:currentColor; stroke-width:2.5 }
+    .line { fill:none; stroke:currentColor; stroke-width:2.1; stroke-linecap:round }
+    .hit { fill:transparent }
+    a:hover .hit, a:focus .hit { fill:#fae5aa }
+    a:focus .hit { stroke:#172f30; stroke-width:2 }
+    .light { fill:#fff8e9 }
+  </style>
+  <g transform="translate(0 0)">
+    <rect width="520" height="370" fill="#f3ead4"/>
+    <text x="22" y="29" class="small">HIGH SCHOOL   /   READ THROUGH SPW TODAY</text>
+    <a href="https://spwashi.com/about/work/#windmill">
+      <rect class="hit" width="512" x="4" y="40" height="137"/>
+      <g transform="translate(22 61)" stroke="#754724" stroke-width="2" stroke-linejoin="round">
+        <title>Balsa blades, paddle-shaped first and triangular later</title>
+        <path fill="#e5ac68" d="M17 91V58Q2 55 2 44V12Q2 2 12 2H30Q40 2 40 12V44Q40 55 25 58V91Z"/>
+        <path fill="#e5ac68" d="M70 2H115L92.5 91Z"/>
+        <path d="M13 10L12 44M21 5V53M30 12L29 45M82 10L91 52M95 9L94 36M105 8L100 26" stroke="#b47539" stroke-width="1.5"/>
+        <path d="M47 43H69L62 36M69 43L62 50" fill="none" stroke="#236857" stroke-width="3"/>
+      </g>
+      <text x="146" y="65" class="small" style="fill:#236857">ACT-SO  /  ~3 YEARS IN A ROW</text>
+      <text x="146" y="96" font-size="24">Balsa windmill blades</text>
+      <text x="146" y="125" font-family="monospace" style="font:17px monospace"><tspan fill="#913d21">balsa</tspan><tspan fill="#236857">[blade]</tspan>{paddle ~&gt; triangle}</text>
+      <text x="146" y="153" class="route">What changes with the shape?</text>
+    </a>
+    <path d="M22 182H498" stroke="#aea58c"/>
+    <a href="https://spwashi.com/about/work/#decorations">
+      <rect class="hit" width="512" x="4" y="184" height="134"/>
+      <g transform="translate(20 201)">
+        <title>Custom drink tag illustrated with a string loop</title>
+        <path d="M10 17L18 99Q43 110 68 99L76 17" fill="#fff8e9" stroke="#183938" stroke-width="3"/>
+        <path d="M15 44Q43 54 71 44L65 96Q43 104 21 96Z" fill="#ecb45c"/>
+        <ellipse cx="43" cy="17" rx="33" ry="8" fill="#fff8e9" stroke="#183938" stroke-width="3"/>
+        <path d="M68 49C36 2 85-21 81 29Q80 41 68 49Z" fill="none" stroke="#945026" stroke-width="2.5"/>
+        <path d="M68 40L88 43L114 78L84 101L57 66L57 49Z" fill="#7a405c" stroke="#fff8e9" stroke-width="2"/>
+        <circle cx="69" cy="52" r="4" fill="#fff8e9"/>
+        <path d="M74 72L90 60M81 81L93 72" stroke="#ffe3ae" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <text x="146" y="211" class="small" style="fill:#7a405c">SENIOR YEAR  /  ENTREPRENEURSHIP</text>
+      <text x="146" y="242" font-size="24">A custom drink tag</text>
+      <text x="146" y="271" style="font:17px monospace"><tspan fill="#913d21">plastic</tspan><tspan fill="#7a405c">[drink_tag]</tspan>{keep ~&gt; reuse}</text>
+      <text x="146" y="299" class="route">Could the tag serve another guest?</text>
+    </a>
+    <a href="https://spwashi.com/about/work/#spw-awareness">
+      <rect x="0" y="322" width="520" height="48" fill="#183938"/>
+      <text x="22" y="352" class="light" font-size="19">2017 · Learning from text → writing relationships in Spw</text>
+    </a>
+  </g>
+</svg>

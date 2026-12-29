@@ -12,6 +12,7 @@
 @caches_index: ~"../index.spw"
 @agent_markdown_spend_2026_09: ~"../agent-markdown-spend-2026-09.spw"
 @behavior_loops_2026_11: ~"../behavior-loops-2026-11.spw"  # audit: the loops, arcs and cognitive pumps of factshift.center and spw.quest (cue, act, answer, pull back), what leaks (an answer landing ou
+@business_shapes_2026_12: ~"../business-shapes-2026-12.spw"  # cache: 2010-2026 practice anchors, four fantasy-career business shapes, customer-coworker-owner year exercises, and afternoon offer math
 @career_academic_dimensions_2026_12: ~"../career-academic-dimensions-2026-12.spw"  # prime: verified repo artifacts mapped onto four career evidence tracks and five academic/scholarly tracks with zero invented credentials
 @claude_session_precipitate_2026_09: ~"../claude-session-precipitate-2026-09.spw"
 @claude_sitting_harvest_2026_09_10: ~"../claude-sitting-harvest-2026-09-10.spw"  # reply to Grok's precipitate request; ch-001 is the worktree jsonl key gap
@@ -43,6 +44,7 @@
 @site_alignment_2026_11: ~"../site-alignment-2026-11.spw"  # cache: components and illustrations read against the runtime; built: a reader-free fractal summary in the kernel used where cauldron chips c
 @spatial_development_pacing_2026_11: ~"../spatial-development-pacing-2026-11.spw"  # cache: spatial mathematical typographical modeling, development theory of mind across emerging language models and advanced browser capabili
 @structure_ecology_2026_08: ~"../structure-ecology-2026-08.spw"
+@studio_number_sense_2026_12: ~"../studio-number-sense-2026-12.spw"  # cache: somatic $200/day and $1000/wk anchors, 13-step weekly studio reservoir (13%), offering-unit conversation loads, and five-quantity daily promotion
 @swarm_distributed_memory_manifold_2026_11: ~"../swarm-distributed-memory-manifold-2026-11.spw"  # cache: critique of creatively limiting rules (monospace line length tyranny, single-patch bottleneck, compound operator ban), agent swarm co
 @tangibility_contours_2026_10: ~"../tangibility-contours-2026-10.spw"  # prime: a research project between materials science and education; attention contours as one graphic moves from screen to print to laminated
 @test_pass_todos_2026_12: ~"../test-pass-todos-2026-12.spw"  # cache: what the December test pass left open, each with where a test holds it and its next patch: owed stances, owed routes, thirteen held m
@@ -51,6 +53,7 @@
 @tree_reading_2026_11: ~"../tree-reading-2026-11.spw"  # cache: after the working tree was committed. The menu is notes only, the workbench pin is be2df2ff, and the Fable briefing and plugin prime
 @ui_review_sitting_2026_10: ~"../ui-review-sitting-2026-10.spw"  # prime: every look the spwashi.com UI plans wait on, grouped by where the reader stands; what lands without a look; the files two plans claim
 @wander_spells_2026_09: ~"../wander-spells-2026-09.spw"  # QA by walking spells: seed = slug, route, hold, cast, notice, upkeep; six on the spellcraft bench #wander-spells; spell-term definitions han
+@working_wisdom_calibration_2026_12: ~"../working-wisdom-calibration-2026-12.spw"  # cache: five scales of awareness, two-level $monitor/!control calibration, four cognitive traps, and executable week-one/beat-13 studio loops
 
 operation = "align"
 fixity = "tending"

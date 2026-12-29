@@ -1,0 +1,319 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 2050" aria-labelledby="title desc">
+  <title id="title">Spwashi · a card with velocity</title>
+  <desc id="desc">Instruction seed. Select the Spw, follow a year to its landing, hand on the move. Climates run .orient to ^offer. One question moves from code review through career practice to community storytelling.</desc>
+  <!-- Text stays text. Layers: layer-chambers, layer-early, layer-culture, layer-timeline, layer-colleagues, layer-alignment, layer-practice, layer-close. Year links use target=_top so an embedded plate opens the landing in the page. -->
+  <style>
+    svg { fill:#172f30; font-family:Georgia,serif }
+    .small { font: bold 12.5px ui-monospace,monospace; letter-spacing:1.3px }
+    .spw { font: 600 13.5px ui-monospace,SFMono-Regular,Menlo,monospace; fill:currentColor }
+    .climate { font: bold 12.5px ui-monospace,SFMono-Regular,Menlo,monospace; fill:currentColor }
+    .date { font: bold 19px ui-monospace,monospace; fill:currentColor }
+    .skill { font-size:22px }
+    .route { font: 14.5px system-ui,sans-serif; fill:#425953 }
+    .dot { fill:#fff8e9; stroke:currentColor; stroke-width:2.5 }
+    .line { fill:none; stroke:currentColor; stroke-width:2.1; stroke-linecap:round }
+    text { user-select:text; cursor:text }
+    text.spw { user-select:all }
+    a text { cursor:pointer }
+    .hit { fill:transparent }
+    a:hover .hit, a:focus .hit { fill:#fae5aa }
+    a:focus .hit { stroke:#172f30; stroke-width:2 }
+    .light { fill:#fff8e9 }
+    .brace { fill:currentColor }
+    .flow { fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round }
+  </style>
+  <defs>
+    <!-- Geometry from public/images/logo/spw-mark.svg, embedded for offline use. -->
+    <path id="mark-arc" d="M 4.05 9.05 C 3.87 9.52 3.13 11.01 2.97 11.87 C 2.81 12.73 2.75 13.61 3.1 14.21 C 3.45 14.81 3.75 15.48 5.08 15.47 C 6.42 15.45 8.81 15.1 11.13 14.12 C 13.45 13.14 16.21 11.23 18.98 9.59 C 21.76 7.94 25.09 5.61 27.77 4.25 C 30.45 2.9 32.72 1.98 35.05 1.46 C 37.38 0.94 39.83 0.68 41.76 1.14 C 43.69 1.59 45.82 2.68 46.62 4.21 C 47.42 5.74 47.21 8.3 46.55 10.31 C 45.89 12.32 44.45 14.39 42.65 16.26 C 40.86 18.14 37.88 20.2 35.78 21.59 C 33.68 22.98 31.95 23.74 30.07 24.62 C 28.2 25.51 26.25 26.44 24.55 26.92 C 22.84 27.39 20.99 27.67 19.84 27.49 C 18.7 27.31 18.04 26.54 17.69 25.83 C 17.34 25.13 17.46 24.04 17.73 23.26 C 18 22.48 18.87 21.64 19.31 21.16 C 19.75 20.67 20.02 20.61 20.35 20.36 C 20.69 20.1 20.88 19.89 21.33 19.61 C 21.78 19.33 22.79 18.81 23.08 18.65 L 23.08 24.35 L 21.82 24.35 L 21.82 20.85 C 21.69 20.92 21.36 21.07 21.05 21.28 C 20.74 21.49 20.3 21.73 19.95 22.12 C 19.6 22.52 19.1 23.11 18.94 23.64 C 18.78 24.17 18.82 24.9 19.01 25.29 C 19.19 25.69 19.2 26.01 20.04 26.01 C 20.88 26.02 22.5 25.81 24.04 25.32 C 25.58 24.82 27.49 23.95 29.28 23.04 C 31.06 22.13 32.79 21.24 34.74 19.85 C 36.69 18.46 39.41 16.44 40.97 14.72 C 42.53 12.99 43.6 11 44.11 9.49 C 44.62 7.98 44.52 6.58 44.04 5.65 C 43.56 4.73 42.64 4.19 41.23 3.93 C 39.83 3.67 37.67 3.72 35.6 4.11 C 33.54 4.49 31.42 5.02 28.83 6.23 C 26.24 7.43 22.89 9.76 20.06 11.34 C 17.23 12.92 14.39 14.79 11.84 15.73 C 9.3 16.68 6.44 17.16 4.78 16.99 C 3.11 16.83 2.36 15.68 1.87 14.77 C 1.39 13.86 1.5 12.48 1.86 11.53 C 2.23 10.58 3.69 9.46 4.05 9.05 Z"/>
+    <path id="mark-w" d="M 8.05 24.10 L 8.75 24.55 L 10.16 35.72 L 14.48 31.10 L 18.92 45.75 L 21.48 29.42 L 22.68 29.58 L 19.20 50.75 L 13.98 34.18 L 9.08 39.12 L 7.56 24.75 Z"/>
+    <path id="brace-open" d="M0 4C11 8 11 30 6 44C4 49 13 49 13 48C13 47 4 47 6 52C11 66 11 88 0 92"/>
+    <path id="brace-close" d="M14 4C3 8 3 30 8 44C10 49 1 49 1 48C1 47 10 47 8 52C3 66 3 88 14 92"/>
+    <path id="relay" d="M0 5H16m-6-4 6 4-6 4"/>
+  </defs>
+  <rect width="520" height="2050" fill="#fff8e9"/>
+  <path fill="#183938" d="M0 0H520V156H0Z"/>
+  <a target="_top" href="https://spwashi.com/design/logos/#logo-signature">
+    <g transform="translate(20 22) scale(1.95)">
+      <use href="#mark-arc" fill="#f5c36d"/><use href="#mark-w" fill="#fcf6e7"/>
+    </g>
+  </a>
+  <text x="128" y="34" class="small" style="fill:#e5c37b;letter-spacing:0">#&gt; card[velocity]</text>
+  <text x="128" y="66" class="light" font-size="26">A card with velocity</text>
+  <text x="128" y="92" style="font:600 12.5px ui-monospace,monospace;fill:#fff8e9">card{ climate ~&gt; handoff }&lt;direction&gt;</text>
+  <g id="layer-climate" transform="translate(48 15)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" font-weight="700">
+    <text x="16" y="124" style="font:700 13px ui-monospace,monospace;fill:#d5efe4">.orient</text>
+    <path d="M78 119h10m-4-3 4 3-4 3" stroke="#e7d7a4" fill="none"/>
+    <text x="96" y="124" style="font:700 13px ui-monospace,monospace;fill:#f0d48a">#anchor</text>
+    <path d="M162 119h10m-4-3 4 3-4 3" stroke="#e7d7a4" fill="none"/>
+    <text x="180" y="124" style="font:700 13px ui-monospace,monospace;fill:#b7e0cf">~weave</text>
+    <path d="M238 119h10m-4-3 4 3-4 3" stroke="#e7d7a4" fill="none"/>
+    <text x="256" y="124" style="font:700 13px ui-monospace,monospace;fill:#f6e7bf">?rehearse</text>
+    <path d="M346 119h10m-4-3 4 3-4 3" stroke="#e7d7a4" fill="none"/>
+    <text x="364" y="124" style="font:700 13px ui-monospace,monospace;fill:#fff8e9">^offer</text>
+  </g>
+
+  <g id="layer-chambers">
+    <text x="19" y="182" class="small">YEAR</text>
+    <text x="80" y="182" class="small">CLIMATE</text>
+    <text x="168" y="182" class="small" style="letter-spacing:0">{ SPECIMEN · PRACTICE · SETTING }</text>
+
+    <g color="#945026" transform="translate(0 196)">
+      <a id="landing-2013" target="_top" href="https://spwashi.com/about/work/#practice-2013">
+        <title>2013 · #anchor · promise[invoice]{form ~&gt; php ~&gt; sql} · Trace a promise</title>
+        <rect class="hit" x="4" width="142" height="95" rx="6"/>
+        <path stroke="#c9cab9" d="M19 0H501"/>
+        <path class="brace" d="M0 4C11 8 11 30 6 44C4 49 13 49 13 48C13 47 4 47 6 52C11 66 11 88 0 92Z"/>
+        <path class="brace" d="M520 4C514 10 514 32 516 44C518 48 514 48 514 48C514 48 518 48 516 52C514 64 514 86 520 92Z"/>
+        <use href="#relay" x="132" y="44" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <text class="date" x="19" y="52">2013</text>
+      </a>
+      <g text-anchor="middle">
+        <text x="108" y="40" style="font:bold 20px system-ui,sans-serif;fill:currentColor">4 devs</text>
+        <text x="108" y="63" class="climate">#anchor</text>
+      </g>
+      <text class="spw" x="158" y="23">promise[invoice]{form ~&gt; php ~&gt; sql}</text>
+      <text class="skill" x="158" y="51">Trace a promise</text>
+      <text class="route" x="158" y="76">PHP, JavaScript, SQL · a family business</text>
+    </g>
+
+    <g color="#945026" transform="translate(0 292)">
+      <a id="landing-2015" target="_top" href="https://spwashi.com/about/work/#practice-2015">
+        <title>2015 · ?rehearse · framework[v5]{invariant ~&gt; template} · Test an idea cheaply</title>
+        <rect class="hit" x="4" width="142" height="95" rx="6"/>
+        <path stroke="#c9cab9" d="M19 0H501"/>
+        <path class="brace" d="M0 4C11 8 11 30 6 44C4 49 13 49 13 48C13 47 4 47 6 52C11 66 11 88 0 92Z"/>
+        <path class="brace" d="M520 4C514 10 514 32 516 44C518 48 514 48 514 48C514 48 518 48 516 52C514 64 514 86 520 92Z"/>
+        <use href="#relay" x="132" y="44" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <text class="date" x="19" y="52">2015</text>
+      </a>
+      <g text-anchor="middle">
+        <text x="108" y="40" style="font:bold 20px system-ui,sans-serif;fill:currentColor">5 passes</text>
+        <text x="108" y="63" class="climate">?rehearse</text>
+      </g>
+      <text class="spw" x="158" y="23">framework[v5]{invariant ~&gt; template}</text>
+      <text class="skill" x="158" y="51">Test an idea cheaply</text>
+      <text class="route" x="158" y="76">Five PHP iterations · a hackathon</text>
+    </g>
+
+    <g color="#236857" transform="translate(0 388)">
+      <a id="landing-2016" target="_top" href="https://spwashi.com/about/work/#practice-2016">
+        <title>2016 · ~weave · shift[2016]{factshift &amp; kitchen &amp; extension} · Adapt a lesson</title>
+        <rect class="hit" x="4" width="142" height="95" rx="6"/>
+        <path stroke="#c9cab9" d="M19 0H501"/>
+        <path class="brace" d="M0 4C11 8 11 30 6 44C4 49 13 49 13 48C13 47 4 47 6 52C11 66 11 88 0 92Z"/>
+        <path class="brace" d="M520 4C514 10 514 32 516 44C518 48 514 48 514 48C514 48 518 48 516 52C514 64 514 86 520 92Z"/>
+        <use href="#relay" x="132" y="44" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <text class="date" x="19" y="52">2016</text>
+      </a>
+      <g text-anchor="middle">
+        <text x="108" y="40" style="font:bold 20px system-ui,sans-serif;fill:currentColor">3 rooms</text>
+        <text x="108" y="63" class="climate">~weave</text>
+      </g>
+      <text class="spw" x="158" y="23">shift[2016]{factshift &amp; kitchen}</text>
+      <text class="skill" x="158" y="51">Adapt a lesson</text>
+      <text class="route" x="158" y="76">Factshift, the Bread Co., Extension</text>
+    </g>
+
+    <g color="#236857" transform="translate(0 484)">
+      <a id="landing-2017" target="_top" href="https://spwashi.com/about/work/#practice-2017">
+        <title>2017 · .orient · sbme[committees]{question ~&gt; peer_lead} · Teach a peer to lead</title>
+        <rect class="hit" x="4" width="142" height="95" rx="6"/>
+        <path stroke="#c9cab9" d="M19 0H501"/>
+        <path class="brace" d="M0 4C11 8 11 30 6 44C4 49 13 49 13 48C13 47 4 47 6 52C11 66 11 88 0 92Z"/>
+        <path class="brace" d="M520 4C514 10 514 32 516 44C518 48 514 48 514 48C514 48 518 48 516 52C514 64 514 86 520 92Z"/>
+        <use href="#relay" x="132" y="44" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <text class="date" x="19" y="52">2017</text>
+      </a>
+      <g text-anchor="middle">
+        <text x="108" y="40" style="font:bold 20px system-ui,sans-serif;fill:currentColor">3 groups</text>
+        <text x="108" y="63" class="climate">.orient</text>
+      </g>
+      <text class="spw" x="158" y="23">sbme[committees]{question ~&gt; peer_lead}</text>
+      <text class="skill" x="158" y="51">Teach a peer to lead</text>
+      <text class="route" x="158" y="76">SBME · learning science &amp; the floor</text>
+    </g>
+
+    <g color="#7a405c" transform="translate(0 580)">
+      <a id="landing-2018" target="_top" href="https://spwashi.com/about/work/#practice-2018">
+        <title>2018 · #anchor · event[id]{brand_a ~ brand_b} · Agree on a format</title>
+        <rect class="hit" x="4" width="142" height="95" rx="6"/>
+        <path stroke="#c9cab9" d="M19 0H501"/>
+        <path class="brace" d="M0 4C11 8 11 30 6 44C4 49 13 49 13 48C13 47 4 47 6 52C11 66 11 88 0 92Z"/>
+        <path class="brace" d="M520 4C514 10 514 32 516 44C518 48 514 48 514 48C514 48 518 48 516 52C514 64 514 86 520 92Z"/>
+        <use href="#relay" x="132" y="44" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <text class="date" x="19" y="52">2018</text>
+      </a>
+      <g text-anchor="middle">
+        <text x="108" y="40" style="font:bold 20px system-ui,sans-serif;fill:currentColor">↔ offices</text>
+        <text x="108" y="63" class="climate">#anchor</text>
+      </g>
+      <text class="spw" x="158" y="23">event[id]{brand_a ~ brand_b}</text>
+      <text class="skill" x="158" y="51">Agree on a format</text>
+      <text class="route" x="158" y="76">EnsembleIQ · one format across teams</text>
+    </g>
+
+    <g color="#7a405c" transform="translate(0 676)">
+      <a id="landing-2019" target="_top" href="https://spwashi.com/about/work/#practice-2019">
+        <title>2019 · ?rehearse · craft[detail]{draft ~&gt; review ~&gt; checkout} · Follow a detail through</title>
+        <rect class="hit" x="4" width="142" height="95" rx="6"/>
+        <path stroke="#c9cab9" d="M19 0H501"/>
+        <path class="brace" d="M0 4C11 8 11 30 6 44C4 49 13 49 13 48C13 47 4 47 6 52C11 66 11 88 0 92Z"/>
+        <path class="brace" d="M520 4C514 10 514 32 516 44C518 48 514 48 514 48C514 48 518 48 516 52C514 64 514 86 520 92Z"/>
+        <use href="#relay" x="132" y="44" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <text class="date" x="19" y="52">2019</text>
+      </a>
+      <g text-anchor="middle">
+        <text x="108" y="40" style="font:bold 20px system-ui,sans-serif;fill:currentColor">~12 peers</text>
+        <text x="108" y="63" class="climate">?rehearse</text>
+      </g>
+      <text class="spw" x="158" y="23">craft[detail]{draft ~&gt; review}</text>
+      <text class="skill" x="158" y="51">Follow a detail through</text>
+      <text class="route" x="158" y="76">zZounds (~12 developers) &amp; first Spw parser</text>
+    </g>
+
+    <g color="#325a88" transform="translate(0 772)">
+      <a id="landing-2022" target="_top" href="https://spwashi.com/about/work/#practice-2022">
+        <title>2022 · ~weave · proposal[types]{untyped ~ typed} · Build agreement</title>
+        <rect class="hit" x="4" width="142" height="95" rx="6"/>
+        <path stroke="#c9cab9" d="M19 0H501"/>
+        <path class="brace" d="M0 4C11 8 11 30 6 44C4 49 13 49 13 48C13 47 4 47 6 52C11 66 11 88 0 92Z"/>
+        <path class="brace" d="M520 4C514 10 514 32 516 44C518 48 514 48 514 48C514 48 518 48 516 52C514 64 514 86 520 92Z"/>
+        <use href="#relay" x="132" y="44" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <text class="date" x="19" y="52">2022</text>
+      </a>
+      <g text-anchor="middle">
+        <text x="108" y="40" style="font:bold 20px system-ui,sans-serif;fill:currentColor">1 senior</text>
+        <text x="108" y="63" class="climate">~weave</text>
+      </g>
+      <text class="spw" x="158" y="23">proposal[types]{untyped ~ typed}</text>
+      <text class="skill" x="158" y="51">Build agreement</text>
+      <text class="route" x="158" y="76">Team 1 · a TypeScript proposal</text>
+    </g>
+
+    <g color="#325a88" transform="translate(0 868)">
+      <a id="landing-stabilization" target="_top" href="https://spwashi.com/about/work/#stabilization">
+        <title>2022 · ^offer · map[routes]{stabilize ~&gt; decision} · Map the codebase</title>
+        <rect class="hit" x="4" width="142" height="95" rx="6"/>
+        <path stroke="#c9cab9" d="M19 0H501"/>
+        <path class="brace" d="M0 4C11 8 11 30 6 44C4 49 13 49 13 48C13 47 4 47 6 52C11 66 11 88 0 92Z"/>
+        <path class="brace" d="M520 4C514 10 514 32 516 44C518 48 514 48 514 48C514 48 518 48 516 52C514 64 514 86 520 92Z"/>
+        <use href="#relay" x="132" y="44" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <text class="date" x="19" y="52">2022</text>
+      </a>
+      <g text-anchor="middle">
+        <text x="108" y="40" style="font:bold 20px system-ui,sans-serif;fill:currentColor">1 of 3</text>
+        <text x="108" y="63" class="climate">^offer</text>
+      </g>
+      <text class="spw" x="158" y="23">map[routes]{stabilize ~&gt; decision}</text>
+      <text class="skill" x="158" y="51">Map the codebase</text>
+      <text class="route" x="158" y="76">Team 2 · a shared route map</text>
+    </g>
+
+    <g id="layer-early" transform="translate(0 964)">
+      <a target="_top" href="https://spwashi.com/about/work/#early-practice">
+        <rect width="520" height="50" fill="#183938"/>
+        <text x="22" y="31" class="light" font-size="15">PLTW · ACT-SO · speech · wonder[early]{make ~&gt; test} ↗</text>
+      </a>
+    </g>
+
+    <g id="layer-culture" transform="translate(0 1014)">
+      <rect width="520" height="544" fill="#e1eee8"/>
+      <a target="_top" href="https://spwashi.com/about/work/#atmospheric-development">
+        <text x="22" y="31" class="small" style="fill:#236857;letter-spacing:0">CULTURE · HOW A TEAM LEARNS ↗</text>
+      </a>
+      <text x="18" y="64" style="font:32px Georgia,serif;fill:#236857">?</text>
+      <text x="42" y="56" class="spw" style="fill:#183938">culture[team]{ practice ~&gt; teach }</text>
+      <text x="42" y="78" class="route">Explain once. Practice together. Step back.</text>
+      <text x="42" y="98" class="route">?[step_back]{ let a teammate teach }</text>
+      <path d="M22 116H498" stroke="#87a098"/>
+
+      <text x="22" y="146" font-size="24">How long does learning take?</text>
+      <text x="22" y="172" class="small">YEARS   /   ONE TICK PER YEAR</text>
+      <defs>
+        <path id="ruler" d="M0 0H400 M0-6V6 M20-3V3 M40-3V3 M60-3V3 M80-3V3 M100-6V6 M120-3V3 M140-3V3 M160-3V3 M180-3V3 M200-6V6 M220-3V3 M240-3V3 M260-3V3 M280-3V3 M300-6V6 M320-3V3 M340-3V3 M360-3V3 M380-3V3 M400-6V6" stroke="#59796f" fill="none"/>
+      </defs>
+      <g id="layer-timeline" transform="translate(50 210)">
+        <use href="#ruler"/>
+        <g text-anchor="middle" class="route">
+          <text y="-11">2010</text><text x="100" y="-11">2015</text><text x="200" y="-11">2020</text><text x="300" y="-11">2025</text>
+        </g>
+        <path d="M0 21H80 M60 65H240 M120 109H320" stroke="#236857" stroke-width="9"/>
+        <path d="M60 15V71" stroke="#943d21" stroke-dasharray="4 3" stroke-width="2"/>
+        <circle cx="60" cy="65" r="6" fill="#943d21"/>
+        <text x="95" y="27" font-size="17">PLTW · 2010 through high school</text>
+        <text x="60" y="52" font-size="17">First production code → senior role · 9 years</text>
+        <text x="120" y="96" font-size="17">Factshift → factshift.center · ~10 years</text>
+      </g>
+      <path d="M22 344H498" stroke="#87a098"/>
+      <a href="https://spwashi.com/about/work/#team-memory" target="_top">
+        <text x="22" y="369" class="small" style="letter-spacing:0">#stay ~&gt; ~also ↗</text>
+      </a>
+      <g id="layer-colleagues" transform="translate(22 400)">
+        <text y="16" style="font:700 13px ui-monospace,monospace;fill:#945026">#stay</text>
+        <text x="52" y="16" class="route">a long stay at one company</text>
+        <path d="M0 30H200" stroke="#945026" stroke-width="7" stroke-linecap="round"/>
+        <text x="208" y="34" class="route">10+ yr</text>
+        <text y="64" style="font:700 13px ui-monospace,monospace;fill:#236857">~also</text>
+        <text x="52" y="64" class="route">professional relationships spanning decades</text>
+        <text x="0" y="92" style="font:700 14px ui-monospace,monospace;fill:#236857">what lasts?</text>
+        <text x="118" y="92" style="font:700 14px ui-monospace,monospace;fill:#1d6a8a">who joins?</text>
+        <text x="230" y="92" style="font:700 14px ui-monospace,monospace;fill:#6c34ad">what changes?</text>
+      </g>
+    </g>
+
+    <g id="layer-alignment" transform="translate(0 1558)">
+      <rect width="520" height="220" fill="#fff8e9"/>
+      <text x="22" y="33" font-size="24">What can someone else carry forward?</text>
+      <path d="M35 68V174" stroke="#9d9585" stroke-width="2"/>
+      <g transform="translate(0 68)" color="#236857">
+        <circle cx="35" cy="0" r="7" fill="currentColor"/>
+        <text x="55" y="5" class="spw">review[code]{ trace ~&gt; explain }</text>
+        <a href="https://spwashi.com/about/work/#team-memory" target="_top">
+          <rect class="hit" x="55" y="10" width="434" height="27"/>
+          <text x="55" y="30" font-size="18">What does this rule protect? ↗</text>
+        </a>
+      </g>
+      <g transform="translate(0 121)" color="#945026">
+        <path d="M35 -9L44 0 35 9 26 0Z" fill="currentColor"/>
+        <text x="55" y="5" class="spw">practice[careers]{ compare ~&gt; rehearse }</text>
+        <a href="https://spwashi.com/about/work/#career-alignment" target="_top">
+          <rect class="hit" x="55" y="10" width="434" height="27"/>
+          <text x="55" y="30" font-size="18">Where do two judgments differ? ↗</text>
+        </a>
+      </g>
+      <g transform="translate(0 174)" color="#7a405c">
+        <rect x="28" y="-7" width="14" height="14" fill="currentColor"/>
+        <text x="55" y="5" class="spw">story[community]{ share ~&gt; listen }</text>
+        <a href="https://spwashi.com/about/work/#community-practice" target="_top">
+          <rect class="hit" x="55" y="10" width="434" height="27"/>
+          <text x="55" y="30" font-size="18">What would you tell a friend? ↗</text>
+        </a>
+      </g>
+    </g>
+
+    <g id="layer-practice" transform="translate(0 1778)" text-anchor="middle">
+      <rect width="520" height="200" fill="#efe2c7"/>
+      <text class="small" x="260" y="26" style="letter-spacing:0">!spawn &lt;next&gt;</text>
+      <text x="36" y="118" style="font:64px Georgia,serif;fill:#183938">{</text>
+      <text x="484" y="118" style="font:64px Georgia,serif;fill:#183938">}</text>
+      <g transform="translate(206 48) scale(1.7)">
+        <use href="#mark-arc" fill="#236857"/><use href="#mark-w" fill="#9b4620"/>
+      </g>
+      <text x="118" y="78" font-size="18">try</text>
+      <text x="118" y="100" class="route">what changed?</text>
+      <text x="400" y="78" font-size="18">teach</text>
+      <text x="400" y="100" class="route">who is next?</text>
+      <path d="M150 86H198m-6-4 6 4-6 4M292 108H360m-6-4 6 4-6 4" stroke="#876b4c" fill="none" stroke-width="1.4"/>
+      <text x="260" y="168" style="font:600 15px ui-monospace,monospace;fill:#183938">try ~&gt; ^compare ~&gt; !teach</text>
+      <text x="260" y="188" class="route">practice[team]{ try ~&gt; compare ~&gt; teach }</text>
+    </g>
+
+    <g id="layer-close" transform="translate(0 1978)">
+      <path fill="#183938" d="M0 0H520V72H0Z"/>
+      <a target="_top" href="https://factshift.center/?spw=practice%5Bteam%5D%7Btry%20~%3E%20compare%20~%3E%20teach%7D">
+        <text x="22" y="28" class="light" font-size="15">Resume the loop at factshift.center ↗</text>
+      </a>
+      <text x="22" y="54" class="small" style="fill:#e5c37b;letter-spacing:0">SPWASHI.COM / ABOUT / WORK · #&gt;card[velocity]</text>
+    </g>
+  </g>
+</svg>

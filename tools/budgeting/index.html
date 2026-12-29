@@ -57,9 +57,11 @@
                 <h1 id="budgeting-title">Year mix</h1>
                 <p data-spw-textual-role="lede">A year is a triple: income × skill × expectation. The ledger below is the mix you are in. Money and time stay local; they map onto sprint capacity and service thresholds without becoming a personality score.</p>
                 <p>Add money or protected focus time (hours, days, or 13-cycles aligned to your own release rhythm). Watch capacity map onto scope cards, creator work, systems sprints, and advisory. Optional context fields can name the practice this capacity serves — software, film, illustration, organization. Time entries become numericity-native cauldron ingredients. Prime a milestone or a "why" as an optional next gesture. Nothing leaves this browser.</p>
+                <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="budgeting-hero-specimen" data-spw-semantic-expression="%number_sense[somatic]{ day_200 &amp; week_1000 ~&gt; pulse_13_percent }&lt;proportion&gt;" title="number_sense, a path.">%number_sense[somatic]{ day_200 &amp; week_1000 ~&gt; pulse_13_percent }&lt;proportion&gt;</span></p>
                 <nav class="frame-operators" aria-label="Budgeting sections">
                     <a class="spw-chip" data-spw-handle="true" href="#ledger" data-spw-operator="integration" data-spw-action="publish">^ledger</a>
                     <a class="spw-chip" data-spw-handle="true" href="#capacity" data-spw-operator="potential" data-spw-action="explore">~capacity</a>
+                    <a class="spw-chip" data-spw-handle="true" href="#number-sense" data-spw-operator="normalize">%number_sense</a>
                     <a class="spw-chip" data-spw-handle="true" href="#year-mix" data-spw-operator="potential">~year_mix</a>
                     <a class="spw-chip" data-spw-handle="true" href="/about/#about-years" data-spw-operator="ref">~years</a>
                     <a class="spw-chip" data-spw-handle="true" href="/tools/spw-parser/?spw_sample=year#literal-parser" data-spw-operator="wonder">? parse[year]</a>
@@ -127,8 +129,8 @@
                             <div class="budget-milestones" aria-hidden="true">
                                 <span>Scope from $250</span>
                                 <span>Creator from $600</span>
-                                <span>Systems from $5,000</span>
-                                <span>Advisory from $18,000</span>
+                                <span>Systems from $1,000</span>
+                                <span>Advisory $1,200+/mo · $5k+ scope</span>
                             </div>
 
                             <div class="budget-tier-list" id="tier-cards-container">
@@ -142,11 +144,11 @@
                                 </a>
                                 <a class="budget-tier-card" data-tier="systems" data-cost="5000" href="/services/systems/">
                                     <strong>Systems Sprint</strong>
-                                    <p data-spw-textual-role="note">From $5,000. Durable sites, web systems, UX-flow testing, and scoped production work.</p>
+                                    <p data-spw-textual-role="note">Micro-sprints from $1,000; launch/repair passes from $5,000; durable business sites from $8,000.</p>
                                 </a>
                                 <a class="budget-tier-card" data-tier="advisory" data-cost="18000" href="/services/systems/#staff">
                                     <strong>Architecture &amp; Advisory</strong>
-                                    <p data-spw-textual-role="note">From $18,000 or $225/hr. Architecture, diligence, and staff-level advisory.</p>
+                                    <p data-spw-textual-role="note">Sliding $110–$275+/hr, retainers $1,200–$8,000/mo, or fixed architecture scopes $5,000–$45,000+.</p>
                                 </a>
                             </div>
 
@@ -192,6 +194,135 @@
                 </div>
             </section>
 
+            <section class="spw-frame" id="number-sense"
+                data-spw-role="reference"
+                data-spw-form="brace"
+                data-spw-kind="frame"
+                data-spw-deep-link
+                data-spw-context="analysis"
+                data-spw-wonder="projection locality consequence"
+                data-spw-semantic-expression="studio@today{ inventory &amp; demand &amp; capacity ~&gt; offer }&lt;continuity&gt;">
+                <header class="frame-heading" data-spw-slot="header">
+                    <a class="frame-sigil" href="#number-sense" data-spw-operator="normalize">%number_sense</a>
+                    <h2>Lived Number Sense &amp; What to Promote Today</h2>
+                </header>
+                <p id="number-sense-lede" data-spw-copy-unit="tools.budgeting.number_sense.lede" data-spw-textual-role="lede" data-spw-semantic-expression="%parity[felt]{ workday_200 &amp; week_1000 }&lt;pulse&gt;">I remember what a $200 workday and a $1,000 week feel like. Hold a $130 weekly pulse (13% of that week) against different prices and bundling becomes a real trade.</p>
+                <p data-spw-textual-role="note">Swap in your own daily anchor, weekly pulse (or $500 monthly envelope across base, channel, and frontier), and chat minutes. Everything stays local.</p>
+
+                <div class="budget-dashboard" id="number-sense-root">
+                    <section class="budget-panel" id="reference-scale" aria-labelledby="reference-scale-title" data-spw-operator="normalize" data-spw-form="square" data-spw-concept="calibration" data-spw-state-contract="balanced:stretched" data-state="balanced">
+                        <header class="frame-heading" data-spw-slot="header">
+                            <h3 id="reference-scale-title"><code class="budget-op-sigil">%scale</code> <span>One reference, several scales</span></h3>
+                            <span class="budget-state-pill" id="ns-scale-pill">%balanced</span>
+                        </header>
+                        <div class="budget-form" role="group" aria-labelledby="reference-scale-title">
+                            <div class="budget-input-row">
+                                <label class="budget-field"><span>Remembered workday ($)</span><input type="number" id="ns-day-anchor" class="budget-input" value="200" min="10" max="10000" step="5" data-spw-measure-kind="subjective" data-spw-measure-source="practitioner-anchor" data-spw-measure-unit="USD/day"></label>
+                                <label class="budget-field"><span>Workdays / week</span><input type="number" id="ns-workdays" class="budget-input" value="5" min="1" max="7" step="1" data-spw-measure-kind="subjective" data-spw-measure-source="practitioner-anchor" data-spw-measure-unit="days/week"></label>
+                            </div>
+                            <div class="budget-input-row">
+                                <label class="budget-field"><span>Weekly studio pulse ($)</span><input type="number" id="ns-weekly-pulse" class="budget-input" value="130" min="1" max="5000" step="1" data-spw-measure-kind="subjective" data-spw-measure-source="studio-envelope" data-spw-measure-unit="USD/week"></label>
+                                <label class="budget-field"><span>Minutes / order conversation</span><input type="number" id="ns-coord-mins" class="budget-input" value="15" min="0" max="120" step="5" data-spw-measure-kind="subjective" data-spw-measure-source="coordination-estimate" data-spw-measure-unit="minutes/order"></label>
+                            </div>
+                        </div>
+
+                        <p class="budget-message" id="ns-parity-summary" aria-live="polite" data-spw-measure-kind="derived" data-spw-measure-source="somatic-parity" data-spw-measure-unit="percent">5 workdays × $200/day = $1,000/wk · $130/wk studio pulse is 13.0% of the week (0.65 workdays).</p>
+
+                        <div class="ns-table-wrap">
+                            <table class="ns-table" aria-label="One workweek expressed through five studio units">
+                                <thead>
+                                    <tr><th scope="col">Weekly reference expressed through</th><th scope="col">Equivalent</th></tr>
+                                </thead>
+                                <tbody id="ns-equivalents-body" data-spw-measure-kind="derived" data-spw-measure-source="unit-equivalence" data-spw-measure-unit="units">
+                                    <tr><td>Remembered $200 workdays</td><td>5.0 days</td></tr>
+                                    <tr><td>$130 weekly studio pulses</td><td>7.69 weeks</td></tr>
+                                    <tr><td>$500 monthly studio envelopes</td><td>2.00 months</td></tr>
+                                    <tr><td>$50 recurring slots</td><td>20.0 slots</td></tr>
+                                    <tr><td>$13 increments</td><td>76.92 increments</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="ns-table-wrap">
+                            <table class="ns-table" aria-label="Purchases and coordination load to reach one remembered workday">
+                                <thead>
+                                    <tr><th scope="col">Offer price</th><th scope="col">Orders</th><th scope="col">Gross</th><th scope="col">Separate chat time</th><th scope="col">Shape</th></tr>
+                                </thead>
+                                <tbody id="ns-rungs-body" data-spw-measure-kind="derived" data-spw-measure-source="offering-rung-matrix" data-spw-measure-unit="orders">
+                                    <tr><td>$5</td><td>40</td><td>$200</td><td>600m</td><td>Self-serve or live tip circuit only</td></tr>
+                                    <tr><td>$13</td><td>16</td><td>$208</td><td>240m</td><td>Pre-made folio or cohort drop</td></tr>
+                                    <tr><td>$26</td><td>8</td><td>$208</td><td>120m</td><td>Packed-once bundle (1 + 0.5 + 0.5)</td></tr>
+                                    <tr><td>$50</td><td>4</td><td>$200</td><td>60m</td><td>Afternoon batch with shared prep</td></tr>
+                                    <tr><td>$100</td><td>2</td><td>$200</td><td>30m</td><td>Focused custom session or portrait</td></tr>
+                                    <tr><td>$200</td><td>1</td><td>$200</td><td>15m</td><td>Scoped diagnostic or single deliverable</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p data-spw-textual-role="note">Gross receipts still owe materials, platform fees, taxes, and recovery (<a href="/about/work/#kitchen-stations">washing the dishes</a>). When separate conversation minutes overtake your afternoon, bundle items that share one occasion and one approval (<a href="/topics/#practical-entrepreneurship">test an afternoon mix</a>).</p>
+                    </section>
+
+                    <section class="budget-panel" id="promote-today" aria-labelledby="promote-today-title" data-spw-operator="action" data-spw-form="brace" data-spw-concept="studio-offer" data-spw-state-contract="active:creative:recovery" data-state="active">
+                        <header class="frame-heading" data-spw-slot="header">
+                            <h3 id="promote-today-title"><code class="budget-op-sigil">!promote</code> <span>What to promote today</span></h3>
+                            <span class="budget-state-pill" id="ns-promote-pill">!active</span>
+                        </header>
+                        <p data-spw-textual-role="note">With what is already prepped, what goes on the front table today? Pick the inputs below to compose a live specimen for the cauldron or canvas.</p>
+                        <div class="budget-form" role="group" aria-labelledby="promote-today-title">
+                            <div class="budget-input-row">
+                                <label class="budget-field"><span>Inventory (already prepped)</span>
+                                    <select id="ns-inventory" class="budget-input">
+                                        <option value="folios_and_demos" selected>prepped folios &amp; working demo</option>
+                                        <option value="fresh_sketch_bench">open sketch &amp; cover bench</option>
+                                        <option value="diagnostic_checklist">systems diagnostic &amp; page check</option>
+                                        <option value="self_fulfilling_archive">existing shelf that fulfills itself</option>
+                                    </select>
+                                </label>
+                                <label class="budget-field"><span>Recent demand</span>
+                                    <select id="ns-demand" class="budget-input">
+                                        <option value="page_repair_asks" selected>owners asking for a clear page</option>
+                                        <option value="character_and_cover_asks">creators asking for art or covers</option>
+                                        <option value="live_room_questions">live viewers asking how it works</option>
+                                        <option value="quiet_inbox">quiet inbox · build continuity</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="budget-input-row">
+                                <label class="budget-field"><span>Available capacity</span>
+                                    <select id="ns-capacity" class="budget-input">
+                                        <option value="afternoon_4h_3_orders" selected>4h focus · up to 3 custom chats</option>
+                                        <option value="high_creative_low_admin">high creative energy · low admin</option>
+                                        <option value="live_room_1_demo">1h live door + async follow-up</option>
+                                        <option value="recovery_day_0_admin">recovery shift · zero new admin</option>
+                                    </select>
+                                </label>
+                                <label class="budget-field"><span>Primary cluster &amp; continuity</span>
+                                    <select id="ns-cluster" class="budget-input">
+                                        <option value="website_spine" selected>website spine (page + signup + preview)</option>
+                                        <option value="creative_session">creative session (chat + sketch + story)</option>
+                                        <option value="publishing_pack">publishing pack (prose + plate + format)</option>
+                                        <option value="learning_walkthrough">learning bench (mechanism + artifact)</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </div>
+
+                        <p class="budget-message" id="ns-promote-advice" aria-live="polite">4h focus with prepped demos and page-repair asks favors a Website Spine bundle: one conversation reuses the same headline and artwork across page and link preview.</p>
+
+                        <pre class="ns-specimen-code spw-source"><code id="ns-promote-spw">studio@today{ inventory[folios_and_demos] &amp; demand[page_repair_asks] &amp; capacity[afternoon_4h_3_orders] ~&gt; !promote[website_spine] }&lt;tomorrow&gt;</code></pre>
+                        <small class="ns-shape-cue" id="ns-promote-shape">studio at today, a path</small>
+
+                        <div class="budget-links">
+                            <button type="button" id="btn-prime-number-sense" class="spw-chip" data-spw-operator="action">!prime_today_to_cauldron</button>
+                            <nav class="spw-card-doors" aria-label="Open today's studio specimen on factshift.center or spw.quest">
+                                <a class="spw-card-door-canvas" id="ns-door-canvas" href="https://factshift.center/?spw=studio%40today%7B%20inventory%5Bfolios_and_demos%5D%20%26%20demand%5Bpage_repair_asks%5D%20%26%20capacity%5Bafternoon_4h_3_orders%5D%20~%3E%20!promote%5Bwebsite_spine%5D%20%7D%3Ctomorrow%3E" title="Opens factshift.center with today's studio expression laid out as a canvas">factshift.center</a>
+                                <a class="spw-card-door-pivot" id="ns-door-pivot" href="https://spw.quest/pivot?line=studio%40today%7B%20inventory%5Bfolios_and_demos%5D%20%26%20demand%5Bpage_repair_asks%5D%20%26%20capacity%5Bafternoon_4h_3_orders%5D%20~%3E%20!promote%5Bwebsite_spine%5D%20%7D%3Ctomorrow%3E" title="Opens spw.quest one change away from today's studio expression">spw.quest</a>
+                            </nav>
+                            <a class="spw-chip" data-spw-handle="true" href="/services/#compose-a-bundle" data-spw-operator="integration">^compose_a_bundle</a>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
             <section class="spw-frame" id="year-mix"
                 data-spw-role="reference"
                 data-spw-kind="frame"
@@ -202,22 +333,22 @@
                     <a class="frame-sigil" href="#year-mix" data-spw-operator="potential">~year_mix</a>
                     <h2>Count this mix</h2>
                 </header>
-                <p data-spw-textual-role="lede">Income × skill × expectation. 3×3×3 is 27 shapes; three specimens are named below. Radios light a card when the triple matches. Specimens on <a href="/about/#about-years">About years</a> share stems so kinship can light.</p>
+                <p data-spw-textual-role="lede">Income × skill × expectation. 27 shapes; three named below. Picking a triple lights its card and links back to matching stems on <a href="/about/#about-years">About years</a>.</p>
                 <div class="year-mix">
-                    <fieldset>
-                        <legend>Income</legend>
+                    <fieldset data-spw-operator="substrate" data-spw-form="square">
+                        <legend>$income</legend>
                         <label><input type="radio" name="year-income" value="heard" checked> heard target</label>
                         <label><input type="radio" name="year-income" value="job"> a job band</label>
                         <label><input type="radio" name="year-income" value="sprint"> sprint capacity</label>
                     </fieldset>
-                    <fieldset>
-                        <legend>Skill</legend>
+                    <fieldset data-spw-operator="integration" data-spw-form="square">
+                        <legend>^skill</legend>
                         <label><input type="radio" name="year-skill" value="unknown" checked> unknown day-to-day</label>
                         <label><input type="radio" name="year-skill" value="craft"> practiced craft</label>
                         <label><input type="radio" name="year-skill" value="public"> public practice</label>
                     </fieldset>
-                    <fieldset>
-                        <legend>Expectation</legend>
+                    <fieldset data-spw-operator="wonder" data-spw-form="square">
+                        <legend>?expectation</legend>
                         <label><input type="radio" name="year-expect" value="proof" checked> salary as proof</label>
                         <label><input type="radio" name="year-expect" value="people"> work with people</label>
                         <label><input type="radio" name="year-expect" value="care"> systems that care</label>
@@ -226,14 +357,17 @@
                 <div class="frame-grid" data-spw-pack="compact">
                     <article class="spw-panel resume-record" data-spw-seed="resume.year.2014" data-spw-semantic-expression="career[year]{heard{unknown}}" data-year-mix="heard unknown proof">
                         <h3>Heard × unknown × proof</h3>
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="year-mix-heard-specimen" data-spw-semantic-expression="career[year]{heard{unknown}}" title="career, mode and direction.">career[year]{heard{unknown}}</span></p>
                         <p>A number arrives before the day-to-day does. Parse <a href="/tools/spw-parser/?spw_source=career%5Byear%5D%7Bheard.unknown%7D&amp;spw_source_name=year-2014">career[year]{heard{unknown}}</a>.</p>
                     </article>
                     <article class="spw-panel resume-record" data-spw-seed="resume.year.jobs" data-spw-semantic-expression="career[year]{jobs}" data-year-mix="job craft people">
                         <h3>Job × craft × people</h3>
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="year-mix-jobs-specimen" data-spw-semantic-expression="career[year]{jobs}" title="career, mode and direction.">career[year]{jobs}</span></p>
                         <p>The band can rise. Interpersonal life still has to be learned. See <a href="/about/#about-years">the years</a>.</p>
                     </article>
                     <article class="spw-panel resume-record" data-spw-seed="resume.year.sprint" data-spw-semantic-expression="career[year]{sprint}" data-year-mix="sprint public care">
                         <h3>Sprint × public × care</h3>
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="year-mix-sprint-specimen" data-spw-semantic-expression="career[year]{sprint}" title="career, mode and direction.">career[year]{sprint}</span></p>
                         <p>This ledger’s job: make a small capacity visible without turning it into a moral score.</p>
                     </article>
                 </div>

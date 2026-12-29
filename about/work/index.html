@@ -21,6 +21,7 @@
     features="operators navigator console route-discovery svg-surfaces figure-plates"
     related_routes="/about/|/boonhonk/|/about/direction/|/about/colophon/|/services/|/coordination/|/tools/profile/"
     stylesheet_mode="scoped"
+    extra_styles="/public/css/components/practice-years.css"
 ></spw-page>
 <!DOCTYPE html>
 <html lang="en">
@@ -73,16 +74,31 @@
 
 <main id="main-content" tabindex="-1" data-spw-kind="surface" data-spw-role="reference" data-spw-context="reading"
       data-spw-seed="page_about_work__main_surface" aria-labelledby="room-title">
-    <section class="spw-frame" id="room" aria-labelledby="room-title" data-spw-kind="frame" data-spw-role="orientation" data-spw-context="reading" data-spw-region="hook" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine" data-spw-liminality="entry" data-spw-operator="frame" data-spw-seed="page_about_work__room">
+    <section class="spw-frame" id="room" aria-labelledby="room-title" data-spw-kind="frame" data-spw-role="orientation" data-spw-context="reading" data-spw-region="hook" data-spw-region-purpose="public-spine" data-spw-region-role="entry-spine" data-spw-liminality="entry" data-spw-operator="frame" data-spw-developmental-menu="true" data-spw-seed="page_about_work__room">
         <header class="frame-topline" data-spw-slot="header">
             <a class="frame-sigil" href="#room" data-spw-operator="frame">#&gt;work</a>
+            <div class="spw-ornament-rail" data-spw-ornament-state="revealed" data-spw-operator="mode" role="group" aria-label="Shift the developmental climate while reading">
+                <span class="spw-ornament-kicker">climate</span>
+                <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="currentDevelopmentalClimate:orient" data-spw-operator="ground">.orient</button>
+                <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="currentDevelopmentalClimate:anchor" data-spw-operator="frame">#&gt;anchor</button>
+                <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="currentDevelopmentalClimate:weave" data-spw-operator="potential">~weave</button>
+                <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="currentDevelopmentalClimate:rehearse" data-spw-operator="wonder">?rehearse</button>
+                <button class="spw-chip" data-spw-handle="true" type="button" data-site-setting-set="currentDevelopmentalClimate:offer" data-spw-operator="integration">^offer</button>
+            </div>
         </header>
         <div class="frame-body" data-spw-slot="body">
             <h1 id="room-title">Work</h1>
-            <p data-spw-textual-role="lede" data-spw-copy-unit="about.work.lede" data-spw-semantic-expression="about[work]{practice &amp; systems}">Six doors into work that is already public, then what I build and why.</p>
+            <p data-spw-textual-role="lede" data-spw-copy-unit="about.work.lede" data-spw-semantic-expression="resume@work{ encounter ~&gt; capability ~&gt; judgment }&lt;handoff&gt;">Pick <a href="#practice-years">a year</a>, try <a href="#business-shapes">a role</a>, or <a href="#combine-years">connect two teams through a question</a>.</p>
+            <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="work-room-specimen" data-spw-semantic-expression="resume@work{ encounter ~&gt; capability ~&gt; judgment }&lt;handoff&gt;" title="resume at work, a path.">resume@work{ encounter ~&gt; capability ~&gt; judgment }&lt;handoff&gt;</span></p>
+            <nav class="spw-card-doors" aria-label="Open this specimen on factshift.center or spw.quest">
+                <a class="spw-card-door-canvas" href="https://factshift.center/?spw=resume%40work%7B%20encounter%20~%3E%20capability%20~%3E%20judgment%20%7D%3Chandoff%3E" title="Opens factshift.center with this Spw laid out as a canvas">factshift.center</a>
+                <a class="spw-card-door-pivot" href="https://spw.quest/pivot?line=resume%40work%7B%20encounter%20~%3E%20capability%20~%3E%20judgment%20%7D%3Chandoff%3E" title="Opens spw.quest one change away from this line">spw.quest</a>
+            </nav>
             <nav class="frame-operators" aria-label="On this page" data-spw-slot="actions">
+                <a class="spw-chip" data-spw-handle="true" href="#spw-native-resume" data-spw-operator="frame">#&gt;spw_resume</a>
+                <a class="spw-chip" data-spw-handle="true" href="#atmospheric-development" data-spw-operator="ground">.atmosphere</a>
+                <a class="spw-chip" data-spw-handle="true" href="#practice-years" data-spw-operator="frame">#&gt;Seven anchors</a>
                 <a class="spw-chip" data-spw-handle="true" href="#resume-practices" data-spw-operator="frame">#&gt;six_doors</a>
-                <a class="spw-chip" data-spw-handle="true" href="#career-register-title" data-spw-operator="ground">.career</a>
                 <a class="spw-chip" data-spw-handle="true" href="#systems-register" data-spw-operator="integration">^systems</a>
             </nav>
         </div>
@@ -112,15 +128,83 @@
 
         <div class="frame-body" data-spw-slot="body">
             <p data-spw-textual-role="note">
-                Six practices. Each one is a skill door into work that is already public. The <a href="/about/#about-years" data-spw-operator="ref">years</a> are the timing; these rooms are the trajectory.
+                The <a href="/about/#about-years" data-spw-operator="ref">years</a> give the outline; the seed below states the résumé in Spw so you can parse, map, or pivot a slot. My <a href="https://resume.spwashi.com/">earlier résumé</a> was SVG with selectable text—the <a href="/public/images/plates/practice-years.svg">updated SVG résumé</a> keeps that promise in native Spw. Pair with <a href="/tools/budgeting/#number-sense">number sense</a> and <a href="/research/#calibration-loops">calibration loops</a>.
             </p>
+            <div id="spw-native-resume" data-spw-deep-link>
+                <pre><code class="language-spw">#&gt;spwashi_resume
+#:climate #!developmental
+
+culture = {
+  teaching{ explain ~&gt; practice ~&gt; step_back };
+  spwashi[learning_science]{ text &amp; software &amp; art }
+}
+
+foci = philosophy[pragmatic] &amp; team[handoff] &amp; tool[select]
+
+atmosphere = climate{
+  .orient ~&gt; #anchor ~&gt; ~weave ~&gt; ?rehearse ~&gt; ^offer
+}
+
+chambers = {
+  ~[2013..2015]{ business_software ~&gt; php_framework[5] };
+  ~[2016..2017]{ factshift &amp; bread_company &amp; extension &amp; sbme };
+  ~[2018..2019]{ ensembleiq &amp; zzounds &amp; spw_parser };
+  ~[2022]{ senior_frontend[types] &amp; stabilization[route_map] };
+  ~[2023..2026]{ live_stage &amp; folios &amp; workbench }
+}
+
+?[handoff]{ "What climate lets the next person resume?" }</code></pre>
+            <div class="spw-reading-paths" id="handoff-paths" role="group" aria-label="Two ways to use this Spw">
+                <details data-spw-brace="subjective">
+                    <summary><b>?[wonder]</b> Where would you make a different call?</summary>
+                    <p>Bring a change you would ship. Ask a teammate what would make them wait. Try their rule on your next change.</p>
+                    <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="handoff-wonder" data-spw-semantic-expression="review@teammate{ ship ~ wait }&lt;judgment&gt;">review@teammate{ ship ~ wait }&lt;judgment&gt;</span></p>
+                    <a class="spw-chip" data-spw-operator="wonder" href="#career-alignment">? Compare two decisions</a>
+                </details>
+                <details data-spw-brace="subjective">
+                    <summary><b>![rhythm]</b> Keep a weekly record</summary>
+                    <p>Each Friday, save one change and why it mattered. Next Friday, ask someone to explain it using only the record. Keep the question they ask you.</p>
+                    <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="handoff-rhythm" data-spw-semantic-expression="week[review]{ record ~&gt; retell ~&gt; revise }&lt;care&gt;">week[review]{ record ~&gt; retell ~&gt; revise }&lt;care&gt;</span></p>
+                    <a class="spw-chip" data-spw-operator="action" href="#team-memory">!try[code_review]</a>
+                </details>
+            </div>
+            </div>
+            <section class="spw-panel" id="business-shapes" aria-labelledby="business-shapes-title" data-spw-kind="panel" data-spw-semantic-expression="career[practice]{kitchen &amp; guild &amp; stage}">
+                <h3 id="business-shapes-title">Shapes of business · a fantasy career</h3>
+                <p data-spw-copy-unit="about.work.shapes">Several teams of around thirty. A skill from one room, tried in another. Open a role, adjust the specimen, try it on a known business.</p>
+                <details open>
+                    <summary>House → workshop · Toolsmith</summary>
+                    <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="shape-toolsmith-specimen" data-spw-semantic-expression="toolsmith@workshop{ afternoon ~&gt; prototype }&lt;decision&gt;" title="toolsmith at workshop, a path.">toolsmith@workshop{ afternoon ~&gt; prototype }&lt;decision&gt;</span></p>
+                    <p>2013: business software in PHP, JavaScript, and SQL. 2015: a PHP framework, and a hard line on which details can travel from one business to another.</p>
+                    <p>Give yourself an afternoon. Make one working example of a change you’ve been trying to explain. What can the owner decide after trying it?</p>
+                </details>
+                <details>
+                    <summary>Kitchen → agency · Quartermaster</summary>
+                    <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="shape-quartermaster-specimen" data-spw-semantic-expression="quartermaster@kitchen{ prep ~&gt; handoff }&lt;release&gt;" title="quartermaster at kitchen, a path.">quartermaster@kitchen{ prep ~&gt; handoff }&lt;release&gt;</span></p>
+                    <p>At The Bread Company, slicing bread in the morning changed how quickly lunch could be served. The same prep shows up when an agency forms.</p>
+                    <p>Pick a creator’s next release. Who has the footage, who approves the cut, and what can you prepare before either person signs on? <a href="/services/ecosystem/#agency">Sketch the handoff.</a></p>
+                </details>
+                <details>
+                    <summary>Extension → guild · Cartographer</summary>
+                    <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="shape-cartographer-specimen" data-spw-semantic-expression="cartographer@guild{ question ~&gt; steward }&lt;thirty&gt;" title="cartographer at guild, a path.">cartographer@guild{ question ~&gt; steward }&lt;thirty&gt;</span></p>
+                    <p>Web development at Illinois Extension, research into learning, and work in print and digital publishing. The question after the room: who can use the idea.</p>
+                    <p>Draw a team of thirty. Give a new member a map to the person who can answer a customer’s question. <a href="/topics/math/scale-intuition/#team-of-thirty">Try a different grouping.</a></p>
+                </details>
+                <details>
+                    <summary>Laboratory → stage · Showrunner</summary>
+                    <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="shape-showrunner-specimen" data-spw-semantic-expression="showrunner@stage{ choice ~&gt; live }&lt;return&gt;" title="showrunner at stage, a path.">showrunner@stage{ choice ~&gt; live }&lt;return&gt;</span></p>
+                    <p>A lab keeps refining a tool. A live puts it in front of somebody today. Both practices stay.</p>
+                    <p>Show one uncertain detail, let someone choose between two versions, then post the result where they can return. <a href="/topics/film/#shot-brief">Try that with a camera shot.</a></p>
+                </details>
+            </section>
             <div class="frame-grid" data-spw-feature="resume-record" id="resume-practices">
                 <article class="spw-panel resume-record" data-spw-emphasis="primary" data-spw-seed="resume.practice.software" data-spw-semantic-expression="practice[software]{first; later}">
                     <h3>Software Engineering</h3>
+                    <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="resume-practice-software" data-spw-semantic-expression="practice[software]{first; later}" title="practice, in order.">practice[software]{first; later}</span></p>
                     <p>Frontend, design systems, HTML/CSS architecture, parser-driven tools. Invoicing, CRM, sites, events, payments since 2013. Sites and production surfaces for independent film.</p>
-                    <p>Spw is where I study pacing: what a page owes a reader first, what can wait, and how a codebase can teach the next person to work in it. This site's stylesheets now reach a visitor 40% lighter with no rule changed. I build in JetBrains and VS Code and treat both as design surfaces.</p>
+                    <p>What does a reader need first? Here I compare the CSS I write against the bundle a browser fetches. In JetBrains and VS Code I keep the marks that help the next developer navigate.</p>
                     <footer data-spw-slot="actions">
-                        <a class="spw-chip" href="/about/website/#engineering-register" data-spw-operator="ref">~pacing</a>
+                        <a class="spw-chip" href="/about/website/pacing/#engineering-register" data-spw-operator="ref">~pacing</a>
                         <a class="spw-chip" href="/topics/software/" data-spw-operator="concept">&lt;software</a>
                         <a class="spw-chip" href="/tools/spw-parser/" data-spw-operator="wonder">? parser</a>
                         <a class="spw-chip" href="https://github.com/spwashi/spw-workbench" data-spw-operator="integrate">^workbench</a>
@@ -128,7 +212,8 @@
                 </article>
                 <article class="spw-panel resume-record" data-spw-seed="resume.practice.learning" data-spw-semantic-expression="practice[learning]{motivation ~ design}">
                     <h3>Learning Sciences</h3>
-                    <p><a href="https://tall.beckman.illinois.edu/">The Adult Learning Lab</a>, <em>learning from text</em>, Student Body for Meaningful Education. Motivation as a design problem.</p>
+                    <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="resume-practice-learning" data-spw-semantic-expression="practice[learning]{motivation ~ design}" title="practice, mode and direction.">practice[learning]{motivation ~ design}</span></p>
+                    <p><a href="https://tall.beckman.illinois.edu/">The Adult Learning Lab</a>, <em>learning from text</em>, Student Body for Meaningful Education (SBME). Motivation as a design problem.</p>
                     <footer data-spw-slot="actions">
                         <a class="spw-chip" href="/curriculum/" data-spw-operator="frame">#&gt;curriculum</a>
                         <a class="spw-chip" href="/about/#about-origin-question" data-spw-operator="ref">~origin</a>
@@ -137,8 +222,9 @@
                 </article>
                 <article class="spw-panel resume-record" data-spw-seed="resume.practice.illustration" data-spw-semantic-expression="practice[illustration]{collage; laminate; paint; paint_again}">
                     <h3>Illustration</h3>
+                    <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="resume-practice-illustration" data-spw-semantic-expression="practice[illustration]{collage; laminate; paint; paint_again}" title="practice, in order.">practice[illustration]{collage; laminate; paint; paint_again}</span></p>
                     <p>Laminated printer-paper folios as a returning stack — collage, laminate, paint a season, paint again next year. Characters, depiction studies, SVG. Conference art in 2023. Images that travel with the software — and with lore.land play.</p>
-                    <p>The artistic basis dates to 2021. I've marketed lore.land in public since 2023, with its own TikTok (@lore.land). Some folios carry squares drawn with people in person; that was a long meditation, and it is the part of the stack nobody else can reproduce.</p>
+                    <p>The artistic basis dates to 2021. lore.land has been in public since 2023, with its own TikTok (@lore.land). Some folios carry squares I drew with people in person.</p>
                     <footer data-spw-slot="actions">
                         <a class="spw-chip" href="/design/folios/#studio-practice" data-spw-operator="concept-edge">&gt;folios</a>
                         <a class="spw-chip" href="/tools/midjourney/" data-spw-operator="wonder">? depiction</a>
@@ -146,6 +232,7 @@
                 </article>
                 <article class="spw-panel resume-record" data-spw-seed="resume.practice.design" data-spw-semantic-expression="practice[design]{structure &amp; medium}">
                     <h3>Design</h3>
+                    <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="resume-practice-design" data-spw-semantic-expression="practice[design]{structure &amp; medium}" title="practice, mode and direction.">practice[design]{structure &amp; medium}</span></p>
                     <p>Components, regions, material surfaces. Structure that stays coherent when the medium changes.</p>
                     <footer data-spw-slot="actions">
                         <a class="spw-chip" href="/design/" data-spw-operator="address">#&gt;design</a>
@@ -154,7 +241,8 @@
                 </article>
                 <article class="spw-panel resume-record" data-spw-seed="resume.practice.oration" data-spw-semantic-expression="practice[oration]{writing ~&gt; aloud}">
                     <h3>Oration</h3>
-                    <p>Original Comedy, four years, and co-category leader my senior year. A genre-bending play I directed. Technical work that can be read aloud.</p>
+                    <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="resume-practice-oration" data-spw-semantic-expression="practice[oration]{writing ~&gt; aloud}" title="practice, a path.">practice[oration]{writing ~&gt; aloud}</span></p>
+                    <p>Original Comedy, four years, and co-category leader, senior year. A genre-bending play, directed. Technical work that can be read aloud.</p>
                     <footer data-spw-slot="actions">
                         <a class="spw-chip" href="/topics/film/" data-spw-operator="stream">*film</a>
                         <a class="spw-chip" href="/topics/film/voice/" data-spw-operator="wonder">? voice</a>
@@ -162,9 +250,11 @@
                 </article>
                 <article class="spw-panel resume-record" data-spw-emphasis="secondary" data-spw-seed="resume.practice.organization" data-spw-semantic-expression="practice[organization]{sprint, ledger, rhythm}">
                     <h3>Creative Organization</h3>
+                    <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="resume-practice-organization" data-spw-semantic-expression="practice[organization]{sprint, ledger, rhythm}" title="practice, in company.">practice[organization]{sprint, ledger, rhythm}</span></p>
                     <p>Sprints, ledgers, cauldron intake, publishing rhythm. Skill as a quantity you can plan with.</p>
                     <footer data-spw-slot="actions">
                         <a class="spw-chip" href="/now/" data-spw-operator="ground">.now</a>
+                        <a class="spw-chip" href="/tools/budgeting/#number-sense" data-spw-operator="normalize">%number_sense</a>
                         <a class="spw-chip" href="/tools/budgeting/#year-mix" data-spw-operator="potential">~year_mix</a>
                         <a class="spw-chip" href="/play/#media-cauldron" data-spw-operator="action">!cauldron</a>
                         <a class="spw-chip" href="/#living-concepts" data-spw-operator="concept">&lt;living_concepts&gt;</a>
@@ -178,14 +268,21 @@
                          data-spw-seed="page_about_about__panel_5" data-spw-semantic-expression="experience[software]{courses; production; framework; factshift}">
                     <h3>Experience</h3>
                     <p>
-                        I started building software in 2010, my freshman year of high school, with PLTW courses and C++, and joined the speech team the same year. I began
-                        contributing production code to business software in 2013, built a PHP framework in 2015, founded
-                        Factshift in 2016, worked as a web developer for University of Illinois Extension's Community
-                        Economic Development team from 2016 to 2017, founded Student Body for Meaningful Education in 2017, let factshift become a
-                        meditation on phenomena through code while developing the Spw parser in 2019, and was hired as a
-                        Senior Frontend Engineer in 2022. My strengths now include frontend systems, design systems, developer
-                        tooling, content surfaces, HTML/CSS architecture, and interface language.
-                        I work best where engineering, writing, interaction design, and learning overlap.
+                        2010: PLTW through high school, C++, the speech team. 2013: production code for a family business. 2015: a PHP framework. 2016: Factshift; web development for University of Illinois Extension, Community and Economic Development, through 2017. 2017: Student Body for Meaningful Education. 2018: EnsembleIQ. 2019: zZounds. 2022: senior software engineer on one team, site stabilization on another. Frontend systems, design systems, developer tooling, content surfaces, HTML/CSS architecture, interface language. The overlap is engineering, writing, interaction design, and learning.
+                    </p>
+                </article>
+
+                <article class="spw-panel" id="atmospheric-development" data-spw-deep-link data-spw-kind="card" data-spw-role="reference" data-spw-context="reading"
+                         data-spw-category-family="specimen" data-spw-promptability="ambient"
+                         data-spw-collectability="medium" data-spw-locality="medium" data-spw-consequence="memory"
+                         data-spw-seed="page_about_work__atmospheric_development" data-spw-semantic-expression="climate@development{ philosophy &amp; team &amp; tool ~&gt; readiness }&lt;atmosphere&gt;">
+                    <h3>Atmospheric development</h3>
+                    <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="work-atmospheric-development-specimen" data-spw-semantic-expression="climate@development{ philosophy &amp; team &amp; tool ~&gt; readiness }&lt;atmosphere&gt;" title="climate at development, a path.">climate@development{ philosophy &amp; team &amp; tool ~&gt; readiness }&lt;atmosphere&gt;</span></p>
+                    <p id="teaching-practice" data-spw-copy-unit="work.culture.practice" data-spw-semantic-expression="culture[team]{ explain ~&gt; practice ~&gt; step_back }">
+                        I grew up around teaching. What can I explain once, what should we practice together, and when can I step back?
+                    </p>
+                    <p data-spw-textual-role="note">
+                        Readiness changes with the climate around a person: safety, structure, shared language. Weather here: orient, anchor, weave, rehearse, offer. <a href="/settings/dials/#climate-settings">Developmental climate</a> · <a href="/topics/andragogy/#developmental-lineage">andragogy</a>.
                     </p>
                 </article>
 
@@ -195,10 +292,7 @@
                          data-spw-seed="page_about_about__panel_6" data-spw-semantic-expression="dropout[reason]{form &amp; motivation ~&gt; mismatch}">
                     <h3>Why the dropout still matters</h3>
                     <p>
-                        I did not leave school because I stopped caring about education. I left because I cared enough to
-                        feel the mismatch between institutional form and lived motivation. That mismatch still matters to
-                        me. It affects how I think about note systems, learning tools, interfaces, curricula, and product
-                        design.
+                        School ended on a mismatch between institutional form and motivation. That mismatch is the shelf under note systems, learning tools, interfaces, curricula, and product design.
                     </p>
                 </article>
 
@@ -208,13 +302,8 @@
                          data-spw-seed="page_about_about__panel_6b" data-spw-semantic-expression="school[relief]{language ~&gt; peers}">
                     <h3>School, language, and relief</h3>
                     <p>
-                        I grew up respecting education as a process, and part of the long thread behind this site is that
-                        school often felt more breathable than home because new subjects and new language made it easier to
-                        describe experience with peers who could share the novelty. A lot of what became my career started
-                        as experiences I could not yet bring back home intact.
+                        School was the room where a new subject made experience shareable with peers. The shelf is the <a href="/topics/mental-health/" data-spw-operator="stream">mental-health topic</a>.
                     </p>
-                    <p data-spw-textual-role="note">That thread now has a more explicit shelf on the <a href="/topics/mental-health/" data-spw-operator="stream">mental
-                        health topic</a>.</p>
                 </article>
 
                 <article class="spw-panel" data-spw-kind="card" data-spw-role="reference" data-spw-context="reading"
@@ -223,38 +312,21 @@
                          data-spw-seed="page_about_about__panel_6c" data-spw-semantic-expression="language[sync]{experience ~&gt; words}">
                     <h3>Language as synchronization</h3>
                     <p>
-                        A lot of my motivation is simple: people often have real experiences without concrete language for
-                        them yet. I designed Spw, in part, to synchronize understanding about God, and in part to see the
-                        shape of ideas more clearly. I cared so much because my father and I had different spiritual
-                        upbringings. The same grammar has to work across cultures, collaborators, and tools. I do not think
-                        the value of that work is limited to one anticipated audience. The aim is to build better naming,
-                        clearer structure, and more surfaces where a thought can test whether it is becoming shareable.
+                        I began designing Spw with a question about how we might understand one another when we talk about God. I can draw a loop in a conversation. I still need grace to hear what I missed.
                     </p>
-                    <p data-spw-textual-role="note">That is part of why linguistics, interface language, and operator grammar keep
-                        showing up here. They are not side interests. They are part of the bridge, and sometimes that bridge
-                        produces a real moment of recognition when someone else cares enough to wonder about meaning with
-                        you.</p>
-                    <p data-spw-textual-role="note">AI is part of that loop now. Codex, Claude, and Grok sessions open the same gate I do
-                        — <a href="https://github.com/spwashi/spwashi.com/blob/main/AGENTS.md" rel="noopener noreferrer" target="_blank">AGENTS.md</a>, then the Spw file that owns the idea — and commit against the
-                        same sensors, so the language updates its own plans instead of starting from a blank page. The prompt
-                        they open first is public: the <a href="/about/domains/spw.quest/#crawl-prompt">crawl prompt</a> on spw.quest.</p>
+                    <p data-spw-textual-role="note">Codex, Claude, and Grok open <a href="https://github.com/spwashi/spwashi.com/blob/main/AGENTS.md" rel="noopener noreferrer" target="_blank">AGENTS.md</a>, then the Spw file that owns the idea. The prompt they open first is public: the <a href="/about/domains/spw.quest/#crawl-prompt">crawl prompt</a> on spw.quest.</p>
                 </article>
 
                 <article class="spw-panel" data-spw-kind="card" data-spw-role="reference" data-spw-context="reading"
                          data-spw-category-family="specimen" data-spw-promptability="ambient"
                          data-spw-collectability="medium" data-spw-locality="medium" data-spw-consequence="memory"
                          data-spw-seed="page_about_about__panel_7" data-spw-semantic-expression="work[method]{maintenance ~ care}">
-                    <h3>How I like to work</h3>
+                    <h3>What a team can inherit</h3>
                     <p>
-                        I like small, serious teams, strong products, readable systems, and environments where maintenance
-                        is treated as care. I care about architecture because it changes what people can sustain, inherit,
-                        extend, and teach, and because site stability, naming, and structure are never merely cosmetic.
+                        Small teams. Readable systems. Maintenance is care: architecture changes what the next person can sustain, inherit, extend, and teach.
                     </p>
-                    <p data-spw-textual-role="note">I care about the marketplace being more socially acceptable and less ratchet. I
-                        want pricing language that treats budgets as rhythmic allocations (13-step discipline, cauldron-visible numbers), better public proof, and better engineering surfaces around creative
-                        work so people do not have to choose between dignity and legibility.</p>
-                    <p data-spw-textual-role="note">I'm open to being a mentor, though I prefer cohort-shaped relationships to long-term 1:1 mentorship. In practice that usually means pointing people toward the Discord servers and creator channels that maintain a shareable pace of development across dimensions. The goal is to help someone find a living context with its own momentum, not make myself the only source of guidance.</p>
-                    <p data-spw-textual-role="note">It has worked: developers I've mentored have moved up in their careers, and professionals I've coached have shortened a resume gap. The certificates I earned at the Leadership Center in college matter less to me than the relationships that came with them.</p>
+                    <p data-spw-textual-role="note">Pricing as a 13-step rhythm, with the numbers visible, lives on the <a href="/tools/budgeting/#number-sense">budgeting bench</a>.</p>
+                    <p data-spw-textual-role="note">I’ve led several teams of around thirty people. In a group that size, I’m interested in who can answer a question when the person who usually answers it is away.</p>
                 </article>
 
                 <article class="spw-panel" data-spw-kind="card" data-spw-role="reference" data-spw-context="reading"
@@ -263,9 +335,7 @@
                          data-spw-seed="page_about_about__panel_8" data-spw-semantic-expression="career[direction]{engineering &amp; education &amp; publishing}">
                     <h3>Professional direction</h3>
                     <p>
-                        I am aiming toward senior, staff, and principal-caliber work that integrates software engineering,
-                        developer experience, design systems, knowledge workflows, publishing surfaces, educational
-                        structure, and better HTML/CSS/SVG habits for engineers who want their work to stay legible.
+                        Senior, staff, and principal work, where engineering, developer experience, design systems, publishing, and educational structure stay legible.
                     </p>
                 </article>
             </div>
@@ -274,6 +344,305 @@
         <footer class="frame-actions" data-spw-slot="actions">
             <span class="spw-delimiter spw-delimiter--brace" aria-hidden="true">}</span>
         </footer>
+    </section>
+
+    <section class="spw-frame" id="practice-years" data-spw-kind="frame" aria-labelledby="practice-years-title">
+        <header class="frame-heading" data-spw-slot="header">
+            <h2 id="practice-years-title">How teams learn</h2>
+        </header>
+        <p data-spw-copy-unit="about.work.years">When I say I worked on a website, I leave out the person who knew which records mattered, the person who spotted a mistake and the person who had to explain it to a customer. I want to know how we learned to see the same problem.</p>
+        <p id="spw-awareness">My training in electrical and computer engineering still shapes how I draw a problem. I pick a boundary, trace what crosses it and ask what I left outside. Studying learning gave me another question. Who gets to redraw the boundary? I see both moves in the loop and the zigzag of <a href="/design/logos/#logo-signature">my mark</a>.</p>
+        <p id="concept-forces" data-spw-copy-unit="about.work.forces"><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="work-team-loop-specimen" data-spw-semantic-expression="practice[team]{try ~&gt; compare ~&gt; teach}" title="practice, a path. Swap [team] for [kitchen], [committee], or [studio].">practice[team]{try ~&gt; compare ~&gt; teach}</span> is one way to write a loop. A teammate tries my instructions. We compare the result with what I meant. When they teach it back, their version may change what I try next.</p>
+        <fieldset id="combine-years" class="practice-map" data-spw-copy-unit="work.practice.connections" data-spw-semantic-expression="practice[years]{ transfer &amp; feedback &amp; forces }">
+            <legend>What changes when you draw the years together?</legend>
+            <p>Choose a line or layer several. Each connects a different question to the same years.</p>
+            <label><input type="checkbox" checked name="transfer"> Transfer</label>
+            <label><input type="checkbox" name="feedback"> Feedback</label>
+            <label><input type="checkbox" name="forces"> Forces</label>
+            <svg viewBox="0 0 420 148" role="img" aria-label="Seven years, spaced by elapsed time. The descriptions below trace the selected connections.">
+                <path d="M30 84H390" stroke="currentColor" opacity=".6"/>
+                <g fill="none" stroke-width="3">
+                    <path class="transfer" d="M30 84Q70 10 110 84Q170 0 230 84" stroke="#78dfce"/>
+                    <path class="feedback" d="M150 84C150 2 270 2 270 84C270 130 150 130 150 84" stroke="#ffca80" stroke-dasharray="7 4"/>
+                    <path class="forces" d="M190 84Q290 -60 390 84" stroke="#eab7fc" stroke-dasharray="2 5" stroke-linecap="round"/>
+                </g>
+                <g fill="#fff3db" text-anchor="middle" font-size="13" font-family="monospace">
+                    <g transform="translate(30 84)"><circle r="4"/><text y="51">2013</text></g>
+                    <g transform="translate(110 84)"><circle r="4"/><text y="51">2015</text></g>
+                    <g transform="translate(150 84)"><circle r="4"/><text y="51">2016</text></g>
+                    <g transform="translate(190 84)"><circle r="4"/><text y="51">2017</text></g>
+                    <g transform="translate(230 84)"><circle r="4"/><text y="51">2018</text></g>
+                    <g transform="translate(270 84)"><circle r="4"/><text y="51">2019</text></g>
+                    <g transform="translate(390 84)"><circle r="4"/><text y="51">2022</text></g>
+                </g>
+            </svg>
+            <div class="transfer">
+                <h3>Transfer · What survives a change of setting?</h3>
+                <p>Put a <a href="#practice-2013">2013 receipt</a> beside a <a href="#practice-2015">2015 template</a> and a <a href="#practice-2018">2018 event ticket</a>. Cover the headings. Ask a partner to match each record to the right person. Circle the clues they used. Keep both the blank template and their marked copy.</p>
+            </div>
+            <div class="feedback">
+                <h3>Feedback · What comes back to the teacher?</h3>
+                <p>Borrow a shift change from <a href="#practice-2016">2016</a> and a review from <a href="#practice-2019">2019</a>. Write a three-step opening checklist. Let someone try it without you. Ask where they stopped and put their correction into the next version. Film two takes of that step. What does the second take teach the first author?</p>
+            </div>
+            <div class="forces">
+                <h3>Forces · Where can a decision move?</h3>
+                <p>Try a free-body diagram as a metaphor. Draw a box around a <a href="#practice-2017">committee</a>, then around the <a href="#stabilization">stabilization team</a>. Add an arrow for a deadline, one for a request and one for permission to act. Who can change the direction of each arrow?</p>
+                <p>In physics I can add forces with a common unit. A deadline and a colleague’s trust have no such sum. Ask the person outside the box to redraw it. Keep the two diagrams side by side.</p>
+            </div>
+            <p class="map-empty">Pick a question above to see which years it connects.</p>
+        </fieldset>
+        <div class="practice-years">
+            <figure>
+                <object type="image/svg+xml" data="/public/images/plates/practice-years.svg" width="520" height="2050" aria-label="A card with velocity. Select the Spw instruction or follow a year to its exercise.">
+                    <a href="/public/images/plates/practice-years.svg"><img src="/public/images/plates/practice-years.svg" width="520" height="2050" alt="The same card as a picture, if the plate cannot open here."></a>
+                </object>
+                <figcaption>Follow a year to meet the team and try an exercise. The same practice can surface in several years. <a href="/public/images/plates/practice-years.svg">Open the SVG</a> · <a href="/public/images/plates/practice-years.svg" download="spwashi-practice-years.svg">Download</a> · <a href="https://resume.spwashi.com/">Earlier résumé</a>.</figcaption>
+                <p data-spw-textual-role="note">Try removing one hint. If a teammate gets stuck, what did the hint make visible?</p>
+                <p><strong>Try it with a teammate.</strong> Give each other the same task. Compare the first step each of you took. Change one instruction and swap roles. Can the next person get started without you?</p>
+                <p>Around 2015–16 I began the research that grew into Factshift. A <a href="/about/website/arc/#spw-arc">2017 course on learning from text</a> set a concept beside its relatives. A decade into that exploration, I can put those relationships on a canvas and rearrange them in <a href="https://factshift.center/?spw=practice%5Bteam%5D%7Btry%20~%3E%20compare%20~%3E%20teach%7D">factshift.center</a>.</p>
+                <p>Replace <code>[team]</code> with <code>[committee]</code>. Who gets to try an idea? Who decides what counts as evidence? Those relationships form a field around the word <em>practice</em>. <a href="/topics/software/spw/">Explore the constructs</a>.</p>
+            </figure>
+            <div>
+                <h3>Seven years to enter the work</h3>
+                <p>Each year starts with a recollection or a <a href="/projects/#lineage">project record</a>. The questions are imagined. Try each decision as a customer, a coworker and an owner.</p>
+                <details open>
+                    <summary><time datetime="2013">2013</time> <code>#anchor</code> · PHP, JavaScript, SQL &amp; Business · Trace a promise</summary>
+                    <div id="practice-2013">
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="practice-2013-specimen" data-spw-semantic-expression="promise[invoice]{form ~&gt; php ~&gt; sql}" title="promise, a path.">promise[invoice]{form ~&gt; php ~&gt; sql}</span></p>
+                        <p>I started writing production code for a family business with three other developers and a CEO. A screen, a PHP function and a SQL row could each show me part of the work. I’m still interested in the distance between a value being saved and a customer knowing what just happened.</p>
+                        <dl>
+                            <dt>Customer</dt><dd>Did my payment go through?</dd>
+                            <dt>Coworker</dt><dd>Which record do I update?</dd>
+                            <dt>Owner</dt><dd>Who can correct an invoice?</dd>
+                        </dl>
+                        <p><strong>Try it.</strong> Draw an invoice in three states. For each change, name who records it and what the customer sees. Keep the receipt.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary><time datetime="2015">2015</time> <code>?rehearse</code> · PHP framework · Test an idea cheaply</summary>
+                    <div id="practice-2015">
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="practice-2015-specimen" data-spw-semantic-expression="framework[v5]{invariant ~&gt; template}" title="framework, a path.">framework[v5]{invariant ~&gt; template}</span></p>
+                        <p>I went through five versions of a PHP framework and tried using it with a friend at a hackathon. A sixth version could have shown me how much faster I was getting. Watching someone else start with version five could tell me which steps I’d stopped noticing.</p>
+                        <dl>
+                            <dt>Customer</dt><dd>Can you show me before I commit?</dd>
+                            <dt>Coworker</dt><dd>Can we reuse yesterday’s example?</dd>
+                            <dt>Owner</dt><dd>What decision gets easier if we build this?</dd>
+                        </dl>
+                        <p><strong>Try it.</strong> Make two versions of one receipt. Change the business name and tax label. Circle what stayed the same. That’s a candidate for a template.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary><time datetime="2016">2016</time> <code>~weave</code> · Factshift, Bread Co. &amp; Extension · Adapt a lesson</summary>
+                    <div id="practice-2016">
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="practice-2016-specimen" data-spw-semantic-expression="shift[2016]{factshift &amp; kitchen &amp; extension}" title="shift, mode and direction.">shift[2016]{factshift &amp; kitchen &amp; extension}</span></p>
+                        <p>I was studying how people learn before I led the Factshift exploration with three others. Around the same time I worked on community economic development websites at University of Illinois Extension and moved between stations at The Bread Company. I can put the same question to all three. How do you recognize a familiar task when the cues have changed?</p>
+                        <dl>
+                            <dt>Customer</dt><dd>Can you show me how to use this, or adjust one part of my order?</dd>
+                            <dt>Coworker</dt><dd>Where did the explanation lose you, and what needs to be prepped before the rush?</dd>
+                            <dt>Owner</dt><dd>Can the next shift begin tomorrow without reconstructing the previous one?</dd>
+                        </dl>
+                        <div id="kitchen-stations" data-spw-semantic-expression="kitchen@shift{ prep; service; transition; recovery }&lt;next_guest&gt;">
+                            <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="work-kitchen-shift-specimen" data-spw-semantic-expression="kitchen@shift{ prep; service; transition; recovery }&lt;next_guest&gt;" title="kitchen at shift, in order.">kitchen@shift{ prep; service; transition; recovery }&lt;next_guest&gt;</span></p>
+                            <p>A shift gives me a way to think about what a team has to practice together.</p>
+                            <dl>
+                                <dt>Washing dishes</dt><dd>Available capacity depends on recovery.</dd>
+                                <dt>Morning preparation &amp; slicing bread</dt><dd>Demand can be anticipated before it arrives; one prepared loaf becomes many servings.</dd>
+                                <dt>Making coffee &amp; sandwiches</dt><dd>A small, repeatable offering supports a returning relationship; customization works inside a bounded line.</dd>
+                                <dt>Running orders, evening transition &amp; clearing tables</dt><dd>Timing couples the counter to the kitchen, the same room changes posture at dusk, and completing one visit prepares the next.</dd>
+                            </dl>
+                            <p data-spw-textual-role="note">The same stretch, in college: weeks of unshipped discovery for a local itinerary. The other boundary: ship a small static spine in week one so feedback touches a real page (<a href="/research/#calibration-loops">the calibration check</a>).</p>
+                        </div>
+                        <p><strong>Try it.</strong> Explain “ready” to someone opening the kitchen and someone running orders. Write each a one-line check. Swap the checks. What did each assume the other knew?</p>
+                    </div>
+                </details>
+                <details>
+                    <summary><time datetime="2017">2017</time> <code>.orient</code> · SBME · Teach a peer to lead</summary>
+                    <div id="practice-2017">
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="practice-2017-specimen" data-spw-semantic-expression="sbme[committees]{question ~&gt; peer_lead}" title="sbme, a path.">sbme[committees]{question ~&gt; peer_lead}</span></p>
+                        <p>At Student Body for Meaningful Education, three committees and about three other members meant that counting committees told you very little about who had time to do the work. In a course on learning from text, I was studying how concepts relate. I can draw two maps of the same group now. One shows the committees. The other shows whom each person could ask for help.</p>
+                        <dl>
+                            <dt>Customer</dt><dd>Could I lead the next study session?</dd>
+                            <dt>Coworker</dt><dd>What would I need to explain to the group?</dd>
+                            <dt>Owner</dt><dd>Can the group keep meeting without its founder?</dd>
+                        </dl>
+                        <p><strong>Try it.</strong> Give a peer one question, one example and ten minutes to lead a discussion. Stay quiet. Add the first instruction they needed from you.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary><time datetime="2018">2018</time> <code>#anchor</code> · EnsembleIQ · Agree on a format</summary>
+                    <div id="practice-2018">
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="practice-2018-specimen" data-spw-semantic-expression="event[id]{brand_a ~ brand_b}" title="event, mode and direction.">event[id]{brand_a ~ brand_b}</span></p>
+                        <p>At EnsembleIQ I worked with another developer, a data scientist, a project manager, colleagues in SEO and analytics, and the Director of Technology. Departments and offices coordinated events as brands merged. I think of a change of coordinates. The same event can have a name on a ticket and a different label in a report. What stays recognizable to both readers?</p>
+                        <dl>
+                            <dt>Customer</dt><dd>Is the event under the new name the one I registered for?</dd>
+                            <dt>Coworker</dt><dd>Which identifier connects the registration page to the analytics report?</dd>
+                            <dt>Owner</dt><dd>Can we compare attendance before and after the merger?</dd>
+                        </dl>
+                        <p><strong>Try it.</strong> Give one event two brand names and one stable ID. Ask a developer and an analyst to trace a registration through the change. What does the next office need to know?</p>
+                    </div>
+                </details>
+                <details>
+                    <summary><time datetime="2019">2019</time> <code>?rehearse</code> · zZounds · Follow a detail through</summary>
+                    <div id="practice-2019">
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="practice-2019-specimen" data-spw-semantic-expression="craft[detail]{draft ~&gt; review ~&gt; checkout}" title="craft, a path.">craft[detail]{draft ~&gt; review ~&gt; checkout}</span></p>
+                        <p>At zZounds I worked with about a dozen other developers. I learned to appreciate the care and depth of process behind a small change. A useful exercise for me now is to slow down at the point where a practiced engineer says “check that again.” What did they notice? Could I find it next time without the hint?</p>
+                        <dl>
+                            <dt>Customer</dt><dd>Why did the delivery date change at checkout?</dd>
+                            <dt>Coworker</dt><dd>Which step did we miss when we checked the date?</dd>
+                            <dt>Owner</dt><dd>How will the next person know to check it?</dd>
+                        </dl>
+                        <p><strong>Try it.</strong> Follow a delivery date from the product page through checkout to the confirmation email. Change the shipping method. Ask a teammate to repeat the check using only your notes. Add the step you took for granted.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary><time datetime="2022">2022</time> <code>~weave</code> · Team 1 · Senior Software Engineer · Build agreement</summary>
+                    <div id="practice-2022">
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="practice-2022-specimen" data-spw-semantic-expression="proposal[types]{untyped ~ typed}" title="proposal, mode and direction.">proposal[types]{untyped ~ typed}</span></p>
+                        <p>I was the only senior engineer on this team. I proposed TypeScript and couldn’t get agreement to adopt it. Today I’d separate the cost of learning a tool from the value of what it lets a teammate notice. What mistake would we want to catch, and who would have to maintain the example?</p>
+                        <dl>
+                            <dt>Customer</dt><dd>Will the form accept the information I have?</dd>
+                            <dt>Coworker</dt><dd>What can I learn from the type before I run the code?</dd>
+                            <dt>Owner</dt><dd>How much time would the team need to learn and maintain this?</dd>
+                        </dl>
+                        <p><strong>Try it.</strong> Give two teammates the same form, one version with types and one without. Ask each to add a field, then swap. Compare the questions they asked before deciding whether to expand the trial.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary><time datetime="2022">2022</time> <code>^offer</code> · Team 2 · Site stabilization · Map the codebase</summary>
+                    <div id="stabilization">
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="practice-2022-stabilization-specimen" data-spw-semantic-expression="map[routes]{stabilize ~&gt; decision}" title="map, a path.">map[routes]{stabilize ~&gt; decision}</span></p>
+                        <p>On the second team I worked on site stabilization in SEO. One of three original members remained, and the CTO and CEO were stepping down. I wanted us to share a picture of the codebase and agree on what we could stabilize quickly.</p>
+                        <p>I wasn’t a senior engineer here. My role left me out of some meetings where architectural input might have helped. That changes how I draw a feedback loop. Can a finding reach the person making the decision? Can the reasoning find its way back?</p>
+                        <dl>
+                            <dt>Customer</dt><dd>Can I still find the page I bookmarked?</dd>
+                            <dt>Coworker</dt><dd>Which part of the site controls that address?</dd>
+                            <dt>Owner</dt><dd>What can we verify today?</dd>
+                        </dl>
+                        <p><strong>Try it.</strong> Ask two teammates to draw the route from a search result to a page independently. Compare maps. Pick one redirect you can test and reverse today. Send the map, a recommendation and one open question to the decision maker. Record the answer on the map so the next teammate can follow the reasoning.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary id="early-practice">Early practice · PLTW, ACT-SO and speech team</summary>
+                    <p>PLTW and the speech team, from 2010. Engineering tests a question. Original Comedy supplies an audience, and the timing of a response.</p>
+                    <a href="/public/images/plates/early-projects.svg"><img loading="lazy" src="/public/images/plates/early-projects.svg" width="520" height="370" alt="Two early projects read through Spw today. Paddle-shaped balsa blades became triangular. A custom drink tag suggests a design for reuse."></a>
+                <h4 id="windmill">A question worth another year</h4>
+                <p>ACT-SO, high school: windmill blade efficiency, three years. Balsa blades, paddles, then triangles. Plastic was the harder make, and another way in.</p>
+                <p>Wonder with a direction. Aerodynamics, then the make, then the motor. The question worth another year is the one that still wants an answer.</p>
+                <p><strong>Try a turn.</strong> Draw both blades. Would you give them the same length or the same surface area? With the same motor and wind, what would you measure to compare them?</p>
+                <h4 id="decorations">What happens to the tag after the party?</h4>
+                <p>Senior-year entrepreneurship: customizable plastic drink tags, the same job as a flower tag. Drawn here with a loop of string, like a luggage tag. A later make would waste less. Made for one person. How little of it has to belong to one day.</p>
+                <p><strong>Try a redesign.</strong> Imagine a tag with a name you can erase. What needs to last through one party? What would you want to keep for the next one? <a href="/topics/#party-reuse">Count what you’d make, keep and replace</a>.</p>
+                </details>
+                <h4 id="team-memory">What can the next engineer explain?</h4>
+                <p>I’ve worked with engineers who’ve spent more than a decade at one company and with people whose professional relationships span decades. I wonder how two longtime colleagues bring a third person into a decision.</p>
+                <p>At <a href="#practice-2019">zZounds</a> I learned to appreciate the depth of process behind a small change. On the <a href="#stabilization">site stabilization team</a> in 2022, one of the three original members remained. I wanted us to agree on what we could safely change first.</p>
+                <p>Could the newest engineer explain why a rule stayed, what it protects and when it can come out?</p>
+                <p><strong>Try a review.</strong> Imagine a brand has changed its name. An old event link still redirects to registration. Before removing the redirect, ask a teammate to trace a link from last year’s confirmation email. Put the old address, expected destination and reason for keeping it in a test. Hand the test to another engineer. What do they still need to ask?</p>
+                <h4 id="career-alignment">What’s worth practicing together?</h4>
+                <p>I spent several months in conversation about the future of software engineering careers. That brought me back to a question from <a href="#practice-2016">Factshift</a>. How do you recognize a skill when someone uses it in a different setting?</p>
+                <p>Try this with a teammate. Each bring one change you’d ship and one you’d hold for review. Where do your judgments differ? What would change your mind?</p>
+                <h4 id="community-practice">Who picks up the story tomorrow?</h4>
+                <p>Promoting $DREGG gave me practice talking about the same idea with fresh energy. Lately I’ve stepped back and seen less promotion. What would someone else be excited to share in their own words?</p>
+                <p><strong>Try it with something you make.</strong> Pick one change you made this week. Show a customer what they can do now and a teammate how you made it. Tomorrow, ask each what they’d tell a friend. Try starting the next post with what they remembered.</p>
+                <h4>More practice across the years</h4>
+                <details>
+                    <summary><time datetime="2014">2014</time> <code>.orient</code> · Translate a signal</summary>
+                    <div id="practice-2014">
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="practice-2014-specimen" data-spw-semantic-expression="signal[switch]{input ~&gt; state}" title="signal, a path.">signal[switch]{input ~&gt; state}</span></p>
+                        <p>Illinois, engineering first. The question: how a transistor works.</p>
+                        <dl>
+                            <dt>Customer</dt><dd>How do I know this is on?</dd>
+                            <dt>Coworker</dt><dd>Do we mean the same thing by “ready”?</dd>
+                            <dt>Owner</dt><dd>Which misunderstanding costs a second visit?</dd>
+                        </dl>
+                        <p><strong>Try it.</strong> Explain a switch with a drawing. Hand it to a partner and ask them to predict the next state. Revise one label after their first wrong guess.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary><time datetime="2020">2020</time> <code>#anchor</code> · Reproduce a problem</summary>
+                    <div id="practice-2020">
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="practice-2020-specimen" data-spw-semantic-expression="grammar[repro]{fail ~&gt; minimal}" title="grammar, a path.">grammar[repro]{fail ~&gt; minimal}</span></p>
+                        <p>2020–21: spw-client, and tools for working with grammars.</p>
+                        <dl>
+                            <dt>Customer</dt><dd>Why did the editor lose my line?</dd>
+                            <dt>Coworker</dt><dd>Can I reproduce that with three words?</dd>
+                            <dt>Owner</dt><dd>How many drafts might be affected?</dd>
+                        </dl>
+                        <p><strong>Try it.</strong> Reduce a failing example until removing one more character makes it work. Send the smallest failing version and its working neighbor to another person.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary><time datetime="2021">2021</time> <code>~weave</code> · Make revision visible</summary>
+                    <div id="practice-2021">
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="practice-2021-specimen" data-spw-semantic-expression="folio[layers]{pass_1 ~&gt; pass_2}" title="folio, a path.">folio[layers]{pass_1 ~&gt; pass_2}</span></p>
+                        <p>Layered folios from 2021. The same year sits in the history of spw-js.</p>
+                        <dl>
+                            <dt>Customer</dt><dd>Can we keep the first composition?</dd>
+                            <dt>Coworker</dt><dd>Which layer did you change?</dd>
+                            <dt>Owner</dt><dd>How many revisions can this price support?</dd>
+                        </dl>
+                        <p><strong>Try it.</strong> Save a first pass. Change only the lettering and ask for one decision. Record the approved version and the minutes spent preparing both.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary><time datetime="2023">2023</time> <code>?rehearse</code> · Demonstrate in public</summary>
+                    <div id="practice-2023">
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="practice-2023-specimen" data-spw-semantic-expression="live[demo]{control ~&gt; attempt}" title="live, a path.">live[demo]{control ~&gt; attempt}</span></p>
+                        <p>TikTok from August 2023. That November, 143 commits to a D3 experiment with keyboard controls.</p>
+                        <dl>
+                            <dt>Customer</dt><dd>Can I see what that key changes?</dd>
+                            <dt>Coworker</dt><dd>Which action should I clip?</dd>
+                            <dt>Owner</dt><dd>What can a viewer try after the live?</dd>
+                        </dl>
+                        <p><strong>Try it.</strong> Show one control twice. Ask the room to predict the second result. Post the example and count attempts separately from views.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary><time datetime="2024">2024</time> <code>^offer</code> · Publish one change twice</summary>
+                    <div id="practice-2024">
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="practice-2024-specimen" data-spw-semantic-expression="change[publish]{repo &amp; post}&lt;one_link&gt;" title="change, mode and direction.">change[publish]{repo &amp; post}&lt;one_link&gt;</span></p>
+                        <p>2023–24: layers from an image file, turned into short movies. This site sits in the 2024–26 project record.</p>
+                        <dl>
+                            <dt>Customer</dt><dd>Where can I find the full version?</dd>
+                            <dt>Coworker</dt><dd>Which image belongs with this update?</dd>
+                            <dt>Owner</dt><dd>Can we reuse the same demonstration?</dd>
+                        </dl>
+                        <p><strong>Try it.</strong> Choose one finished change. Write a GitHub note about how to reproduce it and an X post about what someone can do with it. Give both the same destination.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary><time datetime="2025">2025</time> <code>#anchor</code> · Keep a bot accountable</summary>
+                    <div id="practice-2025">
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="practice-2025-specimen" data-spw-semantic-expression="bot[handoff]{routine; ambiguous; person}" title="bot, in order.">bot[handoff]{routine; ambiguous; person}</span></p>
+                        <p>Parser rewrite, 2022–25, and bots under maintenance. The same question of interpretation, applied to a community.</p>
+                        <dl>
+                            <dt>Customer</dt><dd>Why did I get that reply?</dd>
+                            <dt>Coworker</dt><dd>Who handles a question the bot misses?</dd>
+                            <dt>Owner</dt><dd>When should automation stop?</dd>
+                        </dl>
+                        <p><strong>Try it.</strong> Give the bot a routine request, an ambiguous one and a request for a person. Write the expected handoff for each. Repeat the three checks after an update.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary><time datetime="2026">2026</time> <code>^offer</code> · Coordinate a release</summary>
+                    <div id="practice-2026">
+                        <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="practice-2026-specimen" data-spw-semantic-expression="release[crew]{host &amp; editor &amp; approver}" title="release, mode and direction.">release[crew]{host &amp; editor &amp; approver}</span></p>
+                        <p>The website and the workbench, in one release. A host, an editor, an approver.</p>
+                        <dl>
+                            <dt>Customer</dt><dd>Who can approve a change to my brief?</dd>
+                            <dt>Coworker</dt><dd>Where did we put the latest decision?</dd>
+                            <dt>Owner</dt><dd>How much work can we accept today?</dd>
+                        </dl>
+                        <p><strong>Try it.</strong> Assign a host, editor and approver to one release. Pass a late change through the team. Count messages, minutes and decisions that had to be made twice.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+        <h3>What changes when a team shares the field?</h3>
+        <p>A free-body diagram for a concept. Take <em>ready</em>. At the counter, the next order pulls forward. A last-minute change pulls back to the ticket. In software, a launch date and a peer review pull on the same word. Who can call a stop? Who needs to hear that it is safe to go?</p>
+        <p><a href="https://factshift.center/?spw=%23%3Eready%5Brelease%5D%7Btest%3B%20publish%7D">ready on the factshift.center canvas</a> (<span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="work-ready-field-specimen" data-spw-semantic-expression="#&gt;ready[release]{test; publish}" title="ready, in order. Swap [release] for [order].">#&gt;ready[release]{test; publish}</span>). Replace <code>release</code> with <code>order</code>. Which parts of the decision still make sense? <a href="/projects/#lineage">Follow the research from linked lessons to Spw</a>.</p>
+        <p>Freelance work used to sit in one conversation. The channel and the approver are now explicit. A deposit comes before the work starts. If design hears yes and engineering hears wait, both return to the same conversation. <a href="/services/#working-together">How a project starts</a>.</p>
+        <p><strong>Keep the same customer.</strong> Take the receipt from <a href="#practice-2013">2013</a> through the shared record in <a href="#practice-2018">2018</a> and the TypeScript proposal in <a href="#practice-2022">2022</a>. Who needs to hear about a correction when you <a href="/topics/math/scale-intuition/#team-of-thirty">grow to thirty people</a>?</p>
     </section>
 
     <section
@@ -299,6 +668,7 @@
         </header>
 
         <div class="frame-body" data-spw-slot="body">
+            <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="systems-register-specimen" data-spw-semantic-expression="systems@plain_text{ inspect; recover; revise }&lt;custody&gt;" title="systems at plain_text, in order.">systems@plain_text{ inspect; recover; revise }&lt;custody&gt;</span></p>
             <div class="frame-grid">
                 <article class="spw-panel" data-spw-kind="card" data-spw-role="reference" data-spw-context="reading"
                          data-spw-category-family="specimen" data-spw-promptability="ambient"
@@ -306,9 +676,7 @@
                          data-spw-seed="page_about_about__panel_9" data-spw-semantic-expression="systems[output]{plain_text ~&gt; structure}">
                     <h3>What I build</h3>
                     <p>
-                        I build parser-driven systems, interface architecture, documentation surfaces, design systems,
-                        public websites, developer tools, and environments where plain text can accumulate more structure
-                        without becoming opaque.
+                        Parser-driven tools, design systems, documentation, public websites, and plain-text rooms that gain structure without turning opaque.
                     </p>
                     <ul class="frame-list">
                         <li>language tooling and parser systems</li>
@@ -324,11 +692,9 @@
                          data-spw-seed="page_about_about__panel_10" data-spw-semantic-expression="systems[workbench]{parser &amp; runtime &amp; tooling}">
                     <h3>spw-workbench</h3>
                     <p>
-                        The strongest expression of this right now is <a href="https://github.com/spwashi/spw-workbench" data-spw-operator="integrate">spw-workbench</a>.
-                        It is the kernel candidate: a workbench for readable systems, parser/runtime/tooling integration,
-                        semantic projection, portable seeds, and structured thinking that remains inspectable.
+                        <a href="https://github.com/spwashi/spw-workbench" data-spw-operator="integrate">spw-workbench</a> is the sharpest version right now: a kernel for parser, runtime, tooling, semantic projection, and portable seeds that stay readable.
                     </p>
-                    <p data-spw-textual-role="note">My thoughts were already spirals, and I often did not have the language to know when to set one down. Some ideas, God most of all, could not be handed to someone without first sharing the language they lived in. It is not built for anyone in particular, but it has been designed with care and it is useful. People who wonder why languages are shaped the way they are may find it interesting, and so may people who enjoy symmetry, like plugins and IDEs, wonder about maintained software, or journal. <a href="https://spw.quest/">spw.quest</a> is the guide.</p>
+                    <p data-spw-textual-role="note">Thought already moved in spirals, often without a language for when to set one down. Some ideas, God most of all, could not be handed over without the language they lived in. The workbench is useful, and not aimed at one person. <a href="https://spw.quest/">spw.quest</a> is the guide.</p>
                 </article>
 
                 <article class="spw-panel" data-spw-kind="card" data-spw-role="reference" data-spw-context="reading"
@@ -337,11 +703,7 @@
                          data-spw-seed="page_about_about__panel_11" data-spw-semantic-expression="systems[relevance]{adaptation}">
                     <h3>Why this matters now</h3>
                     <p>
-                        A lot of institutions are not adjusting quickly enough to the current environment. Whatever people
-                        think of Roy Lee, I think he understands something real about where the school system is and where
-                        it is failing to adapt fast enough. That does not mean every response to that problem is wise. It
-                        does mean we need to build better structures instead of pretending the existing ones will correct
-                        themselves.
+                        Institutions lag the room. Roy Lee names the lag in schooling. The work is a structure that can adapt.
                     </p>
                 </article>
 
@@ -351,11 +713,7 @@
                          data-spw-seed="page_about_about__panel_12" data-spw-semantic-expression="systems[legibility]{inspect; recover; revise; own}">
                     <h3>Readable systems over opaque automation</h3>
                     <p>
-                        In an era of cheap generation, legibility matters more. I want systems that let people inspect what
-                        happened, recover intention, revise structure, and keep ownership over their files, reasoning, and
-                        tools. That includes authors, but it also includes engineers: I want more of us practicing plain
-                        HTML, durable CSS, and SVG as an editable medium for diagrams, characters, and reusable assets
-                        instead of treating the browser as an afterthought.
+                        Cheap generation raises the price of legibility. Inspect what happened, recover the intention, revise the structure, keep the file. Plain HTML, durable CSS, and SVG for diagrams, characters, and reusable assets.
                     </p>
                 </article>
             </div>

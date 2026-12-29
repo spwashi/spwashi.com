@@ -1,0 +1,93 @@
+/* practice-years.css — About / Work. The drawing and the spoken exercises share a chronology. */
+@layer components {
+  .practice-years {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    align-items: start;
+  }
+  .practice-years figure {
+    margin: 0 auto;
+    max-inline-size: 32.5rem;
+  }
+  .practice-years img,
+  .practice-years object {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 520 / 2050;
+    block-size: auto;
+    border: 0;
+    border-radius: 0.65rem;
+  }
+  .practice-years figcaption { margin-block-start: 0.5rem; }
+  .practice-years h4 {
+    margin: 1.25rem 0 0.3rem;
+    font: 600 1rem/1.4 var(--site-editorial-font, Georgia, serif);
+  }
+  .practice-years details {
+    border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+    padding-block: 0;
+  }
+  .practice-years summary {
+    display: list-item;
+    list-style: revert;
+    cursor: pointer;
+    padding: 0.7rem 0;
+    font-size: 0.95rem;
+  }
+  .practice-years time {
+    margin-inline-end: 0.35rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .practice-years details > div { scroll-margin-block-start: 8rem; padding-block-end: 0.75rem; }
+  .practice-years dl { margin-block: 0.75rem; }
+  .practice-years dt { font-weight: 600; }
+  .practice-years dd { margin: 0 0 0.4rem; }
+  @media (min-width: 52rem) {
+    .practice-years { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  }
+}
+
+@layer components {
+  .practice-map {
+    background: #142525;
+    color: #fff3db;
+    min-inline-size: 0;
+    margin: 1.5rem 0;
+    padding: clamp(.95rem, 3vw, 2rem);
+    border: 0;
+    border-radius: .7rem;
+    color-scheme: dark;
+    scroll-margin-block-start: 6rem;
+  }
+  .practice-map legend {
+    float: inline-start;
+    width: 100%;
+    font: 600 clamp(1.35rem, 3vw, 2rem)/1.15 var(--site-editorial-font, Georgia, serif);
+  }
+  .practice-map legend + p { clear: both; padding-block-start: .75rem; }
+  .practice-map :is(legend, label, p) { color: inherit; }
+  .practice-map label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: .45rem;
+    margin-inline-end: 1rem;
+    accent-color: currentColor;
+  }
+  .practice-map svg { display: block; width: min(100%, 42rem); height: auto; margin-inline: auto; }
+  .practice-map div { border-block-start: 1px solid #ffffff42; padding-block-start: .7rem; }
+  /* The map is dark in every theme. Keep link and title contrast when the
+     page applies its light-paper treatment to visited and grounded links. */
+  #combine-years :is(h3, a, label:first-of-type) { color: #78dfce !important; }
+  #combine-years :is(.feedback h3, label:nth-of-type(2)) { color: #ffca80 !important; }
+  #combine-years :is(.forces h3, label:nth-of-type(3)) { color: #eab7fc !important; }
+  .practice-map .map-empty { display: none; }
+  @supports selector(:has(*)) {
+    .practice-map:not(:has([name="transfer"]:checked)) .transfer,
+    .practice-map:not(:has([name="feedback"]:checked)) .feedback,
+    .practice-map:not(:has([name="forces"]:checked)) .forces { display: none; }
+    .practice-map:not(:has(:checked)) .map-empty { display: block; }
+  }
+}

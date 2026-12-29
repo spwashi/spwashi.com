@@ -1,0 +1,172 @@
+# Studio Number Sense and Daily Promotion (2026-12)
+#
+# operation: cache | fixity: experimental
+# Somatic income anchors, 13-step weekly studio reservoirs, offering-unit
+# interaction loads, and the five-quantity morning promotion check.
+# Privacy boundary: keeps felt reference quantities and illustrative offer
+# math while leaving raw platform exports and client ledgers off-repo
+# (per ./offer-ratios-2026-12.spw).
+
+#>studio_number_sense_2026_12
+#:cache #!mathematics #!pricing #!studio #!practice
+#:operation #!cache
+#:fixity #!experimental
+#:layer #!pragmatics
+
+@business_shapes: ~"./business-shapes-2026-12.spw"
+@offer_ratios: ~"./offer-ratios-2026-12.spw"
+@offer_rhythm: ~"./offer-rhythm-2026-10.spw"
+@measurement: ~"../conventions/measurement-contract.spw"
+@resume_record: ~"../conventions/resume-record.spw"
+@wisdom_calibration: ~"./working-wisdom-calibration-2026-12.spw"
+@budgeting_bench: ~"../../tools/budgeting/index.html#number-sense"
+@entrepreneurship: ~"../../topics/index.html#practical-entrepreneurship"
+@curriculum_memory: ~"../../curriculum/index.html#memory-buffers"
+@services_bundles: ~"../../services/index.html#compose-a-bundle"
+
+operation = "cache"
+fixity = "experimental"
+
+expression = %number_sense[somatic]{ day[200<usd>] & week[1000<usd>] } ~> !promote[today]{ inventory & demand & capacity }<continuity>
+
+summary = `Two felt anchors — a $200 workday and a $1000 five-day week — survive changes in job title and compensation format. Reading studio overhead ($130/wk = 13% of $1000/wk, or $500/mo factored into 13-step weekly shares) and offering prices ($5 to $200) against those anchors turns bundling and daily promotion into concrete questions of preparation, conversation load, and recovery.`
+
+^"somatic_anchors"{
+  ~#note: "Felt practitioner baselines (@measurement subjective/hybrid); illustrative benchmarks rather than public rate floors."
+
+  parity = 5<workdays> * 200<usd> = 1000<usd>
+  pulse_ratio = { 130<usd> ~ 1000<usd> ; share[13%] }
+  day_coverage = { 130<usd> ~ 200<usd> ; workday_share[0.65] }
+
+  %felt_workday {
+    kind = "subjective"
+    source = "practitioner somatic income memory (2022 benchmark carried into studio planning)"
+    value = 200
+    unit = "USD/day"
+  }
+  %felt_workweek {
+    kind = "derived"
+    source = "5 workdays * 200 USD/day somatic parity"
+    value = 1000
+    unit = "USD/week"
+  }
+  %studio_monthly_envelope {
+    kind = "subjective"
+    source = "three-year solidified studio operating expectation (base + channel + frontier headroom)"
+    value = 500
+    unit = "USD/month"
+  }
+  %weekly_pulse_share {
+    kind = "derived"
+    source = "130 USD/week studio pulse against 1000 USD/week somatic anchor"
+    value = 13
+    unit = "percent"
+  }
+}[reg=facet]
+
+^"reservoir_algebra"{
+  ~#note: "Addition-form conservation so both pinned 2600f46d and newer chain parsers read every term cleanly."
+
+  monthly_split = { base[250..350<usd>], channel[50<usd>], frontier[0..200<usd>] } ~> envelope[500<usd>]
+  weekly_x13 = { base[6], channel[1], frontier[3] } * 13<usd> ~> { 78<usd>, 13<usd>, 39<usd> } ~> 130<usd>
+  quarter_x13 = 13<wk> * 130<usd> = 1690<usd>
+  conservation = reservoir[t] + pulse[t] = draw[t] + reservoir[t + 1]
+}[reg=facet]
+
+^"unit_equivalences"{
+  ~#note: "One $1000 week and one $200 day read through different decision units."
+
+  thousand_week = .{
+    workdays = 5<days>
+    weekly_pulses = 7.69<pulses>
+    studio_months = 2<months>
+    fifty_dollar_slots = 20<slots>
+    thirteen_steps = 76.92<steps>
+  }[reg=facet]
+
+  two_hundred_day = .{
+    at_5_usd   = orders[40]{ gross[200<usd>] & conversations[high] & prep[automated_only] }
+    at_13_usd  = orders[16]{ gross[208<usd>] & conversations[cohort] & prep[premade_folio] }
+    at_26_usd  = orders[8]{ gross[208<usd>] & conversations[light] & prep[packed_once] }
+    at_50_usd  = orders[4]{ gross[200<usd>] & conversations[bounded] & prep[afternoon_fit] }
+    at_100_usd = orders[2]{ gross[200<usd>] & conversations[focused] & prep[custom_session] }
+    at_200_usd = orders[1]{ gross[200<usd>] & conversations[deep] & prep[scoped_deliverable] }
+  }[reg=facet]
+}[reg=facet]
+
+^"bundling_reasons"{
+  ~#note: "Why offerings cluster, grounded in kitchen mise en place (@business_shapes#kitchen_rhythm) and envelope packing (@offer_ratios#bundles)."
+
+  clusters = .{
+    website    = { page, contact_path, analytics, handoff } ~> public_presence
+    publishing = { prose, illustration, formatting, distribution } ~> multi_audience_issue
+    creative   = { dialogue, sketch, character, story } ~> tangible_seed
+    learning   = { mechanism, exercise, boundary_test, artifact } ~> transferable_skill
+    operations = { discovery, workflow_map, week_1_spine, receipt } ~> owner_legibility
+    membership = { cadence, table_seat, archive, recognition } ~> recurring_relationship
+  }[reg=facet]
+
+  bundle_law = customer_occasion & shared_prep & single_coordination ~> valid_bundle
+}[reg=facet]
+
+^"daily_promotion"{
+  ~#question: "Given what I already have, what can I make especially available today?"
+
+  five_quantities = {
+    inventory[prepared_material],
+    demand[recent_asks],
+    capacity[hours & conversations],
+    return[financial ~ creative],
+    continuity[helps_tomorrow]
+  }
+
+  studio_day = {
+    @morning{ inventory & demand & capacity } ;
+    ?cluster{ prepared_material & buyer_occasion ~> offer } ;
+    !promote{ primary[1] & companions[2] & invitation[1] } ;
+    ^close{ delivered & learned & remaining ~> tomorrow }
+  }
+}[reg=facet]
+
+^"thesis"{
+  claim #sns-001 {
+    layer = "pragmatic"
+    hypothesis = `Comparing an offer's price, coordination minutes, and shared prep against a felt daily/weekly anchor ($200/day, $1000/wk) exposes conversation-load bottlenecks earlier than gross-revenue totals alone.`
+    expression = %anchor[200<usd>] & (orders * coordination[15<min>]) ~> !bundle[shared_prep]<feasible>
+    spec_ref = ~"./studio-number-sense-2026-12.spw"
+    impl_ref = @budgeting_bench
+    probe_ref = `node --test scripts/tests/offer-lab.test.mjs && npm run spw:integrity`
+    falsification = `A promoted low-price tier hits $200 gross on paper while exceeding 240 available afternoon minutes once coordination and recovery are counted.`
+    status = "active"
+  }
+}
+
+#>wonder_studio_number_sense_reservoir
+?["Does pre-allocating a 13-step weekly pulse (78 base + 13 channel + 39 frontier = 130 USD/wk, 13% of a 1000 USD week) reduce hesitation before valid 100-200 USD frontier tool sprints?"]{
+  #:depth #!pragmatics ~#lens(comparison)
+  ~#with: @offer_rhythm @budgeting_bench
+  ~#hypothesis: "Pre-funding the frontier slot turns a burst tool expense from an anxious ad-hoc decision into a bounded draw against an already-accrued reservoir."
+  ~#expect: "52 weeks * 39 USD accrues 2028 USD/year — absorbing up to ten 200 USD surge months without piercing the base floor."
+  ~#probe(read)
+  !probe{ "Inspect reservoir_algebra in .spw/caches/studio-number-sense-2026-12.spw beside /tools/budgeting/#number-sense." }
+  ~#unblocks: "beat-13 reservoir check on /tools/budgeting/"
+  $%[reservoir.prefunded_calm, reservoir.monthly_ad_hoc]
+}
+
+#>wonder_studio_number_sense_bundle_occasion
+?["When visitors test their own daily anchor across $5 to $200 price rungs on /tools/budgeting/#number-sense, which constraint flips their choice first: buyer count or coordination minutes?"]{
+  #:depth #!experiential ~#lens(constraint)
+  ~#with: @entrepreneurship @services_bundles
+  ~#hypothesis: "Coordination minutes (15 min per separate order) saturates a 4-hour block at 16 orders before production even starts, making shared-prep bundles visibly necessary."
+  ~#expect: "At $13 without bundling, 16 orders * 15 min = 240 min of coordination alone (0 min left to make the work)."
+  ~#probe(run)
+  !probe{ "node --test scripts/tests/offer-lab.test.mjs" }
+  ~#unblocks: "coupling #number-sense on /tools/budgeting/ with #offer-lab on /topics/"
+  $%[constraint.coordination_minutes, constraint.buyer_reach]
+}
+
+validation = #[
+  `npm run sense -- spw .spw/caches/studio-number-sense-2026-12.spw`,
+  `node --test scripts/tests/comb.test.mjs`,
+  `npm run spw:integrity`,
+][reg=set]
