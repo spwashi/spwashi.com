@@ -59,8 +59,8 @@
   },
   {
    "page": "/about/",
-   "question": "Which part of a folio can nobody else reproduce?",
-   "answer": "Some folios carry squares drawn with people in person; that was a long meditation, and it is the part of the stack nobody else can reproduce.",
+   "question": "Which parts of a folio came from drawing together?",
+   "answer": "Some folios carry squares I drew with people in person.",
    "href": "/about/work/",
    "name": "Work",
    "picture": {
@@ -538,9 +538,9 @@
   {
    "page": "/services/",
    "question": "How much of a page can go before anyone misses it?",
-   "answer": "This site’s stylesheets now reach a visitor 40% lighter with no rule changed.",
-   "href": "/about/work/",
-   "name": "Work",
+   "answer": "Each stylesheet here is written as an essay about the surface it dresses, and the commentary stays in the source.",
+   "href": "/about/website/pacing/#engineering-register",
+   "name": "How the Engineering Is Paced",
    "picture": {
     "base": "panels/panel-publishing-print-digital-2018",
     "width": 512,
@@ -709,7 +709,7 @@
   },
   {
    "page": "/recipes/",
-   "question": "What does a pastry remember?",
+   "question": "Can you see the folds in a slice of pastry?",
    "answer": "A pastry records fat, fold, rest, edge, steam, sweetness, and occasion.",
    "href": "/recipes/box/#bread-and-pastry",
    "name": "The recipe box",

@@ -1,0 +1,49 @@
+/* reading-day.css — Topics, from four starting questions to a dated reading. */
+@layer components {
+  #reading-year nav, #reading-day > div {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: .8rem;
+  }
+  #reading-year nav a {
+    display: block;
+    border-block-start: .18rem solid var(--op-direction-color, teal);
+    padding-block: .6rem;
+  }
+  #reading-year nav strong { display: block; font: 600 1.2rem/1.6 var(--site-editorial-font, Georgia, serif); }
+  #reading-day:not([hidden]) {
+    display: grid;
+    gap: .85rem;
+    background: #142525;
+    color: #faedcf;
+    border-inline-start: .28rem solid #66c8bc;
+    padding: clamp(.9rem, 3vw, 2rem);
+    border-radius: .6rem;
+    margin-block-start: 1rem;
+    color-scheme: dark;
+  }
+  #reading-day :is(label, p, code, output) { color: inherit; margin: 0; }
+  #reading-day output { font: 600 .9rem/1.4 var(--site-mono-font, monospace); color: #edc586; }
+  #reading-day a { color: #94ebe0; }
+  #reading-day a:first-of-type { font: 600 clamp(1.5rem, 3vw, 2.3rem)/1.2 var(--site-editorial-font, Georgia, serif); }
+  #reading-day :is(input, select, button) {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 44px;
+    border: 1px solid #83aba8;
+    background: #203939;
+    color: #fff3df;
+    font: inherit;
+    padding: .35rem;
+    border-radius: .35rem;
+  }
+  #reading-day button:disabled { opacity: .55; }
+  #reading-day code { white-space: normal; background: transparent; }
+  #reading-day > div:last-of-type { grid-template-columns: 1fr 1fr; }
+}
+
+@layer handles {
+  #reading-day a { color: #94ebe0; }
+}

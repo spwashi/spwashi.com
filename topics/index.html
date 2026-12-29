@@ -1,9 +1,11 @@
 <spw-page
+    extra_styles="/public/css/components/number-lab.css|/public/css/components/reading-day.css"
+    extra_scripts="/public/js/modules/topics/offer-lab.js|/public/js/modules/topics/reading-day.js"
     title="Spwashi • Topics"
-    description="Browse software, math, craft, architecture, pedagogy, knowledge bases, site design, play, and public notes by the attention each route invites."
+    description="Topics. A question that changed shape, then the neighboring room."
     canonical="https://spwashi.com/topics/"
     og_title="Spwashi • Topics"
-    og_description="Browse software, math, craft, architecture, pedagogy, knowledge bases, site design, play, and public notes by the attention each route invites."
+    og_description="Topics. A question that changed shape, then the neighboring room."
     og_image="https://spwashi.com/public/images/routes/topics-atlas-register-og.jpg"
     og_image_alt="Notebook marks, objects, and teal route haze gathered into a single atlas collage."
     keywords="atlas, software, craft, site design, math, architecture, pedagogy, search, rediscovery, knowledge bases, codebase curriculum, play, writing, attention, operator, routes"
@@ -109,7 +111,7 @@
                 aria-label="Start from a question"
             >
                 <p id="topics-lede" class="hook-lede" data-spw-textual-role="lede" data-spw-copy-unit="topics.hook.lede" data-spw-semantic-expression="reader@topics{ question ~&gt; neighbor }&lt;shelf&gt;">
-                    A pan reduction and a CSS bundle can fail on the same curve. Follow a <span class="spw-living-term" data-spw-living-term data-spw-concept="attention-shape">question that changed shape</span> into a second field.
+                    A pan reduction and a CSS bundle can fail on the same curve. Follow a <span class="spw-living-term" data-spw-living-term data-spw-concept="attention-shape">question that changed shape</span> into a second field. Or bring a real offer to the <a href="#practical-entrepreneurship">entrepreneurship exercises</a>.
                 </p>
                 <nav class="hook-invitation wrap-jobs" aria-label="Spw wrap jobs" data-spw-feature="wrap-jobs" data-spw-semantic-expression="topics[wrap]{rail}">
                     <a class="spw-chip" data-spw-handle="true" href="#topics-register" data-spw-operator="mode" data-spw-action="sit" data-spw-semantic-expression="topics[mode]{sit[open]}<display>" aria-label="Sit a lens to change what this room shows"><span data-spw-copy-depth="entry">change view</span><span data-spw-copy-depth="normal">[lane] sit lens</span><span data-spw-copy-depth="technical">topics[mode]{sit[open]}&lt;display&gt;</span></a>
@@ -121,7 +123,7 @@
 
             <p id="topics-description" data-spw-textual-role="note" data-spw-copy-depth="normal">Use logic, software, and math to <a href="/curriculum/#tiny-show">build a cue sheet for a tiny show</a>. Save the question, proof, and sources in a <a href="/topics/knowledge-bases/#keep-a-learning-record">learning record</a>.</p>
 
-            <p><a href="#topic-map">See how far apart two topics are</a> · <a href="#shared-table">Try one question in five subjects</a></p>
+            <p><a href="#reading-year">A year of screenshots</a> · <a href="#topic-map">See how far apart two topics are</a> · <a href="#shared-table">Try one question in five subjects</a></p>
             <ul class="spw-copy-motif-strip" aria-label="Topics copy motifs" data-spw-list-timing="stagger" data-spw-box-model="motif-strip" data-spw-composition-flow="inline-wrap">
                 <li data-spw-motif="shelf" data-spw-operator="frame">shelf</li>
                 <li data-spw-motif="issue" data-spw-operator="perspective">issue</li>
@@ -270,6 +272,86 @@
                 <li><a href="/topics/film/">Film</a></li>
             </ol>
             <!-- /topic-map -->
+        </section>
+
+        <section class="spw-frame" data-spw-kind="frame" id="reading-year" data-spw-copy-unit="topics.year.reading" aria-labelledby="reading-title" data-spw-semantic-expression="year[2027]{ read ~&gt; capture ~&gt; remake }">
+            <h2 id="reading-title">A year of screenshots</h2>
+            <p>Start with one question. Find something you’d keep in a screenshot. What would you make from it?</p>
+            <nav aria-label="Four starting questions">
+                <a href="/topics/math/probability/#alarms"><strong>Math</strong>When the alarm rings, how likely is a fire?</a>
+                <a href="/topics/math/vector-calculus/#vector-field-lab"><strong>Physics</strong>Where would a leaf drift in this current?</a>
+                <a href="/topics/fields/industrial-engineering/#industrial-engineering-essentials"><strong>Engineering</strong>Where does the queue start?</a>
+                <a href="/tools/budgeting/#year-mix"><strong>Finance</strong>What mix of projects could cover a year?</a>
+            </nav>
+            <div id="reading-day" hidden>
+                <div>
+                    <label>Reading date<input type="date" min="2027-01-01" max="2027-12-31" required></label>
+                    <label>What to make<select><option value="rotate">Rotate daily</option><option value="still">Caption</option><option value="voice">Voice note</option><option value="film">Short film</option><option value="team">Team exchange</option></select></label>
+                </div>
+                <output></output>
+                <a href="/topics/math/probability/#alarms">The alarm rings. Is it a fire?</a>
+                <p></p>
+                <code></code>
+                <div><button type="button" name="previous">← Previous</button><button type="button" name="next">Next →</button></div>
+                <a href="#reading-year">Link to this assignment</a>
+            </div>
+        </section>
+
+        <section class="spw-frame" id="practical-entrepreneurship" data-spw-kind="frame" aria-labelledby="entrepreneurship-title">
+            <header class="frame-heading" data-spw-slot="header">
+                <h2 id="entrepreneurship-title">Practical entrepreneurship</h2>
+            </header>
+            <p data-spw-copy-unit="topics.entrepreneurship.lede">What goes on the front table today? One customer, one useful result, the time you actually have. Run these three checks on one offer, or compare scales in the <a href="/tools/budgeting/#number-sense">number-sense chamber</a>.</p>
+            <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="topics-entrepreneurship-specimen" data-spw-semantic-expression="offer@afternoon{ prep &amp; capacity ~&gt; bundle }&lt;continuity&gt;" title="offer at afternoon, a path.">offer@afternoon{ prep &amp; capacity ~&gt; bundle }&lt;continuity&gt;</span></p>
+            <div class="frame-grid frame-grid--dense">
+                <article class="spw-panel" data-spw-kind="panel" id="microeconomics" data-spw-concept="studio-offer" data-spw-semantic-expression="offer[capacity]{time &amp; cost}">
+                    <h3>Microeconomics · price an afternoon</h3>
+                    <p>Suppose you have four hours. Eight $25 sketches at 30 minutes each and two $100 portraits at two hours each both gross $200 if every spot sells.</p>
+                    <p class="shop-add-inline"><button type="button" class="spw-chip" data-spw-operator="action" data-cart-add="plate" aria-label="Add Illustration plate ($250) to cart" hidden>!add[plate]</button> <a class="spw-chip" data-spw-operator="substrate" href="/shop/#cart" hidden>$cart</a></p>
+                    <details>
+                        <summary>What if each order takes 15 minutes to arrange?</summary>
+                        <p>Now you can finish five sketches ($125) or one portrait ($100). One portrait plus two sketches fits in 225 minutes and grosses $150. That leaves 15 minutes for delays.</p>
+                        <p>What if one buyer orders three sketches in a single conversation? You save 30 minutes if you can arrange them together. That’s the time to draw another sketch, provided the same buyer wants it.</p>
+                        <p>Subtract materials and fees. How many buyers can you reach today? Try the calculation with your own times and prices.</p>
+                    </details>
+                </article>
+                <article class="spw-panel" data-spw-kind="panel" data-spw-concept="page-craft">
+                    <h3>Web development · take an order</h3>
+                    <p>Put the offer on one page. Ask a friend to find the price, the next available slot and the way to book. Stay quiet and watch where they pause.</p>
+                    <p><a href="/topics/software/browser/#first-page">Build and test the page</a> · <a href="/services/?bundle=page-check,fix#compose-a-bundle">Get help with a page</a></p>
+                    <p class="shop-add-inline"><button type="button" class="spw-chip" data-spw-operator="action" data-cart-add="single-page,signup,share-images" aria-label="Add Promote an offer pack to cart" hidden>!add[offer_pack]</button> <a class="spw-chip" data-spw-operator="substrate" href="/shop/#cart" hidden>$cart</a></p>
+                </article>
+                <article class="spw-panel" data-spw-kind="panel" data-spw-concept="page-craft">
+                    <h3>Operations · run a second shift</h3>
+                    <p>Give a teammate the next order. What do they need from you before they can deliver it? Write that down. Tomorrow, try handing over two orders together and time the difference.</p>
+                    <p><a href="/about/work/#business-shapes">Choose a business shape</a> · <a href="/topics/math/scale-intuition/#team-of-thirty">Organize a team of thirty</a></p>
+                    <p class="shop-add-inline"><button type="button" class="spw-chip" data-spw-operator="action" data-cart-add="page-check,handoff" aria-label="Add Hand off a site bundle to cart" hidden>!add[handoff]</button> <a class="spw-chip" data-spw-operator="substrate" href="/shop/#cart" hidden>$cart</a></p>
+                </article>
+            </div>
+            <details id="party-reuse" class="spw-panel">
+                <summary>What does a second party cost?</summary>
+                <p>Imagine a reusable version of <a href="/about/work/#decorations">the drink tags I made in high school</a>. You bring 12 tags to a party and get 9 back. How many do you need to make for another 12 guests?</p>
+                <p>If all nine can be cleaned and relabeled, you need three more. That’s 15 tags for 24 guests across two parties. Compare the material you save with the time, water and travel it takes to collect and clean the tags. What changes if both parties happen at once?</p>
+            </details>
+            <div id="offer-lab" hidden>
+                <section class="number-lab spw-panel" aria-labelledby="offer-title">
+                    <h3 id="offer-title">What can you promise today?</h3>
+                    <p>Try a day of drawing. A sketch takes 30 minutes and a portrait takes 120. Each order also takes time to discuss, approve and deliver. These are example prices.</p>
+                    <div class="number-lab__ask">
+                        <label>Minutes available <input type="number" id="available" min="0" max="1440" value="240"></label>
+                        <label>Minutes per conversation <input type="number" id="coordination" min="0" max="1440" value="15"></label>
+                    </div>
+                    <div class="number-lab__ask">
+                        <label>Sketches <input type="number" id="sketches" min="0" max="48" value="2"></label>
+                        <label>Price per sketch ($) <input type="number" id="sketch-price" min="0" max="99999" value="25"></label>
+                        <label>Portraits <input type="number" id="portraits" min="0" max="12" value="1"></label>
+                        <label>Price per portrait ($) <input type="number" id="portrait-price" min="0" max="99999" value="100"></label>
+                    </div>
+                    <label><input type="checkbox" id="group-sketches"> One buyer approves all the sketches together</label>
+                    <output aria-live="polite"></output>
+                    <p>Before you post, subtract your costs and check demand. Who asked for this work, and how many conversations can you keep up with?</p>
+                </section>
+            </div>
         </section>
 
         <aside class="spw-panel" id="working-questions" aria-labelledby="working-questions-title">

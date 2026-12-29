@@ -181,5 +181,10 @@ export const MODULE_TEST_FILES = Object.freeze([
   'scripts/tests/spw-config-expression.test.mjs',
   'scripts/tests/math-plates.test.mjs',
   'scripts/tests/number-plates.test.mjs',
+  'scripts/tests/expression-places.test.mjs',
+  'scripts/tests/offer-lab.test.mjs',
+  'scripts/tests/reading-day.test.mjs',
+  'scripts/tests/saved-arc.test.mjs',
+  'scripts/tests/shop-cart-link.test.mjs',
   'scripts/tests/topic-map.test.mjs',
 ]);
