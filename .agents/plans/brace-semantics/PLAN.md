@@ -97,7 +97,7 @@ Once made: the table is written once in WB canon as an upstream ask, with the le
 | Host | Slots ↔ controls | Writes its line today | Reads a line back |
 | :--- | :--- | :--- | :--- |
 | `< & >` instrument (spw.quest hero, then `/topics/software/spw/`) | pair kind, label, side marks | not built (Slice 7) | the design below |
-| Lens switch (`/design/components/#lens-seat-b`, `data-spw-lens-chrome="silent seat"`) | `[mode]` ↔ the `aria-pressed` seat (`data-set-mode`) | yes, on every press | no; `requestLensMode` (`lens:request`) is the one way to ask for a seat |
+| Lens switch (`/design/components/lenses/#lens-seat-b`, `data-spw-lens-chrome="silent seat"`) | `[mode]` ↔ the `aria-pressed` seat (`data-set-mode`) | yes, on every press | no; `requestLensMode` (`lens:request`) is the one way to ask for a seat |
 | Nested layout frame (`pre > code.language-spw`) | nested pairs ↔ nested regions | owned by [spw-metaphysical-language](../spw-metaphysical-language/PLAN.md) Pass 2 | — |
 | SVG host with a `.spw-svg-rail` (`media/svg-tunability.js`) | `( )` ↔ `spw-svg-env` (`studio\|proof\|poster\|model`), `{ }` ↔ the focused rail node | no line; `copy-url` chips write its tuning as URL params | URL params, not a line |
 

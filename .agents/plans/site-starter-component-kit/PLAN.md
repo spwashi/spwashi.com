@@ -110,7 +110,7 @@ an opt-in next layer once a component has a concrete visual regression history.
 the frame, card, operator-chip, and tuning-strip families. Each stays attached
 to the typed fixture registry and is checked for its selector and required slots.
 
-The public `/design/components/#component-recipes-capture` section now exposes
+The public `/design/components/recipes/#component-recipes-capture` section now exposes
 the frame, card, and tuning-strip recipes beside the page/component/template
 capture path. The recipes stay static-first; stateful behavior remains an
 optional host concern rather than a requirement of the portable markup.

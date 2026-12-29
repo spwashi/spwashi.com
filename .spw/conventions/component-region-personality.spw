@@ -67,7 +67,7 @@ fixity = "tending"
   operation: "audit"
   source: "HTML copy review, 2026-07-07"
   findings: #[
-    `Objective terminal / Subjective terminal pair appears verbatim on seven hub routes (topics, design, design/components, services, about, load-symphony a/b). Wave 1 (2026-08-22): public hubs now use Holds / First move. Specimen remains /design/components/#perspective-pair.`,
+    `Objective terminal / Subjective terminal pair appears verbatim on seven hub routes (topics, design, design/components, services, about, load-symphony a/b). Wave 1 (2026-08-22): public hubs now use Holds / First move. Specimen remains /design/components/frames/#perspective-pair.`,
     `Home hero includes agent-instruction copy: Operational entry: select a conceptual route...`,
     `Tour-guide openers cluster: Return here when, Use this page as, Start here, Dive into, Explore the, For a deep.`,
     `Duplicated paragraphs on services/ (hook vs site-lede) and topics/ (hook vs frame-note).`,
@@ -171,7 +171,7 @@ fixity = "tending"
   html_contract: .{
     root = `section[data-spw-feature="perspective-pair"] or div[data-spw-kind="hook"] with data-spw-hook-variant="perspective"`
     faces = `data-spw-perspective="objective|subjective" on spans or aside faces — labels optional via label posture`
-    glossary = `link to /design/components/#perspective-pair or operator glossary; do not spell 'Objective terminal' on every hub`
+    glossary = `link to /design/components/frames/#perspective-pair or operator glossary; do not spell 'Objective terminal' on every hub`
     copy_unit = `data-spw-copy-unit on each face for translation`
   }[reg=facet]
   presence_rule: "At most one perspective-pair per landing page above the fold. Leaf routes omit unless teaching inspect literacy."

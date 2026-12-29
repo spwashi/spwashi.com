@@ -122,7 +122,7 @@ expression = .component[contract]{ { header, meta, body, figure, actions, footer
 
 
 ^"regional_library"{
-  address = `/design/components/#regional-component-library`
+  address = `/design/components/regions/#regional-component-library`
   relation = page[posture]{region[seat]{component[role]{slots}<action>}} ~> *capture[context]{still}
   owners = { @region_ecology & @taxonomy & @capture_pipeline }
   image = `The figure slot may carry a hand-authored scan, a generated material study, or a diagram. The image has its own ratio, provenance, and reason to be present. A background texture belongs to the material response contract and must leave a readable field for the slots.`

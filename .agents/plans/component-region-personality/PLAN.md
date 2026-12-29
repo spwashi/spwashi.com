@@ -93,7 +93,7 @@ Develop meaningful component real estate and region personality across spwashi.c
 
 ### Waves 1–2 — landed
 
-- **Wave 1, public voice.** Landed: the `Operational entry` leak removed from the home hero (`d78d4632`); the services hook merged; tour-guide verbs varied on services, about and tools; perspective-pair reads Holds / First move on public hubs, with terminal labels kept on the specimen at `/design/components/#perspective-pair`. Check: `rg -l 'Objective terminal' --glob '*.html'` returns only `design/components/index.html`.
+- **Wave 1, public voice.** Landed: the `Operational entry` leak removed from the home hero (`d78d4632`); the services hook merged; tour-guide verbs varied on services, about and tools; perspective-pair reads Holds / First move on public hubs, with terminal labels kept on the specimen at `/design/components/frames/#perspective-pair`. Check: `rg -l 'Objective terminal' --glob '*.html'` returns only `design/components/index.html`.
 - **Wave 2, copy collectibles.** Landed: `data-spw-copy-unit` ids and `data-spw-textual-role` (178 pages) with the accessor audit (`c0fa1767`). Still open: `scripts/extract-site-copy.mjs` has no copy-unit reader yet, and the `perspective-pair` and `leaf-neighbor-rail` partials are not in `_partials/`.
 
 ### Wave 3 — Linking contour

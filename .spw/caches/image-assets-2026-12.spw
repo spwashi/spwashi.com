@@ -94,8 +94,8 @@ expression = ~drawer[2026_12]{ grounds & cutouts & scenes & strips }<page>
 
 ^"wanted"{
   particles = `Single small things on a plain ground, to be cut: a crumb, a seed, a pollen grain, a spark, a sequin, a paper dot. One for each Spw mark, so a trail of them can lead from a title to its first door.`
-  fasteners = `First sheet of twelve fastenings (tape, brad, bead, thread) placed on /design/components/#remix-edges (0320a518d, generated and marked in sidecar); individual die-cut fasteners for arbitrary cutout pinning remain open.`
-  night_grounds = `First four night-ground studies shown on /design/components/#remix-edges (0320a518d) plus 5e0d6657 dark teal scale tiles; dedicated lamplight tiles for lime plaster, raw silk, nacre and corn husk remain open.`
+  fasteners = `First sheet of twelve fastenings (tape, brad, bead, thread) placed on /design/components/regions/#remix-edges (0320a518d, generated and marked in sidecar); individual die-cut fasteners for arbitrary cutout pinning remain open.`
+  night_grounds = `First four night-ground studies shown on /design/components/regions/#remix-edges (0320a518d) plus 5e0d6657 dark teal scale tiles; dedicated lamplight tiles for lime plaster, raw silk, nacre and corn husk remain open.`
   curtains = `A CSS curtain-raise landed in /topics/film/after/ (4d097d2e4); three rendered states of the painted stage curtain (closed, parted, tied back) remain open.`
   canvas = `Frames with ornament in the corners only, light on a bare wall, quiet grounds seen from above. The prompts are in asset-prompts-2026-12.spw, canvas_tables.`
   brief = `Flat view, one soft light from above, no words, no people, one material per picture. Say in the sidecar who made it and with what.`

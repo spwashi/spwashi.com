@@ -119,7 +119,7 @@ expression = sitting[review]{place.question.options.unblocks}<browser>
 ^"design"{  # /design/
   lens_seats = .{
     plan = @state_block
-    look = `live, on a phone and a desktop: /design/components/#lens-seats`
+    look = `live, on a phone and a desktop: /design/components/lenses/#lens-seats`
     question = `which lens seat does the site wear, and are the inactive mode-switch chips too faint`
     options = #[`A, the chassis (about 170px on a phone)`, `B, the seat row that shows its expression (about 121px)`, `C, the silent row (about 100px)`][reg=set]
     unblocks = `the seat's move into state-semantics.css, the lens reward toast, and the cauldron's second-use offer`

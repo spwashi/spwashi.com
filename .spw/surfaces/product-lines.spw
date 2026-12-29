@@ -184,7 +184,7 @@ product_lines: .{
   ][reg=set]
   integration_contract = .{
    audience = `people who want a durable studio practice, bridging to collectors, homebrew players, and component designers.`
-   offer = `Explore new, legacy and integrated laminated folios with provisional guide prices of about $8, $11 and $14; ask by card and confirm the piece, availability, price and shipping in the reply. Series and custom work are scoped by conversation.`
+   offer = `Working sheets: about $8 new, $11 legacy, $14 integrated. A print, a show original, and a series or custom collage are quoted with the piece. Ask by card; the reply confirms availability and shipping.`
    proof = `/design/folios/#studio-practice names collage, lamination, yearly paint, paint seasons, and stackable materials; #collect-a-folio keeps formats and planning ranges without checkout; #folio-request is a seed card (piece · form · story · range · relay) that copies as a Spw block.`
    resonance = `Authenticity is the return to the same surface. A paint season can connect several folios; the stack is also a source of pictures and posts.`
    extension = `studio stack → lore.land pantry → RPG Wednesday table → folio worktable.`
@@ -268,7 +268,7 @@ product_lines: .{
   integration_contract = .{
    audience = `creators and small teams who need a site or a codebase, and the community threads that keep returning: learning in the open, the Wednesday table, what I am learning.`
    offer = `Web development paced for first paint; protocol and integration pipelines (SOAP, REST) built so a failure says where it happened; codebase curricularization. All three live on /services/systems/.`
-   proof = `/about/website/#engineering-register: 320 → 191 KiB gzip core CSS, reproducible with npm run css:payload.`
+   proof = `/about/website/pacing/#engineering-register: 320 → 191 KiB gzip core CSS, reproducible with npm run css:payload.`
    resonance = `Speed a visitor feels, without deleting the commentary that makes the code learnable.`
    extension = `A client reruns the measure; a mentee picks up a plan; a conversation starts from a thread the community already cares about.`
    next_action = `/services/systems/#web or /services/systems/#curricularize.`

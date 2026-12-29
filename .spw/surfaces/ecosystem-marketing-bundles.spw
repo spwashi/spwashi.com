@@ -82,7 +82,7 @@ summary = #[
     extension = `Material study -> tealstripesvibes.com seed -> PFP drop or Event Theme Kit -> laminated folio or commemorative /cards/ proof card -> seasonal mutex.buzz hold.`
     next_action = `/design/folios/#collect-a-folio | /services/creator/#pfp-drops | /services/ecosystem/#event-themes | /contact/?subject=event-theme`
     peer_hosts = #[`texture.website`, `tealstripesvibes.com`, `attention.productions`, `mutex.buzz`][reg=set]
-    anchors = #[`Laminated folio (~$8-$14 guide)`, `Single plate ($250)`, `Share image set ($300)`, `PFP drop / reference session (scoped)`][reg=set]
+    anchors = #[`Laminated folio (working sheets ~$8-$14; print and show original quoted)`, `Single plate ($250)`, `Share image set ($300)`, `PFP drop / reference session (scoped)`][reg=set]
     close_bundles = #[`PFP + identity kit`, `Live-Room & Event Theme Kit`, `Illustrated cover ($1,200)`, `Seasonal ecosystem skin + mutex hold`][reg=set]
     product_lines = #[`folio_editions`, `pfp_drops`, `ecosystem_event_themes`, `seed_cards`][reg=set]
     composer_preset_target = `~visual_world_kit`
@@ -109,7 +109,7 @@ summary = #[
     label = `Readable Web & Codebase Systems`
     audience = `founders, small teams, operators, and engineering leads who need fast, framework-free or maintainable web systems that survive handoff`
     offer = `Paced web development, protocol/integration pipelines (SOAP/REST), device QA harnesses, codebase curricularization, and staff-level advisory — starting from a low-risk fix, page check, or 30-day credited Scope Card.`
-    proof = `spwashi.com itself (/about/website/#engineering-register: 320 -> 191 KiB gzip core CSS, reproducible via npm run css:payload), /curriculum/, and live zero-storage autonomous.feedback.`
+    proof = `spwashi.com itself (/about/website/pacing/#engineering-register: 320 -> 191 KiB gzip core CSS, reproducible via npm run css:payload), /curriculum/, and live zero-storage autonomous.feedback.`
     resonance = `Delivers speed visitors feel and codebases the next hire (including junior engineers) can actually read and verify under AI velocity.`
     extension = `Page check or Scope Card ($250-$750, 100% credited in 30 days) -> One-Close Micro-Sprint ($1,000-$2,400) -> Durable business site ($8,000+) or Curricularization -> Keep-alive/Tending or Advisory retainer.`
     next_action = `/services/#compose-a-bundle | /services/systems/#web | /services/systems/#curricularize | /contact/?subject=scope-card`
