@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1383,
+  "count": 1394,
   "specimens": [
     {
       "id": "h-capsule",
@@ -1216,16 +1216,6 @@
       "line": "plans[hook]{horizons, verbs}<strategic>"
     },
     {
-      "id": "r-98629ae4",
-      "source": "routes",
-      "line": "#>ready[release]{test; publish}"
-    },
-    {
-      "id": "r-0e295367",
-      "source": "routes",
-      "line": "bot[handoff]{routine; ambiguous; person}"
-    },
-    {
       "id": "r-dc98244e",
       "source": "routes",
       "line": "career[direction]{engineering & education & publishing}"
@@ -1241,19 +1231,9 @@
       "line": "cartographer@guild{ question ~> steward }<thirty>"
     },
     {
-      "id": "r-3c08a3ff",
-      "source": "routes",
-      "line": "change[publish]{repo & post}<one_link>"
-    },
-    {
       "id": "r-421bf061",
       "source": "routes",
       "line": "climate@development{ philosophy & team & tool ~> readiness }<atmosphere>"
-    },
-    {
-      "id": "r-e3939f71",
-      "source": "routes",
-      "line": "craft[detail]{draft ~> review ~> checkout}"
     },
     {
       "id": "r-c2462748",
@@ -1266,49 +1246,14 @@
       "line": "dropout[reason]{form & motivation ~> mismatch}"
     },
     {
-      "id": "r-79ca186f",
-      "source": "routes",
-      "line": "event[id]{brand_a ~ brand_b}"
-    },
-    {
       "id": "r-2e44de6e",
       "source": "routes",
       "line": "experience[software]{courses; production; framework; factshift}"
     },
     {
-      "id": "r-94dbdf5b",
-      "source": "routes",
-      "line": "folio[layers]{pass_1 ~> pass_2}"
-    },
-    {
-      "id": "r-6457ab2c",
-      "source": "routes",
-      "line": "framework[v5]{invariant ~> template}"
-    },
-    {
-      "id": "r-856a87e3",
-      "source": "routes",
-      "line": "grammar[repro]{fail ~> minimal}"
-    },
-    {
-      "id": "r-b3cef8f8",
-      "source": "routes",
-      "line": "kitchen@shift{ prep; service; transition; recovery }<next_guest>"
-    },
-    {
       "id": "r-105c38f3",
       "source": "routes",
       "line": "language[sync]{experience ~> words}"
-    },
-    {
-      "id": "r-e5dc4e24",
-      "source": "routes",
-      "line": "live[demo]{control ~> attempt}"
-    },
-    {
-      "id": "r-5a4e5d7a",
-      "source": "routes",
-      "line": "map[routes]{stabilize ~> decision}"
     },
     {
       "id": "r-de9186e0",
@@ -1336,34 +1281,9 @@
       "line": "practice[software]{first; later}"
     },
     {
-      "id": "r-eea8a750",
-      "source": "routes",
-      "line": "practice[team]{try ~> compare ~> teach}"
-    },
-    {
-      "id": "r-e1684d0e",
-      "source": "routes",
-      "line": "practice[years]{ transfer & feedback & forces }"
-    },
-    {
-      "id": "r-a7758297",
-      "source": "routes",
-      "line": "promise[invoice]{form ~> php ~> sql}"
-    },
-    {
-      "id": "r-e4ffb3af",
-      "source": "routes",
-      "line": "proposal[types]{untyped ~ typed}"
-    },
-    {
       "id": "r-dacd7ccf",
       "source": "routes",
       "line": "quartermaster@kitchen{ prep ~> handoff }<release>"
-    },
-    {
-      "id": "r-64dd49a9",
-      "source": "routes",
-      "line": "release[crew]{host & editor & approver}"
     },
     {
       "id": "r-fdb0ae8c",
@@ -1376,29 +1296,14 @@
       "line": "review@teammate{ ship ~ wait }<judgment>"
     },
     {
-      "id": "r-56c03763",
-      "source": "routes",
-      "line": "sbme[committees]{question ~> peer_lead}"
-    },
-    {
       "id": "r-407677e5",
       "source": "routes",
       "line": "school[relief]{language ~> peers}"
     },
     {
-      "id": "r-c31e670f",
-      "source": "routes",
-      "line": "shift[2016]{factshift & kitchen & extension}"
-    },
-    {
       "id": "r-f3ca8501",
       "source": "routes",
       "line": "showrunner@stage{ choice ~> live }<return>"
-    },
-    {
-      "id": "r-4ff0343a",
-      "source": "routes",
-      "line": "signal[switch]{input ~> state}"
     },
     {
       "id": "r-62e2a32a",
@@ -1439,6 +1344,101 @@
       "id": "r-6ea4743d",
       "source": "routes",
       "line": "work[method]{maintenance ~ care}"
+    },
+    {
+      "id": "r-0e295367",
+      "source": "routes",
+      "line": "bot[handoff]{routine; ambiguous; person}"
+    },
+    {
+      "id": "r-3c08a3ff",
+      "source": "routes",
+      "line": "change[publish]{repo & post}<one_link>"
+    },
+    {
+      "id": "r-94dbdf5b",
+      "source": "routes",
+      "line": "folio[layers]{pass_1 ~> pass_2}"
+    },
+    {
+      "id": "r-856a87e3",
+      "source": "routes",
+      "line": "grammar[repro]{fail ~> minimal}"
+    },
+    {
+      "id": "r-e5dc4e24",
+      "source": "routes",
+      "line": "live[demo]{control ~> attempt}"
+    },
+    {
+      "id": "r-64dd49a9",
+      "source": "routes",
+      "line": "release[crew]{host & editor & approver}"
+    },
+    {
+      "id": "r-4ff0343a",
+      "source": "routes",
+      "line": "signal[switch]{input ~> state}"
+    },
+    {
+      "id": "r-98629ae4",
+      "source": "routes",
+      "line": "#>ready[release]{test; publish}"
+    },
+    {
+      "id": "r-e3939f71",
+      "source": "routes",
+      "line": "craft[detail]{draft ~> review ~> checkout}"
+    },
+    {
+      "id": "r-79ca186f",
+      "source": "routes",
+      "line": "event[id]{brand_a ~ brand_b}"
+    },
+    {
+      "id": "r-6457ab2c",
+      "source": "routes",
+      "line": "framework[v5]{invariant ~> template}"
+    },
+    {
+      "id": "r-b3cef8f8",
+      "source": "routes",
+      "line": "kitchen@shift{ prep; service; transition; recovery }<next_guest>"
+    },
+    {
+      "id": "r-5a4e5d7a",
+      "source": "routes",
+      "line": "map[routes]{stabilize ~> decision}"
+    },
+    {
+      "id": "r-eea8a750",
+      "source": "routes",
+      "line": "practice[team]{try ~> compare ~> teach}"
+    },
+    {
+      "id": "r-e1684d0e",
+      "source": "routes",
+      "line": "practice[years]{ transfer & feedback & forces }"
+    },
+    {
+      "id": "r-a7758297",
+      "source": "routes",
+      "line": "promise[invoice]{form ~> php ~> sql}"
+    },
+    {
+      "id": "r-e4ffb3af",
+      "source": "routes",
+      "line": "proposal[types]{untyped ~ typed}"
+    },
+    {
+      "id": "r-56c03763",
+      "source": "routes",
+      "line": "sbme[committees]{question ~> peer_lead}"
+    },
+    {
+      "id": "r-c31e670f",
+      "source": "routes",
+      "line": "shift[2016]{factshift & kitchen & extension}"
     },
     {
       "id": "r-ea95db84",
@@ -4151,6 +4151,36 @@
       "line": "attention[scenario]{available[estimate]{8points},required[target]{5points},fit[estimate]{75%},basis{self_rated_attention},period{one_session},effect{sustain}}"
     },
     {
+      "id": "r-10b0f532",
+      "source": "routes",
+      "line": "bundle[launch]{ single_page, signup, share_images }<cart>"
+    },
+    {
+      "id": "r-7e53a6fd",
+      "source": "routes",
+      "line": "bundle[media]{ clip, caption:2, preview }<cart>"
+    },
+    {
+      "id": "r-4a811376",
+      "source": "routes",
+      "line": "bundle[publishing]{ epub, share_images }<cart>"
+    },
+    {
+      "id": "r-ac71b582",
+      "source": "routes",
+      "line": "bundle[software]{ ai_check; half_hour }<cart>"
+    },
+    {
+      "id": "r-070934ab",
+      "source": "routes",
+      "line": "bundle[team]{ page_check; handoff }<cart>"
+    },
+    {
+      "id": "r-cd9c2b65",
+      "source": "routes",
+      "line": "bundle[web]{ page_check; fix }<cart>"
+    },
+    {
       "id": "r-e0aac9ea",
       "source": "routes",
       "line": "bundle{ art, web ~> software }<deliverable>"
@@ -4414,6 +4444,31 @@
       "id": "r-57d64480",
       "source": "routes",
       "line": "specimen[settings]{tune; link; build}"
+    },
+    {
+      "id": "r-05efd4e7",
+      "source": "routes",
+      "line": "bundle[advisory]{ diagnostic }<cart>"
+    },
+    {
+      "id": "r-645dcd68",
+      "source": "routes",
+      "line": "bundle[art]{ plate }<cart>"
+    },
+    {
+      "id": "r-444eee6d",
+      "source": "routes",
+      "line": "bundle[author]{ author_site }<cart>"
+    },
+    {
+      "id": "r-da09bd34",
+      "source": "routes",
+      "line": "shop[gallery]{ project, item, folio }<cart>"
+    },
+    {
+      "id": "r-12700663",
+      "source": "routes",
+      "line": "shop@gallery{ browse; collect; estimate }<cart>"
     },
     {
       "id": "r-261fd8c8",
@@ -5121,16 +5176,6 @@
       "line": "hub[worlds]{history; cast; table}"
     },
     {
-      "id": "r-ebc4e735",
-      "source": "routes",
-      "line": "offer[capacity]{time & cost}"
-    },
-    {
-      "id": "r-70e5a0fe",
-      "source": "routes",
-      "line": "offer@afternoon{ prep & capacity ~> bundle }<continuity>"
-    },
-    {
       "id": "r-53e22742",
       "source": "routes",
       "line": "reader@topics{ question ~> neighbor }<shelf>"
@@ -5354,6 +5399,16 @@
       "id": "r-6b6ffb93",
       "source": "routes",
       "line": "author@fragment{ mark, threshold, card }<story>"
+    },
+    {
+      "id": "r-ebc4e735",
+      "source": "routes",
+      "line": "offer[capacity]{time & cost}"
+    },
+    {
+      "id": "r-70e5a0fe",
+      "source": "routes",
+      "line": "offer@afternoon{ prep & capacity ~> bundle }<continuity>"
     },
     {
       "id": "r-afbcdebc",

@@ -863,7 +863,7 @@ ${fileWorkspace(example, at)}
 <details id="origin" class="band origin" open aria-labelledby="origin-title">
   <summary><h2 id="origin-title">About${selfLink("origin", "origin-title")}</h2></summary>
   <p>Spw started while I was exploring <a href="https://github.com/spwashi/factshift">factshift</a>, before it became factshift.com and then <a href="https://factshift.center">factshift.center</a>.</p>
-  <p>First a tagging system for pivoting across higher dimensions. Then cognition and epistemology. Now a language for the metamaterial properties of linguistics.</p>
+  <p>It was first meant as a tagging system for pivoting across higher dimensions. Then I learned more about cognition and epistemology. Now Spw is a language for navigating the metamaterial properties of linguistics.</p>
   <p>In practice, a mark says what a word is doing and a brace says which slot it fills. Hold two readings on the <a href="/specimens">shelf</a> and name the slot where they part, or change one slot in the <a href="/build">editor</a>. Joins stay distinct, so a comparison can say which relation moved.</p>
   <ul class="join-list" aria-label="Joins">
     <li><code data-t="ground">.</code> <span>A dot makes one name.</span></li>
