@@ -57,7 +57,9 @@
             <p data-spw-textual-role="lede" data-spw-copy-unit="design.specimens.hook.lede" data-spw-semantic-expression="specimen[kind]{ one ~&gt; siblings }&lt;look&gt;">One of each, living. Look here after a style changes, or point at one when you ask for more like it.</p>
             <nav class="frame-operators" aria-label="On this page" data-spw-slot="actions">
                 <a class="spw-chip" data-spw-handle="true" href="#cards" data-spw-operator="potential">~cards</a>
+                <a class="spw-chip" data-spw-handle="true" href="#panels" data-spw-operator="value">*panels</a>
                 <a class="spw-chip" data-spw-handle="true" href="#strips" data-spw-operator="ground">.strips</a>
+                <a class="spw-chip" data-spw-handle="true" href="#interactive" data-spw-operator="action">!interactive</a>
                 <a class="spw-chip" data-spw-handle="true" href="#pictures" data-spw-operator="integration">^pictures</a>
             </nav>
         </section>
@@ -120,6 +122,32 @@
                         <h3>Why resource sensitivity matters</h3>
                         <p>Projection is not duplication. Interfaces, caches, rankings, and human attention all behave more honestly once duplication and displacement are named as costs.</p>
                         <a href="/topics/software/differential-lambda-calculus/">route: differential lambda calculus</a>
+                    </article>
+                </div>
+            </section>
+        </section>
+
+        <section class="spw-frame" id="panels" data-spw-kind="frame" data-spw-role="reference" data-spw-operator="value" aria-labelledby="panels-title">
+            <header class="frame-heading"><h2 id="panels-title">Material and token panels</h2></header>
+            <section class="specimen" id="material-panels" data-specimen="spw-panel" aria-labelledby="material-panels-name" data-spw-semantic-expression="panel[material]{ paper, ledger, matte, glass }&lt;contrast&gt;">
+                <h3 id="material-panels-name"><a href="/design/materials/">Material panel</a></h3>
+                <p data-spw-textual-role="note">Owned materials and registered token dials separate neighboring panels without inventing new classes.</p>
+                <div class="frame-grid frame-grid--dense">
+                    <article class="spw-panel" data-spw-kind="panel" data-spw-metamaterial="paper" data-spw-form="square" data-spw-operator="frame" data-spw-semantic-expression="surface[paper]{ 2px; opaque; reading }&lt;sheet&gt;">
+                        <h3>Paper sheet</h3>
+                        <p>2 px corners and warm opaque ground for calm reading without bleed-through.</p>
+                    </article>
+                    <article class="spw-panel" data-spw-kind="panel" data-spw-metamaterial="ledger" data-spw-form="block" data-spw-operator="normalize" style="--spw-edge-tension: 0.65;" data-spw-semantic-expression="surface[ledger]{ 0px; ruled; edge_tension }&lt;record&gt;">
+                        <h3>Ruled ledger</h3>
+                        <p>Square 0 px edges with taut boundary tension (<code>--spw-edge-tension: 0.65</code>) for counts and receipts.</p>
+                    </article>
+                    <article class="spw-panel" data-spw-kind="panel" data-spw-metamaterial="matte" data-spw-form="brace" data-spw-operator="ground" style="--spw-accent-strength: 0.55;" data-spw-semantic-expression="surface[matte]{ 5px; quiet; accent_strength }&lt;aside&gt;">
+                        <h3>Quiet matte</h3>
+                        <p>5 px corners and recessed pigment (<code>--spw-accent-strength: 0.55</code>) so secondary notes step back.</p>
+                    </article>
+                    <article class="spw-panel" data-spw-kind="panel" data-spw-metamaterial="glass" data-spw-form="circle" data-spw-operator="wonder" style="--spw-depth: 0.6;" data-spw-semantic-expression="surface[glass]{ 12px; frosted; depth }&lt;float&gt;">
+                        <h3>Frosted glass</h3>
+                        <p>12 px corners and lifted register (<code>--spw-depth: 0.6</code>) for overlays aware of what sits behind them.</p>
                     </article>
                 </div>
             </section>
@@ -214,6 +242,29 @@
             </section>
         </section>
 
+        <section class="spw-frame" id="interactive" data-spw-kind="frame" data-spw-role="reference" data-spw-operator="action" aria-labelledby="interactive-title">
+            <header class="frame-heading"><h2 id="interactive-title">Interactive and cross-host specimens</h2></header>
+            <section class="specimen" id="living-term" data-specimen="spw-living-term" aria-labelledby="living-term-name" data-spw-semantic-expression="term[living]{ tap ~&gt; cauldron }&lt;memory&gt;">
+                <h3 id="living-term-name"><a href="/#living-concepts">Living term</a></h3>
+                <p data-spw-textual-role="note">A word you can inspect in place and carry into the cauldron across rooms.</p>
+                <p>Two recurring studio measures: the <span class="spw-living-term" data-spw-living-term data-spw-concept="13-step-sequence">13-step cycle</span> and <span class="spw-living-term" data-spw-living-term data-spw-concept="transformation-cost" data-spw-numericity="rhythm">transformation</span> cost when a work crosses media.</p>
+            </section>
+            <section class="specimen" id="card-doors" data-specimen="spw-card-doors" aria-labelledby="card-doors-name" data-spw-semantic-expression="doors[host]{ canvas &amp; pivot }&lt;cluster&gt;">
+                <h3 id="card-doors-name"><a href="/about/work/#room">Cross-host doors</a></h3>
+                <p data-spw-textual-role="note">One Spw line opens as a spatial canvas on factshift.center or pivots one slot away on spw.quest.</p>
+                <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="specimens-doors-line" data-spw-semantic-expression="specimen[kind]{ one ~&gt; siblings }&lt;look&gt;" title="specimen, a path.">specimen[kind]{ one ~&gt; siblings }&lt;look&gt;</span></p>
+                <nav class="spw-card-doors" aria-label="Open this specimen line on factshift.center or spw.quest">
+                    <a class="spw-card-door-canvas" href="https://factshift.center/?spw=specimen%5Bkind%5D%7B%20one%20~%3E%20siblings%20%7D%3Clook%3E" title="Opens factshift.center with this Spw laid out as a canvas">factshift.center</a>
+                    <a class="spw-card-door-pivot" href="https://spw.quest/pivot?line=specimen%5Bkind%5D%7B%20one%20~%3E%20siblings%20%7D%3Clook%3E" title="Opens spw.quest one change away from this line">spw.quest</a>
+                </nav>
+            </section>
+            <section class="specimen" id="playable-hook" data-specimen="spw-playable-hook" aria-labelledby="playable-hook-name" data-spw-semantic-expression="hook[playable]{ read ~&gt; tune }&lt;scene&gt;">
+                <h3 id="playable-hook-name"><a href="/design/composition/#design-composition-lede">Playable hook</a></h3>
+                <p data-spw-textual-role="note">A short opening sentence that holds its own meaning with scripts off and opens a lens when played.</p>
+                <p class="hook-lede spw-playable-hook" data-spw-textual-role="lede" data-spw-semantic-expression="specimen[hook]{ read ~&gt; compare }&lt;room&gt;">Take one working specimen back to a live route — not a whole showcase shell.</p>
+            </section>
+        </section>
+
         <section class="spw-frame" id="pictures" data-spw-kind="frame" data-spw-role="reference" data-spw-operator="integration" aria-labelledby="pictures-title">
             <header class="frame-heading"><h2 id="pictures-title">Pictures and ways on</h2></header>
             <section class="specimen" id="photo-card" data-specimen="topic-photo-card" aria-labelledby="photo-card-name" data-spw-semantic-expression="photo[card]{ picture / caption }">
@@ -296,8 +347,10 @@
 
         <nav class="frame-operators" aria-label="Rooms nearby" data-spw-slot="actions">
             <a class="spw-chip" data-spw-handle="true" href="/design/" data-spw-operator="frame">#&gt;design</a>
-            <a class="spw-chip" data-spw-handle="true" href="/design/components/" data-spw-operator="value">*glossary</a>
+            <a class="spw-chip" data-spw-handle="true" href="/design/materials/" data-spw-operator="value">*materials</a>
+            <a class="spw-chip" data-spw-handle="true" href="/design/components/" data-spw-operator="potential">~components</a>
             <a class="spw-chip" data-spw-handle="true" href="/design/ornaments/" data-spw-operator="potential">~ornaments</a>
+            <a class="spw-chip" data-spw-handle="true" href="/shop/" data-spw-operator="substrate">$shop</a>
         </nav>
     </main>
 

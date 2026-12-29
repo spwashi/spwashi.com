@@ -504,6 +504,17 @@ export const REGION_ECOLOGY_FIXTURES = Object.freeze([
         captureValue: 'A reading that leads to a reproducible exercise.',
         wonder: 'Does the reading still offer four questions before the date controls arrive?',
     },
+    {
+        id: 'specimens-panels',
+        label: 'Featured material & token panels',
+        seat: 'cluster',
+        selector: '#material-panels',
+        specimenRoute: '/design/specimens/',
+        cssOwner: 'public/css/effects/material.css',
+        layoutScenarios: ['pocket', 'fold', 'broadsheet'],
+        captureValue: 'Side-by-side paper, ledger, matte, and glass panels exercising owned materials and @property dials.',
+        wonder: 'Do corner radius, boundary tension, pigment weight, and frosted depth read distinctly at a glance?',
+    },
 ]);
 export function getRegionEcologyFixture(id) {
     return REGION_ECOLOGY_FIXTURES.find((fixture) => fixture.id === id);
