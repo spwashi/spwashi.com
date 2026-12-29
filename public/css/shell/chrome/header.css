@@ -491,6 +491,20 @@
   padding-inline: 0.55rem;
 }
 
+.spw-header-action--cart {
+  flex: 0 0 auto;
+  padding-inline: 0.62rem;
+  font-size: var(--text-size-label, 0.76rem);
+  font-weight: 680;
+  border-color: color-mix(in oklab, var(--op-substrate-color, #4a608a) 38%, transparent);
+  background: color-mix(in oklab, var(--surface-strong, rgba(255,255,255,0.84)) 88%, var(--op-substrate-color, #4a608a) 12%);
+  color: color-mix(in oklab, var(--ink, rgba(14, 18, 20, 0.92)) 78%, var(--op-substrate-color, #4a608a) 22%);
+}
+
+.spw-header-action--cart[hidden] {
+  display: none;
+}
+
 .spw-header-action--cauldron {
   flex: 0 0 auto;
   inline-size: 5.6rem;

@@ -32,6 +32,7 @@
  */
 import { bus } from '/public/js/kernel/bus.js';
 import { emitSpwAction } from '/public/js/kernel/shared.js';
+import { paintSpw } from '/public/js/semantic/spw-inline-paint.js';
 
 // ── Dimension definitions (unchanged math) ───────────────────────────────────
 const DIMS = [
@@ -46,7 +47,7 @@ const DIMS = [
             { label: 'weeks', value: 0.66, hint: 'fairly soon' },
             { label: 'now', value: 1, hint: 'urgent' },
         ],
-        nodeColor: 'hsl(188 72% 34%)',
+        nodeColor: 'var(--op-frame-color, hsl(188 72% 34%))',
     },
     {
         id: 'scope',
@@ -58,7 +59,7 @@ const DIMS = [
             { label: 'growing', value: 0.5, hint: 'evolving scope' },
             { label: 'full', value: 1, hint: 'comprehensive system' },
         ],
-        nodeColor: 'hsl(36 72% 42%)',
+        nodeColor: 'var(--op-object-color, hsl(36 72% 42%))',
     },
     {
         id: 'depth',
@@ -70,7 +71,7 @@ const DIMS = [
             { label: 'system', value: 0.5, hint: 'architecture involved' },
             { label: 'architectural', value: 1, hint: 'staff-level design' },
         ],
-        nodeColor: 'hsl(268 58% 42%)',
+        nodeColor: 'var(--op-probe-color, hsl(268 58% 42%))',
     },
     {
         id: 'tenure',
@@ -82,7 +83,7 @@ const DIMS = [
             { label: 'season', value: 0.5, hint: 'several months' },
             { label: 'ongoing', value: 1, hint: 'sustained collaboration' },
         ],
-        nodeColor: 'hsl(210 62% 40%)',
+        nodeColor: 'var(--op-potential-color, hsl(210 62% 40%))',
     },
 ];
 
@@ -92,30 +93,30 @@ const TIERS = {
         label: 'Scope Card',
         price: '$250–$750',
         note: 'Ask. Scope. Memo.',
-        accent: 'hsl(36 72% 42%)',
-        paymentNote: 'A smaller front door for projects that are real but still forming.',
+        accent: 'var(--op-object-color, hsl(36 72% 42%))',
+        paymentNote: 'Sliding ($250 Indie · $500 Studio · $750 Org), shipped in 48–72 hours and 100% credited within 30 days.',
         primaryHref: '/services/#pricing',
         primaryLabel: 'review scope card',
-        secondaryHref: '/services/#render-queue',
-        secondaryLabel: 'open render queue',
+        secondaryHref: '/shop/',
+        secondaryLabel: 'open studio shop',
     },
     fast: {
         label: 'Creator Work',
-        price: '$600–$12,000+',
-        note: 'Covers. Formatting. Series homes.',
-        accent: 'hsl(188 72% 34%)',
-        paymentNote: 'Pieces from $600 (plates $250). Story surfaces from $4,000. A $500 taste pass lets the orbit read a page before a close.',
+        price: '$250–$12,000',
+        note: 'Plates. Covers. Series homes.',
+        accent: 'var(--op-topic-color, hsl(168 62% 28%))',
+        paymentNote: 'Plates from $250, formatting $600, illustrated covers $1,200, starter author sites $2,500, and series openings from $4,000.',
         primaryHref: '/services/creator/',
         primaryLabel: 'open creator work',
-        secondaryHref: '/services/#pricing',
-        secondaryLabel: 'review pricing',
+        secondaryHref: '/shop/',
+        secondaryLabel: 'open studio shop',
     },
     standard: {
         label: 'Systems Sprint',
-        price: '$5,000–$12,000+',
-        note: 'Routes. Apps. QA.',
-        accent: 'hsl(188 72% 34%)',
-        paymentNote: 'Durable sites, internal tools, QA passes, and architecture-aware implementation.',
+        price: '$1,000–$12,000+',
+        note: 'Micro-sprints. Routes. QA.',
+        accent: 'var(--op-frame-color, hsl(188 72% 34%))',
+        paymentNote: 'One-close micro-sprints from $1,000, QA passes $2,500–$6,000, launch/repair passes $5,000+, and durable business sites $8,000+.',
         primaryHref: '/services/systems/',
         primaryLabel: 'open systems work',
         secondaryHref: '/services/#custom-quote',
@@ -123,16 +124,34 @@ const TIERS = {
     },
     premium: {
         label: 'Architecture & Advisory',
-        price: '$18k+ or $225/hr',
+        price: '$1,200–$8,000/mo',
         note: 'Diligence. Architecture. Retainers.',
-        accent: 'hsl(268 58% 42%)',
-        paymentNote: 'Senior judgement for teams that need decision support without a full-time hire.',
+        accent: 'var(--op-probe-color, hsl(268 58% 42%))',
+        paymentNote: 'Sliding $110–$275+/hr, Light/Core/Embedded retainers ($1,200–$8,000/mo), or fixed architecture scopes ($5,000–$45,000+).',
         primaryHref: '/services/systems/#staff',
         primaryLabel: 'open staff advisory',
         secondaryHref: '/services/#custom-quote',
         secondaryLabel: 'request hybrid quote',
     },
 };
+
+const TIER_SPW_NAMES = Object.freeze({
+    scope: 'scope_card',
+    fast: 'creator',
+    standard: 'systems',
+    premium: 'advisory',
+});
+
+/** Format the resolved engagement configuration as parseable Spw in company. */
+export function formatTierExpression(tierId = 'standard', dims = DIMS, stepIndices = {}) {
+    const lane = TIER_SPW_NAMES[tierId] || 'systems';
+    const pairs = dims.map((dim) => {
+        const idx = stepIndices[dim.id] ?? 0;
+        const step = dim.steps[idx]?.label || 'open';
+        return `${dim.id}:${step}`;
+    });
+    return `=configure[${lane}]{ ${pairs.join(', ')} }<quote>`;
+}
 
 // ── Resolution math (unchanged, just clearer names) ───────────────────────────
 function resolveTiers(vals) {
@@ -359,6 +378,7 @@ class ServicesConfigurator {
     buildCta() {
         const el = document.createElement('section');
         const title = document.createElement('h3');
+        const expr = document.createElement('code');
         const note = document.createElement('p');
         const reasoning = document.createElement('p');
         const utility = document.createElement('p');
@@ -370,6 +390,7 @@ class ServicesConfigurator {
         el.hidden = true;
 
         title.className = 'svc-cta__title';
+        expr.className = 'svc-cta__expr';
         note.className = 'svc-cta__note';
         reasoning.className = 'svc-cta__reasoning';
         utility.className = 'svc-cta__utility';
@@ -384,14 +405,15 @@ class ServicesConfigurator {
         secondary.textContent = 'request hybrid quote';
 
         actions.append(primary, secondary);
-        el.append(title, note, reasoning, utility, actions);
+        el.append(title, expr, note, reasoning, utility, actions);
 
         return {
             el,
-            show: (tier) => {
+            show: (tier, spwExpr = '') => {
                 el.hidden = false;
                 el.style.setProperty('--svc-accent', tier.accent);
                 title.textContent = `${tier.label} looks like the current fit.`;
+                if (spwExpr) paintSpw(expr, spwExpr);
                 note.textContent = `${tier.price} · ${tier.note}`;
                 reasoning.textContent = `Time, scope, depth, and tenure are currently leaning toward ${tier.label.toLowerCase()}.`;
                 utility.textContent = tier.paymentNote || 'Use the matching service route or a custom quote to turn this into a concrete next step.';
@@ -623,7 +645,7 @@ class ServicesConfigurator {
         if (!clear) return;
         this.committed = true;
         this.nudge.el.hidden = true;
-        this.cta.show(this.tiers[tierId]);
+        this.cta.show(this.tiers[tierId], formatTierExpression(tierId, this.dims, this.stepIndices));
         // Premium particle burst using existing canvas accents if present
         bus.emit('spell:grounded', { target: this.svg });
         emitSpwAction('@services.resolve', tierId);

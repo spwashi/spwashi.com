@@ -20,6 +20,7 @@
     features="operators navigator console"
     related_routes="/|/services/|/services/creator/|/services/ecosystem/|/services/care/|/topics/software/"
     stylesheet_mode="scoped"
+    extra_styles="/public/css/components/service-path.css"
 ></spw-page>
 <!DOCTYPE html>
 <html lang="en">
@@ -61,11 +62,24 @@
                 </div>
 
                 <h1 id="systems-title">Systems Work</h1>
-                <p data-spw-textual-role="lede">For businesses, founders, and investor-visible teams who need their software to outlast the next tool cycle, explain itself to the next engineer, and support real business decisions.</p>
+                <p data-spw-textual-role="lede">Show me where a customer gets stuck or a teammate has to step in. I build websites, connect tools and help the next person understand how the system works.</p>
+                <p>Who can approve a change to the live site? <a href="/services/#working-together">Plan the review channel and deposit</a>.</p>
 
-                <p>I started building software in high school with PLTW courses and C++. I began contributing production code to business software in 2013, built a PHP framework in 2015, founded Factshift in 2016, founded Student Body for Meaningful Education in 2017, explored factshift as a meditation on phenomena through code while developing the Spw parser in 2019, and was hired as a Senior Frontend Engineer in 2022. <a href="https://factshift.com">factshift</a> remains a useful reference point: an experience people can describe, inspect, <a href="https://github.com/factshift/app">clone, and extend</a>. I care about architecture that survives quarters without documentation — and I'm happy to scope out what you actually need rather than what sounds impressive. Those years are readable now on <a href="/curriculum/#seats">three public tracks</a>.</p>
+                <p>The years, from PLTW through site stabilization, are on <a href="/about/work/">the work page</a>, including <a href="/about/work/#practice-2019">the care inside one small detail</a>. <a href="https://factshift.com">factshift</a> is a reference someone can describe, inspect, <a href="https://github.com/factshift/app">clone, and extend</a>. Scope is what the work needs. The same years sit on <a href="/curriculum/#seats">three public tracks</a>.</p>
 
                 <p data-spw-textual-role="note">As automation gets cheaper, the rare thing becomes systems that stay trustworthy in production. Software engineering is a relationship to cognition, team dynamics, and the socially meaningful surfaces of mathematics inside a real business—making technical decisions legible enough that senior and staff teams can see where hiring and mentoring junior engineers strengthens the work over time.</p>
+
+                <section class="service-path" id="review" aria-labelledby="review-title" data-spw-semantic-expression="service[review]{ sample ~&gt; review ~&gt; handoff }">
+                    <h2 id="review-title">An AI workflow review</h2>
+                    <p>Bring a task, a redacted input and a draft you had to correct.</p>
+                    <p><strong>Possible scope</strong> · A repeatable test set, a review checklist and a rule for when a person takes over.</p>
+                    <nav aria-label="An AI workflow review next steps">
+                        <a class="spw-chip" data-spw-operator="wonder" href="/about/work/#team-memory">? Try a review</a>
+                        <a class="spw-chip" data-spw-operator="frame" href="/services/#project-paths">#&gt;compare_projects</a>
+                        <a class="spw-chip" data-spw-operator="integration" href="/services/?bundle=ai-check,half-hour#compose-a-bundle">^price_review</a>
+                        <a class="spw-chip" data-spw-operator="action" href="/contact/#fastest-routes">!request[quote]</a>
+                    </nav>
+                </section>
 
                 <nav class="frame-operators" aria-label="Systems sections">
                     <a class="spw-chip" data-spw-handle="true" href="#web" data-spw-operator="integration" data-spw-action="publish">^web_development</a>
@@ -96,26 +110,26 @@
 
                 <div class="frame-grid">
                     <div id="web" class="spw-panel" data-spw-brace="objective" data-spw-kind="panel" data-spw-role="reference" data-spw-seed="page_services_systems__panel_web">
-                        <h3>Web Development</h3>
-                        <p>Local-first frontend systems built on three reliable layers: a reading layer that search engines and screen readers parse perfectly, a material layer of responsive physics, and a semantic contract layer that lets other engineers trust the work.</p>
+                        <h3 id="web-development">Web Development</h3>
+                        <p>What happens after someone sees your post? I can build a page that explains the offer, connects to your list and gives you a link to share. We can test it on a phone and walk through how to change it. <a href="/services/?bundle=single-page,signup,share-images#compose-a-bundle">Price an offer on an existing site</a> or <a href="/topics/software/browser/#first-page">try the first page yourself</a>.</p>
                         <p id="systems-web-note" data-spw-textual-role="note" data-spw-copy-unit="services.systems.web" data-spw-copy-depth="entry" data-spw-semantic-expression="site[clone]{engine}">Ideal for independent business owners, editorial projects, and organizations that want a site to last five years without rebuilds. Also for illustrators who later want a site like this: readable with JS off, cloneable, priced as work this engine already did. Door: a $750 diagnostic; durable work from $8,000.</p>
                         <nav class="frame-operators" aria-label="Web development next steps">
                             <a class="spw-chip" data-spw-handle="true" href="/play/rpg-wednesday/#doodler-door" data-spw-operator="potential" data-spw-action="explore" data-spw-semantic-expression="doodle[table]{artifact}<show>">~doodle</a>
                             <a class="spw-chip" data-spw-handle="true" href="/services/#pricing" data-spw-operator="substrate" data-spw-action="address" data-spw-semantic-expression="pricing[ladder]{systems}">$pricing</a>
-                            <a class="spw-chip" data-spw-handle="true" href="/about/website/#engineering-register" data-spw-operator="ref" data-spw-action="inspect">~pacing_proof</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/about/website/pacing/#engineering-register" data-spw-operator="ref" data-spw-action="inspect">~pacing_proof</a>
                         </nav>
                     </div>
 
                     <div id="applications" class="spw-panel" data-spw-brace="objective" data-spw-kind="panel" data-spw-role="reference" data-spw-seed="page_services_systems__panel_applications">
                         <h3>Custom Applications</h3>
-                        <p>Internal tools, customer-facing products, or specialised workflows. I work alongside your team on the part that needs attention, then leave the codebase clearer and easier to continue.</p>
-                        <p data-spw-textual-role="note">Scope typically covers one or two production features, including tests, handover, and the memory / time-management blocks that keep the flow legible after launch.</p>
+                        <p>Internal tools, customer-facing products, or specialised workflows. The work sits beside the team on the part that needs attention. The codebase should be clearer to continue.</p>
+                        <p data-spw-textual-role="note">Scope typically covers one or two production features, including tests, handover, and the memory / time-management blocks that keep the flow legible after launch. The handover names the files a new teammate and an agent should open first.</p>
                     </div>
 
                     <div id="protocols" class="spw-panel" data-spw-brace="objective" data-spw-kind="panel" data-spw-role="reference" data-spw-seed="page_services_systems__panel_protocols">
                         <h3>Protocols &amp; Integration Pipelines</h3>
-                        <p>SOAP, REST, and the handoffs between them. I map what each side promises, what it actually sends, and where a record changes shape on the way through, then build or repair the pipeline so a failure says where it happened. I have worked closely with protocols since college, and before that in the PHP framework I worked on from 2013 to 2018. My team extends the capacity when a pipeline needs more hands.</p>
-                        <p data-spw-textual-role="note">The feel for it came from work with a person at every step: processing and filing petroleum research at the Illinois State Geological Survey, sorting electrical components for Electrical and Computer Engineering students, and running cognitive assessment batteries for the Adult Learning Lab. Each taught me to notice where a flow stops carrying what it was given. The dregg.net codebase, which implements protocols of its own, keeps shaping how I design.</p>
+                        <p>SOAP, REST, and the handoffs between them. Map what each side promises, what it actually sends, and where a record changes shape. Build or repair the pipeline so a failure says where it happened. Capacity extends when a pipeline needs more hands.</p>
+                        <p data-spw-textual-role="note">The feel came from a person at every step: petroleum research at the Illinois State Geological Survey, sorting electrical components for Electrical and Computer Engineering students, and cognitive assessment batteries for the Adult Learning Lab. Each is a place a flow stops carrying what it was given. The dregg.net codebase, which implements protocols of its own, still shapes the design.</p>
                         <nav class="frame-operators" aria-label="Protocol work next steps">
                             <a class="spw-chip" data-spw-handle="true" href="#quote" data-spw-operator="potential" data-spw-action="explore">~scope_a_pipeline</a>
                         </nav>
@@ -124,7 +138,7 @@
                     <div id="qa" class="spw-panel" data-spw-brace="subjective" data-spw-kind="panel" data-spw-role="reference" data-spw-seed="page_services_systems__panel_qa">
                         <h3>QA &amp; Production Support</h3>
                         <p>Loosely-coupled agentic pools can run structured QA passes on your product when the right combination of initiative and capacity is available — functional, regression, accessibility, cross-device, and UX-flow testing when the main question is where a visitor loses the thread before the release ships.</p>
-                        <p data-spw-textual-role="note">Most useful for teams without dedicated QA, teams running a launch through the <a href="/services/ecosystem/#cadence">13th/26th</a> rhythm, or scaleups that need evidence about where a path becomes confusing before it becomes expensive.</p>
+                        <p data-spw-textual-role="note">Most useful for teams without dedicated QA, teams running a launch through the <a href="/services/ecosystem/#cadence">13th/26th</a> rhythm, scaleups that need evidence about where a path becomes confusing before it becomes expensive, or a release where generated changes outrun the tests already in the repo. Same band as the <a href="/services/#pricing">$2,500–$6,000 QA pass</a>.</p>
                     </div>
 
                     <div id="consulting" class="spw-panel" data-spw-brace="subjective" data-spw-kind="panel" data-spw-role="reference" data-spw-seed="page_services_systems__panel_consulting">
@@ -147,7 +161,7 @@
                     <a class="frame-sigil" href="#curricularize" data-spw-operator="frame">#&gt;"curricularize_your_codebase"</a>
                     <h2>Curricularize Your Codebase</h2>
                 </header>
-                <p data-spw-textual-role="note">The highest-value systems work is not only building features. It is turning a codebase into a teachable operating surface: contracts are named, events have a vocabulary, timing has a map, and every component can explain why it exists.</p>
+                <p data-spw-textual-role="note">Pick a feature a new teammate will need to maintain. Can they trace one customer action from the screen to the stored record and back?</p>
 
                 <div class="frame-grid">
                     <div class="spw-panel" data-spw-brace="objective" data-spw-kind="panel" data-spw-role="reference" data-spw-seed="page_services_systems__panel_curriculum_architecture">
@@ -156,7 +170,7 @@
                     </div>
                     <div class="spw-panel" data-spw-brace="objective" data-spw-kind="panel" data-spw-role="reference" data-spw-seed="page_services_systems__panel_curriculum_business">
                         <h3>Business value as traceability</h3>
-                        <p>Founders and operators need to know which parts of the system create revenue, reduce risk, or preserve optionality. I make those seams visible so technical decisions can be discussed without pretending every refactor is equally valuable.</p>
+                        <p>Which part of the product would cost you a sale if it stopped working? Start there and compare the cost of a repair with the cost of waiting.</p>
                     </div>
                     <div class="spw-panel" data-spw-brace="subjective" data-spw-kind="panel" data-spw-role="reference" data-spw-seed="page_services_systems__panel_curriculum_education">
                         <h3>Education as maintenance</h3>
@@ -169,6 +183,7 @@
                 </div>
 
                 <p data-spw-textual-role="note">This is the practical bridge between technical diligence and implementation: identify the parts of the codebase that should become more explainable, then refactor only the seams that pay rent.</p>
+                <p data-spw-textual-role="note">A short reading is the <a href="/services/#diagnostic-memo">$750 diagnostic memo</a>. A longer reading is the <a href="/services/#architecture-memo">$5,000–$12,000 architecture memo</a>. A seminar that studies the same codebase together is a <a href="/services/#cohort-bundle">cohort</a>, quoted with the group.</p>
                 <nav class="frame-operators" aria-label="Curricularized codebase next steps">
                     <a class="spw-chip" data-spw-handle="true" href="/topics/software/" data-spw-operator="potential">~software_thesis</a>
                     <a class="spw-chip" data-spw-handle="true" href="/topics/knowledge-bases/" data-spw-operator="potential" data-spw-action="explore">~knowledge_base_model</a>
@@ -235,7 +250,7 @@
                     </div>
                 </div>
 
-                <p data-spw-textual-role="note">Rate for this tier is $18,000+ for fixed scopes or $225/hr for advisory work, with retainers typically landing between $4,000 and $8,000 per month. The useful thing to secure is a clear decision surface: what to build, what to delay, and what to refuse.</p>
+                <p data-spw-textual-role="note">Hourly advisory slides by capacity (<strong>$110–$140 Indie · $175–$225 Studio · $275+ Org</strong>). Retainers run <strong>$1,200/mo Light</strong>, <strong>$2,500/mo Core</strong>, and <strong>$4,500–$8,000/mo Embedded</strong>. Fixed architecture scopes run <strong>$5,000–$45,000+</strong> (starting with a $5,000–$12,000 memo)—leave with a clear decision surface: what to build, what to delay, and what to refuse.</p>
                 <p data-spw-textual-role="note">Part of the long-term value is communication: supporting software engineers with clearer prose, more stable lore, and better memory practices can keep morale up and make a codebase easier to inherit. That same literacy discipline can travel outward to schools, parents, and future teams.</p>
 
                 <nav class="frame-operators" aria-label="Systems next steps">
@@ -281,10 +296,10 @@
                 data-spw-kind="frame" data-spw-context="routing" data-spw-wonder="projection consequence locality" data-spw-affordance="read" data-spw-category-family="register" data-spw-seed="page_services_systems__ethos">
                 <header class="frame-heading" data-spw-slot="header">
                     <a class="frame-sigil" href="#ethos" data-spw-operator="potential">~"ethos"</a>
-                    <h2>How I Work</h2>
+                    <h2>In the room</h2>
                 </header>
-                <p>Visibility without surveillance: you can see the project state at any time, and you don't have to. I won't route around other engineers or agencies — if you already have someone whose work is good, I'd rather complement it than replace it.</p>
-                <p>The best version of this business finds me work without putting anyone else out of business. When my pipeline exceeds my capacity, referrals flow back into the <a href="/services/ecosystem/">ecosystem</a>.</p>
+                <p>The project stays visible. Looking is optional. An engineer already doing the work stays on the work.</p>
+                <p>A full pipeline sends the next name to the <a href="/services/ecosystem/">ecosystem</a>.</p>
                 <p data-spw-textual-role="note">Privacy is a default. Nothing you send is published, reused, or shared without explicit consent.</p>
             </section>
 

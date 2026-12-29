@@ -21,6 +21,7 @@
     features="operators navigator console demos route-discovery"
     related_routes="/|/now/|/cards/|/membership/|/coordination/|/research/|/about/|/care/|/services/creator/|/services/systems/|/services/ecosystem/|/services/care/|/topics/software/|/play/|/tools/|/settings/|/tools/budgeting/|/tools/character-sheet/|/contact/"
     stylesheet_mode="scoped"
+    extra_styles="/public/css/components/service-path.css|/public/css/components/service-shop.css"
 ></spw-page>
 <!DOCTYPE html>
 <html lang="en">
@@ -105,17 +106,17 @@
                         class="hook-call"
                         aria-label="How to hire me"
                     >
-                        <p id="services-lede" class="hook-lede" data-spw-textual-role="lede" data-spw-copy-unit="services.hook.lede" data-spw-semantic-expression="producer@services{ brief; sprint; deliverable }">
+                        <p id="services-lede" class="hook-lede" data-spw-textual-role="lede" data-spw-copy-unit="services.hook.lede" data-spw-semantic-expression="producer@services{ ask; scope; name }">
                             Tell me what you want to make. I'll reply with an honest scope and a price, or with the name of someone who fits the work better.
                         </p>
                         <p class="hook-sub">
-                            <span data-spw-perspective="objective">For:</span> authors, illustrators, artists, small businesses, and teams.
+                            <span data-spw-perspective="objective">For:</span> authors, illustrators, artists, entrepreneurs and teams.
                             <span data-spw-perspective="subjective">First move:</span> DM me @spwashi on <a href="https://www.instagram.com/spwashi/">Instagram</a>, <a href="https://www.tiktok.com/@spwashi">TikTok</a>, or <a href="https://x.com/spwashi">X</a> with what you're making, your deadline, and your budget. A paragraph is plenty.
                         </p>
                         <p class="hook-invitation">
                             <a class="spw-chip" data-spw-handle="true" href="/contact/#fastest-routes" data-spw-operator="action" data-spw-action="enter">!DM me</a>
                             <a class="spw-chip" data-spw-handle="true" href="#pricing" data-spw-operator="substrate">$see prices</a>
-                            <a class="spw-chip" data-spw-handle="true" href="#compose-a-bundle" data-spw-operator="integration" data-spw-action="publish">^build a bundle</a>
+                            <a class="spw-chip" data-spw-handle="true" href="/shop/" data-spw-operator="integration" data-spw-action="publish">^open shop</a>
                         </p>
                     </section>
                 </div>
@@ -124,11 +125,18 @@
                         I'm Spwashi. I build software and make art. Hire me for illustration and book covers, websites, or software, as one small job or a whole project. Pick what fits below, or DM me first and ask.
                     </p>
                     <div class="spw-metric-grid" data-spw-kind="metric" data-spw-role="schema" aria-label="Where to start">
-                        <p><strong>start small</strong> $75 one fix · $150 page check</p>
-                        <p><strong>bigger work</strong> $1,200 illustrated cover · $2,500 starter author site</p>
-                        <p><strong>first reply</strong> a scope and a price</p>
+                        <p><strong>start small</strong> $75 one fix · $150 page check · $250 teardown</p>
+                        <p><strong>bigger work</strong> $1,200 cover · $2,500 author site · $1,000+ micro-sprint</p>
+                        <p><strong>first reply</strong> a scope, a price, and the next 13th/26th close</p>
                     </div>
                 </div>
+
+                <nav class="service-path service-path--choices" id="project-paths" data-spw-copy-unit="services.project.paths" aria-labelledby="project-paths-title" data-spw-semantic-expression="service[project]{ ?review, ?launch, ?relay }">
+                    <h2 id="project-paths-title">Which project would you like to discuss?</h2>
+                    <a class="spw-chip" data-spw-operator="wonder" href="/services/systems/#review"><span class="service-choice"><b>?[review]</b> <span>Can we trust this AI draft?</span> <small>An AI workflow review ↗</small></span></a>
+                    <a class="spw-chip" data-spw-operator="wonder" href="/services/creator/#launch"><span class="service-choice"><b>?[launch]</b> <span>Will a reader open chapter two?</span> <small>A mobile reading prototype ↗</small></span></a>
+                    <a class="spw-chip" data-spw-operator="wonder" href="/services/ecosystem/#relay"><span class="service-choice"><b>?[relay]</b> <span>Can someone else run the next live?</span> <small>A creator team handoff ↗</small></span></a>
+                </nav>
 
                 <figure class="paper-street">
                     <nav aria-label="Five doors, one for each kind of work" data-spw-semantic-expression="services[street]{ build; draw; introduce; tend; publish }&lt;doors&gt;">
@@ -157,8 +165,9 @@
                 <p data-spw-textual-role="note">Short version for a producer or team: I make software, stories, and web pages clear under deadline, and I walk a UX or content flow from first look to handoff so nothing falls apart in production.</p>
 
                 <section class="spw-panel" id="working-together" aria-labelledby="working-together-title">
-                    <h2 id="working-together-title">Bring a goal. Build it in iterations.</h2>
+                    <h2 id="working-together-title">What should your customer be able to do?</h2>
                     <p>Bring an artifact or a goal, a timeframe, and what you can invest. Each iteration gives us something to review: a sketch, prototype, decision, or finished deliverable.</p>
+                    <p id="project-deposit">A <a href="/contact/#fastest-routes">direct message</a> is enough to start a conversation. I generally require a deposit before starting freelance work. We agree on the amount, the first deliverable and where we’ll review it together.</p>
                     <div class="frame-grid frame-grid--dense">
                         <article class="spw-panel">
                             <h3>Explore a method</h3>
@@ -170,7 +179,7 @@
                         </article>
                         <article class="spw-panel">
                             <h3>Keep the work together</h3>
-                            <p>For ongoing work, agree on a private Discord thread or channel. Pin the brief, organize reference links and assets, and record decisions after each iteration.</p>
+                            <p>For ongoing work we can use a private Discord thread or channel. We pin the brief and keep files, feedback and approvals together. A useful update names the decision and the next person to act. “The owner approved the copy. Sam can publish it Friday.”</p>
                         </article>
                         <article class="spw-panel">
                             <h3>Review and return</h3>
@@ -218,7 +227,7 @@
                     <p>Public places to see how I work:</p>
                     <ol class="spw-room-path--sequence">
                         <li data-spw-liminality="entry">Run a track on <a href="/curriculum/#seats" data-spw-operator="concept">Curriculum</a>: inference, learning science, or the twelve-week proof.</li>
-                        <li data-spw-liminality="threshold">Read a component by its slots, then change one behavior, on <a href="/design/components/#component-anatomy-slots" data-spw-operator="frame">anatomy</a>.</li>
+                        <li data-spw-liminality="threshold">Read a component by its slots, then change one behavior, on <a href="/design/components/playground/#component-anatomy-slots" data-spw-operator="frame">anatomy</a>.</li>
                         <li data-spw-liminality="middle">Lay the line out on <a href="https://factshift.center/" data-spw-operator="concept-edge">factshift.center</a>.</li>
                         <li data-spw-liminality="middle">Change one slot on <a href="https://spw.quest/" data-spw-operator="frame">spw.quest</a>.</li>
                         <li data-spw-liminality="return">Carry a chapter on <a href="https://lore.land/" data-spw-operator="concept-edge">lore.land</a>, or scope a lane below.</li>
@@ -381,79 +390,167 @@
                 aria-labelledby="compose-a-bundle-title">
                 <header class="frame-heading" data-spw-slot="header">
                     <a class="frame-sigil" href="#compose-a-bundle" data-spw-operator="integration" data-spw-sigil="^bundle">^bundle</a>
-                    <h2 id="compose-a-bundle-title">Compose a bundle</h2>
+                    <h2 id="compose-a-bundle-title">Shop the studio</h2>
                 </header>
                 <p id="services-bundle-lede" data-spw-textual-role="lede" data-spw-copy-unit="services.bundle.lede" data-spw-semantic-expression="services[bundle]{art, page, software}(person)<ladder>">
-                    One person, several hands. I make art and illustration, design logos and pages, build websites, and write software. Start small — a lunch, a fix, a page check — or pick the skills you want in one engagement. The range comes from the <a href="#pricing">pricing ladder</a>, and anything the ladder does not price says so.
-                </p>
-                <p data-spw-textual-role="note" data-spw-semantic-expression="services[bundle]{record ~> since}">
-                    I also make videos, curate content, run digital media marketing, and moderate Discord servers, and a team I work with tests releases across real devices. The software has shipped to production in real time since 2013. Project Lead The Way in 2010, freshman year of high school, was the start of that career, and I joined the speech team the same year; the longer record is on <a href="/about/work/#resume-practices">About</a>.
+                    Pick a starting project or <a href="#shop-items">shop by item</a>. Combine projects, then adjust the quantities in your cart. Prices are estimates in USD. I’ll confirm scope, timing and the deposit before work starts.
                 </p>
                 <div class="bundle-composer" data-bundle-composer data-spw-touch="tap" data-spw-role="vessel" data-spw-form="brace">
-                    <div class="bundle-composer__lanes">
-                        <fieldset class="bundle-lane" data-lane="small">
+                    <div class="shop-gallery" id="shop-gallery" aria-labelledby="shop-gallery-title">
+                        <header><h3 id="shop-gallery-title">Start with a project</h3>
+                            <a class="shop-jump" href="#bundle-summary">Cart <span data-cart-count>0</span> ↗</a>
+                        </header>
+                        <noscript>Use the item prices below to make a list and <a href="/contact/#fastest-routes">send it for a quote</a>. Enable JavaScript for a running total.</noscript>
+                        <div class="shop-shelf">
+                            <article data-spw-operator="action" data-spw-form="brace" data-spw-concept="page-craft" data-spw-semantic-expression="bundle[web]{ page_check; fix }&lt;cart&gt;">
+                                <img src="/public/images/assets/cutouts/cutout-making-stuff-display.webp" alt="" loading="lazy" decoding="async" width="188" height="138">
+                                <div><small>!web[01]</small><h4>Fix a page</h4><p>One page check and one repair.</p><code class="shop-card-expr">bundle[web]{ page_check; fix }&lt;cart&gt;</code></div>
+                                <button type="button" data-cart-add="page-check,fix" aria-label="Add Fix a page to cart" hidden>+ Add <strong></strong></button>
+                            </article>
+                            <article data-spw-operator="value" data-spw-form="angle" data-spw-semantic-expression="bundle[media]{ clip, caption:2, preview }&lt;cart&gt;">
+                                <img src="/public/images/assets/cutouts/cutout-horn-display.webp" alt="" loading="lazy" decoding="async" width="188" height="138">
+                                <div><small>*media[02]</small><h4>Revisit a clip</h4><p>One short cut, two captions and a preview image.</p><code class="shop-card-expr">bundle[media]{ clip, caption:2, preview }&lt;cart&gt;</code></div>
+                                <button type="button" data-cart-add="clip,caption:2,preview" aria-label="Add Revisit a clip to cart" hidden>+ Add <strong></strong></button>
+                            </article>
+                            <article data-spw-operator="integration" data-spw-form="brace" data-spw-concept="page-craft" data-spw-semantic-expression="bundle[team]{ page_check; handoff }&lt;cart&gt;">
+                                <img src="/public/images/assets/cutouts/cutout-feedback-display.webp" alt="" loading="lazy" decoding="async" width="188" height="138">
+                                <div><small>^team[03]</small><h4>Hand off a site</h4><p>Check one page and record a guided walkthrough.</p><code class="shop-card-expr">bundle[team]{ page_check; handoff }&lt;cart&gt;</code></div>
+                                <button type="button" data-cart-add="page-check,handoff" aria-label="Add Hand off a site to cart" hidden>+ Add <strong></strong></button>
+                            </article>
+                            <article data-spw-operator="wonder" data-spw-form="square" data-spw-concept="calibration" data-spw-semantic-expression="bundle[software]{ ai_check; half_hour }&lt;cart&gt;">
+                                <img src="/public/images/assets/cutouts/cutout-practice-display.webp" alt="" loading="lazy" decoding="async" width="188" height="138">
+                                <div><small>?software[04]</small><h4>Check an AI draft</h4><p>Review three examples and discuss the results for half an hour.</p><code class="shop-card-expr">bundle[software]{ ai_check; half_hour }&lt;cart&gt;</code></div>
+                                <button type="button" data-cart-add="ai-check,half-hour" aria-label="Add Check an AI draft to cart" hidden>+ Add <strong></strong></button>
+                            </article>
+                            <article data-spw-operator="concept" data-spw-form="angle" data-spw-semantic-expression="bundle[publishing]{ epub, share_images }&lt;cart&gt;">
+                                <img src="/public/images/assets/cutouts/cutout-read-some-display.webp" alt="" loading="lazy" decoding="async" width="188" height="138">
+                                <div><small>&lt;publishing&gt;[05]</small><h4>Publish a sample</h4><p>Format an EPUB and make a set of three share images.</p><code class="shop-card-expr">bundle[publishing]{ epub, share_images }&lt;cart&gt;</code></div>
+                                <button type="button" data-cart-add="epub,share-images" aria-label="Add Publish a sample to cart" hidden>+ Add <strong></strong></button>
+                            </article>
+                            <article data-spw-operator="perspective" data-spw-form="circle" data-spw-concept="studio-offer" data-spw-semantic-expression="bundle[launch]{ single_page, signup, share_images }&lt;cart&gt;">
+                                <img src="/public/images/assets/cutouts/cutout-web-apis-display.webp" alt="" loading="lazy" decoding="async" width="188" height="138">
+                                <div><small>@launch[06]</small><h4>Promote an offer</h4><p>A new page on your site, a signup form and three share images.</p><code class="shop-card-expr">bundle[launch]{ single_page, signup, share_images }&lt;cart&gt;</code></div>
+                                <button type="button" data-cart-add="single-page,signup,share-images" aria-label="Add Promote an offer to cart" hidden>+ Add <strong></strong></button>
+                            </article>
+                        </div>
+                        <p class="shop-next"><a href="/shop/">Open full gallery shop ↗</a> · <a href="#shop-items">Browse individual items ↓</a> · <a href="#pricing">Full rates</a> · <a href="/topics/#microeconomics">Price an afternoon</a> · <a href="/about/work/#resume-practices">Explore my work</a></p>
+                    </div>
+                    <div class="bundle-composer__lanes" id="shop-items">
+                        <h3>Shop by item</h3>
+                        <div class="shop-tools" hidden>
+                            <label>Find an item<input type="search" placeholder="Try caption or logo"></label>
+                            <label>Category<select><option value="">All items</option></select></label>
+                            <a href="#bundle-summary">View cart (<span data-cart-count>0</span>)</a>
+                        </div>
+                        <p data-shop-empty hidden>No matching items. Try another category or a shorter search.</p>
+                        <fieldset class="bundle-lane" data-lane="small" data-spw-operator="action">
                             <legend>Small jobs</legend>
-                            <p class="bundle-lane__note">Priced so a small ask never has to wait for a proposal. Set a count where it helps.</p>
+                            <p class="bundle-lane__note">Choose a quantity to estimate the cost of a small job.</p>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="lunch" data-lane="small" data-label="Signal boost" data-min="25" data-max="25"> <span>Signal boost</span> <small>$25 · a quick question answered, or a slice of model compute</small></label>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="fix" data-lane="small" data-label="One fix" data-min="75" data-max="75" data-each="fix"> <span>One fix</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="fix" min="1" max="12" value="1" inputmode="numeric" aria-label="How many: One fix"> <small>$75 each · one bug, layout, or copy change, shipped</small></label>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="half-hour" data-lane="small" data-label="Half hour" data-min="120" data-max="120" data-each="session"> <span>Half hour</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="half-hour" min="1" max="8" value="1" inputmode="numeric" aria-label="How many: Half hour"> <small>$120 each · a call or pairing session, with notes</small></label>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="page-check" data-lane="small" data-label="Page check" data-min="150" data-max="150" data-each="page"> <span>Page check</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="page-check" min="1" max="10" value="1" inputmode="numeric" aria-label="How many: Page check"> <small>$150 each · accessibility, phone, and speed read of one page, with fixes listed</small></label>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="hour-block" data-lane="small" data-label="Hour block" data-min="1000" data-max="1000"> <span>Hour block</span> <small>$1,000 · five hours, used across a month</small></label>
                         </fieldset>
-                        <fieldset class="bundle-lane" data-lane="art">
+                        <fieldset class="bundle-lane" data-lane="art" data-spw-operator="value">
                             <legend>Art &amp; illustration</legend>
-                            <label class="bundle-skill"><input type="checkbox" name="skill" value="plate" data-lane="art" data-label="Plate" data-min="250" data-max="250"> <span>Plate</span> <small>$250 · one illustration, one close</small></label>
-                            <label class="bundle-skill"><input type="checkbox" name="skill" value="cover" data-lane="art" data-label="Illustrated cover" data-min="1200" data-max="1200"> <span>Illustrated cover</span> <small>$1,200 · genre-aware image and type</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="epub" data-lane="art" data-label="Ebook formatting" data-min="600" data-max="600"> <span>Ebook formatting</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="epub" min="1" max="4" value="1" inputmode="numeric" aria-label="Quantity for Ebook formatting"> <small>$600 each · one reflowable EPUB from a finished manuscript</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="plate" data-lane="art" data-label="Plate" data-min="250" data-max="250"> <span>Plate</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="plate" min="1" max="12" value="1" inputmode="numeric" aria-label="Quantity for Plate"> <small>$250 · one illustration, one close</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="cover" data-lane="art" data-label="Illustrated cover" data-min="1200" data-max="1200"> <span>Illustrated cover</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="cover" min="1" max="6" value="1" inputmode="numeric" aria-label="Quantity for Illustrated cover"> <small>$1,200 · genre-aware image and type</small></label>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="logo" data-lane="art" data-label="Logo design" data-quoted="true"> <span>Logo design</span> <small>quoted · mark, lockup, and a use sheet</small></label>
-                            <label class="bundle-skill"><input type="checkbox" name="skill" value="doodle" data-lane="art" data-label="Concept doodle" data-quoted="true"> <span>Concept doodle</span> <small>quoted · a sketch of your idea; can become a <a href="/design/folios/#collect-a-folio">laminated folio</a> ordered by its ecosystem role or painted onto an existing one</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="doodle" data-lane="art" data-label="Concept doodle" data-quoted="true"> <span>Concept doodle</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="doodle" min="1" max="12" value="1" inputmode="numeric" aria-label="Quantity for Concept doodle"> <small>quoted · a sketch of your idea; can become a <a href="/design/folios/#collect-a-folio">laminated folio</a> ordered by its ecosystem role or painted onto an existing one</small></label>
                         </fieldset>
-                        <fieldset class="bundle-lane" data-lane="design">
+                        <fieldset class="bundle-lane" data-lane="design" data-spw-operator="frame">
                             <legend>Design &amp; websites</legend>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="chapter" data-lane="design" data-label="Further chapter" data-min="800" data-max="800"> <span>Further chapter</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="chapter" min="1" max="10" value="1" inputmode="numeric" aria-label="Quantity for Further chapter"> <small>$800 each · one chapter added to an existing series home</small></label>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="scope-note" data-lane="design" data-label="Scope note" data-min="500" data-max="500"> <span>Scope note</span> <small>$500 · recommendation, risks, next move</small></label>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="taste-pass" data-lane="design" data-label="Taste pass" data-min="500" data-max="500"> <span>Taste pass</span> <small>$500 · a page or flow read by the network</small></label>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="interactive-cover" data-lane="design" data-label="Interactive cover page" data-min="1500" data-max="1500"> <span>Interactive cover page</span> <small>$1,500 · a small hosted page with motion or touch</small></label>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="author-site" data-lane="design" data-label="Author site" data-min="2500" data-max="2500"> <span>Author site</span> <small>$2,500 · portfolio or launch surface</small></label>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="repair-pass" data-lane="design" data-label="Launch / repair pass" data-min="5000" data-max="5000" data-open="true"> <span>Launch / repair pass</span> <small>$5,000+ · stabilize a site or product surface</small></label>
-                            <label class="bundle-skill"><input type="checkbox" name="skill" value="business-site" data-lane="design" data-label="Durable business site" data-min="8000" data-max="8000" data-open="true"> <span>Durable business site</span> <small>$8,000+ · routes, copy, components, handoff</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="business-site" data-lane="design" data-label="Durable business site" data-min="8000" data-max="8000" data-open="true"> <span>Durable business site</span> <small>$8,000+ · routes, copy, components, and a handoff a teammate and an agent can both read</small></label>
                             <p class="bundle-lane__note">Add to a site</p>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="single-page" data-lane="design" data-label="Single page" data-min="900" data-max="900" data-each="page"> <span>Single page</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="single-page" min="1" max="6" value="1" inputmode="numeric" aria-label="How many: Single page"> <small>$900 each · one new page in an existing site, one close</small></label>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="extra-page" data-lane="design" data-label="Extra page" data-min="600" data-max="600" data-each="page"> <span>Extra page</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="extra-page" min="1" max="10" value="1" inputmode="numeric" aria-label="How many: Extra page"> <small>$600 each · another page inside a site you are commissioning</small></label>
-                            <label class="bundle-skill"><input type="checkbox" name="skill" value="signup" data-lane="design" data-label="Newsletter or signup" data-min="400" data-max="400"> <span>Newsletter or signup</span> <small>$400 · a form wired to the list you already use</small></label>
-                            <label class="bundle-skill"><input type="checkbox" name="skill" value="share-images" data-lane="design" data-label="Share image set" data-min="300" data-max="300"> <span>Share image set</span> <small>$300 · the preview images links show when they travel</small></label>
-                            <label class="bundle-skill"><input type="checkbox" name="skill" value="search" data-lane="design" data-label="Site search" data-min="800" data-max="800"> <span>Site search</span> <small>$800 · search that works without a service behind it</small></label>
-                            <label class="bundle-skill"><input type="checkbox" name="skill" value="handoff" data-lane="design" data-label="Handoff walkthrough" data-min="400" data-max="400"> <span>Handoff walkthrough</span> <small>$400 · a written guide and a recorded tour of the source</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="signup" data-lane="design" data-label="Newsletter or signup" data-min="325" data-max="325"> <span>Newsletter or signup</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="signup" min="1" max="5" value="1" inputmode="numeric" aria-label="Quantity for Newsletter or signup"> <small>$325 · a form wired to the list you already use</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="share-images" data-lane="design" data-label="Share image set" data-min="225" data-max="225"> <span>Share image set</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="share-images" min="1" max="10" value="1" inputmode="numeric" aria-label="Quantity for Share image set"> <small>$225 · three preview images for sharing a link</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="search" data-lane="design" data-label="Site search" data-min="750" data-max="750"> <span>Site search</span> <small>$750 · search that works without a service behind it</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="handoff" data-lane="design" data-label="Handoff walkthrough" data-min="350" data-max="350"> <span>Handoff walkthrough</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="handoff" min="1" max="6" value="1" inputmode="numeric" aria-label="Quantity for Handoff walkthrough"> <small>$350 · a written guide, a recorded tour, and a short note an agent can read</small></label>
                         </fieldset>
-                        <fieldset class="bundle-lane" data-lane="engineering">
+                        <fieldset class="bundle-lane" data-lane="engineering" data-spw-operator="wonder">
                             <legend>Software &amp; advisory</legend>
-                            <label class="bundle-skill"><input type="checkbox" name="skill" value="diagnostic" data-lane="engineering" data-label="Diagnostic session + memo" data-min="750" data-max="750"> <span>Diagnostic session + memo</span> <small>$750 · call plus a written memo</small></label>
-                            <label class="bundle-skill"><input type="checkbox" name="skill" value="micro-sprint" data-lane="engineering" data-label="One-close micro-sprint" data-min="1000" data-max="2400"> <span>One-close micro-sprint</span> <small>$1,000–$2,400 · one feature, harness, or card studio in one 13th/26th close</small></label>
-                            <label class="bundle-skill"><input type="checkbox" name="skill" value="arch-memo" data-lane="engineering" data-label="Architecture memo" data-min="5000" data-max="12000"> <span>Architecture memo</span> <small>$5,000–$12,000 · codebase review and sequence</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="ai-check" data-lane="engineering" data-label="AI output review" data-min="300" data-max="300"> <span>AI output review</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="ai-check" min="1" max="6" value="1" inputmode="numeric" aria-label="Quantity for AI output review"> <small>$300 each · three redacted examples and a checklist for human review</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="diagnostic" data-lane="engineering" data-label="Diagnostic session + memo" data-min="750" data-max="750"> <span>Diagnostic session + memo</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="diagnostic" min="1" max="4" value="1" inputmode="numeric" aria-label="Quantity for Diagnostic session + memo"> <small>$750 · a call plus a memo a team or a seminar can cite</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="micro-sprint" data-lane="engineering" data-label="One-close micro-sprint" data-min="1000" data-max="2400"> <span>One-close micro-sprint</span> <small>$1,000–$2,400 · one verified feature or harness in one close, including when generation outruns the tests</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="arch-memo" data-lane="engineering" data-label="Architecture memo" data-min="5000" data-max="12000"> <span>Architecture memo</span> <small>$5,000–$12,000 · a codebase reading a team or a seminar can assign</small></label>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="app-sprint" data-lane="engineering" data-label="Application sprint" data-min="12000" data-max="12000" data-open="true"> <span>Application sprint</span> <small>$12,000+ · workflow, internal tool, or product UI</small></label>
-                            <label class="bundle-skill"><input type="checkbox" name="skill" value="retainer" data-lane="engineering" data-label="Advisory retainer" data-min="4000" data-max="8000" data-unit="mo"> <span>Advisory retainer</span> <small>$4,000–$8,000/mo · weekly advisory and decision support</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="light-retainer" data-lane="engineering" data-label="Light retainer" data-min="1200" data-max="1200" data-unit="mo"> <span>Light retainer</span> <small>$1,200/mo · async review, PR feedback, and one check-in per close</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="core-retainer" data-lane="engineering" data-label="Core retainer" data-min="2500" data-max="2500" data-unit="mo"> <span>Core retainer</span> <small>$2,500/mo · weekly decision support and small targeted fixes</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="retainer" data-lane="engineering" data-label="Embedded advisory" data-min="4500" data-max="8000" data-unit="mo"> <span>Embedded advisory</span> <small>$4,500–$8,000/mo · weekly advisory, diligence, and build oversight</small></label>
                             <p class="bundle-lane__note">Keep a site well</p>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="keep-alive" data-lane="engineering" data-label="Keep-alive" data-min="150" data-max="150" data-unit="mo"> <span>Keep-alive</span> <small>$150/mo · updates, uptime checks, and one fix a month</small></label>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="tending" data-lane="engineering" data-label="Tending" data-min="600" data-max="600" data-unit="mo"> <span>Tending</span> <small>$600/mo · up to four hours of changes a month</small></label>
                         </fieldset>
-                        <fieldset class="bundle-lane" data-lane="qa">
+                        <fieldset class="bundle-lane" data-lane="qa" data-spw-operator="normalize">
                             <legend>QA across devices</legend>
-                            <label class="bundle-skill"><input type="checkbox" name="skill" value="qa-pass" data-lane="qa" data-label="QA pass" data-min="2500" data-max="6000"> <span>QA pass</span> <small>$2,500–$6,000 · a team tests the release on real phones, tablets, and desktops; accessibility and launch readiness</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="qa-pass" data-lane="qa" data-label="QA pass" data-min="2500" data-max="6000"> <span>QA pass</span> <small>$2,500–$6,000 · a team tests the release on real devices; also the pass when generation outruns the harness</small></label>
                         </fieldset>
-                        <fieldset class="bundle-lane" data-lane="media">
+                        <fieldset class="bundle-lane" data-lane="media" data-spw-operator="potential">
                             <legend>Video, community &amp; media</legend>
-                            <label class="bundle-skill"><input type="checkbox" name="skill" value="video" data-lane="media" data-label="Video" data-quoted="true"> <span>Video</span> <small>quoted · short-form or explainer, from outline to cut</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="caption" data-lane="media" data-label="Post caption" data-min="45" data-max="45"> <span>Post caption</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="caption" min="1" max="20" value="1" inputmode="numeric" aria-label="Quantity for Post caption"> <small>$45 each · one caption up to 100 words from a supplied draft or clip</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="preview" data-lane="media" data-label="Preview image" data-min="95" data-max="95"> <span>Preview image</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="preview" min="1" max="12" value="1" inputmode="numeric" aria-label="Quantity for Preview image"> <small>$95 each · one crop and title treatment using supplied art</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="clip" data-lane="media" data-label="Short edit" data-min="175" data-max="175"> <span>Short edit</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="clip" min="1" max="12" value="1" inputmode="numeric" aria-label="Quantity for Short edit"> <small>$175 each · one cut up to 30 seconds from a supplied clip, one revision</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="cue-sheet" data-lane="media" data-label="Live cue sheet" data-min="125" data-max="125"> <span>Live cue sheet</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="cue-sheet" min="1" max="8" value="1" inputmode="numeric" aria-label="Quantity for Live cue sheet"> <small>$125 each · a one-page running order for one live session</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="video" data-lane="media" data-label="Video" data-quoted="true"> <span>Video</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="video" min="1" max="8" value="1" inputmode="numeric" aria-label="Quantity for Video"> <small>quoted · short-form or explainer, from outline to cut</small></label>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="discord" data-lane="media" data-label="Discord moderation" data-quoted="true"> <span>Discord moderation</span> <small>quoted · monthly; rules, roles, and a calm room</small></label>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="curation" data-lane="media" data-label="Content curation" data-quoted="true"> <span>Content curation</span> <small>quoted · a shelf, a series, or a feed kept in order</small></label>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="media-marketing" data-lane="media" data-label="Digital media marketing" data-quoted="true"> <span>Digital media marketing</span> <small>quoted · calendar, campaign, and receipts</small></label>
                         </fieldset>
-                        <fieldset class="bundle-lane" data-lane="ecosystem">
+                        <fieldset class="bundle-lane" data-lane="ecosystem" data-spw-operator="integration">
                             <legend>Ecosystem</legend>
-                            <label class="bundle-skill"><input type="checkbox" name="skill" value="intro-card" data-lane="ecosystem" data-label="Curated intro card" data-min="100" data-max="250"> <span>Curated intro card</span> <small>$100–$250 · a handoff with context</small></label>
+                            <label class="bundle-skill"><input type="checkbox" name="skill" value="intro-card" data-lane="ecosystem" data-label="Curated intro card" data-min="100" data-max="250"> <span>Curated intro card</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="intro-card" min="1" max="6" value="1" inputmode="numeric" aria-label="Quantity for Curated intro card"> <small>$100–$250 · a handoff with context</small></label>
                             <label class="bundle-skill"><input type="checkbox" name="skill" value="routing" data-lane="ecosystem" data-label="Project routing" data-min="500" data-max="500"> <span>Project routing</span> <small>$500 · a shortlist and a recommendation</small></label>
                         </fieldset>
                     </div>
-                    <div class="bundle-composer__readout" data-bundle-readout aria-live="polite">
-                        <p class="bundle-composer__name" data-bundle-name>Pick skills to compose a bundle</p>
-                        <p class="bundle-composer__range"><span data-bundle-count>0</span> chosen · <span data-bundle-range>the range appears here</span></p>
+                    <div class="bundle-composer__readout" id="bundle-summary" data-bundle-readout data-spw-operator="integration" data-spw-form="brace" data-spw-state-contract="empty:forming:composed" tabindex="-1">
+                        <header><h3>Your cart</h3><span class="shop-state-pill" data-cart-state-pill>.empty</span><a href="#shop-gallery">Shop ↑</a></header>
+                        <p class="bundle-composer__name" data-bundle-name>Your cart is empty</p>
+                        <p class="bundle-composer__range" role="status"><span data-bundle-count>0</span> <span data-cart-unit>units</span> · <span data-bundle-range>Choose a project or an item</span></p>
+                        <ul class="shop-lines" aria-label="Cart items"></ul>
+                        <p class="shop-note">Copy the estimate and send it with your deadline. Monthly costs are separate. I’ll price any custom items in my reply.</p>
+                        <small class="shop-storage" role="status"></small>
+                        <p class="shop-discovery" data-cart-discovery></p>
+                        <div class="bundle-composer__actions frame-operators" aria-label="Take the bundle with you">
+                            <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-action="copy" data-spw-operator="wonder">? copy estimate</button>
+                            <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-action="download" data-spw-operator="value">*download_txt</button>
+                            <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-action="share" data-spw-operator="concept-edge">&gt;copy_link</button>
+                            <a class="spw-chip" data-spw-handle="true" href="/contact/#fastest-routes" data-spw-operator="perspective" data-spw-action="enter">@request_quote</a>
+                            <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-action="clear" data-spw-operator="action">!clear[cart]</button>
+                        </div>
+                        <details><summary>More bundles to add</summary>
+                        <div class="bundle-composer__presets" aria-labelledby="bundle-presets-title">
+                            <p class="bundle-composer__presets-title" id="bundle-presets-title">Add these items to the cart</p>
+                            <div class="bundle-composer__preset-group frame-operators" role="group" aria-label="Small">
+                                <span class="bundle-composer__preset-scale">.small</span>
+                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="fix:3,page-check" data-spw-operator="potential" title="Three fixes and a page check">~tune_up</button>
+                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="half-hour,page-check:2" data-spw-operator="potential" title="A half-hour call and two page checks">~second_look</button>
+                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="keep-alive" data-spw-operator="potential" title="A monthly keep-alive for a site that already works">~keep_it_running</button>
+                            </div>
+                            <div class="bundle-composer__preset-group frame-operators" role="group" aria-label="Site">
+                                <span class="bundle-composer__preset-scale">#&gt;site</span>
+                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="author-site,extra-page:2,share-images,handoff" data-spw-operator="potential" title="An author site with two extra pages, share images, and a handoff">~first_site</button>
+                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="cover,author-site,share-images,qa-pass" data-spw-operator="potential" title="A cover, an author site, share images, and a QA pass">~author_launch</button>
+                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="logo,business-site,signup,handoff,tending" data-spw-operator="potential" title="A logo, a business site, a signup form, a handoff, and monthly tending">~studio_launch</button>
+                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="doodle,plate,video" data-spw-operator="potential" title="A concept doodle, a plate, and a video">~illustrated_idea</button>
+                            </div>
+                            <div class="bundle-composer__preset-group frame-operators" role="group" aria-label="System">
+                                <span class="bundle-composer__preset-scale">^system</span>
+                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="diagnostic,hour-block" data-spw-operator="potential" title="A diagnostic memo, then five hours to act on it">~diagnose_then_build</button>
+                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="repair-pass,arch-memo,retainer" data-spw-operator="potential" title="A repair pass, an architecture memo, and a retainer">~stabilize_and_advise</button>
+                            </div>
+                        </div>
+                        </details>
+                        <details><summary>Spw, timing and discounts</summary>
                         <p class="bundle-composer__rhythm" data-bundle-rhythm hidden></p>
                         <div class="bundle-composer__rhythm-mutate frame-operators" data-bundle-rhythm-mutate aria-label="Read the month another way" hidden>
                             <button type="button" class="spw-chip" data-spw-handle="true" data-rhythm-mutate="rotate" data-spw-operator="potential">~rotate</button>
@@ -461,36 +558,9 @@
                             <button type="button" class="spw-chip" data-spw-handle="true" data-rhythm-mutate="ground" data-spw-operator="ground" hidden>.ground</button>
                         </div>
                         <code class="bundle-composer__expression" data-bundle-expression>^bundle[]{}</code>
-                        <pre class="bundle-composer__block" data-bundle-block aria-label="bundle as Spw"></pre>
-                        <div class="bundle-composer__presets" aria-labelledby="bundle-presets-title">
-                            <p class="bundle-composer__presets-title" id="bundle-presets-title">Start from a bundle, then change anything</p>
-                            <div class="bundle-composer__preset-group frame-operators" role="group" aria-label="Small">
-                                <span class="bundle-composer__preset-scale">.small</span>
-                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="fix:3,page-check" data-spw-operator="potential" aria-pressed="false" title="Three fixes and a page check">~tune_up</button>
-                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="half-hour,page-check:2" data-spw-operator="potential" aria-pressed="false" title="A half-hour call and two page checks">~second_look</button>
-                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="keep-alive" data-spw-operator="potential" aria-pressed="false" title="A monthly keep-alive for a site that already works">~keep_it_running</button>
-                            </div>
-                            <div class="bundle-composer__preset-group frame-operators" role="group" aria-label="Site">
-                                <span class="bundle-composer__preset-scale">#&gt;site</span>
-                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="author-site,extra-page:2,share-images,handoff" data-spw-operator="potential" aria-pressed="false" title="An author site with two extra pages, share images, and a handoff">~first_site</button>
-                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="cover,author-site,share-images,qa-pass" data-spw-operator="potential" aria-pressed="false" title="A cover, an author site, share images, and a QA pass">~author_launch</button>
-                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="logo,business-site,signup,handoff,tending" data-spw-operator="potential" aria-pressed="false" title="A logo, a business site, a signup form, a handoff, and monthly tending">~studio_launch</button>
-                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="doodle,plate,video" data-spw-operator="potential" aria-pressed="false" title="A concept doodle, a plate, and a video">~illustrated_idea</button>
-                            </div>
-                            <div class="bundle-composer__preset-group frame-operators" role="group" aria-label="System">
-                                <span class="bundle-composer__preset-scale">^system</span>
-                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="diagnostic,hour-block" data-spw-operator="potential" aria-pressed="false" title="A diagnostic memo, then five hours to act on it">~diagnose_then_build</button>
-                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="repair-pass,arch-memo,retainer" data-spw-operator="potential" aria-pressed="false" title="A repair pass, an architecture memo, and a retainer">~stabilize_and_advise</button>
-                            </div>
-                        </div>
-                        <div class="bundle-composer__actions frame-operators" aria-label="Take the bundle with you">
-                            <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-action="copy" data-spw-operator="wonder">? copy bundle</button>
-                            <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-action="download" data-spw-operator="value">*download .txt</button>
-                            <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-action="share" data-spw-operator="concept-edge">&gt;copy link</button>
-                            <a class="spw-chip" data-spw-handle="true" href="/contact/" data-spw-operator="perspective" data-spw-action="enter">@send it</a>
-                            <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-action="clear" data-spw-operator="action">!clear</button>
-                        </div>
-                        <p data-spw-textual-role="note">The block above is Spw: paste it into <a href="/contact/">contact</a> or the chat we share and I reply with a scoped proposal. Quoted lines get their number in that reply; the <a href="#configure">field below</a> can still tune the lane.</p>
+                        <small class="shop-shape-cue" data-bundle-shape hidden></small>
+                        <pre class="bundle-composer__block spw-source" data-bundle-block aria-label="bundle as Spw"></pre>
+                        </details>
                     </div>
                 </div>
             </section>
@@ -542,7 +612,7 @@
                     <a class="frame-sigil" href="#pricing" data-spw-operator="substrate" data-spw-sigil="$pricing">$pricing</a>
                     <h2>Pricing</h2>
                 </header>
-                <p data-spw-textual-role="note">Start with the smallest thing you can hold. If you opened <a href="https://factshift.center">factshift.center</a> with a thought in progress and a real budget, match that thought to a concrete rung below—not as charity, but as investment in pre-built software engineering, technical-proficiency equity, and accessible learning infrastructure that cannot be built in hindsight. A Scope Card or grounded teardown runs on a visible sliding band (<strong>$250 Indie · $500 Studio · $750 Org</strong>), ships in 48–72 hours with a proof card or patch note, and credits 100% toward a sprint started within 30 days. Larger builds break cleanly across <strong>13th and 26th release closes</strong> with explicit stop points, so no one has to fund an oversized retainer just to test fit. Tune a lane in <a href="#configure">Configure</a> if you want a finer grain than this list.</p>
+                <p data-spw-textual-role="note">Start with the smallest deliverable you can hold. A Scope Card or teardown uses a visible sliding band (<strong>$250 Indie · $500 Studio · $750 Org</strong>), ships in 48–72 hours with a proof card or patch note, and credits 100% toward a sprint started within 30 days. Larger builds break across the <strong>13th and 26th release closes</strong> with clear stop points—no oversized retainer required to test fit. Use <a href="#configure">Configure</a> if you want to tune a lane beyond this list.</p>
 
                 <div class="frame-grid">
                     <div class="spw-panel" data-spw-brace="objective" data-spw-kind="panel" data-spw-role="reference" data-spw-context="routing" data-spw-category-family="specimen" data-spw-seed="page_services_services__panel_tier_creator">
@@ -550,9 +620,9 @@
                         <p>Sliding by capacity ($250 Indie · $500 Studio · $750 Org). Leave with a concrete artifact; 100% credited if upgraded within 30 days.</p>
                         <ul class="frame-list">
                             <li><strong>$250 Indie Teardown / Proof Card</strong> — screenshot-ready claim, flow review, or small runnable patch.</li>
-                            <li><strong>$500 Studio Scope Note</strong> — prioritized risk map, architecture note, and recommended next close.</li>
+                            <li><strong>$500 Studio Scope Note</strong> — prioritized risk map, architecture note, and the next close, short enough for a team to assign.</li>
                             <li id="taste-pass"><strong>$500 Taste pass</strong> — a page or a flow, read by people in the growing network when they have the initiative and capacity; you get one short note, not a committee report. One close. <a href="/services/ecosystem/#taste">How the network reads →</a></li>
-                            <li><strong>$750 Org Diagnostic + Memo</strong> — recorded call plus codebase or system memo ready for stakeholders.</li>
+                            <li id="diagnostic-memo"><strong>$750 Org Diagnostic + Memo</strong> — recorded call plus a memo a team or a seminar can cite.</li>
                         </ul>
                         <p data-spw-textual-role="note"><a href="#render-queue">Open the render queue →</a></p>
                     </div>
@@ -562,12 +632,14 @@
                         <p>For indie authors, illustrators, filmmakers, and independent makers. Priced per deliverable and split cleanly across closes so work does not stall behind one big invoice.</p>
                         <ul class="frame-list">
                             <li><strong>$250 Plate</strong> — one illustration, one close. Add-on, not a lane of its own.</li>
-                            <li><strong>$600 Ebook formatting / Extra page</strong> — clean EPUB reading order or one public chapter page. One close.</li>
+                            <li><strong>$600 Ebook formatting</strong> — clean EPUB reading order. One close.</li>
+                            <li><strong>$600 Extra page</strong> — another page inside a site already being commissioned. One close.</li>
+                            <li><strong>$800 Further chapter</strong> — one public chapter on a home that already exists. One close.</li>
                             <li><strong>$1,200 Illustrated cover</strong> — genre-aware image and type. One to two closes.</li>
                             <li><strong>$1,500 Interactive cover page</strong> — small hosted page with motion, canvas, or card export. One close.</li>
                             <li id="author-site"><strong>$2,500 Starter author site</strong> — static portfolio, catalog, or launch surface. Two closes.</li>
                             <li><strong>$4,000 Series opening</strong> — home, three chapters, one share image. Two closes. <a href="/services/creator/#series-home">Composition →</a></li>
-                            <li><strong>$12,000 Series home</strong> — opening plus ten further chapters and a reading path. Billed per close across a season.</li>
+                            <li><strong>$12,000 Series home</strong> — opening plus ten further chapters at $800, and a reading path. Billed per close across a season.</li>
                         </ul>
                         <p data-spw-textual-role="note"><a href="/services/creator/">Creator details →</a></p>
                     </div>
@@ -576,11 +648,11 @@
                         <h3><span class="spec-pill" data-cluster="tier">Systems Sprint</span> $1,000–$12,000+</h3>
                         <p>Outcome sprints priced on delivered capability and verification rather than manual typing hours. Available with per-close milestones.</p>
                         <ul class="frame-list">
-                            <li><strong>$1,000–$2,400 One-Close Micro-Sprint</strong> — one verified feature, interactive tool, worker endpoint, or test/lint harness landed on the 13th or 26th (split across two closes if needed).</li>
-                            <li><strong>$2,500–$6,000 QA &amp; Harness pass</strong> — device release testing, accessibility audit, and automated contract checks.</li>
+                            <li><strong>$1,000–$2,400 One-Close Micro-Sprint</strong> — one verified feature, interactive tool, worker endpoint, or test harness on the 13th or 26th. The close for a change that generation shipped ahead of the tests.</li>
+                            <li><strong>$2,500–$6,000 QA &amp; Harness pass</strong> — device release testing, accessibility, and contract checks. A team without a QA seat, or a release where generation moved faster than the harness.</li>
                             <li><strong>$5,000+ Launch / repair pass</strong> — stabilize an existing site, worker layer, or product surface.</li>
-                            <li><strong>$8,000+ Durable business site</strong> — structured routes, copy, components, and clean handoff.</li>
-                            <li><strong>$12,000+ Application sprint</strong> — custom workflow, internal tool, or full product UI.</li>
+                            <li><strong>$8,000+ Durable business site</strong> — structured routes, copy, components, and a handoff a new teammate and an agent can both read.</li>
+                            <li><strong>$12,000+ Application sprint</strong> — a custom workflow, internal tool, or product UI, left where the team already works.</li>
                         </ul>
                         <p data-spw-textual-role="note"><a href="/services/systems/">Systems details →</a></p>
                     </div>
@@ -592,7 +664,8 @@
                             <li><strong>$1,200/mo Light Retainer</strong> — async review, PR/architecture feedback, and one focused check-in per close.</li>
                             <li><strong>$2,500/mo Core Retainer</strong> — weekly decision support, written follow-ups, and small targeted fixes.</li>
                             <li><strong>$4,500–$8,000/mo Embedded Advisory</strong> — CTO-style guidance, diligence, and active build oversight.</li>
-                            <li><strong>$5,000–$45,000+ Fixed Architecture Scope</strong> — codebase audit, migration sequence, and handoff spec.</li>
+                            <li id="architecture-memo"><strong>$5,000–$12,000 Architecture memo</strong> — review, sequence, and a reading a team or a seminar can assign. <a href="/services/systems/#curricularize">Curricularize the codebase →</a></li>
+                            <li><strong>$5,000–$45,000+ Fixed architecture scope</strong> — audit, migration, and handoff. A memo is the short form; longer scopes stay inside this band.</li>
                         </ul>
                         <p data-spw-textual-role="note"><a href="/services/systems/#staff">Advisory details →</a></p>
                     </div>
@@ -604,36 +677,36 @@
                             <li><strong>Free simple referral</strong> — a direct intro when the fit is obvious.</li>
                             <li><strong>$100–$250 Curated intro card</strong> — a clearer handoff with context.</li>
                             <li><strong>$500 Project routing / shortlist</strong> — a small, practical recommendation set.</li>
-                            <li id="cohort-bundle"><strong>Cohort bundle</strong> — combine pair-programming or authoring-ecosystem routing, shared-cadence setup, and a Scope Card or Taste pass; quote follows group size, cadence, and requested depth.</li>
+                            <li id="cohort-bundle"><strong>Cohort bundle</strong> — a seminar or a working group on a shared cadence: pair-programming or an authoring room, plus a Scope Card or a Taste pass. The <a href="https://github.com/spwashi/spw-workbench">workbench</a> can be the textbook. Quote follows group size, cadence, and depth.</li>
                         </ul>
                         <p data-spw-textual-role="note"><a href="/services/ecosystem/">Ecosystem details →</a> Cohort-shaped bundles are the better fit when the goal is a shared pace rather than ongoing 1:1 mentorship.</p>
                     </div>
 
                     <div class="spw-panel" data-spw-brace="objective" data-spw-kind="panel" data-spw-role="reference" data-spw-context="routing" data-spw-category-family="specimen" data-spw-seed="page_services_services__panel_folio_editions">
-                        <h3><span class="spec-pill" data-cluster="tier">Laminated Folios</span> ordered by ecosystem value</h3>
-                        <p>People can order different laminated folios with respect to what value the piece plays inside the ecosystem: a <strong>Study / Seed folio</strong> as an accessible reading or bookmark token, a <strong>Practice / Scratchpad folio</strong> carrying working squares and collaborators’ marks, a <strong>Studio Prime / Show piece</strong> to anchor a desk or gift, or a <strong>Paired Companion</strong> drawn onto an idea you commission. Because physical inventory and exact scan pairings are still settling, requests start on the Art route and settle in a reply only after I verify which piece is in hand.</p>
-                        <p data-spw-textual-role="note"><a href="/design/folios/#collect-a-folio">Compare ecosystem roles and request a folio →</a></p>
+                        <h3><span class="spec-pill" data-cluster="tier">Laminated Folios</span> by role, priced on the shelf</h3>
+                        <p>A <strong>Study / Seed</strong> is a reading or bookmark sheet. A <strong>Practice / Scratchpad</strong> carries working squares and collaborators’ marks. A <strong>Studio Prime / Show</strong> anchors a desk or a gift. A <strong>Paired Companion</strong> is drawn onto work already in commission. The shelf separates those roles into a working sheet, a print, a show original, and a custom collage. Amounts stay on the shelf. The reply confirms which piece is in hand.</p>
+                        <p data-spw-textual-role="note"><a href="/design/folios/#folio-prices">Sheet, print, and show prices →</a></p>
                     </div>
                 </div>
 
                 <div class="spw-panel" data-spw-brace="subjective" data-spw-kind="panel" data-spw-role="reference" data-spw-context="routing" data-spw-category-family="register" data-spw-seed="page_services_services__panel_role_heuristics">
-                    <h3><span class="spec-pill" data-cluster="heuristics">Four Economies</span> Reasonable alignment across roles</h3>
+                    <h3><span class="spec-pill" data-cluster="heuristics">Four Economies</span> Which lane fits</h3>
                     <div class="spw-reason-strip" aria-label="Economic alignment heuristics">
                         <div>
                             <strong>Software Engineers</strong>
-                            <p>You value verified leverage over typed hours: deterministic lint/contract harnesses, readable specs, edge workers, and keeping public tools open. Start with a <strong>$12–$30/mo Studio Seat</strong> to back shared infrastructure, or book a <strong>$250–$750 Teardown</strong> or <strong>$1,000–$2,400 One-Close Micro-Sprint</strong> when AI velocity creates verification debt.</p>
+                            <p>Verified leverage over typed hours: contract harnesses, readable specs, edge workers, and open tools. Back shared infrastructure with a <strong>$12–$30/mo seat</strong>, or book a <strong>$250–$750 teardown</strong> or <strong>$1,000–$2,400 micro-sprint</strong> when generation runs ahead of the tests.</p>
                         </div>
                         <div>
                             <strong>People Who Lead</strong>
-                            <p>You value lower coordination load and honest risk signaling without taking on a $180k+ full-time hire prematurely. Anchor decisions to the <strong>13th/26th cadence</strong> through <strong>Architecture Memos</strong> or <strong>Light / Core / Embedded Retainers ($1,200–$4,500+/mo)</strong> and sliding Org advisory.</p>
+                            <p>Clear risk signaling without a full-time executive hire. Anchor decisions to the <strong>13th/26th cadence</strong> with an <strong>Architecture Memo</strong> or a <strong>$1,200–$8,000/mo retainer</strong> (Light, Core, or Embedded).</p>
                         </div>
                         <div>
                             <strong>Entrepreneurs</strong>
-                            <p>You value speed-to-signal without locking capital into speculative multi-month proposals. Validate first with a <strong>30-day credited Teardown</strong>, ship a flagship wedge in a <strong>One-Close Micro-Sprint ($1,000–$2,400)</strong>, and pay per close with explicit stop points.</p>
+                            <p>Fast signal without multi-month lock-in. Start with a <strong>30-day credited teardown</strong>, ship one wedge in a <strong>$1,000–$2,400 micro-sprint</strong>, and pay per close with explicit stop points.</p>
                         </div>
                         <div>
                             <strong>Artists</strong>
-                            <p>You value autonomy, tactile craft, and humane pacing without studio gatekeeping. Use <strong>Indie sliding rates ($110–$140/hr or $250 Teardown)</strong>, build modularly by close (<strong>$250 plate</strong> to <strong>$2,500 author home</strong>), share annual model costs through <strong>Studio Seats</strong>, or order <strong>laminated folios</strong> by their ecosystem role.</p>
+                            <p>Autonomy, tactile craft, and humane pacing. Use <strong>Indie sliding rates ($110–$140/hr or $250 teardown)</strong>, build piece by piece (<strong>$250 plate</strong> to <strong>$2,500 author site</strong>), or order <strong>laminated folios</strong> by role.</p>
                         </div>
                     </div>
                 </div>
@@ -654,7 +727,7 @@
                     <h2>Render Queue</h2>
                 </header>
 
-                <p data-spw-textual-role="note">Open a heading with a deposit scoped to real 13th/26th deliverables. Prepaid credits stay attached to your work until they are spent on scoping, research, design, engineering, verification harnesses, frontier-model compute bursts, QA, or handoff.</p>
+                <p data-spw-textual-role="note">A deposit reserves capacity on an upcoming 13th or 26th close. Credits stay attached to your project until spent on scoping, design, engineering, verification, compute bursts, QA, or handoff.</p>
 
                 <div class="frame-grid">
                     <article class="spw-panel" data-spw-kind="panel" data-spw-role="reference">
@@ -697,9 +770,9 @@
                     <h2>Custom &amp; Hybrid Quotes</h2>
                 </header>
                 <p data-spw-textual-role="note">Most real work doesn't fit a pre-priced box. If your project blends a creator need with a systems need, or sits between two tiers, say so.</p>
-                <p>Send a rough sketch — a paragraph is plenty. Include what you're trying to make, what you've tried, and any constraint that matters (<span class="spw-living-term" data-spw-living-term data-spw-concept="budget" data-spw-numericity="rhythm">budget</span>, deadline, team). I'll reply with an honest scope and a <span class="spw-living-term" data-spw-living-term data-spw-concept="pricing-number" data-spw-numericity="allocation">number or range</span> within a few release cycles. If the project is a fit, I usually prefer payment up front or at the start of a phase; that keeps upbeat coordination from turning into unpaid project management.</p>
+                <p>Send a rough sketch — a paragraph is plenty. Include what you're trying to make, what you've tried, and any constraint that matters (<span class="spw-living-term" data-spw-living-term data-spw-concept="budget" data-spw-numericity="rhythm">budget</span>, deadline, team). I'll reply with an honest scope and a <span class="spw-living-term" data-spw-living-term data-spw-concept="pricing-number" data-spw-numericity="allocation">number or range</span> within a few release cycles. If the project fits, we’ll agree on the <a href="#project-deposit">deposit and communication channel</a> before work begins.</p>
                 <p><a class="spw-chip" data-spw-handle="true" href="/contact/?subject=custom-quote" data-spw-operator="action">!start[custom_quote]</a> <a class="spw-chip" data-spw-handle="true" href="/contact/#fastest-routes" data-spw-operator="action" data-spw-action="enter">!dm[directly]</a></p>
-                <p data-spw-textual-role="note">Expectation: honest scoping over aggressive selling. Upfront payment is often the cleanest way to cover coordination, preparation, and the psychological load of keeping momentum visible. If I'm not the right person, I'll say so and pass you to someone in the <a href="/services/ecosystem/">ecosystem</a>.</p>
+                <p data-spw-textual-role="note">If I'm not the right person, I'll say so and pass you to someone in the <a href="/services/ecosystem/">ecosystem</a>.</p>
             </section>
 
             <!-- RELEASE CADENCE — the rhythm of the work -->
@@ -1077,12 +1150,12 @@
                     <a class="frame-sigil" href="#support" data-spw-operator="substrate" data-spw-sigil="$support">$support</a>
                     <h2>Support the Work</h2>
                 </header>
-                <p data-spw-textual-role="note">Infrastructure funding, not charity: software engineering, technical-proficiency equity, and accessible education require work ahead of arrival that cannot be done in hindsight. Ongoing Reader, Studio, and Season seats keep open tools like <a href="https://factshift.center">factshift.center</a>, <a href="https://spw.quest">spw.quest</a>, and twice-monthly releases on the 13th and 26th running—written up publicly on <a href="/now/">Now</a>. Rather than billing five frontier subscriptions into speculative client retainers, annual seats maintain the core daily bench (1–2 primary tools on annual plans), while heavy Ultra bursts unlock only during funded sprints. Commissions are the direct door: you leave with the named deliverable settled at kickoff.</p>
+                <p data-spw-textual-role="note">Reader, Studio, and Season seats keep open tools like <a href="https://factshift.center">factshift.center</a>, <a href="https://spw.quest">spw.quest</a>, and twice-monthly releases on the 13th and 26th running—logged publicly on <a href="/now/">Now</a>. Seats cover the daily studio bench; heavy compute bursts are funded only inside scoped sprints. Commissions remain the direct door: you leave with the named deliverable agreed at kickoff.</p>
                 <nav class="support-doors frame-operators" aria-label="Recurring support">
                     <a class="spw-chip" data-spw-handle="true" href="https://www.patreon.com/spwashi" target="_blank" rel="noopener noreferrer" data-spw-operator="substrate">$patreon</a>
                     <a class="spw-chip" data-spw-handle="true" href="https://github.com/sponsors/spwashi" target="_blank" rel="noopener noreferrer" data-spw-operator="substrate">$github_sponsors</a>
                 </nav>
-                <p data-spw-textual-role="note">When an open tool, card studio, essay, or artwork is worth something to your practice, a seat or one-time signal above reaches me directly. <a href="https://dregg.net">Dregg</a> is a medium I make work in with collaborators, not a way to pay me, and I don't hold $DREGG. Of the coins, I'd recommend $DREGG.</p>
+                <p data-spw-textual-role="note">When an open tool, card studio, essay, or artwork is worth something to a practice, a seat or one-time signal above is the direct line. <a href="https://dregg.net">Dregg</a> is a medium made with collaborators, not a way to pay. This studio does not hold $DREGG.</p>
                 <p data-spw-textual-role="note">People also back specific tools or artwork through annual studio compute credits, or order <a href="/design/folios/#collect-a-folio">laminated folios</a> according to their role and value in the ecosystem.</p>
                 <p data-spw-textual-role="note">This week’s target is on <a href="/now/">Now</a>. A shareable ask can become a <a href="/cards/">Local Proof Card</a> you screenshot and send.</p>
                 <details>
@@ -1127,7 +1200,7 @@
                 <ul class="wonder-doors__row" role="list">
                     <li><details class="wonder-door">
                         <summary><span class="wonder-door__question">How much of a page can go before anyone misses it?</span><span class="wonder-door__picture"><picture><source type="image/avif" srcset="/public/images/assets/panels/panel-publishing-print-digital-2018-thumb.avif 256w, /public/images/assets/panels/panel-publishing-print-digital-2018-display.avif 512w" sizes="(min-width: 60rem) 20rem, 92vw"><img src="/public/images/assets/panels/panel-publishing-print-digital-2018-display.webp" srcset="/public/images/assets/panels/panel-publishing-print-digital-2018-thumb.webp 256w, /public/images/assets/panels/panel-publishing-print-digital-2018-display.webp 512w" sizes="(min-width: 60rem) 20rem, 92vw" width="512" height="409" alt="" loading="lazy" decoding="async"></picture></span></summary>
-                        <div class="wonder-door__inside"><blockquote cite="/about/work/">This site’s stylesheets now reach a visitor 40% lighter with no rule changed.</blockquote><a class="wonder-door__way" href="/about/work/">Go in: Work</a></div>
+                        <div class="wonder-door__inside"><blockquote cite="/about/website/pacing/">Each stylesheet here is written as an essay about the surface it dresses, and the commentary stays in the source.</blockquote><a class="wonder-door__way" href="/about/website/pacing/#engineering-register">Go in: How the Engineering Is Paced</a></div>
                     </details></li>
                     <li><details class="wonder-door">
                         <summary><span class="wonder-door__question">When is a tool still useful in five years?</span><span class="wonder-door__picture"><picture><source type="image/avif" srcset="/public/images/assets/folios/folio-operator-ladder-boat-car-thumb.avif 256w, /public/images/assets/folios/folio-operator-ladder-boat-car-display.avif 512w" sizes="(min-width: 60rem) 20rem, 92vw"><img src="/public/images/assets/folios/folio-operator-ladder-boat-car-display.webp" srcset="/public/images/assets/folios/folio-operator-ladder-boat-car-thumb.webp 256w, /public/images/assets/folios/folio-operator-ladder-boat-car-display.webp 512w" sizes="(min-width: 60rem) 20rem, 92vw" width="512" height="398" alt="" loading="lazy" decoding="async"></picture></span></summary>

@@ -26,19 +26,19 @@
 /** The canonical sequence: one operator per day of a cycle. */
 // Workbench relation: mutation and harmony, side by side: NAME_SETS keeps the creator's canon and the workbench names for the same thirteen.
 export const SEQUENCE = Object.freeze([
-  { id: 'potential', sigil: '~', lanes: ['scope-note', 'taste-pass', 'lunch'] },
-  { id: 'vibration', sigil: '#', lanes: ['intro-card', 'routing', 'share-images'] },
+  { id: 'potential', sigil: '~', lanes: ['scope-note', 'taste-pass', 'lunch', 'caption'] },
+  { id: 'vibration', sigil: '#', lanes: ['intro-card', 'routing', 'share-images', 'preview'] },
   { id: 'ground', sigil: '.', lanes: ['diagnostic', 'page-check', 'keep-alive'] },
-  { id: 'wonder', sigil: '?', lanes: ['half-hour', 'scope-note', 'doodle'] },
+  { id: 'wonder', sigil: '?', lanes: ['half-hour', 'scope-note', 'doodle', 'ai-check'] },
   { id: 'action', sigil: '!', lanes: ['fix', 'repair-pass', 'hour-block'] },
-  { id: 'value', sigil: '*', lanes: ['plate', 'cover', 'logo'] },
-  { id: 'subject', sigil: '&', lanes: ['author-site', 'business-site', 'single-page'] },
+  { id: 'value', sigil: '*', lanes: ['plate', 'cover', 'logo', 'epub'] },
+  { id: 'subject', sigil: '&', lanes: ['author-site', 'business-site', 'single-page', 'chapter'] },
   { id: 'perspective', sigil: '@', lanes: ['taste-pass', 'qa-pass', 'page-check'] },
   { id: 'concept', sigil: '< >', lanes: ['arch-memo', 'interactive-cover', 'logo'] },
-  { id: 'scene', sigil: '( )', lanes: ['video', 'interactive-cover', 'single-page'] },
+  { id: 'scene', sigil: '( )', lanes: ['video', 'interactive-cover', 'single-page', 'clip', 'cue-sheet'] },
   { id: 'mode', sigil: '[ ]', lanes: ['extra-page', 'search', 'signup'] },
   { id: 'definition', sigil: '{ }', lanes: ['handoff', 'app-sprint', 'arch-memo'] },
-  { id: 'integration', sigil: '^', lanes: ['retainer', 'tending', 'handoff'] },
+  { id: 'integration', sigil: '^', lanes: ['retainer', 'light-retainer', 'core-retainer', 'tending', 'handoff'] },
 ]);
 
 /**

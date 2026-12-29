@@ -165,6 +165,7 @@ export const ROUTE_SURFACE_ALIASES = Object.freeze({
     'services-creator': 'services-surface',
     'services-ecosystem': 'services-surface',
     'services-systems': 'services-surface',
+    shop: 'services',
     software: 'topics',
 });
 /** Resolve alias → canonical ROUTE_SCOPES key (or the surface itself). */

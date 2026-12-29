@@ -178,9 +178,9 @@ function buildProfileCard(state) {
 
   <div class="care-profile-controls frame-operators" data-screenshot-hidden>
     <button class="spw-chip" data-spw-handle="true" data-care-copy data-spw-operator="wonder">? copy profile</button>
-    <button class="spw-chip" data-spw-handle="true" data-care-download data-spw-operator="value" title="Save the profile as a .spw.txt you can bring to our next conversation">*download .txt</button>
-    <button class="spw-chip" data-spw-handle="true" data-care-screenshot data-spw-operator="perspective" aria-label="Toggle screenshot mode">@ screenshot mode</button>
-    <a class="spw-chip" data-spw-handle="true" href="#practices" data-spw-operator="potential" data-spw-action="explore">~revisit the practices</a>
+    <button class="spw-chip" data-spw-handle="true" data-care-download data-spw-operator="value" title="Save the profile as a .spw.txt you can bring to our next conversation">*download_txt</button>
+    <button class="spw-chip" data-spw-handle="true" data-care-screenshot data-spw-operator="perspective" aria-label="Toggle screenshot mode">@screenshot_mode</button>
+    <a class="spw-chip" data-spw-handle="true" href="#practices" data-spw-operator="potential" data-spw-action="explore">~revisit_practices</a>
   </div>
 </div>`.trim();
 }

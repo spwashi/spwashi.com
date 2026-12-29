@@ -184,6 +184,7 @@ export const ROUTE_SURFACE_ALIASES: Readonly<Record<string, string>> = Object.fr
   'services-creator': 'services-surface',
   'services-ecosystem': 'services-surface',
   'services-systems': 'services-surface',
+  shop: 'services',
   software: 'topics',
 });
 

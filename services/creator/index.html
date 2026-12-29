@@ -20,6 +20,7 @@
     features="operators navigator console"
     related_routes="/|/services/|/services/systems/|/services/ecosystem/|/services/care/|/topics/software/|/about/domains/lore.land/"
     stylesheet_mode="scoped"
+    extra_styles="/public/css/components/service-path.css"
 ></spw-page>
 <!DOCTYPE html>
 <html lang="en">
@@ -60,10 +61,23 @@
                 </div>
 
                 <h1 id="creator-title">Creator Work</h1>
-                <p id="creator-lede" data-spw-textual-role="lede" data-spw-copy-unit="services.creator.hook.lede" data-spw-semantic-expression="creator[offer]{author,illustrator,musician,actor,maker}(land)<season>">For authors, illustrators, musicians, actors, and independent makers who want their work to land as carefully as it was written — after Hollywood, after the model, and after learn-to-code stopped being a promise.</p>
+                <p id="creator-lede" data-spw-textual-role="lede" data-spw-copy-unit="services.creator.hook.lede" data-spw-semantic-expression="creator[offer]{author,illustrator,musician,actor,maker}(land)<season>">What should someone see first when you share your book, music or live show? I make covers, illustrations and websites that give people a way to follow the work.</p>
+                <p>Who signs off on the cover, you or your publisher? <a href="/services/#working-together">Plan the review channel and deposit</a>.</p>
 
                 <p>I personally offer cover design, illustration, ebook formatting, interactive book covers, and public series homes. I also know the right editors and co-writers for several genres — if the work you need is writing alongside your draft, I can pass the thread along without losing it.</p>
-                <p data-spw-textual-role="note">The old containers are gone or extractive. What we produce together is a season you can point at, a plate you can hold, a bit you can return to. You keep the world. The home is a room, not a transfer of rights or a training set.</p>
+                <p data-spw-textual-role="note">A series home gives your work a place readers can return to. You keep the world. The home is a room, not a transfer of rights or a training set.</p>
+
+                <section class="service-path" id="launch" aria-labelledby="launch-title" data-spw-semantic-expression="service[launch]{ sample ~&gt; review ~&gt; handoff }">
+                    <h2 id="launch-title">A mobile reading prototype</h2>
+                    <p>Bring a chapter and the post that sends readers to it.</p>
+                    <p><strong>Possible scope</strong> · A phone-sized sample page with a working next-chapter link and a share preview.</p>
+                    <nav aria-label="A mobile reading prototype next steps">
+                        <a class="spw-chip" data-spw-operator="wonder" href="#series-home">? See series homes</a>
+                        <a class="spw-chip" data-spw-operator="frame" href="/services/#project-paths">#&gt;compare_projects</a>
+                        <a class="spw-chip" data-spw-operator="integration" href="/services/?bundle=single-page,preview#compose-a-bundle">^price_sample</a>
+                        <a class="spw-chip" data-spw-operator="action" href="/contact/#fastest-routes">!request[quote]</a>
+                    </nav>
+                </section>
 
                 <nav class="frame-operators" aria-label="Creator sections">
                     <a class="spw-chip" data-spw-handle="true" href="#cover" data-spw-operator="integration" data-spw-action="publish">^cover_design</a>
@@ -109,7 +123,7 @@
 
                     <div id="formatting" class="spw-panel" data-spw-brace="objective" data-spw-kind="panel" data-spw-role="reference" data-spw-seed="page_services_creator__panel_formatting">
                         <h3>Ebook Formatting &amp; Typography</h3>
-                        <p>Semantically clean EPUB and reflow-friendly digital typesetting. No bloated markup, no chapter-break weirdness — just careful HTML that reads correctly on any device, with typography that respects the prose.</p>
+                        <p>I format reflowable EPUBs. Try enlarging the type on a small screen. Do chapter breaks, captions and illustrations still make sense together?</p>
                         <p data-spw-textual-role="note">From $600. One close. Accessibility pass included: reading order, alt text, language tagging. Pairs with an opening when the story also sells as a file.</p>
                     </div>
 
@@ -225,9 +239,9 @@
                         <p data-spw-textual-role="note">Fits a <a href="#first-beat">unary close</a> ($250–$750 depending on variations). Pairs naturally with an <a href="/services/ecosystem/#event-themes">ecosystem event theme</a>.</p>
                     </div>
                     <div class="spw-panel" data-spw-brace="objective" data-spw-kind="panel" data-spw-role="reference">
-                        <h3>Visual reference session</h3>
+                        <h3 id="visual-reference">Visual reference session</h3>
                         <p>Bring a character, project, or mood. I can help develop a visual direction using material references, prompts, and selected image studies for a profile picture, banner, or a wider identity.</p>
-                        <p>Explore the <a href="https://texture.website/">material studio</a>, <a href="https://attention.productions/">shot workbench</a>, and <a href="/tools/midjourney/">image bench</a>. We’ll agree on deliverables, revisions, tool costs, and a price before work begins.</p>
+                        <p>Try a surface in the <a href="https://texture.website/">material studio</a>. In <a href="https://attention.productions/">Attention Productions</a>, name your subject, choose the light and send me the shot link. We can use that brief in the <a href="/tools/midjourney/">image bench</a>. We’ll agree on deliverables, revisions, tool costs, and a price before work begins.</p>
                     </div>
                 </div>
 
@@ -343,7 +357,7 @@
                     <a class="frame-sigil" href="#rates" data-spw-operator="potential">~"rates"</a>
                     <h2>Rates</h2>
                 </header>
-                <p data-spw-textual-role="note">Starting points — most projects land in these ranges. Tighter budgets are welcome conversations; I'd rather underscope a real thing than overscope a hypothetical one.</p>
+                <p data-spw-textual-role="note">Starting points. Most projects land in these ranges. A tighter budget names a smaller piece of the same work.</p>
 
                 <ul class="frame-list frame-list--inline">
                     <li><strong>Illustration plate</strong> — $250. One close.</li>

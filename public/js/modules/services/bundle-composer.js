@@ -18,8 +18,11 @@
 import { emitSpwAction } from '/public/js/kernel/shared.js';
 import { readJson, writeJson } from '/public/js/kernel/storage-utils.js';
 import { copySeed, downloadSpwText } from '/public/js/interface/seed-exits.js';
+import { paintSpw } from '/public/js/semantic/spw-inline-paint.js';
+import { CART_KEY, cartStateExpression, discoveryForLanes, formatSelection, inferPosture, parseSelection, readCart, syncCartBadges, toSpwId, writeCart } from './cart-store.js';
 import { NAME_SETS, SEQUENCE, dealFor, dealRule, dealsVisible, inSeason, isMutated, normalizeMutation, rhythmFor, rhythmLine } from './offer-rhythm.js';
 
+export { CART_KEY, parseSelection };
 const HOST_SELECTOR = '[data-bundle-composer]';
 const PARAM = 'bundle';
 
@@ -46,34 +49,35 @@ const LANE_SHORT = {
 
 const MUTATION_KEY = 'spw.services.rhythm-mutation';
 
+// Storage may be inaccessible even before getItem in a restricted browser.
+function readSaved(key, fallback) {
+  try { return readJson(key, fallback); } catch { return fallback; }
+}
+
+function save(key, value) {
+  try { return writeJson(key, value); } catch { return false; }
+}
+
 function loadMutation() {
-  return normalizeMutation(readJson(MUTATION_KEY, {}, { requireObject: true }));
+  return normalizeMutation(readSaved(MUTATION_KEY, {}));
 }
 
 function saveMutation(mutation) {
-  writeJson(MUTATION_KEY, mutation);
+  save(MUTATION_KEY, mutation);
 }
 
 const money = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
 
-/* "fix:3,page-check" → Map { fix → 3, page-check → 1 } */
-function parseSelection(text) {
-  const picks = new Map();
-  String(text || '').split(',').forEach((part) => {
-    const [id, count] = part.trim().split(':');
-    if (!id) return;
-    const n = Number.parseInt(count || '1', 10);
-    picks.set(id, Number.isFinite(n) && n > 0 ? n : 1);
-  });
-  return picks;
-}
-
 const selectionToken = (skill) => (skill.qty > 1 ? `${skill.id}:${skill.qty}` : skill.id);
+const spwSelectionToken = (skill) => {
+  const id = toSpwId(skill.id);
+  return skill.qty > 1 ? `${id}:${skill.qty}` : id;
+};
 
 function readSkill(input, qtyInput) {
   const min = Number.parseFloat(input.dataset.min || '');
   const max = Number.parseFloat(input.dataset.max || '');
-  const qty = Number.parseInt(qtyInput?.value || '1', 10);
+  const qty = Math.min(Math.floor(Number(qtyInput?.value)), Number(qtyInput?.max) || 1);
   return {
     qty: Number.isFinite(qty) && qty > 0 ? qty : 1,
     each: input.dataset.each || '',
@@ -106,7 +110,7 @@ function rangeText(min, max, open, unit = '') {
   return `${base}${open ? '+' : ''}${unit ? `/${unit}` : ''}`;
 }
 
-function summarize(skills) {
+export function summarize(skills) {
   const fixed = skills.filter((s) => !s.quoted && !s.unit && s.min != null);
   const recurring = skills.filter((s) => !s.quoted && s.unit);
   const quoted = skills.filter((s) => s.quoted);
@@ -136,7 +140,7 @@ function bundleName(lanes) {
 
 function expression(skills, lanes) {
   if (!skills.length) return '^bundle[]{}';
-  return `^bundle[${lanes.join('.')}]{${skills.map(selectionToken).join('.')}}`;
+  return `^bundle[${lanes.map(toSpwId).join(', ')}]{ ${skills.map(spwSelectionToken).join(', ')} }`;
 }
 
 /* Today's rhythm deal, applied to the ladder price; the list price stays on the skill. */
@@ -147,7 +151,7 @@ function withDeal(skill, rhythm, dealsOn) {
   return { ...skill, off, listMin: skill.min, listMax: skill.max, min: cut(skill.min), max: cut(skill.max) };
 }
 
-function block(skills, summary, rhythm) {
+export function block(skills, summary, rhythm) {
   const year = new Date().getFullYear();
   const items = skills.map((s) => `${itemLabel(s)} ${priceLabel(s)}`).join(' · ');
   const line = (key, value) => `  ${key.padEnd(10)}: "${value}"`;
@@ -166,9 +170,12 @@ function block(skills, summary, rhythm) {
 
 function shareHref(skills) {
   const url = new URL(window.location.href);
+  const onShop = url.pathname.startsWith('/shop');
+  url.pathname = onShop ? '/shop/' : '/services/';
+  url.search = '';
+  if (dealsVisible()) url.searchParams.set('rhythm', 'deals');
   if (skills.length) url.searchParams.set(PARAM, skills.map(selectionToken).join(','));
-  else url.searchParams.delete(PARAM);
-  url.hash = '#compose-a-bundle';
+  url.hash = onShop ? '#cart' : '#compose-a-bundle';
   return url.toString();
 }
 
@@ -179,7 +186,30 @@ export class BundleComposer {
     this.qtyInputs = new Map(
       [...host.querySelectorAll('input[data-qty-for]')].map((input) => [input.dataset.qtyFor, input]),
     );
-    this.presets = [...host.querySelectorAll('[data-bundle-preset]')];
+    this.presets = [...host.querySelectorAll('[data-bundle-preset], [data-cart-add]')];
+    this.lines = host.querySelector('.shop-lines');
+    this.tools = host.querySelector('.shop-tools');
+    this.filter = () => {
+      const term = this.tools.querySelector('input').value.trim().toLowerCase();
+      const lane = this.tools.querySelector('select').value;
+      let found = false;
+      for (const group of host.querySelectorAll('.bundle-lane')) {
+        for (const label of group.querySelectorAll('.bundle-skill')) {
+          label.hidden = !label.textContent.toLowerCase().includes(term);
+        }
+        group.hidden = Boolean(lane && lane !== group.dataset.lane) || !group.querySelector('.bundle-skill:not([hidden])');
+        found ||= !group.hidden;
+      }
+      host.querySelector('[data-shop-empty]').hidden = found;
+    };
+    if (this.tools) {
+      this.tools.querySelector('select').options.length = 1;
+      for (const group of host.querySelectorAll('.bundle-lane')) {
+        this.tools.querySelector('select').add(new Option(group.querySelector('legend').textContent, group.dataset.lane));
+      }
+      this.tools.addEventListener('input', this.filter);
+      this.tools.hidden = false;
+    }
     this.rhythmEl = host.querySelector('[data-bundle-rhythm]');
     this.mutationControls = host.querySelector('[data-bundle-rhythm-mutate]');
     this.rhythm = rhythmFor(new Date(), loadMutation());
@@ -188,25 +218,52 @@ export class BundleComposer {
     this.nameEl = host.querySelector('[data-bundle-name]');
     this.rangeEl = host.querySelector('[data-bundle-range]');
     this.expressionEl = host.querySelector('[data-bundle-expression]');
+    this.shapeEl = host.querySelector('[data-bundle-shape]');
     this.blockEl = host.querySelector('[data-bundle-block]');
     this.countEl = host.querySelector('[data-bundle-count]');
+    this.statePillEl = host.querySelector('[data-cart-state-pill]');
+    this.discoveryEl = host.querySelector('[data-cart-discovery]');
+    this.canvasDoorEl = host.querySelector('[data-bundle-door-canvas]');
+    this.pivotDoorEl = host.querySelector('[data-bundle-door-pivot]');
+    this.lastCleared = null;
+    this.pulseTimer = null;
+    this.onStorage = (event) => {
+      if (event.key !== CART_KEY) return;
+      this.apply(readCart());
+      this.update('sync');
+    };
     this.onChange = (event) => {
       /* Setting a count means you want the item: check it rather than make you click twice. */
+      if (this.tools?.contains(event.target)) return;
       const qtyFor = event?.target?.dataset?.qtyFor;
       if (qtyFor) {
         const box = this.inputs.find((input) => input.value === qtyFor);
-        if (box && !box.checked) box.checked = true;
+        if (box) {
+          const qty = this.qtyInputs.get(qtyFor);
+          qty.value = String(readSkill(box, qty).qty);
+          box.checked = true;
+        }
       }
       this.update('change');
     };
     this.onClick = (event) => this.handleClick(event);
     host.addEventListener('change', this.onChange);
     host.addEventListener('click', this.onClick);
+    window.addEventListener?.('storage', this.onStorage);
+    this.paintGallerySpw();
     this.markSeason();
     this.captionPresets();
     this.restore();
+    if (this.tools) this.filter();
     this.update('init');
     host.dataset.bundleComposer = 'ready';
+  }
+
+  paintGallerySpw() {
+    for (const code of this.host.querySelectorAll('.shop-card-expr')) {
+      const source = (code.textContent || '').trim();
+      if (source) paintSpw(code, source);
+    }
   }
 
   selected() {
@@ -271,22 +328,117 @@ export class BundleComposer {
   /* Each preset states its own range, read from the same inputs the readout sums. */
   captionPresets() {
     this.presets.forEach((button) => {
-      const picks = parseSelection(button.dataset.bundlePreset);
+      const picks = parseSelection(button.dataset.bundlePreset || button.dataset.cartAdd);
       const skills = this.inputs
         .filter((input) => picks.has(input.value))
         .map((input) => withDeal({ ...readSkill(input), qty: picks.get(input.value) }, this.rhythm, this.dealsOn));
       const range = summarize(skills).parts.join(' + ');
       if (!range) return;
+      if (button.dataset.cartAdd) {
+        button.querySelector('strong').textContent = range;
+        button.hidden = false;
+        return;
+      }
       button.dataset.presetRange = range;
       button.setAttribute('aria-description', `${button.title || ''} · ${range}`);
-      button.dataset.presetSignature = [...picks].map(([id, n]) => (n > 1 ? `${id}:${n}` : id)).sort().join(',');
     });
   }
 
   restore() {
     const param = new URLSearchParams(window.location.search).get(PARAM);
-    if (!param) return;
-    this.apply(parseSelection(param));
+    if (param != null) {
+      this.apply(parseSelection(param));
+      return;
+    }
+    this.apply(this.lines ? readCart() : new Map());
+  }
+
+  addItems(text) {
+    const next = new Map(this.selected().map((s) => [s.id, s.qty]));
+    for (const [id, count] of parseSelection(text)) {
+      const limit = Number(this.qtyInputs.get(id)?.max || 1);
+      const total = (next.get(id) || 0) + count;
+      if (total > limit) {
+        emitSpwAction('^bundle.limit', 'Quantity limit reached. Adjust your cart first.');
+        return;
+      }
+      next.set(id, total);
+    }
+    this.apply(next);
+    this.update('change');
+  }
+
+  renderCart(skills, reason) {
+    if (!this.lines) return;
+    const picks = new Map(skills.map((item) => [item.id, item.qty]));
+    const total = skills.reduce((sum, item) => sum + item.qty, 0);
+    this.host.querySelector('[data-cart-unit]').textContent = total === 1 ? 'unit' : 'units';
+    for (const badge of this.host.querySelectorAll('[data-cart-count]')) badge.textContent = String(total);
+    syncCartBadges(document, picks);
+    if (reason === 'change' || reason === 'sync') {
+      const storageEl = this.host.querySelector('.shop-storage');
+      if (reason === 'change') {
+        const tokens = formatSelection(picks);
+        const saved = writeCart(picks);
+        if (storageEl) {
+          storageEl.replaceChildren();
+          if (!saved) {
+            storageEl.textContent = 'Browser storage unavailable. Copy a link to keep your estimate.';
+          } else if (tokens) {
+            this.lastCleared = null;
+            storageEl.textContent = 'Cart saved in this browser.';
+          } else {
+            storageEl.append('Cart cleared. ');
+            if (this.lastCleared?.size) {
+              const undo = document.createElement('button');
+              undo.type = 'button';
+              undo.className = 'shop-undo';
+              undo.dataset.bundleAction = 'undo';
+              undo.dataset.spwOperator = 'action';
+              undo.textContent = '!undo[clear]';
+              storageEl.append(undo);
+            }
+          }
+        }
+        const url = new URL(window.location.href);
+        if (url.searchParams.has(PARAM)) {
+          url.searchParams.delete(PARAM);
+          window.history.replaceState(window.history.state, '', url);
+        }
+      } else if (storageEl) {
+        storageEl.textContent = 'Synced from another tab.';
+      }
+      this.pulse(reason === 'sync' ? 'arrived' : 'changed');
+    }
+    this.lines.replaceChildren();
+    for (const skill of skills) {
+      const row = document.createElement('li');
+      const title = document.createElement('strong');
+      title.textContent = skill.label;
+      const price = document.createElement('span');
+      price.textContent = skill.qty > 1 ? `${skill.qty} × ${priceLabel({ ...skill, qty: 1 })} = ${priceLabel(skill)}` : priceLabel(skill);
+      row.append(title, price);
+      const controls = document.createElement('div');
+      const button = (action, label, symbol, disabled = false) => {
+        const control = document.createElement('button');
+        control.type = 'button';
+        control.setAttribute('aria-label', label + ' ' + skill.label);
+        control.textContent = symbol;
+        control.dataset.cartItem = skill.id;
+        control.dataset.cartChange = action;
+        control.disabled = disabled;
+        controls.append(control);
+      };
+      const qty = this.qtyInputs.get(skill.id);
+      if (qty) {
+        button('less', 'Decrease', '−', skill.qty <= 1);
+        controls.append(String(skill.qty));
+        button('more', 'Increase', '+', skill.qty >= Number(qty.max));
+      }
+      button('remove', 'Remove', 'Remove');
+      row.append(controls);
+      this.lines.append(row);
+    }
   }
 
   update(reason) {
@@ -294,20 +446,63 @@ export class BundleComposer {
     const summary = summarize(skills);
     const name = bundleName(summary.lanes);
     const expr = expression(skills, summary.lanes);
-    if (this.nameEl) this.nameEl.textContent = skills.length ? name : 'Pick skills to compose a bundle';
-    if (this.rangeEl) this.rangeEl.textContent = skills.length ? summary.parts.join(' + ') : 'the range appears here';
-    if (this.expressionEl) this.expressionEl.textContent = expr;
-    if (this.blockEl) this.blockEl.textContent = skills.length ? block(skills, summary, this.rhythm) : '';
-    if (this.countEl) this.countEl.textContent = String(skills.length);
+    if (this.nameEl) this.nameEl.textContent = skills.length ? name : 'Choose a project or item';
+    if (this.rangeEl) this.rangeEl.textContent = skills.length ? summary.parts.join(' + ') : 'No estimate yet';
+    if (this.expressionEl) {
+      paintSpw(this.expressionEl, expr, { shapeEl: skills.length ? this.shapeEl : null });
+      if (!skills.length && this.shapeEl) {
+        this.shapeEl.hidden = true;
+        this.shapeEl.textContent = '';
+      }
+    }
+    if (this.blockEl) {
+      paintSpw(this.blockEl, skills.length ? block(skills, summary, this.rhythm) : '');
+    }
+    if (this.canvasDoorEl) {
+      this.canvasDoorEl.href = `https://factshift.center/?spw=${encodeURIComponent(expr)}`;
+    }
+    if (this.pivotDoorEl) {
+      this.pivotDoorEl.href = `https://spw.quest/pivot?line=${encodeURIComponent(expr)}`;
+    }
+    if (this.countEl) this.countEl.textContent = String(skills.reduce((n, s) => n + s.qty, 0));
+    this.renderCart(skills, reason);
     this.host.dataset.bundleCount = String(skills.length);
     this.host.dataset.bundleLanes = summary.lanes.join(' ');
-    this.host.dataset.bundleState = skills.length === 0 ? 'empty' : skills.length < 3 ? 'forming' : 'composed';
+    const state = skills.length === 0 ? 'empty' : skills.length < 3 ? 'forming' : 'composed';
+    const posture = inferPosture(summary.lanes);
+    this.host.dataset.bundleState = state;
+    this.host.dataset.bundlePosture = posture;
+    if (this.statePillEl) {
+      paintSpw(this.statePillEl, cartStateExpression(state, posture));
+    }
+    if (this.discoveryEl) {
+      const trail = discoveryForLanes(summary.lanes);
+      this.discoveryEl.replaceChildren();
+      const note = document.createElement('span');
+      note.textContent = trail.prompt;
+      this.discoveryEl.append(note);
+      for (const item of trail.links) {
+        const a = document.createElement('a');
+        a.href = item.href;
+        a.textContent = item.label;
+        this.discoveryEl.append(' ', a);
+      }
+    }
     this.inputs.forEach((input) => {
       input.closest('label')?.toggleAttribute('data-checked', input.checked);
     });
-    const signature = skills.map(selectionToken).sort().join(',');
     this.presets.forEach((button) => {
-      button.setAttribute('aria-pressed', String(Boolean(signature) && button.dataset.presetSignature === signature));
+      const picks = parseSelection(button.dataset.cartAdd || button.dataset.bundlePreset);
+      const full = [...picks].some(([id, n]) =>
+        (skills.find((s) => s.id === id)?.qty || 0) + n > Number(this.qtyInputs.get(id)?.max || 1));
+      button.disabled = full;
+      if (button.dataset.cartAdd) {
+        button.firstChild.textContent = full ? 'Limit reached ' : '+ Add ';
+        button.setAttribute('aria-label', [
+          full ? 'Limit reached for' : 'Add', button.closest('article').querySelector('h4').textContent,
+          button.querySelector('strong').textContent,
+        ].join(' '));
+      }
     });
     if (reason === 'change') emitSpwAction('^bundle.compose', `${skills.length} skills · ${name}`);
   }
@@ -319,11 +514,26 @@ export class BundleComposer {
       this.mutate(mutation.dataset.rhythmMutate);
       return;
     }
-    const preset = event.target.closest('[data-bundle-preset]');
+    const item = event.target.closest('[data-cart-item]');
+    if (item) {
+      const { cartItem: id, cartChange: action } = item.dataset;
+      const input = this.inputs.find((box) => box.value === id);
+      const qty = this.qtyInputs.get(id);
+      const index = [...this.lines.children].indexOf(item.closest('li'));
+      if (action === 'remove') {
+        input.checked = false;
+        if (qty) qty.value = '1';
+      } else if (action === 'more') qty.stepUp();
+      else qty.stepDown();
+      this.update('change');
+      const row = this.lines.children[Math.min(index, this.lines.children.length - 1)];
+      (row?.querySelector('[data-cart-change="' + action + '"]:enabled') || row?.querySelector('button:enabled') || this.readout).focus({ preventScroll: true });
+      return;
+    }
+    const preset = event.target.closest('[data-bundle-preset], [data-cart-add]');
     if (preset instanceof HTMLElement) {
       event.preventDefault();
-      this.apply(parseSelection(preset.dataset.bundlePreset));
-      this.update('change');
+      this.addItems(preset.dataset.bundlePreset || preset.dataset.cartAdd);
       return;
     }
     const button = event.target.closest('[data-bundle-action]');
@@ -333,8 +543,20 @@ export class BundleComposer {
     const skills = this.selected();
     const summary = summarize(skills);
     if (action === 'clear') {
+      if (skills.length) {
+        this.lastCleared = new Map(skills.map((s) => [s.id, s.qty]));
+      }
       this.apply(new Map());
       this.update('change');
+      return;
+    }
+    if (action === 'undo') {
+      if (!this.lastCleared?.size) return;
+      const restored = this.lastCleared;
+      this.lastCleared = null;
+      this.apply(restored);
+      this.update('change');
+      emitSpwAction('!bundle.undo', 'restored cleared cart');
       return;
     }
     if (action === 'copy') {
@@ -351,7 +573,21 @@ export class BundleComposer {
     }
   }
 
+  pulse(kind) {
+    if (!this.readout) return;
+    if (this.pulseTimer) clearTimeout(this.pulseTimer);
+    delete this.readout.dataset.cartPulse;
+    this.readout.dataset.cartPulse = kind;
+    this.pulseTimer = setTimeout(() => {
+      delete this.readout.dataset.cartPulse;
+      this.pulseTimer = null;
+    }, 650);
+  }
+
   destroy() {
+    if (this.pulseTimer) clearTimeout(this.pulseTimer);
+    window.removeEventListener?.('storage', this.onStorage);
+    this.tools?.removeEventListener('input', this.filter);
     this.host.removeEventListener('change', this.onChange);
     this.host.removeEventListener('click', this.onClick);
     delete this.host.dataset.bundleComposer;

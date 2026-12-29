@@ -21,6 +21,7 @@
     features="operators navigator console"
     related_routes="/|/services/|/services/creator/|/services/systems/|/services/care/|/play/rpg-wednesday/|/about/domains/lore.land/|/tools/spw-parser/"
     stylesheet_mode="scoped"
+    extra_styles="/public/css/components/service-path.css"
 ></spw-page>
 <!DOCTYPE html>
 <html lang="en">
@@ -62,9 +63,21 @@
                 </div>
 
                 <h1 id="ecosystem-title">Ecosystem</h1>
-                <p data-spw-textual-role="lede">A loosely-coupled, capable network of illustrators, painters, librarians, gardeners, engineers, entrepreneurs, and authors — people I met, worked with, and stayed in touch with.</p>
+                <p data-spw-textual-role="lede">Who’s missing from your team? I know illustrators, painters, librarians, gardeners, engineers, entrepreneurs and authors through work we’ve done and conversations we’ve kept going.</p>
 
-                <p>The group formed after a layoff, when several of us were rebuilding at the same time. Spwashi is a strong ecosystem brand; underneath it are loosely-coupled agentic pools that trade work, vouch for each other, and share release rhythms without pretending to be one organization. I want this page to do two things: let you find the person you actually need, and let people reach out who'd like to join.</p>
+                <p>The group formed after a layoff, when several of us were rebuilding at the same time. We trade work and vouch for one another. If you’re <a href="#agency">starting a creator agency</a>, bring a project that needs another pair of hands. If you’d like to join in, tell me what you like doing for other people.</p>
+
+                <section class="service-path" id="relay" aria-labelledby="relay-title" data-spw-semantic-expression="service[relay]{ sample ~&gt; review ~&gt; handoff }">
+                    <h2 id="relay-title">A creator team handoff</h2>
+                    <p>Bring a recording you can share and the names of the roles you need to fill.</p>
+                    <p><strong>Possible scope</strong> · A run sheet, a clip approval checklist and a posting plan for the next session.</p>
+                    <nav aria-label="A creator team handoff next steps">
+                        <a class="spw-chip" data-spw-operator="wonder" href="#agency">? Map the roles</a>
+                        <a class="spw-chip" data-spw-operator="frame" href="/services/#project-paths">#&gt;compare_projects</a>
+                        <a class="spw-chip" data-spw-operator="integration" href="/services/?bundle=cue-sheet,clip,caption:2#compose-a-bundle">^price_relay</a>
+                        <a class="spw-chip" data-spw-operator="action" href="/contact/#fastest-routes">!request[quote]</a>
+                    </nav>
+                </section>
 
                 <nav class="frame-operators" aria-label="Ecosystem sections">
                     <a class="spw-chip" data-spw-handle="true" href="#how" data-spw-operator="integration" data-spw-action="publish">^how_it_works</a>
@@ -94,13 +107,18 @@
                 <div class="frame-grid">
                     <div class="spw-panel" data-spw-brace="objective" data-spw-kind="panel" data-spw-role="reference" data-spw-seed="page_services_ecosystem__panel_shape">
                         <h3>The Shape</h3>
-                        <p>The network is loosely coupled but capable, with agentic pools that form around a task, cadence, or practice and gradients of initiative and capacity within them. Individual creators remain distinct: each person is differentiating and developing a unique combination of skills, references, and working rhythms. Some people are active in a given release; others stay in looser contact until the right work appears. The overlap is attention — everyone cares about paying real attention to the work. When a page or a flow is ready to be seen, the right part of the network can read it for taste.</p>
+                        <details id="agency" open>
+                            <summary>Starting a creator agency on TikTok?</summary>
+                            <p>Take one live session. Name the person who books the guest, the person who runs the room and the person who can approve a clip. One person can wear all three hats. Agree on permission and credit before anyone posts.</p>
+                            <p>Send me the role you’re missing and a sample of the work. If you already have the people, <a href="/topics/math/scale-intuition/#team-of-thirty">map the handoffs</a> or <a href="/services/?bundle=page-check,handoff#compose-a-bundle">plan a site handoff</a>.</p>
+                        </details>
+                        <p>A release might need an illustrator for a week and someone to test a signup form for an afternoon. Name the job, the time it needs, and who makes the final call before inviting anyone in.</p>
                         <p data-spw-textual-role="note">Group chats can act as streams where ideas are workshopped and cultures of attribution are explored and discussed.</p>
                     </div>
                     <div class="spw-panel" data-spw-brace="objective" data-spw-kind="panel" data-spw-role="reference" data-spw-seed="page_services_ecosystem__panel_referral">
                         <h3>How Referrals Go</h3>
                         <p>If you send me a project I can't do alone, or can't do well, I'll suggest one to three people. You take it from there. I stay available for context if useful, and step back if not.</p>
-                        <p data-spw-textual-role="note">I'm open to being a mentor, but I prefer cohort-shaped relationships to long-term 1:1 mentorship. In practice that usually means pointing to the Discord servers and creator channels that keep a shareable pace of development across dimensions. A living network is more useful than making myself the only source of guidance.</p>
+                        <p data-spw-textual-role="note">Cohort, not a standing 1:1. The pace already lives in the Discord servers and creator channels. A living network, not a single guide.</p>
                         <div class="spw-ornament-rail" data-spw-ornament-state="revealed" data-spw-ornament-axis="inline" data-spw-operator="mode" role="group" aria-label="Mentorship shape">
                             <span class="spw-ornament-kicker">mentorship shape</span>
                             <a class="spw-chip" data-spw-handle="true" href="#join" data-spw-operator="mode" data-spw-action="enter">[cohort]</a>
@@ -197,14 +215,14 @@
                     <a class="frame-sigil" href="#cadence" data-spw-operator="value">*"release_cadence"</a>
                     <h2>Release Cadence</h2>
                 </header>
-                <p data-spw-textual-role="note">Release days are the <strong>13th</strong> and <strong>26th</strong> of each month. The <strong>A cycle</strong> closes on the 13th; the <strong>B cycle</strong> closes on the 26th. Twenty-four releases annually — at least one step more than doing nothing.</p>
+                <p data-spw-textual-role="note">Release days are the <strong>13th</strong> and <strong>26th</strong> of each month. The <strong>A cycle</strong> closes on the 13th; the <strong>B cycle</strong> closes on the 26th. That gives us 24 dates to plan around.</p>
 
-                <p>The cadence exists so that "I'm going to do something" has a real landmark attached. Two intentional ships a month is modest enough to keep, cumulative enough to matter. People in the ecosystem use it as a shared rhythm: some ship writing, some ship code, some ship dinners.</p>
+                <p>Try the 13th as a day to share a draft and the 26th as a day to revisit it. What did another person notice that changed the work?</p>
 
                 <ul class="frame-list frame-list--inline">
                     <li><strong>A cycle / 13th</strong> — mid-month close. Often the smaller of the two releases: a polish, a migration, a note published.</li>
                     <li><strong>B cycle / 26th</strong> — pre-end-of-month close. Often the larger: a feature, a book chapter, a client deliverable.</li>
-                    <li><strong>24 per year</strong> — two dozen landmarks. Most yearly goals are tractable in that many steps.</li>
+                    <li><strong>24 per year</strong> — two dozen landmarks. How many would you use for new work, and how many for revisions?</li>
                 </ul>
 
                 <p data-spw-textual-role="note">You are welcome to adopt this cadence without asking. If you want to, I'm happy to pair you with someone else already on it — accountability is easier in parallel than alone. A <a href="#taste">taste pass</a> fits on a close: the orbit reads, then the ship happens.</p>

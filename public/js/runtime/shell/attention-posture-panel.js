@@ -8,6 +8,71 @@ import {
   writeDatasetValue,
   writeTextContent,
 } from '/public/js/kernel/dom-contracts.js';
+import { readJson } from '/public/js/kernel/storage-utils.js';
+
+const HEADER_CART_KEY = 'spw.services.cart.v1';
+const HEADER_CART_EVENT = 'spw:cart:change';
+const wiredCartHeaders = new WeakSet();
+
+function readHeaderCartSummary() {
+  let raw = '';
+  try {
+    raw = readJson(HEADER_CART_KEY, '');
+  } catch {
+    return { count: 0, expression: '^cart[]{}' };
+  }
+  if (!raw || typeof raw !== 'string') return { count: 0, expression: '^cart[]{}' };
+  let count = 0;
+  const items = [];
+  for (const part of raw.split(',')) {
+    const match = /^([a-z0-9-]+)(?::([1-9]\d*))?$/.exec(part.trim());
+    if (!match) continue;
+    const qty = Number(match[2] || 1);
+    count += qty;
+    const id = match[1].replace(/-/g, '_');
+    items.push(qty > 1 ? `${id}:${qty}` : id);
+  }
+  return {
+    count,
+    expression: items.length ? `^cart{ ${items.join(', ')} }` : '^cart[]{}',
+  };
+}
+
+export function syncHeaderCartAction(header) {
+  if (!(header instanceof HTMLElement)) return;
+  const actions = header.querySelector('.spw-header-actions');
+  if (!(actions instanceof HTMLElement)) return;
+
+  if (!wiredCartHeaders.has(header)) {
+    wiredCartHeaders.add(header);
+    const refresh = () => syncHeaderCartAction(header);
+    window.addEventListener?.(HEADER_CART_EVENT, refresh);
+    window.addEventListener?.('storage', (event) => {
+      if (event.key === HEADER_CART_KEY) refresh();
+    });
+  }
+
+  const { count, expression } = readHeaderCartSummary();
+  let link = actions.querySelector('.spw-header-action--cart');
+  if (count <= 0) {
+    if (link instanceof HTMLElement) link.hidden = true;
+    return;
+  }
+  if (!(link instanceof HTMLAnchorElement)) {
+    link = document.createElement('a');
+    link.className = 'spw-header-action spw-header-action--cart';
+    link.href = '/shop/#cart';
+    link.dataset.spwOperator = 'substrate';
+    link.dataset.spwTarget = 'shop-cart';
+    actions.prepend(link);
+  }
+  link.hidden = false;
+  writeTextContent(link, `$cart(${count})`);
+  const title = `${expression} — open studio shop cart`;
+  if (link.title !== title) link.title = title;
+  const ariaLabel = `Open studio cart (${count} ${count === 1 ? 'item' : 'items'})`;
+  if (link.getAttribute('aria-label') !== ariaLabel) link.setAttribute('aria-label', ariaLabel);
+}
 
 const ATTENTION_RELATION_LABELS = Object.freeze({
   breath: 'breath',
@@ -86,6 +151,7 @@ export function syncHeaderActions(header) {
   }
 
   syncAttentionPosturePanel(panel, posture);
+  syncHeaderCartAction(header);
 }
 
 export function ensureAttentionPosturePanel(header, pill) {
