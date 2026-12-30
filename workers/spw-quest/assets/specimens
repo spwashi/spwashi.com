@@ -446,7 +446,7 @@
 
 <section id="pages" class="band" aria-labelledby="pages-title">
   <h2 id="pages-title">From the pages</h2>
-  <p>The rarer lines on spwashi.com's pages. Find reads all 1287.</p>
+  <p>The rarer lines on spwashi.com's pages. Find reads all 1302.</p>
   <details class="kind" id="pages-charged" open>
     <summary>With a charge in front <span class="count">17</span></summary>
     <ol class="shelf">
@@ -664,7 +664,7 @@
     <p class="kind-more">24 of 26. <a href="#q">Find</a> reads the rest.</p>
   </details>
   <details class="kind" id="pages-marked">
-    <summary>With a mark in front <span class="count">195</span></summary>
+    <summary>With a mark in front <span class="count">206</span></summary>
     <ol class="shelf">
       <li class="specimen" id="s-r-6f521d93">
       <p class="name">/</p>
@@ -787,7 +787,7 @@
       <p class="moves"><a class="main" href="/pivot?s=r-d3a7e4b4">Change a slot</a> <span class="more"><a href="/specimens?a=r-d3a7e4b4#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=%23%3Eperiodical%5Bpi%5D%7Bissue%2C%20figure%2C%20uses%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-d3a7e4b4">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/domains/wap.mom/#domain-frame">spwashi.com/about/domains/wap.mom/#domain-frame</a></span></p>
     </li>
     </ol>
-    <p class="kind-more">24 of 195. <a href="#q">Find</a> reads the rest.</p>
+    <p class="kind-more">24 of 206. <a href="#q">Find</a> reads the rest.</p>
   </details>
   <details class="kind" id="pages-scened">
     <summary>Held in a scene <span class="count">106</span></summary>

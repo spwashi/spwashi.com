@@ -548,7 +548,7 @@ export const FEATURE_DEFS = [
     id: 'bundle-composer',
     layer: MODULE_LAYERS.FEATURE,
     when: MOUNT_WHEN.IMMEDIATE,
-    route: 'services',
+    route: ['services', 'shop'],
     selector: '[data-bundle-composer]',
     describes: 'services[bundle]{compose.range.send} skill bundle from the ladder',
     updates: [

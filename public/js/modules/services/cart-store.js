@@ -13,6 +13,41 @@ export const CART_CHANGE_EVENT = 'spw:cart:change';
 const CREATIVE_LANES = new Set(['art', 'media']);
 const TECHNICAL_LANES = new Set(['small', 'design', 'engineering', 'qa']);
 
+const COMPANION_PAIRS = Object.freeze({
+  'page-check': ['trace', 'text-link-kit', 'phone-feel'],
+  trace: ['page-check', 'half-hour', 'debloat-pass'],
+  'text-link-kit': ['phone-feel', 'sunlight-type', 'search-ai-ready'],
+  'phone-feel': ['text-link-kit', 'sunlight-type', 'debloat-pass'],
+  'sunlight-type': ['search-ai-ready', 'phone-feel', 'text-link-kit'],
+  'search-ai-ready': ['sunlight-type', 'text-link-kit', 'debloat-pass'],
+  'debloat-pass': ['phone-feel', 'keep-alive', 'search-ai-ready'],
+  'visual-refresh': ['debloat-pass', 'text-link-kit', 'keep-alive'],
+  'author-site': ['text-link-kit', 'handoff', 'signup'],
+  'business-site': ['search-ai-ready', 'handoff', 'keep-alive'],
+  plate: ['share-images', 'epub', 'cover'],
+  cover: ['author-site', 'share-images', 'epub'],
+  clip: ['caption', 'preview', 'cue-sheet'],
+  diagnostic: ['hour-block', 'debloat-pass', 'search-ai-ready'],
+  'ai-check': ['half-hour', 'diagnostic'],
+});
+
+/** Suggest up to `max` unpicked companion SKU ids that naturally pair with current picks. */
+export function suggestCompanions(selectedIds = [], max = 3) {
+  const held = new Set(selectedIds);
+  if (!held.size) return [];
+  const scores = new Map();
+  for (const id of held) {
+    for (const candidate of COMPANION_PAIRS[id] || []) {
+      if (held.has(candidate)) continue;
+      scores.set(candidate, (scores.get(candidate) || 0) + 1);
+    }
+  }
+  return [...scores.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, max)
+    .map(([id]) => id);
+}
+
 const DISCOVERY_TRAILS = Object.freeze({
   empty: Object.freeze({
     prompt: 'Explore a topic first, or add items from any page:',
@@ -44,7 +79,7 @@ const DISCOVERY_TRAILS = Object.freeze({
   }),
 });
 
-/** "fix:3,page-check" -> Map { fix => 3, page-check => 1 } */
+/** "trace:3,page-check" -> Map { trace => 3, page-check => 1 } */
 export function parseSelection(text) {
   const picks = new Map();
   String(text || '').split(',').forEach((part) => {
@@ -54,7 +89,7 @@ export function parseSelection(text) {
   return picks;
 }
 
-/** Map { fix => 3, page-check => 1 } -> "fix:3,page-check" */
+/** Map { trace => 3, page-check => 1 } -> "trace:3,page-check" */
 export function formatSelection(picks) {
   return [...picks.entries()]
     .filter(([, qty]) => qty > 0)

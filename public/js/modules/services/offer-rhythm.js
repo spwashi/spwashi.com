@@ -27,18 +27,18 @@
 // Workbench relation: mutation and harmony, side by side: NAME_SETS keeps the creator's canon and the workbench names for the same thirteen.
 export const SEQUENCE = Object.freeze([
   { id: 'potential', sigil: '~', lanes: ['scope-note', 'taste-pass', 'lunch', 'caption'] },
-  { id: 'vibration', sigil: '#', lanes: ['intro-card', 'routing', 'share-images', 'preview'] },
-  { id: 'ground', sigil: '.', lanes: ['diagnostic', 'page-check', 'keep-alive'] },
+  { id: 'vibration', sigil: '#', lanes: ['intro-card', 'routing', 'share-images', 'preview', 'text-link-kit'] },
+  { id: 'ground', sigil: '.', lanes: ['diagnostic', 'page-check', 'keep-alive', 'search-ai-ready'] },
   { id: 'wonder', sigil: '?', lanes: ['half-hour', 'scope-note', 'doodle', 'ai-check'] },
-  { id: 'action', sigil: '!', lanes: ['fix', 'repair-pass', 'hour-block'] },
-  { id: 'value', sigil: '*', lanes: ['plate', 'cover', 'logo', 'epub'] },
-  { id: 'subject', sigil: '&', lanes: ['author-site', 'business-site', 'single-page', 'chapter'] },
-  { id: 'perspective', sigil: '@', lanes: ['taste-pass', 'qa-pass', 'page-check'] },
-  { id: 'concept', sigil: '< >', lanes: ['arch-memo', 'interactive-cover', 'logo'] },
-  { id: 'scene', sigil: '( )', lanes: ['video', 'interactive-cover', 'single-page', 'clip', 'cue-sheet'] },
+  { id: 'action', sigil: '!', lanes: ['trace', 'repair-pass', 'hour-block', 'phone-feel', 'debloat-pass'] },
+  { id: 'value', sigil: '*', lanes: ['plate', 'cover', 'logo', 'epub', 'sunlight-type'] },
+  { id: 'subject', sigil: '&', lanes: ['author-site', 'business-site', 'single-page', 'chapter', 'visual-refresh'] },
+  { id: 'perspective', sigil: '@', lanes: ['taste-pass', 'qa-pass', 'page-check', 'text-link-kit', 'sunlight-type'] },
+  { id: 'concept', sigil: '< >', lanes: ['arch-memo', 'interactive-cover', 'logo', 'search-ai-ready'] },
+  { id: 'scene', sigil: '( )', lanes: ['video', 'interactive-cover', 'single-page', 'clip', 'cue-sheet', 'phone-feel'] },
   { id: 'mode', sigil: '[ ]', lanes: ['extra-page', 'search', 'signup'] },
-  { id: 'definition', sigil: '{ }', lanes: ['handoff', 'app-sprint', 'arch-memo'] },
-  { id: 'integration', sigil: '^', lanes: ['retainer', 'light-retainer', 'core-retainer', 'tending', 'handoff'] },
+  { id: 'definition', sigil: '{ }', lanes: ['handoff', 'app-sprint', 'arch-memo', 'debloat-pass'] },
+  { id: 'integration', sigil: '^', lanes: ['retainer', 'light-retainer', 'core-retainer', 'tending', 'handoff', 'visual-refresh'] },
 ]);
 
 /**
@@ -81,7 +81,7 @@ export const DEALS = Object.freeze({
   enabled: true,
   rule: 'edges',
   off: 0.1,
-  never: ['lunch', 'fix', 'half-hour', 'page-check'],
+  never: ['lunch', 'trace', 'half-hour', 'page-check'],
 });
 
 export function dealRule(search = globalThis.location?.search || '') {

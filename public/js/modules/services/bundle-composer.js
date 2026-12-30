@@ -12,14 +12,15 @@
  * Granular items carry a count input (data-qty-for) beside their checkbox;
  * a count above one travels as id:count in presets, links, and the block.
  *
- * Serialization: ^bundle[Services.Bundle ref:YYYY]{ … }
- * Share: /services/?bundle=fix:3,page-check,author-site#compose-a-bundle
+ * Serialization: ^estimate[services, YYYY]{ … }
+ * Share: /services/?bundle=trace:3,page-check,author-site#compose-a-bundle
  */
+import { mountCartSpw, offerText, openOfferCard } from './cart-spw.js';
 import { emitSpwAction } from '/public/js/kernel/shared.js';
 import { readJson, writeJson } from '/public/js/kernel/storage-utils.js';
 import { copySeed, downloadSpwText } from '/public/js/interface/seed-exits.js';
 import { paintSpw } from '/public/js/semantic/spw-inline-paint.js';
-import { CART_KEY, cartStateExpression, discoveryForLanes, formatSelection, inferPosture, parseSelection, readCart, syncCartBadges, toSpwId, writeCart } from './cart-store.js';
+import { CART_CHANGE_EVENT, CART_KEY, cartStateExpression, discoveryForLanes, formatSelection, inferPosture, parseSelection, readCart, suggestCompanions, syncCartBadges, toSpwId, writeCart } from './cart-store.js';
 import { NAME_SETS, SEQUENCE, dealFor, dealRule, dealsVisible, inSeason, isMutated, normalizeMutation, rhythmFor, rhythmLine } from './offer-rhythm.js';
 
 export { CART_KEY, parseSelection };
@@ -89,7 +90,9 @@ function readSkill(input, qtyInput) {
     open: input.dataset.open === 'true',
     unit: input.dataset.unit || '',
     quoted: input.dataset.quoted === 'true',
-    note: input.dataset.note || '',
+    platform: input.dataset.platform,
+    probe: input.dataset.spwSemanticExpression || '',
+    description: input.closest('label')?.querySelector('small')?.textContent?.split('·').slice(1).join('·').trim() || '',
   };
 }
 
@@ -111,25 +114,32 @@ function rangeText(min, max, open, unit = '') {
 }
 
 export function summarize(skills) {
+  const media = skills.filter((s) => s.platform);
   const fixed = skills.filter((s) => !s.quoted && !s.unit && s.min != null);
   const recurring = skills.filter((s) => !s.quoted && s.unit);
   const quoted = skills.filter((s) => s.quoted);
   const min = fixed.reduce((sum, s) => sum + s.min * s.qty, 0);
   const max = fixed.reduce((sum, s) => sum + (s.max ?? s.min) * s.qty, 0);
   const open = fixed.some((s) => s.open);
-  const parts = [];
-  if (fixed.length) parts.push(rangeText(min, max, open));
+  const rates = [];
+  if (fixed.length) rates.push({ min, max, open, unit: '' });
   /* Monthly lines sum into one rate, so tending + a retainer reads as one bill. */
   const units = [...new Set(recurring.map((s) => s.unit))];
   units.forEach((unit) => {
     const lines = recurring.filter((s) => s.unit === unit);
     const lo = lines.reduce((sum, s) => sum + s.min * s.qty, 0);
     const hi = lines.reduce((sum, s) => sum + (s.max ?? s.min) * s.qty, 0);
-    parts.push(rangeText(lo, hi, lines.some((s) => s.open), unit));
+    rates.push({ min: lo, max: hi, open: lines.some((s) => s.open), unit });
   });
+  const parts = rates.map((rate) => rangeText(rate.min, rate.max, rate.open, rate.unit));
+  if (media.length) {
+    const allocations = media.map((item) => `${priceLabel(item)} for ${item.platform}`);
+    parts[0] += ` (includes ${allocations.join(' and ')} promotion)`;
+    if (!skills.some((s) => s.id === 'clip' || s.id === 'video')) parts.push('video scope to confirm');
+  }
   if (quoted.length) parts.push(`${quoted.length} quoted`);
   const lanes = [...new Set(skills.map((s) => s.lane))];
-  return { min, max, open, parts, lanes, fixed, recurring, quoted };
+  return { min, max, open, rates, media, parts, lanes, fixed, recurring, quoted };
 }
 
 function bundleName(lanes) {
@@ -146,18 +156,36 @@ function expression(skills, lanes) {
 /* Today's rhythm deal, applied to the ladder price; the list price stays on the skill. */
 function withDeal(skill, rhythm, dealsOn) {
   const off = dealsOn && rhythm ? dealFor(rhythm, skill.id) : 0;
-  if (!off || skill.quoted || skill.min == null) return skill;
+  if (skill.platform || !off || skill.quoted || skill.min == null) return skill;
   const cut = (n) => (n == null ? n : Math.round(n * (1 - off)));
   return { ...skill, off, listMin: skill.min, listMax: skill.max, min: cut(skill.min), max: cut(skill.max) };
+}
+
+// Record the arithmetic separately from questions the client can test.
+// An open estimate has no ceiling, even when individual lines have ranges.
+function priceMeasures(summary) {
+  const rows = [];
+  for (const { min: low, max: high, open, unit: period } of summary.rates) {
+    const unit = period ? `USD/${period}` : 'USD';
+    const bounds = open ? [['floor', low]] : low === high ? [['total', low]] : [['low', low], ['high', high]];
+    for (const [bound, value] of bounds) {
+      rows.push(`  %estimate[${bound}]{ kind = "objective"; source = "selected catalog rates × quantities after discounts"; value = ${value}; unit = "${unit}" }`);
+    }
+  }
+  return rows;
 }
 
 export function block(skills, summary, rhythm) {
   const year = new Date().getFullYear();
   const items = skills.map((s) => `${itemLabel(s)} ${priceLabel(s)}`).join(' · ');
-  const line = (key, value) => `  ${key.padEnd(10)}: "${value}"`;
+  const line = (key, value) => `  ${key.padEnd(10)} = ${JSON.stringify(value)}`;
   return [
-    `^bundle[Services.Bundle ref:${year}]{`,
-    line('lanes', summary.lanes.join(' ')),
+    `^estimate[services, ${year}]{`,
+    `  ${expression(skills, summary.lanes)}`,
+    ...priceMeasures(summary),
+    ...summary.media.map((s) => `  %budget[${toSpwId(s.id)}]{ kind = "objective"; source = "included in studio estimate for ${s.platform} promotion"; value = ${s.min * s.qty}; unit = "USD" }`),
+    ...(summary.media.length ? [line('promotion', 'Spwashi runs the approved promotion and sends a written performance report.')] : []),
+    ...skills.filter((s) => s.probe).map((s) => `  !probe[${toSpwId(s.id)}]{ ${s.probe} }`),
     line('skills', skills.map(selectionToken).join(' ')),
     line('items', items),
     line('range', summary.parts.join(' + ') || 'nothing chosen'),
@@ -166,6 +194,30 @@ export function block(skills, summary, rhythm) {
     line('next', '/contact/ — or reply to this block'),
     '}',
   ].join('\n');
+}
+
+// Only planned amounts are known at quote time. Missing observations are never zero.
+export function reportTemplate(media) {
+  return media.map((item) => {
+    const platform = toSpwId(item.platform);
+    const metric = (name, unit) =>
+      `  %${name}{ kind = "objective"; source = "${item.platform} paid campaign"; value = "unreported"; unit = "${unit}" }`;
+    return [
+      `^report[${platform}]{`,
+      '  post = ""',
+      '  goal = ""',
+      '  reporting_window = ""',
+      '  platform_receipt = ""',
+      `  %budget{ kind = "objective"; source = "studio estimate"; value = ${item.min * item.qty}; unit = "USD" }`,
+      metric('spend', 'USD'),
+      metric('views', 'views'),
+      metric('link_clicks', 'clicks'),
+      '  unspent_budget_note = ""',
+      '  interpretation = ""',
+      '  next_test = ""',
+      '}',
+    ].join('\n');
+  }).join('\n\n');
 }
 
 function shareHref(skills) {
@@ -189,18 +241,35 @@ export class BundleComposer {
     this.presets = [...host.querySelectorAll('[data-bundle-preset], [data-cart-add]')];
     this.lines = host.querySelector('.shop-lines');
     this.tools = host.querySelector('.shop-tools');
+    this.selectedOnly = false;
     this.filter = () => {
-      const term = this.tools.querySelector('input').value.trim().toLowerCase();
-      const lane = this.tools.querySelector('select').value;
+      if (!this.tools) return;
+      const term = (this.tools.querySelector('input')?.value || '').trim().toLowerCase();
+      const lane = this.tools.querySelector('select')?.value || '';
+      let visibleCount = 0;
+      let totalCount = 0;
       let found = false;
       for (const group of host.querySelectorAll('.bundle-lane')) {
+        const laneOk = !lane || lane === group.dataset.lane;
         for (const label of group.querySelectorAll('.bundle-skill')) {
-          label.hidden = !label.textContent.toLowerCase().includes(term);
+          totalCount += 1;
+          const box = label.querySelector('input[type="checkbox"][name="skill"]');
+          const matchesTerm = !term || label.textContent.toLowerCase().includes(term) || toSpwId(box?.value).includes(term);
+          const matchesSelected = !this.selectedOnly || Boolean(box?.checked);
+          const show = laneOk && matchesTerm && matchesSelected;
+          label.hidden = !show;
+          if (show) visibleCount += 1;
         }
-        group.hidden = Boolean(lane && lane !== group.dataset.lane) || !group.querySelector('.bundle-skill:not([hidden])');
+        group.hidden = !laneOk || !group.querySelector('.bundle-skill:not([hidden])');
         found ||= !group.hidden;
       }
-      host.querySelector('[data-shop-empty]').hidden = found;
+      const emptyEl = host.querySelector('[data-shop-empty]');
+      if (emptyEl) emptyEl.hidden = found;
+      const countEl = this.tools.querySelector('[data-shop-count]');
+      if (countEl) {
+        const filtered = Boolean(term || lane || this.selectedOnly);
+        countEl.textContent = filtered ? `${visibleCount} of ${totalCount} items` : `${totalCount} items`;
+      }
     };
     if (this.tools) {
       this.tools.querySelector('select').options.length = 1;
@@ -216,6 +285,9 @@ export class BundleComposer {
     this.dealsOn = dealsVisible();
     this.readout = host.querySelector('[data-bundle-readout]');
     this.nameEl = host.querySelector('[data-bundle-name]');
+    this.cardButton = host.querySelector('[data-bundle-action="card"]');
+    this.offerButton = host.querySelector('[data-bundle-action="offer"]');
+    this.reportButton = host.querySelector('[data-bundle-action="report"]');
     this.rangeEl = host.querySelector('[data-bundle-range]');
     this.expressionEl = host.querySelector('[data-bundle-expression]');
     this.shapeEl = host.querySelector('[data-bundle-shape]');
@@ -223,18 +295,25 @@ export class BundleComposer {
     this.countEl = host.querySelector('[data-bundle-count]');
     this.statePillEl = host.querySelector('[data-cart-state-pill]');
     this.discoveryEl = host.querySelector('[data-cart-discovery]');
+    this.companionsEl = host.querySelector('[data-cart-companions]');
     this.canvasDoorEl = host.querySelector('[data-bundle-door-canvas]');
     this.pivotDoorEl = host.querySelector('[data-bundle-door-pivot]');
     this.lastCleared = null;
     this.pulseTimer = null;
+    this.writingCart = false;
     this.onStorage = (event) => {
       if (event.key !== CART_KEY) return;
       this.apply(readCart());
       this.update('sync');
     };
+    this.onCartChange = () => {
+      if (this.writingCart) return;
+      this.apply(readCart());
+      this.update('sync');
+    };
     this.onChange = (event) => {
       /* Setting a count means you want the item: check it rather than make you click twice. */
-      if (this.tools?.contains(event.target)) return;
+      if (this.tools?.contains(event.target) || this.editor?.contains(event.target)) return;
       const qtyFor = event?.target?.dataset?.qtyFor;
       if (qtyFor) {
         const box = this.inputs.find((input) => input.value === qtyFor);
@@ -250,13 +329,43 @@ export class BundleComposer {
     host.addEventListener('change', this.onChange);
     host.addEventListener('click', this.onClick);
     window.addEventListener?.('storage', this.onStorage);
+    window.addEventListener?.(CART_CHANGE_EVENT, this.onCartChange);
     this.paintGallerySpw();
     this.markSeason();
     this.captionPresets();
     this.restore();
     if (this.tools) this.filter();
+    this.editor = host.querySelector('.cart-editor');
+    if (this.editor) this.disposeEditor = this.mountEditor();
     this.update('init');
     host.dataset.bundleComposer = 'ready';
+  }
+
+  mountEditor() {
+    const catalog = new Map();
+    for (const input of this.inputs) {
+      const qty = this.qtyInputs.get(input.value);
+      const item = withDeal(readSkill(input), this.rhythm, this.dealsOn);
+      catalog.set(toSpwId(item.id), {
+        ...item, limit: Number(qty?.max || 1), price: priceLabel(item),
+      });
+    }
+    return mountCartSpw(this.editor, {
+      catalog,
+      current: () => new Map(this.selected().map((s) => [s.id, s.qty])),
+      describe: (picks) => {
+        const skills = [...picks].map(([id, qty]) => {
+          const item = { ...catalog.get(toSpwId(id)), qty };
+          return { ...item, price: priceLabel(item) };
+        });
+        return { picks, skills, range: summarize(skills).parts.join(' + ') };
+      },
+      add: (picks) => this.addItems(formatSelection(picks)),
+      replace: (picks) => {
+        this.apply(picks);
+        this.update('change');
+      },
+    });
   }
 
   paintGallerySpw() {
@@ -339,7 +448,8 @@ export class BundleComposer {
         button.hidden = false;
         return;
       }
-      button.dataset.presetRange = range;
+      if (button.closest('.shop-video')) button.hidden = false;
+      else button.dataset.presetRange = range;
       button.setAttribute('aria-description', `${button.title || ''} · ${range}`);
     });
   }
@@ -379,7 +489,9 @@ export class BundleComposer {
       const storageEl = this.host.querySelector('.shop-storage');
       if (reason === 'change') {
         const tokens = formatSelection(picks);
+        this.writingCart = true;
         const saved = writeCart(picks);
+        this.writingCart = false;
         if (storageEl) {
           storageEl.replaceChildren();
           if (!saved) {
@@ -401,7 +513,8 @@ export class BundleComposer {
           }
         }
         const url = new URL(window.location.href);
-        if (url.searchParams.has(PARAM)) {
+        if (url.searchParams.has(PARAM) || url.searchParams.has('spw')) {
+          url.searchParams.delete('spw');
           url.searchParams.delete(PARAM);
           window.history.replaceState(window.history.state, '', url);
         }
@@ -444,6 +557,9 @@ export class BundleComposer {
   update(reason) {
     const skills = this.selected();
     const summary = summarize(skills);
+    if (this.cardButton) this.cardButton.hidden = !skills.length;
+    if (this.offerButton) this.offerButton.hidden = !skills.length;
+    if (this.reportButton) this.reportButton.hidden = !summary.media.length;
     const name = bundleName(summary.lanes);
     const expr = expression(skills, summary.lanes);
     if (this.nameEl) this.nameEl.textContent = skills.length ? name : 'Choose a project or item';
@@ -465,7 +581,13 @@ export class BundleComposer {
       this.pivotDoorEl.href = `https://spw.quest/pivot?line=${encodeURIComponent(expr)}`;
     }
     if (this.countEl) this.countEl.textContent = String(skills.reduce((n, s) => n + s.qty, 0));
+    const rangeSummary = summary.parts.join(' + ');
+    for (const jumpRange of this.host.querySelectorAll('[data-cart-jump-range]')) {
+      jumpRange.textContent = rangeSummary ? ` · ${rangeSummary}` : '';
+    }
     this.renderCart(skills, reason);
+    this.renderCompanions(skills);
+    if (this.tools && this.selectedOnly) this.filter();
     this.host.dataset.bundleCount = String(skills.length);
     this.host.dataset.bundleLanes = summary.lanes.join(' ');
     const state = skills.length === 0 ? 'empty' : skills.length < 3 ? 'forming' : 'composed';
@@ -493,21 +615,80 @@ export class BundleComposer {
     });
     this.presets.forEach((button) => {
       const picks = parseSelection(button.dataset.cartAdd || button.dataset.bundlePreset);
+      const held = picks.size > 0 && [...picks].every(([id, n]) =>
+        (skills.find((s) => s.id === id)?.qty || 0) >= n);
       const full = [...picks].some(([id, n]) =>
         (skills.find((s) => s.id === id)?.qty || 0) + n > Number(this.qtyInputs.get(id)?.max || 1));
       button.disabled = full;
       if (button.dataset.cartAdd) {
-        button.firstChild.textContent = full ? 'Limit reached ' : '+ Add ';
+        button.closest('article')?.toggleAttribute('data-card-held', held);
+        button.firstChild.textContent = full ? 'Limit reached ' : held ? '✓ In cart · + Add ' : '+ Add ';
         button.setAttribute('aria-label', [
-          full ? 'Limit reached for' : 'Add', button.closest('article').querySelector('h4').textContent,
+          full ? 'Limit reached for' : held ? 'Add another' : 'Add',
+          button.closest('article').querySelector('h4').textContent,
           button.querySelector('strong').textContent,
         ].join(' '));
+      } else {
+        button.setAttribute('aria-pressed', String(held));
       }
     });
     if (reason === 'change') emitSpwAction('^bundle.compose', `${skills.length} skills · ${name}`);
   }
 
+  renderCompanions(skills) {
+    if (!this.companionsEl) return;
+    const ids = suggestCompanions(skills.map((s) => s.id), 3);
+    const items = ids
+      .map((id) => this.inputs.find((input) => input.value === id))
+      .filter(Boolean)
+      .map((input) => withDeal(readSkill(input), this.rhythm, this.dealsOn));
+    this.companionsEl.replaceChildren();
+    this.companionsEl.hidden = items.length === 0;
+    if (!items.length) return;
+    const label = document.createElement('span');
+    label.className = 'shop-companions__label';
+    label.textContent = 'Often paired with:';
+    this.companionsEl.append(label);
+    for (const item of items) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'shop-companion-chip';
+      chip.dataset.cartCompanion = item.id;
+      chip.textContent = `+ ${item.label} · ${priceLabel(item)}`;
+      this.companionsEl.append(chip);
+    }
+  }
+
   handleClick(event) {
+    const selectedToggle = event.target.closest('[data-shop-selected-only]');
+    if (selectedToggle instanceof HTMLElement) {
+      event.preventDefault();
+      this.selectedOnly = !this.selectedOnly;
+      selectedToggle.setAttribute('aria-pressed', String(this.selectedOnly));
+      this.filter();
+      return;
+    }
+    const resetFilter = event.target.closest('[data-shop-reset-filter]');
+    if (resetFilter instanceof HTMLElement) {
+      event.preventDefault();
+      if (this.tools) {
+        const search = this.tools.querySelector('input');
+        const select = this.tools.querySelector('select');
+        if (search) search.value = '';
+        if (select) select.value = '';
+      }
+      this.selectedOnly = false;
+      const toggle = this.tools?.querySelector('[data-shop-selected-only]');
+      if (toggle) toggle.setAttribute('aria-pressed', 'false');
+      this.filter();
+      return;
+    }
+    const companion = event.target.closest('[data-cart-companion]');
+    if (companion instanceof HTMLElement) {
+      event.preventDefault();
+      this.addItems(companion.dataset.cartCompanion);
+      return;
+    }
     const mutation = event.target.closest('[data-rhythm-mutate]');
     if (mutation instanceof HTMLElement) {
       event.preventDefault();
@@ -564,8 +745,20 @@ export class BundleComposer {
       emitSpwAction('^bundle.copy', bundleName(summary.lanes));
       return;
     }
+    if (action === 'card' && skills.length) {
+      void openOfferCard({ skills, range: summary.parts.join(' + ') }, button);
+      return;
+    }
+    if (action === 'offer' && skills.length) {
+      void copySeed(offerText(skills, summary.parts.join(' + ')), button);
+      return;
+    }
     if (action === 'share') {
       void copySeed(shareHref(skills), button, { copied: '✓ link copied' });
+      return;
+    }
+    if (action === 'report' && summary.media.length) {
+      downloadSpwText(reportTemplate(summary.media), 'promotion-report-template', button);
       return;
     }
     if (action === 'download') {
@@ -585,8 +778,10 @@ export class BundleComposer {
   }
 
   destroy() {
+    this.disposeEditor?.();
     if (this.pulseTimer) clearTimeout(this.pulseTimer);
     window.removeEventListener?.('storage', this.onStorage);
+    window.removeEventListener?.(CART_CHANGE_EVENT, this.onCartChange);
     this.tools?.removeEventListener('input', this.filter);
     this.host.removeEventListener('change', this.onChange);
     this.host.removeEventListener('click', this.onClick);

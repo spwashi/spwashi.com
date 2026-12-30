@@ -5,7 +5,7 @@ import { parse } from '../../public/js/semantic/spw-workbench-reader.js';
 import { expressionReading } from '../../public/js/semantic/expression-places.js';
 import { CART_KEY, cartExpression, formatSelection, initShopCartLinks, mergeCartTokens } from '../../public/js/modules/services/shop-cart-link.js';
 import { CART_KEY as COMPOSER_CART_KEY, BundleComposer } from '../../public/js/modules/services/bundle-composer.js';
-import { addedExpression, cartStateExpression, discoveryForLanes, heldExpression, inferPosture, toSpwId } from '../../public/js/modules/services/cart-store.js';
+import { addedExpression, cartStateExpression, discoveryForLanes, heldExpression, inferPosture, suggestCompanions, toSpwId } from '../../public/js/modules/services/cart-store.js';
 import { formatSpwReading, paintSpw } from '../../public/js/semantic/spw-inline-paint.js';
 import { formatTierExpression } from '../../public/js/modules/services/configurator.js';
 
@@ -41,9 +41,19 @@ test('inferPosture and discoveryForLanes classify regional state machines cleanl
   assert.equal(trail.links.length, 2);
 });
 
+test('suggestCompanions ranks unpicked pairings without repeating held items', () => {
+  assert.deepEqual(suggestCompanions([]), []);
+  const fromLink = suggestCompanions(['text-link-kit']);
+  assert.deepEqual(fromLink, ['phone-feel', 'sunlight-type', 'search-ai-ready']);
+  const combined = suggestCompanions(['text-link-kit', 'phone-feel']);
+  assert.equal(combined[0], 'sunlight-type');
+  assert.equal(combined.includes('text-link-kit'), false);
+  assert.equal(combined.includes('phone-feel'), false);
+});
+
 test('shop-cart-link and bundle-composer share one CART_KEY, formatSelection, and toSpwId', () => {
   assert.equal(CART_KEY, COMPOSER_CART_KEY);
-  assert.equal(formatSelection(new Map([['fix', 2], ['zero', 0], ['plate', 1]])), 'fix:2,plate');
+  assert.equal(formatSelection(new Map([['trace', 2], ['zero', 0], ['plate', 1]])), 'trace:2,plate');
   assert.equal(toSpwId('page-check'), 'page_check');
   assert.equal(toSpwId('share-images'), 'share_images');
 });
@@ -66,7 +76,7 @@ test('shop gallery expressions parse cleanly and match the services catalog', ()
 
 test('mergeCartTokens adds and increments shared cart tokens cleanly', () => {
   assert.equal(mergeCartTokens('', 'page-check,fix'), 'page-check,fix');
-  assert.equal(mergeCartTokens('fix', 'fix:2,plate'), 'fix:3,plate');
+  assert.equal(mergeCartTokens('trace', 'trace:2,plate'), 'trace:3,plate');
   assert.equal(mergeCartTokens('page-check,fix:2', 'fix,handoff'), 'page-check,fix:3,handoff');
 });
 
@@ -99,7 +109,7 @@ test('cartExpression, cartStateExpression, addedExpression, and heldExpression e
 });
 
 test('initShopCartLinks skips controls inside [data-bundle-composer]', () => {
-  const inside = { dataset: { cartAdd: 'fix' }, hidden: true, closest: (sel) => (sel === '[data-bundle-composer]' ? {} : null) };
+  const inside = { dataset: { cartAdd: 'trace' }, hidden: true, closest: (sel) => (sel === '[data-bundle-composer]' ? {} : null) };
   const root = {
     matches: () => false,
     querySelectorAll: (sel) => (sel === '[data-cart-add]' ? [inside] : []),
@@ -113,7 +123,7 @@ test('initShopCartLinks skips controls inside [data-bundle-composer]', () => {
 test('BundleComposer updates state pill and restores cleared cart on undo', () => {
   const pill = { innerHTML: '', title: '' };
   const stripTags = (html) => String(html).replace(/<[^>]+>/g, '');
-  const input = { value: 'fix', checked: true, dataset: { lane: 'small', label: 'One fix', min: '75', max: '75' }, closest: () => null };
+  const input = { value: 'trace', checked: true, dataset: { lane: 'small', label: 'Issue trace', min: '75', max: '75' }, closest: () => null };
   const host = Object.assign(new Element(), {
     dataset: {},
     matches: (sel) => sel === '[data-bundle-composer]',

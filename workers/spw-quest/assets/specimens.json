@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1404,
+  "count": 1419,
   "specimens": [
     {
       "id": "h-capsule",
@@ -4191,6 +4191,51 @@
       "line": "utility[fire]{lobby ~> luckwrights}"
     },
     {
+      "id": "r-4b7e7b99",
+      "source": "routes",
+      "line": "?continuity{ path[before] ~ path[after] }"
+    },
+    {
+      "id": "r-2215f8bf",
+      "source": "routes",
+      "line": "?delivery{ submit; confirm; inspect_inbox }"
+    },
+    {
+      "id": "r-7395e54d",
+      "source": "routes",
+      "line": "?discovery{ page@reader ~ record@index }"
+    },
+    {
+      "id": "r-2dd29479",
+      "source": "routes",
+      "line": "?performance@tiktok{ (budget ~ spend) & views & clicks }"
+    },
+    {
+      "id": "r-5bc9babf",
+      "source": "routes",
+      "line": "?performance@x{ (budget ~ spend) & views & clicks }"
+    },
+    {
+      "id": "r-cc25602c",
+      "source": "routes",
+      "line": "?preview@recipient{ title & image }"
+    },
+    {
+      "id": "r-a6ae9c67",
+      "source": "routes",
+      "line": "?price@reader{ item & amount & unit }"
+    },
+    {
+      "id": "r-11ab58a3",
+      "source": "routes",
+      "line": "?tap@customer{ open; select; verify_destination }"
+    },
+    {
+      "id": "r-25f53a59",
+      "source": "routes",
+      "line": "?trace{ expected ~ observed }"
+    },
+    {
       "id": "r-3ab1e649",
       "source": "routes",
       "line": "@services{ scope, creator, systems, ecosystem }<lane>"
@@ -4226,9 +4271,9 @@
       "line": "bundle[team]{ page_check; handoff }<cart>"
     },
     {
-      "id": "r-cd9c2b65",
+      "id": "r-97e0a023",
       "source": "routes",
-      "line": "bundle[web]{ page_check; fix }<cart>"
+      "line": "bundle[web]{ page_check; trace }<cart>"
     },
     {
       "id": "r-e0aac9ea",
@@ -4496,6 +4541,16 @@
       "line": "specimen[settings]{tune; link; build}"
     },
     {
+      "id": "r-079b7dfd",
+      "source": "routes",
+      "line": "?task@customer{ !probe{ try; observe } ~> ^brief{ evidence & scope } }"
+    },
+    {
+      "id": "r-b7583a36",
+      "source": "routes",
+      "line": "^estimate[cart]{ token & quantity ~> scope & price }"
+    },
+    {
       "id": "r-05efd4e7",
       "source": "routes",
       "line": "bundle[advisory]{ diagnostic }<cart>"
@@ -4509,6 +4564,26 @@
       "id": "r-444eee6d",
       "source": "routes",
       "line": "bundle[author]{ author_site }<cart>"
+    },
+    {
+      "id": "r-faef7e12",
+      "source": "routes",
+      "line": "bundle[discover]{ sunlight_type, search_ai_ready }<cart>"
+    },
+    {
+      "id": "r-d9b50262",
+      "source": "routes",
+      "line": "bundle[refresh]{ visual_refresh, debloat_pass, text_link_kit }<cart>"
+    },
+    {
+      "id": "r-aea31497",
+      "source": "routes",
+      "line": "bundle[storefront]{ text_link_kit, phone_feel }<cart>"
+    },
+    {
+      "id": "r-0fce0983",
+      "source": "routes",
+      "line": "promotion[video]{ !edit{ clip & caption } ~> @client{ approve } ~> @studio{ promote; report } }"
     },
     {
       "id": "r-da09bd34",

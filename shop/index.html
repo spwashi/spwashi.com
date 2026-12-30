@@ -59,12 +59,106 @@
             </p>
             <p><span class="spw-interactive-expression" data-spw-interactive-expression="true" data-spw-expression-key="shop-gallery-specimen" data-spw-semantic-expression="shop@gallery{ browse; collect; estimate }&lt;cart&gt;">shop@gallery{ browse; collect; estimate }&lt;cart&gt;</span></p>
             <nav class="frame-operators" aria-label="Shop destinations">
+                <a class="spw-chip" data-spw-operator="wonder" href="#shop-budget">? Start with a budget</a>
+                <a class="spw-chip" data-spw-operator="integration" href="#compose-a-bundle">^ Bundle with Spw</a>
+                <a class="spw-chip" data-spw-operator="frame" href="#video-promotion">#&gt; Video + promotion</a>
+                <a class="spw-chip" data-spw-handle="true" href="#owner-craft" data-spw-operator="perspective">@what_you_ask</a>
                 <a class="spw-chip" data-spw-handle="true" href="#shop-gallery" data-spw-operator="frame">#&gt;gallery</a>
                 <a class="spw-chip" data-spw-handle="true" href="#shop-items" data-spw-operator="potential">~all_items</a>
                 <a class="spw-chip" data-spw-handle="true" href="#bundle-summary" data-spw-operator="substrate">$cart(<span data-shop-cart-count>0</span>)</a>
                 <a class="spw-chip" data-spw-handle="true" href="/design/folios/#folio-prices" data-spw-operator="value">*folio_shelf</a>
                 <a class="spw-chip" data-spw-handle="true" href="/services/#pricing" data-spw-operator="perspective">@full_pricing</a>
             </nav>
+            <div id="shop-budget" class="shop-budget" hidden>
+                <h2>What fits your budget?</h2>
+                <label>One-time budget in USD
+                    <input type="number" min="0" step="0.01" placeholder="Enter an amount" inputmode="decimal">
+                </label>
+                <div class="budget-choices">
+                    <button type="button" value="150">$150</button>
+                    <button type="button" value="320">$320</button>
+                    <button type="button" value="500">$500</button>
+                </div>
+                <p>Compare one-time offers within your limit. Monthly plans, open-ended prices and custom quotes stay separate.</p>
+                <select aria-label="Preview an option within budget" hidden></select>
+                <small role="status"></small>
+            </div>
+        </section>
+
+        <section class="spw-frame" id="owner-craft" aria-labelledby="owner-craft-title" data-spw-kind="frame" data-spw-role="reference" data-spw-operator="perspective" data-spw-form="brace" data-spw-semantic-expression="?task@customer{ !probe{ try; observe } ~&gt; ^brief{ evidence &amp; scope } }">
+            <header class="frame-heading" data-spw-slot="header">
+                <a class="frame-sigil" href="#owner-craft" data-spw-operator="perspective">@craft</a>
+                <h2 id="owner-craft-title">What should a customer be able to do?</h2>
+            </header>
+            <p class="shop-craft-lede">Try a check on your own site before spending anything. If you want help, send the link, what you expected and what happened. We’ll agree on access and scope before a deposit.</p>
+            <div class="shop-craft-grid">
+                <article class="spw-panel" data-spw-operator="frame" id="check-text-link-kit" data-spw-semantic-expression="?preview@recipient{ title &amp; image }">
+                    <small>Sharing</small>
+                    <h3>What shows up when I send my link?</h3>
+                    <p>Send the page and your preferred image. Get a preview card, title, description and icons for the browser and home screen.</p>
+                    <details>
+                        <summary>Try this check</summary>
+                        <p>Paste the URL into a message draft. Does the preview name the right offer? Save a screenshot and the app name. Some apps cache older images.</p>
+                        <code class="shop-card-expr">?preview@recipient{ title &amp; image }</code>
+                    </details>
+                    <div class="shop-add-inline"><button type="button" data-cart-add="text-link-kit" data-cart-label="!add[text_link_kit]">+ Link preview &amp; icon kit · $275</button></div>
+                </article>
+                <article class="spw-panel" data-spw-operator="action" id="check-phone-feel" data-spw-semantic-expression="?tap@customer{ open; select; verify_destination }">
+                    <small>Phone use</small>
+                    <h3>Can a customer call me from this page?</h3>
+                    <p>Pick a page and a next step. Get lighter opening images, adjusted tap targets and a direct call or map link.</p>
+                    <details>
+                        <summary>Try this check</summary>
+                        <p>Open the page on your phone. Tap the link as the images load. Did the intended number or destination open? Compare on the same phone and connection.</p>
+                        <code class="shop-card-expr">?tap@customer{ open; select; verify_destination }</code>
+                    </details>
+                    <div class="shop-add-inline"><button type="button" data-cart-add="phone-feel" data-cart-label="!add[phone_feel]">+ Phone speed &amp; thumb pass · $450</button></div>
+                </article>
+                <article class="spw-panel" data-spw-operator="value" id="check-sunlight-type" data-spw-semantic-expression="?price@reader{ item &amp; amount &amp; unit }">
+                    <small>Reading</small>
+                    <h3>Can I find a price at a glance?</h3>
+                    <p>Send a menu or rate sheet. Get revised type, spacing and contrast, with a comparison of the same section before and after.</p>
+                    <details>
+                        <summary>Try this check</summary>
+                        <p>Choose one item. Ask someone to find its price on a phone and read the unit aloud. Note any zooming or confusion between neighboring rows.</p>
+                        <code class="shop-card-expr">?price@reader{ item &amp; amount &amp; unit }</code>
+                    </details>
+                    <div class="shop-add-inline"><button type="button" data-cart-add="sunlight-type" data-cart-label="!add[sunlight_type]">+ Typography &amp; contrast pass · $400</button></div>
+                </article>
+                <article class="spw-panel" data-spw-operator="wonder" id="check-search-ai-ready" data-spw-semantic-expression="?discovery{ page@reader ~ record@index }">
+                    <small>Discovery</small>
+                    <h3>Can someone tell where I work and what I offer?</h3>
+                    <p>Send the service page and verified business details. Get revised headings, image descriptions and structured data where applicable. Search placement and AI citations remain uncertain.</p>
+                    <details>
+                        <summary>Try this check</summary>
+                        <p>Read the headings in order. Compare the location and service name on the page with the structured data. Flag anything a customer could misread.</p>
+                        <code class="shop-card-expr">?discovery{ page@reader ~ record@index }</code>
+                    </details>
+                    <div class="shop-add-inline"><button type="button" data-cart-add="search-ai-ready" data-cart-label="!add[search_ai_ready]">+ Search &amp; AI legibility pass · $450</button></div>
+                </article>
+                <article class="spw-panel" data-spw-operator="normalize" id="check-debloat-pass" data-spw-semantic-expression="?delivery{ submit; confirm; inspect_inbox }">
+                    <small>Inquiries</small>
+                    <h3>Did the inquiry reach the right person?</h3>
+                    <p>Identify a form and its intended inbox. Get a review of the scripts it needs, agreed cleanup and a record of the test submission.</p>
+                    <details>
+                        <summary>Try this check</summary>
+                        <p>With permission, send a labeled test message. Compare the on-screen confirmation with the inbox receipt. If the message stops, record the last step you can verify.</p>
+                        <code class="shop-card-expr">?delivery{ submit; confirm; inspect_inbox }</code>
+                    </details>
+                    <div class="shop-add-inline"><button type="button" data-cart-add="debloat-pass" data-cart-label="!add[debloat_pass]">+ Bloat &amp; form cleanup · $600</button></div>
+                </article>
+                <article class="spw-panel" data-spw-operator="integration" id="check-visual-refresh" data-spw-semantic-expression="?continuity{ path[before] ~ path[after] }">
+                    <small>Continuity</small>
+                    <h3>Can we refresh the site and keep familiar paths?</h3>
+                    <p>Bring a page you want to change and a link customers rely on. Get a visual revision on the current platform and a record of the paths checked.</p>
+                    <details>
+                        <summary>Try this check</summary>
+                        <p>Start from a saved link. Follow the same task before and after the revision. Compare the destination and note any step that disappeared or moved.</p>
+                        <code class="shop-card-expr">?continuity{ path[before] ~ path[after] }</code>
+                    </details>
+                    <div class="shop-add-inline"><button type="button" data-cart-add="visual-refresh" data-cart-label="!add[visual_refresh]">+ Visual refresh · $1,800+</button></div>
+                </article>
+            </div>
         </section>
 
         <section class="spw-frame" id="compose-a-bundle" data-spw-kind="frame" data-spw-role="vessel" data-spw-form="brace" data-spw-operator="integration" data-spw-feature="bundle-composer" data-spw-semantic-expression="services[bundle]{compose; range; send}&lt;product&gt;" aria-labelledby="shop-gallery-title">
@@ -72,14 +166,66 @@
                 <div class="shop-gallery" id="shop-gallery" aria-labelledby="shop-gallery-title">
                     <header>
                         <h2 id="shop-gallery-title">Featured gallery</h2>
-                        <a class="shop-jump" href="#bundle-summary">Cart <span data-cart-count>0</span> ↗</a>
+                        <a class="shop-jump" href="#bundle-summary">Cart <span data-cart-count>0</span><span class="shop-jump__range" data-cart-jump-range></span> ↗</a>
                     </header>
                     <noscript>Use the item prices below to build a list and <a href="/contact/#fastest-routes">send it for a quote</a>. Enable JavaScript for a running cart.</noscript>
+                    <details class="cart-editor" hidden data-spw-semantic-expression="^estimate[cart]{ token &amp; quantity ~&gt; scope &amp; price }">
+                        <summary>Build a bundle with Spw</summary>
+                        <p>Paste an estimate, edit a gallery bundle or choose a token. Use <samp>caption:2</samp> for two captions. The preview uses today’s catalog prices. Choose Make card to share a screenshot or PNG that opens this draft.</p>
+                        <label>Bundle expression
+                            <textarea rows="3" spellcheck="false" autocapitalize="off" placeholder="^cart{ clip, caption:2, preview }"></textarea>
+                        </label>
+                        <div class="cart-editor-tools">
+                            <select aria-label="Add a catalog token to the draft"><option value="">+ Choose a token</option></select>
+                            <button class="cart-load" type="button">Edit current cart</button>
+                        </div>
+                        <code class="shop-card-expr" hidden></code>
+                        <ul aria-label="Draft items"></ul>
+                        <p role="status"></p>
+                        <div class="cart-editor-tools">
+                            <button class="cart-card" type="button" disabled>Make card</button>
+                            <button class="cart-share" type="button" disabled>Copy offer</button>
+                            <button class="cart-commit" type="button" disabled>Add draft to cart</button>
+                            <a href="#bundle-summary">View cart</a>
+                        </div>
+                    </details>
+                    <section class="shop-video" id="video-promotion" aria-labelledby="video-title" data-spw-semantic-expression="promotion[video]{ !edit{ clip &amp; caption } ~&gt; @client{ approve } ~&gt; @studio{ promote; report } }">
+                        <h3 id="video-title">A short video, a paid promotion and a performance report</h3>
+                        <p>Send a clip you have permission to promote and a link to your offer. I’ll edit a video up to 30 seconds long, with one revision. You pay me the package price. I put $100 of it toward promoting your video on TikTok or X.</p>
+                        <div class="shop-video-options">
+                            <article>
+                                <h4>Single post · $320</h4>
+                                <p>$220 for the edit, one caption, campaign management and report. The remaining $100 goes to ads.</p>
+                                <code class="shop-card-expr">post{ clip &amp; caption } ~&gt; !promote ~&gt; ^report</code>
+                                <div role="group" aria-label="Add a single post with promotion">
+                                    <button type="button" hidden data-bundle-preset="clip,caption,tiktok-spend">+ TikTok</button>
+                                    <button type="button" hidden data-bundle-preset="clip,caption,x-spend">+ X</button>
+                                </div>
+                            </article>
+                            <article>
+                                <h4>Two caption options · $460</h4>
+                                <p>$360 for the edit, two caption options, a preview image, campaign management and report. The remaining $100 goes to ads.</p>
+                                <code class="shop-card-expr">post{ clip &amp; caption[2] &amp; preview } ~&gt; !promote ~&gt; ^report</code>
+                                <div role="group" aria-label="Add two caption options with promotion">
+                                    <button type="button" hidden data-bundle-preset="clip,caption:2,preview,tiktok-spend">+ TikTok</button>
+                                    <button type="button" hidden data-bundle-preset="clip,caption:2,preview,x-spend">+ X</button>
+                                </div>
+                            </article>
+                        </div>
+                        <p><strong>Before launch</strong> we agree on the goal, audience, dates and how to handle any unspent budget. You approve the video and caption. I check eligibility and run the promotion on your chosen platform. Reach and sales vary.</p>
+                        <p><strong>After the promotion</strong> I send a written report comparing the budget with actual spend, showing available views and link clicks, and recommending one thing to try next.</p>
+                        <details><summary>What goes into the report?</summary>
+                            <p>I’ll identify the post and campaign dates, include the platform’s figures for paid activity and flag any unavailable metrics. A click tells us someone followed a link. A sale needs separate evidence.</p>
+                            <code class="shop-card-expr">^report{ (budget ~ spend) &amp; evidence } ~&gt; ?next_test</code>
+                        </details>
+                        <p>Each button adds a full package. For the same video on both platforms, add the second $100 promotion under <a href="#shop-items">individual items</a>.</p>
+                        <a href="#bundle-summary">Review the split in your cart ↓</a>
+                    </section>
                     <div class="shop-shelf shop-shelf--gallery">
-                        <article data-spw-operator="action" data-spw-form="brace" data-spw-concept="page-craft" data-spw-semantic-expression="bundle[web]{ page_check; fix }&lt;cart&gt;">
-                            <img src="/public/images/assets/cutouts/cutout-making-stuff-display.webp" alt="Cutout illustration for making and repairing web pages" decoding="async" width="188" height="138">
-                            <div><small>!web[01]</small><h4>Fix a page</h4><p>Accessibility, phone, and speed read of one page, plus one repair shipped.</p><code class="shop-card-expr">bundle[web]{ page_check; fix }&lt;cart&gt;</code></div>
-                            <button type="button" data-cart-add="page-check,fix" aria-label="Add Fix a page to cart" hidden>+ Add <strong></strong></button>
+                        <article data-spw-operator="action" data-spw-form="brace" data-spw-concept="page-craft" data-spw-semantic-expression="bundle[web]{ page_check; trace }&lt;cart&gt;">
+                            <img src="/public/images/assets/cutouts/cutout-making-stuff-display.webp" alt="Cutout illustration for reading and tracing web pages" decoding="async" width="188" height="138">
+                            <div><small>!web[01]</small><h4>Trace a page</h4><p>A page review and an attempt to reproduce one issue. Get the steps, evidence and next options.</p><code class="shop-card-expr">bundle[web]{ page_check; trace }&lt;cart&gt;</code></div>
+                            <button type="button" data-cart-add="page-check,trace" aria-label="Add Trace a page to cart" hidden>+ Add <strong></strong></button>
                         </article>
                         <article data-spw-operator="value" data-spw-form="angle" data-spw-semantic-expression="bundle[media]{ clip, caption:2, preview }&lt;cart&gt;">
                             <img src="/public/images/assets/cutouts/cutout-horn-display.webp" alt="Cutout illustration of a horn for media clips" decoding="async" width="188" height="138">
@@ -121,6 +267,21 @@
                             <div><small>$advisory[09]</small><h4>Diagnostic + memo</h4><p>Recorded call plus a written memo your team or seminar can cite.</p><code class="shop-card-expr">bundle[advisory]{ diagnostic }&lt;cart&gt;</code></div>
                             <button type="button" data-cart-add="diagnostic" aria-label="Add Diagnostic session + memo to cart" hidden>+ Add <strong></strong></button>
                         </article>
+                        <article data-spw-operator="frame" data-spw-form="brace" data-spw-concept="page-craft" data-spw-semantic-expression="bundle[storefront]{ text_link_kit, phone_feel }&lt;cart&gt;">
+                            <img src="/public/images/assets/cutouts/cutout-companies-display.webp" alt="Cutout illustration for storefront links and mobile speed" loading="lazy" decoding="async" width="720" height="575">
+                            <div><small>#&gt;storefront[10]</small><h4>Look sharp in texts &amp; on phones</h4><p>A link preview, icons and a phone pass on the page customers open.</p><code class="shop-card-expr">bundle[storefront]{ text_link_kit, phone_feel }&lt;cart&gt;</code></div>
+                            <button type="button" data-cart-add="text-link-kit,phone-feel" aria-label="Add Look sharp in texts and on phones to cart" hidden>+ Add <strong></strong></button>
+                        </article>
+                        <article data-spw-operator="wonder" data-spw-form="square" data-spw-concept="page-craft" data-spw-semantic-expression="bundle[discover]{ sunlight_type, search_ai_ready }&lt;cart&gt;">
+                            <img src="/public/images/assets/cutouts/cutout-alphabet-display.webp" alt="Cutout illustration for readable typography and search legibility" loading="lazy" decoding="async" width="460" height="720">
+                            <div><small>?discover[11]</small><h4>Make a service page easier to read</h4><p>Pair a typography pass with clearer headings, image descriptions and business details.</p><code class="shop-card-expr">bundle[discover]{ sunlight_type, search_ai_ready }&lt;cart&gt;</code></div>
+                            <button type="button" data-cart-add="sunlight-type,search-ai-ready" aria-label="Add Make a service page easier to read to cart" hidden>+ Add <strong></strong></button>
+                        </article>
+                        <article data-spw-operator="action" data-spw-form="brace" data-spw-concept="page-craft" data-spw-semantic-expression="bundle[refresh]{ visual_refresh, debloat_pass, text_link_kit }&lt;cart&gt;">
+                            <img src="/public/images/assets/cutouts/cutout-app-ecology-display.webp" alt="Cutout illustration for refreshing a site without a rebuild" loading="lazy" decoding="async" width="590" height="720">
+                            <div><small>!refresh[12]</small><h4>Refresh without a rebuild</h4><p>Refresh an existing page, check a form submission and update the preview customers share.</p><code class="shop-card-expr">bundle[refresh]{ visual_refresh, debloat_pass, text_link_kit }&lt;cart&gt;</code></div>
+                            <button type="button" data-cart-add="visual-refresh,debloat-pass,text-link-kit" aria-label="Add Refresh without a rebuild to cart" hidden>+ Add <strong></strong></button>
+                        </article>
                     </div>
                     <p class="shop-next"><a href="#shop-items">Browse every item ↓</a> · <a href="/design/folios/#folio-prices">Laminated folios ($8–$14 sheets)</a> · <a href="/tools/budgeting/#number-sense">Compare offering scales</a></p>
                 </div>
@@ -128,18 +289,20 @@
                 <div class="bundle-composer__lanes" id="shop-items">
                     <h3>Shop by item</h3>
                     <div class="shop-tools" hidden>
-                        <label>Find an item<input type="search" placeholder="Try caption or logo"></label>
+                        <label>Find an item<input type="search" placeholder="Try phone, contrast, or logo"></label>
                         <label>Category<select><option value="">All items</option></select></label>
+                        <button type="button" class="shop-filter-toggle" data-shop-selected-only aria-pressed="false">In cart only</button>
+                        <span class="shop-tools-count" data-shop-count aria-live="polite"></span>
                         <a href="#bundle-summary">View cart (<span data-cart-count>0</span>)</a>
                     </div>
-                    <p data-shop-empty hidden>No matching items. Try another category or a shorter search.</p>
+                    <p data-shop-empty hidden>No matching items. <button type="button" class="shop-undo" data-shop-reset-filter>!reset[filter]</button></p>
                     <fieldset class="bundle-lane" data-lane="small" data-spw-operator="action">
                         <legend><code class="shop-lane-sigil">!small_jobs</code> <span>Small jobs</span></legend>
                         <p class="bundle-lane__note">Choose a quantity to estimate the cost of a small job.</p>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="lunch" data-lane="small" data-label="Signal boost" data-min="25" data-max="25"> <span>Signal boost</span> <small>$25 · a quick question answered, or a slice of model compute</small></label>
-                        <label class="bundle-skill"><input type="checkbox" name="skill" value="fix" data-lane="small" data-label="One fix" data-min="75" data-max="75" data-each="fix"> <span>One fix</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="fix" min="1" max="12" value="1" inputmode="numeric" aria-label="How many: One fix"> <small>$75 each · one bug, layout, or copy change, shipped</small></label>
+                        <label class="bundle-skill"><input type="checkbox" name="skill" value="trace" data-spw-semantic-expression="?trace{ expected ~ observed }" data-lane="small" data-label="Issue trace" data-min="75" data-max="75" data-each="issue"> <span>Issue trace</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="trace" min="1" max="12" value="1" inputmode="numeric" aria-label="How many: Issue trace"> <small>$75 each · reproduction attempt, evidence and next steps</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="half-hour" data-lane="small" data-label="Half hour" data-min="120" data-max="120" data-each="session"> <span>Half hour</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="half-hour" min="1" max="8" value="1" inputmode="numeric" aria-label="How many: Half hour"> <small>$120 each · a call or pairing session, with notes</small></label>
-                        <label class="bundle-skill"><input type="checkbox" name="skill" value="page-check" data-lane="small" data-label="Page check" data-min="150" data-max="150" data-each="page"> <span>Page check</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="page-check" min="1" max="10" value="1" inputmode="numeric" aria-label="How many: Page check"> <small>$150 each · accessibility, phone, and speed read of one page, with fixes listed</small></label>
+                        <label class="bundle-skill"><input type="checkbox" name="skill" value="page-check" data-lane="small" data-label="Page check" data-min="150" data-max="150" data-each="page"> <span>Page check</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="page-check" min="1" max="10" value="1" inputmode="numeric" aria-label="How many: Page check"> <small>$150 each · accessibility, phone, and speed read of one page, with ranked next moves</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="hour-block" data-lane="small" data-label="Hour block" data-min="1000" data-max="1000"> <span>Hour block</span> <small>$1,000 · five hours, used across a month</small></label>
                     </fieldset>
                     <fieldset class="bundle-lane" data-lane="art" data-spw-operator="value">
@@ -157,9 +320,13 @@
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="taste-pass" data-lane="design" data-label="Taste pass" data-min="500" data-max="500"> <span>Taste pass</span> <small>$500 · a page or flow read by the network</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="interactive-cover" data-lane="design" data-label="Interactive cover page" data-min="1500" data-max="1500"> <span>Interactive cover page</span> <small>$1,500 · a small hosted page with motion or touch</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="author-site" data-lane="design" data-label="Author site" data-min="2500" data-max="2500"> <span>Author site</span> <small>$2,500 · portfolio or launch surface</small></label>
+                        <label class="bundle-skill"><input type="checkbox" name="skill" value="visual-refresh" data-spw-semantic-expression="?continuity{ path[before] ~ path[after] }" data-lane="design" data-label="Visual refresh" data-min="1800" data-max="1800" data-open="true"> <span>Visual refresh</span> <small>$1,800+ · visual revision and checks on agreed paths</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="repair-pass" data-lane="design" data-label="Launch / repair pass" data-min="5000" data-max="5000" data-open="true"> <span>Launch / repair pass</span> <small>$5,000+ · stabilize a site or product surface</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="business-site" data-lane="design" data-label="Durable business site" data-min="8000" data-max="8000" data-open="true"> <span>Durable business site</span> <small>$8,000+ · routes, copy, components, and a handoff a teammate and an agent can both read</small></label>
-                        <p class="bundle-lane__note">Add to a site</p>
+                        <p class="bundle-lane__note">Refine or add to a site</p>
+                        <label class="bundle-skill"><input type="checkbox" name="skill" value="text-link-kit" data-spw-semantic-expression="?preview@recipient{ title &amp; image }" data-lane="design" data-label="Link preview &amp; icon kit" data-min="275" data-max="275"> <span>Link preview &amp; icon kit</span> <small>$275 · preview card, metadata and icons</small></label>
+                        <label class="bundle-skill"><input type="checkbox" name="skill" value="sunlight-type" data-spw-semantic-expression="?price@reader{ item &amp; amount &amp; unit }" data-lane="design" data-label="Typography &amp; contrast pass" data-min="400" data-max="400"> <span>Typography &amp; contrast pass</span> <small>$400 · type, spacing and contrast for a menu or rate sheet</small></label>
+                        <label class="bundle-skill"><input type="checkbox" name="skill" value="phone-feel" data-spw-semantic-expression="?tap@customer{ open; select; verify_destination }" data-lane="design" data-label="Phone speed &amp; thumb pass" data-min="450" data-max="450"> <span>Phone speed &amp; thumb pass</span> <small>$450 · opening images, tap targets and call or map link</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="single-page" data-lane="design" data-label="Single page" data-min="900" data-max="900" data-each="page"> <span>Single page</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="single-page" min="1" max="6" value="1" inputmode="numeric" aria-label="How many: Single page"> <small>$900 each · one new page in an existing site, one close</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="extra-page" data-lane="design" data-label="Extra page" data-min="600" data-max="600" data-each="page"> <span>Extra page</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="extra-page" min="1" max="10" value="1" inputmode="numeric" aria-label="How many: Extra page"> <small>$600 each · another page inside a site you are commissioning</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="signup" data-lane="design" data-label="Newsletter or signup" data-min="325" data-max="325"> <span>Newsletter or signup</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="signup" min="1" max="5" value="1" inputmode="numeric" aria-label="Quantity for Newsletter or signup"> <small>$325 · a form wired to the list you already use</small></label>
@@ -170,6 +337,8 @@
                     <fieldset class="bundle-lane" data-lane="engineering" data-spw-operator="wonder">
                         <legend><code class="shop-lane-sigil">?software</code> <span>Software &amp; advisory</span></legend>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="ai-check" data-lane="engineering" data-label="AI output review" data-min="300" data-max="300"> <span>AI output review</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="ai-check" min="1" max="6" value="1" inputmode="numeric" aria-label="Quantity for AI output review"> <small>$300 each · three redacted examples and a checklist for human review</small></label>
+                        <label class="bundle-skill"><input type="checkbox" name="skill" value="search-ai-ready" data-spw-semantic-expression="?discovery{ page@reader ~ record@index }" data-lane="engineering" data-label="Search &amp; AI legibility pass" data-min="450" data-max="450"> <span>Search &amp; AI legibility pass</span> <small>$450 · headings, image descriptions and structured business data</small></label>
+                        <label class="bundle-skill"><input type="checkbox" name="skill" value="debloat-pass" data-spw-semantic-expression="?delivery{ submit; confirm; inspect_inbox }" data-lane="engineering" data-label="Bloat &amp; form cleanup" data-min="600" data-max="600"> <span>Bloat &amp; form cleanup</span> <small>$600 · script cleanup and a documented form test</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="diagnostic" data-lane="engineering" data-label="Diagnostic session + memo" data-min="750" data-max="750"> <span>Diagnostic session + memo</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="diagnostic" min="1" max="4" value="1" inputmode="numeric" aria-label="Quantity for Diagnostic session + memo"> <small>$750 · a call plus a memo a team or a seminar can cite</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="micro-sprint" data-lane="engineering" data-label="One-close micro-sprint" data-min="1000" data-max="2400"> <span>One-close micro-sprint</span> <small>$1,000–$2,400 · one verified feature or harness in one close</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="arch-memo" data-lane="engineering" data-label="Architecture memo" data-min="5000" data-max="12000"> <span>Architecture memo</span> <small>$5,000–$12,000 · a codebase reading a team or a seminar can assign</small></label>
@@ -178,7 +347,7 @@
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="core-retainer" data-lane="engineering" data-label="Core retainer" data-min="2500" data-max="2500" data-unit="mo"> <span>Core retainer</span> <small>$2,500/mo · weekly decision support and small targeted fixes</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="retainer" data-lane="engineering" data-label="Embedded advisory" data-min="4500" data-max="8000" data-unit="mo"> <span>Embedded advisory</span> <small>$4,500–$8,000/mo · weekly advisory, diligence, and build oversight</small></label>
                         <p class="bundle-lane__note">Keep a site well</p>
-                        <label class="bundle-skill"><input type="checkbox" name="skill" value="keep-alive" data-lane="engineering" data-label="Keep-alive" data-min="150" data-max="150" data-unit="mo"> <span>Keep-alive</span> <small>$150/mo · updates, uptime checks, and one fix a month</small></label>
+                        <label class="bundle-skill"><input type="checkbox" name="skill" value="keep-alive" data-lane="engineering" data-label="Keep-alive" data-min="150" data-max="150" data-unit="mo"> <span>Keep-alive</span> <small>$150/mo · updates, uptime checks, and one scoped change a month on a known stack</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="tending" data-lane="engineering" data-label="Tending" data-min="600" data-max="600" data-unit="mo"> <span>Tending</span> <small>$600/mo · up to four hours of changes a month</small></label>
                     </fieldset>
                     <fieldset class="bundle-lane" data-lane="qa" data-spw-operator="normalize">
@@ -190,6 +359,8 @@
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="caption" data-lane="media" data-label="Post caption" data-min="45" data-max="45"> <span>Post caption</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="caption" min="1" max="20" value="1" inputmode="numeric" aria-label="Quantity for Post caption"> <small>$45 each · one caption up to 100 words from a supplied draft or clip</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="preview" data-lane="media" data-label="Preview image" data-min="95" data-max="95"> <span>Preview image</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="preview" min="1" max="12" value="1" inputmode="numeric" aria-label="Quantity for Preview image"> <small>$95 each · one crop and title treatment using supplied art</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="clip" data-lane="media" data-label="Short edit" data-min="175" data-max="175"> <span>Short edit</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="clip" min="1" max="12" value="1" inputmode="numeric" aria-label="Quantity for Short edit"> <small>$175 each · one cut up to 30 seconds from a supplied clip, one revision</small></label>
+                        <label class="bundle-skill"><input type="checkbox" name="skill" value="tiktok-spend" data-lane="media" data-label="TikTok promotion" data-platform="TikTok" data-min="100" data-max="100" data-spw-semantic-expression="?performance@tiktok{ (budget ~ spend) &amp; views &amp; clicks }"> <span>TikTok promotion</span> <small>$100 · ad spend within your video package. I manage the promotion and report results.</small></label>
+                        <label class="bundle-skill"><input type="checkbox" name="skill" value="x-spend" data-lane="media" data-label="X promotion" data-platform="X" data-min="100" data-max="100" data-spw-semantic-expression="?performance@x{ (budget ~ spend) &amp; views &amp; clicks }"> <span>X promotion</span> <small>$100 · ad spend within your video package. I manage the promotion and report results.</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="cue-sheet" data-lane="media" data-label="Live cue sheet" data-min="125" data-max="125"> <span>Live cue sheet</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="cue-sheet" min="1" max="8" value="1" inputmode="numeric" aria-label="Quantity for Live cue sheet"> <small>$125 each · a one-page running order for one live session</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="video" data-lane="media" data-label="Video" data-quoted="true"> <span>Video</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="video" min="1" max="8" value="1" inputmode="numeric" aria-label="Quantity for Video"> <small>quoted · short-form or explainer, from outline to cut</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="discord" data-lane="media" data-label="Discord moderation" data-quoted="true"> <span>Discord moderation</span> <small>quoted · monthly; rules, roles, and a calm room</small></label>
@@ -208,16 +379,36 @@
                     <p class="bundle-composer__name" data-bundle-name>Your cart is empty</p>
                     <p class="bundle-composer__range" role="status"><span data-bundle-count>0</span> <span data-cart-unit>units</span> · <span data-bundle-range>Choose a project or an item</span></p>
                     <ul class="shop-lines" aria-label="Cart items"></ul>
-                    <p class="shop-note">Copy the estimate and send it with your deadline. Monthly costs are separate. I’ll confirm scope, timing, and deposit in my reply.</p>
+                    <div class="shop-companions" data-cart-companions hidden></div>
+                    <p class="shop-note">Send the estimate, your deadline and a sample. I’ll confirm scope, custom prices and deposit. Monthly rates are separate.</p>
                     <small class="shop-storage" role="status"></small>
                     <p class="shop-discovery" data-cart-discovery></p>
                     <div class="bundle-composer__actions frame-operators" aria-label="Take the cart with you">
                         <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-action="copy" data-spw-operator="wonder">? copy estimate</button>
+                        <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-action="offer" data-spw-operator="concept-edge" hidden>&gt; Copy offer</button>
+                        <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-action="card" data-spw-operator="value" hidden>* Make card</button>
                         <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-action="download" data-spw-operator="value">*download_txt</button>
+                        <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-action="report" data-spw-operator="value" hidden>* Download report template</button>
                         <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-action="share" data-spw-operator="concept-edge">&gt;copy_link</button>
                         <a class="spw-chip" data-spw-handle="true" href="/contact/#fastest-routes" data-spw-operator="perspective" data-spw-action="enter">@request_quote</a>
                         <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-action="clear" data-spw-operator="action">!clear[cart]</button>
                     </div>
+                    <details class="shop-presets-disclosure"><summary>Quick bundles to add</summary>
+                        <div class="bundle-composer__presets">
+                            <div class="bundle-composer__preset-group frame-operators" role="group" aria-label="Storefront bundles">
+                                <span class="bundle-composer__preset-scale">@storefront</span>
+                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="text-link-kit,phone-feel" data-spw-operator="potential" title="Sharp text previews, favicon, and fast iPhone feel">~first_impression</button>
+                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="sunlight-type,search-ai-ready" data-spw-operator="potential" title="Type, contrast and structured business details">~sunlight_search</button>
+                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="visual-refresh,debloat-pass,text-link-kit" data-spw-operator="potential" title="Visual refresh, form test and link preview">~keep_your_stack</button>
+                            </div>
+                            <div class="bundle-composer__preset-group frame-operators" role="group" aria-label="Small jobs">
+                                <span class="bundle-composer__preset-scale">.small</span>
+                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="trace:3,page-check" data-spw-operator="potential" title="Three issue traces and a page check">~triage</button>
+                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="half-hour,page-check:2" data-spw-operator="potential" title="A half-hour call and two page checks">~second_look</button>
+                                <button type="button" class="spw-chip" data-spw-handle="true" data-bundle-preset="keep-alive" data-spw-operator="potential" title="Monthly updates, uptime checks, and one scoped change on a known stack">~keep_it_running</button>
+                            </div>
+                        </div>
+                    </details>
                     <p class="bundle-composer__rhythm" data-bundle-rhythm hidden></p>
                     <div class="bundle-composer__rhythm-mutate frame-operators" data-bundle-rhythm-mutate aria-label="Read the month another way" hidden>
                         <button type="button" class="spw-chip" data-spw-handle="true" data-rhythm-mutate="rotate" data-spw-operator="potential">~rotate</button>
