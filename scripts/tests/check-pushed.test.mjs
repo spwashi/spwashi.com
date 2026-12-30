@@ -44,7 +44,7 @@ test('the pushed checkout is that commit, not the dirty working tree', () => {
     const folio = path.join(tree.scratch, 'public/images/assets/folios');
     assert.ok(readdirSync(folio).some((name) => name.endsWith('.spw')));
     assert.equal(existsSync(path.join(tree.scratch, 'public/images/icon-192.png')), true);
-    assert.equal(existsSync(path.join(tree.scratch, 'public/images/app-icon.svg')), true);
+    assert.equal(existsSync(path.join(tree.scratch, 'public/images/apple-touch-icon.png')), true);
     assert.equal(
       existsSync(path.join(tree.scratch, 'public/images/assets/illustrations/garden-bed-atlas.spw')),
       true,

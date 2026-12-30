@@ -1,24 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
-  <!-- spw.quest app icon: #> in paper (#eee9dd) on the quest teal (#1b5c5d), PAPER_THEME in src/paper.js.
-       Full bleed; the mark sits inside the maskable safe circle (radius 205 around the center).
-       Render: for s in 180 192 512; do rsvg-convert -w $s -h $s quest.svg -o quest-$s.png; done; cp quest-512.png quest-mask-512.png -->
+  <!-- spw.quest mark: open wonder (?) held in an unfinished arc on layered indigo and plum.
+       Full bleed; the mark sits inside the maskable safe circle (radius 205 around 256,256).
+       The installed PNGs (quest-180.png, quest-192.png, quest-512.png, quest-mask-512.png) are
+       authored painted exports of this mark. -->
   <title id="title">spw.quest</title>
   <defs>
-    <radialGradient id="ground" cx="23%" cy="18%" r="105%">
-      <stop stop-color="#488c88"/>
-      <stop offset=".54" stop-color="#1b5c5d"/>
-      <stop offset="1" stop-color="#103437"/>
+    <radialGradient id="ground" cx="28%" cy="22%" r="92%">
+      <stop stop-color="#31385c"/>
+      <stop offset=".58" stop-color="#1d2441"/>
+      <stop offset="1" stop-color="#14182e"/>
     </radialGradient>
-    <linearGradient id="paper" x2=".4" y2="1">
-      <stop stop-color="#fff8df"/>
-      <stop offset="1" stop-color="#d4d3b8"/>
+    <linearGradient id="plum" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#4e304e"/>
+      <stop offset="1" stop-color="#321d36"/>
     </linearGradient>
-    <g id="mark" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path stroke-width="25" d="M177 151v210M243 151v210M137 220h139M137 292h139"/>
-    <path stroke-width="29" d="m304 194 69 62-69 62"/>
+    <linearGradient id="cream" x1=".2" y1="0" x2=".8" y2="1">
+      <stop stop-color="#fae8c3"/>
+      <stop offset=".55" stop-color="#efd09c"/>
+      <stop offset="1" stop-color="#d8b279"/>
+    </linearGradient>
+    <g id="mark">
+      <!-- Open crescent arc sweeping from lower-left over the top to upper-right -->
+      <path d="M 164 388 C 72 340, 48 214, 124 132 C 194 56, 332 42, 404 104 C 424 122, 434 146, 432 168 C 426 144, 412 122, 390 108 C 322 64, 206 78, 144 148 C 82 218, 96 330, 164 388 Z"/>
+      <!-- Question mark body with teardrop hook terminal -->
+      <path d="M 206 238 C 174 236, 164 202, 178 168 C 194 128, 242 108, 294 114 C 348 120, 378 158, 372 204 C 367 244, 336 268, 300 288 C 276 301, 260 318, 254 342 C 252 350, 244 352, 238 346 C 231 339, 232 320, 238 302 C 246 278, 268 258, 290 238 C 310 220, 318 198, 310 176 C 301 154, 274 146, 248 154 C 224 162, 210 180, 212 196 C 224 188, 242 194, 246 209 C 250 225, 232 240, 206 238 Z"/>
+      <!-- Question mark period -->
+      <circle cx="249" cy="390" r="30"/>
     </g>
   </defs>
   <rect width="512" height="512" fill="url(#ground)"/>
-  <use href="#mark" transform="translate(4 7)" stroke="#103437" opacity=".7"/>
-  <use href="#mark" stroke="url(#paper)"/>
+  <path d="M 0 364 C 98 338, 184 378, 286 352 C 370 330, 444 274, 512 244 L 512 512 L 0 512 Z" fill="url(#plum)" opacity=".88"/>
+  <path d="M 0 434 C 138 408, 268 456, 512 362 L 512 512 L 0 512 Z" fill="#29172d" opacity=".68"/>
+  <use href="#mark" transform="translate(5 9)" fill="#0e1022" opacity=".55"/>
+  <use href="#mark" fill="url(#cream)"/>
 </svg>

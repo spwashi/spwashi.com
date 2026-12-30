@@ -8,7 +8,7 @@
  * The working tree is often another session's files. Deploy checks out the
  * commit, so the local gate has to see that same tree. Images stay in the
  * main checkout. check:local reads three slices of them: the folio directory
- * (about 20 MB), the five install icons the PWA contract stats, and the
+ * (about 20 MB), the four install icons the PWA contract stats, and the
  * .spw sidecars the provenance index was built from. Those are extracted
  * from the commit. Picture bytes outside the folios and the icons stay out.
  *
@@ -24,7 +24,6 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FOLIOS = 'public/images/assets/folios';
 const PWA_SHELL_IMAGES = [
-  'public/images/app-icon.svg',
   'public/images/apple-touch-icon.png',
   'public/images/icon-192.png',
   'public/images/icon-512.png',

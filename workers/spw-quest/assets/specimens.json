@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1394,
+  "count": 1404,
   "specimens": [
     {
       "id": "h-capsule",
@@ -2336,6 +2336,21 @@
       "line": "disclosure[fold]{ ask ~> answer }"
     },
     {
+      "id": "r-822785d2",
+      "source": "routes",
+      "line": "doors[host]{ canvas & pivot }<cluster>"
+    },
+    {
+      "id": "r-40c2c328",
+      "source": "routes",
+      "line": "hook[playable]{ read ~> tune }<scene>"
+    },
+    {
+      "id": "r-654275b0",
+      "source": "routes",
+      "line": "panel[material]{ paper, ledger, matte, glass }<contrast>"
+    },
+    {
       "id": "r-a7a349c8",
       "source": "routes",
       "line": "photo[card]{ picture / caption }"
@@ -2361,14 +2376,44 @@
       "line": "ref[card]{ name ~> gist }<source>"
     },
     {
+      "id": "r-e5199b84",
+      "source": "routes",
+      "line": "specimen[hook]{ read ~> compare }<room>"
+    },
+    {
       "id": "r-9410d5f5",
       "source": "routes",
       "line": "specimen[kind]{ one ~> siblings }<look>"
     },
     {
+      "id": "r-17d4496d",
+      "source": "routes",
+      "line": "surface[glass]{ 12px; frosted; depth }<float>"
+    },
+    {
+      "id": "r-555d849e",
+      "source": "routes",
+      "line": "surface[ledger]{ 0px; ruled; edge_tension }<record>"
+    },
+    {
+      "id": "r-623dd064",
+      "source": "routes",
+      "line": "surface[matte]{ 5px; quiet; accent_strength }<aside>"
+    },
+    {
+      "id": "r-488a7236",
+      "source": "routes",
+      "line": "surface[paper]{ 2px; opaque; reading }<sheet>"
+    },
+    {
       "id": "r-387ccff8",
       "source": "routes",
       "line": "switch[mode]{ one & rest }"
+    },
+    {
+      "id": "r-edf286fe",
+      "source": "routes",
+      "line": "term[living]{ tap ~> cauldron }<memory>"
     },
     {
       "id": "r-e7149e38",
@@ -2394,6 +2439,11 @@
       "id": "r-288380df",
       "source": "routes",
       "line": "family[preview]{field,paper,ink,signal}"
+    },
+    {
+      "id": "r-4ce417f3",
+      "source": "routes",
+      "line": "aesthetics[venues]{ shared_grammar ~> distinct_voice }<specimens>"
     },
     {
       "id": "r-a169077e",

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28T00:56:34.416Z",
+  "generatedAt": "2026-12-29T23:14:41.814Z",
   "sourceRoot": "/public/images/",
-  "count": 2291,
+  "count": 2292,
   "concepts": [
     "about",
     "algorithm",
@@ -30,17 +30,6 @@
     "worldbuilding"
   ],
   "images": [
-    {
-      "id": "app",
-      "title": "App",
-      "path": "/public/images/app-icon.svg",
-      "directory": "public/images",
-      "format": "svg",
-      "bytes": 490,
-      "role": "thumbnail",
-      "concepts": [],
-      "swapHint": "Use /public/images/app-icon.svg when a thumbnail visual needs a stable tracked asset."
-    },
     {
       "id": "apple-touch",
       "title": "Apple Touch",
@@ -21868,17 +21857,6 @@
       "swapHint": "Use /public/images/creatures/whimsical-landscape.webp when a image visual needs a stable tracked asset."
     },
     {
-      "id": "favicon",
-      "title": "Favicon",
-      "path": "/public/images/favicon.svg",
-      "directory": "public/images",
-      "format": "svg",
-      "bytes": 249,
-      "role": "vector",
-      "concepts": [],
-      "swapHint": "Use /public/images/favicon.svg when a vector visual needs a stable tracked asset."
-    },
-    {
       "id": "abstract-wash-study-0",
       "title": "Abstract Wash Study 0",
       "path": "/public/images/home/abstract-wash-study-0.jpg",
@@ -22471,6 +22449,17 @@
       "swapHint": "Use /public/images/icon-maskable-512.png when a thumbnail visual needs a stable tracked asset."
     },
     {
+      "id": "pwa-frame-direction",
+      "title": "Pwa Frame Direction",
+      "path": "/public/images/icon-studies/pwa-frame-direction.svg",
+      "directory": "public/images/icon-studies",
+      "format": "svg",
+      "bytes": 490,
+      "role": "thumbnail",
+      "concepts": [],
+      "swapHint": "Use /public/images/icon-studies/pwa-frame-direction.svg when a thumbnail visual needs a stable tracked asset."
+    },
+    {
       "id": "pwa-frame-flow",
       "title": "Pwa Frame Flow",
       "path": "/public/images/icon-studies/pwa-frame-flow.svg",
@@ -22617,6 +22606,17 @@
       "swapHint": "Use /public/images/newyear/newyear-branch-share.jpg when a image visual needs a stable tracked asset."
     },
     {
+      "id": "early-projects",
+      "title": "Early Projects",
+      "path": "/public/images/plates/early-projects.svg",
+      "directory": "public/images/plates",
+      "format": "svg",
+      "bytes": 3852,
+      "role": "vector",
+      "concepts": [],
+      "swapHint": "Use /public/images/plates/early-projects.svg when a vector visual needs a stable tracked asset."
+    },
+    {
       "id": "operators",
       "title": "Operators",
       "path": "/public/images/plates/operators.svg",
@@ -22626,6 +22626,17 @@
       "role": "vector",
       "concepts": [],
       "swapHint": "Use /public/images/plates/operators.svg when a vector visual needs a stable tracked asset."
+    },
+    {
+      "id": "practice-years",
+      "title": "Practice Years",
+      "path": "/public/images/plates/practice-years.svg",
+      "directory": "public/images/plates",
+      "format": "svg",
+      "bytes": 22091,
+      "role": "vector",
+      "concepts": [],
+      "swapHint": "Use /public/images/plates/practice-years.svg when a vector visual needs a stable tracked asset."
     },
     {
       "id": "voices",
