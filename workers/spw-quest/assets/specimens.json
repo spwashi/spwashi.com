@@ -4246,34 +4246,34 @@
       "line": "attention[scenario]{available[estimate]{8points},required[target]{5points},fit[estimate]{75%},basis{self_rated_attention},period{one_session},effect{sustain}}"
     },
     {
-      "id": "r-10b0f532",
+      "id": "r-c19e41a9",
       "source": "routes",
-      "line": "bundle[launch]{ single_page, signup, share_images }<cart>"
+      "line": "bundle[launch]{ page[build], feature[signup], link[images] }<cart>"
     },
     {
-      "id": "r-7e53a6fd",
+      "id": "r-1a3cb6e2",
       "source": "routes",
-      "line": "bundle[media]{ clip, caption:2, preview }<cart>"
+      "line": "bundle[media]{ post[edit], post[text]:2, post[preview] }<cart>"
     },
     {
-      "id": "r-4a811376",
+      "id": "r-41fab187",
       "source": "routes",
-      "line": "bundle[publishing]{ epub, share_images }<cart>"
+      "line": "bundle[publishing]{ book[epub], link[images] }<cart>"
     },
     {
-      "id": "r-ac71b582",
+      "id": "r-0dce2d49",
       "source": "routes",
-      "line": "bundle[software]{ ai_check; half_hour }<cart>"
+      "line": "bundle[software]{ review[ai]; session[half_hour] }<cart>"
     },
     {
-      "id": "r-070934ab",
+      "id": "r-096e4d2c",
       "source": "routes",
-      "line": "bundle[team]{ page_check; handoff }<cart>"
+      "line": "bundle[team]{ page[check]; guide[handoff] }<cart>"
     },
     {
-      "id": "r-97e0a023",
+      "id": "r-80543468",
       "source": "routes",
-      "line": "bundle[web]{ page_check; trace }<cart>"
+      "line": "bundle[web]{ page[check]; review[issue] }<cart>"
     },
     {
       "id": "r-e0aac9ea",
@@ -4551,39 +4551,39 @@
       "line": "^estimate[cart]{ token & quantity ~> scope & price }"
     },
     {
-      "id": "r-05efd4e7",
+      "id": "r-6cad3387",
       "source": "routes",
-      "line": "bundle[advisory]{ diagnostic }<cart>"
+      "line": "bundle[advisory]{ session[diagnostic] }<cart>"
     },
     {
-      "id": "r-645dcd68",
+      "id": "r-fbf67f8f",
       "source": "routes",
-      "line": "bundle[art]{ plate }<cart>"
+      "line": "bundle[art]{ art[plate] }<cart>"
     },
     {
-      "id": "r-444eee6d",
+      "id": "r-4cf01f4e",
       "source": "routes",
-      "line": "bundle[author]{ author_site }<cart>"
+      "line": "bundle[author]{ site[author] }<cart>"
     },
     {
-      "id": "r-faef7e12",
+      "id": "r-fb1096a6",
       "source": "routes",
-      "line": "bundle[discover]{ sunlight_type, search_ai_ready }<cart>"
+      "line": "bundle[discover]{ improve[type], improve[discovery] }<cart>"
     },
     {
-      "id": "r-d9b50262",
+      "id": "r-93a60859",
       "source": "routes",
-      "line": "bundle[refresh]{ visual_refresh, debloat_pass, text_link_kit }<cart>"
+      "line": "bundle[refresh]{ site[refresh], improve[forms], link[preview] }<cart>"
     },
     {
-      "id": "r-aea31497",
+      "id": "r-98fa364d",
       "source": "routes",
-      "line": "bundle[storefront]{ text_link_kit, phone_feel }<cart>"
+      "line": "bundle[storefront]{ link[preview], improve[phone] }<cart>"
     },
     {
-      "id": "r-0fce0983",
+      "id": "r-64d16df5",
       "source": "routes",
-      "line": "promotion[video]{ !edit{ clip & caption } ~> @client{ approve } ~> @studio{ promote; report } }"
+      "line": "promotion[video]{ !prepare{ post[edit] & post[text] } ~> @client{ approve } ~> @studio{ promote; report } }"
     },
     {
       "id": "r-da09bd34",

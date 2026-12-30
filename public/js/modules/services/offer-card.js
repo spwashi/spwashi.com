@@ -1,4 +1,5 @@
 /** offer-card.js — draw the same print for an on-screen still, PNG and native share. */
+import { markPath } from './catalog-icons.js';
 import { offerQr } from './offer-qr.js';
 import { cardLink, offerText } from './cart-spw.js';
 import { copySeed } from '../../interface/seed-exits.js';
@@ -11,10 +12,12 @@ const palettes = [
 ];
 
 function caption(skills) {
+  if (skills.length === 1 && skills[0].id === 'caption' && skills[0].qty > 1) return skills[0].qty + ' versions of a post';
   if (skills.length === 1) return skills[0].label;
   const has = (id) => skills.some((s) => s.id === id);
   if (has('clip') && skills.some((s) => s.platform)) return 'Edit, promote & report';
-  if (has('clip') && has('caption')) return 'Revisit a clip';
+  if (has('clip') && has('caption')) return 'Video & post text';
+  if (has('caption') && has('preview')) return 'Words & image for a post';
   if (has('page-check') && has('trace')) return 'Trace a page';
   if (has('page-check') && has('handoff')) return 'Hand off a site';
   if (has('ai-check') && has('half-hour')) return 'Check an AI draft';
@@ -24,7 +27,7 @@ function caption(skills) {
 }
 
 // A family of curves shares the same center. The item spelling sets the tilt.
-function rosette(ctx, x, y, radius, seed, ink, accent, light) {
+function rosette(ctx, x, y, radius, seed, ink, accent, light, id) {
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(-.32);
@@ -46,11 +49,13 @@ function rosette(ctx, x, y, radius, seed, ink, accent, light) {
   ctx.arc(0, 0, radius * .26, 0, Math.PI * 2);
   ctx.fill();
   ctx.rotate(.32);
-  ctx.fillStyle = paper;
-  ctx.font = `bold ${radius * .28}px "JetBrains Mono", monospace`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('{ }', 0, 0);
+  const scale = radius * .38 / 24;
+  ctx.scale(scale, scale);
+  ctx.translate(-12, -12);
+  ctx.strokeStyle = paper;
+  ctx.lineWidth = 1.8;
+  ctx.lineJoin = ctx.lineCap = 'round';
+  ctx.stroke(new Path2D(markPath(id)));
   ctx.restore();
 }
 
@@ -108,7 +113,7 @@ export function drawOfferCard(canvas, offer, { vertical, palette, title, logo })
   rect(65, top + 91, 944, 2, '#ffffff77');
   const heading = wrap(ctx, title, tall ? 920 : 550, tall ? 108 : 100, 2, serif);
   heading.lines.forEach((row, i) => line(row, 62, top + 124 + heading.size * (.85 + i), paper, serif(heading.size), tall ? 920 : 550));
-  rosette(ctx, tall ? 665 : 830, tall ? 765 : 340, tall ? 202 : 151, seed, ink, accent, light);
+  rosette(ctx, tall ? 665 : 830, tall ? 765 : 340, tall ? 202 : 151, seed, ink, accent, light, skills.length === 1 ? skills[0].id : 'bundle');
   const detail = skills.length === 1 && skills[0].qty === 1 && skills[0].description
     ? skills[0].description
     : skills.slice(0, 4).map((s) => (s.qty > 1 ? s.qty + ' × ' : '') + s.label).join('  +  ')

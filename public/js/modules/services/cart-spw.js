@@ -1,10 +1,11 @@
 /** cart-spw.js — read a catalog selection without interpreting pasted prices or actions. */
-import { cartExpression, cartToken, formatSelection, spendToken, toSpwId } from './cart-store.js';
+import { cartExpression, cartToken, formatSelection, toSpwId } from './cart-store.js';
+import { keyForMode } from './catalog-modes.js';
 import { mountBudget } from './budget-gallery.js';
 import { copySeed } from '../../interface/seed-exits.js';
 import { paintSpw } from '../../semantic/spw-inline-paint.js';
 
-const example = 'Try ^cart{ clip, caption:2, preview }.';
+const example = 'Try ^cart{ post[text]:2, post[preview] }.';
 const limit = 24000;
 
 export async function readCartSpw(source, catalog) {
@@ -55,14 +56,15 @@ export async function readCartSpw(source, catalog) {
   do {
     let id;
     if (take('<')) {
-      id = spendToken(name());
+      id = keyForMode('spend', name());
       requireToken('>');
       requireToken('.');
       requireToken('spend');
     } else {
       id = name();
-      if (id === 'spend' && take('[')) {
-        id = spendToken(name());
+      // A numeric frame is the legacy quantity spelling, e.g. caption[2].
+      if (tokens[i + 1]?.type === 'IDENTIFIER' && take('[')) {
+        id = keyForMode(id, name());
         requireToken(']');
       }
     }

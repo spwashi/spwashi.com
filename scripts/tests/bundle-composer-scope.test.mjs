@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parse } from '../../public/js/semantic/spw-workbench-reader.js';
 import { offerQr } from '../../public/js/modules/services/offer-qr.js';
-import { withinBudget, budgetTotal } from '../../public/js/modules/services/budget-gallery.js';
+import { families } from '../../public/js/modules/services/catalog-modes.js';
+import { cartToken } from '../../public/js/modules/services/cart-store.js';
+import { completions, withinBudget, budgetTotal } from '../../public/js/modules/services/budget-gallery.js';
 import { cardLink, offerText, readCartSpw } from '../../public/js/modules/services/cart-spw.js';
 import { BundleComposer, block, reportTemplate, parseSelection, summarize, initBundleComposers } from '../../public/js/modules/services/bundle-composer.js';
 
@@ -165,7 +167,12 @@ function shopCatalog() {
   const catalog = new Map();
   for (const [line] of html.matchAll(/<label class="bundle-skill">.*?<\/label>/g)) {
     const id = line.match(/value="([^"]+)"/)[1];
-    catalog.set(id.replaceAll('-', '_'), { id, limit: Number(line.match(/ max="(\d+)"/)?.[1] || 1) });
+    const attr = (name) => line.match(new RegExp('data-' + name + '="([^"]+)"'))?.[1];
+    catalog.set(id.replaceAll('-', '_'), {
+      id, limit: Number(line.match(/ max="(\d+)"/)?.[1] || 1), label: attr('label'),
+      min: attr('min') ? Number(attr('min')) : null, max: attr('max') ? Number(attr('max')) : null,
+      unit: attr('unit'), open: attr('open') === 'true', quoted: attr('quoted') === 'true', platform: attr('platform'),
+    });
   }
   return { catalog, html };
 }
@@ -273,7 +280,7 @@ test('platform modes have one catalog identity in drafts, estimates and compact 
   }
   const skills = [...picks].map(([id, qty]) => ({ id, qty, lane: 'media', min: 100, label: id }));
   const { code, url } = cardLink(skills);
-  assert.equal(code, '^cart{ clip, caption:2, spend[TikTok], spend[X] }');
+  assert.equal(code, '^cart{ post[edit], post[text]:2, spend[TikTok], spend[X] }');
   assert.equal(new URL(url).searchParams.get('spw'), '^cart{clip,caption:2,tiktok_spend,x_spend}');
   assert.deepEqual(await readCartSpw(new URL(url).searchParams.get('spw'), catalog), picks);
   const estimate = block(skills, summarize(skills));
@@ -318,4 +325,72 @@ test('comparison cards use remaining capacity and check limits against the saved
   assert.equal(post(365, 'caption').left, 0);
   assert.equal(post(500.50, 'clip').left, 5.50);
   assert.equal(post(900, 'x-spend'), undefined);
+});
+
+test('each priced mode selects exactly one existing catalog rate and respects its count limit', async () => {
+  const { catalog } = shopCatalog();
+  const ids = Object.values(families).flatMap((group) => Object.values(group));
+  assert.deepEqual(ids.sort(), [...catalog.values()].map(({ id }) => id).sort());
+  for (const { id, limit } of catalog.values()) {
+    const token = cartToken(id);
+    assert.match(token, /^\w+\[\w+\]$/);
+    assert.deepEqual(await readCartSpw(`^cart{ ${token}:${limit} }`, catalog), new Map([[id, limit]]));
+    await assert.rejects(readCartSpw(`^cart{ ${token}:${limit + 1} }`, catalog));
+  }
+  const picks = await readCartSpw('^cart{ post[text], caption, page[check]:2 }', catalog);
+  assert.deepEqual(picks, parseSelection('caption:2,page-check:2'));
+  assert.equal(budgetTotal(catalog, picks).cost, 390);
+  for (const term of ['post[edit,5]', 'post[price]', 'post[edit]:0', 'post[text]:20,caption', 'page[text]', 'page[check]:1.5']) {
+    await assert.rejects(readCartSpw(`^cart{ ${term} }`, catalog), undefined, term);
+  }
+});
+
+test('owner bundles match the visible rates, and suggestions charge only for missing work', async () => {
+  const { catalog, html } = shopCatalog();
+  const recipes = [];
+  for (const [, label, price, expression, ids] of html.matchAll(/<h4>([^<]+) · \$(\d+)<\/h4>\s*<p>[^<]*<\/p>\s*<code class="shop-card-expr">(\^cart\{[^}]*\})<\/code>\s*<button type="button" hidden data-cart-add="([^"]+)"/g)) {
+    const picks = await readCartSpw(expression, catalog);
+    assert.deepEqual(picks, parseSelection(ids));
+    assert.equal(budgetTotal(catalog, picks).cost, Number(price));
+    recipes.push({ label, picks });
+  }
+  assert.equal(recipes.length, 3);
+  const held = parseSelection('caption');
+  const options = (budget) => completions(catalog, recipes, budget, held);
+  assert.deepEqual(options(89), []);
+  assert.deepEqual(options(150).map(({ cost, left, missing }) => [cost, left, [...missing]]),
+    [[45, 60, [['caption', 1]]], [95, 10, [['preview', 1]]]]);
+  assert.deepEqual(completions(catalog, recipes, 220, parseSelection('clip,caption:2,preview')), []);
+  assert.deepEqual(held, parseSelection('caption'));
+});
+
+test('draft comparison is reversible and the brief follows the current selection', async () => {
+  const { compareDrafts, projectBrief } = await import('../../public/js/modules/services/draft-comparison.js');
+  const { catalog } = shopCatalog();
+  const draft = (source) => {
+    const picks = parseSelection(source);
+    const skills = [...picks].map(([id, qty]) => ({ ...catalog.get(id.replaceAll('-', '_')), qty, price: 'catalog price' }));
+    return { picks, skills, range: summarize(skills).parts.join(' + ') };
+  };
+  const a = draft('clip,caption,tiktok-spend');
+  const b = draft('clip,caption:2,x-spend');
+  const delta = compareDrafts(a, b);
+  assert.deepEqual(delta, [{ id: 'caption', by: 1 }, { id: 'tiktok-spend', by: -1 }, { id: 'x-spend', by: 1 }]);
+  assert.deepEqual(compareDrafts(b, a).map(({ by }) => by), [-1, -1, 1]);
+  assert.deepEqual(compareDrafts(a, a), []);
+  assert.match(projectBrief(a), /spend\[TikTok\]/);
+  assert.match(projectBrief(b), /regular customer/);
+  assert.doesNotMatch(projectBrief(b), /TikTok/);
+  assert.deepEqual(a.picks, parseSelection('clip,caption,tiktok-spend'));
+});
+
+test('local price trials keep platform spend intact and do not change catalog charges', async () => {
+  const { trial } = await import('../shop-pricing/trial.mjs');
+  const { isServedPath } = await import('../typed/shared/build-topology.mjs');
+  assert.equal(isServedPath('scripts/shop-pricing/study.html'), false);
+  const parts = [{ cost: 175 }, { cost: 45 }, { cost: 100, platform: 'TikTok' }];
+  assert.deepEqual(trial(parts, 150, 10, 80, 10),
+    { list: 320, price: 298, ads: 100, saving: 22, available: 188, target: 310, gap: -12 });
+  assert.equal(trial(parts, 150, 0, 80, 100).price, 100);
+  assert.equal(trial(parts, 150, 0, 80, 0).price, 320);
 });

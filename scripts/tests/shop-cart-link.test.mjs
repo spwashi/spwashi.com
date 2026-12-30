@@ -91,7 +91,7 @@ test('cartExpression, cartStateExpression, addedExpression, and heldExpression e
     heldExpression('!add[plate]', 2),
   ];
   assert.deepEqual(samples, [
-    '^cart{ page_check, fix:2 }',
+    '^cart{ page[check], fix:2 }',
     '.empty',
     '~forming[@technical]',
     '^composed[@hybrid]',

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spwashi · Test a bundle price</title>
+  <link rel="stylesheet" href="./pricing.css">
+</head>
+<body>
+<main>
+  <header><b>Spwashi { studio }</b><a href="/shop/?budget=320#shop-budget">Back to the shop ↗</a></header>
+  <h1>What can this price cover?</h1>
+  <p>Try a discount against the time you actually need. These are editable examples in USD. Changes stay on this page and never alter the shop.</p>
+  <label class="select">Catalog example <select id="bundle"></select></label>
+  <div class="workspace">
+    <section>
+      <h2>What goes into it</h2>
+      <p>Try a unit price and enter total minutes for each line, including revisions. Count campaign management under coordination.</p>
+      <div class="line-title"><span>Deliverable</span><span>USD each</span><span>Minutes</span></div>
+      <div id="lines"></div>
+      <label>Coordination &amp; reporting (min)<input id="admin" type="number" required min="0" step="1" value="30"></label>
+      <label>Other direct costs ($)<input id="expenses" type="number" required min="0" step=".01" value="0"></label>
+      <label>Target pay per hour ($)<input id="hourly" type="number" required min=".01" step=".01" value="75"></label>
+      <label>Discount on studio work (%)<input id="discount" type="number" required min="0" max="100" step=".1" value="0"></label>
+      <div class="buttons"><button value="0">List price</button><button value="10">Try 10% off</button><button value="20">Try 20% off</button></div>
+    </section>
+    <section class="estimate">
+      <h2>Proposed price</h2>
+      <output id="quote" aria-live="polite"></output>
+      <div id="outcome">
+        <div id="split"></div>
+        <p id="key"></p>
+        <div id="rows"></div>
+        <p id="result"></p>
+        <h2>From the owner’s side</h2>
+        <label>Contribution per extra order ($)<input id="order" type="number" min=".01" step=".01" placeholder="Optional"></label>
+        <p id="orders"></p>
+      </div>
+    </section>
+  </div>
+  <footer>Prices start at the catalog rates. Selecting another example resets line edits. Ad dollars go to the platform in full. The time, target pay and discount are trial inputs. Enter all costs you want to cover. This estimate excludes taxes.</footer>
+</main>
+<script type="module" src="./pricing.js"></script>
+</body>
+</html>

@@ -61,7 +61,7 @@
             <nav class="frame-operators" aria-label="Shop destinations">
                 <a class="spw-chip" data-spw-operator="wonder" href="#shop-budget">? Start with a budget</a>
                 <a class="spw-chip" data-spw-operator="integration" href="#compose-a-bundle">^ Bundle with Spw</a>
-                <a class="spw-chip" data-spw-operator="frame" href="#video-promotion">#&gt; Video + promotion</a>
+                <a class="spw-chip" data-spw-operator="frame" href="#video-promotion">#&gt; Social posts &amp; promotion</a>
                 <a class="spw-chip" data-spw-handle="true" href="#owner-craft" data-spw-operator="perspective">@what_you_ask</a>
                 <a class="spw-chip" data-spw-handle="true" href="#shop-gallery" data-spw-operator="frame">#&gt;gallery</a>
                 <a class="spw-chip" data-spw-handle="true" href="#shop-items" data-spw-operator="potential">~all_items</a>
@@ -96,11 +96,22 @@
                     <div class="budget-lines"></div>
                     <div class="budget-actions">
                         <button type="button" class="mix-add">Add draft to cart</button>
+                        <button type="button" class="mix-keep">Keep &amp; compare</button>
                         <button type="button" class="mix-edit">Edit in Spw</button>
                         <button type="button" class="mix-card">Make card</button>
                         <button type="button" class="mix-reset">Clear draft</button>
                     </div>
                     <small role="status"></small>
+                    <div class="budget-comparison" hidden>
+                        <div aria-live="polite"></div>
+                        <button type="button" class="mix-swap">Swap drafts</button>
+                        <button type="button" class="mix-forget">Forget comparison</button>
+                    </div>
+                    <details class="mix-brief" hidden>
+                        <summary>Take a project brief with you</summary>
+                        <pre></pre>
+                        <button type="button">Copy brief</button>
+                    </details>
                 </div>
                 <div class="budget-views" role="group" aria-label="Compare offers">
                     <button type="button" class="view-bundles" aria-pressed="true">Bundles</button>
@@ -109,6 +120,23 @@
                 </div>
                 <p class="budget-guide"></p>
                 <div class="budget-cards"></div>
+                <div class="budget-parameters" hidden>
+                    <div class="price-fields">
+                        <label>Type of work<select class="price-family"></select></label>
+                        <label>Deliverable<select class="price-mode"></select></label>
+                        <label>Quantity in draft<input class="price-count" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+                    </div>
+                    <div class="price-calculation">
+                        <code></code>
+                        <strong role="status"></strong>
+                        <button type="button">Add to draft</button>
+                    </div>
+                    <p></p>
+                </div>
+                <div class="budget-pairs" hidden>
+                    <strong>Build on your selection</strong>
+                    <div></div>
+                </div>
                 <div class="budget-tokens" hidden></div>
             </div>
         </div>
@@ -199,9 +227,9 @@
                     <noscript>Use the item prices below to build a list and <a href="/contact/#fastest-routes">send it for a quote</a>. Enable JavaScript for a running cart.</noscript>
                     <details class="cart-editor" hidden data-spw-semantic-expression="^estimate[cart]{ token &amp; quantity ~&gt; scope &amp; price }">
                         <summary>Build a bundle with Spw</summary>
-                        <p>Paste an estimate, edit a gallery bundle or choose a token. Use <samp>caption:2</samp> for two captions or <samp>spend[TikTok]</samp> for managed TikTok promotion. The preview uses today’s catalog prices. Choose Make card to share a screenshot or PNG that opens this draft.</p>
+                        <p>Paste an estimate, edit a gallery bundle or choose a token. Choose the work in brackets and the quantity after it. <samp>post[text]:2</samp> buys two versions of a message. <samp>page[check]:2</samp> covers two pages. The preview uses today’s catalog prices. Choose Make card to share a screenshot or PNG that opens this draft.</p>
                         <label>Bundle expression
-                            <textarea rows="3" spellcheck="false" autocapitalize="off" placeholder="^cart{ clip, caption:2, preview }"></textarea>
+                            <textarea rows="3" spellcheck="false" autocapitalize="off" placeholder="^cart{ post[text]:2, post[preview] }"></textarea>
                         </label>
                         <div class="cart-editor-tools">
                             <select aria-label="Add a catalog token to the draft"><option value="">+ Choose a token</option></select>
@@ -218,30 +246,58 @@
                             <a href="#bundle-summary">View cart</a>
                         </div>
                     </details>
-                    <section class="shop-video" id="video-promotion" aria-labelledby="video-title" data-spw-semantic-expression="promotion[video]{ !edit{ clip &amp; caption } ~&gt; @client{ approve } ~&gt; @studio{ promote; report } }">
-                        <h3 id="video-title">A short video, a paid promotion and a performance report</h3>
+                    <section class="shop-video" id="video-promotion" aria-labelledby="video-title" data-spw-semantic-expression="promotion[video]{ !prepare{ post[edit] &amp; post[text] } ~&gt; @client{ approve } ~&gt; @studio{ promote; report } }">
+                        <h3 id="video-title">What would you tell a customer?</h3>
+                        <p>Start with an offer, a customer and the next step you want them to take. For $45, you get up to 100 words to publish beside a photo or video. A caption here means the text of the post. Subtitles and words edited into the video are separate work.</p>
+                        <details class="post-example">
+                            <summary>One bakery, two audiences · $90</summary>
+                            <p><strong>For a neighborhood group</strong> · “Hosting brunch this weekend? We bake on Oak Street. Message us by Friday to reserve a dozen rolls for Saturday pickup.”</p>
+                            <p><strong>For regulars on Instagram</strong> · “Saturday’s orange rolls are back. Send us your usual order by Friday and we’ll save you a box.”</p>
+                            <p>You can reuse either version across platforms. Each new version costs $45. You choose where to post it.</p>
+                        </details>
+                        <div class="shop-video-options">
+                            <article>
+                                <h4>Reach two audiences · $90</h4>
+                                <p>Two versions of the same offer. Introduce the business to a new group and give returning customers a reason to come back.</p>
+                                <code class="shop-card-expr">^cart{ post[text]:2 }</code>
+                                <button type="button" hidden data-cart-add="caption:2">+ Add <strong></strong></button>
+                            </article>
+                            <article>
+                                <h4>Share a photo · $140</h4>
+                                <p>Send a photo and a rough message. Get a cropped image with a title and a ready-to-publish post.</p>
+                                <code class="shop-card-expr">^cart{ post[text], post[preview] }</code>
+                                <button type="button" hidden data-cart-add="caption,preview">+ Add <strong></strong></button>
+                            </article>
+                            <article>
+                                <h4>Show how it works · $220</h4>
+                                <p>Send a clip of your process. Get an edit up to 30 seconds long, one revision and the text to post alongside it. You publish it yourself.</p>
+                                <code class="shop-card-expr">^cart{ post[edit], post[text] }</code>
+                                <button type="button" hidden data-cart-add="clip,caption">+ Add <strong></strong></button>
+                            </article>
+                        </div>
+                        <h3>Have the studio run a paid promotion</h3>
                         <p>Send a clip you have permission to promote and a link to your offer. I’ll edit a video up to 30 seconds long, with one revision. You pay me the package price. I put $100 of it toward promoting your video on TikTok or X.</p>
                         <div class="shop-video-options">
                             <article>
                                 <h4>Single post · $320</h4>
-                                <p>$220 for the edit, one caption, campaign management and report. The remaining $100 goes to ads.</p>
-                                <code class="shop-card-expr">post{ clip &amp; caption } ~&gt; !promote ~&gt; ^report</code>
+                                <p>The $220 video and post text package plus $100 in ads. Includes campaign management and a written report.</p>
+                                <code class="shop-card-expr">post{ edit &amp; text } ~&gt; !promote ~&gt; ^report</code>
                                 <div role="group" aria-label="Add a single post with promotion">
                                     <button type="button" hidden data-bundle-preset="clip,caption,tiktok-spend">+ TikTok</button>
                                     <button type="button" hidden data-bundle-preset="clip,caption,x-spend">+ X</button>
                                 </div>
                             </article>
                             <article>
-                                <h4>Two caption options · $460</h4>
-                                <p>$360 for the edit, two caption options, a preview image, campaign management and report. The remaining $100 goes to ads.</p>
-                                <code class="shop-card-expr">post{ clip &amp; caption[2] &amp; preview } ~&gt; !promote ~&gt; ^report</code>
-                                <div role="group" aria-label="Add two caption options with promotion">
+                                <h4>Two audiences &amp; a preview · $460</h4>
+                                <p>Get an edit, two versions of the post text and a preview image for $360. Choose one version to promote with $100 in ads. Management and reporting are included.</p>
+                                <code class="shop-card-expr">post{ edit &amp; text[2] &amp; preview } ~&gt; !promote ~&gt; ^report</code>
+                                <div role="group" aria-label="Add two post versions with promotion">
                                     <button type="button" hidden data-bundle-preset="clip,caption:2,preview,tiktok-spend">+ TikTok</button>
                                     <button type="button" hidden data-bundle-preset="clip,caption:2,preview,x-spend">+ X</button>
                                 </div>
                             </article>
                         </div>
-                        <p><strong>Before launch</strong> we agree on the goal, audience, dates and how to handle any unspent budget. You approve the video and caption. I check eligibility and run the promotion on your chosen platform. Reach and sales vary.</p>
+                        <p><strong>Before launch</strong> we agree on the goal, audience, dates and how to handle any unspent budget. You approve the video and post text. I check eligibility and run the promotion on your chosen platform. Reach and sales vary.</p>
                         <p><strong>After the promotion</strong> I send a written report comparing the budget with actual spend, showing available views and link clicks, and recommending one thing to try next.</p>
                         <details><summary>What goes into the report?</summary>
                             <p>I’ll identify the post and campaign dates, include the platform’s figures for paid activity and flag any unavailable metrics. A click tells us someone followed a link. A sale needs separate evidence.</p>
@@ -251,64 +307,64 @@
                         <a href="#bundle-summary">Review the split in your cart ↓</a>
                     </section>
                     <div class="shop-shelf shop-shelf--gallery">
-                        <article data-spw-operator="action" data-spw-form="brace" data-spw-concept="page-craft" data-spw-semantic-expression="bundle[web]{ page_check; trace }&lt;cart&gt;">
+                        <article data-spw-operator="action" data-spw-form="brace" data-spw-concept="page-craft" data-spw-semantic-expression="bundle[web]{ page[check]; review[issue] }&lt;cart&gt;">
                             <img src="/public/images/assets/cutouts/cutout-making-stuff-display.webp" alt="Cutout illustration for reading and tracing web pages" decoding="async" width="188" height="138">
-                            <div><small>!web[01]</small><h4>Trace a page</h4><p>A page review and an attempt to reproduce one issue. Get the steps, evidence and next options.</p><code class="shop-card-expr">bundle[web]{ page_check; trace }&lt;cart&gt;</code></div>
+                            <div><small>!web[01]</small><h4>Trace a page</h4><p>A page review and an attempt to reproduce one issue. Get the steps, evidence and next options.</p><code class="shop-card-expr">bundle[web]{ page[check]; review[issue] }&lt;cart&gt;</code></div>
                             <button type="button" data-cart-add="page-check,trace" aria-label="Add Trace a page to cart" hidden>+ Add <strong></strong></button>
                         </article>
-                        <article data-spw-operator="value" data-spw-form="angle" data-spw-semantic-expression="bundle[media]{ clip, caption:2, preview }&lt;cart&gt;">
+                        <article data-spw-operator="value" data-spw-form="angle" data-spw-semantic-expression="bundle[media]{ post[edit], post[text]:2, post[preview] }&lt;cart&gt;">
                             <img src="/public/images/assets/cutouts/cutout-horn-display.webp" alt="Cutout illustration of a horn for media clips" decoding="async" width="188" height="138">
-                            <div><small>*media[02]</small><h4>Revisit a clip</h4><p>One short 30-second cut, two post captions, and a preview image.</p><code class="shop-card-expr">bundle[media]{ clip, caption:2, preview }&lt;cart&gt;</code></div>
+                            <div><small>*media[02]</small><h4>Revisit a clip</h4><p>One short video edit, two versions of the text that goes with it, and a preview image.</p><code class="shop-card-expr">bundle[media]{ post[edit], post[text]:2, post[preview] }&lt;cart&gt;</code></div>
                             <button type="button" data-cart-add="clip,caption:2,preview" aria-label="Add Revisit a clip to cart" hidden>+ Add <strong></strong></button>
                         </article>
-                        <article data-spw-operator="integration" data-spw-form="brace" data-spw-concept="page-craft" data-spw-semantic-expression="bundle[team]{ page_check; handoff }&lt;cart&gt;">
+                        <article data-spw-operator="integration" data-spw-form="brace" data-spw-concept="page-craft" data-spw-semantic-expression="bundle[team]{ page[check]; guide[handoff] }&lt;cart&gt;">
                             <img src="/public/images/assets/cutouts/cutout-feedback-display.webp" alt="Cutout illustration for handing off a site" decoding="async" width="188" height="138">
-                            <div><small>^team[03]</small><h4>Hand off a site</h4><p>Page check, written guide, recorded tour, and an agent-readable note.</p><code class="shop-card-expr">bundle[team]{ page_check; handoff }&lt;cart&gt;</code></div>
+                            <div><small>^team[03]</small><h4>Hand off a site</h4><p>Page check, written guide, recorded tour, and an agent-readable note.</p><code class="shop-card-expr">bundle[team]{ page[check]; guide[handoff] }&lt;cart&gt;</code></div>
                             <button type="button" data-cart-add="page-check,handoff" aria-label="Add Hand off a site to cart" hidden>+ Add <strong></strong></button>
                         </article>
-                        <article data-spw-operator="wonder" data-spw-form="square" data-spw-concept="calibration" data-spw-semantic-expression="bundle[software]{ ai_check; half_hour }&lt;cart&gt;">
+                        <article data-spw-operator="wonder" data-spw-form="square" data-spw-concept="calibration" data-spw-semantic-expression="bundle[software]{ review[ai]; session[half_hour] }&lt;cart&gt;">
                             <img src="/public/images/assets/cutouts/cutout-practice-display.webp" alt="Cutout illustration for checking AI drafts" loading="lazy" decoding="async" width="188" height="138">
-                            <div><small>?software[04]</small><h4>Check an AI draft</h4><p>Review three redacted examples with a human checklist, plus a 30-minute call.</p><code class="shop-card-expr">bundle[software]{ ai_check; half_hour }&lt;cart&gt;</code></div>
+                            <div><small>?software[04]</small><h4>Check an AI draft</h4><p>Review three redacted examples with a human checklist, plus a 30-minute call.</p><code class="shop-card-expr">bundle[software]{ review[ai]; session[half_hour] }&lt;cart&gt;</code></div>
                             <button type="button" data-cart-add="ai-check,half-hour" aria-label="Add Check an AI draft to cart" hidden>+ Add <strong></strong></button>
                         </article>
-                        <article data-spw-operator="concept" data-spw-form="angle" data-spw-semantic-expression="bundle[publishing]{ epub, share_images }&lt;cart&gt;">
+                        <article data-spw-operator="concept" data-spw-form="angle" data-spw-semantic-expression="bundle[publishing]{ book[epub], link[images] }&lt;cart&gt;">
                             <img src="/public/images/assets/cutouts/cutout-read-some-display.webp" alt="Cutout illustration for publishing a sample" loading="lazy" decoding="async" width="188" height="138">
-                            <div><small>&lt;publishing&gt;[05]</small><h4>Publish a sample</h4><p>Reflowable EPUB formatting plus three share preview images.</p><code class="shop-card-expr">bundle[publishing]{ epub, share_images }&lt;cart&gt;</code></div>
+                            <div><small>&lt;publishing&gt;[05]</small><h4>Publish a sample</h4><p>Reflowable EPUB formatting plus three share preview images.</p><code class="shop-card-expr">bundle[publishing]{ book[epub], link[images] }&lt;cart&gt;</code></div>
                             <button type="button" data-cart-add="epub,share-images" aria-label="Add Publish a sample to cart" hidden>+ Add <strong></strong></button>
                         </article>
-                        <article data-spw-operator="perspective" data-spw-form="circle" data-spw-concept="studio-offer" data-spw-semantic-expression="bundle[launch]{ single_page, signup, share_images }&lt;cart&gt;">
+                        <article data-spw-operator="perspective" data-spw-form="circle" data-spw-concept="studio-offer" data-spw-semantic-expression="bundle[launch]{ page[build], feature[signup], link[images] }&lt;cart&gt;">
                             <img src="/public/images/assets/cutouts/cutout-web-apis-display.webp" alt="Cutout illustration for launching an offer" loading="lazy" decoding="async" width="188" height="138">
-                            <div><small>@launch[06]</small><h4>Promote an offer</h4><p>A new page on your existing site, signup form, and three share images.</p><code class="shop-card-expr">bundle[launch]{ single_page, signup, share_images }&lt;cart&gt;</code></div>
+                            <div><small>@launch[06]</small><h4>Promote an offer</h4><p>A new page on your existing site, signup form, and three share images.</p><code class="shop-card-expr">bundle[launch]{ page[build], feature[signup], link[images] }&lt;cart&gt;</code></div>
                             <button type="button" data-cart-add="single-page,signup,share-images" aria-label="Add Promote an offer to cart" hidden>+ Add <strong></strong></button>
                         </article>
-                        <article data-spw-operator="value" data-spw-form="brace" data-spw-concept="studio-offer" data-spw-semantic-expression="bundle[art]{ plate }&lt;cart&gt;">
+                        <article data-spw-operator="value" data-spw-form="brace" data-spw-concept="studio-offer" data-spw-semantic-expression="bundle[art]{ art[plate] }&lt;cart&gt;">
                             <img src="/public/images/assets/folios/folio-honk-mixing-board-display.webp" alt="Marker-drawn mixing board folio study" loading="lazy" decoding="async" width="512" height="401">
-                            <div><small>*art[07]</small><h4>Illustration plate</h4><p>One finished illustration or chapter plate, delivered on a single close.</p><code class="shop-card-expr">bundle[art]{ plate }&lt;cart&gt;</code></div>
+                            <div><small>*art[07]</small><h4>Illustration plate</h4><p>One finished illustration or chapter plate, delivered on a single close.</p><code class="shop-card-expr">bundle[art]{ art[plate] }&lt;cart&gt;</code></div>
                             <button type="button" data-cart-add="plate" aria-label="Add Illustration plate to cart" hidden>+ Add <strong></strong></button>
                         </article>
-                        <article data-spw-operator="frame" data-spw-form="square" data-spw-semantic-expression="bundle[author]{ author_site }&lt;cart&gt;">
+                        <article data-spw-operator="frame" data-spw-form="square" data-spw-semantic-expression="bundle[author]{ site[author] }&lt;cart&gt;">
                             <img src="/public/images/assets/folios/folio-copy-paste-component-library-display.webp" alt="Folio study of a component library" loading="lazy" decoding="async" width="398" height="512">
-                            <div><small>#&gt;author[08]</small><h4>Starter author site</h4><p>A static portfolio or launch surface built to last without rebuilds.</p><code class="shop-card-expr">bundle[author]{ author_site }&lt;cart&gt;</code></div>
+                            <div><small>#&gt;author[08]</small><h4>Starter author site</h4><p>A static portfolio or launch surface built to last without rebuilds.</p><code class="shop-card-expr">bundle[author]{ site[author] }&lt;cart&gt;</code></div>
                             <button type="button" data-cart-add="author-site" aria-label="Add Starter author site to cart" hidden>+ Add <strong></strong></button>
                         </article>
-                        <article data-spw-operator="substrate" data-spw-form="brace" data-spw-concept="calibration" data-spw-semantic-expression="bundle[advisory]{ diagnostic }&lt;cart&gt;">
+                        <article data-spw-operator="substrate" data-spw-form="brace" data-spw-concept="calibration" data-spw-semantic-expression="bundle[advisory]{ session[diagnostic] }&lt;cart&gt;">
                             <img src="/public/images/assets/folios/folio-operator-ladder-pencil-display.webp" alt="Pencil drawing of the operator ladder" loading="lazy" decoding="async" width="401" height="512">
-                            <div><small>$advisory[09]</small><h4>Diagnostic + memo</h4><p>Recorded call plus a written memo your team or seminar can cite.</p><code class="shop-card-expr">bundle[advisory]{ diagnostic }&lt;cart&gt;</code></div>
+                            <div><small>$advisory[09]</small><h4>Diagnostic + memo</h4><p>Recorded call plus a written memo your team or seminar can cite.</p><code class="shop-card-expr">bundle[advisory]{ session[diagnostic] }&lt;cart&gt;</code></div>
                             <button type="button" data-cart-add="diagnostic" aria-label="Add Diagnostic session + memo to cart" hidden>+ Add <strong></strong></button>
                         </article>
-                        <article data-spw-operator="frame" data-spw-form="brace" data-spw-concept="page-craft" data-spw-semantic-expression="bundle[storefront]{ text_link_kit, phone_feel }&lt;cart&gt;">
+                        <article data-spw-operator="frame" data-spw-form="brace" data-spw-concept="page-craft" data-spw-semantic-expression="bundle[storefront]{ link[preview], improve[phone] }&lt;cart&gt;">
                             <img src="/public/images/assets/cutouts/cutout-companies-display.webp" alt="Cutout illustration for storefront links and mobile speed" loading="lazy" decoding="async" width="720" height="575">
-                            <div><small>#&gt;storefront[10]</small><h4>Look sharp in texts &amp; on phones</h4><p>A link preview, icons and a phone pass on the page customers open.</p><code class="shop-card-expr">bundle[storefront]{ text_link_kit, phone_feel }&lt;cart&gt;</code></div>
+                            <div><small>#&gt;storefront[10]</small><h4>Look sharp in texts &amp; on phones</h4><p>A link preview, icons and a phone pass on the page customers open.</p><code class="shop-card-expr">bundle[storefront]{ link[preview], improve[phone] }&lt;cart&gt;</code></div>
                             <button type="button" data-cart-add="text-link-kit,phone-feel" aria-label="Add Look sharp in texts and on phones to cart" hidden>+ Add <strong></strong></button>
                         </article>
-                        <article data-spw-operator="wonder" data-spw-form="square" data-spw-concept="page-craft" data-spw-semantic-expression="bundle[discover]{ sunlight_type, search_ai_ready }&lt;cart&gt;">
+                        <article data-spw-operator="wonder" data-spw-form="square" data-spw-concept="page-craft" data-spw-semantic-expression="bundle[discover]{ improve[type], improve[discovery] }&lt;cart&gt;">
                             <img src="/public/images/assets/cutouts/cutout-alphabet-display.webp" alt="Cutout illustration for readable typography and search legibility" loading="lazy" decoding="async" width="460" height="720">
-                            <div><small>?discover[11]</small><h4>Make a service page easier to read</h4><p>Pair a typography pass with clearer headings, image descriptions and business details.</p><code class="shop-card-expr">bundle[discover]{ sunlight_type, search_ai_ready }&lt;cart&gt;</code></div>
+                            <div><small>?discover[11]</small><h4>Make a service page easier to read</h4><p>Pair a typography pass with clearer headings, image descriptions and business details.</p><code class="shop-card-expr">bundle[discover]{ improve[type], improve[discovery] }&lt;cart&gt;</code></div>
                             <button type="button" data-cart-add="sunlight-type,search-ai-ready" aria-label="Add Make a service page easier to read to cart" hidden>+ Add <strong></strong></button>
                         </article>
-                        <article data-spw-operator="action" data-spw-form="brace" data-spw-concept="page-craft" data-spw-semantic-expression="bundle[refresh]{ visual_refresh, debloat_pass, text_link_kit }&lt;cart&gt;">
+                        <article data-spw-operator="action" data-spw-form="brace" data-spw-concept="page-craft" data-spw-semantic-expression="bundle[refresh]{ site[refresh], improve[forms], link[preview] }&lt;cart&gt;">
                             <img src="/public/images/assets/cutouts/cutout-app-ecology-display.webp" alt="Cutout illustration for refreshing a site without a rebuild" loading="lazy" decoding="async" width="590" height="720">
-                            <div><small>!refresh[12]</small><h4>Refresh without a rebuild</h4><p>Refresh an existing page, check a form submission and update the preview customers share.</p><code class="shop-card-expr">bundle[refresh]{ visual_refresh, debloat_pass, text_link_kit }&lt;cart&gt;</code></div>
+                            <div><small>!refresh[12]</small><h4>Refresh without a rebuild</h4><p>Refresh an existing page, check a form submission and update the preview customers share.</p><code class="shop-card-expr">bundle[refresh]{ site[refresh], improve[forms], link[preview] }&lt;cart&gt;</code></div>
                             <button type="button" data-cart-add="visual-refresh,debloat-pass,text-link-kit" aria-label="Add Refresh without a rebuild to cart" hidden>+ Add <strong></strong></button>
                         </article>
                     </div>
@@ -385,7 +441,7 @@
                     </fieldset>
                     <fieldset class="bundle-lane" data-lane="media" data-spw-operator="potential">
                         <legend><code class="shop-lane-sigil">~media</code> <span>Video, community &amp; media</span></legend>
-                        <label class="bundle-skill"><input type="checkbox" name="skill" value="caption" data-lane="media" data-label="Post caption" data-min="45" data-max="45"> <span>Post caption</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="caption" min="1" max="20" value="1" inputmode="numeric" aria-label="Quantity for Post caption"> <small>$45 each · one caption up to 100 words from a supplied draft or clip</small></label>
+                        <label class="bundle-skill"><input type="checkbox" name="skill" value="caption" data-lane="media" data-label="Post text" data-min="45" data-max="45"> <span>Post text</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="caption" min="1" max="20" value="1" inputmode="numeric" aria-label="Quantity for Post text"> <small>$45 each · up to 100 words beside a photo or video, adapted from your draft or clip for one audience. Subtitles are separate.</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="preview" data-lane="media" data-label="Preview image" data-min="95" data-max="95"> <span>Preview image</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="preview" min="1" max="12" value="1" inputmode="numeric" aria-label="Quantity for Preview image"> <small>$95 each · one crop and title treatment using supplied art</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="clip" data-lane="media" data-label="Short edit" data-min="175" data-max="175"> <span>Short edit</span> <input class="bundle-skill__qty" type="number" name="qty" data-qty-for="clip" min="1" max="12" value="1" inputmode="numeric" aria-label="Quantity for Short edit"> <small>$175 each · one cut up to 30 seconds from a supplied clip, one revision</small></label>
                         <label class="bundle-skill"><input type="checkbox" name="skill" value="tiktok-spend" data-lane="media" data-label="TikTok promotion" data-platform="TikTok" data-min="100" data-max="100" data-spw-semantic-expression="?performance@tiktok{ (budget ~ spend) &amp; views &amp; clicks }"> <span>TikTok promotion</span> <small>$100 · ad spend within your video package. I manage the promotion and report results.</small></label>
