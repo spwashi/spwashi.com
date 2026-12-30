@@ -96,6 +96,7 @@
                     <div class="budget-lines"></div>
                     <div class="budget-actions">
                         <button type="button" class="mix-add">Add draft to cart</button>
+                        <button type="button" class="mix-budget" hidden></button>
                         <button type="button" class="mix-keep">Keep &amp; compare</button>
                         <button type="button" class="mix-edit">Edit in Spw</button>
                         <button type="button" class="mix-card">Make card</button>
@@ -115,10 +116,24 @@
                 </div>
                 <div class="budget-views" role="group" aria-label="Compare offers">
                     <button type="button" class="view-bundles" aria-pressed="true">Bundles</button>
+                    <button type="button" class="view-tiers" aria-pressed="false">Budget &amp; premium</button>
                     <button type="button" class="view-tokens" aria-pressed="false">Tokens</button>
                     <a href="#bundle-summary">View cart ↓</a>
                 </div>
-                <p class="budget-guide"></p>
+                <div class="tier-options price-fields" hidden>
+                    <label>What do you want to do?<select class="tier-goal"></select></label>
+                    <label>Preview range
+                        <select class="tier-range">
+                            <option value="0">Stay within budget</option>
+                            <option value="25">Up to $25 over</option>
+                            <option value="50" selected>Up to $50 over</option>
+                            <option value="100">Up to $100 over</option>
+                            <option value="all">All three options</option>
+                        </select>
+                    </label>
+                </div>
+                <p class="budget-guide" role="status"></p>
+                <button type="button" class="tier-next" hidden></button>
                 <div class="budget-cards"></div>
                 <div class="budget-parameters" hidden>
                     <div class="price-fields">

@@ -2,6 +2,7 @@
 import { copySeed } from '../../interface/seed-exits.js';
 import { compareDrafts, projectBrief } from './draft-comparison.js';
 import { priceDial, tokenIcon } from './catalog-icons.js';
+import { paths } from './bundle-tiers.js';
 import { families } from './catalog-modes.js';
 import { cartToken, formatSelection, parseSelection, toSpwId } from './cart-store.js';
 
@@ -43,20 +44,47 @@ export function withinBudget(catalog, recipes, budget, saved = new Map()) {
   return [...results.values()].sort((a, b) => b.cost - a.cost);
 }
 
+// A tier replaces a draft, never the cart. Credit only the quantities already
+// in the cart. A completion, by contrast, extends both the cart and the draft.
+function remaining(picks, held) {
+  const missing = new Map();
+  for (const [id, qty] of picks) {
+    const need = qty - (held.get(id) || 0);
+    if (need > 0) missing.set(id, need);
+  }
+  return missing;
+}
+
+export function tierOptions(catalog, budget, saved = new Map()) {
+  const available = budget - budgetTotal(catalog, saved).cost;
+  return paths.map(([goal, ...steps]) => {
+    const scope = new Map();
+    const offers = [];
+    for (const [index, [items, label, description]] of steps.entries()) {
+      for (const [id, qty] of parseSelection(items)) scope.set(id, (scope.get(id) || 0) + qty);
+      const picks = remaining(scope, saved);
+      const { cost, separate } = budgetTotal(catalog, picks);
+      if (separate || budgetTotal(catalog, saved, picks).conflict) break;
+      const tier = ['Budget', 'Standard', 'Premium'][index];
+      const extra = cost - (offers.at(-1)?.cost || 0);
+      // The cart can already contain a later step (e.g. the image).
+      // Keep one card per distinct addition.
+      if (picks.size && !extra) continue;
+      offers.push({ tier, label, description, picks, cost, left: available - cost, extra });
+    }
+    return { goal, offers };
+  });
+}
+
 // Only complete recipes the customer has already started. A shared item
 // counts toward every comparison, but is never added again by a suggestion.
 export function completions(catalog, recipes, budget, combined) {
   const base = budgetTotal(catalog, combined).cost;
   const results = new Map();
   for (const { label, picks } of recipes) {
-    const missing = new Map();
-    let overlap = false;
-    for (const [id, qty] of picks) {
-      const held = combined.get(id) || 0;
-      if (held) overlap = true;
-      if (qty > held) missing.set(id, qty - held);
-    }
-    if (!overlap || !missing.size) continue;
+    if (![...picks.keys()].some((id) => combined.has(id))) continue;
+    const missing = remaining(picks, combined);
+    if (!missing.size) continue;
     const { cost, separate } = budgetTotal(catalog, missing);
     if (separate || cost > budget - base || budgetTotal(catalog, combined, missing).conflict) continue;
     const key = formatSelection(missing);
@@ -179,6 +207,14 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
   const priceFields = mountPriceFields(params, catalog, on, adjust);
   const bundlesTab = find('.view-bundles');
   const tokensTab = find('.view-tokens');
+  const tiersTab = find('.view-tiers');
+  const goals = find('.tier-goal');
+  const range = find('.tier-range');
+  const nextTier = find('.tier-next');
+  const resize = find('.mix-budget');
+  goals.replaceChildren(...paths.map(([goal]) => new Option(goal, goal)));
+  let groups = [], chosenGoal;
+  let shown;
   const add = find('.mix-add');
   const keep = find('.mix-keep');
   const savedDraft = find('.budget-comparison');
@@ -206,6 +242,12 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
   function showRecipe(offer) {
     const { picks, cost, label } = offer;
     const article = element('article', '');
+    if (offer.tier) {
+      const step = offer.extra < offer.cost ? ' · +' + money(offer.extra) : '';
+      article.append(element('div', offer.tier + step, 'tier-label'));
+      article.classList.add('tier-card');
+      if (offer.left < 0) article.classList.add('tier-over');
+    }
     const platform = [...picks.keys()].map((id) => catalog.get(toSpwId(id)).platform).find(Boolean);
     const head = element('div', '', 'budget-print');
     const kind = platform || catalog.get(toSpwId(picks.keys().next().value)).lane;
@@ -228,7 +270,9 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
     }
     head.append(priceDial(parts));
     body.append(breakdown);
-    const remix = action('Remix ↗', 'Remix ' + label, () => {
+    const preview = offer.left < 0;
+    const remix = action(preview ? 'Preview draft' : 'Remix ↗', (preview ? 'Preview draft · ' : 'Remix ') + label, () => {
+      if (offer.tier && !kept && !state().editing) kept = state().draft;
       change(picks, true);
       view = 'tokens';
       update();
@@ -276,7 +320,10 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
     for (const quick of root.querySelectorAll('.budget-choices button')) {
       quick.setAttribute('aria-pressed', String(active && Number(quick.value) === budget));
     }
-    if (!active) return;
+    if (!active) {
+      commit.disabled = !state().draft;
+      return;
+    }
 
     const saved = current();
     const { draft, text, editing, message } = state();
@@ -301,8 +348,23 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
     if (previousSelection !== selection) {
       previousSelection = selection;
       bundles = withinBudget(catalog, recipes, budget, saved).filter(({ picks }) => picks.size > 1 || [...picks.values()][0] > 1);
-      cards.replaceChildren(...bundles.map(showRecipe));
-      view = bundles.length && !text ? 'bundles' : 'tokens';
+      groups = tierOptions(catalog, budget, saved);
+      if (!chosenGoal) {
+        // Open on the closest affordable scope. Keep a deliberate choice
+        // stable while the visitor changes the budget or saves work.
+        let best = Infinity;
+        for (const { goal, offers } of groups) {
+          for (const offer of offers) {
+            if (offer.picks.size && offer.left >= 0 && offer.left < best) {
+              best = offer.left;
+              goals.value = goal;
+            }
+          }
+        }
+        if (best === Infinity) goals.selectedIndex = 0;
+      }
+      if (view !== 'tiers') view = bundles.length && !text ? 'bundles' : 'tokens';
+      shown = null;
     }
     lines.replaceChildren();
     for (const item of draft?.skills || []) {
@@ -333,10 +395,18 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
     find('.budget-actions').hidden = !text;
     add.textContent = commit.textContent;
     add.disabled = !draft || !!projection.conflict || left < 0;
+    resize.hidden = !draft || left >= 0 || !!projection.conflict || projection.cost > Number(amount.max);
+    resize.textContent = 'Set budget to ' + money(projection.cost);
     find('.mix-card').disabled = !draft;
     const error = editing && formatSelection(saved) !== editing ? 'Cart changed. Reload it before replacing.' : projection.conflict;
-    find('.budget-mix small').textContent = error || (pending ? message || 'Reading Spw…' : message);
+    const videoInCart = draft && !editing && (saved.has('clip') || saved.has('video'))
+      && draft.skills.some((item) => item.platform) && !draft.picks.has('clip') && !draft.picks.has('video');
+    find('.budget-mix small').textContent = error || (videoInCart
+      ? 'Promotion for the video in your cart · ' + money(projection.cost - cart.cost) + ' in additional one-time charges.'
+      : pending ? message || 'Reading Spw…' : message);
     if (error) add.disabled = true;
+    // The Spw editor and gallery commit the same draft.
+    commit.disabled = add.disabled;
 
     params.hidden = view !== 'tokens';
     priceFields({ combined: projection.combined, left, pending, draft });
@@ -378,10 +448,29 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
     tokensTab.textContent = 'Tokens · ' + fitting.length + ' fit';
     bundlesTab.setAttribute('aria-pressed', String(view === 'bundles'));
     tokensTab.setAttribute('aria-pressed', String(view === 'tokens'));
-    cards.hidden = view !== 'bundles';
+    const tiers = view === 'tiers';
+    tiersTab.setAttribute('aria-pressed', String(tiers));
+    find('.tier-options').hidden = !tiers;
+    cards.hidden = view === 'tokens';
     tokens.hidden = view !== 'tokens';
     const guide = find('.budget-guide');
-    if (view === 'bundles') {
+    nextTier.hidden = true;
+    const limit = range.value === 'all' ? Infinity : Number(range.value);
+    const visible = (offer) => offer.picks.size && offer.left >= -limit;
+    const group = groups[goals.selectedIndex];
+    const choicesKey = tiers ? goals.value + '/' + range.value : 'bundles';
+    if (!cards.hidden && shown !== choicesKey) {
+      shown = choicesKey;
+      cards.replaceChildren(...(tiers ? group.offers.filter(visible) : bundles).map(showRecipe));
+    }
+    if (tiers) {
+      const outside = group.offers.find((offer) => offer.left < -limit && offer.picks.size);
+      const note = !cards.childElementCount
+        ? (outside ? 'No option in this range.' : 'Your cart already covers these options.')
+        : 'Each step adds to the previous one. Previewing replaces the draft and keeps your budget.';
+      guide.textContent = note + (saved.size ? ' Prices cover only items missing from your cart.' : '')
+        + (outside ? ' ' + outside.tier + ' is ' + balance(outside.left) + '. Widen the preview range to explore it.' : '');
+    } else if (view === 'bundles') {
       guide.textContent = bundles.length
         ? 'Compare what each bundle would leave after your cart. Remix replaces only the draft.'
         : 'No bundle fits the remaining amount. Choose Tokens to start smaller.';
@@ -389,6 +478,16 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
       guide.textContent = 'No more tokens fit. Remove an item or increase your budget.';
     } else {
       guide.textContent = 'Pick a deliverable and quantity to see the price, or add one token below.';
+    }
+    if (!tiers && !text && limit > 0) {
+      const near = groups.flatMap(({ goal, offers }) => offers
+        .filter((offer) => visible(offer) && offer.left < 0)
+        .map((offer) => ({ goal, ...offer }))).sort((a, b) => b.left - a.left)[0];
+      if (near) {
+        nextTier.hidden = false;
+        nextTier.value = near.goal;
+        nextTier.textContent = 'Compare ' + near.label + ' · ' + balance(near.left) + ' ↗';
+      }
     }
     if (focused) {
       const next = [...root.querySelectorAll('[data-budget-focus]')].find((el) => el.dataset.budgetFocus === focused && !el.disabled);
@@ -403,6 +502,22 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
   });
   on(bundlesTab, 'click', () => { view = 'bundles'; update(); });
   on(tokensTab, 'click', () => { view = 'tokens'; update(); });
+  on(tiersTab, 'click', () => { view = 'tiers'; update(); });
+  on(nextTier, 'click', () => {
+    chosenGoal = goals.value = nextTier.value;
+    view = 'tiers';
+    update();
+    goals.focus();
+  });
+  on(goals, 'change', () => { chosenGoal = goals.value; update(); });
+  on(range, 'change', update);
+  on(resize, 'click', () => {
+    const { draft, editing } = state();
+    if (!draft) return;
+    amount.value = budgetTotal(catalog, current(), draft.picks, !!editing).cost;
+    update();
+    add.focus({ preventScroll: true });
+  });
   on(keep, 'click', () => {
     kept = state().draft;
     view = 'bundles';

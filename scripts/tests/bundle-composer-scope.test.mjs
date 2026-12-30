@@ -5,7 +5,7 @@ import { parse } from '../../public/js/semantic/spw-workbench-reader.js';
 import { offerQr } from '../../public/js/modules/services/offer-qr.js';
 import { families } from '../../public/js/modules/services/catalog-modes.js';
 import { cartToken } from '../../public/js/modules/services/cart-store.js';
-import { completions, withinBudget, budgetTotal } from '../../public/js/modules/services/budget-gallery.js';
+import { completions, withinBudget, budgetTotal, tierOptions } from '../../public/js/modules/services/budget-gallery.js';
 import { cardLink, offerText, readCartSpw } from '../../public/js/modules/services/cart-spw.js';
 import { BundleComposer, block, reportTemplate, parseSelection, summarize, initBundleComposers } from '../../public/js/modules/services/bundle-composer.js';
 
@@ -251,6 +251,44 @@ test('budget results count ad spend once and exclude estimates that could exceed
   assert.deepEqual(withinBudget(catalog, recipes, 320).map((r) => r.cost), [320, 175, 45]);
   assert.equal(withinBudget(catalog, recipes, 350)[0].cost, 350);
   assert.deepEqual(withinBudget(catalog, recipes, 0), []);
+});
+
+test('budget through premium are cumulative catalog selections that round-trip as Spw', async () => {
+  const { catalog } = shopCatalog();
+  const groups = tierOptions(catalog, 300);
+  for (const { offers } of groups) {
+    assert.deepEqual(offers.map((o) => o.tier), ['Budget', 'Standard', 'Premium']);
+    let cost = 0;
+    for (const offer of offers) {
+      const skills = [...offer.picks].map(([id, qty]) => ({ id, qty }));
+      assert.deepEqual(await readCartSpw(cardLink(skills).code, catalog), offer.picks);
+      assert.ok(offer.extra > 0);
+      cost += offer.extra;
+      assert.equal(offer.cost, cost);
+      assert.equal(offer.left, 300 - cost);
+    }
+  }
+  for (const platform of ['TikTok', 'X']) {
+    const { offers } = groups.find(({ goal }) => goal.endsWith('on ' + platform));
+    assert.deepEqual(offers.map((o) => [o.cost, o.left]), [[220, 80], [320, -20], [460, -160]]);
+    assert.equal(offers[2].picks.get(platform.toLowerCase() + '-spend'), 1);
+  }
+});
+
+test('a near fit credits saved quantities without changing the cart or allowing a quote', () => {
+  const { catalog } = shopCatalog();
+  const saved = parseSelection('clip,caption,trace');
+  const options = () => tierOptions(catalog, 394.99, saved).find(({ goal }) => goal.endsWith('TikTok')).offers;
+  const [base, standard, premium] = options();
+  assert.equal(base.picks.size, 0);
+  assert.deepEqual(standard.picks, parseSelection('tiktok-spend'));
+  assert.equal(standard.cost, 100);
+  assert.equal(standard.left.toFixed(2), '-0.01');
+  assert.deepEqual(premium.picks, parseSelection('caption,preview,tiktok-spend'));
+  assert.equal(premium.cost, 240);
+  assert.deepEqual(saved, parseSelection('clip,caption,trace'));
+  catalog.get('tiktok_spend').quoted = true;
+  assert.deepEqual(options(), [base]);
 });
 
 test('card links carry only selections, including large carts, and always preview before adding', async () => {
