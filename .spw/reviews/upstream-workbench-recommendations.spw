@@ -85,6 +85,17 @@ expression = consumer[recommendations]{ { performance, cli, ir_cohesion } ~> { p
   detail = ~"./upstream-workbench-recommendations/language-support.spw#operator_driven_reflection"
 }[reg=facet]
 
+#>authoring_trials
+@comparison_trial: ~"./upstream-workbench-recommendations/language-support.spw#comparison_profile"
+@wonder_trial: ~"./upstream-workbench-recommendations/editor.spw#wonder_probe_ownership"
+@fragment_trial: ~"./upstream-workbench-recommendations/editor.spw#fragment_completion"
+^"authoring_trials"{
+  pins = [ "2600f46d", "95ae808e" ]
+  method = source[tsx]{ seed & lsp_handlers }<synthetic>
+  read = @comparison_trial ~> @wonder_trial ~> @fragment_trial
+  preserve = capsule[default] & question[owner] & citation[target]
+}[reg=facet]
+
 #>dec_13_wishes
 ^"dec_13_wishes"{
   ~#note: "Six concise goals prepared for the December 13, 2026 release and same-day spw-workbench update. Public mirror: projects/spw-workbench/index.html#dec-13-wishes."

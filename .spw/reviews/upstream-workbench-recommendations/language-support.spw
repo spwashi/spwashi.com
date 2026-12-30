@@ -325,3 +325,29 @@ expression = asks[language]{ tokens ~> symbols ~> { highlighting, navigation, va
   !probe{ "Select the inner remember in ?{remember{remember{rain}}}. Preview a probe around it. Return to the original. Repeat with an assignment in the body and check the register snapshot before and after inspection." }
   $%[selection.restored, source.unchanged, register.writes]
 }
+
+#>comparison_profile
+^"comparison_profile"{
+  rank = 11
+  claim = "Expose the boundary between recognising a comparison token and reading a relation."
+  exists = lex[comparison]{ digraphs } & capsule[default]{ a<b> }
+  gap = token[COMPARISON] ~> parse[prose_fallback]
+  measured: .{
+    pins = [ "2600f46d", "95ae808e" ]
+    entry = "packages/spw-seed/src/index.ts"
+    options = `parse(source, { lexProfile: 'comparison' })`
+    fallback = [ "a >= b", "a <= b", "a == b" ]
+    result = each{ token[COMPARISON] & complete[false] & proseFallback[true] & warnings[1] & errors[0] }
+    single = "a > b"
+    stop = CAPSULE_CLOSE[default, comparison]
+    complete = [ "a<b>", "gain[trial]" ]
+  }[reg=facet]
+  recommendation = #[
+    "Document whether comparison is lexical only. Report the active profile, stopping token and span when structure is lost.",
+    "If relations are intended, specify precedence and operand spans in the opt-in grammar. Preserve capsule binding in the default reader.",
+    "In VS Code explain the unmatched closer at its range. Offer profile help without rewriting a capsule or guessing a predicate."
+  ][reg=set]
+  replaces = "A generic prose fallback leaves token recognition and grammatical support indistinguishable."
+  probe = matrix{ (default | comparison) & (fallback | single | complete) } ~> inspect{ tokens & completeness & diagnostics }
+  question = "Should comparison remain a lexer profile or acquire a relation production?"
+}[reg=facet]

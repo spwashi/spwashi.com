@@ -526,3 +526,69 @@ expression = asks[editor]{hover.references.views.time.tending.triggers}<upstream
   $%[sidebar.memory, sidebar.tending, file.lastTended]
   ~<"../../../scripts/tending-queue.mjs"> ~<"../../audits/index.spw">
 }
+
+#>wonder_probe_ownership
+?["Whose probe is this?"]{
+  ~#lens(inquiry)
+  ~#expect: "The outer question keeps its own probe and expectation. The inner question keeps its own ranges."
+  !probe{ "Compare parseWonderBlock on the three one-line fixtures below. Hover each question independently." }
+  $%[probe.owner, expectation.span, nested.leaks]
+}
+^"probe_ownership"{
+  rank = 9
+  claim = "Use the nearest enclosing wonder for each probe and expectation."
+  exists = "packages/spw-lsp/src/handlers/wonder.ts reads the body with tokens, then extracts fields with text matches."
+  gap = missing[mode, expression] & inherited[nested_probe]
+  measured: .{
+    pins = [ "2600f46d", "95ae808e" ]
+    input = `parseWonderBlock([source], 0, () => lex(source).tokens)`
+    plain = `?["Outer"]{ !probe{ "ask" } ~#expect = "gain" }`
+    structured = `?["Outer"]{ !probe[orientation]{ ask = "Where?" ~#expect = gain[trial] } }`
+    nested = `?["Outer"]{ ?["Inner"]{ !probe{ "nested" } } }`
+    seed = complete[plain, structured, nested]
+    observed = .{
+      plain = pair{ "ask", "gain" }
+      structured = pair{ null, null }
+      nested = pair{ "nested", null }
+    }[reg=facet]
+  }[reg=facet]
+  recommendation = #[
+    "Collect source spans per question. Descend through a probe body and stop at child wonders. Ignore comments and quoted examples.",
+    "Keep the plain summary. Show mode, prompt and unevaluated expectation in VS Code hover. Link each to its exact range, including multiple probes on one line.",
+    "Share the summary with inlay hints. Never run an expression to preview it."
+  ][reg=set]
+  replaces = body_regex[first_match]
+  probe = assert{ plain[unchanged] & structured[orientation, ask, gain] & outer[empty] & inner[nested] }
+  question = "Can two questions on the same line expose separate hover targets?"
+}[reg=facet]
+
+#>fragment_completion
+^"fragment_completion"{
+  rank = 10
+  claim = "Complete a path fragment from the document it addresses."
+  exists = "The VS Code language server triggers on #. handlers/editing.ts tries annotation and filesystem completion. anchor-lines.ts already resolves target anchors for navigation."
+  gap = path[fragment] ~> (directory_entries | workspace_annotations)
+  measured: .{
+    pins = [ "2600f46d", "95ae808e" ]
+    harness = "Call handlers/editing.ts completion at the cursor with a stub annotation index. Use the workbench root as the document directory."
+    index = .{ topic = "rest" other = "read" }[reg=facet]
+    empty = `~"./topic.spw#|"`
+    prefix = `~"./topic.spw#re|"`
+    observed = .{
+      empty = [ "AGENTS.md", "CHANGELOG.md", "CLAUDE.md", "README.md" ]
+      prefix = [ "rest", "read" ]
+    }[reg=facet]
+  }[reg=facet]
+  recommendation = #[
+    "Dispatch local Spw fragments before global annotation completion. Reuse definition resolution and prefer the target's unsaved buffer.",
+    "Replace only the fragment prefix. Preserve the path, hash and closing quote. If the target is missing, return no unrelated candidates."
+  ][reg=set]
+  replaces = workspace[annotation] & directory[listing]
+  probe = .{
+    target = `topic.spw → #>rest`
+    sibling = `other.spw → #>read`
+    accept = (empty | prefix) ~> only[rest] ~> definition[topic, rest]
+    controls = bare[annotation] & relative[path] & unsaved[target] & missing[target]
+  }[reg=facet]
+  question = "Does accepting a completion land on the same anchor as Go to Definition?"
+}[reg=facet]
