@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parse } from '../../public/js/semantic/spw-workbench-reader.js';
 import { offerQr } from '../../public/js/modules/services/offer-qr.js';
-import { cardLink, offerText, readCartSpw, withinBudget } from '../../public/js/modules/services/cart-spw.js';
+import { withinBudget, budgetTotal } from '../../public/js/modules/services/budget-gallery.js';
+import { cardLink, offerText, readCartSpw } from '../../public/js/modules/services/cart-spw.js';
 import { BundleComposer, block, reportTemplate, parseSelection, summarize, initBundleComposers } from '../../public/js/modules/services/bundle-composer.js';
 
 class ComposerHost extends Element {
@@ -262,4 +263,59 @@ test('card links carry only selections, including large carts, and always previe
     assert.ok([41, 57, 97].includes(qr.length));
     assert.ok(qr.every((row) => row.length === qr.length && row.every((cell) => typeof cell === 'boolean')));
   }
+});
+
+test('platform modes have one catalog identity in drafts, estimates and compact card links', async () => {
+  const { catalog } = shopCatalog();
+  const picks = parseSelection('clip,caption:2,tiktok-spend,x-spend');
+  for (const spend of ['spend[TikTok]', '<TikTok>.spend', 'tiktok_spend']) {
+    assert.deepEqual(await readCartSpw(`^cart{clip,caption[2],${spend},spend[X]}`, catalog), picks);
+  }
+  const skills = [...picks].map(([id, qty]) => ({ id, qty, lane: 'media', min: 100, label: id }));
+  const { code, url } = cardLink(skills);
+  assert.equal(code, '^cart{ clip, caption:2, spend[TikTok], spend[X] }');
+  assert.equal(new URL(url).searchParams.get('spw'), '^cart{clip,caption:2,tiktok_spend,x_spend}');
+  assert.deepEqual(await readCartSpw(new URL(url).searchParams.get('spw'), catalog), picks);
+  const estimate = block(skills, summarize(skills));
+  assert.match(estimate, /spend\[TikTok\]/);
+  assert.deepEqual(await readCartSpw(estimate, catalog), picks);
+  for (const item of ['spend[unknown]', '<X>.price', 'spend[X]:2', 'x_spend, <X>.spend', 'spend[TikTok, X]', 'clip[X]']) {
+    await assert.rejects(readCartSpw(`^cart{ ${item} }`, catalog), undefined, item);
+  }
+});
+
+test('a remix counts a saved selection once and keeps recurring, unbounded and quoted amounts separate', () => {
+  const catalog = new Map([
+    ['clip', { min: 175, limit: 2, label: 'Edit' }],
+    ['x_spend', { min: 100, platform: 'X', limit: 1, label: 'X' }],
+    ['scope', { min: 50, max: 95, limit: 2 }],
+    ['care', { min: 75, unit: 'mo' }],
+    ['quote', { quoted: true }],
+    ['support', { min: 90, open: true }],
+  ]);
+  const saved = parseSelection('clip,care,quote,support');
+  const draft = parseSelection('scope:2,x-spend');
+  const added = budgetTotal(catalog, saved, draft);
+  assert.equal(added.cost, 465);
+  assert.equal(added.separate, true);
+  assert.equal(added.conflict, '');
+  const replacement = budgetTotal(catalog, saved, draft, true);
+  assert.equal(replacement.cost, 290);
+  assert.equal(replacement.separate, false);
+  assert.match(budgetTotal(catalog, draft, parseSelection('x-spend')).conflict, /Limit of 1/);
+  assert.deepEqual(saved, parseSelection('clip,care,quote,support'));
+});
+
+test('comparison cards use remaining capacity and check limits against the saved cart', () => {
+  const catalog = new Map([
+    ['clip', { id: 'clip', min: 175, limit: 2 }],
+    ['caption', { id: 'caption', min: 45, limit: 12 }],
+    ['x_spend', { id: 'x-spend', min: 100, limit: 1, platform: 'X' }],
+  ]);
+  const recipes = [{ label: 'Post', picks: parseSelection('clip,caption,x-spend') }];
+  const post = (total, saved) => withinBudget(catalog, recipes, total, parseSelection(saved)).find((entry) => entry.label === 'Post');
+  assert.equal(post(364, 'caption'), undefined);
+  assert.equal(post(365, 'caption').left, 0);
+  assert.equal(post(500.50, 'clip').left, 5.50);
+  assert.equal(post(900, 'x-spend'), undefined);
 });

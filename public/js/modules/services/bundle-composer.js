@@ -20,7 +20,7 @@ import { emitSpwAction } from '/public/js/kernel/shared.js';
 import { readJson, writeJson } from '/public/js/kernel/storage-utils.js';
 import { copySeed, downloadSpwText } from '/public/js/interface/seed-exits.js';
 import { paintSpw } from '/public/js/semantic/spw-inline-paint.js';
-import { CART_CHANGE_EVENT, CART_KEY, cartStateExpression, discoveryForLanes, formatSelection, inferPosture, parseSelection, readCart, suggestCompanions, syncCartBadges, toSpwId, writeCart } from './cart-store.js';
+import { CART_CHANGE_EVENT, CART_KEY, cartStateExpression, cartToken, discoveryForLanes, formatSelection, inferPosture, parseSelection, readCart, suggestCompanions, syncCartBadges, toSpwId, writeCart } from './cart-store.js';
 import { NAME_SETS, SEQUENCE, dealFor, dealRule, dealsVisible, inSeason, isMutated, normalizeMutation, rhythmFor, rhythmLine } from './offer-rhythm.js';
 
 export { CART_KEY, parseSelection };
@@ -71,7 +71,7 @@ const money = (n) => `$${Math.round(n).toLocaleString('en-US')}`;
 
 const selectionToken = (skill) => (skill.qty > 1 ? `${skill.id}:${skill.qty}` : skill.id);
 const spwSelectionToken = (skill) => {
-  const id = toSpwId(skill.id);
+  const id = cartToken(skill.id);
   return skill.qty > 1 ? `${id}:${skill.qty}` : id;
 };
 
@@ -336,7 +336,7 @@ export class BundleComposer {
     this.restore();
     if (this.tools) this.filter();
     this.editor = host.querySelector('.cart-editor');
-    if (this.editor) this.disposeEditor = this.mountEditor();
+    if (this.editor) this.cartEditor = this.mountEditor();
     this.update('init');
     host.dataset.bundleComposer = 'ready';
   }
@@ -586,6 +586,7 @@ export class BundleComposer {
       jumpRange.textContent = rangeSummary ? ` · ${rangeSummary}` : '';
     }
     this.renderCart(skills, reason);
+    this.cartEditor?.update();
     this.renderCompanions(skills);
     if (this.tools && this.selectedOnly) this.filter();
     this.host.dataset.bundleCount = String(skills.length);
@@ -778,7 +779,7 @@ export class BundleComposer {
   }
 
   destroy() {
-    this.disposeEditor?.();
+    this.cartEditor?.dispose();
     if (this.pulseTimer) clearTimeout(this.pulseTimer);
     window.removeEventListener?.('storage', this.onStorage);
     window.removeEventListener?.(CART_CHANGE_EVENT, this.onCartChange);

@@ -1,5 +1,6 @@
 /** cart-spw.js — read a catalog selection without interpreting pasted prices or actions. */
-import { cartExpression, formatSelection, parseSelection, toSpwId } from './cart-store.js';
+import { cartExpression, cartToken, formatSelection, spendToken, toSpwId } from './cart-store.js';
+import { mountBudget } from './budget-gallery.js';
 import { copySeed } from '../../interface/seed-exits.js';
 import { paintSpw } from '../../semantic/spw-inline-paint.js';
 
@@ -52,7 +53,19 @@ export async function readCartSpw(source, catalog) {
   requireToken('{');
   const picks = new Map();
   do {
-    const id = name();
+    let id;
+    if (take('<')) {
+      id = spendToken(name());
+      requireToken('>');
+      requireToken('.');
+      requireToken('spend');
+    } else {
+      id = name();
+      if (id === 'spend' && take('[')) {
+        id = spendToken(name());
+        requireToken(']');
+      }
+    }
     const item = catalog.get(id);
     if (!item) throw new Error(`Unknown token “${id}”. Choose a catalog item below.`);
     const framed = take('[');
@@ -79,9 +92,11 @@ export async function readCartSpw(source, catalog) {
 }
 
 export function cardLink(skills) {
-  const code = cartExpression(formatSelection(new Map(skills.map((s) => [s.id, s.qty]))));
+  const selection = formatSelection(new Map(skills.map((s) => [s.id, s.qty])));
+  const code = cartExpression(selection);
   const url = new URL('https://spwashi.com/shop/');
-  url.searchParams.set('spw', code.replaceAll(' ', ''));
+  // Keep QR payloads short and readable by shops predating platform modes.
+  url.searchParams.set('spw', cartExpression(selection, { compact: true }));
   url.hash = 'compose-a-bundle';
   return { code, url: url.href };
 }
@@ -113,7 +128,7 @@ export function mountCartSpw(panel, { catalog, current, describe, add, replace }
     commit.textContent = editing ? 'Replace cart with draft' : 'Add draft to cart';
   }
   picker.options.length = 1;
-  for (const [key, item] of catalog) picker.add(new Option(`${key} · ${item.label} · ${item.price}`, key));
+  for (const [key, item] of catalog) picker.add(new Option(`${cartToken(key)} · ${item.label} · ${item.price}`, key));
   function reset() {
     revision++;
     clearTimeout(timer);
@@ -125,7 +140,7 @@ export function mountCartSpw(panel, { catalog, current, describe, add, replace }
   }
   async function preview() {
     reset();
-    if (!field.value.trim()) return;
+    if (!field.value.trim()) { budget?.update(); return; }
     const reading = revision;
     try {
       const picks = await readCartSpw(field.value, catalog);
@@ -137,7 +152,7 @@ export function mountCartSpw(panel, { catalog, current, describe, add, replace }
         const row = document.createElement('li');
         const token = toSpwId(item.id);
         const title = document.createElement('strong');
-        title.textContent = `${token} × ${item.qty} · ${item.label} · ${item.price}`;
+        title.textContent = `${cartToken(token)} × ${item.qty} · ${item.label} · ${item.price}`;
         row.append(title, document.createElement('br'), catalog.get(token).description);
         output.append(row);
       }
@@ -145,11 +160,14 @@ export function mountCartSpw(panel, { catalog, current, describe, add, replace }
       commit.disabled = card.disabled = share.disabled = false;
     } catch (error) {
       if (reading === revision) notice.textContent = error.message;
+    } finally {
+      if (reading === revision) budget?.update();
     }
   }
   on(field, 'input', () => {
     reset();
     if (!field.value.trim()) editCart(null);
+    budget?.update();
     timer = setTimeout(preview, 180);
   });
   on(picker, 'change', () => {
@@ -186,6 +204,7 @@ export function mountCartSpw(panel, { catalog, current, describe, add, replace }
     const existing = current();
     if (editing && formatSelection(existing) !== editing) {
       notice.textContent = 'The cart changed. Reload it before replacing it.';
+      budget?.update();
       return;
     }
     if (editing) replace(draft.picks);
@@ -203,6 +222,7 @@ export function mountCartSpw(panel, { catalog, current, describe, add, replace }
     field.value = '';
     notice.textContent = 'Cart updated. Review the estimate in your cart.';
     editCart(null);
+    budget?.update();
   });
   on(card, 'click', () => {
     if (draft) void openOfferCard(draft, card);
@@ -230,54 +250,17 @@ export function mountCartSpw(panel, { catalog, current, describe, add, replace }
     on(button, 'click', () => openDraft(snippet.textContent));
     snippet.after(button);
   }
-  const budget = document.getElementById('shop-budget');
-  if (budget) {
-    const amount = budget.querySelector('input');
-    const choices = budget.querySelector('select');
-    const status = budget.querySelector('small');
-    const recipes = Array.from(gallery.querySelectorAll('[data-cart-add], [data-bundle-preset]'), (button) => {
-      const picks = parseSelection(button.dataset.cartAdd || button.dataset.bundlePreset);
-      const heading = button.closest('article').querySelector('h4').textContent.split(' · ')[0];
-      const platform = button.dataset.bundlePreset ? ' · ' + button.textContent.replace('+ ', '') : '';
-      return { label: heading + platform, picks };
-    });
-    const compare = () => {
-      choices.hidden = true;
-      choices.replaceChildren();
-      status.textContent = '';
-      if (!amount.value) return;
-      if (!amount.validity.valid) {
-        status.textContent = 'Enter a nonnegative dollar amount with up to two decimals.';
-        return;
-      }
-      const matches = withinBudget(catalog, recipes, amount.valueAsNumber);
-      if (!matches.length) {
-        status.textContent = 'No fixed-price options fit. Try a larger amount or build a custom draft.';
-        return;
-      }
-      choices.add(new Option(`Preview one of ${matches.length} options…`, ''));
-      for (const match of matches) {
-        const cost = match.cost.toLocaleString('en-US');
-        choices.add(new Option(`$${cost} · ${match.label}`, cartExpression(formatSelection(match.picks))));
-      }
-      choices.hidden = false;
-      status.textContent = 'Pick one to preview, edit or turn into a card.';
-    };
-    on(amount, 'input', compare);
-    for (const quick of budget.querySelectorAll('button')) on(quick, 'click', () => {
-      amount.value = quick.value;
-      compare();
-      choices.focus({ preventScroll: true });
-    });
-    on(choices, 'change', () => {
-      if (choices.value) openDraft(choices.value);
-      choices.selectedIndex = 0;
-    });
-    const initial = new URLSearchParams(window.location.search).get('budget');
-    if (initial && /^\d{1,7}(\.\d{1,2})?$/.test(initial)) amount.value = initial;
-    budget.hidden = false;
-    compare();
-  }
+  const root = document.getElementById('shop-budget');
+  const budget = root && mountBudget(root, {
+    panel, gallery, catalog, current, on, commit, card,
+    state: () => ({ draft, editing, text: field.value.trim(), message: notice.textContent }),
+    change(picks, fresh) {
+      if (fresh || !picks.size) editCart(null);
+      field.value = picks.size ? cartExpression(formatSelection(picks)) : '';
+      void preview();
+    },
+    edit: () => openDraft(),
+  });
   const incoming = new URLSearchParams(window.location.search).get('spw');
   panel.hidden = false;
   if (incoming) field.value = incoming;
@@ -285,35 +268,15 @@ export function mountCartSpw(panel, { catalog, current, describe, add, replace }
   const trigger = document.querySelector('a[href="#compose-a-bundle"]');
   if (trigger) on(trigger, 'click', () => { panel.open = true; });
   void preview();
-  return () => {
-    reset();
-    events.abort();
-    gallery.querySelectorAll('.cart-remix').forEach((button) => button.remove());
+  return {
+    update: () => budget?.update(),
+    dispose() {
+      reset();
+      events.abort();
+      gallery.querySelectorAll('.cart-remix').forEach((button) => button.remove());
+      budget?.dispose();
+    },
   };
-}
-
-export function withinBudget(catalog, recipes, budget) {
-  const candidates = [...recipes];
-  for (const item of catalog.values()) {
-    if (!item.platform && item.id !== 'extra-page') {
-      candidates.push({ label: item.label, picks: new Map([[item.id, 1]]) });
-    }
-  }
-  const results = new Map();
-  for (const { label, picks } of candidates) {
-    let cost = 0;
-    for (const [id, qty] of picks) {
-      const item = catalog.get(toSpwId(id));
-      if (!item || item.quoted || item.open || item.unit || item.min == null || qty > item.limit) {
-        cost = Infinity;
-        break;
-      }
-      cost += (item.max ?? item.min) * qty;
-    }
-    const key = formatSelection(picks);
-    if (cost <= budget && !results.has(key)) results.set(key, { label, picks, cost });
-  }
-  return [...results.values()].sort((a, b) => b.cost - a.cost);
 }
 
 export async function openOfferCard(offer, button) {

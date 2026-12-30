@@ -111,15 +111,30 @@ export function toSpwId(slug) {
   return String(slug || '').toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/^_+|_+$/g, '');
 }
 
+// A mode names the platform. The stored SKU and quantity stay independent.
+const spendModes = new Map([['tiktok_spend', 'TikTok'], ['x_spend', 'X']]);
+
+export function cartToken(id) {
+  const key = toSpwId(id);
+  return spendModes.has(key) ? `spend[${spendModes.get(key)}]` : key;
+}
+
+export function spendToken(mode) {
+  for (const [key, platform] of spendModes) {
+    if (platform.toLowerCase() === mode.toLowerCase()) return key;
+  }
+  throw new Error('Choose spend[TikTok] or spend[X].');
+}
+
 /** Format a cart token string as compact, parse-clean Spw peers in company: `^cart{ page_check, fix:2 }`. */
-export function cartExpression(tokens) {
+export function cartExpression(tokens, { compact = false } = {}) {
   const picks = parseSelection(tokens);
   if (!picks.size) return '^cart[]{}';
   const items = [...picks.entries()].map(([id, qty]) => {
-    const spwId = toSpwId(id);
+    const spwId = compact ? toSpwId(id) : cartToken(id);
     return qty > 1 ? `${spwId}:${qty}` : spwId;
   });
-  return `^cart{ ${items.join(', ')} }`;
+  return compact ? `^cart{${items.join(',')}}` : `^cart{ ${items.join(', ')} }`;
 }
 
 /** Parseable Spw expression for the cart's live state + posture: `.empty`, `~forming[@technical]`, `^composed[@hybrid]`. */

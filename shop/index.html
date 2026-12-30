@@ -69,21 +69,49 @@
                 <a class="spw-chip" data-spw-handle="true" href="/design/folios/#folio-prices" data-spw-operator="value">*folio_shelf</a>
                 <a class="spw-chip" data-spw-handle="true" href="/services/#pricing" data-spw-operator="perspective">@full_pricing</a>
             </nav>
-            <div id="shop-budget" class="shop-budget" hidden>
-                <h2>What fits your budget?</h2>
-                <label>One-time budget in USD
-                    <input type="number" min="0" step="0.01" placeholder="Enter an amount" inputmode="decimal">
-                </label>
-                <div class="budget-choices">
-                    <button type="button" value="150">$150</button>
-                    <button type="button" value="320">$320</button>
-                    <button type="button" value="500">$500</button>
-                </div>
-                <p>Compare one-time offers within your limit. Monthly plans, open-ended prices and custom quotes stay separate.</p>
-                <select aria-label="Preview an option within budget" hidden></select>
-                <small role="status"></small>
-            </div>
         </section>
+
+        <div role="region" aria-labelledby="budget-title" id="shop-budget" class="shop-budget" hidden>
+            <div class="budget-head">
+                <div>
+                    <h2 id="budget-title">What fits your budget?</h2>
+                    <label>One-time budget in USD
+                        <input type="number" min="0" max="9999999.99" step="0.01" placeholder="Enter an amount" inputmode="decimal">
+                    </label>
+                    <div class="budget-choices">
+                        <button type="button" value="150">$150</button>
+                        <button type="button" value="320">$320</button>
+                        <button type="button" value="500">$500</button>
+                    </div>
+                </div>
+                <div class="budget-balance" hidden>
+                    <strong role="status"></strong>
+                    <meter min="0" max="1" value="0" aria-label="One-time budget used"></meter>
+                    <span></span>
+                </div>
+            </div>
+            <p class="budget-note">Compare bundles or build your own. Ranges use the high end. Monthly plans, open-ended prices and quotes stay separate.</p>
+            <div class="budget-results" hidden>
+                <div class="budget-mix" tabindex="-1">
+                    <div class="budget-lines"></div>
+                    <div class="budget-actions">
+                        <button type="button" class="mix-add">Add draft to cart</button>
+                        <button type="button" class="mix-edit">Edit in Spw</button>
+                        <button type="button" class="mix-card">Make card</button>
+                        <button type="button" class="mix-reset">Clear draft</button>
+                    </div>
+                    <small role="status"></small>
+                </div>
+                <div class="budget-views" role="group" aria-label="Compare offers">
+                    <button type="button" class="view-bundles" aria-pressed="true">Bundles</button>
+                    <button type="button" class="view-tokens" aria-pressed="false">Tokens</button>
+                    <a href="#bundle-summary">View cart ↓</a>
+                </div>
+                <p class="budget-guide"></p>
+                <div class="budget-cards"></div>
+                <div class="budget-tokens" hidden></div>
+            </div>
+        </div>
 
         <section class="spw-frame" id="owner-craft" aria-labelledby="owner-craft-title" data-spw-kind="frame" data-spw-role="reference" data-spw-operator="perspective" data-spw-form="brace" data-spw-semantic-expression="?task@customer{ !probe{ try; observe } ~&gt; ^brief{ evidence &amp; scope } }">
             <header class="frame-heading" data-spw-slot="header">
@@ -171,7 +199,7 @@
                     <noscript>Use the item prices below to build a list and <a href="/contact/#fastest-routes">send it for a quote</a>. Enable JavaScript for a running cart.</noscript>
                     <details class="cart-editor" hidden data-spw-semantic-expression="^estimate[cart]{ token &amp; quantity ~&gt; scope &amp; price }">
                         <summary>Build a bundle with Spw</summary>
-                        <p>Paste an estimate, edit a gallery bundle or choose a token. Use <samp>caption:2</samp> for two captions. The preview uses today’s catalog prices. Choose Make card to share a screenshot or PNG that opens this draft.</p>
+                        <p>Paste an estimate, edit a gallery bundle or choose a token. Use <samp>caption:2</samp> for two captions or <samp>spend[TikTok]</samp> for managed TikTok promotion. The preview uses today’s catalog prices. Choose Make card to share a screenshot or PNG that opens this draft.</p>
                         <label>Bundle expression
                             <textarea rows="3" spellcheck="false" autocapitalize="off" placeholder="^cart{ clip, caption:2, preview }"></textarea>
                         </label>
@@ -181,6 +209,7 @@
                         </div>
                         <code class="shop-card-expr" hidden></code>
                         <ul aria-label="Draft items"></ul>
+                        <p class="draft-balance" hidden></p>
                         <p role="status"></p>
                         <div class="cart-editor-tools">
                             <button class="cart-card" type="button" disabled>Make card</button>
@@ -378,6 +407,7 @@
                     <header><h3 id="cart">Your cart</h3><span class="shop-state-pill" data-cart-state-pill>.empty</span><a href="#shop-gallery">Gallery ↑</a></header>
                     <p class="bundle-composer__name" data-bundle-name>Your cart is empty</p>
                     <p class="bundle-composer__range" role="status"><span data-bundle-count>0</span> <span data-cart-unit>units</span> · <span data-bundle-range>Choose a project or an item</span></p>
+                    <p class="cart-balance" hidden></p>
                     <ul class="shop-lines" aria-label="Cart items"></ul>
                     <div class="shop-companions" data-cart-companions hidden></div>
                     <p class="shop-note">Send the estimate, your deadline and a sample. I’ll confirm scope, custom prices and deposit. Monthly rates are separate.</p>
