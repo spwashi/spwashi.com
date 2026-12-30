@@ -94,6 +94,7 @@ test('positive SITE_ENTRIES allow-list ships site files and excludes repo contro
   for (const served of [
     'index.html',
     'about/index.html',
+    'shop/index.html',
     'public/css/style.css',
     'sw.js',
     'robots.txt',

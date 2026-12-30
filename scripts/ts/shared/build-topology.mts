@@ -36,6 +36,7 @@ export const SITE_ROOT_DIRS = [
   'rpg',
   'services',
   'settings',
+  'shop',
   'spw',
   'tiktok',
   'tools',
