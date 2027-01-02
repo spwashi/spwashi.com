@@ -59,6 +59,14 @@ function isEquals(node) {
   return term?.type === 'Operation' && term.operator?.value === '=';
 }
 
+function equalsSubject(node) {
+  const term = node?.type === 'Expression' && node.terms?.length === 1 ? node.terms[0] : node;
+  if (term?.type === 'Operation' && term.operator?.value === '=' && term.subject) {
+    return term.subject;
+  }
+  return null;
+}
+
 function valueOfNode(node) {
   if (!node || typeof node !== 'object') return '';
   if (node.type === 'Literal') return unwrapLiteral(node.token?.value || '');
@@ -74,8 +82,14 @@ function parseBindingsFromSequence(sequence) {
   for (let i = 0; i < expressions.length; i += 1) {
     const key = identOf(expressions[i]);
     if (key && isEquals(expressions[i + 1])) {
-      fields[key] = valueOfNode(expressions[i + 2]);
-      i += 2;
+      const attached = equalsSubject(expressions[i + 1]);
+      if (attached) {
+        fields[key] = valueOfNode(attached);
+        i += 1;
+      } else {
+        fields[key] = valueOfNode(expressions[i + 2]);
+        i += 2;
+      }
     }
   }
   return fields;
