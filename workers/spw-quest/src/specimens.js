@@ -113,6 +113,7 @@ function sideMatches(shape, query) {
   const slot = (value, wanted) => (wanted && wanted !== "*" ? startsWith(value, wanted) || startsWith(bare(value), wanted) : Boolean(value));
   if (query.charge.length && !query.charge.every((charge) => (shape.charge || []).includes(charge))) return false;
   if (query.postfix && shape.postfix !== query.postfix) return false;
+  if (query.operator && !query.persona && shape.operator !== query.operator) return false;
   if (!query.wrapped) return query.freeTokens.every((token) => wordsOf(shape).some((word) => startsWith(word, token)));
   if (query.subject && !slot(shape.subject, query.subject)) return false;
   if (query.hasModeSlot && !slot(shape.mode, query.mode)) return false;
@@ -302,7 +303,7 @@ function findSection(state, query) {
 const ROUTE_KINDS = Object.freeze([
   { id: "charged", title: "With a charge in front", q: "boon", test: ({ shape }) => (shape.charge || []).length > 0 },
   { id: "joined", title: "Joined to another line", q: "*", test: ({ right }) => Boolean(right) },
-  { id: "marked", title: "With a mark in front", q: "~", test: ({ shape }) => /^[~?!@*^#&=%$]/.test(shape.subject || "") },
+  { id: "marked", title: "With a mark in front", q: "~", test: ({ shape }) => Boolean(shape.operator) || /^[~?!@*^#&=%$]/.test(shape.subject || "") },
   { id: "scened", title: "Held in a scene", q: "(*)", test: ({ shape }) => Boolean(shape.scope) },
 ]);
 

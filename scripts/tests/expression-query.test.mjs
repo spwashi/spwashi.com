@@ -269,6 +269,45 @@ test('Persona@ postfix perspectives, leading particles, and opt-in balanced cont
   });
 });
 
+test('prefix sigils separate into operator slot across readExpressionSlots, shapeFromExpression, and parseExpressionQuery', () => {
+  const fixtures = [
+    ['?topics{kin}<learn>', { operator: '?', subject: 'topics', mode: '', parts: ['kin'], projection: 'learn', scope: '' }],
+    ['#>attention[analytical]{convert; name; decide}<asset>', { operator: '#>', subject: 'attention', mode: 'analytical', parts: ['convert', 'name', 'decide'], projection: 'asset', scope: '' }],
+    ['?directions(agent){ extension, reflection, register }<quest>', { operator: '?', subject: 'directions', mode: '', parts: ['extension', 'reflection', 'register'], projection: 'quest', scope: 'agent' }],
+    ['~companion(browser){ highlight; fold; pivot }<quest>', { operator: '~', subject: 'companion', mode: '', parts: ['highlight', 'fold', 'pivot'], projection: 'quest', scope: 'browser' }],
+    ['@maker{software, art}', { operator: '@', subject: 'maker', mode: '', parts: ['software', 'art'], projection: '', scope: '' }],
+    ['^kernel(person){ software, art }<compass>', { operator: '^', subject: 'kernel', mode: '', parts: ['software', 'art'], projection: 'compass', scope: 'person' }],
+    ['*playtest[component]{stress{readability}}', { operator: '*', subject: 'playtest', mode: 'component', parts: ['stress{readability}'], projection: '', scope: '' }],
+    ['?(live)stream[tiktok]{ fan, subscriber }<door>', { operator: '?', subject: 'stream', mode: 'tiktok', parts: ['fan', 'subscriber'], projection: 'door', scope: 'live' }],
+  ];
+
+  for (const [expr, expected] of fixtures) {
+    const slots = readExpressionSlots(expr);
+    assert.equal(slots.operator, expected.operator, `${expr}: slots.operator`);
+    assert.equal(slots.subject, expected.subject, `${expr}: slots.subject`);
+    assert.equal(slots.mode, expected.mode, `${expr}: slots.mode`);
+    assert.equal(slots.scope, expected.scope, `${expr}: slots.scope`);
+    assert.equal(slots.projection, expected.projection, `${expr}: slots.projection`);
+
+    const shape = shapeFromExpression(expr);
+    assert.equal(shape.operator, expected.operator, `${expr}: shape.operator`);
+    assert.equal(shape.subject, expected.subject, `${expr}: shape.subject`);
+    assert.deepEqual(shape.parts, expected.parts, `${expr}: shape.parts`);
+
+    const query = parseExpressionQuery(expr);
+    assert.equal(query.operator, expected.operator, `${expr}: query.operator`);
+    assert.equal(query.subject, expected.subject, `${expr}: query.subject`);
+    assert.ok(scoreExpressionShape(shape, query) >= 6, `${expr}: shape matches its own query`);
+  }
+
+  const compound = shapeFromExpression('$cauldron{ hold; relate; carry } ~ ?{remember{rain}}');
+  assert.equal(compound.operator, '$');
+  assert.equal(compound.subject, 'cauldron');
+  assert.equal(compound.compound.right.operator, '?');
+  assert.equal(compound.compound.right.subject, '');
+  assert.deepEqual(compound.compound.right.parts, ['remember{rain}']);
+});
+
 test('matchesActiveProfile scores lens, themePack, colorMode, and expression alignment', () => {
   const glassProfile = {
     lens: 'systems',

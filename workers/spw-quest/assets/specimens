@@ -446,10 +446,25 @@
 
 <section id="pages" class="band" aria-labelledby="pages-title">
   <h2 id="pages-title">From the pages</h2>
-  <p>The rarer lines on spwashi.com's pages. Find reads all 1302.</p>
+  <p>The rarer lines on spwashi.com's pages. Find reads all 1308.</p>
   <details class="kind" id="pages-charged" open>
-    <summary>With a charge in front <span class="count">17</span></summary>
+    <summary>With a charge in front <span class="count">20</span></summary>
     <ol class="shelf">
+      <li class="specimen" id="s-r-df12680b">
+      <p class="name">/about/domains/bane.land/</p>
+      <p class="line"><code>bane<span data-t="b-mode">[</span>constraint<span data-t="b-mode">]</span><span data-t="b-direction">{</span>cost; boon, bone<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>land<span data-t="b-concept">&gt;</span></code></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-df12680b">Change a slot</a> <span class="more"><a href="/specimens?a=r-df12680b#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=bane%5Bconstraint%5D%7Bcost%3B%20boon%2C%20bone%7D%3Cland%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-df12680b">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/domains/bane.land/#bane-land-lede">spwashi.com/about/domains/bane.land/#bane-land-lede</a></span></p>
+    </li>
+      <li class="specimen" id="s-r-75835832">
+      <p class="name">/about/domains/bone.land/</p>
+      <p class="line"><code>bone<span data-t="b-mode">[</span>substrate<span data-t="b-mode">]</span><span data-t="b-direction">{</span>carrier; boon, bane<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>land<span data-t="b-concept">&gt;</span></code></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-75835832">Change a slot</a> <span class="more"><a href="/specimens?a=r-75835832#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=bone%5Bsubstrate%5D%7Bcarrier%3B%20boon%2C%20bane%7D%3Cland%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-75835832">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/domains/bone.land/#bone-land-lede">spwashi.com/about/domains/bone.land/#bone-land-lede</a></span></p>
+    </li>
+      <li class="specimen" id="s-r-f5bdc4fd">
+      <p class="name">/about/domains/boon.land/</p>
+      <p class="line"><code>boon<span data-t="b-mode">[</span>arrival<span data-t="b-mode">]</span><span data-t="b-direction">{</span>benefit; bane, bone<span data-t="b-direction">}</span><span data-t="b-concept">&lt;</span>land<span data-t="b-concept">&gt;</span></code></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-f5bdc4fd">Change a slot</a> <span class="more"><a href="/specimens?a=r-f5bdc4fd#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=boon%5Barrival%5D%7Bbenefit%3B%20bane%2C%20bone%7D%3Cland%3E#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-f5bdc4fd">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/domains/boon.land/#boon-land-lede">spwashi.com/about/domains/boon.land/#boon-land-lede</a></span></p>
+    </li>
       <li class="specimen" id="s-r-e9dc9b1e">
       <p class="name">/boonhonk/</p>
       <p class="line"><code>bane<span data-t="b-mode">[</span>bone<span data-t="b-mode">]</span><span data-t="b-direction">{</span>limit<span data-t="b-direction">}</span></code></p>
@@ -658,13 +673,13 @@
       <li class="specimen" id="s-r-fb7f5bcb">
       <p class="name">/topics/software/</p>
       <p class="line"><code>component<span data-t="b-mode">[</span>machine<span data-t="b-mode">]</span><span data-t="b-direction">{</span>attention<span data-t="b-direction">}</span> <span data-t="potential">~</span> copy<span data-t="b-mode">[</span>hook<span data-t="b-mode">]</span><span data-t="b-direction">{</span>wrap<span data-t="b-direction">}</span></code></p>
-      <p class="moves"><a class="main" href="/pivot?s=r-fb7f5bcb">Change a slot</a> <span class="more"><a href="/specimens?a=r-fb7f5bcb#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=component%5Bmachine%5D%7Battention%7D%20~%20copy%5Bhook%5D%7Bwrap%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-fb7f5bcb">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/topics/software/#software-surface">spwashi.com/topics/software/#software-surface</a></span></p>
+      <p class="moves"><a class="main" href="/pivot?s=r-fb7f5bcb">Change a slot</a> <span class="more"><a href="/specimens?a=r-fb7f5bcb#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=component%5Bmachine%5D%7Battention%7D%20~%20copy%5Bhook%5D%7Bwrap%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-fb7f5bcb">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/topics/software/#topics-software-lede">spwashi.com/topics/software/#topics-software-lede</a></span></p>
     </li>
     </ol>
     <p class="kind-more">24 of 26. <a href="#q">Find</a> reads the rest.</p>
   </details>
   <details class="kind" id="pages-marked">
-    <summary>With a mark in front <span class="count">206</span></summary>
+    <summary>With a mark in front <span class="count">208</span></summary>
     <ol class="shelf">
       <li class="specimen" id="s-r-6f521d93">
       <p class="name">/</p>
@@ -787,7 +802,7 @@
       <p class="moves"><a class="main" href="/pivot?s=r-d3a7e4b4">Change a slot</a> <span class="more"><a href="/specimens?a=r-d3a7e4b4#compare">Compare</a><span aria-hidden="true"> · </span><a href="/build?script=%23%3Eperiodical%5Bpi%5D%7Bissue%2C%20figure%2C%20uses%7D#build">Edit</a><span aria-hidden="true"> · </span><a href="/canvas?s=r-d3a7e4b4">Canvas</a><span aria-hidden="true"> · </span><a href="https://spwashi.com/about/domains/wap.mom/#domain-frame">spwashi.com/about/domains/wap.mom/#domain-frame</a></span></p>
     </li>
     </ol>
-    <p class="kind-more">24 of 206. <a href="#q">Find</a> reads the rest.</p>
+    <p class="kind-more">24 of 208. <a href="#q">Find</a> reads the rest.</p>
   </details>
   <details class="kind" id="pages-scened">
     <summary>Held in a scene <span class="count">106</span></summary>

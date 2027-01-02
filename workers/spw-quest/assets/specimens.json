@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "schema": "specimens.v1",
-  "count": 1419,
+  "count": 1425,
   "specimens": [
     {
       "id": "h-capsule",
@@ -1086,6 +1086,26 @@
       "line": "trajectory[practical]{page, room}"
     },
     {
+      "id": "r-df12680b",
+      "source": "routes",
+      "line": "bane[constraint]{cost; boon, bone}<land>"
+    },
+    {
+      "id": "r-75835832",
+      "source": "routes",
+      "line": "bone[substrate]{carrier; boon, bane}<land>"
+    },
+    {
+      "id": "r-14a0131a",
+      "source": "routes",
+      "line": "tree[boon, bane, bone]{land}"
+    },
+    {
+      "id": "r-f5bdc4fd",
+      "source": "routes",
+      "line": "boon[arrival]{benefit; bane, bone}<land>"
+    },
+    {
       "id": "r-c6308c3d",
       "source": "routes",
       "line": "doodle[table]{artifact}<show>"
@@ -1499,6 +1519,11 @@
       "id": "r-5e3f3470",
       "source": "routes",
       "line": "boonhonk[genre]{travel}"
+    },
+    {
+      "id": "r-5f9526b6",
+      "source": "routes",
+      "line": "boonhonk[valence]{boon, bane, bone, bonk, honk}<register>"
     },
     {
       "id": "r-d9ffc0f3",
@@ -2566,9 +2591,9 @@
       "line": "year[2026]{ january; april; september; december }<rooms>"
     },
     {
-      "id": "r-f7a1a631",
+      "id": "r-1abc4d78",
       "source": "routes",
-      "line": "!dispatch(dec_28){ bench; field; strata }<now>"
+      "line": "!dispatch(jan_01){ shop; spw; bench }<now>"
     },
     {
       "id": "r-d9a760e5",
@@ -2576,9 +2601,9 @@
       "line": "(live)stream[tiktok]{ fan, subscriber }<door>"
     },
     {
-      "id": "r-05941050",
+      "id": "r-4f283268",
       "source": "routes",
-      "line": "^receipt(dec_28){ bench; field }<close>"
+      "line": "^receipt(jan_01){ shop; spw }<close>"
     },
     {
       "id": "r-6403f1e4",
@@ -2671,9 +2696,9 @@
       "line": "studio[material]{texture, light}<explore>"
     },
     {
-      "id": "r-afa334d8",
+      "id": "r-79c328c0",
       "source": "routes",
-      "line": "studio[now]{ bench ~> field ~> grammar }"
+      "line": "studio[now]{ shop ~> bench ~> grammar }"
     },
     {
       "id": "r-b55b6cdf",
@@ -5099,6 +5124,11 @@
       "id": "r-7d2124c2",
       "source": "routes",
       "line": "orbit[chat]{still}<share>"
+    },
+    {
+      "id": "r-200846b6",
+      "source": "routes",
+      "line": "packet[invite]{who, like, of}<bench>"
     },
     {
       "id": "r-40bb49cd",

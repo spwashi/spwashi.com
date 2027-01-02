@@ -27,11 +27,14 @@ const TIGHT_IDENT = /^[A-Za-z_][\w-]*(?:\.[A-Za-z_][\w-]*)+$/;
 
 /** Valence words the workbench lexes as modifiers. A leading chain is charge, not the subject. */
 const VALENCE_WORD = 'bone|boon|bane|bonk|honk';
-/* Charge, a leading scene, and the word, read as they always were; the brace
-   pairs after the word are read by the containers that own them, below. */
+const LEADING_PARTICLE_SRC = '#>|#:|#!|~#|[~?!*.^#@&=%$]+';
+/* Charge, prefix operator, a leading scene, and the word; the brace pairs
+   after the word are read by the containers that own them, below. */
 const EXPRESSION_LEAD = new RegExp(
-  `^(?:((?:${VALENCE_WORD})(?:\\.(?:${VALENCE_WORD}))*)(?:\\s+|(?=\\[)))?`
-  + '(?:\\(([^)]*)\\))?'
+  `^(?:((?:${VALENCE_WORD})(?:\\.(?:${VALENCE_WORD}))*)(?:\\s+|(?=[\\[(~?!*.^#@&=%$])))?`
+  + `(?:(${LEADING_PARTICLE_SRC})\\s*)?`
+  + '(?:\\(([^)]*)\\)\\s*)?'
+  + `(?:(${LEADING_PARTICLE_SRC})\\s*)?`
   + '([^[{<(]*)',
 );
 
@@ -141,7 +144,8 @@ export function expressionLayers(shape = {}) {
  */
 function readSlotLayout(expression) {
   const raw = trim(expression);
-  const [lead, charge, scene, word] = raw.match(EXPRESSION_LEAD);
+  const [lead, charge, opBefore, scene, opAfter, word] = raw.match(EXPRESSION_LEAD);
+  const operator = trim(opBefore || opAfter);
   const rest = raw.slice(lead.length);
   const { found, order, end } = readContainers(rest, { balanced: true });
   // Read the outer wall once. Keep a nested expression inside its body and
@@ -151,6 +155,7 @@ function readSlotLayout(expression) {
   const postfix = order.length && tail.length === 1 && tail !== '#' && LEADING_PARTICLE_RE.test(tail);
   return {
     slots: {
+      ...(operator ? { operator } : {}),
       charge: charge ? charge.split('.') : [],
       scope: trim(found.scope) || trim(scene),
       subject: subjectLast ? tail : trim(word),
@@ -160,6 +165,7 @@ function readSlotLayout(expression) {
       ...(postfix ? { postfix: tail } : {}),
     },
     layout: {
+      ...(operator ? { operator } : {}),
       sceneFirst: Boolean(trim(scene)) && !order.includes('scope'),
       order,
       ...(subjectLast ? { subjectLast: true } : {}),
@@ -233,18 +239,23 @@ export function parseExpressionQuery(query = '') {
   const body = captureGroup(raw, '{', '}', { balanced: true });
   const scene = captureGroup(raw, '(', ')', { balanced: true });
   const projection = captureGroup(raw, '<', '>', { balanced: true });
-  const chargePrefix = raw.match(/^(?:bone|boon|bane|bonk|honk)(?:\.(?:bone|boon|bane|bonk|honk))*(?:\s+|(?=\[))/);
+  const chargePrefix = raw.match(/^(?:bone|boon|bane|bonk|honk)(?:\.(?:bone|boon|bane|bonk|honk))*(?:\s+|(?=[\[(~?!*.^#@&=%$]))/);
   const afterCharge = chargePrefix ? raw.slice(chargePrefix[0].length) : raw;
-  const particleMatch = afterCharge.match(LEADING_PARTICLE_RE);
-  const afterParticle = particleMatch ? afterCharge.slice(particleMatch[0].length) : afterCharge;
+  const particleBefore = afterCharge.match(LEADING_PARTICLE_RE);
+  const afterFirstParticle = particleBefore ? afterCharge.slice(particleBefore[0].length) : afterCharge;
+  const afterScene = afterFirstParticle.replace(/^\([^)]*\)\s*/, '');
+  const particleAfter = !particleBefore ? afterScene.match(LEADING_PARTICLE_RE) : null;
+  const afterParticle = particleAfter ? afterScene.slice(particleAfter[0].length) : afterScene;
   const subjectMatch = afterParticle.match(/^([A-Za-z_][\w-]*(?:@[A-Za-z0-9_-]*)?)/);
-  const subject = subjectMatch?.[1] || '';
+  const wrapped = mode.present || body.present || projection.present;
+  const slotSnapshot = wrapped || scene.present ? readExpressionSlots(raw) : null;
+  const subject = subjectMatch?.[1] || slotSnapshot?.subject || '';
+  const leadOp = (particleBefore?.[1] || particleAfter?.[1] || slotSnapshot?.operator || '').trim();
   const { persona, target: personaTarget, perspective } = parseSubjectPersona(subject || afterCharge);
   const charge = chargePrefix ? chargePrefix[0].trim().split('.').filter(Boolean) : [];
   const join = body.value ? readBodyJoins(body.value) : { kind: JOIN_KINDS.none, parts: [] };
   const parts = join.parts;
-  const wrapped = mode.present || body.present || projection.present;
-  const postfix = wrapped ? readExpressionSlots(raw).postfix : '';
+  const postfix = wrapped ? (slotSnapshot?.postfix || '') : '';
   const freeTokens = wrapped
     ? []
     : raw
@@ -258,8 +269,8 @@ export function parseExpressionQuery(query = '') {
     subject,
     persona,
     personaTarget,
-    perspective: perspective || Boolean(particleMatch?.[1]?.includes('@')),
-    operator: particleMatch?.[1] || (perspective ? '@' : ''),
+    perspective: perspective || Boolean(leadOp.includes('@')),
+    operator: leadOp || (perspective ? '@' : ''),
     ...(postfix ? { postfix } : {}),
     charge,
     mode: mode.value,
@@ -280,6 +291,9 @@ export function scoreExpressionShape(shape = {}, queryShape = {}) {
   if (!shape || !queryShape) return 0;
   if (queryShape.postfix && shape.postfix !== queryShape.postfix) return 0;
   let hits = queryShape.postfix ? 1 : 0;
+  if (queryShape.operator && shape.operator && shape.operator === queryShape.operator) {
+    hits += 2;
+  }
 
   const parsedSubject = parseSubjectPersona(shape.subject || '');
   if (queryShape.subject && prefixOrEqual(shape.subject, queryShape.subject)) hits += 4;
@@ -485,6 +499,7 @@ export function shapeFromExpression(expression = '') {
     ? chain.parts
     : body.parts;
   return {
+    ...(slots.operator ? { operator: slots.operator } : {}),
     subject: slots.subject,
     ...(slots.postfix ? { postfix: slots.postfix } : {}),
     mode: slots.mode,

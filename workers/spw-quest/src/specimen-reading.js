@@ -18,15 +18,19 @@ const WRAP = Object.freeze({ mode: ["[", "]"], body: ["{", "}"], scope: ["(", ")
 /** Whether the slots read are the whole line: written back in the order its author used, nothing is left over. */
 function readsWhole(text, raw) {
   const { sceneFirst, subjectLast, order } = readSlotOrder(text);
-  const line = `${raw.charge.join(".")}${sceneFirst ? `(${raw.scope})` : ""}${subjectLast ? "" : raw.subject}`
+  const trimmed = String(text || "").trim();
+  const op = raw.operator || "";
+  const opBeforeScene = Boolean(op && sceneFirst && trimmed.indexOf(op) < trimmed.indexOf("("));
+  const word = `${opBeforeScene ? "" : op}${raw.subject || ""}`;
+  const line = `${raw.charge.join(".")}${opBeforeScene ? op : ""}${sceneFirst ? `(${raw.scope})` : ""}${subjectLast ? "" : word}`
     + order.map((slot) => `${WRAP[slot][0]}${raw[slot]}${WRAP[slot][1]}`).join("")
-    + (subjectLast ? raw.subject : "") + (raw.postfix || "");
+    + (subjectLast ? word : "") + (raw.postfix || "");
   return flat(line) === flat(text);
 }
 
 /** What a search reads: the slots of one side, as shapeFromExpression gives them. */
 const searchShape = (shape) => dropEmpty({
-  subject: shape.subject, postfix: shape.postfix, mode: shape.mode, parts: shape.parts, projection: shape.projection, scope: shape.scope, charge: shape.charge,
+  operator: shape.operator, subject: shape.subject, postfix: shape.postfix, mode: shape.mode, parts: shape.parts, projection: shape.projection, scope: shape.scope, charge: shape.charge,
 });
 
 export function readSpecimen(line) {
@@ -39,7 +43,8 @@ export function readSpecimen(line) {
   const compound = readCompoundJoin(text);
   const left = compound ? compound.left : text;
   const raw = readExpressionSlots(left);
-  const slots = { subject: raw.subject, postfix: raw.postfix, mode: raw.mode, body: raw.body, projection: raw.projection, scope: raw.scope, charge: raw.charge.join(".") };
+  const subject = `${raw.operator || ""}${raw.subject || ""}`;
+  const slots = { subject, postfix: raw.postfix, mode: raw.mode, body: raw.body, projection: raw.projection, scope: raw.scope, charge: raw.charge.join(".") };
   let whole = readsWhole(left, raw);
   if (compound) {
     slots.join = `${compound.operator} ${compound.bond}`;

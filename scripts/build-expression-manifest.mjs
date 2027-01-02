@@ -158,6 +158,7 @@ function readShape(expression, tokens) {
     projection: slots.projection,
     join: join.kind === 'none' ? body.kind : join.kind,
   };
+  if (slots.operator) shape.operator = slots.operator;
   if (slots.scope) shape.scope = slots.scope;
   if (slots.postfix) shape.postfix = slots.postfix;
   if (slots.charge.length) shape.charge = slots.charge;

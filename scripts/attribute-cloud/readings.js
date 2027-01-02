@@ -33,6 +33,7 @@ export function readingOf(text) {
   let speaker = '';
   // A subject of marks alone, like the `.` of `.{…}`, charges what follows; it names nothing.
   const charge = [...(slots.charge || [])];
+  if (slots.operator) charge.push(slots.operator);
   if (subject && !/[\p{L}\p{N}"`]/u.test(subject)) { charge.push(subject); subject = ''; }
   // An operator that opens the subject charges it: `?topics` and `#>card` read topics and card.
   const opening = subject.match(/^(#>|~#|[~?!*^@&=%$>]+)(?=[\p{L}\p{N}_"`])/u);
