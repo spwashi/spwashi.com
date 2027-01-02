@@ -22,7 +22,7 @@ import { PARSER_LINK_MAX_SOURCE, parserHref } from '../../kernel/parser-link.js'
 import { canvasHref, ecosystemLinks, questPivotHref } from '../../kernel/ecosystem-links.js';
 import { MAX_DOCUMENT_BYTES, deliverDocumentLaunch, isSpwDocument } from '../../runtime/shell/spw-document-launch.js';
 import { downloadSpwText } from '../../interface/seed-exits.js';
-import { SEED_HOMES, SeedCard, deliverSeedHome, ensureSeedCardStyles, readSeedText } from '../cards/seed-card.js';
+import { SEED_HOMES, deliverSeedHome, readSeedText } from '../cards/seed-text.js';
 
 const HOST_SELECTOR = '[data-paste-open]';
 const PASTE_NAME = 'pasted.spw';
@@ -198,8 +198,9 @@ function renderReading(out, reading, hint = '') {
   );
 }
 
-/** Hydrate the pasted seed into a live card beside the reading; its sheet loads the first time one opens. */
-function openCard(reading, into) {
+/** Hydrate the pasted seed into a live card beside the reading; its widget and sheet load the first time one opens. */
+async function openCard(reading, into) {
+  const { SeedCard, ensureSeedCardStyles } = await import('../cards/seed-card.js');
   into.querySelector(`#${PASTED_CARD_ID}`)?.remove();
   try {
     for (const key of Object.keys(localStorage)) if (key.startsWith(`seed-card:${PASTED_CARD_ID}`)) localStorage.removeItem(key);
@@ -226,7 +227,7 @@ function openCard(reading, into) {
 
 function act(action, reading, button, into) {
   const source = reading.source;
-  if (action === 'card' && reading.seed && into) openCard(reading, into);
+  if (action === 'card' && reading.seed && into) void openCard(reading, into);
   else if (action === 'home' && reading.seed) deliverSeedHome(reading.seed);
   else if (action === 'room') deliverDocumentLaunch({ name: PASTE_NAME, source });
   else if (action === 'parser') {

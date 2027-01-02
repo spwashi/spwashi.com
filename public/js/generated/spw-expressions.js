@@ -10,7 +10,7 @@ export const SPW_EXPRESSION_MANIFEST = Object.freeze({"about[colophon]{rooms, ty
 
 export const SPW_EXPRESSION_MANIFEST_META = Object.freeze({
   expressions: 1302,
-  sourceStamp: '207f76aaee7c2e210b97c2f74ea1d15da063ebae524c8db5f101074d0cbe3540',
+  sourceStamp: 'da340a90eb903b9ca17dc277c940d1bdc782c77875c574f6f94b66645c356c8b',
   builtBy: 'scripts/build-expression-manifest.mjs',
   parser: 'spw-seed parse() — not parseExpression(), which truncates',
 });

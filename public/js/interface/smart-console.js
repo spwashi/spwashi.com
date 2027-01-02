@@ -18,7 +18,7 @@
 
 import { escapeHtml, renderIfChanged } from '/public/js/kernel/dom-render.js';
 import { paintSpw } from '/public/js/semantic/spw-inline-paint.js';
-import { getKnowledgeMap } from '/public/js/runtime/memory/cognitive-core.js';
+import { getKnowledgeMap } from '/public/js/runtime/memory/knowledge-map.js';
 import { getGroundedRegistry } from '/public/js/kernel/grounded-registry.js';
 import { LATTICE } from '/public/js/semantic/lattice.js';
 import { getSiteSettings } from '/public/js/kernel/site-settings.js';

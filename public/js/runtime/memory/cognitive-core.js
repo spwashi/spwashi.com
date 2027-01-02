@@ -101,8 +101,4 @@ function gainKnowledge(el) {
     bus.emit('core:knowledge', { key, text }, { element: el });
 }
 
-export function getKnowledgeMap() {
-    return Array.from(
-        document.querySelectorAll('[data-spw-knowledge="gained"]')
-    ).map(el => el.id || el.textContent.trim());
-}
+export { getKnowledgeMap } from './knowledge-map.js';
