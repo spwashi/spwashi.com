@@ -75,8 +75,8 @@
             <div class="budget-head">
                 <div>
                     <h2 id="budget-title">What fits your budget?</h2>
-                    <label>One-time budget in USD
-                        <input type="number" min="0" max="9999999.99" step="0.01" placeholder="Enter an amount" inputmode="decimal">
+                    <label>One-time budget in USD · optional
+                        <input type="number" min="0" max="9999999.99" step="0.01" placeholder="Any budget" inputmode="decimal">
                     </label>
                     <div class="budget-choices">
                         <button type="button" value="150">$150</button>
@@ -115,22 +115,27 @@
                     </details>
                 </div>
                 <div class="budget-views" role="group" aria-label="Compare offers">
-                    <button type="button" class="view-bundles" aria-pressed="true">Bundles</button>
-                    <button type="button" class="view-tiers" aria-pressed="false">Budget &amp; premium</button>
+                    <button type="button" class="view-tiers" aria-pressed="true">By goal</button>
+                    <button type="button" class="view-bundles" aria-pressed="false">Bundles</button>
                     <button type="button" class="view-tokens" aria-pressed="false">Tokens</button>
-                    <a href="#bundle-summary">View cart ↓</a>
+                    <a href="#bundle-summary">Cart ↓</a>
                 </div>
-                <div class="tier-options price-fields" hidden>
-                    <label>What do you want to do?<select class="tier-goal"></select></label>
-                    <label>Preview range
-                        <select class="tier-range">
-                            <option value="0">Stay within budget</option>
-                            <option value="25">Up to $25 over</option>
-                            <option value="50" selected>Up to $50 over</option>
-                            <option value="100">Up to $100 over</option>
-                            <option value="all">All three options</option>
-                        </select>
-                    </label>
+                <div class="tier-options" hidden>
+                    <details class="tier-picker">
+                        <summary><span class="tier-goal"></span><span>Change goal</span></summary>
+                        <div class="tier-list"></div>
+                    </details>
+                    <div class="tier-share">
+                        <button type="button" class="tier-card-open">Share all three</button>
+                        <button type="button" class="tier-link">Copy link</button>
+                    </div>
+                    <div class="tier-range" role="group" aria-label="Preview range" hidden>
+                        <button type="button" value="0">Fits</button>
+                        <button type="button" value="25">+$25</button>
+                        <button type="button" value="50">+$50</button>
+                        <button type="button" value="100">+$100</button>
+                        <button type="button" value="all">All</button>
+                    </div>
                 </div>
                 <p class="budget-guide" role="status"></p>
                 <button type="button" class="tier-next" hidden></button>

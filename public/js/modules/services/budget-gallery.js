@@ -7,7 +7,7 @@ import { families } from './catalog-modes.js';
 import { cartToken, formatSelection, parseSelection, toSpwId } from './cart-store.js';
 
 const money = (value) => '$' + value.toLocaleString('en-US', { maximumFractionDigits: 2 });
-const balance = (left) => left < 0 ? money(-left) + ' over budget' : money(left) + ' left';
+const balance = (left) => left === Infinity ? 'No limit' : left < 0 ? money(-left) + ' over budget' : money(left) + ' left';
 const bounded = (item) => item && !item.quoted && !item.open && !item.unit && item.min != null;
 const ceiling = (item) => item.max ?? item.min;
 
@@ -57,7 +57,7 @@ function remaining(picks, held) {
 
 export function tierOptions(catalog, budget, saved = new Map()) {
   const available = budget - budgetTotal(catalog, saved).cost;
-  return paths.map(([goal, ...steps]) => {
+  return paths.map(([id, goal, ...steps]) => {
     const scope = new Map();
     const offers = [];
     for (const [index, [items, label, description]] of steps.entries()) {
@@ -72,8 +72,48 @@ export function tierOptions(catalog, budget, saved = new Map()) {
       if (picks.size && !extra) continue;
       offers.push({ tier, label, description, picks, cost, left: available - cost, extra });
     }
-    return { goal, offers };
+    return { id, goal, offers };
   });
+}
+
+const cardDetails = {
+  trace: 'Reproduction attempt and evidence',
+  'page-check': 'Accessibility, phone use and speed',
+  'ai-check': 'Three examples and a checklist',
+  epub: 'One reflowable EPUB',
+  'share-images': 'Three images for sharing a link',
+  'single-page': 'One new page on your site',
+  signup: 'A form linked to your mailing list',
+  'text-link-kit': 'Link preview and icons',
+  'phone-feel': 'Tap targets, links and loading speed',
+  handoff: 'Written guide and recorded tour',
+};
+
+// Links contain a stable catalog key only. No sender budget, private discount,
+// draft or saved-cart credits belong on a public price comparison.
+export function comparisonFor(catalog, id) {
+  const list = new Map();
+  for (const [key, item] of catalog) {
+    list.set(key, item.off ? { ...item, min: item.listMin, max: item.listMax } : item);
+  }
+  const group = tierOptions(list, Infinity).find((entry) => entry.id === id);
+  if (group?.offers.length !== 3) return null;
+  const url = new URL('https://spwashi.com/shop/');
+  url.searchParams.set('goal', id);
+  url.hash = 'shop-budget';
+  const tiers = group.offers.map(({ tier, picks, cost, label }, i) => {
+    const added = remaining(picks, group.offers[i - 1]?.picks || new Map());
+    const details = [...added].map(([key, qty]) => {
+      const item = list.get(toSpwId(key));
+      if (item.platform) return money(ceiling(item)) + ' in ads, management & report';
+      if (key === 'half-hour') return i === 1 ? '30-minute call with notes' : '30 more minutes to practice';
+      if (key === 'caption' && !i && added.size === 1) return 'Up to 100 words for one audience';
+      if (key === 'caption' && i && group.offers[i - 1].picks.has(key)) return 'Second post version';
+      return (qty > 1 ? qty + ' × ' : '') + (cardDetails[key] || item.label);
+    });
+    return { tier, label, price: money(cost), detail: details.join(' + '), icon: added.keys().next().value };
+  });
+  return { id, goal: group.goal, url: url.href, tiers };
 }
 
 // Only complete recipes the customer has already started. A shared item
@@ -193,7 +233,7 @@ function readRecipes(gallery) {
   });
 }
 
-export function mountBudget(root, { panel, gallery, catalog, current, on, commit, card, state, change, edit }) {
+export function mountBudget(root, { panel, gallery, catalog, current, on, commit, card, openOfferCard, state, change, edit }) {
   const find = (selector) => root.querySelector(selector);
   const amount = find('.budget-head input');
   const results = find('.budget-results');
@@ -208,12 +248,50 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
   const bundlesTab = find('.view-bundles');
   const tokensTab = find('.view-tokens');
   const tiersTab = find('.view-tiers');
-  const goals = find('.tier-goal');
+  const picker = find('.tier-picker');
+  const goalList = find('.tier-list');
+  const openCard = find('.tier-card-open');
+  const copyLink = find('.tier-link');
   const range = find('.tier-range');
   const nextTier = find('.tier-next');
   const resize = find('.mix-budget');
-  goals.replaceChildren(...paths.map(([goal]) => new Option(goal, goal)));
-  let groups = [], chosenGoal;
+  const search = new URLSearchParams(window.location.search);
+  const incomingGoal = paths.find(([id]) => id === search.get('goal'))?.[0];
+  let goalId = incomingGoal || paths[0][0];
+  let chosenGoal = !!incomingGoal;
+  let rangeValue = incomingGoal ? 'all' : '50';
+  let groups = [];
+  function selectGoal(id) {
+    goalId = id;
+    chosenGoal = true;
+    view = 'tiers';
+    picker.open = false;
+    update();
+    picker.querySelector('summary').focus({ preventScroll: true });
+  }
+  goalList.replaceChildren(...paths.map(([id, goal, first]) => {
+    const button = action(goal, goal, () => selectGoal(id));
+    button.value = id;
+    button.prepend(tokenIcon(first[0].split(',')[0]));
+    return button;
+  }));
+  on(picker, 'keydown', (event) => {
+    if (event.key === 'Escape' && picker.open) {
+      picker.open = false;
+      picker.querySelector('summary').focus();
+    }
+  });
+  on(document, 'click', (event) => {
+    if (picker.open && !picker.contains(event.target)) picker.open = false;
+  });
+  on(openCard, 'click', () => {
+    const comparison = comparisonFor(catalog, goalId);
+    if (comparison) void openOfferCard(comparison, openCard);
+  });
+  on(copyLink, 'click', () => {
+    const comparison = comparisonFor(catalog, goalId);
+    if (comparison) void copySeed(comparison.url, copyLink);
+  });
   let shown;
   const add = find('.mix-add');
   const keep = find('.mix-keep');
@@ -224,7 +302,7 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
   const draftNote = panel.querySelector('.draft-balance');
   const cartNote = document.querySelector('#bundle-summary .cart-balance');
   const recipes = readRecipes(gallery);
-  let view = 'bundles';
+  let view = incomingGoal || !search.has('budget') ? 'tiers' : 'bundles';
   let previousSelection;
   let bundles = [];
 
@@ -253,7 +331,7 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
     const kind = platform || catalog.get(toSpwId(picks.keys().next().value)).lane;
     head.dataset.lane = kind;
     const category = { small: 'Web', engineering: 'Software', media: 'Social' };
-    head.append(element('span', category[kind] || kind), element('strong', money(cost)), element('span', balance(offer.left)));
+    head.append(element('span', category[kind] || kind), element('strong', money(cost)), element('span', offer.left === Infinity ? 'USD' : balance(offer.left)));
     const body = element('div', '', 'budget-body');
     body.append(element('h3', label), element('p', offer.description));
     const breakdown = element('div', '', 'budget-breakdown');
@@ -277,7 +355,7 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
       view = 'tokens';
       update();
       mix.focus({ preventScroll: true });
-      summary.scrollIntoView({ block: 'start' });
+      (summary.hidden ? mix : summary).scrollIntoView({ block: 'start' });
     });
     body.append(remix);
     article.append(head, body);
@@ -312,16 +390,15 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
   }
 
   function update() {
-    const budget = amount.valueAsNumber;
-    const active = Number.isFinite(budget) && amount.validity.valid;
-    summary.hidden = results.hidden = !active;
-    draftNote.hidden = !active;
-    cartNote.hidden = !active;
+    const active = Number.isFinite(amount.valueAsNumber) && amount.validity.valid;
+    const budget = active ? amount.valueAsNumber : Infinity;
+    results.hidden = !amount.validity.valid;
+    summary.hidden = draftNote.hidden = cartNote.hidden = !active;
     for (const quick of root.querySelectorAll('.budget-choices button')) {
       quick.setAttribute('aria-pressed', String(active && Number(quick.value) === budget));
     }
-    if (!active) {
-      commit.disabled = !state().draft;
+    if (results.hidden) {
+      commit.disabled = true;
       return;
     }
 
@@ -333,15 +410,17 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
     const projection = budgetTotal(catalog, saved, draft?.picks, !!editing && !!draft);
     const left = budget - projection.cost;
     const qualifier = projection.separate ? ' · Other charges separate' : '';
-    const total = editing && draft ? 'Replacement' : draft ? 'Cart + draft' : 'Cart';
-    const status = `${total} · ${money(projection.cost)} of ${money(budget)}${qualifier}`;
-    summary.querySelector('strong').textContent = balance(left);
-    summary.querySelector('span').textContent = status;
-    summary.classList.toggle('is-over', left < 0);
-    find('meter').value = budget ? Math.min(1, projection.cost / budget) : Number(projection.cost > 0);
-    draftNote.textContent = status + ' · ' + balance(left);
-    cartNote.textContent = 'One-time cart · ' + balance(budget - cart.cost) + ' of ' + money(budget)
-      + (cart.separate ? ' · Other charges separate' : '');
+    if (active) {
+      const total = editing && draft ? 'Replacement' : draft ? 'Cart + draft' : 'Cart';
+      const status = `${total} · ${money(projection.cost)} of ${money(budget)}${qualifier}`;
+      summary.querySelector('strong').textContent = balance(left);
+      summary.querySelector('span').textContent = status;
+      summary.classList.toggle('is-over', left < 0);
+      find('meter').value = budget ? Math.min(1, projection.cost / budget) : Number(projection.cost > 0);
+      draftNote.textContent = status + ' · ' + balance(left);
+      cartNote.textContent = 'One-time cart · ' + balance(budget - cart.cost) + ' of ' + money(budget)
+        + (cart.separate ? ' · Other charges separate' : '');
+    }
 
     const focused = root.contains(document.activeElement) && document.activeElement.dataset.budgetFocus;
     const selection = budget + '/' + formatSelection(saved);
@@ -349,19 +428,19 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
       previousSelection = selection;
       bundles = withinBudget(catalog, recipes, budget, saved).filter(({ picks }) => picks.size > 1 || [...picks.values()][0] > 1);
       groups = tierOptions(catalog, budget, saved);
-      if (!chosenGoal) {
+      if (!chosenGoal && active) {
         // Open on the closest affordable scope. Keep a deliberate choice
         // stable while the visitor changes the budget or saves work.
         let best = Infinity;
-        for (const { goal, offers } of groups) {
+        for (const { id, offers } of groups) {
           for (const offer of offers) {
             if (offer.picks.size && offer.left >= 0 && offer.left < best) {
               best = offer.left;
-              goals.value = goal;
+              goalId = id;
             }
           }
         }
-        if (best === Infinity) goals.selectedIndex = 0;
+        if (best === Infinity) goalId = paths[0][0];
       }
       if (view !== 'tiers') view = bundles.length && !text ? 'bundles' : 'tokens';
       shown = null;
@@ -444,8 +523,8 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
         element('span', item.price + ' · ' + (atLimit ? 'At limit' : balance(left - ceiling(item)))));
       tokens.append(token);
     }
-    bundlesTab.textContent = 'Bundles · ' + bundles.length;
-    tokensTab.textContent = 'Tokens · ' + fitting.length + ' fit';
+    bundlesTab.replaceChildren('Bundles', element('span', ' · ' + bundles.length));
+    tokensTab.replaceChildren('Tokens', element('span', ' · ' + fitting.length + (active ? ' fit' : '')));
     bundlesTab.setAttribute('aria-pressed', String(view === 'bundles'));
     tokensTab.setAttribute('aria-pressed', String(view === 'tokens'));
     const tiers = view === 'tiers';
@@ -455,10 +534,15 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
     tokens.hidden = view !== 'tokens';
     const guide = find('.budget-guide');
     nextTier.hidden = true;
-    const limit = range.value === 'all' ? Infinity : Number(range.value);
+    range.hidden = !active;
+    for (const button of range.children) button.setAttribute('aria-pressed', String(button.value === rangeValue));
+    const limit = rangeValue === 'all' ? Infinity : Number(rangeValue);
     const visible = (offer) => offer.picks.size && offer.left >= -limit;
-    const group = groups[goals.selectedIndex];
-    const choicesKey = tiers ? goals.value + '/' + range.value : 'bundles';
+    const group = groups.find((entry) => entry.id === goalId);
+    if (!tiers) picker.open = false;
+    find('.tier-goal').textContent = group.goal;
+    for (const button of goalList.children) button.setAttribute('aria-pressed', String(button.value === goalId));
+    const choicesKey = tiers ? goalId + '/' + rangeValue : 'bundles';
     if (!cards.hidden && shown !== choicesKey) {
       shown = choicesKey;
       cards.replaceChildren(...(tiers ? group.offers.filter(visible) : bundles).map(showRecipe));
@@ -467,9 +551,9 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
       const outside = group.offers.find((offer) => offer.left < -limit && offer.picks.size);
       const note = !cards.childElementCount
         ? (outside ? 'No option in this range.' : 'Your cart already covers these options.')
-        : 'Each step adds to the previous one. Previewing replaces the draft and keeps your budget.';
+        : 'Each tier includes the previous one. Remix changes only your draft.';
       guide.textContent = note + (saved.size ? ' Prices cover only items missing from your cart.' : '')
-        + (outside ? ' ' + outside.tier + ' is ' + balance(outside.left) + '. Widen the preview range to explore it.' : '');
+        + (outside ? ' ' + outside.tier + ' is ' + balance(outside.left) + '. Choose All to see it.' : '');
     } else if (view === 'bundles') {
       guide.textContent = bundles.length
         ? 'Compare what each bundle would leave after your cart. Remix replaces only the draft.'
@@ -480,12 +564,12 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
       guide.textContent = 'Pick a deliverable and quantity to see the price, or add one token below.';
     }
     if (!tiers && !text && limit > 0) {
-      const near = groups.flatMap(({ goal, offers }) => offers
+      const near = groups.flatMap(({ id, offers }) => offers
         .filter((offer) => visible(offer) && offer.left < 0)
-        .map((offer) => ({ goal, ...offer }))).sort((a, b) => b.left - a.left)[0];
+        .map((offer) => ({ id, ...offer }))).sort((a, b) => b.left - a.left)[0];
       if (near) {
         nextTier.hidden = false;
-        nextTier.value = near.goal;
+        nextTier.value = near.id;
         nextTier.textContent = 'Compare ' + near.label + ' · ' + balance(near.left) + ' ↗';
       }
     }
@@ -503,14 +587,11 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
   on(bundlesTab, 'click', () => { view = 'bundles'; update(); });
   on(tokensTab, 'click', () => { view = 'tokens'; update(); });
   on(tiersTab, 'click', () => { view = 'tiers'; update(); });
-  on(nextTier, 'click', () => {
-    chosenGoal = goals.value = nextTier.value;
-    view = 'tiers';
+  on(nextTier, 'click', () => selectGoal(nextTier.value));
+  for (const button of range.children) on(button, 'click', () => {
+    rangeValue = button.value;
     update();
-    goals.focus();
   });
-  on(goals, 'change', () => { chosenGoal = goals.value; update(); });
-  on(range, 'change', update);
   on(resize, 'click', () => {
     const { draft, editing } = state();
     if (!draft) return;
@@ -542,9 +623,10 @@ export function mountBudget(root, { panel, gallery, catalog, current, on, commit
   on(find('.mix-edit'), 'click', edit);
   on(find('.mix-card'), 'click', () => card.click());
   on(add, 'click', () => { commit.click(); if (!state().text) tokensTab.focus(); });
-  const initial = new URLSearchParams(window.location.search).get('budget');
+  const initial = search.get('budget');
   if (initial && /^\d{1,7}(\.\d{1,2})?$/.test(initial)) amount.value = initial;
   root.hidden = false;
+  if (incomingGoal && !search.has('spw')) root.scrollIntoView({ block: 'start' });
   return {
     update,
     dispose() {

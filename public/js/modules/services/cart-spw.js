@@ -254,7 +254,7 @@ export function mountCartSpw(panel, { catalog, current, describe, add, replace }
   }
   const root = document.getElementById('shop-budget');
   const budget = root && mountBudget(root, {
-    panel, gallery, catalog, current, on, commit, card,
+    panel, gallery, catalog, current, on, commit, card, openOfferCard,
     state: () => ({ draft, editing, text: field.value.trim(), message: notice.textContent }),
     change(picks, fresh) {
       if (fresh || !picks.size) editCart(null);

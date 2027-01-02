@@ -5,7 +5,8 @@ import { parse } from '../../public/js/semantic/spw-workbench-reader.js';
 import { offerQr } from '../../public/js/modules/services/offer-qr.js';
 import { families } from '../../public/js/modules/services/catalog-modes.js';
 import { cartToken } from '../../public/js/modules/services/cart-store.js';
-import { completions, withinBudget, budgetTotal, tierOptions } from '../../public/js/modules/services/budget-gallery.js';
+import { completions, withinBudget, budgetTotal, tierOptions, comparisonFor } from '../../public/js/modules/services/budget-gallery.js';
+import { comparisonText } from '../../public/js/modules/services/offer-card.js';
 import { cardLink, offerText, readCartSpw } from '../../public/js/modules/services/cart-spw.js';
 import { BundleComposer, block, reportTemplate, parseSelection, summarize, initBundleComposers } from '../../public/js/modules/services/bundle-composer.js';
 
@@ -273,6 +274,42 @@ test('budget through premium are cumulative catalog selections that round-trip a
     assert.deepEqual(offers.map((o) => [o.cost, o.left]), [[220, 80], [320, -20], [460, -160]]);
     assert.equal(offers[2].picks.get(platform.toLowerCase() + '-spend'), 1);
   }
+});
+
+test('each goal shares a single stable QR link and three complete list prices', () => {
+  const { catalog } = shopCatalog();
+  const groups = tierOptions(catalog, 0);
+  const links = new Set();
+  for (const { id, offers } of groups) {
+    const card = comparisonFor(catalog, id);
+    const url = new URL(card.url);
+    assert.equal(url.origin + url.pathname, 'https://spwashi.com/shop/');
+    assert.deepEqual([...url.searchParams], [['goal', id]]);
+    assert.equal(url.hash, '#shop-budget');
+    assert.equal(offerQr(card.url).length, 41);
+    const caption = comparisonText(card);
+    assert.ok(caption.endsWith(card.url) && caption.length <= 280);
+    for (const [i, tier] of card.tiers.entries()) {
+      assert.equal(tier.price, '$' + offers[i].cost.toLocaleString('en-US'));
+      assert.ok(caption.includes(tier.tier + ' ' + tier.price));
+      assert.ok(tier.detail && tier.icon);
+    }
+    links.add(card.url);
+  }
+  assert.equal(links.size, 9);
+  assert.equal(comparisonFor(catalog, 'unknown'), null);
+});
+
+test('comparison prices ignore personal deals and keep the promotion allocation visible', () => {
+  const { catalog } = shopCatalog();
+  Object.assign(catalog.get('clip'), { off: .2, min: 140, max: 140, listMin: 175, listMax: 175 });
+  const comparison = comparisonFor(catalog, 'tiktok');
+  assert.deepEqual(comparison.tiers.map((tier) => tier.price), ['$220', '$320', '$460']);
+  assert.match(comparison.tiers[1].detail, /\$100 in ads/);
+  assert.match(comparison.tiers[2].detail, /Second post version/);
+  assert.equal(catalog.get('clip').min, 140);
+  catalog.get('clip').open = true;
+  assert.equal(comparisonFor(catalog, 'tiktok'), null);
 });
 
 test('a near fit credits saved quantities without changing the cart or allowing a quote', () => {
